@@ -28,11 +28,11 @@ using namespace OHOS::NativeRdb;
 
 class OpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override
+    int OnCreate(RdbStore& store) override
     {
         return E_OK;
     }
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override
     {
         return E_OK;
     }
@@ -48,27 +48,21 @@ public:
 };
 const std::string RdbHelperTest::rdbStorePath = RDB_TEST_PATH + std::string("rdbhelper.db");
 
-void RdbHelperTest::SetUpTestCase(void)
-{
-}
+void RdbHelperTest::SetUpTestCase(void) {}
 
 void RdbHelperTest::TearDownTestCase(void)
 {
     RdbHelper::DeleteRdbStore(rdbStorePath);
 }
 
-void RdbHelperTest::SetUp(void)
-{
-}
+void RdbHelperTest::SetUp(void) {}
 
-void RdbHelperTest::TearDown(void)
-{
-}
+void RdbHelperTest::TearDown(void) {}
 
 class RdbHelperTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -77,12 +71,12 @@ const std::string RdbHelperTestOpenCallback::CREATE_TABLE_TEST = "CREATE TABL IF
                                                                  "name TEXT NOT NULL, age INTEGER, salary REAL, "
                                                                  "blobType BLOB)";
 
-int RdbHelperTestOpenCallback::OnCreate(RdbStore &store)
+int RdbHelperTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int RdbHelperTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int RdbHelperTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }

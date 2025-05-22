@@ -71,8 +71,8 @@ public:
 
     inline bool operator==(const RectT<T>& rect) const
     {
-        return ROSEN_EQ<T>(left_, rect.left_) && ROSEN_EQ<T>(top_, rect.top_) &&
-            ROSEN_EQ<T>(width_, rect.width_) && ROSEN_EQ<T>(height_, rect.height_);
+        return ROSEN_EQ<T>(left_, rect.left_) && ROSEN_EQ<T>(top_, rect.top_) && ROSEN_EQ<T>(width_, rect.width_) &&
+               ROSEN_EQ<T>(height_, rect.height_);
     }
 
     inline bool operator!=(const RectT<T>& rect) const
@@ -83,7 +83,7 @@ public:
     inline bool IsNearEqual(const RectT<T>& rect, T threshold = std::numeric_limits<T>::epsilon()) const
     {
         return ROSEN_EQ<T>(left_, rect.left_, threshold) && ROSEN_EQ<T>(top_, rect.top_, threshold) &&
-            ROSEN_EQ<T>(width_, rect.width_, threshold) && ROSEN_EQ<T>(height_, rect.height_, threshold);
+               ROSEN_EQ<T>(width_, rect.width_, threshold) && ROSEN_EQ<T>(height_, rect.height_, threshold);
     }
 
     inline RectT& operator=(const RectT& other)
@@ -156,8 +156,8 @@ public:
     }
     bool IsInsideOf(const RectT<T>& rect) const
     {
-        return (top_ >= rect.top_ && left_ >= rect.left_ &&
-            GetBottom() <= rect.GetBottom() && GetRight() <= rect.GetRight());
+        return (top_ >= rect.top_ && left_ >= rect.left_ && GetBottom() <= rect.GetBottom() &&
+                GetRight() <= rect.GetRight());
     }
     bool Intersect(const RectT<T>& other) const
     {
@@ -198,24 +198,21 @@ public:
     }
     std::string ToString() const
     {
-        return std::string("[") + std::to_string(left_) + ", " + std::to_string(top_) + ", " +
-            std::to_string(width_) + ", " + std::to_string(height_) + "]";
+        return std::string("[") + std::to_string(left_) + ", " + std::to_string(top_) + ", " + std::to_string(width_) +
+               ", " + std::to_string(height_) + "]";
     }
 
     // outset: left, top, right, bottom
     RectT<T> MakeOutset(Vector4<T> outset) const
     {
-        return RectT(left_ - outset.x_,
-                     top_ - outset.y_,
-                     width_ + outset.x_ + outset.z_,
-                     height_ + outset.y_ + outset.w_);
+        return RectT(
+            left_ - outset.x_, top_ - outset.y_, width_ + outset.x_ + outset.z_, height_ + outset.y_ + outset.w_);
     }
 
-    #ifdef ROSEN_OHOS
+#ifdef ROSEN_OHOS
     bool Marshalling(Parcel& parcel) const
     {
-        if (!(RSMarshallingHelper::Marshalling(parcel, left_) &&
-                RSMarshallingHelper::Marshalling(parcel, top_) &&
+        if (!(RSMarshallingHelper::Marshalling(parcel, left_) && RSMarshallingHelper::Marshalling(parcel, top_) &&
                 RSMarshallingHelper::Marshalling(parcel, width_) &&
                 RSMarshallingHelper::Marshalling(parcel, height_))) {
             return false;
@@ -234,7 +231,7 @@ public:
         }
         return rect.release();
     }
-    #endif
+#endif
 };
 
 typedef RectT<int> RectI;
@@ -261,7 +258,7 @@ struct RectI_Hash_Func {
 };
 
 typedef std::unordered_set<std::pair<NodeId, RectI>, RectI_Hash_Func, RectIComparator> OcclusionRectISet;
- 
+
 struct FilterRectIComparator {
     bool operator()(const std::pair<NodeId, RectI>& p1, const std::pair<NodeId, RectI>& p2) const
     {
@@ -367,8 +364,8 @@ RRectT<T> RRectT<T>::operator/(float scale) const
         return *this;
     }
     RRectT<T> rrect;
-    rrect.rect_.SetAll(rect_.GetLeft() / scale, rect_.GetTop() / scale,
-        rect_.GetWidth() / scale, rect_.GetHeight() / scale);
+    rrect.rect_.SetAll(
+        rect_.GetLeft() / scale, rect_.GetTop() / scale, rect_.GetWidth() / scale, rect_.GetHeight() / scale);
     for (int index = 0; index < 4; index++) {
         rrect.radius_[index] = radius_[index] / scale;
     }
@@ -379,8 +376,8 @@ template<typename T>
 RRectT<T> RRectT<T>::operator*(float scale) const
 {
     RRectT<T> rrect;
-    rrect.rect_.SetAll(rect_.GetLeft() * scale, rect_.GetTop() * scale,
-        rect_.GetWidth() * scale, rect_.GetHeight() * scale);
+    rrect.rect_.SetAll(
+        rect_.GetLeft() * scale, rect_.GetTop() * scale, rect_.GetWidth() * scale, rect_.GetHeight() * scale);
     for (int index = 0; index < 4; index++) {
         rrect.radius_[index] = radius_[index] * scale;
     }
@@ -412,8 +409,7 @@ RRectT<T>& RRectT<T>::operator+=(const RRectT<T>& other)
 template<typename T>
 RRectT<T>& RRectT<T>::operator*=(float scale)
 {
-    rect_.SetAll(rect_.GetLeft() * scale, rect_.GetTop() * scale,
-        rect_.GetWidth() * scale, rect_.GetHeight() * scale);
+    rect_.SetAll(rect_.GetLeft() * scale, rect_.GetTop() * scale, rect_.GetWidth() * scale, rect_.GetHeight() * scale);
     for (int index = 0; index < 4; index++) {
         radius_[index] = radius_[index] * scale;
     }
@@ -433,9 +429,8 @@ RRectT<T>& RRectT<T>::operator=(const RRectT<T>& other)
 template<typename T>
 inline bool RRectT<T>::operator==(const RRectT& other) const
 {
-    return (rect_ == other.rect_) && (radius_[0] == other.radius_[0]) &&
-        (radius_[1] == other.radius_[1]) && (radius_[2] == other.radius_[2]) &&
-        (radius_[3] == other.radius_[3]);
+    return (rect_ == other.rect_) && (radius_[0] == other.radius_[0]) && (radius_[1] == other.radius_[1]) &&
+           (radius_[2] == other.radius_[2]) && (radius_[3] == other.radius_[3]);
 }
 
 template<typename T>
@@ -448,9 +443,9 @@ template<typename T>
 inline bool RRectT<T>::IsNearEqual(const RRectT& rrectT, T threshold) const
 {
     return (rect_.IsNearEqual(rrectT.rect_, threshold)) && (radius_[0].IsNearEqual(rrectT.radius_[0], threshold)) &&
-        (radius_[1].IsNearEqual(rrectT.radius_[1], threshold)) &&
-        (radius_[2].IsNearEqual(rrectT.radius_[2], threshold)) &&
-        (radius_[3].IsNearEqual(rrectT.radius_[3], threshold));
+           (radius_[1].IsNearEqual(rrectT.radius_[1], threshold)) &&
+           (radius_[2].IsNearEqual(rrectT.radius_[2], threshold)) &&
+           (radius_[3].IsNearEqual(rrectT.radius_[3], threshold));
 }
 } // namespace Rosen
 } // namespace OHOS

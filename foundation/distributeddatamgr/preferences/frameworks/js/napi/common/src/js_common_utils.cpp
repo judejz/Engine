@@ -25,7 +25,7 @@
 namespace OHOS {
 namespace PreferencesJsKit {
 using namespace OHOS::NativePreferences;
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::string &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::string& output)
 {
     size_t bufferSize = 0;
     napi_status status = napi_get_value_string_utf8(env, jsValue, nullptr, 0, &bufferSize);
@@ -37,7 +37,7 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::stri
         LOG_ERROR("string  must be less than the limit length.");
         return EXCEED_MAX_LENGTH;
     }
-    char *buffer = (char *)malloc(bufferSize + 1);
+    char* buffer = (char*)malloc(bufferSize + 1);
     if (buffer == nullptr) {
         LOG_ERROR("malloc failed, buffer is nullptr.");
         return ERR;
@@ -53,7 +53,7 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::stri
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, bool &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, bool& output)
 {
     bool bValue = false;
     napi_status status = napi_get_value_bool(env, jsValue, &bValue);
@@ -65,7 +65,7 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, bool &out
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, double &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, double& output)
 {
     double number = 0.0;
     napi_status status = napi_get_value_double(env, jsValue, &number);
@@ -77,25 +77,25 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, double &o
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, float &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, float& output)
 {
     LOG_DEBUG("Convert2NativeValue js just support double data not support float");
     return NAPI_TYPE_ERROR;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, int32_t &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, int32_t& output)
 {
     LOG_DEBUG("Convert2NativeValue js just support double data not support int32_t");
     return NAPI_TYPE_ERROR;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, int64_t &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, int64_t& output)
 {
     LOG_DEBUG("Convert2NativeValue js just support double data not support int64_t");
     return NAPI_TYPE_ERROR;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<uint8_t> &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::vector<uint8_t>& output)
 {
     bool isTypedarray = false;
     napi_status result = napi_is_typedarray(env, jsValue, &isTypedarray);
@@ -105,7 +105,7 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::vect
     }
     napi_typedarray_type type = napi_uint8_array;
     size_t length = 0;
-    void *data = nullptr;
+    void* data = nullptr;
     result = napi_get_typedarray_info(env, jsValue, &type, &length, &data, nullptr, nullptr);
     if (result != napi_ok) {
         LOG_ERROR("napi_get_typedarray_info fail");
@@ -127,7 +127,7 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::vect
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, Object &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, Object& output)
 {
     if (GetValueType(env, jsValue) != napi_object) {
         LOG_DEBUG("Not of object type.");
@@ -141,7 +141,7 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, Object &o
     return Convert2NativeValue(env, jsonStr, output.valueStr);
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, BigInt &output)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, BigInt& output)
 {
     if (GetValueType(env, jsValue) != napi_bigint) {
         LOG_DEBUG("Not of bigint type.");
@@ -162,7 +162,7 @@ int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, BigInt &o
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::monostate &value)
+int32_t JSUtils::Convert2NativeValue(napi_env env, napi_value jsValue, std::monostate& value)
 {
     return NAPI_TYPE_ERROR;
 }
@@ -241,10 +241,10 @@ napi_value JSUtils::Convert2JSValue(napi_env env, float value)
     return jsValue;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<uint8_t> &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<uint8_t>& value)
 {
     size_t size = value.size();
-    void *data = nullptr;
+    void* data = nullptr;
     napi_value buffer = nullptr;
     napi_status ret = napi_create_arraybuffer(env, size, &data, &buffer);
     if (ret != napi_ok) {
@@ -263,7 +263,7 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<uint8_t> &va
     return napiValue;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const Object &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const Object& value)
 {
     napi_value jsValue = JsonParse(env, value.valueStr);
     if (jsValue == nullptr) {
@@ -272,7 +272,7 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const Object &value)
     return jsValue;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::string &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::string& value)
 {
     napi_value jsValue = nullptr;
     if (napi_create_string_utf8(env, value.c_str(), value.size(), &jsValue) != napi_ok) {
@@ -282,7 +282,7 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const std::string &value)
     return jsValue;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const BigInt &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const BigInt& value)
 {
     napi_value bigint = nullptr;
     napi_status status = napi_create_bigint_words(env, value.sign_, value.words_.size(), value.words_.data(), &bigint);
@@ -293,7 +293,7 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const BigInt &value)
     return bigint;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::monostate &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::monostate& value)
 {
     napi_value result = nullptr;
     napi_get_null(env, &result);
@@ -319,13 +319,13 @@ std::tuple<napi_status, napi_value> JSUtils::JsonStringify(napi_env env, napi_va
     status = napi_get_named_property(env, json, GLOBAL_STRINGIFY, &stringify);
     PRE_CHECK_RETURN_CORE(status == napi_ok, PRE_REVT_NOTHING, std::make_tuple(status, nullptr));
     napi_value res = nullptr;
-    napi_value argv[1] = {value};
+    napi_value argv[1] = { value };
     status = napi_call_function(env, json, stringify, 1, argv, &res);
     PRE_CHECK_RETURN_CORE(status == napi_ok, PRE_REVT_NOTHING, std::make_tuple(status, nullptr));
     return std::make_tuple(napi_ok, res);
 }
 
-napi_value JSUtils::JsonParse(napi_env env, const std::string &inStr, bool sendable)
+napi_value JSUtils::JsonParse(napi_env env, const std::string& inStr, bool sendable)
 {
     if (inStr.empty()) {
         LOG_ERROR("JsonParse failed, inStr is empty");

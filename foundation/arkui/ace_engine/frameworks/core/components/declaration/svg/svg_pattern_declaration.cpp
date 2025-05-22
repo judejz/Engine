@@ -50,9 +50,7 @@ bool SvgPatternDeclaration::SetSpecializedAttr(const std::pair<std::string, std:
                 declaration.SetPresentationAttr(std::make_pair(DOM_TRANSFORM, val));
             } },
         { DOM_SVG_PATTERN_UNITS,
-            [](const std::string& val, SvgPatternDeclaration& declaration) {
-                declaration.SetPatternUnits(val);
-            } },
+            [](const std::string& val, SvgPatternDeclaration& declaration) { declaration.SetPatternUnits(val); } },
         { DOM_SVG_VIEW_BOX,
             [](const std::string& val, SvgPatternDeclaration& declaration) {
                 if (val.empty()) {
@@ -68,14 +66,10 @@ bool SvgPatternDeclaration::SetSpecializedAttr(const std::pair<std::string, std:
             [](const std::string& val, SvgPatternDeclaration& declaration) {
                 declaration.SetWidth(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgPatternDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgPatternDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgPatternDeclaration& declaration) { declaration.SetX(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgPatternDeclaration& declaration) { declaration.SetY(declaration.ParseDimension(val)); } },
     };
 
     std::string key = attr.first;

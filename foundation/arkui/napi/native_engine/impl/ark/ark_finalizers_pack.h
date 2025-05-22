@@ -50,9 +50,9 @@ public:
     }
     void ProcessAll() const
     {
-        for (auto &iter : finalizers_) {
+        for (auto& iter : finalizers_) {
             NapiNativeFinalize callback = iter.first;
-            auto &[p0, p1, p2] = iter.second;
+            auto& [p0, p1, p2] = iter.second;
             callback(reinterpret_cast<napi_env>(p0), p1, p2);
         }
         NotifyFinish();
@@ -61,11 +61,12 @@ public:
     {
         return totalNativeBindingSize_;
     }
-    void AddFinalizer(RefFinalizer &finalizer, size_t nativeBindingSize)
+    void AddFinalizer(RefFinalizer& finalizer, size_t nativeBindingSize)
     {
         finalizers_.emplace_back(finalizer);
         totalNativeBindingSize_ += nativeBindingSize;
     }
+
 private:
     void NotifyFinish() const
     {
@@ -74,8 +75,8 @@ private:
         }
     }
     std::vector<RefFinalizer> finalizers_ {};
-    size_t totalNativeBindingSize_ {0};
-    ArkFinalizersPackFinishNotify notify_ {nullptr};
+    size_t totalNativeBindingSize_ { 0 };
+    ArkFinalizersPackFinishNotify notify_ { nullptr };
 };
 
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_ARK_FINALIZERS_PACK_H */

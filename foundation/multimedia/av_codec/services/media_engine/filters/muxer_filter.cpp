@@ -25,14 +25,14 @@
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SYSTEM_PLAYER, "MuxerFilter" };
 static const std::unordered_map<OHOS::Media::Plugins::OutputFormat, std::string> FORMAT_TABLE = {
-    {OHOS::Media::Plugins::OutputFormat::DEFAULT, OHOS::Media::Plugins::MimeType::MEDIA_MP4},
-    {OHOS::Media::Plugins::OutputFormat::MPEG_4, OHOS::Media::Plugins::MimeType::MEDIA_MP4},
-    {OHOS::Media::Plugins::OutputFormat::M4A, OHOS::Media::Plugins::MimeType::MEDIA_M4A},
-    {OHOS::Media::Plugins::OutputFormat::AMR, OHOS::Media::Plugins::MimeType::MEDIA_AMR},
-    {OHOS::Media::Plugins::OutputFormat::MP3, OHOS::Media::Plugins::MimeType::MEDIA_MP3},
-    {OHOS::Media::Plugins::OutputFormat::WAV, OHOS::Media::Plugins::MimeType::MEDIA_WAV},
+    { OHOS::Media::Plugins::OutputFormat::DEFAULT, OHOS::Media::Plugins::MimeType::MEDIA_MP4 },
+    { OHOS::Media::Plugins::OutputFormat::MPEG_4, OHOS::Media::Plugins::MimeType::MEDIA_MP4 },
+    { OHOS::Media::Plugins::OutputFormat::M4A, OHOS::Media::Plugins::MimeType::MEDIA_M4A },
+    { OHOS::Media::Plugins::OutputFormat::AMR, OHOS::Media::Plugins::MimeType::MEDIA_AMR },
+    { OHOS::Media::Plugins::OutputFormat::MP3, OHOS::Media::Plugins::MimeType::MEDIA_MP3 },
+    { OHOS::Media::Plugins::OutputFormat::WAV, OHOS::Media::Plugins::MimeType::MEDIA_WAV },
 };
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -41,26 +41,25 @@ using namespace OHOS::MediaAVCodec;
 constexpr int64_t WAIT_TIME_OUT_NS = 3000000000;
 constexpr int64_t US_TO_MS = 1000;
 constexpr uint32_t BUFFER_IS_EOS = 1;
-static AutoRegisterFilter<MuxerFilter> g_registerMuxerFilter("builtin.recorder.muxer", FilterType::FILTERTYPE_MUXER,
-    [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<MuxerFilter> g_registerMuxerFilter(
+    "builtin.recorder.muxer", FilterType::FILTERTYPE_MUXER, [](const std::string& name, const FilterType type) {
         return std::make_shared<MuxerFilter>(name, FilterType::FILTERTYPE_MUXER);
     });
 
 class MuxerBrokerListener : public IBrokerListener {
 public:
-    MuxerBrokerListener(std::shared_ptr<MuxerFilter> muxerFilter, int32_t trackIndex,
-        StreamType streamType, sptr<AVBufferQueueProducer> inputBufferQueue)
+    MuxerBrokerListener(std::shared_ptr<MuxerFilter> muxerFilter, int32_t trackIndex, StreamType streamType,
+        sptr<AVBufferQueueProducer> inputBufferQueue)
         : muxerFilter_(std::move(muxerFilter)), trackIndex_(trackIndex), streamType_(streamType),
-        inputBufferQueue_(inputBufferQueue)
-    {
-    }
+          inputBufferQueue_(inputBufferQueue)
+    {}
 
     sptr<IRemoteObject> AsObject() override
     {
         return nullptr;
     }
 
-    void OnBufferFilled(std::shared_ptr<AVBuffer> &avBuffer) override
+    void OnBufferFilled(std::shared_ptr<AVBuffer>& avBuffer) override
     {
         if (inputBufferQueue_ != nullptr) {
             if (auto muxerFilter = muxerFilter_.lock()) {
@@ -78,7 +77,7 @@ private:
     wptr<AVBufferQueueProducer> inputBufferQueue_;
 };
 
-MuxerFilter::MuxerFilter(std::string name, FilterType type): Filter(name, type)
+MuxerFilter::MuxerFilter(std::string name, FilterType type) : Filter(name, type)
 {
     MEDIA_LOG_I("MuxerFilter create");
 }
@@ -107,7 +106,7 @@ Status MuxerFilter::SetTransCoderMode()
     isTransCoderMode = true;
     return Status::OK;
 }
- 
+
 int64_t MuxerFilter::GetCurrentPtsMs()
 {
     if (lastVideoPts_ != 0) {
@@ -117,8 +116,7 @@ int64_t MuxerFilter::GetCurrentPtsMs()
     }
 }
 
-void MuxerFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void MuxerFilter::Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     MediaAVCodec::AVCodecTrace trace("MuxerFilter::Init");
@@ -194,14 +192,14 @@ Status MuxerFilter::DoRelease()
     return Status::OK;
 }
 
-void MuxerFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void MuxerFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     MediaAVCodec::AVCodecTrace trace("MuxerFilter::SetParameter");
     mediaMuxer_->SetParameter(parameter);
 }
 
-void MuxerFilter::SetUserMeta(const std::shared_ptr<Meta> &userMeta)
+void MuxerFilter::SetUserMeta(const std::shared_ptr<Meta>& userMeta)
 {
     MEDIA_LOG_I("SetUserMeta enter");
     Status ret = mediaMuxer_->SetUserMeta(userMeta);
@@ -210,24 +208,24 @@ void MuxerFilter::SetUserMeta(const std::shared_ptr<Meta> &userMeta)
     }
 }
 
-void MuxerFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void MuxerFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter");
     MediaAVCodec::AVCodecTrace trace("MuxerFilter::GetParameter");
 }
 
-Status MuxerFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status MuxerFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     return Status::OK;
 }
 
-Status MuxerFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status MuxerFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status MuxerFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status MuxerFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
@@ -239,8 +237,8 @@ FilterType MuxerFilter::GetFilterType()
     return FilterType::FILTERTYPE_MUXER;
 }
 
-Status MuxerFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status MuxerFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     MediaAVCodec::AVCodecTrace trace("MuxerFilter::OnLinked");
@@ -262,37 +260,35 @@ Status MuxerFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &met
     }
     auto ret = mediaMuxer_->AddTrack(trackIndex, meta);
     if (ret != Status::OK) {
-        eventReceiver_->OnEvent({"muxer_filter", EventType::EVENT_ERROR, ret});
+        eventReceiver_->OnEvent({ "muxer_filter", EventType::EVENT_ERROR, ret });
         SetFaultEvent("MuxerFilter::OnLinked error", (int32_t)ret);
         return ret;
     }
     trackIndexMap_.emplace(std::make_pair(mimeType, trackIndex));
     sptr<AVBufferQueueProducer> inputBufferQueue = mediaMuxer_->GetInputBufferQueue(trackIndex);
-    callback->OnLinkedResult(inputBufferQueue, const_cast<std::shared_ptr<Meta> &>(meta));
-    sptr<IBrokerListener> listener = new MuxerBrokerListener(shared_from_this(), trackIndex,
-        inType, inputBufferQueue);
+    callback->OnLinkedResult(inputBufferQueue, const_cast<std::shared_ptr<Meta>&>(meta));
+    sptr<IBrokerListener> listener = new MuxerBrokerListener(shared_from_this(), trackIndex, inType, inputBufferQueue);
     inputBufferQueue->SetBufferFilledListener(listener);
     preFilterCount_++;
     bufferPtsMap_.insert(std::pair<int32_t, int64_t>(trackIndex, 0));
     return Status::OK;
 }
 
-Status MuxerFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status MuxerFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
 }
 
-
-Status MuxerFilter::OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback> &callback)
+Status MuxerFilter::OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUnLinked");
     return Status::OK;
 }
 
-void MuxerFilter::OnBufferFilled(std::shared_ptr<AVBuffer> &inputBuffer, int32_t trackIndex,
-    StreamType streamType, sptr<AVBufferQueueProducer> inputBufferQueue)
+void MuxerFilter::OnBufferFilled(std::shared_ptr<AVBuffer>& inputBuffer, int32_t trackIndex, StreamType streamType,
+    sptr<AVBufferQueueProducer> inputBufferQueue)
 {
     MEDIA_LOG_D("OnBufferFilled");
     MediaAVCodec::AVCodecTrace trace("MuxerFilter::OnBufferFilled");
@@ -315,7 +311,7 @@ void MuxerFilter::OnBufferFilled(std::shared_ptr<AVBuffer> &inputBuffer, int32_t
     OnTransCoderBufferFilled(inputBuffer, trackIndex, streamType, inputBufferQueue);
 }
 
-void MuxerFilter::OnTransCoderBufferFilled(std::shared_ptr<AVBuffer> &inputBuffer, int32_t trackIndex,
+void MuxerFilter::OnTransCoderBufferFilled(std::shared_ptr<AVBuffer>& inputBuffer, int32_t trackIndex,
     StreamType streamType, sptr<AVBufferQueueProducer> inputBufferQueue)
 {
     MEDIA_LOG_D("OnTransCoderBufferFilled");
@@ -330,7 +326,7 @@ void MuxerFilter::OnTransCoderBufferFilled(std::shared_ptr<AVBuffer> &inputBuffe
         }
     }
     if ((eosCount_ == preFilterCount_) || (videoIsEos && audioIsEos)) {
-        eventReceiver_->OnEvent({"muxer_filter", EventType::EVENT_COMPLETE, Status::OK});
+        eventReceiver_->OnEvent({ "muxer_filter", EventType::EVENT_COMPLETE, Status::OK });
     }
     if (streamType == StreamType::STREAMTYPE_ENCODED_AUDIO) {
         lastAudioPts_ = inputBuffer->pts_;
@@ -353,12 +349,12 @@ void MuxerFilter::OnTransCoderBufferFilled(std::shared_ptr<AVBuffer> &inputBuffe
     }
 }
 
-void MuxerFilter::SetFaultEvent(const std::string &errMsg, int32_t ret)
+void MuxerFilter::SetFaultEvent(const std::string& errMsg, int32_t ret)
 {
     SetFaultEvent(errMsg + ", ret = " + std::to_string(ret));
 }
 
-void MuxerFilter::SetFaultEvent(const std::string &errMsg)
+void MuxerFilter::SetFaultEvent(const std::string& errMsg)
 {
     MuxerFaultInfo muxerFaultInfo;
     muxerFaultInfo.appName = bundleName_;
@@ -372,7 +368,7 @@ void MuxerFilter::SetFaultEvent(const std::string &errMsg)
     FaultMuxerEventWrite(muxerFaultInfo);
 }
 
-const std::string &MuxerFilter::GetContainerFormat(Plugins::OutputFormat format)
+const std::string& MuxerFilter::GetContainerFormat(Plugins::OutputFormat format)
 {
     static std::string emptyFormat = "";
     FALSE_RETURN_V_MSG_E(FORMAT_TABLE.find(format) != FORMAT_TABLE.end(), emptyFormat,
@@ -380,8 +376,7 @@ const std::string &MuxerFilter::GetContainerFormat(Plugins::OutputFormat format)
     return FORMAT_TABLE.at(format);
 }
 
-void MuxerFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
-    const std::string &bundleName, uint64_t instanceId)
+void MuxerFilter::SetCallingInfo(int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId)
 {
     appUid_ = appUid;
     appPid_ = appPid;
@@ -389,5 +384,5 @@ void MuxerFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
     instanceId_ = instanceId;
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

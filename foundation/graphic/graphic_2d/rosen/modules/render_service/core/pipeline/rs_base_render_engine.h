@@ -51,7 +51,7 @@ namespace Rosen {
 namespace DrawableV2 {
 class RSDisplayRenderNodeDrawable;
 class RSSurfaceRenderNodeDrawable;
-}
+} // namespace DrawableV2
 struct FrameContextConfig {
 public:
     FrameContextConfig(bool isProtected, bool independentContext)
@@ -69,15 +69,11 @@ class RSRenderFrame {
 public:
     // we guarantee when constructing this object, all parameters are valid.
 #ifdef NEW_RENDER_CONTEXT
-    explicit RSRenderFrame(const std::shared_ptr<RSRenderSurfaceOhos>& target)
-        : targetSurface_(target)
-    {
-    }
+    explicit RSRenderFrame(const std::shared_ptr<RSRenderSurfaceOhos>& target) : targetSurface_(target) {}
 #else
     RSRenderFrame(const std::shared_ptr<RSSurfaceOhos>& target, std::unique_ptr<RSSurfaceFrame>&& frame)
         : targetSurface_(target), surfaceFrame_(std::move(frame))
-    {
-    }
+    {}
 #endif
     ~RSRenderFrame() noexcept
     {
@@ -137,11 +133,11 @@ public:
 #endif
     }
 
-    void SetDamageRegion(const std::vector<RectI> &rects)
+    void SetDamageRegion(const std::vector<RectI>& rects)
     {
 #ifdef NEW_RENDER_CONTEXT
         if (targetSurface_ != nullptr) {
-            targetSurface_ ->SetDamageRegion(rects);
+            targetSurface_->SetDamageRegion(rects);
         }
 #else
         if (surfaceFrame_ != nullptr) {
@@ -149,6 +145,7 @@ public:
         }
 #endif
     }
+
 private:
 #ifdef NEW_RENDER_CONTEXT
     std::shared_ptr<RSRenderSurfaceOhos> targetSurface_;
@@ -179,44 +176,42 @@ public:
 
     // There would only one user(thread) to renderFrame(request frame) at one time.
     // for framebuffer surface
-    std::unique_ptr<RSRenderFrame> RequestFrame(const sptr<Surface>& targetSurface,
-        const BufferRequestConfig& config, bool forceCPU = false, bool useAFBC = true,
-        const FrameContextConfig& frameContextConfig = {false, false});
+    std::unique_ptr<RSRenderFrame> RequestFrame(const sptr<Surface>& targetSurface, const BufferRequestConfig& config,
+        bool forceCPU = false, bool useAFBC = true, const FrameContextConfig& frameContextConfig = { false, false });
 
     // There would only one user(thread) to renderFrame(request frame) at one time.
 #ifdef NEW_RENDER_CONTEXT
     std::unique_ptr<RSRenderFrame> RequestFrame(const std::shared_ptr<RSRenderSurfaceOhos>& rsSurface,
         const BufferRequestConfig& config, bool forceCPU = false, bool useAFBC = true,
-        const FrameContextConfig& frameContextConfig = {false, false});
+        const FrameContextConfig& frameContextConfig = { false, false });
     std::shared_ptr<RSRenderSurfaceOhos> MakeRSSurface(const sptr<Surface>& targetSurface, bool forceCPU);
-    void SetUiTimeStamp(const std::unique_ptr<RSRenderFrame>& renderFrame,
-        std::shared_ptr<RSRenderSurfaceOhos> surfaceOhos);
+    void SetUiTimeStamp(
+        const std::unique_ptr<RSRenderFrame>& renderFrame, std::shared_ptr<RSRenderSurfaceOhos> surfaceOhos);
 #else
     std::unique_ptr<RSRenderFrame> RequestFrame(const std::shared_ptr<RSSurfaceOhos>& rsSurface,
         const BufferRequestConfig& config, bool forceCPU = false, bool useAFBC = true,
-        const FrameContextConfig& frameContextConfig = {false, false});
+        const FrameContextConfig& frameContextConfig = { false, false });
     std::shared_ptr<RSSurfaceOhos> MakeRSSurface(const sptr<Surface>& targetSurface, bool forceCPU);
-    void SetUiTimeStamp(const std::unique_ptr<RSRenderFrame>& renderFrame,
-        std::shared_ptr<RSSurfaceOhos> surfaceOhos);
+    void SetUiTimeStamp(const std::unique_ptr<RSRenderFrame>& renderFrame, std::shared_ptr<RSSurfaceOhos> surfaceOhos);
 #endif
 
     virtual void DrawSurfaceNodeWithParams(RSPaintFilterCanvas& canvas, RSSurfaceRenderNode& node,
         BufferDrawParam& params, PreProcessFunc preProcess = nullptr, PostProcessFunc postProcess = nullptr) = 0;
     virtual void DrawSurfaceNodeWithParams(RSPaintFilterCanvas& canvas,
         DrawableV2::RSSurfaceRenderNodeDrawable& surfaceDrawable, BufferDrawParam& params,
-        PreProcessFunc preProcess = nullptr, PostProcessFunc postProcess = nullptr) {}
+        PreProcessFunc preProcess = nullptr, PostProcessFunc postProcess = nullptr)
+    {}
 
     virtual void DrawUIFirstCacheWithParams(RSPaintFilterCanvas& canvas, BufferDrawParam& params) = 0;
 
-    void DrawDisplayNodeWithParams(RSPaintFilterCanvas& canvas, RSDisplayRenderNode& node,
-        BufferDrawParam& params);
-    void DrawDisplayNodeWithParams(RSPaintFilterCanvas& canvas, RSSurfaceHandler& surfaceHandler,
-        BufferDrawParam& drawParam);
+    void DrawDisplayNodeWithParams(RSPaintFilterCanvas& canvas, RSDisplayRenderNode& node, BufferDrawParam& params);
+    void DrawDisplayNodeWithParams(
+        RSPaintFilterCanvas& canvas, RSSurfaceHandler& surfaceHandler, BufferDrawParam& drawParam);
     void RegisterDeleteBufferListener(const sptr<IConsumerSurface>& consumer, bool isForUniRedraw = false);
     void RegisterDeleteBufferListener(RSSurfaceHandler& handler);
 
-    virtual void DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers,
-        bool forceCPU = false, const ScreenInfo& screenInfo = {}) = 0;
+    virtual void DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU = false,
+        const ScreenInfo& screenInfo = {}) = 0;
 
     static void DrawBuffer(RSPaintFilterCanvas& canvas, BufferDrawParam& params);
 
@@ -226,7 +221,7 @@ public:
     static ColorFilterMode GetColorFilterMode();
     static void SetHighContrast(bool enabled)
     {
-        isHighContrastEnabled_  = enabled;
+        isHighContrastEnabled_ = enabled;
     }
     static bool IsHighContrastEnabled()
     {
@@ -263,7 +258,7 @@ public:
 #endif // RS_ENABLE_EGLIMAGE
 #ifdef USE_VIDEO_PROCESSING_ENGINE
     static std::shared_ptr<Drawing::ColorSpace> ConvertColorGamutToDrawingColorSpace(GraphicColorGamut colorGamut);
-    void ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEffect> &inputShader, BufferDrawParam& params,
+    void ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEffect>& inputShader, BufferDrawParam& params,
         Media::VideoProcessingEngine::ColorSpaceConverterDisplayParameter& parameter);
 #endif
 #ifdef RS_ENABLE_VK
@@ -291,8 +286,8 @@ private:
         const sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence,
         const uint32_t threadIndex = UNI_MAIN_THREAD_INDEX, GraphicColorGamut colorGamut = GRAPHIC_COLOR_GAMUT_SRGB);
 
-    void DrawImageRect(RSPaintFilterCanvas& canvas, std::shared_ptr<Drawing::Image> image,
-        BufferDrawParam& params, Drawing::SamplingOptions& samplingOptions);
+    void DrawImageRect(RSPaintFilterCanvas& canvas, std::shared_ptr<Drawing::Image> image, BufferDrawParam& params,
+        Drawing::SamplingOptions& samplingOptions);
 
     static inline std::atomic_bool isHighContrastEnabled_ = false;
 #if defined(NEW_RENDER_CONTEXT)
@@ -316,8 +311,8 @@ private:
 #ifdef USE_VIDEO_PROCESSING_ENGINE
     static bool SetColorSpaceConverterDisplayParameter(
         const BufferDrawParam& params, Media::VideoProcessingEngine::ColorSpaceConverterDisplayParameter& parameter);
-    static bool ConvertColorGamutToSpaceInfo(const GraphicColorGamut& colorGamut,
-        HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceInfo& colorSpaceInfo);
+    static bool ConvertColorGamutToSpaceInfo(
+        const GraphicColorGamut& colorGamut, HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceInfo& colorSpaceInfo);
     std::shared_ptr<Media::VideoProcessingEngine::ColorSpaceConverterDisplay> colorSpaceConverterDisplay_ = nullptr;
 #endif
 };

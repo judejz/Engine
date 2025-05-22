@@ -27,7 +27,7 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static tuple<bool, string, string> GetSymlinkArg(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, string, string> GetSymlinkArg(napi_env env, const NFuncArg& funcArg)
 {
     auto [resGetFirstArg, src, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!resGetFirstArg) {

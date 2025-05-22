@@ -25,12 +25,13 @@ class RSB_EXPORT RSRTRefreshCallback {
 public:
     static RSRTRefreshCallback& Instance();
     void ExecuteRefresh();
+
 private:
     RSRTRefreshCallback() = default;
     ~RSRTRefreshCallback() = default;
 
     void SetRefresh(std::function<void(void)> callback);
-    
+
     std::function<void(void)> callback_ = nullptr;
     friend class RSSurfaceNode;
 };

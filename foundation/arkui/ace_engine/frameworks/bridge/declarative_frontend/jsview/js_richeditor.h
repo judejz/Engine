@@ -81,6 +81,7 @@ public:
     static void SetEnableKeyboardOnFocus(const JSCallbackInfo& info);
     static JSRef<JSArray> CreateJsTextShadowObjectArray(const TextStyleResult& textStyleResult);
     static JSRef<JSArray> CreateJsTextShadowObjectArray(const std::vector<Shadow>& textShadows);
+
 private:
     static void CreateTextStyleObj(JSRef<JSObject>& textStyleObj, const NG::RichEditorAbstractSpanResult& spanResult);
     static void CreateImageStyleObj(JSRef<JSObject>& imageStyleObj, JSRef<JSObject>& spanResultObj,
@@ -89,12 +90,11 @@ private:
     static void ParseUserGesture(
         const JSCallbackInfo& args, UserGestureOptions& gestureOption, const std::string& spanType);
     static void ParseJsFont(const JSRef<JSObject>& fontObject, Font& font);
-    static void SetTextChangeSpanResult(JSRef<JSObject>& resultObj,
-        const NG::RichEditorAbstractSpanResult& spanResult);
-    static void SetImageChangeSpanResult(JSRef<JSObject>& resultObj,
-        const NG::RichEditorAbstractSpanResult& spanResult);
-    static void SetSymbolChangeSpanResult(JSRef<JSObject>& resultObj,
-        const NG::RichEditorAbstractSpanResult& spanResult);
+    static void SetTextChangeSpanResult(JSRef<JSObject>& resultObj, const NG::RichEditorAbstractSpanResult& spanResult);
+    static void SetImageChangeSpanResult(
+        JSRef<JSObject>& resultObj, const NG::RichEditorAbstractSpanResult& spanResult);
+    static void SetSymbolChangeSpanResult(
+        JSRef<JSObject>& resultObj, const NG::RichEditorAbstractSpanResult& spanResult);
     static void SetJSSpanResultObject(JSRef<JSObject>& resultObj, const ResultObject& resultObject);
     static void SetJSDeleteSpan(JSRef<JSObject>& spanResultObj, const NG::RichEditorAbstractSpanResult& it);
 };
@@ -113,8 +113,8 @@ public:
         const JSRef<JSObject>& styleObject, TextStyle& style, struct UpdateSpanStyle& updateSpanStyle);
     void ParseJsLineHeightLetterSpacingTextStyle(const JSRef<JSObject>& styleObject, TextStyle& style,
         struct UpdateSpanStyle& updateSpanStyle, bool isSupportPercent = true);
-    void ParseJsFontFeatureTextStyle(const JSRef<JSObject>& styleObject, TextStyle& style,
-        struct UpdateSpanStyle& updateSpanStyle);
+    void ParseJsFontFeatureTextStyle(
+        const JSRef<JSObject>& styleObject, TextStyle& style, struct UpdateSpanStyle& updateSpanStyle);
     void GetTypingStyle(const JSCallbackInfo& info);
     void CloseSelectionMenu();
     void IsEditing(const JSCallbackInfo& args);
@@ -147,8 +147,7 @@ protected:
     static JSRef<JSObject> CreateTypingStyleResult(const struct UpdateSpanStyle& typingStyle);
     void ParseTextDecoration(
         const JSRef<JSObject>& styleObject, TextStyle& style, struct UpdateSpanStyle& updateSpanStyle);
-    void ParseTextShadow(
-        const JSRef<JSObject>& styleObject, TextStyle& style, struct UpdateSpanStyle& updateSpanStyle);
+    void ParseTextShadow(const JSRef<JSObject>& styleObject, TextStyle& style, struct UpdateSpanStyle& updateSpanStyle);
     JSRef<JSObject> JSObjectCast(JSRef<JSVal> jsValue);
     void ParseJsSelectionOptions(const JSCallbackInfo& args, std::optional<SelectionOptions>& options);
     JSRef<JSObject> CreateJSPreviewTextInfo(const PreviewTextInfo& info);

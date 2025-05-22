@@ -27,8 +27,9 @@ class OHAudioManager {
 public:
     ~OHAudioManager() {};
 
-    static OHAudioManager *GetInstance();
+    static OHAudioManager* GetInstance();
     AudioScene GetAudioScene();
+
 private:
     OHAudioManager() {};
 };

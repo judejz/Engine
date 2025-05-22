@@ -123,19 +123,19 @@ const std::string HW_MNOTE_TAG_FACE_COUNT = "HwMnoteFaceCount";
 const std::string HW_MNOTE_TAG_FOCUS_MODE = "HwMnoteFocusMode";
 
 static const std::map<std::string, uint32_t> PROPERTY_INT = {
-    {"Top-left", 0},
-    {"Bottom-right", 180},
-    {"Right-top", 90},
-    {"Left-bottom", 270},
+    { "Top-left", 0 },
+    { "Bottom-right", 180 },
+    { "Right-top", 90 },
+    { "Left-bottom", 270 },
 };
 constexpr uint32_t JPEG_APP1_SIZE = 2;
 constexpr uint32_t ADDRESS_4 = 4;
 constexpr int OFFSET_8 = 8;
 } // namespace
 
-PluginServer &JpegDecoder::pluginServer_ = DelayedRefSingleton<PluginServer>::GetInstance();
+PluginServer& JpegDecoder::pluginServer_ = DelayedRefSingleton<PluginServer>::GetInstance();
 
-JpegSrcMgr::JpegSrcMgr(InputDataStream *stream) : inputStream(stream)
+JpegSrcMgr::JpegSrcMgr(InputDataStream* stream) : inputStream(stream)
 {
     init_source = InitSrcStream;
     fill_input_buffer = FillInputBuffer;
@@ -176,13 +176,13 @@ JpegDecoder::~JpegDecoder()
     }
 }
 
-void JpegDecoder::SetSource(InputDataStream &sourceStream)
+void JpegDecoder::SetSource(InputDataStream& sourceStream)
 {
     srcMgr_.inputStream = &sourceStream;
     state_ = JpegDecodingState::SOURCE_INITED;
 }
 
-uint32_t JpegDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t JpegDecoder::GetImageSize(uint32_t index, Size& size)
 {
     if (index >= JPEG_IMAGE_NUM) {
         IMAGE_LOGE("decode image index:[%{public}u] out of range:[%{public}u].", index, JPEG_IMAGE_NUM);
@@ -210,7 +210,7 @@ uint32_t JpegDecoder::GetImageSize(uint32_t index, Size &size)
     return Media::SUCCESS;
 }
 
-J_COLOR_SPACE JpegDecoder::GetDecodeFormat(PixelFormat format, PixelFormat &outputFormat)
+J_COLOR_SPACE JpegDecoder::GetDecodeFormat(PixelFormat format, PixelFormat& outputFormat)
 {
     outputFormat = format;
     J_COLOR_SPACE colorSpace = JCS_UNKNOWN;
@@ -253,7 +253,7 @@ J_COLOR_SPACE JpegDecoder::GetDecodeFormat(PixelFormat format, PixelFormat &outp
     return colorSpace;
 }
 
-static int CalculateInSampleSize(const jpeg_decompress_struct &dInfo, const PixelDecodeOptions &opts)
+static int CalculateInSampleSize(const jpeg_decompress_struct& dInfo, const PixelDecodeOptions& opts)
 {
     int inSampleSize = 1;
     // Input height and width of image
@@ -304,7 +304,7 @@ static void GetScaledFraction(const int& inSampleSize, jpeg_decompress_struct& d
     dInfo.scale_denom = denom;
 }
 
-uint32_t JpegDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t JpegDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     if (index >= JPEG_IMAGE_NUM) {
         IMAGE_LOGE("decode image index:[%{public}u] out of range:[%{public}u].", index, JPEG_IMAGE_NUM);
@@ -351,7 +351,7 @@ uint32_t JpegDecoder::GetRowBytes()
     return decodeInfo_.output_width * pixelBytes;
 }
 
-uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanitize("cfi")))
+uint32_t JpegDecoder::DoSwDecode(DecodeContext& context) __attribute__((no_sanitize("cfi")))
 {
     ImageTrace imageTrace("JpegDecoder::DoSwDecode");
     if (setjmp(jerr_.setjmp_buffer)) {
@@ -380,7 +380,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
                 return ERR_SHAMEM_DATA_ABNORMAL;
             }
             context.pixelsBuffer.buffer = ptr;
-            void *fdBuffer = new int32_t();
+            void* fdBuffer = new int32_t();
             if (fdBuffer == nullptr) {
                 IMAGE_LOGE("new fdBuffer fail");
                 ::munmap(ptr, byteCount);
@@ -388,7 +388,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
                 context.pixelsBuffer.buffer = nullptr;
                 return ERR_SHAMEM_DATA_ABNORMAL;
             }
-            *static_cast<int32_t *>(fdBuffer) = fd;
+            *static_cast<int32_t*>(fdBuffer) = fd;
             context.pixelsBuffer.context = fdBuffer;
             context.pixelsBuffer.bufferSize = byteCount;
             context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;
@@ -398,7 +398,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
             BufferRequestConfig requestConfig = {
                 .width = decodeInfo_.output_width,
                 .height = decodeInfo_.output_height,
-                .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+                .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
                 .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
                 .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
                 .timeout = 0,
@@ -423,10 +423,10 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
             context.allocatorType = AllocatorType::DMA_ALLOC;
             context.freeFunc = nullptr;
         } else {
-            void *outputBuffer = malloc(byteCount);
+            void* outputBuffer = malloc(byteCount);
             if (outputBuffer == nullptr) {
-                IMAGE_LOGE("alloc output buffer size:[%{public}llu] error.",
-                    static_cast<unsigned long long>(byteCount));
+                IMAGE_LOGE(
+                    "alloc output buffer size:[%{public}llu] error.", static_cast<unsigned long long>(byteCount));
                 return ERR_IMAGE_MALLOC_ABNORMAL;
             }
             context.pixelsBuffer.buffer = outputBuffer;
@@ -436,7 +436,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
             context.freeFunc = nullptr;
         }
 #else
-        void *outputBuffer = malloc(byteCount);
+        void* outputBuffer = malloc(byteCount);
         if (outputBuffer == nullptr) {
             IMAGE_LOGE("alloc output buffer size:[%{public}llu] error.", static_cast<unsigned long long>(byteCount));
             return ERR_IMAGE_MALLOC_ABNORMAL;
@@ -448,7 +448,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
         context.freeFunc = nullptr;
 #endif
     }
-    uint8_t *base = static_cast<uint8_t *>(context.pixelsBuffer.buffer);
+    uint8_t* base = static_cast<uint8_t*>(context.pixelsBuffer.buffer);
     if (base == nullptr) {
         IMAGE_LOGE("decode image buffer is null.");
         return ERR_IMAGE_INVALID_PARAMETER;
@@ -463,10 +463,10 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
     }
 
     srcMgr_.inputStream->Seek(streamPosition_);
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
 #if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     if (context.allocatorType == Media::AllocatorType::DMA_ALLOC) {
-        SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*> (context.pixelsBuffer.context);
+        SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(context.pixelsBuffer.context);
         rowStride = sbBuffer->GetStride();
     }
 #endif
@@ -493,7 +493,7 @@ uint32_t JpegDecoder::DoSwDecode(DecodeContext &context) __attribute__((no_sanit
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t JpegDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("JpegDecoder::Decode, index:%u", index);
     if (index >= JPEG_IMAGE_NUM) {
@@ -551,7 +551,7 @@ void JpegDecoder::Reset()
     srcMgr_.inputStream = nullptr;
 }
 
-uint32_t JpegDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &progContext)
+uint32_t JpegDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& progContext)
 {
     progContext.totalProcessProgress = 0;
     if (index >= JPEG_IMAGE_NUM) {
@@ -618,7 +618,7 @@ bool JpegDecoder::IsMarker(uint8_t rawMarkerPrefix, uint8_t rawMarkderCode, uint
     return false;
 }
 
-bool JpegDecoder::FindMarker(InputDataStream &stream, uint8_t marker)
+bool JpegDecoder::FindMarker(InputDataStream& stream, uint8_t marker)
 {
     uint8_t buffer[MARKER_SIZE] = { 0 };
     uint32_t readSize = 0;
@@ -707,7 +707,7 @@ uint32_t JpegDecoder::DecodeHeader()
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::StartDecompress(const PixelDecodeOptions &opts)
+uint32_t JpegDecoder::StartDecompress(const PixelDecodeOptions& opts)
 {
     if (setjmp(jerr_.setjmp_buffer)) {
         IMAGE_LOGE("set output image info failed.");
@@ -750,7 +750,7 @@ bool JpegDecoder::ParseExifData()
         IMAGE_LOGE("Get stream size failed");
         return false;
     }
-    unsigned char *buf = new unsigned char[fsize];
+    unsigned char* buf = new unsigned char[fsize];
     uint32_t readSize = 0;
     srcMgr_.inputStream->Read(fsize, buf, fsize, readSize);
     IMAGE_LOGD("parsing EXIF: fsize %{public}lu", fsize);
@@ -765,7 +765,7 @@ bool JpegDecoder::ParseExifData()
     return true;
 }
 
-uint32_t JpegDecoder::GetImagePropertyInt(uint32_t index, const std::string &key, int32_t &value)
+uint32_t JpegDecoder::GetImagePropertyInt(uint32_t index, const std::string& key, int32_t& value)
 {
     IMAGE_LOGD("[GetImagePropertyInt] enter jpeg plugin, key:%{public}s", key.c_str());
     if (IsSameTextStr(key, ACTUAL_IMAGE_ENCODED_FORMAT)) {
@@ -783,8 +783,7 @@ uint32_t JpegDecoder::GetImagePropertyInt(uint32_t index, const std::string &key
         if (PROPERTY_INT.find(exifInfo_.orientation_) != PROPERTY_INT.end()) {
             value = PROPERTY_INT.at(exifInfo_.orientation_);
         } else {
-            IMAGE_LOGE("[GetImagePropertyInt] The exifinfo:%{public}s is not found",
-                exifInfo_.orientation_.c_str());
+            IMAGE_LOGE("[GetImagePropertyInt] The exifinfo:%{public}s is not found", exifInfo_.orientation_.c_str());
             return Media::ERR_MEDIA_VALUE_INVALID;
         }
     } else {
@@ -794,7 +793,7 @@ uint32_t JpegDecoder::GetImagePropertyInt(uint32_t index, const std::string &key
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::GetImagePropertyString(uint32_t index, const std::string &key, std::string &value)
+uint32_t JpegDecoder::GetImagePropertyString(uint32_t index, const std::string& key, std::string& value)
 {
     IMAGE_LOGD("[GetImagePropertyString] enter jpeg plugin, key:%{public}s", key.c_str());
     if (IsSameTextStr(key, ACTUAL_IMAGE_ENCODED_FORMAT)) {
@@ -838,7 +837,7 @@ uint32_t JpegDecoder::GetImagePropertyString(uint32_t index, const std::string &
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::GetImagePropertyString(const std::string &key, std::string &value)
+uint32_t JpegDecoder::GetImagePropertyString(const std::string& key, std::string& value)
 {
     if (IsSameTextStr(key, EXPOSURE_TIME)) {
         value = exifInfo_.exposureTime_;
@@ -891,7 +890,7 @@ uint32_t JpegDecoder::GetImagePropertyString(const std::string &key, std::string
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::GetImagePropertyStringEx(const std::string &key, std::string &value)
+uint32_t JpegDecoder::GetImagePropertyStringEx(const std::string& key, std::string& value)
 {
     if (IsSameTextStr(key, USER_COMMENT)) {
         value = exifInfo_.userComment_;
@@ -913,7 +912,7 @@ uint32_t JpegDecoder::GetImagePropertyStringEx(const std::string &key, std::stri
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::GetMakerImagePropertyString(const std::string &key, std::string &value)
+uint32_t JpegDecoder::GetMakerImagePropertyString(const std::string& key, std::string& value)
 {
     if (exifInfo_.makerInfoTagValueMap.find(key) != exifInfo_.makerInfoTagValueMap.end()) {
         value = exifInfo_.makerInfoTagValueMap[key];
@@ -922,7 +921,7 @@ uint32_t JpegDecoder::GetMakerImagePropertyString(const std::string &key, std::s
     return Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
 }
 
-void InitOriginalTimes(std::string &dataTime)
+void InitOriginalTimes(std::string& dataTime)
 {
     for (size_t i = 0; i < dataTime.size() && i < TIMES_LEN; i++) {
         if ((dataTime[i] < '0' || dataTime[i] > '9') && dataTime[i] != ' ') {
@@ -935,7 +934,7 @@ void InitOriginalTimes(std::string &dataTime)
     }
 }
 
-std::string SetOriginalTimes(std::string &dataTime)
+std::string SetOriginalTimes(std::string& dataTime)
 {
     InitOriginalTimes(dataTime);
     std::string data = "";
@@ -969,7 +968,7 @@ std::string SetOriginalTimes(std::string &dataTime)
     return data + time;
 }
 
-void JpegDecoder::FormatTimeStamp(std::string &value, std::string &src)
+void JpegDecoder::FormatTimeStamp(std::string& value, std::string& src)
 {
     value = "";
     if (!IsSameTextStr(src, "")) {
@@ -977,7 +976,7 @@ void JpegDecoder::FormatTimeStamp(std::string &value, std::string &src)
     }
 }
 
-ExifTag JpegDecoder::getExifTagFromKey(const std::string &key)
+ExifTag JpegDecoder::getExifTagFromKey(const std::string& key)
 {
     if (IsSameTextStr(key, BITS_PER_SAMPLE)) {
         return EXIF_TAG_BITS_PER_SAMPLE;
@@ -1012,8 +1011,8 @@ ExifTag JpegDecoder::getExifTagFromKey(const std::string &key)
     }
 }
 
-uint32_t JpegDecoder::ModifyImageProperty(uint32_t index, const std::string &key,
-    const std::string &value, const std::string &path)
+uint32_t JpegDecoder::ModifyImageProperty(
+    uint32_t index, const std::string& key, const std::string& value, const std::string& path)
 {
     IMAGE_LOGD("[ModifyImageProperty] with key:%{public}s", key.c_str());
     ExifTag tag = getExifTagFromKey(key);
@@ -1028,11 +1027,11 @@ uint32_t JpegDecoder::ModifyImageProperty(uint32_t index, const std::string &key
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::ModifyImageProperty(uint32_t index, const std::string &key,
-    const std::string &value, const int fd)
+uint32_t JpegDecoder::ModifyImageProperty(
+    uint32_t index, const std::string& key, const std::string& value, const int fd)
 {
-    IMAGE_LOGD("[ModifyImageProperty] with fd:%{public}d, key:%{public}s, value:%{public}s",
-        fd, key.c_str(), value.c_str());
+    IMAGE_LOGD(
+        "[ModifyImageProperty] with fd:%{public}d, key:%{public}s, value:%{public}s", fd, key.c_str(), value.c_str());
     ExifTag tag = getExifTagFromKey(key);
     if (tag == EXIF_TAG_PRINT_IMAGE_MATCHING) {
         return Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
@@ -1045,11 +1044,10 @@ uint32_t JpegDecoder::ModifyImageProperty(uint32_t index, const std::string &key
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::ModifyImageProperty(uint32_t index, const std::string &key,
-    const std::string &value, uint8_t *data, uint32_t size)
+uint32_t JpegDecoder::ModifyImageProperty(
+    uint32_t index, const std::string& key, const std::string& value, uint8_t* data, uint32_t size)
 {
-    IMAGE_LOGD("[ModifyImageProperty] with key:%{public}s, value:%{public}s",
-        key.c_str(), value.c_str());
+    IMAGE_LOGD("[ModifyImageProperty] with key:%{public}s, value:%{public}s", key.c_str(), value.c_str());
     ExifTag tag = getExifTagFromKey(key);
     if (tag == EXIF_TAG_PRINT_IMAGE_MATCHING) {
         return Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
@@ -1062,7 +1060,7 @@ uint32_t JpegDecoder::ModifyImageProperty(uint32_t index, const std::string &key
     return Media::SUCCESS;
 }
 
-uint32_t JpegDecoder::GetFilterArea(const int &privacyType, std::vector<std::pair<uint32_t, uint32_t>> &ranges)
+uint32_t JpegDecoder::GetFilterArea(const int& privacyType, std::vector<std::pair<uint32_t, uint32_t>>& ranges)
 {
     IMAGE_LOGD("[GetFilterArea] with privacyType:%{public}d ", privacyType);
     if (srcMgr_.inputStream == nullptr) {
@@ -1072,7 +1070,7 @@ uint32_t JpegDecoder::GetFilterArea(const int &privacyType, std::vector<std::pai
     uint32_t curPos = srcMgr_.inputStream->Tell();
     srcMgr_.inputStream->Seek(ADDRESS_4);
     // app1SizeBuf is used to get value of EXIF data size
-    uint8_t *app1SizeBuf = new uint8_t[JPEG_APP1_SIZE];
+    uint8_t* app1SizeBuf = new uint8_t[JPEG_APP1_SIZE];
     uint32_t readSize = 0;
     if (!srcMgr_.inputStream->Read(JPEG_APP1_SIZE, app1SizeBuf, JPEG_APP1_SIZE, readSize)) {
         IMAGE_LOGE("[GetFilterArea] get app1 size failed.");
@@ -1090,7 +1088,7 @@ uint32_t JpegDecoder::GetFilterArea(const int &privacyType, std::vector<std::pai
     srcMgr_.inputStream->Seek(0);
     uint32_t bufSize = app1Size + ADDRESS_4;
     // buf is from image file head to exif data end
-    uint8_t *buf = new uint8_t[bufSize];
+    uint8_t* buf = new uint8_t[bufSize];
     srcMgr_.inputStream->Read(bufSize, buf, bufSize, readSize);
     uint32_t ret = exifInfo_.GetFilterArea(buf, bufSize, privacyType, ranges);
     delete[] buf;

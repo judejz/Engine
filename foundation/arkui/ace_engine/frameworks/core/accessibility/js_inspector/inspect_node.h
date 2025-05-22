@@ -35,6 +35,7 @@ public:
     void SetAllStyle(std::unique_ptr<JsonValue>& jsonNode, const char* stylesTag);
     void InitCommonStyles();
     virtual void PackAttrAndStyle();
+
 protected:
     NodeId nodeId_ = -1;
     std::string tag_;

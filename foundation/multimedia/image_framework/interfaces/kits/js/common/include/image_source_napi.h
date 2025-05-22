@@ -51,7 +51,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     // readonly property
     static napi_value GetSupportedFormats(napi_env env, napi_callback_info info);
@@ -60,7 +60,7 @@ private:
     static napi_value CreateImageSource(napi_env env, napi_callback_info info);
     static napi_value CreateIncrementalSource(napi_env env, napi_callback_info info);
 
-    static napi_value CreateImageSourceComplete(napi_env env, napi_status status, void *data);
+    static napi_value CreateImageSourceComplete(napi_env env, napi_status status, void* data);
     // methods
     static napi_value GetImageInfo(napi_env env, napi_callback_info info);
     static napi_value GetImageInfoSync(napi_env env, napi_callback_info info);

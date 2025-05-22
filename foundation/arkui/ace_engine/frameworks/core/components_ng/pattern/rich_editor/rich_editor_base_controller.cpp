@@ -45,8 +45,8 @@ bool RichEditorBaseController::SetCaretOffset(int32_t caretPosition)
     return richEditorPattern->SetCaretOffset(caretPosition);
 }
 
-void RichEditorBaseController::SetTypingStyle(std::optional<struct UpdateSpanStyle> typingStyle,
-    std::optional<TextStyle> textStyle)
+void RichEditorBaseController::SetTypingStyle(
+    std::optional<struct UpdateSpanStyle> typingStyle, std::optional<TextStyle> textStyle)
 {
     auto richEditorPattern = AceType::DynamicCast<RichEditorPattern>(pattern_.Upgrade());
     CHECK_NULL_VOID(richEditorPattern);

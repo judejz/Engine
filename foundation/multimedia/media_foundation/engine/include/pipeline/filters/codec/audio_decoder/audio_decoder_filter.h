@@ -35,13 +35,10 @@ public:
     void FlushEnd() override;
 
     bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+    bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     void OnInputBufferDone(const std::shared_ptr<Plugin::Buffer>& input) override;
 
@@ -52,10 +49,9 @@ private:
 
     std::vector<Capability::Key> GetRequiredOutCapKeys() override;
 
-    void UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta,
-                      std::shared_ptr<Plugin::Meta>& meta) override;
+    void UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta, std::shared_ptr<Plugin::Meta>& meta) override;
 };
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_FILTER_AUDIO_DECODER_H

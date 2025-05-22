@@ -35,7 +35,7 @@ const std::string STATE_CANCELLED = "cancelled";
 const std::string STATE_COMPLETED = "completed";
 const std::string STATE_RELEASED = "released";
 const std::string STATE_ERROR = "error";
-}
+} // namespace AVTransCoderState
 
 namespace AVTransCoderOpt {
 const std::string PREPARE = "Prepare";
@@ -45,7 +45,7 @@ const std::string RESUME = "Resume";
 const std::string CANCEL = "Cancel";
 const std::string RELEASE = "Release";
 const std::string SET_AV_TRANSCODER_CONFIG = "SetAVTransCoderConfig";
-}
+} // namespace AVTransCoderOpt
 
 constexpr int32_t AVTRANSCODER_DEFAULT_AUDIO_BIT_RATE = 48000;
 constexpr int32_t AVTRANSCODER_DEFAULT_VIDEO_BIT_RATE = -1;
@@ -53,40 +53,16 @@ constexpr int32_t AVTRANSCODER_DEFAULT_FRAME_HEIGHT = -1;
 constexpr int32_t AVTRANSCODER_DEFAULT_FRAME_WIDTH = -1;
 
 const std::map<std::string, std::vector<std::string>> STATE_LIST = {
-    {AVTransCoderState::STATE_IDLE, {
-        AVTransCoderOpt::PREPARE,
-        AVTransCoderOpt::RELEASE
-    }},
-    {AVTransCoderState::STATE_PREPARED, {
-        AVTransCoderOpt::START,
-        AVTransCoderOpt::RELEASE
-    }},
-    {AVTransCoderState::STATE_STARTED, {
-        AVTransCoderOpt::START,
-        AVTransCoderOpt::PAUSE,
-        AVTransCoderOpt::RESUME,
-        AVTransCoderOpt::CANCEL,
-        AVTransCoderOpt::RELEASE
-    }},
-    {AVTransCoderState::STATE_PAUSED, {
-        AVTransCoderOpt::START,
-        AVTransCoderOpt::PAUSE,
-        AVTransCoderOpt::RESUME,
-        AVTransCoderOpt::CANCEL,
-        AVTransCoderOpt::RELEASE
-    }},
-    {AVTransCoderState::STATE_CANCELLED, {
-        AVTransCoderOpt::RELEASE
-    }},
-    {AVTransCoderState::STATE_COMPLETED, {
-        AVTransCoderOpt::RELEASE
-    }},
-    {AVTransCoderState::STATE_RELEASED, {
-        AVTransCoderOpt::RELEASE
-    }},
-    {AVTransCoderState::STATE_ERROR, {
-        AVTransCoderOpt::RELEASE
-    }},
+    { AVTransCoderState::STATE_IDLE, { AVTransCoderOpt::PREPARE, AVTransCoderOpt::RELEASE } },
+    { AVTransCoderState::STATE_PREPARED, { AVTransCoderOpt::START, AVTransCoderOpt::RELEASE } },
+    { AVTransCoderState::STATE_STARTED, { AVTransCoderOpt::START, AVTransCoderOpt::PAUSE, AVTransCoderOpt::RESUME,
+                                            AVTransCoderOpt::CANCEL, AVTransCoderOpt::RELEASE } },
+    { AVTransCoderState::STATE_PAUSED, { AVTransCoderOpt::START, AVTransCoderOpt::PAUSE, AVTransCoderOpt::RESUME,
+                                           AVTransCoderOpt::CANCEL, AVTransCoderOpt::RELEASE } },
+    { AVTransCoderState::STATE_CANCELLED, { AVTransCoderOpt::RELEASE } },
+    { AVTransCoderState::STATE_COMPLETED, { AVTransCoderOpt::RELEASE } },
+    { AVTransCoderState::STATE_RELEASED, { AVTransCoderOpt::RELEASE } },
+    { AVTransCoderState::STATE_ERROR, { AVTransCoderOpt::RELEASE } },
 };
 
 /**
@@ -98,7 +74,7 @@ namespace AVTransCoderEvent {
 const std::string EVENT_COMPLETE = "complete";
 const std::string EVENT_ERROR = "error";
 const std::string EVENT_PROGRESS_UPDATE = "progressUpdate";
-}
+} // namespace AVTransCoderEvent
 
 struct AVTransCoderAsyncContext;
 
@@ -122,7 +98,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     /**
      * createAVTransCoder(): Promise<VideoPlayer>
      */
@@ -175,15 +151,15 @@ private:
     static napi_value JsSetDstFd(napi_env env, napi_callback_info info);
     static napi_value JsGetDstFd(napi_env env, napi_callback_info info);
 
-    static AVTransCoderNapi* GetJsInstanceAndArgs(napi_env env, napi_callback_info info,
-        size_t &argCount, napi_value *args);
-    static napi_value ExecuteByPromise(napi_env env, napi_callback_info info, const std::string &opt);
-    static std::shared_ptr<TaskHandler<RetInfo>> GetPrepareTask(std::unique_ptr<AVTransCoderAsyncContext> &asyncCtx);
-    static std::shared_ptr<TaskHandler<RetInfo>> GetPromiseTask(AVTransCoderNapi *avnapi, const std::string &opt);
+    static AVTransCoderNapi* GetJsInstanceAndArgs(
+        napi_env env, napi_callback_info info, size_t& argCount, napi_value* args);
+    static napi_value ExecuteByPromise(napi_env env, napi_callback_info info, const std::string& opt);
+    static std::shared_ptr<TaskHandler<RetInfo>> GetPrepareTask(std::unique_ptr<AVTransCoderAsyncContext>& asyncCtx);
+    static std::shared_ptr<TaskHandler<RetInfo>> GetPromiseTask(AVTransCoderNapi* avnapi, const std::string& opt);
 
-    static int32_t GetAudioCodecFormat(const std::string &mime, AudioCodecFormat &codecFormat);
-    static int32_t GetVideoCodecFormat(const std::string &mime, VideoCodecFormat &codecFormat);
-    static int32_t GetOutputFormat(const std::string &extension, OutputFormatType &type);
+    static int32_t GetAudioCodecFormat(const std::string& mime, AudioCodecFormat& codecFormat);
+    static int32_t GetVideoCodecFormat(const std::string& mime, VideoCodecFormat& codecFormat);
+    static int32_t GetOutputFormat(const std::string& extension, OutputFormatType& type);
 
     AVTransCoderNapi();
     ~AVTransCoderNapi();
@@ -197,19 +173,19 @@ private:
     RetInfo SetInputFile(int32_t fd, int64_t offset, int64_t size);
     RetInfo SetOutputFile(int32_t fd);
 
-    int32_t CheckStateMachine(const std::string &opt);
-    int32_t CheckRepeatOperation(const std::string &opt);
+    int32_t CheckStateMachine(const std::string& opt);
+    int32_t CheckRepeatOperation(const std::string& opt);
 
-    void ErrorCallback(int32_t errCode, const std::string &operate, const std::string &add = "");
-    void StateCallback(const std::string &state);
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &callbackName);
+    void ErrorCallback(int32_t errCode, const std::string& operate, const std::string& add = "");
+    void StateCallback(const std::string& state);
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
+    void CancelCallbackReference(const std::string& callbackName);
     void CancelCallback();
 
     RetInfo Configure(std::shared_ptr<AVTransCoderConfig> config);
-    int32_t GetAudioConfig(std::unique_ptr<AVTransCoderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetVideoConfig(std::unique_ptr<AVTransCoderAsyncContext> &asyncCtx, napi_env env, napi_value args);
-    int32_t GetConfig(std::unique_ptr<AVTransCoderAsyncContext> &asyncCtx, napi_env env, napi_value args);
+    int32_t GetAudioConfig(std::unique_ptr<AVTransCoderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetVideoConfig(std::unique_ptr<AVTransCoderAsyncContext>& asyncCtx, napi_env env, napi_value args);
+    int32_t GetConfig(std::unique_ptr<AVTransCoderAsyncContext>& asyncCtx, napi_env env, napi_value args);
 
     static thread_local napi_ref constructor_;
     napi_env env_ = nullptr;
@@ -229,10 +205,10 @@ struct AVTransCoderAsyncContext : public MediaAsyncContext {
     explicit AVTransCoderAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~AVTransCoderAsyncContext() = default;
 
-    void AVTransCoderSignError(int32_t errCode, const std::string &operate,
-        const std::string &param, const std::string &add = "");
+    void AVTransCoderSignError(
+        int32_t errCode, const std::string& operate, const std::string& param, const std::string& add = "");
 
-    AVTransCoderNapi *napi = nullptr;
+    AVTransCoderNapi* napi = nullptr;
     std::shared_ptr<AVTransCoderConfig> config_ = nullptr;
     std::string opt_ = "";
     std::shared_ptr<TaskHandler<RetInfo>> task_ = nullptr;
@@ -240,10 +216,7 @@ struct AVTransCoderAsyncContext : public MediaAsyncContext {
 
 class MediaJsAVTransCoderConfig : public MediaJsResult {
 public:
-    explicit MediaJsAVTransCoderConfig(std::shared_ptr<AVTransCoderConfig> value)
-        : value_(value)
-    {
-    }
+    explicit MediaJsAVTransCoderConfig(std::shared_ptr<AVTransCoderConfig> value) : value_(value) {}
     ~MediaJsAVTransCoderConfig() = default;
 
 private:

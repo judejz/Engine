@@ -36,10 +36,10 @@ private:
 
 class TimerMap {
 public:
-    Timer& RecieveTimer(const char *const type);
+    Timer& RecieveTimer(const char* const type);
 
 private:
-    std::map<const char *const, Timer> timerMap_;
+    std::map<const char* const, Timer> timerMap_;
 };
 
 class TimeUtils {

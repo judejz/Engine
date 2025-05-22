@@ -133,14 +133,13 @@ OH_AVErrCode AVMuxerDemo::NativeStart(OH_AVMuxer* muxer)
     return OH_AVMuxer_Start(muxer);
 }
 
-OH_AVErrCode AVMuxerDemo::NativeWriteSampleBuffer(OH_AVMuxer* muxer, uint32_t trackIndex,
-    OH_AVMemory* sampleBuffer, OH_AVCodecBufferAttr info)
+OH_AVErrCode AVMuxerDemo::NativeWriteSampleBuffer(
+    OH_AVMuxer* muxer, uint32_t trackIndex, OH_AVMemory* sampleBuffer, OH_AVCodecBufferAttr info)
 {
     return OH_AVMuxer_WriteSample(muxer, trackIndex, sampleBuffer, info);
 }
 
-OH_AVErrCode AVMuxerDemo::NativeWriteSampleBuffer(OH_AVMuxer* muxer, uint32_t trackIndex,
-    OH_AVBuffer* sampleBuffer)
+OH_AVErrCode AVMuxerDemo::NativeWriteSampleBuffer(OH_AVMuxer* muxer, uint32_t trackIndex, OH_AVBuffer* sampleBuffer)
 {
     return OH_AVMuxer_WriteSampleBuffer(muxer, trackIndex, sampleBuffer);
 }

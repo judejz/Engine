@@ -61,7 +61,7 @@ FFiDatePickerResult DatePickerChangeEventToFfi(const DatePickerChangeEvent& even
 
     return result;
 }
-}
+} // namespace
 
 extern "C" {
 void ConvertToNoramlDate(PickerDate& date)
@@ -86,7 +86,7 @@ void FfiOHOSAceFrameworkDatePickerCreate(FfiTime startDate, FfiTime endDate, Ffi
     ConvertToNoramlDate(parseStartDate);
     ConvertToNoramlDate(parseEndDate);
     ConvertToNoramlDate(parseSelectedDate);
-    
+
     auto startDays = parseStartDate.ToDays();
     auto endDays = parseEndDate.ToDays();
     auto selectedDays = parseSelectedDate.ToDays();
@@ -120,8 +120,7 @@ void FfiOHOSAceFrameworkDatePickerUseMilitaryTime(bool isUseMilitaryTime)
     DatePickerModel::GetInstance()->SetHour24(isUseMilitaryTime);
 }
 
-void FfiOHOSAceFrameworkDatePickerSetOnChange(
-    void (*callback)(int32_t year, int32_t month, int32_t day))
+void FfiOHOSAceFrameworkDatePickerSetOnChange(void (*callback)(int32_t year, int32_t month, int32_t day))
 {
     auto onChange = [lambda = CJLambda::Create(callback)](const BaseEventInfo* index) -> void {
         auto* eventInfo = TypeInfoHelper::DynamicCast<DatePickerChangeEvent>(index);
@@ -137,8 +136,7 @@ void FfiOHOSAceFrameworkDatePickerSetOnChange(
     DatePickerModel::GetInstance()->SetOnChange(std::move(onChange));
 }
 
-void FfiOHOSAceFrameworkDatePickerSetOnDateChange(
-    void (*callback)(int32_t year, int32_t month, int32_t day))
+void FfiOHOSAceFrameworkDatePickerSetOnDateChange(void (*callback)(int32_t year, int32_t month, int32_t day))
 {
     auto onDateChange = [lambda = CJLambda::Create(callback)](const BaseEventInfo* index) -> void {
         auto* eventInfo = TypeInfoHelper::DynamicCast<DatePickerChangeEvent>(index);
@@ -183,8 +181,8 @@ void FfiOHOSAceFrameworkDatePickerSetBackgroundColor(uint32_t color)
     DatePickerModel::GetInstance()->SetBackgroundColor(Color(color));
 }
 
-void FfiOHOSAceFrameworkDatePickerSetDisappearTextStyle(uint32_t color, double size, int32_t unit,
-    const char* weight, const char* family, uint32_t style)
+void FfiOHOSAceFrameworkDatePickerSetDisappearTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
     auto theme = GetTheme<PickerTheme>();
     CHECK_NULL_VOID(theme);
@@ -204,8 +202,8 @@ void FfiOHOSAceFrameworkDatePickerSetDisappearTextStyle(uint32_t color, double s
     DatePickerModel::GetInstance()->SetDisappearTextStyle(theme, textStyle);
 }
 
-void FfiOHOSAceFrameworkDatePickerSetTextStyle(uint32_t color, double size, int32_t unit,
-    const char* weight, const char* family, uint32_t style)
+void FfiOHOSAceFrameworkDatePickerSetTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
     auto theme = GetTheme<PickerTheme>();
     CHECK_NULL_VOID(theme);
@@ -225,8 +223,8 @@ void FfiOHOSAceFrameworkDatePickerSetTextStyle(uint32_t color, double size, int3
     DatePickerModel::GetInstance()->SetNormalTextStyle(theme, textStyle);
 }
 
-void FfiOHOSAceFrameworkDatePickerSetSelectedTextStyle(uint32_t color, double size, int32_t unit,
-    const char* weight, const char* family, uint32_t style)
+void FfiOHOSAceFrameworkDatePickerSetSelectedTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
 {
     auto theme = GetTheme<PickerTheme>();
     CHECK_NULL_VOID(theme);

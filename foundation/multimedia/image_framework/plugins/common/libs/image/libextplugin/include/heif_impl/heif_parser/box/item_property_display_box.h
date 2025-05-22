@@ -40,37 +40,50 @@ typedef struct {
     uint16_t maxPicAverageLightLevel;
 } ContentLightLevelInfo;
 
-
 class HeifMdcvBox : public HeifBox {
 public:
     HeifMdcvBox() : HeifBox(BOX_TYPE_MDCV) {}
 
-    DisplayColourVolume GetColourVolume() const { return colourVolume_; };
+    DisplayColourVolume GetColourVolume() const
+    {
+        return colourVolume_;
+    };
 
-    void SetColourVolume(DisplayColourVolume colourVolume) { colourVolume_ = colourVolume; };
+    void SetColourVolume(DisplayColourVolume colourVolume)
+    {
+        colourVolume_ = colourVolume;
+    };
+
 protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+    heif_error ParseContent(HeifStreamReader& reader) override;
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+    heif_error Write(HeifStreamWriter& writer) const override;
 
 private:
-    DisplayColourVolume colourVolume_{};
+    DisplayColourVolume colourVolume_ {};
 };
 
 class HeifClliBox : public HeifBox {
 public:
     HeifClliBox() : HeifBox(BOX_TYPE_CLLI) {}
 
-    ContentLightLevelInfo GetLightLevel() const { return lightLevel_; };
-    void SetLightLevel(ContentLightLevelInfo lightLevel) { lightLevel_ = lightLevel; };
-protected:
-    heif_error ParseContent(HeifStreamReader &reader) override;
+    ContentLightLevelInfo GetLightLevel() const
+    {
+        return lightLevel_;
+    };
+    void SetLightLevel(ContentLightLevelInfo lightLevel)
+    {
+        lightLevel_ = lightLevel;
+    };
 
-    heif_error Write(HeifStreamWriter &writer) const override;
+protected:
+    heif_error ParseContent(HeifStreamReader& reader) override;
+
+    heif_error Write(HeifStreamWriter& writer) const override;
 
 private:
     ContentLightLevelInfo lightLevel_;
 };
-}
-}
-#endif //PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_ITEM_PROPERTY_DISPLAY_BOX_H
+} // namespace ImagePlugin
+} // namespace OHOS
+#endif // PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_ITEM_PROPERTY_DISPLAY_BOX_H

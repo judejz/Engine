@@ -25,7 +25,7 @@ namespace NetManagerStandard {
 static constexpr int64_t DATA_USAGE_UNKNOWN = -1;
 static constexpr int64_t DATA_USAGE_UNLIMITED = LONG_MAX;
 static constexpr int64_t REMIND_NEVER = -1;
-constexpr const char *QUOTA_POLICY_NO_PERIOD = "--";
+constexpr const char* QUOTA_POLICY_NO_PERIOD = "--";
 
 enum NetPolicyResultCode {
     POLICY_ERR_INVALID_UID = 2104002,
@@ -68,7 +68,7 @@ enum NetBackgroundPolicy {
     /* Only apps in allowedlist can use metered networks on background. */
     NET_BACKGROUND_POLICY_TRUSTLIST = 3,
 };
- 
+
 enum PolicyTransCondition {
     POLICY_TRANS_CONDITION_UID_POLICY_NONE = 1 << 0,
     POLICY_TRANS_CONDITION_ALLOW_METERED_BACKGROUND = 1 << 1,

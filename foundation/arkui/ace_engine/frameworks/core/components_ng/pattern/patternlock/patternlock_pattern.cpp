@@ -124,7 +124,7 @@ void PatternLockPattern::HandleAccessibilityHoverEvent(bool isHover, Accessibili
 {
     auto accessibilityHoverAction = info.GetActionType();
     if (isHover && (accessibilityHoverAction == AccessibilityHoverAction::HOVER_ENTER ||
-                     accessibilityHoverAction == AccessibilityHoverAction::HOVER_MOVE)) {
+                       accessibilityHoverAction == AccessibilityHoverAction::HOVER_MOVE)) {
         for (const auto& accessibilityProperty : accessibilityPropertyVec_) {
             accessibilityProperty->SetAccessibilityLevel(AccessibilityProperty::Level::YES_STR);
         }
@@ -194,7 +194,6 @@ RefPtr<FrameNode> PatternLockPattern::AddTextNodeIntoVirtual(int32_t x, int32_t 
     return textNode;
 }
 
-
 void PatternLockPattern::HandleTextOnAccessibilityFocusCallback(int32_t x, int32_t y)
 {
     if (!CheckChoosePoint(x, y)) {
@@ -207,7 +206,6 @@ void PatternLockPattern::HandleTextOnAccessibilityFocusCallback(int32_t x, int32
         host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
     }
 }
-
 
 void PatternLockPattern::ModifyAccessibilityVirtualNode()
 {
@@ -306,7 +304,6 @@ bool PatternLockPattern::GetHandleCircleRadius(float& handleCircleRadius)
             static_cast<float>(hotSpotCircleRadius.ConvertToPx()) / RADIUS_TO_DIAMETER, sideLength / RADIUS_COUNT));
     return true;
 }
-
 
 bool PatternLockPattern::CheckInHotSpot(const OffsetF& offset, int32_t x, int32_t y)
 {

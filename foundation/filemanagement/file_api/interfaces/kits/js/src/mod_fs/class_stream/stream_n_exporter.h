@@ -46,7 +46,7 @@ public:
     static napi_value Seek(napi_env env, napi_callback_info cbInfo);
     static napi_value Flush(napi_env env, napi_callback_info cbInfo);
 
-    static std::shared_ptr<FILE> GetFilePtr(StreamEntity *streamEntity);
+    static std::shared_ptr<FILE> GetFilePtr(StreamEntity* streamEntity);
 
     StreamNExporter(napi_env env, napi_value exports);
     ~StreamNExporter() override;
@@ -66,7 +66,7 @@ struct AsyncWriteArg {
     size_t actLen = 0;
 
     explicit AsyncWriteArg(NVal refWriteArrayBuf) : refWriteArrayBuf(refWriteArrayBuf) {}
-    explicit AsyncWriteArg(std::unique_ptr<char[]> &&guardWriteStr) : guardWriteStr(std::move(guardWriteStr)) {}
+    explicit AsyncWriteArg(std::unique_ptr<char[]>&& guardWriteStr) : guardWriteStr(std::move(guardWriteStr)) {}
     ~AsyncWriteArg() = default;
 };
 

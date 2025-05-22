@@ -27,17 +27,17 @@ using namespace OHOS;
 namespace OHOS {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
-    constexpr const char *VENDOR_LIB_PATH = "/vendor/lib64/chipsetsdk/";
-    constexpr const char *SYSTEM_LIB_PATH = "/system/lib64/";
+constexpr const char* VENDOR_LIB_PATH = "/vendor/lib64/chipsetsdk/";
+constexpr const char* SYSTEM_LIB_PATH = "/system/lib64/";
 #else
-    constexpr const char *VENDOR_LIB_PATH = "/vendor/lib/chipsetsdk/";
-    constexpr const char *SYSTEM_LIB_PATH = "/system/lib/";
+constexpr const char* VENDOR_LIB_PATH = "/vendor/lib/chipsetsdk/";
+constexpr const char* SYSTEM_LIB_PATH = "/system/lib/";
 #endif
-constexpr const char *LIB_EGL_NAME = "libEGL_impl.so";
-constexpr const char *LIB_GLESV1_NAME = "libGLESv1_impl.so";
-constexpr const char *LIB_GLESV2_NAME = "libGLESv2_impl.so";
-constexpr const char *LIB_GLESV3_NAME = "libGLESv3_impl.so";
-}
+constexpr const char* LIB_EGL_NAME = "libEGL_impl.so";
+constexpr const char* LIB_GLESV1_NAME = "libGLESv1_impl.so";
+constexpr const char* LIB_GLESV2_NAME = "libGLESv2_impl.so";
+constexpr const char* LIB_GLESV3_NAME = "libGLESv3_impl.so";
+} // namespace
 
 EglWrapperLoader& EglWrapperLoader::GetInstance()
 {
@@ -50,14 +50,13 @@ EglWrapperLoader::~EglWrapperLoader()
     WLOGD("");
 }
 
-using GetProcAddressType = FunctionPointerType (*)(const char *);
+using GetProcAddressType = FunctionPointerType (*)(const char*);
 bool EglWrapperLoader::LoadEgl(const char* libName, EglHookTable* table)
 {
     WLOGD("");
     std::string path = std::string(VENDOR_LIB_PATH) + std::string(libName);
     std::string realPath = "";
-    if (!PathToRealPath(path, realPath) ||
-        strncmp(realPath.c_str(), VENDOR_LIB_PATH, strlen(VENDOR_LIB_PATH)) != 0) {
+    if (!PathToRealPath(path, realPath) || strncmp(realPath.c_str(), VENDOR_LIB_PATH, strlen(VENDOR_LIB_PATH)) != 0) {
         WLOGD("Vendor path is invalid or not within vendor directory: %{private}s", path.c_str());
         dlEglHandle_ = nullptr;
     } else {
@@ -77,17 +76,16 @@ bool EglWrapperLoader::LoadEgl(const char* libName, EglHookTable* table)
         }
     }
 
-    GetProcAddressType getProcAddr =
-        (GetProcAddressType)dlsym(dlEglHandle_, "eglGetProcAddress");
+    GetProcAddressType getProcAddr = (GetProcAddressType)dlsym(dlEglHandle_, "eglGetProcAddress");
     if (getProcAddr == nullptr) {
         WLOGE("can't find eglGetProcAddress() in EGL driver library.");
         return false;
     }
 
-    FunctionPointerType *current = (FunctionPointerType *)table;
-    char const * const *api = gEglApiNames;
+    FunctionPointerType* current = (FunctionPointerType*)table;
+    char const* const* api = gEglApiNames;
     while (*api) {
-        char const *name = *api;
+        char const* name = *api;
         FunctionPointerType func = (FunctionPointerType)dlsym(dlEglHandle_, name);
         if (func == nullptr) {
             WLOGD("try to getProcAddr %{public}s.", name);
@@ -104,14 +102,13 @@ bool EglWrapperLoader::LoadEgl(const char* libName, EglHookTable* table)
     return true;
 }
 
-void *EglWrapperLoader::LoadGl(const char *libName, char const * const *glName, FunctionPointerType *entry)
+void* EglWrapperLoader::LoadGl(const char* libName, char const* const* glName, FunctionPointerType* entry)
 {
     WLOGD("");
     std::string path = std::string(VENDOR_LIB_PATH) + std::string(libName);
     std::string realPath = "";
-    void *dlHandle = nullptr;
-    if (!PathToRealPath(path, realPath) ||
-        strncmp(realPath.c_str(), VENDOR_LIB_PATH, strlen(VENDOR_LIB_PATH)) != 0) {
+    void* dlHandle = nullptr;
+    if (!PathToRealPath(path, realPath) || strncmp(realPath.c_str(), VENDOR_LIB_PATH, strlen(VENDOR_LIB_PATH)) != 0) {
         WLOGD("Vendor path is invalid or not within vendor directory: %{private}s", path.c_str());
     } else {
         dlHandle = dlopen(realPath.c_str(), RTLD_NOW | RTLD_LOCAL);
@@ -130,17 +127,16 @@ void *EglWrapperLoader::LoadGl(const char *libName, char const * const *glName, 
         }
     }
 
-    GetProcAddressType getProcAddr =
-        (GetProcAddressType)dlsym(dlEglHandle_, "eglGetProcAddress");
+    GetProcAddressType getProcAddr = (GetProcAddressType)dlsym(dlEglHandle_, "eglGetProcAddress");
     if (getProcAddr == nullptr) {
         WLOGE("can't find eglGetProcAddress() in EGL driver library.");
         return nullptr;
     }
 
-    FunctionPointerType *current = entry;
-    char const * const *api = glName;
+    FunctionPointerType* current = entry;
+    char const* const* api = glName;
     while (*api) {
-        char const *name = *api;
+        char const* name = *api;
         FunctionPointerType func = (FunctionPointerType)dlsym(dlHandle, name);
         if (func == nullptr) {
             WLOGD("try to getProcAddr %{public}s.", name);
@@ -156,7 +152,7 @@ void *EglWrapperLoader::LoadGl(const char *libName, char const * const *glName, 
     return dlHandle;
 }
 
-bool EglWrapperLoader::LoadVendorDriver(EglWrapperDispatchTable *table)
+bool EglWrapperLoader::LoadVendorDriver(EglWrapperDispatchTable* table)
 {
     WLOGD("EGL");
     if (!LoadEgl(LIB_EGL_NAME, &table->egl)) {
@@ -165,21 +161,21 @@ bool EglWrapperLoader::LoadVendorDriver(EglWrapperDispatchTable *table)
     }
 
     WLOGD("GLESV1");
-    dlGlHandle1_ = LoadGl(LIB_GLESV1_NAME, gGlApiNames1, (FunctionPointerType *)&table->gl.table1);
+    dlGlHandle1_ = LoadGl(LIB_GLESV1_NAME, gGlApiNames1, (FunctionPointerType*)&table->gl.table1);
     if (!dlEglHandle_) {
         WLOGE("LoadGl GLESV1 Failed.");
         return false;
     }
 
     WLOGD("GLESV2");
-    dlGlHandle2_ = LoadGl(LIB_GLESV2_NAME, gGlApiNames2, (FunctionPointerType *)&table->gl.table2);
+    dlGlHandle2_ = LoadGl(LIB_GLESV2_NAME, gGlApiNames2, (FunctionPointerType*)&table->gl.table2);
     if (!dlGlHandle2_) {
         WLOGE("LoadGl GLESV2 Failed.");
         return false;
     }
 
     WLOGD("GLESV3");
-    dlGlHandle3_ = LoadGl(LIB_GLESV3_NAME, gGlApiNames3, (FunctionPointerType *)&table->gl.table3);
+    dlGlHandle3_ = LoadGl(LIB_GLESV3_NAME, gGlApiNames3, (FunctionPointerType*)&table->gl.table3);
     if (!dlGlHandle3_) {
         WLOGE("LoadGl GLESV3 Failed.");
         return false;
@@ -188,7 +184,7 @@ bool EglWrapperLoader::LoadVendorDriver(EglWrapperDispatchTable *table)
     return true;
 }
 
-bool EglWrapperLoader::Load(EglWrapperDispatchTable *table)
+bool EglWrapperLoader::Load(EglWrapperDispatchTable* table)
 {
     WLOGD("");
     if (table == nullptr) {
@@ -210,7 +206,7 @@ bool EglWrapperLoader::Load(EglWrapperDispatchTable *table)
     return true;
 }
 
-bool EglWrapperLoader::Unload(EglWrapperDispatchTable *table)
+bool EglWrapperLoader::Unload(EglWrapperDispatchTable* table)
 {
     WLOGD("");
     if (table == nullptr) {
@@ -244,9 +240,9 @@ bool EglWrapperLoader::Unload(EglWrapperDispatchTable *table)
     return true;
 }
 
-void *EglWrapperLoader::GetProcAddrFromDriver(const char *name)
+void* EglWrapperLoader::GetProcAddrFromDriver(const char* name)
 {
-    void *func = nullptr;
+    void* func = nullptr;
 
     if (dlEglHandle_) {
         func = dlsym(dlEglHandle_, name);

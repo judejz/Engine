@@ -37,7 +37,7 @@ public:
      * @param mtuValue Value of mtu
      * @return Returns 0, set network device mtu successfully, otherwise it will fail
      */
-    static int SetMtu(const char *interfaceName, const char *mtuValue);
+    static int SetMtu(const char* interfaceName, const char* mtuValue);
 
     /**
      * Get network device mtu
@@ -45,7 +45,7 @@ public:
      * @param interfaceName Network device name
      * @return Returns value of mtu
      */
-    static int GetMtu(const char *interfaceName);
+    static int GetMtu(const char* interfaceName);
 
     /**
      * Add local IP address to network
@@ -55,7 +55,7 @@ public:
      * @param prefixLen Length of the network number of the subnet mask
      * @return Returns 0, add local IP address to network successfully, otherwise it will fail
      */
-    static int AddAddress(const char *interfaceName, const char *addr, int prefixLen);
+    static int AddAddress(const char* interfaceName, const char* addr, int prefixLen);
 
     /**
      * Delete local IP address to network
@@ -65,7 +65,7 @@ public:
      * @param prefixLen Length of the network number of the subnet mask
      * @return Returns 0, delete local IP address to network successfully, otherwise it will fail
      */
-    static int DelAddress(const char *interfaceName, const char *addr, int prefixLen);
+    static int DelAddress(const char* interfaceName, const char* addr, int prefixLen);
 
     /**
      * Delete local IP address to network
@@ -76,8 +76,8 @@ public:
      * @param netCapabilities Net capabilities in string format
      * @return Returns 0, delete local IP address to network successfully, otherwise it will fail
      */
-    static int DelAddress(const char *interfaceName, const char *addr, int prefixLen,
-                          const std::string &netCapabilities);
+    static int DelAddress(
+        const char* interfaceName, const char* addr, int prefixLen, const std::string& netCapabilities);
 
     /**
      * Get the network interface names
@@ -92,7 +92,7 @@ public:
      * @param ifName Network device name
      * @return Interface configuration parcel
      */
-    static InterfaceConfigurationParcel GetIfaceConfig(const std::string &ifName);
+    static InterfaceConfigurationParcel GetIfaceConfig(const std::string& ifName);
 
     /**
      * Set network interface config
@@ -100,7 +100,7 @@ public:
      * @param ifaceConfig Interface configuration parcel
      * @return Returns 1, set network interface config successfully, otherwise it will fail
      */
-    static int SetIfaceConfig(const nmd::InterfaceConfigurationParcel &ifaceConfig);
+    static int SetIfaceConfig(const nmd::InterfaceConfigurationParcel& ifaceConfig);
 
     /**
      * Set network interface ip address
@@ -109,7 +109,7 @@ public:
      * @param ipAddress Ip address
      * @return Returns 0, set IP address to network successfully, otherwise it will fail
      */
-    static int SetIpAddress(const std::string &ifaceName, const std::string &ipAddress);
+    static int SetIpAddress(const std::string& ifaceName, const std::string& ipAddress);
 
     /**
      * Set iface up
@@ -117,17 +117,15 @@ public:
      * @param ifaceName Network port device name
      * @return Returns 0, set up to network successfully, otherwise it will fail
      */
-    static int SetIffUp(const std::string &ifaceName);
-    static int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                const std::string &ifName);
-    static int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                const std::string &ifName);
+    static int SetIffUp(const std::string& ifaceName);
+    static int32_t AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName);
+    static int32_t DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName);
 
 private:
-    static int ModifyAddress(uint32_t action, const char *interfaceName, const char *addr, int prefixLen);
-    static int32_t AssembleArp(const std::string &ipAddr, const std::string &macAddr,
-                               const std::string &ifName, arpreq &req);
-    static int32_t MacStringToArray(const std::string &macAddr, sockaddr &macSock);
+    static int ModifyAddress(uint32_t action, const char* interfaceName, const char* addr, int prefixLen);
+    static int32_t AssembleArp(
+        const std::string& ipAddr, const std::string& macAddr, const std::string& ifName, arpreq& req);
+    static int32_t MacStringToArray(const std::string& macAddr, sockaddr& macSock);
 };
 } // namespace nmd
 } // namespace OHOS

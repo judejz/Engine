@@ -31,216 +31,214 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    // Directory and delegate related
-    string g_testDir;
-    KvStoreConfig g_config;
-    const string USER_NAME = "TEST0";
-    const string APP_NAME = "OHOS";
-    KvStoreDelegateManager g_mgr(APP_NAME, USER_NAME);
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    DBStatus g_kvDelegateStatus2 = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr2 = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-    auto g_kvNbDelegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus2), std::ref(g_kvNbDelegatePtr2));
+// Directory and delegate related
+string g_testDir;
+KvStoreConfig g_config;
+const string USER_NAME = "TEST0";
+const string APP_NAME = "OHOS";
+KvStoreDelegateManager g_mgr(APP_NAME, USER_NAME);
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+DBStatus g_kvDelegateStatus2 = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr2 = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+auto g_kvNbDelegateCallback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus2), std::ref(g_kvNbDelegatePtr2));
 
-    string GetKvStoreDirectory(const string &storeId, int databaseType)
-    {
-        string identifier = USER_NAME + "-" + APP_NAME + "-" + storeId;
-        string hashIdentifierName = DBCommon::TransferHashString(identifier);
-        string identifierName = DBCommon::TransferStringToHex(hashIdentifierName);
-        string filePath = g_testDir + "/" + identifierName + "/";
-        if (databaseType == DBConstant::DB_TYPE_LOCAL) { // local
-            filePath += (DBConstant::LOCAL_SUB_DIR + "/" + DBConstant::LOCAL_DATABASE_NAME +
-                DBConstant::DB_EXTENSION);
-        } else if (databaseType == DBConstant::DB_TYPE_SINGLE_VER) { // single ver
-            filePath += (DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
-                DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION);
-        } else if (databaseType == DBConstant::DB_TYPE_MULTI_VER) { // multi ver
-            filePath += (DBConstant::MULTI_SUB_DIR + "/" + DBConstant::MULTI_VER_DATA_STORE +
-                DBConstant::DB_EXTENSION);
+string GetKvStoreDirectory(const string& storeId, int databaseType)
+{
+    string identifier = USER_NAME + "-" + APP_NAME + "-" + storeId;
+    string hashIdentifierName = DBCommon::TransferHashString(identifier);
+    string identifierName = DBCommon::TransferStringToHex(hashIdentifierName);
+    string filePath = g_testDir + "/" + identifierName + "/";
+    if (databaseType == DBConstant::DB_TYPE_LOCAL) { // local
+        filePath += (DBConstant::LOCAL_SUB_DIR + "/" + DBConstant::LOCAL_DATABASE_NAME + DBConstant::DB_EXTENSION);
+    } else if (databaseType == DBConstant::DB_TYPE_SINGLE_VER) { // single ver
+        filePath += (DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR + "/" +
+                     DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION);
+    } else if (databaseType == DBConstant::DB_TYPE_MULTI_VER) { // multi ver
+        filePath += (DBConstant::MULTI_SUB_DIR + "/" + DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION);
+    } else {
+        filePath = "";
+    }
+
+    return filePath;
+}
+
+// Query sqlite_master related
+const string SQL_QUERY_INDEX = "SELECT COUNT(*) FROM sqlite_master where type = 'index' and name = ";
+int CallbackReturnCount(void* data, int argc, char** argv, char** azColName)
+{
+    if (argc == 1) {
+        int count = strtol(*(argv), nullptr, 10); // 10: decimal
+        if (data != nullptr) {
+            int* mid = static_cast<int*>(data);
+            *mid = count;
+        }
+    }
+    return 0;
+}
+
+// Schema and value info related
+FieldName GenerateFieldName(uint32_t serial, uint32_t level, bool fullLength)
+{
+    FieldName result = "Serial_";
+    result += to_string(serial);
+    result += "_Level_";
+    result += to_string(level);
+    if (fullLength) {
+        while (result.size() < SchemaConstant::SCHEMA_FEILD_NAME_LENGTH_MAX) {
+            result.push_back('_');
+        }
+    }
+    return result;
+}
+
+FieldPath GenerateFieldPath(uint32_t totalLevel, uint32_t serial, bool fullLength)
+{
+    FieldPath result;
+    for (uint32_t level = 0; level < totalLevel; level++) {
+        string fieldName = GenerateFieldName(serial, level, fullLength);
+        result.push_back(fieldName);
+    }
+    return result;
+}
+
+string GenerateSchemaIndexArray(const vector<FieldPath>& indexAll)
+{
+    string result = "[";
+    for (auto& entry : indexAll) {
+        result += "\"";
+        result += SchemaUtils::FieldPathString(entry);
+        result += "\",";
+    }
+    if (!indexAll.empty()) {
+        result.pop_back();
+    }
+    result += "]";
+    return result;
+}
+
+string GenerateEachSchemaDefine(const FieldPath& eachPath)
+{
+    string result;
+    for (auto iter = eachPath.rbegin(); iter != eachPath.rend(); iter++) {
+        if (result.empty()) {
+            result = string("\"") + *iter + "\":\"INTEGER\"";
         } else {
-            filePath = "";
-        }
-
-        return filePath;
-    }
-
-    // Query sqlite_master related
-    const string SQL_QUERY_INDEX = "SELECT COUNT(*) FROM sqlite_master where type = 'index' and name = ";
-    int CallbackReturnCount(void *data, int argc, char **argv, char **azColName)
-    {
-        if (argc == 1) {
-            int count = strtol(*(argv), nullptr, 10); // 10: decimal
-            if (data != nullptr) {
-                int *mid = static_cast<int *>(data);
-                *mid = count;
-            }
-        }
-        return 0;
-    }
-
-    // Schema and value info related
-    FieldName GenerateFieldName(uint32_t serial, uint32_t level, bool fullLength)
-    {
-        FieldName result = "Serial_";
-        result += to_string(serial);
-        result += "_Level_";
-        result += to_string(level);
-        if (fullLength) {
-            while (result.size() < SchemaConstant::SCHEMA_FEILD_NAME_LENGTH_MAX) {
-                result.push_back('_');
-            }
-        }
-        return result;
-    }
-
-    FieldPath GenerateFieldPath(uint32_t totalLevel, uint32_t serial, bool fullLength)
-    {
-        FieldPath result;
-        for (uint32_t level = 0; level < totalLevel; level++) {
-            string fieldName = GenerateFieldName(serial, level, fullLength);
-            result.push_back(fieldName);
-        }
-        return result;
-    }
-
-    string GenerateSchemaIndexArray(const vector<FieldPath> &indexAll)
-    {
-        string result = "[";
-        for (auto &entry : indexAll) {
-            result += "\"";
-            result += SchemaUtils::FieldPathString(entry);
-            result += "\",";
-        }
-        if (!indexAll.empty()) {
-            result.pop_back();
-        }
-        result += "]";
-        return result;
-    }
-
-    string GenerateEachSchemaDefine(const FieldPath &eachPath)
-    {
-        string result;
-        for (auto iter = eachPath.rbegin(); iter != eachPath.rend(); iter++) {
-            if (result.empty()) {
-                result = string("\"") + *iter + "\":\"INTEGER\"";
-            } else {
-                result = string("\"") + *iter + "\":{" + result + "}";
-            }
-        }
-        return result;
-    }
-
-    string GenerateSchemaString(const vector<FieldPath> &define, const vector<FieldPath> &index, int skipSize,
-        bool hasIndex, bool hasSkipSize)
-    {
-        string result = "{\"SCHEMA_VERSION\":\"1.0\",\"SCHEMA_MODE\":\"STRICT\",\"SCHEMA_DEFINE\":{";
-        for (const auto &entry : define) {
-            string defineStr = GenerateEachSchemaDefine(entry);
-            result += defineStr;
-            result += ",";
-        }
-        if (!define.empty()) {
-            result.pop_back();
-        }
-        result += "}";
-        if (hasIndex) {
-            result += ",\"SCHEMA_INDEXES\":";
-            result += GenerateSchemaIndexArray(index);
-        }
-        if (hasSkipSize) {
-            result += ",\"SCHEMA_SKIPSIZE\":";
-            result += to_string(skipSize);
-        }
-        result += "}";
-        return result;
-    }
-
-    string GenerateValueItem(const FieldPath &eachPath, int intValue)
-    {
-        string result;
-        for (auto iter = eachPath.rbegin(); iter != eachPath.rend(); iter++) {
-            if (result.empty()) {
-                result = string("\"") + *iter + "\":" + to_string(intValue);
-            } else {
-                result = string("\"") + *iter + "\":{" + result + "}";
-            }
-        }
-        return result;
-    }
-    string GenerateValue(const vector<FieldPath> &define, uint32_t skipSize)
-    {
-        int intValue = 0;
-        string result(skipSize, '*');
-        result += "{";
-        for (const auto &entry : define) {
-            string defineStr = GenerateValueItem(entry, intValue++);
-            result += defineStr;
-            result += ",";
-        }
-        if (!define.empty()) {
-            result.pop_back();
-        }
-        result += "}";
-        return result;
-    }
-
-    vector<FieldPath> g_pathGroup1;
-    vector<FieldPath> g_pathGroup2;
-    vector<string> g_pathStrGroup1;
-    vector<string> g_pathStrGroup2;
-    vector<FieldPath> g_definePath;
-    string g_schemaString1;
-    string g_schemaString2;
-    string g_valueString1;
-    string g_valueString2;
-
-    void ResetGlobalVariable()
-    {
-        g_pathGroup1.clear();
-        g_pathGroup2.clear();
-        g_pathStrGroup1.clear();
-        g_pathStrGroup2.clear();
-        g_definePath.clear();
-        g_schemaString1.clear();
-        g_schemaString2.clear();
-        g_valueString1.clear();
-        g_valueString2.clear();
-    }
-
-    void PrepareCommonInfo(bool fullLength)
-    {
-        int serial = 0;
-        for (uint32_t level = 1; level <= SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX; level++) {
-            FieldPath path = GenerateFieldPath(level, serial, fullLength);
-            string pathStr = SchemaUtils::FieldPathString(path);
-            g_pathGroup1.push_back(path);
-            g_pathStrGroup1.push_back(pathStr);
-            serial++;
-        }
-        for (uint32_t level = 1; level <= SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX; level++) {
-            FieldPath path = GenerateFieldPath(level, serial, fullLength);
-            string pathStr = SchemaUtils::FieldPathString(path);
-            g_pathGroup2.push_back(path);
-            g_pathStrGroup2.push_back(pathStr);
-            serial++;
+            result = string("\"") + *iter + "\":{" + result + "}";
         }
     }
+    return result;
+}
 
-    inline void CheckIndexFromDbFile(sqlite3 *db, const vector<string> &indexToCheck, int expectCount)
-    {
-        for (const auto &str : indexToCheck) {
-            string querySeq = SQL_QUERY_INDEX + "'" + str + "'";
-            int count = -1;
-            EXPECT_EQ(sqlite3_exec(db, querySeq.c_str(), CallbackReturnCount, &count, nullptr), SQLITE_OK);
-            EXPECT_EQ(count, expectCount);
+string GenerateSchemaString(
+    const vector<FieldPath>& define, const vector<FieldPath>& index, int skipSize, bool hasIndex, bool hasSkipSize)
+{
+    string result = "{\"SCHEMA_VERSION\":\"1.0\",\"SCHEMA_MODE\":\"STRICT\",\"SCHEMA_DEFINE\":{";
+    for (const auto& entry : define) {
+        string defineStr = GenerateEachSchemaDefine(entry);
+        result += defineStr;
+        result += ",";
+    }
+    if (!define.empty()) {
+        result.pop_back();
+    }
+    result += "}";
+    if (hasIndex) {
+        result += ",\"SCHEMA_INDEXES\":";
+        result += GenerateSchemaIndexArray(index);
+    }
+    if (hasSkipSize) {
+        result += ",\"SCHEMA_SKIPSIZE\":";
+        result += to_string(skipSize);
+    }
+    result += "}";
+    return result;
+}
+
+string GenerateValueItem(const FieldPath& eachPath, int intValue)
+{
+    string result;
+    for (auto iter = eachPath.rbegin(); iter != eachPath.rend(); iter++) {
+        if (result.empty()) {
+            result = string("\"") + *iter + "\":" + to_string(intValue);
+        } else {
+            result = string("\"") + *iter + "\":{" + result + "}";
         }
+    }
+    return result;
+}
+string GenerateValue(const vector<FieldPath>& define, uint32_t skipSize)
+{
+    int intValue = 0;
+    string result(skipSize, '*');
+    result += "{";
+    for (const auto& entry : define) {
+        string defineStr = GenerateValueItem(entry, intValue++);
+        result += defineStr;
+        result += ",";
+    }
+    if (!define.empty()) {
+        result.pop_back();
+    }
+    result += "}";
+    return result;
+}
+
+vector<FieldPath> g_pathGroup1;
+vector<FieldPath> g_pathGroup2;
+vector<string> g_pathStrGroup1;
+vector<string> g_pathStrGroup2;
+vector<FieldPath> g_definePath;
+string g_schemaString1;
+string g_schemaString2;
+string g_valueString1;
+string g_valueString2;
+
+void ResetGlobalVariable()
+{
+    g_pathGroup1.clear();
+    g_pathGroup2.clear();
+    g_pathStrGroup1.clear();
+    g_pathStrGroup2.clear();
+    g_definePath.clear();
+    g_schemaString1.clear();
+    g_schemaString2.clear();
+    g_valueString1.clear();
+    g_valueString2.clear();
+}
+
+void PrepareCommonInfo(bool fullLength)
+{
+    int serial = 0;
+    for (uint32_t level = 1; level <= SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX; level++) {
+        FieldPath path = GenerateFieldPath(level, serial, fullLength);
+        string pathStr = SchemaUtils::FieldPathString(path);
+        g_pathGroup1.push_back(path);
+        g_pathStrGroup1.push_back(pathStr);
+        serial++;
+    }
+    for (uint32_t level = 1; level <= SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX; level++) {
+        FieldPath path = GenerateFieldPath(level, serial, fullLength);
+        string pathStr = SchemaUtils::FieldPathString(path);
+        g_pathGroup2.push_back(path);
+        g_pathStrGroup2.push_back(pathStr);
+        serial++;
     }
 }
+
+inline void CheckIndexFromDbFile(sqlite3* db, const vector<string>& indexToCheck, int expectCount)
+{
+    for (const auto& str : indexToCheck) {
+        string querySeq = SQL_QUERY_INDEX + "'" + str + "'";
+        int count = -1;
+        EXPECT_EQ(sqlite3_exec(db, querySeq.c_str(), CallbackReturnCount, &count, nullptr), SQLITE_OK);
+        EXPECT_EQ(count, expectCount);
+    }
+}
+} // namespace
 
 class DistributedDBInterfacesIndexUnitTest : public testing::Test {
 public:
@@ -270,31 +268,31 @@ void DistributedDBInterfacesIndexUnitTest::SetUp()
 }
 
 namespace {
-    void PrepareInfoForCrudIndex001()
-    {
-        PrepareCommonInfo(false);
-        g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
-        g_definePath.insert(g_definePath.end(), g_pathGroup2.begin(), g_pathGroup2.end());
-        g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
-        g_schemaString2 = GenerateSchemaString(g_definePath, g_definePath, 0, true, false);
-        LOGI("[PrepareInfoForCrudIndex001] g_schemaString1=%s", g_schemaString1.c_str());
-        LOGI("[PrepareInfoForCrudIndex001] g_schemaString2=%s", g_schemaString2.c_str());
-    }
+void PrepareInfoForCrudIndex001()
+{
+    PrepareCommonInfo(false);
+    g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
+    g_definePath.insert(g_definePath.end(), g_pathGroup2.begin(), g_pathGroup2.end());
+    g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
+    g_schemaString2 = GenerateSchemaString(g_definePath, g_definePath, 0, true, false);
+    LOGI("[PrepareInfoForCrudIndex001] g_schemaString1=%s", g_schemaString1.c_str());
+    LOGI("[PrepareInfoForCrudIndex001] g_schemaString2=%s", g_schemaString2.c_str());
 }
+} // namespace
 /**
-  * @tc.name: CrudIndex001
-  * @tc.desc: Test whether adding index is normal
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K8
-  * @tc.author: yiguang
-  */
+ * @tc.name: CrudIndex001
+ * @tc.desc: Test whether adding index is normal
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K8
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBInterfacesIndexUnitTest, CrudIndex001, TestSize.Level1)
 {
     PrepareInfoForCrudIndex001();
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     string storeId = "CrudIndex001";
     string filePath = GetKvStoreDirectory(storeId, DBConstant::DB_TYPE_SINGLE_VER);
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Specify the schema containing all levels of index to open the schema mode database.
      * @tc.expected: step1. return OK.
@@ -338,30 +336,30 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CrudIndex001, TestSize.Level1)
 }
 
 namespace {
-    void PrepareInfoForCrudIndex002()
-    {
-        PrepareCommonInfo(false);
-        g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
-        g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
-        g_schemaString2 = GenerateSchemaString(g_definePath, vector<FieldPath>(), 0, true, false);
-        LOGI("[PrepareInfoForCrudIndex002] g_schemaString1=%s", g_schemaString1.c_str());
-        LOGI("[PrepareInfoForCrudIndex002] g_schemaString2=%s", g_schemaString2.c_str());
-    }
+void PrepareInfoForCrudIndex002()
+{
+    PrepareCommonInfo(false);
+    g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
+    g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
+    g_schemaString2 = GenerateSchemaString(g_definePath, vector<FieldPath>(), 0, true, false);
+    LOGI("[PrepareInfoForCrudIndex002] g_schemaString1=%s", g_schemaString1.c_str());
+    LOGI("[PrepareInfoForCrudIndex002] g_schemaString2=%s", g_schemaString2.c_str());
 }
+} // namespace
 /**
-  * @tc.name: CrudIndex002
-  * @tc.desc: Test whether deleting index is normal
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K8
-  * @tc.author: yiguang
-  */
+ * @tc.name: CrudIndex002
+ * @tc.desc: Test whether deleting index is normal
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K8
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBInterfacesIndexUnitTest, CrudIndex002, TestSize.Level1)
 {
     PrepareInfoForCrudIndex002();
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     string storeId = "CrudIndex002";
     string filePath = GetKvStoreDirectory(storeId, DBConstant::DB_TYPE_SINGLE_VER);
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Specify the schema containing all levels of index to open the schema mode database.
      * @tc.expected: step1. return OK.
@@ -405,31 +403,31 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CrudIndex002, TestSize.Level1)
 }
 
 namespace {
-    void PrepareInfoForCrudIndex003()
-    {
-        PrepareCommonInfo(false);
-        g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
-        g_definePath.insert(g_definePath.end(), g_pathGroup2.begin(), g_pathGroup2.end());
-        g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
-        g_schemaString2 = GenerateSchemaString(g_definePath, g_pathGroup2, 0, true, false);
-        LOGI("[PrepareInfoForCrudIndex003] g_schemaString1=%s", g_schemaString1.c_str());
-        LOGI("[PrepareInfoForCrudIndex003] g_schemaString2=%s", g_schemaString2.c_str());
-    }
+void PrepareInfoForCrudIndex003()
+{
+    PrepareCommonInfo(false);
+    g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
+    g_definePath.insert(g_definePath.end(), g_pathGroup2.begin(), g_pathGroup2.end());
+    g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
+    g_schemaString2 = GenerateSchemaString(g_definePath, g_pathGroup2, 0, true, false);
+    LOGI("[PrepareInfoForCrudIndex003] g_schemaString1=%s", g_schemaString1.c_str());
+    LOGI("[PrepareInfoForCrudIndex003] g_schemaString2=%s", g_schemaString2.c_str());
 }
+} // namespace
 /**
-  * @tc.name: CrudIndex003
-  * @tc.desc: Test whether updating index is normal
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K8
-  * @tc.author: yiguang
-  */
+ * @tc.name: CrudIndex003
+ * @tc.desc: Test whether updating index is normal
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K8
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBInterfacesIndexUnitTest, CrudIndex003, TestSize.Level1)
 {
     PrepareInfoForCrudIndex003();
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     string storeId = "CrudIndex003";
     string filePath = GetKvStoreDirectory(storeId, DBConstant::DB_TYPE_SINGLE_VER);
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Specify the schema containing all levels of index to open the schema mode database.
      * @tc.expected: step1. return OK.
@@ -483,32 +481,32 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CrudIndex003, TestSize.Level1)
 }
 
 namespace {
-    void PrepareInfoForCreateIndex001()
-    {
-        PrepareCommonInfo(true);
-        g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
-        g_schemaString1 = GenerateSchemaString(g_definePath, g_definePath, 8, true, true); // skipsize 8 in schema
-        g_valueString1 = GenerateValue(g_definePath, 8); // skipsize 8 in value
-        g_valueString2 = GenerateValue(g_definePath, 10); // skipsize 10 in value
-        LOGI("[PrepareInfoForCreateIndex001] g_schemaString1=%s", g_schemaString1.c_str());
-        LOGI("[PrepareInfoForCreateIndex001] g_valueString1=%s", g_valueString1.c_str());
-        LOGI("[PrepareInfoForCreateIndex001] g_valueString2=%s", g_valueString2.c_str());
-    }
+void PrepareInfoForCreateIndex001()
+{
+    PrepareCommonInfo(true);
+    g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
+    g_schemaString1 = GenerateSchemaString(g_definePath, g_definePath, 8, true, true); // skipsize 8 in schema
+    g_valueString1 = GenerateValue(g_definePath, 8);                                   // skipsize 8 in value
+    g_valueString2 = GenerateValue(g_definePath, 10);                                  // skipsize 10 in value
+    LOGI("[PrepareInfoForCreateIndex001] g_schemaString1=%s", g_schemaString1.c_str());
+    LOGI("[PrepareInfoForCreateIndex001] g_valueString1=%s", g_valueString1.c_str());
+    LOGI("[PrepareInfoForCreateIndex001] g_valueString2=%s", g_valueString2.c_str());
 }
+} // namespace
 /**
-  * @tc.name: CreateIndex001
-  * @tc.desc: Test whether the index creation is normal
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K9
-  * @tc.author: yiguang
-  */
+ * @tc.name: CreateIndex001
+ * @tc.desc: Test whether the index creation is normal
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K9
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBInterfacesIndexUnitTest, CreateIndex001, TestSize.Level1)
 {
     PrepareInfoForCreateIndex001();
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     string storeId = "CreateIndex001";
     string filePath = GetKvStoreDirectory(storeId, DBConstant::DB_TYPE_SINGLE_VER);
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Specify the schema containing all levels of index to open the schema mode database.
      *                  The four-level index has 64 bytes per field.
@@ -530,7 +528,7 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CreateIndex001, TestSize.Level1)
      *                  to the value of the schema. Call the query interface to query the inserted data.
      * @tc.expected: step3. The insertion is successful and the number of entries obtained by the query is 1.
      */
-    Key key001{'1'};
+    Key key001 { '1' };
     Value value001(g_valueString1.begin(), g_valueString1.end());
     EXPECT_EQ(g_kvNbDelegatePtr->Put(key001, value001), OK);
     Query query = Query::Select().GreaterThanOrEqualTo(g_pathStrGroup1.front(), 0);
@@ -542,7 +540,7 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CreateIndex001, TestSize.Level1)
      *                  to the value of the schema.
      * @tc.expected: step4. The insertion is failed.
      */
-    Key key002{'2'};
+    Key key002 { '2' };
     Value value002(g_valueString2.begin(), g_valueString2.end());
     EXPECT_TRUE(g_kvNbDelegatePtr->Put(key002, value002) != OK);
     // Clear
@@ -552,33 +550,33 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CreateIndex001, TestSize.Level1)
 }
 
 namespace {
-    void PrepareInfoForCreateIndex002()
-    {
-        for (uint32_t serial = 0; serial < SchemaConstant::SCHEMA_INDEX_COUNT_MAX; serial++) {
-            FieldPath path = GenerateFieldPath(SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX, serial, true);
-            string pathStr = SchemaUtils::FieldPathString(path);
-            g_pathGroup1.push_back(path);
-            g_pathStrGroup1.push_back(pathStr);
-        }
-        g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
-        g_schemaString1 = GenerateSchemaString(g_definePath, g_definePath, 0, true, false);
-        LOGI("[PrepareInfoForCreateIndex002] g_schemaString1=%s", g_schemaString1.c_str());
+void PrepareInfoForCreateIndex002()
+{
+    for (uint32_t serial = 0; serial < SchemaConstant::SCHEMA_INDEX_COUNT_MAX; serial++) {
+        FieldPath path = GenerateFieldPath(SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX, serial, true);
+        string pathStr = SchemaUtils::FieldPathString(path);
+        g_pathGroup1.push_back(path);
+        g_pathStrGroup1.push_back(pathStr);
     }
+    g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
+    g_schemaString1 = GenerateSchemaString(g_definePath, g_definePath, 0, true, false);
+    LOGI("[PrepareInfoForCreateIndex002] g_schemaString1=%s", g_schemaString1.c_str());
 }
+} // namespace
 /**
-  * @tc.name: CreateIndex002
-  * @tc.desc: Test whether it is possible to insert 32 four-level indexes with each filed being 64.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K9
-  * @tc.author: yiguang
-  */
+ * @tc.name: CreateIndex002
+ * @tc.desc: Test whether it is possible to insert 32 four-level indexes with each filed being 64.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K9
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBInterfacesIndexUnitTest, CreateIndex002, TestSize.Level1)
 {
     PrepareInfoForCreateIndex002();
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     string storeId = "CreateIndex002";
     string filePath = GetKvStoreDirectory(storeId, DBConstant::DB_TYPE_SINGLE_VER);
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Specifies that a schema with 32 four-level indexes
      *                  with each filed being 64 opens the schema mode database
@@ -602,18 +600,18 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CreateIndex002, TestSize.Level1)
 }
 
 namespace {
-    void PrepareInfoForCheckSchemaSkipsize001()
-    {
-        PrepareCommonInfo(false);
-        g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
-        g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
-        g_valueString1 = GenerateValue(g_definePath, 0);
-        g_valueString2 = GenerateValue(g_definePath, 8); // skipsize 8 in value
-        LOGI("[PrepareInfoForCheckSchemaSkipsize001] g_schemaString1=%s", g_schemaString1.c_str());
-        LOGI("[PrepareInfoForCheckSchemaSkipsize001] g_valueString1=%s", g_valueString1.c_str());
-        LOGI("[PrepareInfoForCheckSchemaSkipsize001] g_valueString2=%s", g_valueString2.c_str());
-    }
+void PrepareInfoForCheckSchemaSkipsize001()
+{
+    PrepareCommonInfo(false);
+    g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
+    g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 0, true, false);
+    g_valueString1 = GenerateValue(g_definePath, 0);
+    g_valueString2 = GenerateValue(g_definePath, 8); // skipsize 8 in value
+    LOGI("[PrepareInfoForCheckSchemaSkipsize001] g_schemaString1=%s", g_schemaString1.c_str());
+    LOGI("[PrepareInfoForCheckSchemaSkipsize001] g_valueString1=%s", g_valueString1.c_str());
+    LOGI("[PrepareInfoForCheckSchemaSkipsize001] g_valueString2=%s", g_valueString2.c_str());
 }
+} // namespace
 /**
  * @tc.name: Check schema skipsize 001
  * @tc.desc: When SCHEMA_SKIPSIZE is not defined, check if the default is 0
@@ -625,7 +623,7 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize001, TestSize.
 {
     PrepareInfoForCheckSchemaSkipsize001();
     string storeId = "CheckSchemaSkipsize001";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Specify an undefined skipsize schema to open the schema database.
      * @tc.expected: step1. return OK.
@@ -638,14 +636,14 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize001, TestSize.
      * @tc.steps:step2. Write a value without prefix and strictly in accordance with the schema.
      * @tc.expected: step2. return OK.
      */
-    Key key001{'1'};
+    Key key001 { '1' };
     Value value001(g_valueString1.begin(), g_valueString1.end());
     EXPECT_EQ(g_kvNbDelegatePtr->Put(key001, value001), OK);
     /**
      * @tc.steps:step3. Write a value whose prefix is 8 and strictly in accordance with the schema.
      * @tc.expected: step3. return not OK.
      */
-    Key key002{'2'};
+    Key key002 { '2' };
     Value value002(g_valueString2.begin(), g_valueString2.end());
     EXPECT_TRUE(g_kvNbDelegatePtr->Put(key002, value002) != OK);
     // Clear
@@ -665,7 +663,7 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize002, TestSize.
 {
     PrepareCommonInfo(false);
     string storeId = "CheckSchemaSkipsize002";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Set "SCHEMA_SKIPSIZE" in the schema as -1 to create the schema database.
      * @tc.expected: step1. return not OK.
@@ -701,8 +699,8 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize002, TestSize.
      * @tc.steps:step4. Set "SCHEMA_SKIPSIZE" in the schema as 4MB-2 to create the schema database.
      * @tc.expected: step6. return OK.
      */
-    option.schema = GenerateSchemaString(g_pathGroup1, vector<FieldPath>(),
-        4 * 1024 * 1024 - 2, false, true); // skipsize in schema, 4M - 2, 1024 is scale
+    option.schema = GenerateSchemaString(g_pathGroup1, vector<FieldPath>(), 4 * 1024 * 1024 - 2, false,
+        true); // skipsize in schema, 4M - 2, 1024 is scale
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_EQ(g_kvDelegateStatus, OK);
@@ -713,8 +711,8 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize002, TestSize.
      * @tc.steps:step5. Set SCHEMA_SKIPSIZE in the schema as 4MB-1 to create the schema database.
      * @tc.expected: step6. return not OK.
      */
-    option.schema = GenerateSchemaString(g_pathGroup1, vector<FieldPath>(),
-        4 * 1024 * 1024 - 1, false, true); // skipsize in schema, 4M - 1, 1024 is scale
+    option.schema = GenerateSchemaString(g_pathGroup1, vector<FieldPath>(), 4 * 1024 * 1024 - 1, false,
+        true); // skipsize in schema, 4M - 1, 1024 is scale
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvNbDelegatePtr == nullptr);
     EXPECT_TRUE(g_kvDelegateStatus != OK);
@@ -723,18 +721,18 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize002, TestSize.
 }
 
 namespace {
-    void PrepareInfoForCheckSchemaSkipsize003()
-    {
-        PrepareCommonInfo(false);
-        g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
-        g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 20, true, true); // skipsize 20 in schema
-        g_valueString1 = GenerateValue(g_definePath, 19); // skipsize 19 in value
-        g_valueString2 = GenerateValue(g_definePath, 20); // skipsize 20 in value
-        LOGI("[PrepareInfoForCheckSchemaSkipsize003] g_schemaString1=%s", g_schemaString1.c_str());
-        LOGI("[PrepareInfoForCheckSchemaSkipsize003] g_valueString1=%s", g_valueString1.c_str());
-        LOGI("[PrepareInfoForCheckSchemaSkipsize003] g_valueString2=%s", g_valueString2.c_str());
-    }
+void PrepareInfoForCheckSchemaSkipsize003()
+{
+    PrepareCommonInfo(false);
+    g_definePath.insert(g_definePath.end(), g_pathGroup1.begin(), g_pathGroup1.end());
+    g_schemaString1 = GenerateSchemaString(g_definePath, g_pathGroup1, 20, true, true); // skipsize 20 in schema
+    g_valueString1 = GenerateValue(g_definePath, 19);                                   // skipsize 19 in value
+    g_valueString2 = GenerateValue(g_definePath, 20);                                   // skipsize 20 in value
+    LOGI("[PrepareInfoForCheckSchemaSkipsize003] g_schemaString1=%s", g_schemaString1.c_str());
+    LOGI("[PrepareInfoForCheckSchemaSkipsize003] g_valueString1=%s", g_valueString1.c_str());
+    LOGI("[PrepareInfoForCheckSchemaSkipsize003] g_valueString2=%s", g_valueString2.c_str());
 }
+} // namespace
 /**
  * @tc.name: Check schema skipsize 003
  * @tc.desc: When "SCHEMA_SKIPSIZE" is greater than or equal to the size of Value,
@@ -747,7 +745,7 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize003, TestSize.
 {
     PrepareInfoForCheckSchemaSkipsize003();
     string storeId = "CheckSchemaSkipsize003";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Set "SCHEMA_SKIPSIZE" in the schema as 20 to create the schema database.
      * @tc.expected: step1. return OK.
@@ -761,14 +759,14 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, CheckSchemaSkipsize003, TestSize.
      * @tc.steps:step5. Write a value whose prefix is 19 and strictly in accordance with the schema.
      * @tc.expected: step5. return OK.
      */
-    Key key001{'1'};
+    Key key001 { '1' };
     Value value001(g_valueString1.begin(), g_valueString1.end());
     EXPECT_TRUE(g_kvNbDelegatePtr->Put(key001, value001) != OK);
     /**
      * @tc.steps:step5. Write a value whose prefix is 20 and strictly in accordance with the schema.
      * @tc.expected: step5. return OK.
      */
-    Key key002{'2'};
+    Key key002 { '2' };
     Value value002(g_valueString2.begin(), g_valueString2.end());
     EXPECT_TRUE(g_kvNbDelegatePtr->Put(key002, value002) == OK);
     // Clear
@@ -789,7 +787,7 @@ HWTEST_F(DistributedDBInterfacesIndexUnitTest, SchemaCompareSkipsize004, TestSiz
 {
     PrepareCommonInfo(false);
     string storeId = "SchemaCompareSkipsize004";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     /**
      * @tc.steps:step1. Set "SCHEMA_SKIPSIZE" in the schema as 0 to create the schema database.
      * @tc.expected: step1. return OK.

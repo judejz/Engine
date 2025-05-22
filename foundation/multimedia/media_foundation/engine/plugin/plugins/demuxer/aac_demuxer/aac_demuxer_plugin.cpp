@@ -31,25 +31,20 @@ namespace Media {
 namespace Plugin {
 namespace AacDemuxer {
 namespace {
-    constexpr uint32_t PROBE_READ_LENGTH = 2;
-    constexpr uint32_t GET_INFO_READ_LEN = 7;
-    constexpr uint32_t MEDIA_IO_SIZE = 2048;
-    constexpr uint32_t MAX_RANK = 100;
-    uint32_t usedDataSize_ = 0;
-    int samplingRateMap[] = {96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350};
-    int IsAACPattern(const uint8_t *data);
-    int Sniff(const std::string& name, std::shared_ptr<DataSource> dataSource);
-    Status RegisterPlugin(const std::shared_ptr<Register>& reg);
-}
+constexpr uint32_t PROBE_READ_LENGTH = 2;
+constexpr uint32_t GET_INFO_READ_LEN = 7;
+constexpr uint32_t MEDIA_IO_SIZE = 2048;
+constexpr uint32_t MAX_RANK = 100;
+uint32_t usedDataSize_ = 0;
+int samplingRateMap[] = { 96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350 };
+int IsAACPattern(const uint8_t* data);
+int Sniff(const std::string& name, std::shared_ptr<DataSource> dataSource);
+Status RegisterPlugin(const std::shared_ptr<Register>& reg);
+} // namespace
 
 AACDemuxerPlugin::AACDemuxerPlugin(std::string name)
-    : DemuxerPlugin(std::move(name)),
-      ioContext_(),
-      fileSize_(0),
-      isSeekable_(false),
-      inIoBuffer_(nullptr),
-      inIoBufferSize_(MEDIA_IO_SIZE),
-      ioDataRemainSize_(0)
+    : DemuxerPlugin(std::move(name)), ioContext_(), fileSize_(0), isSeekable_(false), inIoBuffer_(nullptr),
+      inIoBufferSize_(MEDIA_IO_SIZE), ioDataRemainSize_(0)
 {
     FALSE_LOG(memset_s(&aacDemuxerRst_, sizeof(aacDemuxerRst_), 0x00, sizeof(AACDemuxerRst)) == 0);
     MEDIA_LOG_I("AACDemuxerPlugin, plugin name: " PUBLIC_LOG_S, pluginName_.c_str());
@@ -76,25 +71,25 @@ Status AACDemuxerPlugin::DoReadFromSource(uint32_t readSize)
     if (readSize == 0) {
         return Status::OK;
     }
-    auto buffer  = std::make_shared<Buffer>();
+    auto buffer = std::make_shared<Buffer>();
     auto bufData = buffer->AllocMemory(nullptr, readSize);
     int retryTimes = 0;
-    MEDIA_LOG_D("readSize " PUBLIC_LOG_U32 " inIoBufferSize_ " PUBLIC_LOG_D32 "ioDataRemainSize_ "
-                PUBLIC_LOG_U32, readSize, inIoBufferSize_, ioDataRemainSize_);
+    MEDIA_LOG_D("readSize " PUBLIC_LOG_U32 " inIoBufferSize_ " PUBLIC_LOG_D32 "ioDataRemainSize_ " PUBLIC_LOG_U32,
+        readSize, inIoBufferSize_, ioDataRemainSize_);
     do {
-        int64_t offset {0};
+        int64_t offset { 0 };
         if (isSeekable_) {
             offset = ioContext_.offset;
             MEDIA_LOG_D("ioContext_.offset " PUBLIC_LOG_U32, static_cast<uint32_t>(ioContext_.offset));
         }
         auto result = ioContext_.dataSource->ReadAt(offset, buffer, static_cast<size_t>(readSize));
-        FALSE_RETURN_V_MSG_W(result == Status::OK, result, "Read data from source warning." PUBLIC_LOG_D32,
-                static_cast<int>(result));
+        FALSE_RETURN_V_MSG_W(
+            result == Status::OK, result, "Read data from source warning." PUBLIC_LOG_D32, static_cast<int>(result));
         MEDIA_LOG_D("bufData->GetSize() " PUBLIC_LOG_ZU, bufData->GetSize());
         if (bufData->GetSize() > 0) {
             if (readSize >= bufData->GetSize()) {
                 (void)memcpy_s(inIoBuffer_ + ioDataRemainSize_, readSize,
-                    const_cast<uint8_t *>(bufData->GetReadOnlyData()), bufData->GetSize());
+                    const_cast<uint8_t*>(bufData->GetReadOnlyData()), bufData->GetSize());
             } else {
                 MEDIA_LOG_E("Error: readSize < bufData->GetSize()");
                 return Status::ERROR_UNKNOWN;
@@ -102,15 +97,15 @@ Status AACDemuxerPlugin::DoReadFromSource(uint32_t readSize)
             if (isSeekable_) {
                 ioContext_.offset += bufData->GetSize();
             }
-            ioDataRemainSize_  += bufData->GetSize();
+            ioDataRemainSize_ += bufData->GetSize();
         }
         if (bufData->GetSize() == 0 && ioDataRemainSize_ == 0 && retryTimes < 200) { // 200
-            OSAL::SleepFor(30); // 30
+            OSAL::SleepFor(30);                                                      // 30
             retryTimes++;
             continue;
         }
         FALSE_RETURN_V_MSG_E(retryTimes < 200, Status::ERROR_NOT_ENOUGH_DATA, // 200
-                             "Warning: not end of file, but do not have enough data.");
+            "Warning: not end of file, but do not have enough data.");
         break;
     } while (true);
     return Status::OK;
@@ -119,14 +114,11 @@ Status AACDemuxerPlugin::DoReadFromSource(uint32_t readSize)
 Status AACDemuxerPlugin::GetDataFromSource()
 {
     uint32_t ioNeedReadSize = inIoBufferSize_ - ioDataRemainSize_;
-    MEDIA_LOG_D("ioDataRemainSize_ " PUBLIC_LOG_U32, " ioNeedReadSize " PUBLIC_LOG_U32, ioDataRemainSize_,
-                ioNeedReadSize);
+    MEDIA_LOG_D(
+        "ioDataRemainSize_ " PUBLIC_LOG_U32, " ioNeedReadSize " PUBLIC_LOG_U32, ioDataRemainSize_, ioNeedReadSize);
     if (ioDataRemainSize_) {
         // 将剩余数据移动到buffer的起始位置
-        auto ret = memmove_s(inIoBuffer_,
-                             ioDataRemainSize_,
-                             inIoBuffer_ + usedDataSize_,
-                             ioDataRemainSize_);
+        auto ret = memmove_s(inIoBuffer_, ioDataRemainSize_, inIoBuffer_ + usedDataSize_, ioDataRemainSize_);
         if (ret != 0) {
             MEDIA_LOG_E("copy buffer error(" PUBLIC_LOG_D32, ret);
             return Status::ERROR_UNKNOWN;
@@ -173,7 +165,7 @@ Status AACDemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
         mediaInfo.tracks[0].Set<Tag::MIME>(MEDIA_MIME_AUDIO_AAC);
         mediaInfo.tracks[0].Set<Tag::AUDIO_MPEG_VERSION>(aacDemuxerRst_.mpegVersion);
         mediaInfo.tracks[0].Set<Tag::AUDIO_SAMPLE_FORMAT>(AudioSampleFormat::S16);
-        mediaInfo.tracks[0].Set<Tag::AUDIO_SAMPLE_PER_FRAME>(1024);   // 1024
+        mediaInfo.tracks[0].Set<Tag::AUDIO_SAMPLE_PER_FRAME>(1024); // 1024
         mediaInfo.tracks[0].Set<Tag::AUDIO_AAC_PROFILE>(AudioAacProfile::LC);
         mediaInfo.tracks[0].Set<Tag::AUDIO_AAC_STREAM_FORMAT>(AudioAacStreamFormat::MP4ADTS);
         return Status::OK;
@@ -184,7 +176,7 @@ Status AACDemuxerPlugin::GetMediaInfo(MediaInfo& mediaInfo)
 
 Status AACDemuxerPlugin::ReadFrame(Buffer& outBuffer, int32_t timeOutMs)
 {
-    int status  = -1;
+    int status = -1;
     std::shared_ptr<Memory> aacFrameData;
     Status retStatus = GetDataFromSource();
     if (retStatus != Status::OK) {
@@ -226,7 +218,7 @@ Status AACDemuxerPlugin::SeekTo(int32_t trackId, int64_t seekTime, SeekMode mode
 
 Status AACDemuxerPlugin::Init()
 {
-    inIoBuffer_ = static_cast<uint8_t *>(malloc(inIoBufferSize_));
+    inIoBuffer_ = static_cast<uint8_t*>(malloc(inIoBufferSize_));
     if (inIoBuffer_ == nullptr) {
         MEDIA_LOG_E("inIoBuffer_ malloc failed");
         return Status::ERROR_NO_MEMORY;
@@ -269,12 +261,12 @@ Status AACDemuxerPlugin::Stop()
     return Status::OK;
 }
 
-Status AACDemuxerPlugin::GetParameter(Tag tag, ValueType &value)
+Status AACDemuxerPlugin::GetParameter(Tag tag, ValueType& value)
 {
     return Status::ERROR_UNIMPLEMENTED;
 }
 
-Status AACDemuxerPlugin::SetParameter(Tag tag, const ValueType &value)
+Status AACDemuxerPlugin::SetParameter(Tag tag, const ValueType& value)
 {
     return Status::ERROR_UNIMPLEMENTED;
 }
@@ -309,12 +301,12 @@ Status AACDemuxerPlugin::GetSelectedTracks(std::vector<int32_t>& trackIds)
     return Status::OK;
 }
 
-int AACDemuxerPlugin::GetFrameLength(const uint8_t *data)
+int AACDemuxerPlugin::GetFrameLength(const uint8_t* data)
 {
     return ((data[3] & 0x03) << 11) | (data[4] << 3) | ((data[5] & 0xE0) >> 5); // 根据协议计算帧长
 }
 
-int AACDemuxerPlugin::AudioDemuxerAACOpen(AudioDemuxerUserArg *userArg)
+int AACDemuxerPlugin::AudioDemuxerAACOpen(AudioDemuxerUserArg* userArg)
 {
     return 0;
 }
@@ -324,10 +316,10 @@ int AACDemuxerPlugin::AudioDemuxerAACClose()
     return 0;
 }
 
-int AACDemuxerPlugin::AudioDemuxerAACPrepare(const uint8_t *buf, uint32_t len, AACDemuxerRst *rst)
+int AACDemuxerPlugin::AudioDemuxerAACPrepare(const uint8_t* buf, uint32_t len, AACDemuxerRst* rst)
 {
     if (IsAACPattern(buf)) {
-        int mpegVersionIndex  = ((buf[1] & 0x0F) >> 3); // 根据协议计算 mpegVersionIndex
+        int mpegVersionIndex = ((buf[1] & 0x0F) >> 3); // 根据协议计算 mpegVersionIndex
         int mpegVersion = -1;
         if (mpegVersionIndex == 0) {
             mpegVersion = 4; // 4
@@ -337,7 +329,7 @@ int AACDemuxerPlugin::AudioDemuxerAACPrepare(const uint8_t *buf, uint32_t len, A
             return -1;
         }
 
-        int sampleIndex = ((buf[2] & 0x3C) >> 2); // 根据协议计算 sampleIndex
+        int sampleIndex = ((buf[2] & 0x3C) >> 2);                           // 根据协议计算 sampleIndex
         int channelCount = ((buf[2] & 0x01) << 2) | ((buf[3] & 0xC0) >> 6); // 根据协议计算 channelCount
 
         int sample = samplingRateMap[sampleIndex];
@@ -353,7 +345,7 @@ int AACDemuxerPlugin::AudioDemuxerAACPrepare(const uint8_t *buf, uint32_t len, A
     }
 }
 
-int AACDemuxerPlugin::AudioDemuxerAACProcess(const uint8_t *buffer, uint32_t bufferLen, AACDemuxerRst *rst)
+int AACDemuxerPlugin::AudioDemuxerAACProcess(const uint8_t* buffer, uint32_t bufferLen, AACDemuxerRst* rst)
 {
     if (rst == nullptr || buffer == nullptr) {
         return -1;
@@ -380,7 +372,7 @@ int AACDemuxerPlugin::AudioDemuxerAACProcess(const uint8_t *buffer, uint32_t buf
         }
 
         if (IsAACPattern(buffer + length)) {
-            rst->frameBuffer = static_cast<uint8_t *>(malloc(length));
+            rst->frameBuffer = static_cast<uint8_t*>(malloc(length));
             if (rst->frameBuffer) {
                 FALSE_LOG(memcpy_s(rst->frameBuffer, length, buffer, length) == 0);
                 rst->frameLength = length;
@@ -400,7 +392,7 @@ int AACDemuxerPlugin::AudioDemuxerAACProcess(const uint8_t *buffer, uint32_t buf
     return 0;
 }
 
-int AACDemuxerPlugin::AudioDemuxerAACFreeFrame(uint8_t *frame)
+int AACDemuxerPlugin::AudioDemuxerAACFreeFrame(uint8_t* frame)
 {
     if (frame) {
         free(frame);
@@ -409,51 +401,51 @@ int AACDemuxerPlugin::AudioDemuxerAACFreeFrame(uint8_t *frame)
 }
 
 namespace {
-    int IsAACPattern(const uint8_t *data)
-    {
-        return data[0] == 0xff && (data[1] & 0xf0) == 0xf0 && (data[1] & 0x06) == 0x00; // 根据协议判断是否为AAC帧
-    }
-
-    int Sniff(const std::string& name, std::shared_ptr<DataSource> dataSource)
-    {
-        auto buffer = std::make_shared<Buffer>();
-        auto bufData = buffer->AllocMemory(nullptr, PROBE_READ_LENGTH);
-        auto result = dataSource->ReadAt(0, buffer, static_cast<size_t>(PROBE_READ_LENGTH));
-        if (result != Status::OK) {
-            return 0;
-        }
-        auto inputDataPtr = const_cast<uint8_t *>(bufData->GetReadOnlyData());
-        if (IsAACPattern(inputDataPtr) == 0) {
-            MEDIA_LOG_W("Not AAC format");
-            return 0;
-        }
-        return MAX_RANK;
-    }
-
-    Status RegisterPlugin(const std::shared_ptr<Register>& reg)
-    {
-        MEDIA_LOG_I("RegisterPlugin called.");
-        if (!reg) {
-            MEDIA_LOG_E("RegisterPlugin failed due to nullptr pointer for reg.");
-            return Status::ERROR_INVALID_PARAMETER;
-        }
-
-        std::string pluginName = "AACDemuxerPlugin";
-        DemuxerPluginDef regInfo;
-        regInfo.name = pluginName;
-        regInfo.description = "adapter for aac demuxer plugin";
-        regInfo.rank = MAX_RANK;
-        regInfo.creator = [](const std::string &name) -> std::shared_ptr<DemuxerPlugin> {
-            return std::make_shared<AACDemuxerPlugin>(name);
-        };
-        regInfo.sniffer = Sniff;
-        auto rtv = reg->AddPlugin(regInfo);
-        if (rtv != Status::OK) {
-            MEDIA_LOG_I("RegisterPlugin AddPlugin failed with return " PUBLIC_LOG_D32, static_cast<int>(rtv));
-        }
-        return Status::OK;
-    }
+int IsAACPattern(const uint8_t* data)
+{
+    return data[0] == 0xff && (data[1] & 0xf0) == 0xf0 && (data[1] & 0x06) == 0x00; // 根据协议判断是否为AAC帧
 }
+
+int Sniff(const std::string& name, std::shared_ptr<DataSource> dataSource)
+{
+    auto buffer = std::make_shared<Buffer>();
+    auto bufData = buffer->AllocMemory(nullptr, PROBE_READ_LENGTH);
+    auto result = dataSource->ReadAt(0, buffer, static_cast<size_t>(PROBE_READ_LENGTH));
+    if (result != Status::OK) {
+        return 0;
+    }
+    auto inputDataPtr = const_cast<uint8_t*>(bufData->GetReadOnlyData());
+    if (IsAACPattern(inputDataPtr) == 0) {
+        MEDIA_LOG_W("Not AAC format");
+        return 0;
+    }
+    return MAX_RANK;
+}
+
+Status RegisterPlugin(const std::shared_ptr<Register>& reg)
+{
+    MEDIA_LOG_I("RegisterPlugin called.");
+    if (!reg) {
+        MEDIA_LOG_E("RegisterPlugin failed due to nullptr pointer for reg.");
+        return Status::ERROR_INVALID_PARAMETER;
+    }
+
+    std::string pluginName = "AACDemuxerPlugin";
+    DemuxerPluginDef regInfo;
+    regInfo.name = pluginName;
+    regInfo.description = "adapter for aac demuxer plugin";
+    regInfo.rank = MAX_RANK;
+    regInfo.creator = [](const std::string& name) -> std::shared_ptr<DemuxerPlugin> {
+        return std::make_shared<AACDemuxerPlugin>(name);
+    };
+    regInfo.sniffer = Sniff;
+    auto rtv = reg->AddPlugin(regInfo);
+    if (rtv != Status::OK) {
+        MEDIA_LOG_I("RegisterPlugin AddPlugin failed with return " PUBLIC_LOG_D32, static_cast<int>(rtv));
+    }
+    return Status::OK;
+}
+} // namespace
 
 PLUGIN_DEFINITION(AACDemuxer, LicenseType::APACHE_V2, RegisterPlugin, [] {});
 } // namespace AacDemuxer

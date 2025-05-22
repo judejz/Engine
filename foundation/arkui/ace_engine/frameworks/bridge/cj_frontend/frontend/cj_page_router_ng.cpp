@@ -1,16 +1,16 @@
 /*
-* Copyright (c) 2024 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 #include "bridge/cj_frontend/frontend/cj_page_router_ng.h"
@@ -76,9 +76,7 @@ bool LoadNativeViewNG(NativeView* view)
         return false;
     }
     OHOS::wptr<NativeView> weak = view;
-    view->SetRenderDoneCallback([pagePattern] {
-        pagePattern->MarkRenderDone();
-    });
+    view->SetRenderDoneCallback([pagePattern] { pagePattern->MarkRenderDone(); });
     pagePattern->SetOnPageShow([weak]() {
         auto view = weak.promote();
         if (!view) {
@@ -436,7 +434,7 @@ void CJPageRouterNG::BackCheckAlert(const RouterPageInfo& target, const std::str
     if (pagePattern->OnBackPressed()) {
         return;
     }
-    
+
     auto pageInfo = DynamicCast<EntryPageInfo>(pagePattern->GetPageInfo());
     CHECK_NULL_VOID(pageInfo);
     if (pageInfo->GetAlertCallback()) {
@@ -467,19 +465,19 @@ void CJPageRouterNG::LoadPage(int32_t pageId, const RouterPageInfo& target, cons
         CHECK_NULL_VOID(frontend);
         auto taskExecutor = frontend->GetTaskExecutor();
         CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostTask([weak = WeakClaim(this), pageId, target, params, isRestore,
-            needHideLast, needTransition] {
+        taskExecutor->PostTask(
+            [weak = WeakClaim(this), pageId, target, params, isRestore, needHideLast, needTransition] {
                 auto self = weak.Upgrade();
                 CHECK_NULL_VOID(self);
                 self->LoadPage(pageId, target, params, isRestore, needHideLast, needTransition);
-            }, TaskExecutor::TaskType::UI, "CJLoadPage");
+            },
+            TaskExecutor::TaskType::UI, "CJLoadPage");
         return;
     }
 
     auto entryPageInfo = AceType::MakeRefPtr<NG::EntryPageInfo>(pageId, target.url, target.path, params);
     auto pagePattern = AceType::MakeRefPtr<NG::PagePattern>(entryPageInfo);
-    auto pageNode =
-        NG::FrameNode::CreateFrameNode("page", ElementRegister::GetInstance()->MakeUniqueId(), pagePattern);
+    auto pageNode = NG::FrameNode::CreateFrameNode("page", ElementRegister::GetInstance()->MakeUniqueId(), pagePattern);
     pageNode->SetHostPageId(pageId);
 
     pageRouterStack_.emplace_back(pageNode);

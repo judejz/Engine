@@ -41,8 +41,7 @@ ImageReceiverNative* OH_Image_Receiver_InitImageReceiverNative(napi_env env, nap
 }
 
 MIDK_EXPORT
-int32_t OH_Image_Receiver_CreateImageReceiver(napi_env env,
-    struct OhosImageReceiverInfo info, napi_value* res)
+int32_t OH_Image_Receiver_CreateImageReceiver(napi_env env, struct OhosImageReceiverInfo info, napi_value* res)
 {
     ImageReceiverArgs args;
     args.inNum0 = info.width;

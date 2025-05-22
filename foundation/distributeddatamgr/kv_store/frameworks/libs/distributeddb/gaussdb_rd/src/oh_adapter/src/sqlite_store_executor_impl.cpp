@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "sqlite_store_executor_impl.h"
 
@@ -24,7 +24,7 @@
 
 namespace DocumentDB {
 constexpr const uint8_t KEY_TYPE = uint8_t(DocIdType::STRING);
-int SqliteStoreExecutorImpl::CreateDatabase(const std::string &path, const DBConfig &config, sqlite3 *&db)
+int SqliteStoreExecutorImpl::CreateDatabase(const std::string& path, const DBConfig& config, sqlite3*& db)
 {
     if (db != nullptr) {
         return -E_INVALID_ARGS;
@@ -63,7 +63,7 @@ END:
     return errCode;
 }
 
-SqliteStoreExecutorImpl::SqliteStoreExecutorImpl(sqlite3 *handle) : dbHandle_(handle) {}
+SqliteStoreExecutorImpl::SqliteStoreExecutorImpl(sqlite3* handle) : dbHandle_(handle) {}
 
 SqliteStoreExecutorImpl::~SqliteStoreExecutorImpl()
 {
@@ -71,7 +71,7 @@ SqliteStoreExecutorImpl::~SqliteStoreExecutorImpl()
     dbHandle_ = nullptr;
 }
 
-int SqliteStoreExecutorImpl::GetDBConfig(std::string &config)
+int SqliteStoreExecutorImpl::GetDBConfig(std::string& config)
 {
     std::string dbConfigKeyStr = "DB_CONFIG";
     Key dbConfigKey = { dbConfigKeyStr.begin(), dbConfigKeyStr.end() };
@@ -81,7 +81,7 @@ int SqliteStoreExecutorImpl::GetDBConfig(std::string &config)
     return errCode;
 }
 
-int SqliteStoreExecutorImpl::SetDBConfig(const std::string &config)
+int SqliteStoreExecutorImpl::SetDBConfig(const std::string& config)
 {
     std::string dbConfigKeyStr = "DB_CONFIG";
     Key dbConfigKey = { dbConfigKeyStr.begin(), dbConfigKeyStr.end() };
@@ -104,7 +104,7 @@ int SqliteStoreExecutorImpl::Rollback()
     return RDSQLiteUtils::RollbackTransaction(dbHandle_);
 }
 
-int SqliteStoreExecutorImpl::PutData(const std::string &collName, Key &key, const Value &value, bool isNeedAddKeyType)
+int SqliteStoreExecutorImpl::PutData(const std::string& collName, Key& key, const Value& value, bool isNeedAddKeyType)
 {
     if (dbHandle_ == nullptr) {
         return -E_ERROR;
@@ -115,7 +115,7 @@ int SqliteStoreExecutorImpl::PutData(const std::string &collName, Key &key, cons
     std::string sql = "INSERT OR REPLACE INTO '" + collName + "' VALUES (?,?);";
     int errCode = RDSQLiteUtils::ExecSql(
         dbHandle_, sql,
-        [key, value](sqlite3_stmt *stmt) {
+        [key, value](sqlite3_stmt* stmt) {
             RDSQLiteUtils::BindBlobToStatement(stmt, 1, key);
             RDSQLiteUtils::BindBlobToStatement(stmt, 2, value);
             return E_OK;
@@ -132,8 +132,8 @@ int SqliteStoreExecutorImpl::PutData(const std::string &collName, Key &key, cons
     return E_OK;
 }
 
-int SqliteStoreExecutorImpl::InsertData(const std::string &collName, Key &key, const Value &value,
-    bool isNeedAddKeyType)
+int SqliteStoreExecutorImpl::InsertData(
+    const std::string& collName, Key& key, const Value& value, bool isNeedAddKeyType)
 {
     if (dbHandle_ == nullptr) {
         return -E_ERROR;
@@ -144,7 +144,7 @@ int SqliteStoreExecutorImpl::InsertData(const std::string &collName, Key &key, c
     std::string sql = "INSERT INTO '" + collName + "' VALUES (?,?);";
     int errCode = RDSQLiteUtils::ExecSql(
         dbHandle_, sql,
-        [key, value](sqlite3_stmt *stmt) {
+        [key, value](sqlite3_stmt* stmt) {
             RDSQLiteUtils::BindBlobToStatement(stmt, 1, key);
             RDSQLiteUtils::BindBlobToStatement(stmt, 2, value);
             return E_OK;
@@ -161,7 +161,7 @@ int SqliteStoreExecutorImpl::InsertData(const std::string &collName, Key &key, c
     return E_OK;
 }
 
-int SqliteStoreExecutorImpl::GetDataByKey(const std::string &collName, Key &key, Value &value) const
+int SqliteStoreExecutorImpl::GetDataByKey(const std::string& collName, Key& key, Value& value) const
 {
     if (dbHandle_ == nullptr) {
         GLOGE("Invalid db handle.");
@@ -171,11 +171,11 @@ int SqliteStoreExecutorImpl::GetDataByKey(const std::string &collName, Key &key,
     std::string sql = "SELECT value FROM '" + collName + "' WHERE key=?;";
     int errCode = RDSQLiteUtils::ExecSql(
         dbHandle_, sql,
-        [key](sqlite3_stmt *stmt) {
+        [key](sqlite3_stmt* stmt) {
             RDSQLiteUtils::BindBlobToStatement(stmt, 1, key);
             return E_OK;
         },
-        [&value, &innerErrorCode](sqlite3_stmt *stmt, bool &isMatchOneData) {
+        [&value, &innerErrorCode](sqlite3_stmt* stmt, bool& isMatchOneData) {
             RDSQLiteUtils::GetColumnBlobValue(stmt, 0, value);
             innerErrorCode = E_OK;
             return E_OK;
@@ -187,7 +187,7 @@ int SqliteStoreExecutorImpl::GetDataByKey(const std::string &collName, Key &key,
     return innerErrorCode;
 }
 
-int SqliteStoreExecutorImpl::GetDataById(const std::string &collName, Key &key, Value &value) const
+int SqliteStoreExecutorImpl::GetDataById(const std::string& collName, Key& key, Value& value) const
 {
     if (dbHandle_ == nullptr) {
         GLOGE("Invalid db handle.");
@@ -198,11 +198,11 @@ int SqliteStoreExecutorImpl::GetDataById(const std::string &collName, Key &key, 
     std::string sql = "SELECT value FROM '" + collName + "' WHERE key=?;";
     int errCode = RDSQLiteUtils::ExecSql(
         dbHandle_, sql,
-        [key](sqlite3_stmt *stmt) {
+        [key](sqlite3_stmt* stmt) {
             RDSQLiteUtils::BindBlobToStatement(stmt, 1, key);
             return E_OK;
         },
-        [&value, &innerErrorCode](sqlite3_stmt *stmt, bool &isMatchOneData) {
+        [&value, &innerErrorCode](sqlite3_stmt* stmt, bool& isMatchOneData) {
             RDSQLiteUtils::GetColumnBlobValue(stmt, 0, value);
             innerErrorCode = E_OK;
             return E_OK;
@@ -214,7 +214,7 @@ int SqliteStoreExecutorImpl::GetDataById(const std::string &collName, Key &key, 
     return innerErrorCode;
 }
 
-std::string GeneralInsertSql(const std::string &collName, Key &key, int isIdExist)
+std::string GeneralInsertSql(const std::string& collName, Key& key, int isIdExist)
 {
     std::string sqlEqual = "SELECT key, value FROM '" + collName + "' WHERE key=?;";
     std::string sqlOrder = "SELECT key, value FROM '" + collName + "' ORDER BY KEY;";
@@ -226,8 +226,8 @@ std::string GeneralInsertSql(const std::string &collName, Key &key, int isIdExis
     }
 }
 
-void AssignValueToData(std::string &keyStr, const std::string &valueStr, std::pair<std::string, std::string> &values,
-    int &innerErrorCode, bool &isMatchOneData)
+void AssignValueToData(std::string& keyStr, const std::string& valueStr, std::pair<std::string, std::string>& values,
+    int& innerErrorCode, bool& isMatchOneData)
 {
     keyStr.pop_back(); // get id from really key.
     values.first = keyStr;
@@ -236,8 +236,8 @@ void AssignValueToData(std::string &keyStr, const std::string &valueStr, std::pa
     isMatchOneData = true; // this args work in ExecSql fuction
 }
 
-int SqliteStoreExecutorImpl::GetDataByFilter(const std::string &collName, Key &key, const JsonObject &filterObj,
-    std::pair<std::string, std::string> &values, int isIdExist) const
+int SqliteStoreExecutorImpl::GetDataByFilter(const std::string& collName, Key& key, const JsonObject& filterObj,
+    std::pair<std::string, std::string>& values, int isIdExist) const
 {
     if (dbHandle_ == nullptr) {
         GLOGE("Invalid db handle.");
@@ -252,14 +252,14 @@ int SqliteStoreExecutorImpl::GetDataByFilter(const std::string &collName, Key &k
     std::string keyStr(key.begin(), key.end());
     int errCode = RDSQLiteUtils::ExecSql(
         dbHandle_, sql,
-        [key](sqlite3_stmt *stmt) {
+        [key](sqlite3_stmt* stmt) {
             if (!key.empty()) {
                 RDSQLiteUtils::BindBlobToStatement(stmt, 1, key);
             }
             return E_OK;
         },
-        [&keyResult, &innerErrorCode, &valueResult, &filterObj, &values, &isFindMatch](sqlite3_stmt *stmt,
-            bool &isMatchOneData) {
+        [&keyResult, &innerErrorCode, &valueResult, &filterObj, &values, &isFindMatch](
+            sqlite3_stmt* stmt, bool& isMatchOneData) {
             RDSQLiteUtils::GetColumnBlobValue(stmt, 0, keyResult);
             RDSQLiteUtils::GetColumnBlobValue(stmt, 1, valueResult);
             std::string keyStr(keyResult.begin(), keyResult.end());
@@ -287,7 +287,7 @@ int SqliteStoreExecutorImpl::GetDataByFilter(const std::string &collName, Key &k
     return innerErrorCode;
 }
 
-int SqliteStoreExecutorImpl::DelData(const std::string &collName, Key &key)
+int SqliteStoreExecutorImpl::DelData(const std::string& collName, Key& key)
 {
     if (dbHandle_ == nullptr) {
         GLOGE("Invalid db handle.");
@@ -302,7 +302,7 @@ int SqliteStoreExecutorImpl::DelData(const std::string &collName, Key &key)
     std::string sql = "DELETE FROM '" + collName + "' WHERE key=?;";
     errCode = RDSQLiteUtils::ExecSql(
         dbHandle_, sql,
-        [key](sqlite3_stmt *stmt) {
+        [key](sqlite3_stmt* stmt) {
             RDSQLiteUtils::BindBlobToStatement(stmt, 1, key);
             return E_OK;
         },
@@ -317,7 +317,7 @@ int SqliteStoreExecutorImpl::DelData(const std::string &collName, Key &key)
     return errCode;
 }
 
-int SqliteStoreExecutorImpl::CreateCollection(const std::string &name, const std::string &option, bool ignoreExists)
+int SqliteStoreExecutorImpl::CreateCollection(const std::string& name, const std::string& option, bool ignoreExists)
 {
     if (dbHandle_ == nullptr) {
         return -E_ERROR;
@@ -348,7 +348,7 @@ int SqliteStoreExecutorImpl::CreateCollection(const std::string &name, const std
     return errCode;
 }
 
-int SqliteStoreExecutorImpl::DropCollection(const std::string &name, bool ignoreNonExists)
+int SqliteStoreExecutorImpl::DropCollection(const std::string& name, bool ignoreNonExists)
 {
     if (dbHandle_ == nullptr) {
         return -E_ERROR;
@@ -375,17 +375,17 @@ int SqliteStoreExecutorImpl::DropCollection(const std::string &name, bool ignore
     return errCode;
 }
 
-bool SqliteStoreExecutorImpl::IsCollectionExists(const std::string &name, int &errCode)
+bool SqliteStoreExecutorImpl::IsCollectionExists(const std::string& name, int& errCode)
 {
     bool isExists = false;
     std::string sql = "SELECT tbl_name FROM sqlite_master WHERE tbl_name=?;";
     errCode = RDSQLiteUtils::ExecSql(
         dbHandle_, sql,
-        [name](sqlite3_stmt *stmt) {
+        [name](sqlite3_stmt* stmt) {
             RDSQLiteUtils::BindTextToStatement(stmt, 1, name);
             return E_OK;
         },
-        [&isExists](sqlite3_stmt *stmt, bool &isMatchOneData) {
+        [&isExists](sqlite3_stmt* stmt, bool& isMatchOneData) {
             isExists = true;
             return E_OK;
         });
@@ -395,7 +395,7 @@ bool SqliteStoreExecutorImpl::IsCollectionExists(const std::string &name, int &e
     return isExists;
 }
 
-int SqliteStoreExecutorImpl::SetCollectionOption(const std::string &name, const std::string &option)
+int SqliteStoreExecutorImpl::SetCollectionOption(const std::string& name, const std::string& option)
 {
     std::string collOptKeyStr = "COLLECTION_OPTION_" + name;
     Key collOptKey = { collOptKeyStr.begin(), collOptKeyStr.end() };
@@ -403,7 +403,7 @@ int SqliteStoreExecutorImpl::SetCollectionOption(const std::string &name, const 
     return PutData("grd_meta", collOptKey, collOptVal, false); // dont need to add key type;
 }
 
-int SqliteStoreExecutorImpl::CleanCollectionOption(const std::string &name)
+int SqliteStoreExecutorImpl::CleanCollectionOption(const std::string& name)
 {
     std::string collOptKeyStr = "COLLECTION_OPTION_" + name;
     Key collOptKey = { collOptKeyStr.begin(), collOptKeyStr.end() };

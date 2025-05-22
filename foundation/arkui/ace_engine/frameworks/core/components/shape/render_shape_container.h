@@ -76,6 +76,7 @@ public:
     {
         return column_;
     }
+
 protected:
     ShapeViewBox viewBox_;
     bool hasDefineWidth_ = false;

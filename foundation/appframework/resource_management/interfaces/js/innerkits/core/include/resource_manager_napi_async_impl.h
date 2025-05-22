@@ -34,7 +34,7 @@ public:
      * @param functionName The function name
      * @return The resource if resource exist, else errcode and errmessage.
      */
-    virtual napi_value GetResource(napi_env env, napi_callback_info info, const std::string &functionName) override;
+    virtual napi_value GetResource(napi_env env, napi_callback_info info, const std::string& functionName) override;
 
     /**
      * Complete asynchronous function, pass the data to application.
@@ -46,7 +46,6 @@ public:
     static void Complete(napi_env env, napi_status status, void* data);
 
 private:
-
     static std::unordered_map<std::string, std::function<napi_value(napi_env&, napi_callback_info&)>> asyncFuncMatch;
 
     static napi_value GetString(napi_env env, napi_callback_info info);
@@ -101,26 +100,26 @@ private:
 
     static napi_value GetColorByName(napi_env env, napi_callback_info info);
 
-    static napi_value ProcessIdParamV9(napi_env env, napi_callback_info info, const std::string &name,
-        napi_async_execute_callback execute);
+    static napi_value ProcessIdParamV9(
+        napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute);
 
-    static napi_value ProcessResourceParamV9(napi_env env, napi_callback_info info, const std::string &name,
-        napi_async_execute_callback execute);
-    
-    static napi_value ProcessNameParamV9(napi_env env, napi_callback_info info, const std::string &name,
-        napi_async_execute_callback execute);
+    static napi_value ProcessResourceParamV9(
+        napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute);
 
-    static napi_value ProcessOnlyIdParam(napi_env env, napi_callback_info info, const std::string &name,
-        napi_async_execute_callback execute);
+    static napi_value ProcessNameParamV9(
+        napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute);
 
-    static napi_value ProcessIdNameParam(napi_env env, napi_callback_info info, const std::string& name,
-        napi_async_execute_callback execute);
-    
-    static napi_value ProcessNoParam(napi_env env, napi_callback_info info, const std::string &name,
-        napi_async_execute_callback execute);
+    static napi_value ProcessOnlyIdParam(
+        napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute);
 
-    static napi_value GetResult(napi_env env, std::unique_ptr<ResMgrDataContext> &dataContext,
-        const std::string &name, napi_async_execute_callback &execute);
+    static napi_value ProcessIdNameParam(
+        napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute);
+
+    static napi_value ProcessNoParam(
+        napi_env env, napi_callback_info info, const std::string& name, napi_async_execute_callback execute);
+
+    static napi_value GetResult(napi_env env, std::unique_ptr<ResMgrDataContext>& dataContext, const std::string& name,
+        napi_async_execute_callback& execute);
 };
 } // namespace Resource
 } // namespace Global

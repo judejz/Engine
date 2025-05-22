@@ -54,9 +54,8 @@ uint32_t RSInterfacesSystemTest::defaultWidth_ = 480;
 uint32_t RSInterfacesSystemTest::defaultHeight_ = 320;
 float RSInterfacesSystemTest::defaultDensity_ = 2.0;
 int32_t RSInterfacesSystemTest::defaultFlags_ = 0;
-VirtualScreenOption RSInterfacesSystemTest::defaultOption_ = {
-    defaultName_, defaultWidth_, defaultHeight_, defaultDensity_, nullptr, defaultFlags_
-};
+VirtualScreenOption RSInterfacesSystemTest::defaultOption_ = { defaultName_, defaultWidth_, defaultHeight_,
+    defaultDensity_, nullptr, defaultFlags_ };
 const std::string defaultCmd_ = "/system/bin/snapshot_display -i ";
 
 void RSInterfacesSystemTest::SetUpTestCase()
@@ -70,17 +69,11 @@ void RSInterfacesSystemTest::SetUpTestCase()
     defaultOption_.height_ = defaultHeight_;
 }
 
-void RSInterfacesSystemTest::TearDownTestCase()
-{
-}
+void RSInterfacesSystemTest::TearDownTestCase() {}
 
-void RSInterfacesSystemTest::SetUp()
-{
-}
+void RSInterfacesSystemTest::SetUp() {}
 
-void RSInterfacesSystemTest::TearDown()
-{
-}
+void RSInterfacesSystemTest::TearDown() {}
 
 namespace {
 /**
@@ -200,6 +193,6 @@ HWTEST_F(RSInterfacesSystemTest, SetVirtualScreenUsingStatus002, Function | Medi
 {
     RSInterfaces::GetInstance().SetVirtualScreenUsingStatus(false);
 }
-}
+} // namespace
 } // namespace Rosen
 } // namespace OHOS

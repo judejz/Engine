@@ -34,7 +34,7 @@ public:
 
     ErrorCode Configure() override;
 
-    ErrorCode PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset) override;
+    ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
 
     ErrorCode Stop() override;
 
@@ -67,12 +67,12 @@ private:
     std::shared_ptr<OHOS::Media::OSAL::Task> decodeFrameTask_ {};
 
     // this task will dequeue from the plugin and then push to downstream
-    std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_ {nullptr};
+    std::shared_ptr<OHOS::Media::OSAL::Task> pushTask_ { nullptr };
 
-    std::shared_ptr<OHOS::Media::BlockingQueue<OHOS::Media::AVBufferPtr>> inBufQue_ {nullptr};
-    std::queue<AVBufferPtr> outBufQue_;  // PCM data
+    std::shared_ptr<OHOS::Media::BlockingQueue<OHOS::Media::AVBufferPtr>> inBufQue_ { nullptr };
+    std::queue<AVBufferPtr> outBufQue_; // PCM data
     mutable OSAL::Mutex renderMutex_ {};
-    bool stopped_ {false};
+    bool stopped_ { false };
 
     mutable OSAL::ConditionVariable cv_;
     std::atomic<bool> isNeedQueueInputBuffer_;

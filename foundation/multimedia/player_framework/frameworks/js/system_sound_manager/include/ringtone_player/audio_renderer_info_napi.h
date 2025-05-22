@@ -30,11 +30,11 @@ public:
     ~AudioRendererInfoNapi();
 
     static napi_value Init(napi_env env, napi_value exports);
-    static napi_value CreateAudioRendererInfoWrapper(napi_env env,
-        std::unique_ptr<AudioStandard::AudioRendererInfo> &audioRendererInfo);
+    static napi_value CreateAudioRendererInfoWrapper(
+        napi_env env, std::unique_ptr<AudioStandard::AudioRendererInfo>& audioRendererInfo);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value GetContentType(napi_env env, napi_callback_info info);
     static napi_value SetContentType(napi_env env, napi_callback_info info);
@@ -50,6 +50,6 @@ private:
     std::unique_ptr<AudioStandard::AudioRendererInfo> audioRendererInfo_;
     napi_env env_;
 };
-} // namespace media
+} // namespace Media
 } // namespace OHOS
 #endif // AUDIO_RENDERER_INFO_NAPI_H

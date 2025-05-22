@@ -34,7 +34,7 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static FileEntity *GetFileEntity(napi_env env, napi_value raf_entity)
+static FileEntity* GetFileEntity(napi_env env, napi_value raf_entity)
 {
     auto rafEntity = NClass::GetEntityOf<FileEntity>(env, raf_entity);
     if (!rafEntity) {
@@ -87,8 +87,7 @@ bool FileNExporter::Export()
     string className = GetClassName();
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className,
-        FileNExporter::Constructor, move(props));
+    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className, FileNExporter::Constructor, move(props));
     if (!succ) {
         UniError(EIO, true).ThrowErr(exports_.env_);
         return false;

@@ -68,21 +68,21 @@ enum struct LicenseType : uint8_t {
  * @version 1.0
  */
 struct PackageDef {
-    uint32_t pkgVersion;    ///< Package information version, which indicates the latest plug-in interface version
-                            ///< used by the plugin in the package. The default value is PLUGIN_INTERFACE_VERSION.
+    uint32_t pkgVersion; ///< Package information version, which indicates the latest plug-in interface version
+                         ///< used by the plugin in the package. The default value is PLUGIN_INTERFACE_VERSION.
 
-    std::string name;   ///< Package name. The plugin framework registers the plugin using this name.
-                        ///< If the plugins are packaged as a dynamic library, the name of library
-                        ///< must be in the format of "libplugin_<name>.so".
+    std::string name; ///< Package name. The plugin framework registers the plugin using this name.
+                      ///< If the plugins are packaged as a dynamic library, the name of library
+                      ///< must be in the format of "libplugin_<name>.so".
 
     LicenseType
-        licenseType;    ///< The License information of the plugin in the package.
-                        ///< The different plugins must be the same.
-                        ///< The plugin framework processing in the plugin running state based on different license.
+        licenseType; ///< The License information of the plugin in the package.
+                     ///< The different plugins must be the same.
+                     ///< The plugin framework processing in the plugin running state based on different license.
 };
 
 /// Plugin create function. All plugins must implement this function.
-template <typename T>
+template<typename T>
 using PluginCreatorFunc = std::function<std::shared_ptr<T>(const std::string& name)>;
 
 /**
@@ -96,13 +96,13 @@ struct PluginDefBase {
 
     PluginType pluginType = PluginType::INVALID_TYPE; ///< Describe the plugin type, e.g. 'source', 'codec'.
 
-    std::string name;   ///< Indicates the name of a plugin. The name of the same type plugins must be unique.
-                        ///< Plugins with the same name may fail to be registered.
+    std::string name; ///< Indicates the name of a plugin. The name of the same type plugins must be unique.
+                      ///< Plugins with the same name may fail to be registered.
 
     std::string description; ///< Detailed description of the plugin.
 
-    uint32_t rank;  ///< Plugin score. The plugin with a high score may be preferred. You can evaluate the
-                    ///< plugin score in terms of performance, version support, and license. Range: 0 to 100.
+    uint32_t rank; ///< Plugin score. The plugin with a high score may be preferred. You can evaluate the
+                   ///< plugin score in terms of performance, version support, and license. Range: 0 to 100.
 };
 
 /**
@@ -188,17 +188,17 @@ using UnregisterFunc = void (*)();
  * @param registerFunc      Plugin registration function, MUST NOT be NULL.
  * @param unregisterFunc    Plugin deregister function，MUST NOT be NULL.
  */
-#define PLUGIN_DEFINITION(name, license, registerFunc, unregisterFunc)                                                 \
-    PLUGIN_EXPORT OHOS::Media::Plugin::Status PLUGIN_PASTE(register_, name)(                                           \
-        const std::shared_ptr<OHOS::Media::Plugin::PackageRegister>& pkgReg)                                           \
-    {                                                                                                                  \
-        pkgReg->AddPackage({PLUGIN_INTERFACE_VERSION, PLUGIN_STRINGIFY(name), license});                               \
-        std::shared_ptr<OHOS::Media::Plugin::Register> pluginReg = pkgReg;                                             \
-        return registerFunc(pluginReg);                                                                                \
-    }                                                                                                                  \
-    PLUGIN_EXPORT void PLUGIN_PASTE(unregister_, name)()                                                               \
-    {                                                                                                                  \
-        unregisterFunc();                                                                                              \
+#define PLUGIN_DEFINITION(name, license, registerFunc, unregisterFunc)                     \
+    PLUGIN_EXPORT OHOS::Media::Plugin::Status PLUGIN_PASTE(register_, name)(               \
+        const std::shared_ptr<OHOS::Media::Plugin::PackageRegister>& pkgReg)               \
+    {                                                                                      \
+        pkgReg->AddPackage({ PLUGIN_INTERFACE_VERSION, PLUGIN_STRINGIFY(name), license }); \
+        std::shared_ptr<OHOS::Media::Plugin::Register> pluginReg = pkgReg;                 \
+        return registerFunc(pluginReg);                                                    \
+    }                                                                                      \
+    PLUGIN_EXPORT void PLUGIN_PASTE(unregister_, name)()                                   \
+    {                                                                                      \
+        unregisterFunc();                                                                  \
     }
 } // namespace Plugin
 } // namespace Media

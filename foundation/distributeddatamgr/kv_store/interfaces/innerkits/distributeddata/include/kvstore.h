@@ -32,12 +32,12 @@ public:
     /**
      * @brief Forbidden copy constructor.
      */
-    KvStore(const KvStore &) = delete;
+    KvStore(const KvStore&) = delete;
 
     /**
      * @brief Forbidden copy constructor.
      */
-    KvStore &operator=(const KvStore &) = delete;
+    KvStore& operator=(const KvStore&) = delete;
 
     /**
      * @brief Destructor.
@@ -47,7 +47,7 @@ public:
     /**
      * @brief Get kvstore name of this kvstore instance.
      * @return The kvstore name.
-    */
+     */
     virtual StoreId GetStoreId() const = 0;
 
     /**
@@ -62,8 +62,8 @@ public:
      * @param key   The key, key length should not be greater than 256, and can not be empty.
      * @param value The value, value size should be less than IPC transport limit, and can not be empty.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status Put(const Key &key, const Value &value) = 0;
+     */
+    virtual Status Put(const Key& key, const Value& value) = 0;
 
     /**
      * @brief Put a list of entries to kvstore.
@@ -74,16 +74,16 @@ public:
      *
      * @param entries The entries.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status PutBatch(const std::vector<Entry> &entries) = 0;
+     */
+    virtual Status PutBatch(const std::vector<Entry>& entries) = 0;
 
     /**
      * @brief Delete one entry in the kvstore.
      * @param key The key, key length should not be greater than 256, and can not be empty.
      * @return Return SUCCESS for success, others for failure.
      *         delete non-exist key still return KEY NOT FOUND error.
-    */
-    virtual Status Delete(const Key &key) = 0;
+     */
+    virtual Status Delete(const Key& key) = 0;
 
     /**
      * @brief Delete a list of entries in the kvstore.
@@ -95,8 +95,8 @@ public:
      * @param keys The keys.
      * @return Return SUCCESS for success, others for failure.
      *         delete key not exist still return success,
-    */
-    virtual Status DeleteBatch(const std::vector<Key> &keys) = 0;
+     */
+    virtual Status DeleteBatch(const std::vector<Key>& keys) = 0;
 
     /**
      * @brief Start transaction.
@@ -107,7 +107,7 @@ public:
      * all attemption to close this store will fail.
      *
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status StartTransaction() = 0;
 
     /**
@@ -117,7 +117,7 @@ public:
      * any calling of this method outside a transaction will fail.
      *
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status Commit() = 0;
 
     /**
@@ -127,7 +127,7 @@ public:
      * any calling of this method outside a transaction will fail.
      *
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status Rollback() = 0;
 
     /**
@@ -142,7 +142,7 @@ public:
      *                 override OnChange function, when data changed in store,
      *                 OnChange will called in Observer.
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status SubscribeKvStore(SubscribeType type, std::shared_ptr<KvStoreObserver> observer) = 0;
 
     /**
@@ -155,7 +155,7 @@ public:
      * @param type     Strategy for this subscribe, default right now.
      * @param observer Callback client provided in #SubscribeKvStore().
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status UnSubscribeKvStore(SubscribeType type, std::shared_ptr<KvStoreObserver> observer) = 0;
 
     /**
@@ -163,16 +163,16 @@ public:
      * @param file    Target file of backup.
      * @param baseDir Root path of store manager.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status Backup(const std::string &file, const std::string &baseDir) = 0;
+     */
+    virtual Status Backup(const std::string& file, const std::string& baseDir) = 0;
 
     /**
      * @brief Restore the store from a specified backup file.
      * @param file    The file of backup data.
      * @param baseDir Root path of store manager.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status Restore(const std::string &file, const std::string &baseDir) = 0;
+     */
+    virtual Status Restore(const std::string& file, const std::string& baseDir) = 0;
 
     /**
      * @brief Delete the backup files.
@@ -180,10 +180,10 @@ public:
      * @param baseDir Root path of store manager.
      * @param status  Result of delete backup
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status DeleteBackup(const std::vector<std::string> &files, const std::string &baseDir,
-        std::map<std::string, DistributedKv::Status> &status) = 0;
+     */
+    virtual Status DeleteBackup(const std::vector<std::string>& files, const std::string& baseDir,
+        std::map<std::string, DistributedKv::Status>& status) = 0;
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_H

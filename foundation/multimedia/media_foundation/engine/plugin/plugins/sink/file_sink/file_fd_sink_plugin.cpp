@@ -47,8 +47,7 @@ PLUGIN_DEFINITION(FileFdSink, LicenseType::APACHE_V2, FileFdSinkRegister, [] {})
 
 FileFdSinkPlugin::FileFdSinkPlugin(std::string name)
     : OutputSinkPlugin(std::move(name)), fd_(-1), seekable_(Seekable::SEEKABLE)
-{
-}
+{}
 
 FileFdSinkPlugin::~FileFdSinkPlugin()
 {
@@ -58,7 +57,7 @@ FileFdSinkPlugin::~FileFdSinkPlugin()
 Status FileFdSinkPlugin::SetSink(const MediaSink& sink)
 {
     FALSE_RETURN_V((sink.GetProtocolType() == ProtocolType::FD && sink.GetFd() != -1), Status::ERROR_INVALID_DATA);
-    fd_ =  sink.GetFd();
+    fd_ = sink.GetFd();
     return Status::OK;
 }
 

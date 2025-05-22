@@ -33,6 +33,6 @@ class Context;
 std::shared_ptr<Context> GetStageModeContext(napi_env env, napi_value object);
 
 AppExecFwk::Ability* GetCurrentAbility(napi_env env);
-}  // namespace AbilityRuntime
-}  // namespace OHOS
-#endif  // ABILITY_RUNTIME_NAPI_BASE_CONTEXT_H
+} // namespace AbilityRuntime
+} // namespace OHOS
+#endif // ABILITY_RUNTIME_NAPI_BASE_CONTEXT_H

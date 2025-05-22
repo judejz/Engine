@@ -57,12 +57,12 @@ namespace {
 const std::string KERNEL_CONFIG_PATH = "/system/etc/hiview/kernel_leak_config.json";
 constexpr uint32_t MEMUNIT_RATE = 1024;
 constexpr uint32_t MEMORY_REPORT_INTERVAL = 24 * 60 * 60 * 1000; // Each process can report at most once a day.
-constexpr uint32_t FRAME_NUMBER = 10; // Check memory every ten frames.
+constexpr uint32_t FRAME_NUMBER = 10;                            // Check memory every ten frames.
 constexpr const char* MEM_RS_TYPE = "renderservice";
 constexpr const char* MEM_CPU_TYPE = "cpu";
 constexpr const char* MEM_GPU_TYPE = "gpu";
 constexpr const char* MEM_JEMALLOC_TYPE = "jemalloc";
-}
+} // namespace
 
 std::mutex MemoryManager::mutex_;
 std::unordered_map<pid_t, std::pair<std::string, uint64_t>> MemoryManager::pidInfo_;
@@ -95,8 +95,7 @@ void MemoryManager::ReleaseAllGpuResource(Drawing::GPUContext* gpuContext, Drawi
         RS_LOGE("ReleaseGpuResByTag fail, gpuContext is nullptr");
         return;
     }
-    RS_TRACE_NAME_FMT("ReleaseAllGpuResource [Pid:%d Tid:%d Nid:%d Funcid:%d]",
-        tag.fPid, tag.fTid, tag.fWid, tag.fFid);
+    RS_TRACE_NAME_FMT("ReleaseAllGpuResource [Pid:%d Tid:%d Nid:%d Funcid:%d]", tag.fPid, tag.fTid, tag.fWid, tag.fFid);
     gpuContext->ReleaseByTag(tag);
 #endif
 }
@@ -116,8 +115,8 @@ void MemoryManager::ReleaseUnlockGpuResource(Drawing::GPUContext* gpuContext, Dr
         RS_LOGE("ReleaseGpuResByTag fail, gpuContext is nullptr");
         return;
     }
-    RS_TRACE_NAME_FMT("ReleaseUnlockGpuResource [Pid:%d Tid:%d Nid:%d Funcid:%d]",
-        tag.fPid, tag.fTid, tag.fWid, tag.fFid);
+    RS_TRACE_NAME_FMT(
+        "ReleaseUnlockGpuResource [Pid:%d Tid:%d Nid:%d Funcid:%d]", tag.fPid, tag.fTid, tag.fWid, tag.fFid);
     gpuContext->PurgeUnlockedResourcesByTag(false, tag);
 #endif
 }
@@ -178,7 +177,7 @@ void MemoryManager::ReleaseUnlockGpuResource(Drawing::GPUContext* gpuContext, bo
 
 void MemoryManager::ReleaseUnlockAndSafeCacheGpuResource(Drawing::GPUContext* gpuContext)
 {
-#if defined (RS_ENABLE_GL) || defined(RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     if (!gpuContext) {
         RS_LOGE("ReleaseUnlockAndSafeCacheGpuResource fail, gpuContext is nullptr");
         return;
@@ -193,14 +192,14 @@ float MemoryManager::GetAppGpuMemoryInMB(Drawing::GPUContext* gpuContext)
     if (!gpuContext) {
         return 0.f;
     }
-#if defined (RS_ENABLE_GL) || defined(RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     Drawing::TraceMemoryDump trace("category", true);
     gpuContext->DumpMemoryStatistics(&trace);
     auto total = trace.GetGpuMemorySizeInMB();
     float rsMemSize = 0.f;
     for (uint32_t tagtype = RSTagTracker::TAG_SAVELAYER_DRAW_NODE; tagtype <= RSTagTracker::TAG_CAPTURE; tagtype++) {
-        Drawing::GPUResourceTag resourceTag(0, 0, 0, tagtype,
-            RSTagTracker::TagType2String(static_cast<RSTagTracker::TAGTYPE>(tagtype)));
+        Drawing::GPUResourceTag resourceTag(
+            0, 0, 0, tagtype, RSTagTracker::TagType2String(static_cast<RSTagTracker::TAGTYPE>(tagtype)));
         Drawing::TraceMemoryDump gpuTrace("category", true);
         gpuContext->DumpMemoryStatisticsByTag(&gpuTrace, resourceTag);
         rsMemSize += gpuTrace.GetGpuMemorySizeInMB();
@@ -226,7 +225,7 @@ MemoryGraphic MemoryManager::CountPidMemory(int pid, const Drawing::GPUContext* 
     // Count mem of RS
     totalMemGraphic.SetPid(pid);
 
-#if defined (RS_ENABLE_GL) || defined(RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     // Count mem of Skia GPU
     if (gpuContext) {
         Drawing::TraceMemoryDump gpuTracer("category", true);
@@ -243,9 +242,7 @@ MemoryGraphic MemoryManager::CountPidMemory(int pid, const Drawing::GPUContext* 
 void MemoryManager::CountMemory(
     std::vector<pid_t> pids, const Drawing::GPUContext* gpuContext, std::vector<MemoryGraphic>& mems)
 {
-    auto countMem = [&gpuContext, &mems] (pid_t pid) {
-        mems.emplace_back(CountPidMemory(pid, gpuContext));
-    };
+    auto countMem = [&gpuContext, &mems](pid_t pid) { mems.emplace_back(CountPidMemory(pid, gpuContext)); };
     // Count mem of Skia GPU
     std::for_each(pids.begin(), pids.end(), countMem);
 }
@@ -260,8 +257,7 @@ static std::tuple<uint64_t, std::string, RectI> FindGeoById(uint64_t nodeId)
     if (!node) {
         return { windowId, windowName, nodeFrameRect };
     }
-    nodeFrameRect =
-        (node->GetRenderProperties().GetBoundsGeometry())->GetAbsRect();
+    nodeFrameRect = (node->GetRenderProperties().GetBoundsGeometry())->GetAbsRect();
     // Obtain the window according to childId
     auto parent = node->GetParent().lock();
     bool windowsNameFlag = false;
@@ -290,8 +286,8 @@ void MemoryManager::DumpRenderServiceMemory(DfxString& log)
 void MemoryManager::DumpDrawingCpuMemory(DfxString& log)
 {
     // CPU
-    std::string cpuInfo = "Skia CPU caches : pid:" + std::to_string(getpid()) +
-        ", threadId:" + std::to_string(gettid());
+    std::string cpuInfo =
+        "Skia CPU caches : pid:" + std::to_string(getpid()) + ", threadId:" + std::to_string(gettid());
 #ifdef ROSEN_OHOS
     char threadName[16]; // thread name is restricted to 16 bytes
     auto result = pthread_getname_np(pthread_self(), threadName, sizeof(threadName));
@@ -333,7 +329,7 @@ void MemoryManager::DumpGpuCache(
         return;
     }
     /* GPU */
-#if defined (RS_ENABLE_GL) || defined(RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     log.AppendFormat("\n---------------\nSkia GPU Caches:%s\n", name.c_str());
     Drawing::TraceMemoryDump gpuTracer("category", true);
     if (tag) {
@@ -341,10 +337,10 @@ void MemoryManager::DumpGpuCache(
     } else {
         gpuContext->DumpMemoryStatistics(&gpuTracer);
 #ifdef RS_ENABLE_VK
-    if (gettid() == getpid()) {
-        RsVulkanMemStat& memStat = RsVulkanContext::GetSingleton().GetRsVkMemStat();
-        memStat.DumpMemoryStatistics(&gpuTracer);
-    }
+        if (gettid() == getpid()) {
+            RsVulkanMemStat& memStat = RsVulkanContext::GetSingleton().GetRsVkMemStat();
+            memStat.DumpMemoryStatistics(&gpuTracer);
+        }
 #endif
     }
     gpuTracer.LogOutput(log);
@@ -353,14 +349,14 @@ void MemoryManager::DumpGpuCache(
 #endif
 }
 
-void MemoryManager::DumpAllGpuInfo(DfxString& log, const Drawing::GPUContext* gpuContext,
-    std::vector<std::pair<NodeId, std::string>>& nodeTags)
+void MemoryManager::DumpAllGpuInfo(
+    DfxString& log, const Drawing::GPUContext* gpuContext, std::vector<std::pair<NodeId, std::string>>& nodeTags)
 {
     if (!gpuContext) {
         log.AppendFormat("No valid gpu cache instance.\n");
         return;
     }
-#if defined (RS_ENABLE_GL) || defined(RS_ENABLE_VK)
+#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     for (auto& nodeTag : nodeTags) {
         Drawing::GPUResourceTag tag(ExtractPid(nodeTag.first), 0, nodeTag.first, 0, nodeTag.second);
         DumpGpuCache(log, gpuContext, &tag, nodeTag.second);
@@ -368,8 +364,8 @@ void MemoryManager::DumpAllGpuInfo(DfxString& log, const Drawing::GPUContext* gp
 #endif
 }
 
-void MemoryManager::DumpDrawingGpuMemory(DfxString& log, const Drawing::GPUContext* gpuContext,
-    std::vector<std::pair<NodeId, std::string>>& nodeTags)
+void MemoryManager::DumpDrawingGpuMemory(
+    DfxString& log, const Drawing::GPUContext* gpuContext, std::vector<std::pair<NodeId, std::string>>& nodeTags)
 {
     if (!gpuContext) {
         log.AppendFormat("No valid gpu cache instance.\n");
@@ -566,15 +562,12 @@ void MemoryManager::MemoryOverflow(pid_t pid, size_t overflowMemory, bool isGpu)
     RS_LOGE("RSMemoryOverflow pid[%{public}d] cpu[%{public}zu] gpu[%{public}zu]", pid, info.cpuMemory, info.gpuMemory);
 }
 
-void MemoryManager::MemoryOverReport(const pid_t pid, const MemorySnapshotInfo& info, const std::string& bundleName,
-    const std::string& reportName)
+void MemoryManager::MemoryOverReport(
+    const pid_t pid, const MemorySnapshotInfo& info, const std::string& bundleName, const std::string& reportName)
 {
     HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, reportName,
-        OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "PID", pid,
-        "BUNDLE_NAME", bundleName,
-        "CPU_MEMORY", info.cpuMemory,
-        "GPU_MEMORY", info.gpuMemory,
-        "TOTAL_MEMORY", info.TotalMemory());
+        OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, "PID", pid, "BUNDLE_NAME", bundleName, "CPU_MEMORY",
+        info.cpuMemory, "GPU_MEMORY", info.gpuMemory, "TOTAL_MEMORY", info.TotalMemory());
     RS_LOGW("RSMemoryOverReport pid[%d] bundleName[%{public}s] cpu[%{public}zu] gpu[%{public}zu] total[%{public}zu]",
         pid, bundleName.c_str(), info.cpuMemory, info.gpuMemory, info.TotalMemory());
 }

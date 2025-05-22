@@ -27,14 +27,14 @@
 namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
-void MockOneWayNetAddress(Socket::NetAddress &address)
+void MockOneWayNetAddress(Socket::NetAddress& address)
 {
     address.SetAddress(TlsUtilsTest::GetIp(TlsUtilsTest::ChangeToFile(IP_ADDRESS)));
     address.SetPort(std::atoi(TlsUtilsTest::ChangeToFile(PORT).c_str()));
     address.SetFamilyBySaFamily(AF_INET);
 }
 
-void MockOneWayParamOptions(Socket::NetAddress &address, TLSSecureOptions &secureOption, TLSConnectOptions &options)
+void MockOneWayParamOptions(Socket::NetAddress& address, TLSSecureOptions& secureOption, TLSConnectOptions& options)
 {
     secureOption.SetKey(SecureData(TlsUtilsTest::ChangeToFile(PRIVATE_KEY_PEM)));
     secureOption.SetCert(TlsUtilsTest::ChangeToFile(CLIENT_CRT));
@@ -44,12 +44,12 @@ void MockOneWayParamOptions(Socket::NetAddress &address, TLSSecureOptions &secur
     options.SetNetAddress(address);
 }
 
-void SetOneWayHwTestShortParam(TLSSocket &server)
+void SetOneWayHwTestShortParam(TLSSocket& server)
 {
     TLSSecureOptions secureOption;
     Socket::NetAddress address;
     TLSConnectOptions options;
-    std::vector<std::string> caVec = {TlsUtilsTest::ChangeToFile(CA_DER)};
+    std::vector<std::string> caVec = { TlsUtilsTest::ChangeToFile(CA_DER) };
     secureOption.SetCaChain(caVec);
     MockOneWayParamOptions(address, secureOption, options);
 
@@ -57,16 +57,16 @@ void SetOneWayHwTestShortParam(TLSSocket &server)
     server.Connect(options, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 }
 
-void SetOneWayHwTestLongParam(TLSSocket &server)
+void SetOneWayHwTestLongParam(TLSSocket& server)
 {
     Socket::NetAddress address;
     TLSSecureOptions secureOption;
 
-    std::vector<std::string> caVec = {TlsUtilsTest::ChangeToFile(CA_DER)};
+    std::vector<std::string> caVec = { TlsUtilsTest::ChangeToFile(CA_DER) };
     secureOption.SetCaChain(caVec);
     secureOption.SetCipherSuite("AES256-SHA256");
     std::string protocolV13 = "TLSv1.3";
-    std::vector<std::string> protocolVec = {protocolV13};
+    std::vector<std::string> protocolVec = { protocolV13 };
     secureOption.SetProtocolChain(protocolVec);
     TLSConnectOptions options;
     MockOneWayParamOptions(address, secureOption, options);
@@ -155,7 +155,7 @@ HWTEST_F(TlsSocketTest, getRemoteAddressInterface, testing::ext::TestSize.Level2
     TLSSecureOptions secureOption;
     Socket::NetAddress address;
 
-    std::vector<std::string> caVec = {TlsUtilsTest::ChangeToFile(CA_DER)};
+    std::vector<std::string> caVec = { TlsUtilsTest::ChangeToFile(CA_DER) };
     secureOption.SetCaChain(caVec);
     MockOneWayParamOptions(address, secureOption, options);
 
@@ -163,7 +163,7 @@ HWTEST_F(TlsSocketTest, getRemoteAddressInterface, testing::ext::TestSize.Level2
     oneWayService.Connect(options, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     Socket::NetAddress netAddress;
-    oneWayService.GetRemoteAddress([&netAddress](int32_t errCode, const Socket::NetAddress &address) {
+    oneWayService.GetRemoteAddress([&netAddress](int32_t errCode, const Socket::NetAddress& address) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         netAddress.SetAddress(address.GetAddress());
         netAddress.SetPort(address.GetPort());
@@ -192,7 +192,7 @@ HWTEST_F(TlsSocketTest, getStateInterface, testing::ext::TestSize.Level2)
     SetOneWayHwTestShortParam(oneWayService);
 
     Socket::SocketStateBase TlsSocketstate;
-    oneWayService.GetState([&TlsSocketstate](int32_t errCode, const Socket::SocketStateBase &state) {
+    oneWayService.GetState([&TlsSocketstate](int32_t errCode, const Socket::SocketStateBase& state) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         TlsSocketstate = state;
     });
@@ -226,7 +226,7 @@ HWTEST_F(TlsSocketTest, getRemoteCertificateInterface, testing::ext::TestSize.Le
     oneWayService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     oneWayService.GetRemoteCertificate(
-        [](int32_t errCode, const X509CertRawData &cert) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
+        [](int32_t errCode, const X509CertRawData& cert) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     sleep(2);
     (void)oneWayService.Close([](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
@@ -246,7 +246,7 @@ HWTEST_F(TlsSocketTest, protocolInterface, testing::ext::TestSize.Level2)
 
     oneWayService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
     std::string protocolVal;
-    oneWayService.GetProtocol([&protocolVal](int32_t errCode, const std::string &protocol) {
+    oneWayService.GetProtocol([&protocolVal](int32_t errCode, const std::string& protocol) {
         EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS);
         protocolVal = protocol;
     });
@@ -282,13 +282,13 @@ HWTEST_F(TlsSocketTest, getCipherSuiteInterface, testing::ext::TestSize.Level2)
     oneWayService.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_TRUE(errCode == TLSSOCKET_SUCCESS); });
 
     std::vector<std::string> testSuite;
-    oneWayService.GetCipherSuite([&testSuite](int32_t errCode, const std::vector<std::string> &suite) {
+    oneWayService.GetCipherSuite([&testSuite](int32_t errCode, const std::vector<std::string>& suite) {
         if (errCode == TLSSOCKET_SUCCESS) {
             testSuite = suite;
         }
     });
 
-    for (auto const &iter : testSuite) {
+    for (auto const& iter : testSuite) {
         if (iter == "AES256-SHA256") {
             flag = true;
         }
@@ -309,7 +309,7 @@ HWTEST_F(TlsSocketTest, onMessageDataInterface, testing::ext::TestSize.Level2)
     TLSSocket oneWayService;
     SetOneWayHwTestLongParam(oneWayService);
 
-    oneWayService.OnMessage([&getData](const std::string &data, const Socket::SocketRemoteInfo &remoteInfo) {
+    oneWayService.OnMessage([&getData](const std::string& data, const Socket::SocketRemoteInfo& remoteInfo) {
         EXPECT_TRUE(data == getData);
     });
 

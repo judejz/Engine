@@ -28,8 +28,8 @@ public:
     ~TextInputPlugin() = default;
 
     // Implement TextInput
-    RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient>& client,
-        const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) override;
+    RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient>& client, const TextInputConfiguration& config,
+        const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) override;
 
 private:
     ACE_DISALLOW_COPY_AND_MOVE(TextInputPlugin);

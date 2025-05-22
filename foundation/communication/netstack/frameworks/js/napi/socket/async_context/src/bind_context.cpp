@@ -22,9 +22,9 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetStack::Socket {
-BindContext::BindContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+BindContext::BindContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void BindContext::ParseParams(napi_value *params, size_t paramsCount)
+void BindContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
@@ -79,7 +79,7 @@ int BindContext::GetSocketFd() const
     return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
 }
 
-bool BindContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool BindContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_object;
@@ -123,7 +123,7 @@ std::string BindContext::GetErrorMessage() const
     ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
     return errMessage;
 #else
-    char err[MAX_ERR_NUM] = {0};
+    char err[MAX_ERR_NUM] = { 0 };
     (void)strerror_r(errCode, err, MAX_ERR_NUM);
     return err;
 #endif

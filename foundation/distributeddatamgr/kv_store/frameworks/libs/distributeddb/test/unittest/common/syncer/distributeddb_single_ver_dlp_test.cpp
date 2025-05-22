@@ -32,80 +32,79 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    std::shared_ptr<std::string> g_testDir = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    const std::string DEVICE_A = "real_device";
-    const std::string DEVICE_B = "deviceB";
-    const std::string KEY_INSTANCE_ID = "INSTANCE_ID";
-    KvVirtualDevice *g_deviceB = nullptr;
-    DistributedDBToolsUnitTest g_tool;
+std::shared_ptr<std::string> g_testDir = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+const std::string DEVICE_A = "real_device";
+const std::string DEVICE_B = "deviceB";
+const std::string KEY_INSTANCE_ID = "INSTANCE_ID";
+KvVirtualDevice* g_deviceB = nullptr;
+DistributedDBToolsUnitTest g_tool;
 
-    DBStatus OpenDelegate(const std::string &dlpPath, KvStoreNbDelegate *&delegatePtr,
-        KvStoreDelegateManager &mgr, bool syncDualTupleMode = false)
-    {
-        if (g_testDir == nullptr) {
-            return DB_ERROR;
-        }
-        std::string dbPath = *g_testDir + dlpPath;
-        KvStoreConfig storeConfig;
-        storeConfig.dataDir = dbPath;
-        OS::MakeDBDirectory(dbPath);
-        mgr.SetKvStoreConfig(storeConfig);
+DBStatus OpenDelegate(const std::string& dlpPath, KvStoreNbDelegate*& delegatePtr, KvStoreDelegateManager& mgr,
+    bool syncDualTupleMode = false)
+{
+    if (g_testDir == nullptr) {
+        return DB_ERROR;
+    }
+    std::string dbPath = *g_testDir + dlpPath;
+    KvStoreConfig storeConfig;
+    storeConfig.dataDir = dbPath;
+    OS::MakeDBDirectory(dbPath);
+    mgr.SetKvStoreConfig(storeConfig);
 
-        string dir = dbPath + "/single_ver";
-        DIR* dirTmp = opendir(dir.c_str());
-        if (dirTmp == nullptr) {
-            OS::MakeDBDirectory(dir);
-        } else {
-            closedir(dirTmp);
-        }
-
-        KvStoreNbDelegate::Option option;
-        option.syncDualTupleMode = syncDualTupleMode;
-        DBStatus res = OK;
-        mgr.GetKvStore(STORE_ID_1, option, [&delegatePtr, &res](DBStatus status, KvStoreNbDelegate *delegate) {
-            delegatePtr = delegate;
-            res = status;
-        });
-        return res;
+    string dir = dbPath + "/single_ver";
+    DIR* dirTmp = opendir(dir.c_str());
+    if (dirTmp == nullptr) {
+        OS::MakeDBDirectory(dir);
+    } else {
+        closedir(dirTmp);
     }
 
-    DBStatus OpenDelegate(const std::string &dlpPath, RelationalStoreDelegate *&rdbDelegatePtr,
-        RelationalStoreManager &mgr)
-    {
-        if (g_testDir == nullptr) {
-            return DB_ERROR;
-        }
-        std::string dbDir = *g_testDir + dlpPath;
-        OS::MakeDBDirectory(dbDir);
-        std::string dbPath = dbDir + "/test.db";
-        auto db = RelationalTestUtils::CreateDataBase(dbPath);
-        EXPECT_EQ(sqlite3_exec(db, "PRAGMA journal_mode=WAL;", nullptr, nullptr, nullptr), SQLITE_OK);
-        EXPECT_EQ(sqlite3_close_v2(db), SQLITE_OK);
-        db = nullptr;
-        RelationalStoreDelegate::Option option;
-        return mgr.OpenStore(dbPath, STORE_ID_1, option, rdbDelegatePtr);
-    }
-
-    void CloseDelegate(KvStoreNbDelegate *&delegatePtr, KvStoreDelegateManager &mgr, std::string storeID)
-    {
-        if (delegatePtr == nullptr) {
-            return;
-        }
-        EXPECT_EQ(mgr.CloseKvStore(delegatePtr), OK);
-        delegatePtr = nullptr;
-        EXPECT_EQ(mgr.DeleteKvStore(storeID), OK);
-    }
-
-    void CloseDelegate(RelationalStoreDelegate *&delegatePtr, RelationalStoreManager &mgr)
-    {
-        if (delegatePtr == nullptr) {
-            return;
-        }
-        EXPECT_EQ(mgr.CloseStore(delegatePtr), OK);
-        delegatePtr = nullptr;
-    }
+    KvStoreNbDelegate::Option option;
+    option.syncDualTupleMode = syncDualTupleMode;
+    DBStatus res = OK;
+    mgr.GetKvStore(STORE_ID_1, option, [&delegatePtr, &res](DBStatus status, KvStoreNbDelegate* delegate) {
+        delegatePtr = delegate;
+        res = status;
+    });
+    return res;
 }
+
+DBStatus OpenDelegate(const std::string& dlpPath, RelationalStoreDelegate*& rdbDelegatePtr, RelationalStoreManager& mgr)
+{
+    if (g_testDir == nullptr) {
+        return DB_ERROR;
+    }
+    std::string dbDir = *g_testDir + dlpPath;
+    OS::MakeDBDirectory(dbDir);
+    std::string dbPath = dbDir + "/test.db";
+    auto db = RelationalTestUtils::CreateDataBase(dbPath);
+    EXPECT_EQ(sqlite3_exec(db, "PRAGMA journal_mode=WAL;", nullptr, nullptr, nullptr), SQLITE_OK);
+    EXPECT_EQ(sqlite3_close_v2(db), SQLITE_OK);
+    db = nullptr;
+    RelationalStoreDelegate::Option option;
+    return mgr.OpenStore(dbPath, STORE_ID_1, option, rdbDelegatePtr);
+}
+
+void CloseDelegate(KvStoreNbDelegate*& delegatePtr, KvStoreDelegateManager& mgr, std::string storeID)
+{
+    if (delegatePtr == nullptr) {
+        return;
+    }
+    EXPECT_EQ(mgr.CloseKvStore(delegatePtr), OK);
+    delegatePtr = nullptr;
+    EXPECT_EQ(mgr.DeleteKvStore(storeID), OK);
+}
+
+void CloseDelegate(RelationalStoreDelegate*& delegatePtr, RelationalStoreManager& mgr)
+{
+    if (delegatePtr == nullptr) {
+        return;
+    }
+    EXPECT_EQ(mgr.CloseStore(delegatePtr), OK);
+    delegatePtr = nullptr;
+}
+} // namespace
 
 class DistributedDBSingleVerDLPTest : public testing::Test {
 public:
@@ -147,7 +146,7 @@ void DistributedDBSingleVerDLPTest::SetUp(void)
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
 }
@@ -175,20 +174,20 @@ void DistributedDBSingleVerDLPTest::TearDown(void)
 HWTEST_F(DistributedDBSingleVerDLPTest, SameDelegateTest001, TestSize.Level1)
 {
     KvStoreDelegateManager mgr1(APP_ID, USER_ID, INSTANCE_ID_1);
-    KvStoreNbDelegate *delegatePtr1 = nullptr;
+    KvStoreNbDelegate* delegatePtr1 = nullptr;
     EXPECT_EQ(OpenDelegate("/dlp1", delegatePtr1, mgr1), OK);
     ASSERT_NE(delegatePtr1, nullptr);
 
     KvStoreDelegateManager mgr2(APP_ID, USER_ID, INSTANCE_ID_2);
-    KvStoreNbDelegate *delegatePtr2 = nullptr;
+    KvStoreNbDelegate* delegatePtr2 = nullptr;
     EXPECT_EQ(OpenDelegate("/dlp2", delegatePtr2, mgr2), OK);
     ASSERT_NE(delegatePtr2, nullptr);
 
-    Key key1 = {'k', '1'};
-    Value value1 = {'v', '1'};
+    Key key1 = { 'k', '1' };
+    Value value1 = { 'v', '1' };
     delegatePtr1->Put(key1, value1);
-    Key key2 = {'k', '2'};
-    Value value2 = {'v', '2'};
+    Key key2 = { 'k', '2' };
+    Value value2 = { 'v', '2' };
     delegatePtr2->Put(key2, value2);
 
     Value value;
@@ -214,12 +213,12 @@ HWTEST_F(DistributedDBSingleVerDLPTest, SameDelegateTest001, TestSize.Level1)
 HWTEST_F(DistributedDBSingleVerDLPTest, SameDelegateTest002, TestSize.Level1)
 {
     RelationalStoreManager mgr1(APP_ID, USER_ID, INSTANCE_ID_1);
-    RelationalStoreDelegate *rdbDelegatePtr1 = nullptr;
+    RelationalStoreDelegate* rdbDelegatePtr1 = nullptr;
     EXPECT_EQ(OpenDelegate("/dlp1", rdbDelegatePtr1, mgr1), OK);
     ASSERT_NE(rdbDelegatePtr1, nullptr);
 
     RelationalStoreManager mgr2(APP_ID, USER_ID, INSTANCE_ID_2);
-    RelationalStoreDelegate *rdbDelegatePtr2 = nullptr;
+    RelationalStoreDelegate* rdbDelegatePtr2 = nullptr;
     EXPECT_EQ(OpenDelegate("/dlp2", rdbDelegatePtr2, mgr2), OK);
     ASSERT_NE(rdbDelegatePtr2, nullptr);
 
@@ -237,19 +236,19 @@ HWTEST_F(DistributedDBSingleVerDLPTest, SameDelegateTest002, TestSize.Level1)
 HWTEST_F(DistributedDBSingleVerDLPTest, DlpDelegateCRUDTest001, TestSize.Level1)
 {
     KvStoreDelegateManager mgr1(APP_ID, USER_ID, INSTANCE_ID_1);
-    KvStoreNbDelegate *delegatePtr1 = nullptr;
+    KvStoreNbDelegate* delegatePtr1 = nullptr;
     EXPECT_EQ(OpenDelegate("/dlp1", delegatePtr1, mgr1), OK);
     ASSERT_NE(delegatePtr1, nullptr);
 
-    Key key1 = {'k', '1'};
-    Value value1 = {'v', '1'};
+    Key key1 = { 'k', '1' };
+    Value value1 = { 'v', '1' };
     delegatePtr1->Put(key1, value1);
 
     Value value;
     EXPECT_EQ(delegatePtr1->Get(key1, value), OK);
     EXPECT_EQ(value1, value);
 
-    Value value2 = {'v', '2'};
+    Value value2 = { 'v', '2' };
     delegatePtr1->Put(key1, value2);
     EXPECT_EQ(delegatePtr1->Get(key1, value), OK);
     EXPECT_EQ(value2, value);
@@ -270,7 +269,7 @@ HWTEST_F(DistributedDBSingleVerDLPTest, DlpDelegateCRUDTest001, TestSize.Level1)
 HWTEST_F(DistributedDBSingleVerDLPTest, SandboxDelegateSync001, TestSize.Level1)
 {
     KvStoreDelegateManager mgr1(APP_ID, USER_ID, INSTANCE_ID_1);
-    RuntimeConfig::SetPermissionCheckCallback([](const PermissionCheckParam &param, uint8_t flag) {
+    RuntimeConfig::SetPermissionCheckCallback([](const PermissionCheckParam& param, uint8_t flag) {
         if ((flag & PermissionCheckFlag::CHECK_FLAG_RECEIVE) != 0) {
             bool res = false;
             if (param.extraConditions.find(KEY_INSTANCE_ID) != param.extraConditions.end()) {
@@ -284,18 +283,18 @@ HWTEST_F(DistributedDBSingleVerDLPTest, SandboxDelegateSync001, TestSize.Level1)
         }
         return true;
     });
-    RuntimeConfig::SetPermissionConditionCallback([](const PermissionConditionParam &param) {
+    RuntimeConfig::SetPermissionConditionCallback([](const PermissionConditionParam& param) {
         std::map<std::string, std::string> res;
         res.emplace(KEY_INSTANCE_ID, std::to_string(INSTANCE_ID_1));
         return res;
     });
 
-    KvStoreNbDelegate *delegatePtr1 = nullptr;
+    KvStoreNbDelegate* delegatePtr1 = nullptr;
     EXPECT_EQ(OpenDelegate("/dlp1", delegatePtr1, mgr1), OK);
     ASSERT_NE(delegatePtr1, nullptr);
 
-    Key key1 = {'k', '1'};
-    Value value1 = {'v', '1'};
+    Key key1 = { 'k', '1' };
+    Value value1 = { 'v', '1' };
     delegatePtr1->Put(key1, value1);
 
     std::map<std::string, DBStatus> result;
@@ -316,7 +315,7 @@ HWTEST_F(DistributedDBSingleVerDLPTest, SandboxDelegateSync001, TestSize.Level1)
 HWTEST_F(DistributedDBSingleVerDLPTest, SandboxDelegateSync002, TestSize.Level1)
 {
     KvStoreDelegateManager mgr1(APP_ID, USER_ID, INSTANCE_ID_1);
-    RuntimeConfig::SetSyncActivationCheckCallback([](const ActivationCheckParam &param) {
+    RuntimeConfig::SetSyncActivationCheckCallback([](const ActivationCheckParam& param) {
         if (param.userId == USER_ID && param.appId == APP_ID && param.storeId == STORE_ID_1 &&
             param.instanceId == INSTANCE_ID_1) {
             return true;
@@ -324,7 +323,7 @@ HWTEST_F(DistributedDBSingleVerDLPTest, SandboxDelegateSync002, TestSize.Level1)
         return false;
     });
 
-    KvStoreNbDelegate *delegatePtr1 = nullptr;
+    KvStoreNbDelegate* delegatePtr1 = nullptr;
     EXPECT_EQ(OpenDelegate("/dlp1", delegatePtr1, mgr1, true), OK);
     ASSERT_NE(delegatePtr1, nullptr);
 

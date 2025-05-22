@@ -45,8 +45,8 @@ public:
      * @param key   Key of this entry.
      * @param value Value will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status Get(const Key &key, Value &value) = 0;
+     */
+    virtual Status Get(const Key& key, Value& value) = 0;
 
     /**
      * @brief Get value from KvStore by its key.
@@ -57,9 +57,9 @@ public:
      * @param key Key of this entry.
      * @param networkId The networkId of online device.
      * @param onResult Value and Status will be returned in this parameter.
-    */
-    virtual void Get(const Key &key,
-        const std::string &networkId, const std::function<void(Status, Value &&)> &onResult) {}
+     */
+    virtual void Get(const Key& key, const std::string& networkId, const std::function<void(Status, Value&&)>& onResult)
+    {}
 
     /**
      * @brief Get all entries in this store which key start with prefixKey.
@@ -70,56 +70,57 @@ public:
      * @param prefix The prefix to be searched.
      * @param networkId The networkId of online device.
      * @param onResult Entries and Status will be returned in this parameter.
-    */
-    virtual void GetEntries(const Key &prefix,
-        const std::string &networkId, const std::function<void(Status, std::vector<Entry> &&)> &onResult) {}
+     */
+    virtual void GetEntries(const Key& prefix, const std::string& networkId,
+        const std::function<void(Status, std::vector<Entry>&&)>& onResult)
+    {}
 
     /**
      * @brief Get all entries in this store which key start with prefixKey.
      * @param prefix  The prefix to be searched.
      * @param entries Entries will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetEntries(const Key &prefix, std::vector<Entry> &entries) const = 0;
+     */
+    virtual Status GetEntries(const Key& prefix, std::vector<Entry>& entries) const = 0;
 
     /**
      * @brief Get all entries in this store by query.
      * @param query   The query object.
      * @param entries Entries will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetEntries(const DataQuery &query, std::vector<Entry> &entries) const = 0;
+     */
+    virtual Status GetEntries(const DataQuery& query, std::vector<Entry>& entries) const = 0;
 
     /**
      * @brief Get resultSet in this store which key start with prefixKey.
      * @param prefix    The prefix to be searched.
      * @param resultSet ResultSet will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetResultSet(const Key &prefix, std::shared_ptr<KvStoreResultSet> &resultSet) const = 0;
+     */
+    virtual Status GetResultSet(const Key& prefix, std::shared_ptr<KvStoreResultSet>& resultSet) const = 0;
 
     /**
      * @brief Get resultSet in this store by query.
      * @param query     The query object.
      * @param resultSet ResultSet will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetResultSet(const DataQuery &query, std::shared_ptr<KvStoreResultSet> &resultSet) const = 0;
+     */
+    virtual Status GetResultSet(const DataQuery& query, std::shared_ptr<KvStoreResultSet>& resultSet) const = 0;
 
     /**
      * @brief Close the resultSet returned by GetResultSet.
      * @param resultSet ResultSet will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status CloseResultSet(std::shared_ptr<KvStoreResultSet> &resultSet) = 0;
+     */
+    virtual Status CloseResultSet(std::shared_ptr<KvStoreResultSet>& resultSet) = 0;
 
     /**
      * @brief Get the number of result by query.
      * @param query The query object.
      * @param count Result will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetCount(const DataQuery &query, int &count) const = 0;
+     */
+    virtual Status GetCount(const DataQuery& query, int& count) const = 0;
 
     /**
      * @brief Remove the device data synced from remote.
@@ -128,8 +129,8 @@ public:
      *
      * @param device Device id.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status RemoveDeviceData(const std::string &device) = 0;
+     */
+    virtual Status RemoveDeviceData(const std::string& device) = 0;
 
     /**
      * @brief Get the kvstore security level.
@@ -138,8 +139,8 @@ public:
      *
      * @param secLevel The security level will be returned.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetSecurityLevel(SecurityLevel &secLevel) const = 0;
+     */
+    virtual Status GetSecurityLevel(SecurityLevel& secLevel) const = 0;
 
     /**
      * @brief Sync store with other devices.
@@ -153,8 +154,8 @@ public:
      *                then pull these stores back.
      * @param delay   Allowed delay milli-second to sync.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status Sync(const std::vector<std::string> &devices, SyncMode mode, uint32_t delay) = 0;
+     */
+    virtual Status Sync(const std::vector<std::string>& devices, SyncMode mode, uint32_t delay) = 0;
 
     /**
      * @brief Sync store with other devices only syncing the data which is satisfied with the condition.
@@ -169,8 +170,8 @@ public:
      * @param query        The query condition.
      * @param syncCallback The callback will be called when sync finished.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status Sync(const std::vector<std::string> &devices, SyncMode mode, const DataQuery &query,
+     */
+    virtual Status Sync(const std::vector<std::string>& devices, SyncMode mode, const DataQuery& query,
         std::shared_ptr<KvStoreSyncCallback> syncCallback)
     {
         return Sync(devices, mode, query, syncCallback, 0);
@@ -190,8 +191,8 @@ public:
      * @param delay   Allowed delay milli-second to sync.
      * @param syncCallback The callback will be called when sync finished.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status Sync(const std::vector<std::string> &devices, SyncMode mode, const DataQuery &query,
+     */
+    virtual Status Sync(const std::vector<std::string>& devices, SyncMode mode, const DataQuery& query,
         std::shared_ptr<KvStoreSyncCallback> syncCallback, uint32_t delay)
     {
         return Status::SUCCESS;
@@ -199,8 +200,8 @@ public:
 
     /**
      * @brief Sync store with other device, while delay is 0.
-    */
-    API_EXPORT inline Status Sync(const std::vector<std::string> &devices, SyncMode mode)
+     */
+    API_EXPORT inline Status Sync(const std::vector<std::string>& devices, SyncMode mode)
     {
         return Sync(devices, mode, 0);
     }
@@ -210,8 +211,8 @@ public:
      *
      * which is satisfied with the condition.
      * the callback pointer is nullptr.
-    */
-    API_EXPORT inline Status Sync(const std::vector<std::string> &devices, SyncMode mode, const DataQuery &query)
+     */
+    API_EXPORT inline Status Sync(const std::vector<std::string>& devices, SyncMode mode, const DataQuery& query)
     {
         return Sync(devices, mode, query, nullptr);
     }
@@ -220,28 +221,28 @@ public:
      * @brief Register message for sync operation.
      * @param callback Callback to register.
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status RegisterSyncCallback(std::shared_ptr<KvStoreSyncCallback> callback) = 0;
 
     /**
      * @brief Unregister all message for sync operation.
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status UnRegisterSyncCallback() = 0;
 
     /**
      * @brief Set synchronization parameters of this store.
      * @param syncParam Sync policy parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status SetSyncParam(const KvSyncParam &syncParam) = 0;
+     */
+    virtual Status SetSyncParam(const KvSyncParam& syncParam) = 0;
 
     /**
      * @brief Get synchronization parameters of this store.
      * @param syncParam Sync policy parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetSyncParam(KvSyncParam &syncParam) = 0;
+     */
+    virtual Status GetSyncParam(KvSyncParam& syncParam) = 0;
 
     /**
      * @brief Set capability available for sync.
@@ -251,7 +252,7 @@ public:
      *
      * @param enabled Bool paramater
      * @return Return SUCCESS for success, others for failure.
-    */
+     */
     virtual Status SetCapabilityEnabled(bool enabled) const = 0;
 
     /**
@@ -262,9 +263,9 @@ public:
      * @param localLabels  Local labels defined by a list of string value.
      * @param remoteLabels Remote labels defined by a list of string value.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status SetCapabilityRange(const std::vector<std::string> &localLabels,
-                                      const std::vector<std::string> &remoteLabels) const = 0;
+     */
+    virtual Status SetCapabilityRange(
+        const std::vector<std::string>& localLabels, const std::vector<std::string>& remoteLabels) const = 0;
 
     /**
      * @brief Subscribe store with other devices consistently Synchronize the data
@@ -272,16 +273,16 @@ public:
      * @param devices Device list to sync.
      * @param query   The query condition.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status SubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query) = 0;
+     */
+    virtual Status SubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query) = 0;
 
     /**
      * @brief Unsubscribe store with other devices which is satisfied with the condition.
      * @param devices Device list to sync.
      * @param query   The query condition.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status UnsubscribeWithQuery(const std::vector<std::string> &devices, const DataQuery &query) = 0;
+     */
+    virtual Status UnsubscribeWithQuery(const std::vector<std::string>& devices, const DataQuery& query) = 0;
 
     /**
      * @brief Set identifier.
@@ -290,9 +291,9 @@ public:
      * @param storeId The name of kvstore.
      * @param tagretDev target device list.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status SetIdentifier(const std::string &accountId, const std::string &appId,
-        const std::string &storeId, const std::vector<std::string> &tagretDev)
+     */
+    virtual Status SetIdentifier(const std::string& accountId, const std::string& appId, const std::string& storeId,
+        const std::vector<std::string>& tagretDev)
     {
         return Status::SUCCESS;
     };
@@ -304,7 +305,7 @@ public:
      *
      * @return Return SUCCESS for success, others for failure.
      */
-    virtual Status CloudSync(const AsyncDetail &async)
+    virtual Status CloudSync(const AsyncDetail& async)
     {
         return Status::SUCCESS;
     }
@@ -314,8 +315,8 @@ public:
      * @param device   deviceId.
      * @param entries Entries will be returned in this parameter.
      * @return Return SUCCESS for success, others for failure.
-    */
-    virtual Status GetDeviceEntries(const std::string &device, std::vector<Entry> &entries) const
+     */
+    virtual Status GetDeviceEntries(const std::string& device, std::vector<Entry>& entries) const
     {
         return Status::SUCCESS;
     }
@@ -327,11 +328,11 @@ public:
      *
      * @return Return SUCCESS for success, others for failure.
      */
-    virtual Status SetConfig(const StoreConfig &storeConfig)
+    virtual Status SetConfig(const StoreConfig& storeConfig)
     {
         return Status::SUCCESS;
     }
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // SINGLE_KV_STORE_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // SINGLE_KV_STORE_H

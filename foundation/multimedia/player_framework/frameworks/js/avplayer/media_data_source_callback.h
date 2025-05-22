@@ -29,10 +29,10 @@ namespace Media {
 const std::string READAT_CALLBACK_NAME = "readAt";
 
 struct MediaDataSourceJsCallback {
-    MediaDataSourceJsCallback(const std::string &callbackName, const std::shared_ptr<AVSharedMemory> &mem,
-        uint32_t length, int64_t pos)
-        :callbackName_(callbackName), memory_(mem), length_(length), pos_(pos) {
-    }
+    MediaDataSourceJsCallback(
+        const std::string& callbackName, const std::shared_ptr<AVSharedMemory>& mem, uint32_t length, int64_t pos)
+        : callbackName_(callbackName), memory_(mem), length_(length), pos_(pos)
+    {}
     ~MediaDataSourceJsCallback();
     void WaitResult();
     std::weak_ptr<AutoRef> callback_;
@@ -55,19 +55,20 @@ class MediaDataSourceCallback : public IMediaDataSource, public NoCopyable {
 public:
     MediaDataSourceCallback(napi_env env, int64_t fileSize);
     virtual ~MediaDataSourceCallback();
-    int32_t ReadAt(const std::shared_ptr<AVSharedMemory> &mem, uint32_t length, int64_t pos = -1) override;
-    int32_t GetSize(int64_t &size) override;
-    void SaveCallbackReference(const std::string &name, std::shared_ptr<AutoRef> ref);
-    int32_t GetCallback(const std::string &name, napi_value *callback);
+    int32_t ReadAt(const std::shared_ptr<AVSharedMemory>& mem, uint32_t length, int64_t pos = -1) override;
+    int32_t GetSize(int64_t& size) override;
+    void SaveCallbackReference(const std::string& name, std::shared_ptr<AutoRef> ref);
+    int32_t GetCallback(const std::string& name, napi_value* callback);
     void ClearCallbackReference();
-    static bool AddNapiValueProp(napi_env env, napi_value obj, const std::string &key, napi_value value);
+    static bool AddNapiValueProp(napi_env env, napi_value obj, const std::string& key, napi_value value);
 
     // This interface has been deprecated
-    int32_t ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory> &mem) override;
+    int32_t ReadAt(int64_t pos, uint32_t length, const std::shared_ptr<AVSharedMemory>& mem) override;
     // This interface has been deprecated
-    int32_t ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory> &mem) override;
+    int32_t ReadAt(uint32_t length, const std::shared_ptr<AVSharedMemory>& mem) override;
+
 private:
-    int32_t UvWork(uv_loop_s *loop, uv_work_t *work);
+    int32_t UvWork(uv_loop_s* loop, uv_work_t* work);
     std::mutex mutex_;
     napi_env env_ = nullptr;
     std::map<std::string, std::shared_ptr<AutoRef>> refMap_;

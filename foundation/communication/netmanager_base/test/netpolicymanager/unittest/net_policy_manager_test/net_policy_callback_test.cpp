@@ -67,7 +67,7 @@ int32_t NetPolicyCallbackTest::NetBackgroundPolicyChange(bool isBackgroundPolicy
     return 0;
 }
 
-int32_t NetPolicyCallbackTest::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyCallbackTest::NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     std::cout << "unittest NetQuotaPolicyChange, quotaPolicies.size:" << quotaPolicies.size() << std::endl;
     quotaPoliciesSize_ = quotaPolicies.size();
@@ -75,9 +75,9 @@ int32_t NetPolicyCallbackTest::NetQuotaPolicyChange(const std::vector<NetQuotaPo
     return 0;
 }
 
-int32_t NetPolicyCallbackTest::NetMeteredIfacesChange(std::vector<std::string> &ifaces)
+int32_t NetPolicyCallbackTest::NetMeteredIfacesChange(std::vector<std::string>& ifaces)
 {
-    for (auto &iface : ifaces) {
+    for (auto& iface : ifaces) {
         std::cout << "unittest NetMeteredIfacesChange, iface:" << iface.c_str() << std::endl;
     }
     NotifyAll();

@@ -24,27 +24,20 @@ namespace DistributedDB {
 namespace {
 const std::string DEFAULT_PROCESS_LABEL = "Distributeddb_Anonymous_Process";
 const std::string SCHEDULE_QUEUE_TAG = "NetworkAdapter";
-}
+} // namespace
 
-NetworkAdapter::NetworkAdapter()
-    : processLabel_(DEFAULT_PROCESS_LABEL), processCommunicator_(nullptr)
-{
-}
+NetworkAdapter::NetworkAdapter() : processLabel_(DEFAULT_PROCESS_LABEL), processCommunicator_(nullptr) {}
 
-NetworkAdapter::NetworkAdapter(const std::string &inProcessLabel)
+NetworkAdapter::NetworkAdapter(const std::string& inProcessLabel)
     : processLabel_(inProcessLabel), processCommunicator_(nullptr)
-{
-}
+{}
 
-NetworkAdapter::NetworkAdapter(const std::string &inProcessLabel,
-    const std::shared_ptr<IProcessCommunicator> &inCommunicator)
+NetworkAdapter::NetworkAdapter(
+    const std::string& inProcessLabel, const std::shared_ptr<IProcessCommunicator>& inCommunicator)
     : processLabel_(inProcessLabel), processCommunicator_(inCommunicator)
-{
-}
+{}
 
-NetworkAdapter::~NetworkAdapter()
-{
-}
+NetworkAdapter::~NetworkAdapter() {}
 
 int NetworkAdapter::StartAdapter()
 {
@@ -62,7 +55,7 @@ int NetworkAdapter::StartAdapter()
         return -E_PERIPHERAL_INTERFACE_FAIL;
     }
     errCode = processCommunicator_->RegOnDataReceive(
-        [this](const DeviceInfos &srcDevInfo, const uint8_t *data, uint32_t length) {
+        [this](const DeviceInfos& srcDevInfo, const uint8_t* data, uint32_t length) {
             OnDataReceiveHandler(srcDevInfo, data, length);
         });
     if (errCode != DBStatus::OK) {
@@ -72,9 +65,8 @@ int NetworkAdapter::StartAdapter()
         LOGI("[NAdapt][Start] ROLLBACK: Stop errCode=%d.", static_cast<int>(errCode));
         return -E_PERIPHERAL_INTERFACE_FAIL;
     }
-    errCode = processCommunicator_->RegOnDeviceChange([this](const DeviceInfos &devInfo, bool isOnline) {
-        OnDeviceChangeHandler(devInfo, isOnline);
-    });
+    errCode = processCommunicator_->RegOnDeviceChange(
+        [this](const DeviceInfos& devInfo, bool isOnline) { OnDeviceChangeHandler(devInfo, isOnline); });
     if (errCode != DBStatus::OK) {
         LOGE("[NAdapt][Start] RegOnDeviceChange Fail, errCode=%d.", static_cast<int>(errCode));
         // DO ROLLBACK
@@ -84,7 +76,7 @@ int NetworkAdapter::StartAdapter()
         LOGI("[NAdapt][Start] ROLLBACK: Stop errCode=%d.", static_cast<int>(errCode));
         return -E_PERIPHERAL_INTERFACE_FAIL;
     }
-    processCommunicator_->RegOnSendAble([this](const DeviceInfos &devInfo) {
+    processCommunicator_->RegOnSendAble([this](const DeviceInfos& devInfo) {
         if (onSendableHandle_ != nullptr) {
             onSendableHandle_(devInfo.identifier);
         }
@@ -149,7 +141,7 @@ uint32_t CheckAndAdjustTimeout(uint32_t inTimeout)
         return inTimeout;
     }
 }
-}
+} // namespace
 
 uint32_t NetworkAdapter::GetMtuSize()
 {
@@ -163,7 +155,7 @@ uint32_t NetworkAdapter::GetMtuSize()
     return mtuSize_;
 }
 
-uint32_t NetworkAdapter::GetMtuSize(const std::string &target)
+uint32_t NetworkAdapter::GetMtuSize(const std::string& target)
 {
 #ifndef OMIT_MTU_CACHE
     DeviceInfos devInfo;
@@ -190,7 +182,7 @@ uint32_t NetworkAdapter::GetTimeout()
     return CheckAndAdjustTimeout(timeout);
 }
 
-uint32_t NetworkAdapter::GetTimeout(const std::string &target)
+uint32_t NetworkAdapter::GetTimeout(const std::string& target)
 {
     DeviceInfos devInfos;
     devInfos.identifier = target;
@@ -199,7 +191,7 @@ uint32_t NetworkAdapter::GetTimeout(const std::string &target)
     return CheckAndAdjustTimeout(timeout);
 }
 
-int NetworkAdapter::GetLocalIdentity(std::string &outTarget)
+int NetworkAdapter::GetLocalIdentity(std::string& outTarget)
 {
     std::lock_guard<std::mutex> identityLockGuard(identityMutex_);
     DeviceInfos devInfo = processCommunicator_->GetLocalDeviceInfos();
@@ -214,17 +206,17 @@ int NetworkAdapter::GetLocalIdentity(std::string &outTarget)
     return E_OK;
 }
 
-int NetworkAdapter::SendBytes(const std::string &dstTarget, const uint8_t *bytes, uint32_t length, uint32_t totalLength)
+int NetworkAdapter::SendBytes(const std::string& dstTarget, const uint8_t* bytes, uint32_t length, uint32_t totalLength)
 {
     if (bytes == nullptr || length == 0) {
         return -E_INVALID_ARGS;
     }
-    LOGI("[NAdapt][SendBytes] Enter, to=%s{private}, length=%u, totalLength=%u", dstTarget.c_str(), length,
-        totalLength);
+    LOGI(
+        "[NAdapt][SendBytes] Enter, to=%s{private}, length=%u, totalLength=%u", dstTarget.c_str(), length, totalLength);
     DeviceInfos dstDevInfo;
     dstDevInfo.identifier = dstTarget;
-    DBStatus errCode = processCommunicator_->SendData(dstDevInfo, bytes, length,
-        totalLength > length ? totalLength : length);
+    DBStatus errCode =
+        processCommunicator_->SendData(dstDevInfo, bytes, length, totalLength > length ? totalLength : length);
     if (errCode == DBStatus::RATE_LIMIT) {
         LOGD("[NAdapt][SendBytes] rate limit!");
         return -E_WAIT_RETRY;
@@ -242,25 +234,25 @@ int NetworkAdapter::SendBytes(const std::string &dstTarget, const uint8_t *bytes
     return E_OK;
 }
 
-int NetworkAdapter::RegBytesReceiveCallback(const BytesReceiveCallback &onReceive, const Finalizer &inOper)
+int NetworkAdapter::RegBytesReceiveCallback(const BytesReceiveCallback& onReceive, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onReceiveLockGard(onReceiveMutex_);
     return RegCallBack(onReceive, onReceiveHandle_, inOper, onReceiveFinalizer_);
 }
 
-int NetworkAdapter::RegTargetChangeCallback(const TargetChangeCallback &onChange, const Finalizer &inOper)
+int NetworkAdapter::RegTargetChangeCallback(const TargetChangeCallback& onChange, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onChangeLockGard(onChangeMutex_);
     return RegCallBack(onChange, onChangeHandle_, inOper, onChangeFinalizer_);
 }
 
-int NetworkAdapter::RegSendableCallback(const SendableCallback &onSendable, const Finalizer &inOper)
+int NetworkAdapter::RegSendableCallback(const SendableCallback& onSendable, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> onSendableLockGard(onSendableMutex_);
     return RegCallBack(onSendable, onSendableHandle_, inOper, onSendableFinalizer_);
 }
 
-void NetworkAdapter::OnDataReceiveHandler(const DeviceInfos &srcDevInfo, const uint8_t *data, uint32_t length)
+void NetworkAdapter::OnDataReceiveHandler(const DeviceInfos& srcDevInfo, const uint8_t* data, uint32_t length)
 {
     if (data == nullptr || length == 0) {
         LOGE("[NAdapt][OnDataRecv] data nullptr or length = %u.", length);
@@ -298,7 +290,7 @@ void NetworkAdapter::OnDataReceiveHandler(const DeviceInfos &srcDevInfo, const u
     CheckDeviceOnlineAfterReception(srcDevInfo);
 }
 
-void NetworkAdapter::OnDeviceChangeHandler(const DeviceInfos &devInfo, bool isOnline)
+void NetworkAdapter::OnDeviceChangeHandler(const DeviceInfos& devInfo, bool isOnline)
 {
     LOGI("[NAdapt][OnDeviceChange] Enter, dev=%s{private}, isOnline=%d", devInfo.identifier.c_str(), isOnline);
     // These code is compensation for the probable defect of IProcessCommunicator implementation.
@@ -339,7 +331,7 @@ void NetworkAdapter::SearchOnlineRemoteDeviceAtStartup()
         LOGI("[NAdapt][SearchOnline] Begin Callback In Async Task.");
         std::string localIdentity;
         GetLocalIdentity(localIdentity); // It doesn't matter if getlocal fail and localIdentity be an empty string
-        for (auto &entry : onlineDev) {
+        for (auto& entry : onlineDev) {
             if (entry.identifier == localIdentity) {
                 LOGW("[NAdapt][SearchOnline] Detect Local Device in Remote Device List.");
                 continue;
@@ -359,7 +351,7 @@ void NetworkAdapter::SearchOnlineRemoteDeviceAtStartup()
     }
 }
 
-void NetworkAdapter::CheckDeviceOnlineAfterReception(const DeviceInfos &devInfo)
+void NetworkAdapter::CheckDeviceOnlineAfterReception(const DeviceInfos& devInfo)
 {
     bool isAlreadyOnline = true;
     {
@@ -375,7 +367,7 @@ void NetworkAdapter::CheckDeviceOnlineAfterReception(const DeviceInfos &devInfo)
     }
 }
 
-void NetworkAdapter::CheckDeviceOfflineAfterSendFail(const DeviceInfos &devInfo)
+void NetworkAdapter::CheckDeviceOfflineAfterSendFail(const DeviceInfos& devInfo)
 {
     // Note: only the identifier field of devInfo is valid, enough to call IsSameProcessLabelStartedOnPeerDevice
     bool isAlreadyOffline = true;
@@ -414,13 +406,13 @@ void NetworkAdapter::CheckDeviceOfflineAfterSendFail(const DeviceInfos &devInfo)
     }
 }
 
-bool NetworkAdapter::IsDeviceOnline(const std::string &device)
+bool NetworkAdapter::IsDeviceOnline(const std::string& device)
 {
     std::lock_guard<std::mutex> onlineRemoteDevLockGuard(onlineRemoteDevMutex_);
     return (onlineRemoteDev_.find(device) != onlineRemoteDev_.end());
 }
 
-std::shared_ptr<ExtendHeaderHandle> NetworkAdapter::GetExtendHeaderHandle(const ExtendInfo &paramInfo)
+std::shared_ptr<ExtendHeaderHandle> NetworkAdapter::GetExtendHeaderHandle(const ExtendInfo& paramInfo)
 {
     return processCommunicator_->GetExtendHeaderHandle(paramInfo);
 }

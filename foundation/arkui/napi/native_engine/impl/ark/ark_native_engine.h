@@ -34,19 +34,14 @@
 #include "native_engine/native_engine.h"
 #include "ark_idle_monitor.h"
 
-
-template <bool changeState = true>
+template<bool changeState = true>
 enum class ForceExpandState : int32_t {
     FINISH_COLD_START = 0,
     START_HIGH_SENSITIVE,
     FINISH_HIGH_SENSITIVE,
 };
 
-enum class ModuleTypes : uint8_t {
-    NATIVE_MODULE = 0x01,
-    MODULE_INNER_FILE,
-    UNKNOWN
-};
+enum class ModuleTypes : uint8_t { NATIVE_MODULE = 0x01, MODULE_INNER_FILE, UNKNOWN };
 
 class SerializationData {
 public:
@@ -75,7 +70,8 @@ private:
 };
 
 class NAPI_EXPORT ArkNativeEngine : public NativeEngine {
-friend struct MoudleNameLocker;
+    friend struct MoudleNameLocker;
+
 public:
     // ArkNativeEngine constructor
     ArkNativeEngine(EcmaVM* vm, void* jsEngine, bool isLimitedWorker = false);
@@ -102,11 +98,8 @@ public:
     void NotifyTaskBegin() const override;
     void NotifyTaskFinished() const override;
 
-   // Call function
-    napi_value CallFunction(napi_value thisVar,
-                            napi_value function,
-                            napi_value const* argv,
-                            size_t argc) override;
+    // Call function
+    napi_value CallFunction(napi_value thisVar, napi_value function, napi_value const* argv, size_t argc) override;
     bool RunScriptPath(const char* path, bool checkPath = false) override;
 
     napi_value RunScriptBuffer(const char* path, std::vector<uint8_t>& buffer, bool isBundle) override;
@@ -114,8 +107,8 @@ public:
 
     // Run buffer script
     napi_value RunBufferScript(std::vector<uint8_t>& buffer) override;
-    napi_value RunActor(uint8_t* buffer, size_t size, const char* descriptor,
-        char* entryPoint = nullptr, bool checkPath = false) override;
+    napi_value RunActor(uint8_t* buffer, size_t size, const char* descriptor, char* entryPoint = nullptr,
+        bool checkPath = false) override;
     // Set lib path
     NAPI_EXPORT void SetPackagePath(const std::string appLinPathKey, const std::vector<std::string>& packagePath);
     napi_value CreateInstance(napi_value constructor, napi_value const* argv, size_t argc) override;
@@ -157,12 +150,12 @@ public:
 
     // isVmMode means the internal class in vm is visible.
     // isPrivate means the number and string is not visible.
-    void DumpHeapSnapshot(const std::string& path, bool isVmMode = true,
-        DumpFormat dumpFormat = DumpFormat::JSON, bool isPrivate = false, bool captureNumericValue = false) override;
+    void DumpHeapSnapshot(const std::string& path, bool isVmMode = true, DumpFormat dumpFormat = DumpFormat::JSON,
+        bool isPrivate = false, bool captureNumericValue = false) override;
     void DumpCpuProfile() override;
     // Dump the file into faultlog for heap leak.
-    void DumpHeapSnapshot(bool isVmMode = true, DumpFormat dumpFormat = DumpFormat::JSON,
-        bool isPrivate = false, bool isFullGC = true) override;
+    void DumpHeapSnapshot(bool isVmMode = true, DumpFormat dumpFormat = DumpFormat::JSON, bool isPrivate = false,
+        bool isFullGC = true) override;
     bool BuildNativeAndJsStackTrace(std::string& stackTraceStr) override;
     bool BuildJsStackTrace(std::string& stackTraceStr) override;
 
@@ -193,7 +186,7 @@ public:
     void AllowCrossThreadExecution() const override;
     static void PromiseRejectCallback(void* values);
 
-    void SetMockModuleList(const std::map<std::string, std::string> &list) override;
+    void SetMockModuleList(const std::map<std::string, std::string>& list) override;
     int32_t GetObjectHash(napi_env env, napi_value src) override;
 
     // debugger
@@ -202,18 +195,18 @@ public:
     uint64_t GetCurrentTickMillseconds();
     bool JudgmentDumpExecuteTask(int pid);
     void JudgmentDump(size_t limitSize);
-    void NotifyNativeCalling(const void *nativeAddress);
+    void NotifyNativeCalling(const void* nativeAddress);
 
     void PostFinalizeTasks();
-    void PostAsyncTask(AsyncNativeCallbacksPack *callbacksPack);
+    void PostAsyncTask(AsyncNativeCallbacksPack* callbacksPack);
     void PostTriggerGCTask(TriggerGCData& data);
 
-    ArkFinalizersPack &GetArkFinalizersPack()
+    ArkFinalizersPack& GetArkFinalizersPack()
     {
         return arkFinalizersPack_;
     }
 
-    std::vector<RefFinalizer> &GetPendingAsyncFinalizers()
+    std::vector<RefFinalizer>& GetPendingAsyncFinalizers()
     {
         return pendingAsyncFinalizers_;
     }
@@ -225,12 +218,12 @@ public:
     bool ExecutePermissionCheck() override;
     void RegisterTranslateBySourceMap(SourceMapCallback callback) override;
     std::string ExecuteTranslateBySourceMap(const std::string& rawStack) override;
-        void RegisterSourceMapTranslateCallback(SourceMapTranslateCallback callback) override;
+    void RegisterSourceMapTranslateCallback(SourceMapTranslateCallback callback) override;
     napi_value NapiLoadModule(const char* path, const char* module_info) override;
     napi_value NapiLoadModuleWithInfo(const char* path, const char* module_info) override;
     std::string GetOhmurl(std::string str);
     Local<JSValueRef> NapiLoadNativeModule(std::string path);
-    ModuleTypes CheckLoadType(const std::string &path);
+    ModuleTypes CheckLoadType(const std::string& path);
     NativeReference* GetPromiseRejectCallBackRef()
     {
         return promiseRejectCallbackRef_;
@@ -271,7 +264,7 @@ public:
     bool GetIsNormalizedOhmUrlPack() override;
     bool GetIsDebugModeEnabled() override;
     std::string GetBundleName() override;
-    std::string GetPkgName(const std::string &moduleName) override;
+    std::string GetPkgName(const std::string& moduleName) override;
     bool IsExecuteModuleInAbcFile(std::string bundleName, std::string moduleName, std::string ohmurl) override;
     int GetProcessStartRealTime() override;
     void PostLooperTriggerIdleGCTask();
@@ -281,12 +274,12 @@ public:
 
     static void* GetNativePtrCallBack(void* data);
 
-    static constexpr size_t FINALIZERS_PACK_PENDING_NATIVE_BINDING_SIZE_THRESHOLD = 500 * 1024 * 1024;  // 500 MB
+    static constexpr size_t FINALIZERS_PACK_PENDING_NATIVE_BINDING_SIZE_THRESHOLD = 500 * 1024 * 1024; // 500 MB
 private:
-    static void RunCallbacks(ArkFinalizersPack *finalizersPack);
-    static void RunAsyncCallbacks(std::vector<RefFinalizer> *finalizers);
-    static void RunCallbacks(AsyncNativeCallbacksPack *callbacks);
-    static void RunCallbacks(TriggerGCData *triggerGCData);
+    static void RunCallbacks(ArkFinalizersPack* finalizersPack);
+    static void RunAsyncCallbacks(std::vector<RefFinalizer>* finalizers);
+    static void RunCallbacks(AsyncNativeCallbacksPack* callbacks);
+    static void RunCallbacks(TriggerGCData* triggerGCData);
     static NativeEngine* CreateRuntimeFunc(NativeEngine* engine, void* jsEngine, bool isLimitedWorker = false);
     void IncreasePendingFinalizersPackNativeBindingSize(size_t nativeBindingSize)
     {
@@ -306,9 +299,9 @@ private:
     SourceMapCallback SourceMapCallback_ { nullptr };
     static bool napiProfilerParamReaded;
     bool isLimitedWorker_ = false;
-    size_t pendingFinalizersPackNativeBindingSize_ {0};
+    size_t pendingFinalizersPackNativeBindingSize_ { 0 };
     ArkFinalizersPack arkFinalizersPack_ {};
     std::vector<RefFinalizer> pendingAsyncFinalizers_ {};
-    ArkIdleMonitor *arkIdleMonitor_ {nullptr};
+    ArkIdleMonitor* arkIdleMonitor_ { nullptr };
 };
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_IMPL_ARK_ARK_NATIVE_ENGINE_H */

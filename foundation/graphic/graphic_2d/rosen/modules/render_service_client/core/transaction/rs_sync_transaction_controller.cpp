@@ -30,8 +30,7 @@ RSSyncTransactionController* RSSyncTransactionController::GetInstance()
     return instance_;
 }
 
-RSSyncTransactionController::~RSSyncTransactionController()
-{}
+RSSyncTransactionController::~RSSyncTransactionController() {}
 
 void RSSyncTransactionController::Init()
 {

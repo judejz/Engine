@@ -59,7 +59,9 @@ public:
                 .value_or(GetSliderModeValue(SliderModel::SliderMode::OUTSET) == SliderModel::SliderMode::OUTSET
                               ? theme->GetOutsetTrackThickness()
                               : theme->GetInsetTrackThickness())
-                .ToString().c_str(), filter);
+                .ToString()
+                .c_str(),
+            filter);
         static const std::array<std::string, 4> SLIDER_MODE_TO_STRING = {
             "SliderStyle.OutSet",
             "SliderStyle.InSet",
@@ -69,7 +71,8 @@ public:
         // should be in constructor
         json->PutExtAttr("style",
             SLIDER_MODE_TO_STRING.at(static_cast<int32_t>(GetSliderMode().value_or(SliderModel::SliderMode::OUTSET)))
-                .c_str(), filter);
+                .c_str(),
+            filter);
         auto jsonValue = JsonUtil::Create(true);
         if (jsonValue) {
             if (GetBlockSize().has_value()) {

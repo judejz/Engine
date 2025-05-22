@@ -31,21 +31,21 @@ using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    AudioSystemManager *g_audioManagerInstance = nullptr;
+AudioSystemManager* g_audioManagerInstance = nullptr;
 
-    int32_t g_streamType(0);
-    int32_t g_volumeLevel(0);
-    bool g_isUpdateUi(false);
-    int32_t g_volumeGroupId(0);
-    std::string g_networkId(LOCAL_NETWORK_ID);
-    bool g_isCallbackReceived(false);
+int32_t g_streamType(0);
+int32_t g_volumeLevel(0);
+bool g_isUpdateUi(false);
+int32_t g_volumeGroupId(0);
+std::string g_networkId(LOCAL_NETWORK_ID);
+bool g_isCallbackReceived(false);
 
-    std::string g_callbackName("");
-    std::mutex g_mutex;
-    std::condition_variable g_condVar;
+std::string g_callbackName("");
+std::mutex g_mutex;
+std::condition_variable g_condVar;
 } // namespace
 
-ApplicationCallback::ApplicationCallback(const std::string &testCaseName) : testCaseName_(testCaseName) {}
+ApplicationCallback::ApplicationCallback(const std::string& testCaseName) : testCaseName_(testCaseName) {}
 
 void ApplicationCallback::OnVolumeKeyEvent(VolumeEvent volumeEvent)
 {
@@ -93,15 +93,14 @@ void AudioVolumeChangeUnitTest::TearDown(void) {}
  * EnvConditions: NA
  * CaseDescription:
  */
-HWTEST_F(AudioVolumeChangeUnitTest,  volumeChange_test_001, TestSize.Level1)
+HWTEST_F(AudioVolumeChangeUnitTest, volumeChange_test_001, TestSize.Level1)
 {
     int result;
     int callBackSetResult;
     std::string testCaseName("volumeChange_test_001");
     g_isCallbackReceived = false;
     AudioStreamType streamType = AudioStreamType::STREAM_MUSIC;
-    AudioVolumeType volumeType
-        = static_cast<AudioVolumeType>(streamType);
+    AudioVolumeType volumeType = static_cast<AudioVolumeType>(streamType);
     int volume = 10;
     g_callbackName = testCaseName;
     bool isUpdateUi = false;
@@ -129,15 +128,14 @@ HWTEST_F(AudioVolumeChangeUnitTest,  volumeChange_test_001, TestSize.Level1)
  * EnvConditions: NA
  * CaseDescription:
  */
-HWTEST_F(AudioVolumeChangeUnitTest,  volumeChange_test_002, TestSize.Level1)
+HWTEST_F(AudioVolumeChangeUnitTest, volumeChange_test_002, TestSize.Level1)
 {
     int result;
     int callBackSetResult;
     std::string testCaseName("volumeChange_test_002");
     g_isCallbackReceived = false;
     AudioStreamType streamType = AudioStreamType::STREAM_RING;
-    AudioVolumeType volumeType
-        = static_cast<AudioVolumeType>(streamType);
+    AudioVolumeType volumeType = static_cast<AudioVolumeType>(streamType);
     int volume = 10;
     g_callbackName = testCaseName;
     bool isUpdateUi = false;
@@ -165,7 +163,7 @@ HWTEST_F(AudioVolumeChangeUnitTest,  volumeChange_test_002, TestSize.Level1)
  * EnvConditions: NA
  * CaseDescription:
  */
-HWTEST_F(AudioVolumeChangeUnitTest,  volumeChange_test_003, TestSize.Level1)
+HWTEST_F(AudioVolumeChangeUnitTest, volumeChange_test_003, TestSize.Level1)
 {
     int result;
     int callBackSetResult;

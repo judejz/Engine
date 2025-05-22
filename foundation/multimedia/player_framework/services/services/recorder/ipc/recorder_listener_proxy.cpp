@@ -18,12 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderListenerProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-RecorderListenerProxy::RecorderListenerProxy(const sptr<IRemoteObject> &impl)
+RecorderListenerProxy::RecorderListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardRecorderListener>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -64,7 +64,7 @@ void RecorderListenerProxy::OnInfo(int32_t type, int32_t extra)
     CHECK_AND_RETURN_LOG(error == MSERR_OK, "on info failed, error: %{public}d", error);
 }
 
-void RecorderListenerProxy::OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo)
+void RecorderListenerProxy::OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -78,21 +78,21 @@ void RecorderListenerProxy::OnAudioCaptureChange(const AudioRecorderChangeInfo &
     CHECK_AND_RETURN_LOG(error == MSERR_OK, "on audio capture change failed, error: %{public}d", error);
 }
 
-void RecorderListenerProxy::OnPhotoAssertAvailable(const std::string &uri)
+void RecorderListenerProxy::OnPhotoAssertAvailable(const std::string& uri)
 {
     MessageParcel data;
     MessageParcel reply;
     MessageOption option(MessageOption::TF_ASYNC);
- 
+
     bool token = data.WriteInterfaceToken(RecorderListenerProxy::GetDescriptor());
     CHECK_AND_RETURN_LOG(token, "Failed to write descriptor!");
- 
+
     data.WriteString(uri);
     int error = Remote()->SendRequest(RecorderListenerMsg::ON_PHOTO_ASSERT_AVAILABLE, data, reply, option);
     CHECK_AND_RETURN_LOG(error == MSERR_OK, "on audio capture change failed, error: %{public}d", error);
 }
 
-RecorderListenerCallback::RecorderListenerCallback(const sptr<IStandardRecorderListener> &listener)
+RecorderListenerCallback::RecorderListenerCallback(const sptr<IStandardRecorderListener>& listener)
     : listener_(listener)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -117,14 +117,14 @@ void RecorderListenerCallback::OnInfo(int32_t type, int32_t extra)
     }
 }
 
-void RecorderListenerCallback::OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo)
+void RecorderListenerCallback::OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo)
 {
     if (listener_ != nullptr) {
         listener_->OnAudioCaptureChange(audioRecorderChangeInfo);
     }
 }
- 
-void RecorderListenerCallback::OnPhotoAssertAvailable(const std::string &uri)
+
+void RecorderListenerCallback::OnPhotoAssertAvailable(const std::string& uri)
 {
     if (listener_ != nullptr) {
         listener_->OnPhotoAssertAvailable(uri);

@@ -21,10 +21,7 @@
 namespace DistributedDB {
 class ISyncTarget {
 public:
-    enum TaskType {
-        REQUEST = 1,
-        RESPONSE
-    };
+    enum TaskType { REQUEST = 1, RESPONSE };
 
     virtual ~ISyncTarget() {};
 
@@ -44,10 +41,10 @@ public:
     virtual int GetMode() const = 0;
 
     // Set a SyncOperation
-    virtual void SetSyncOperation(SyncOperation *operation) = 0;
+    virtual void SetSyncOperation(SyncOperation* operation) = 0;
 
     // Get a SyncOperation
-    virtual void GetSyncOperation(SyncOperation *&operation) const = 0;
+    virtual void GetSyncOperation(SyncOperation*& operation) const = 0;
 
     // Is this target is an auto sync
     virtual bool IsAutoSync() const = 0;

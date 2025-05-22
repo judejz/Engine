@@ -21,14 +21,11 @@
 #include "store_types.h"
 
 namespace DistributedDB {
-StorageProxy::StorageProxy(ICloudSyncStorageInterface *iCloud)
-    :store_(iCloud),
-    transactionExeFlag_(false),
-    isWrite_(false)
-{
-}
+StorageProxy::StorageProxy(ICloudSyncStorageInterface* iCloud)
+    : store_(iCloud), transactionExeFlag_(false), isWrite_(false)
+{}
 
-std::shared_ptr<StorageProxy> StorageProxy::GetCloudDb(ICloudSyncStorageInterface *iCloud)
+std::shared_ptr<StorageProxy> StorageProxy::GetCloudDb(ICloudSyncStorageInterface* iCloud)
 {
     std::shared_ptr<StorageProxy> proxy = std::make_shared<StorageProxy>(iCloud);
     proxy->Init();
@@ -52,7 +49,7 @@ int StorageProxy::Close()
     return E_OK;
 }
 
-int StorageProxy::GetLocalWaterMark(const std::string &tableName, Timestamp &localMark)
+int StorageProxy::GetLocalWaterMark(const std::string& tableName, Timestamp& localMark)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -65,7 +62,7 @@ int StorageProxy::GetLocalWaterMark(const std::string &tableName, Timestamp &loc
     return cloudMetaData_->GetLocalWaterMark(AppendWithUserIfNeed(tableName), localMark);
 }
 
-int StorageProxy::GetLocalWaterMarkByMode(const std::string &tableName, Timestamp &localMark, CloudWaterType mode)
+int StorageProxy::GetLocalWaterMarkByMode(const std::string& tableName, Timestamp& localMark, CloudWaterType mode)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -78,7 +75,7 @@ int StorageProxy::GetLocalWaterMarkByMode(const std::string &tableName, Timestam
     return cloudMetaData_->GetLocalWaterMarkByType(AppendWithUserIfNeed(tableName), mode, localMark);
 }
 
-int StorageProxy::PutLocalWaterMark(const std::string &tableName, Timestamp &localMark)
+int StorageProxy::PutLocalWaterMark(const std::string& tableName, Timestamp& localMark)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -91,7 +88,7 @@ int StorageProxy::PutLocalWaterMark(const std::string &tableName, Timestamp &loc
     return cloudMetaData_->SetLocalWaterMark(AppendWithUserIfNeed(tableName), localMark);
 }
 
-int StorageProxy::PutWaterMarkByMode(const std::string &tableName, Timestamp &localMark, CloudWaterType mode)
+int StorageProxy::PutWaterMarkByMode(const std::string& tableName, Timestamp& localMark, CloudWaterType mode)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -104,7 +101,7 @@ int StorageProxy::PutWaterMarkByMode(const std::string &tableName, Timestamp &lo
     return cloudMetaData_->SetLocalWaterMarkByType(AppendWithUserIfNeed(tableName), mode, localMark);
 }
 
-int StorageProxy::GetCloudWaterMark(const std::string &tableName, std::string &cloudMark)
+int StorageProxy::GetCloudWaterMark(const std::string& tableName, std::string& cloudMark)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -113,7 +110,7 @@ int StorageProxy::GetCloudWaterMark(const std::string &tableName, std::string &c
     return cloudMetaData_->GetCloudWaterMark(AppendWithUserIfNeed(tableName), cloudMark);
 }
 
-int StorageProxy::SetCloudWaterMark(const std::string &tableName, std::string &cloudMark)
+int StorageProxy::SetCloudWaterMark(const std::string& tableName, std::string& cloudMark)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -162,8 +159,8 @@ int StorageProxy::Rollback()
     return errCode;
 }
 
-int StorageProxy::GetUploadCount(const QuerySyncObject &query, const bool isCloudForcePush,
-    bool isCompensatedTask, bool isUseWaterMark, int64_t &count)
+int StorageProxy::GetUploadCount(const QuerySyncObject& query, const bool isCloudForcePush, bool isCompensatedTask,
+    bool isUseWaterMark, int64_t& count)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -178,8 +175,8 @@ int StorageProxy::GetUploadCount(const QuerySyncObject &query, const bool isClou
     for (size_t i = 0; i < waterTypeVec.size(); i++) {
         Timestamp tmpMark = 0u;
         if (isUseWaterMark) {
-            int errCode = cloudMetaData_->GetLocalWaterMarkByType(AppendWithUserIfNeed(query.GetTableName()),
-                waterTypeVec[i], tmpMark);
+            int errCode = cloudMetaData_->GetLocalWaterMarkByType(
+                AppendWithUserIfNeed(query.GetTableName()), waterTypeVec[i], tmpMark);
             if (errCode != E_OK) {
                 return errCode;
             }
@@ -193,8 +190,8 @@ int StorageProxy::GetUploadCount(const QuerySyncObject &query, const bool isClou
     return E_OK;
 }
 
-int StorageProxy::GetUploadCount(const std::string &tableName, const Timestamp &localMark,
-    const bool isCloudForcePush, int64_t &count)
+int StorageProxy::GetUploadCount(
+    const std::string& tableName, const Timestamp& localMark, const bool isCloudForcePush, int64_t& count)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -209,8 +206,8 @@ int StorageProxy::GetUploadCount(const std::string &tableName, const Timestamp &
     return store_->GetUploadCount(query, localMark, isCloudForcePush, false, count);
 }
 
-int StorageProxy::GetUploadCount(const QuerySyncObject &query, const Timestamp &localMark,
-    bool isCloudForcePush, bool isCompensatedTask, int64_t &count)
+int StorageProxy::GetUploadCount(const QuerySyncObject& query, const Timestamp& localMark, bool isCloudForcePush,
+    bool isCompensatedTask, int64_t& count)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -223,16 +220,16 @@ int StorageProxy::GetUploadCount(const QuerySyncObject &query, const Timestamp &
     return store_->GetUploadCount(query, localMark, isCloudForcePush, isCompensatedTask, count);
 }
 
-int StorageProxy::GetCloudData(const std::string &tableName, const Timestamp &timeRange,
-    ContinueToken &continueStmtToken, CloudSyncData &cloudDataResult)
+int StorageProxy::GetCloudData(const std::string& tableName, const Timestamp& timeRange,
+    ContinueToken& continueStmtToken, CloudSyncData& cloudDataResult)
 {
     QuerySyncObject querySyncObject;
     querySyncObject.SetTableName(tableName);
     return GetCloudData(querySyncObject, timeRange, continueStmtToken, cloudDataResult);
 }
 
-int StorageProxy::GetCloudData(const QuerySyncObject &querySyncObject, const Timestamp &timeRange,
-    ContinueToken &continueStmtToken, CloudSyncData &cloudDataResult)
+int StorageProxy::GetCloudData(const QuerySyncObject& querySyncObject, const Timestamp& timeRange,
+    ContinueToken& continueStmtToken, CloudSyncData& cloudDataResult)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -250,7 +247,7 @@ int StorageProxy::GetCloudData(const QuerySyncObject &querySyncObject, const Tim
     return store_->GetCloudData(tableSchema, querySyncObject, timeRange, continueStmtToken, cloudDataResult);
 }
 
-int StorageProxy::GetCloudDataNext(ContinueToken &continueStmtToken, CloudSyncData &cloudDataResult) const
+int StorageProxy::GetCloudDataNext(ContinueToken& continueStmtToken, CloudSyncData& cloudDataResult) const
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -263,8 +260,8 @@ int StorageProxy::GetCloudDataNext(ContinueToken &continueStmtToken, CloudSyncDa
     return store_->GetCloudDataNext(continueStmtToken, cloudDataResult);
 }
 
-int StorageProxy::GetCloudGid(const QuerySyncObject &querySyncObject, bool isCloudForcePush,
-    bool isCompensatedTask, std::vector<std::string> &cloudGid)
+int StorageProxy::GetCloudGid(const QuerySyncObject& querySyncObject, bool isCloudForcePush, bool isCompensatedTask,
+    std::vector<std::string>& cloudGid)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -278,8 +275,8 @@ int StorageProxy::GetCloudGid(const QuerySyncObject &querySyncObject, bool isClo
     return store_->GetCloudGid(tableSchema, querySyncObject, isCloudForcePush, isCompensatedTask, cloudGid);
 }
 
-int StorageProxy::GetInfoByPrimaryKeyOrGid(const std::string &tableName, const VBucket &vBucket,
-    DataInfoWithLog &dataInfoWithLog, VBucket &assetInfo)
+int StorageProxy::GetInfoByPrimaryKeyOrGid(
+    const std::string& tableName, const VBucket& vBucket, DataInfoWithLog& dataInfoWithLog, VBucket& assetInfo)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -301,7 +298,7 @@ int StorageProxy::GetInfoByPrimaryKeyOrGid(const std::string &tableName, const V
     return errCode;
 }
 
-int StorageProxy::PutCloudSyncData(const std::string &tableName, DownloadData &downloadData)
+int StorageProxy::PutCloudSyncData(const std::string& tableName, DownloadData& downloadData)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -315,8 +312,8 @@ int StorageProxy::PutCloudSyncData(const std::string &tableName, DownloadData &d
     return store_->PutCloudSyncData(tableName, downloadData);
 }
 
-int StorageProxy::CleanCloudData(ClearMode mode, const std::vector<std::string> &tableNameList,
-    const RelationalSchemaObject &localSchema, std::vector<Asset> &assets)
+int StorageProxy::CleanCloudData(ClearMode mode, const std::vector<std::string>& tableNameList,
+    const RelationalSchemaObject& localSchema, std::vector<Asset>& assets)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -329,12 +326,12 @@ int StorageProxy::CleanCloudData(ClearMode mode, const std::vector<std::string> 
     return store_->CleanCloudData(mode, tableNameList, localSchema, assets);
 }
 
-int StorageProxy::ReleaseContinueToken(ContinueToken &continueStmtToken)
+int StorageProxy::ReleaseContinueToken(ContinueToken& continueStmtToken)
 {
     return store_->ReleaseCloudDataToken(continueStmtToken);
 }
 
-int StorageProxy::CheckSchema(const TableName &tableName) const
+int StorageProxy::CheckSchema(const TableName& tableName) const
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -343,7 +340,7 @@ int StorageProxy::CheckSchema(const TableName &tableName) const
     return store_->ChkSchema(tableName);
 }
 
-int StorageProxy::CheckSchema(std::vector<std::string> &tables)
+int StorageProxy::CheckSchema(std::vector<std::string>& tables)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -352,7 +349,7 @@ int StorageProxy::CheckSchema(std::vector<std::string> &tables)
     if (tables.empty()) {
         return -E_INVALID_ARGS;
     }
-    for (const auto &table : tables) {
+    for (const auto& table : tables) {
         int ret = store_->ChkSchema(table);
         if (ret != E_OK) {
             return ret;
@@ -361,8 +358,8 @@ int StorageProxy::CheckSchema(std::vector<std::string> &tables)
     return E_OK;
 }
 
-int StorageProxy::GetPrimaryColNamesWithAssetsFields(const TableName &tableName, std::vector<std::string> &colNames,
-    std::vector<Field> &assetFields)
+int StorageProxy::GetPrimaryColNamesWithAssetsFields(
+    const TableName& tableName, std::vector<std::string>& colNames, std::vector<Field>& assetFields)
 {
     if (!colNames.empty()) {
         // output parameter should be empty
@@ -380,7 +377,7 @@ int StorageProxy::GetPrimaryColNamesWithAssetsFields(const TableName &tableName,
         LOGE("Cannot get cloud table schema: %d", ret);
         return ret;
     }
-    for (const auto &field : tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         if (field.primary) {
             colNames.push_back(field.colName);
         }
@@ -394,7 +391,7 @@ int StorageProxy::GetPrimaryColNamesWithAssetsFields(const TableName &tableName,
     return E_OK;
 }
 
-int StorageProxy::NotifyChangedData(const std::string &deviceName, ChangedData &&changedData)
+int StorageProxy::NotifyChangedData(const std::string& deviceName, ChangedData&& changedData)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -407,7 +404,7 @@ int StorageProxy::NotifyChangedData(const std::string &deviceName, ChangedData &
     return E_OK;
 }
 
-int StorageProxy::FillCloudAssetForDownload(const std::string &tableName, VBucket &asset, bool isDownloadSuccess)
+int StorageProxy::FillCloudAssetForDownload(const std::string& tableName, VBucket& asset, bool isDownloadSuccess)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -429,7 +426,7 @@ int StorageProxy::SetLogTriggerStatus(bool status)
     return store_->SetLogTriggerStatus(status);
 }
 
-int StorageProxy::FillCloudLogAndAsset(OpType opType, const CloudSyncData &data)
+int StorageProxy::FillCloudLogAndAsset(OpType opType, const CloudSyncData& data)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -457,7 +454,7 @@ Timestamp StorageProxy::EraseNanoTime(DistributedDB::Timestamp localTime)
     return localTime / CloudDbConstant::TEN_THOUSAND * CloudDbConstant::TEN_THOUSAND;
 }
 
-int StorageProxy::CleanWaterMark(const DistributedDB::TableName &tableName)
+int StorageProxy::CleanWaterMark(const DistributedDB::TableName& tableName)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -467,7 +464,7 @@ int StorageProxy::CleanWaterMark(const DistributedDB::TableName &tableName)
     return cloudMetaData_->CleanWaterMark(AppendWithUserIfNeed(tableName));
 }
 
-int StorageProxy::CleanWaterMarkInMemory(const DistributedDB::TableName &tableName)
+int StorageProxy::CleanWaterMarkInMemory(const DistributedDB::TableName& tableName)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (cloudMetaData_ == nullptr) {
@@ -478,7 +475,7 @@ int StorageProxy::CleanWaterMarkInMemory(const DistributedDB::TableName &tableNa
     return E_OK;
 }
 
-void StorageProxy::SetUser(const std::string &user)
+void StorageProxy::SetUser(const std::string& user)
 {
     user_ = user;
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
@@ -487,7 +484,7 @@ void StorageProxy::SetUser(const std::string &user)
     }
 }
 
-int StorageProxy::CreateTempSyncTrigger(const std::string &tableName)
+int StorageProxy::CreateTempSyncTrigger(const std::string& tableName)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -506,7 +503,7 @@ int StorageProxy::ClearAllTempSyncTrigger()
     return store_->ClearAllTempSyncTrigger();
 }
 
-int StorageProxy::IsSharedTable(const std::string &tableName, bool &IsSharedTable)
+int StorageProxy::IsSharedTable(const std::string& tableName, bool& IsSharedTable)
 {
     std::unique_lock<std::shared_mutex> writeLock(storeMutex_);
     if (store_ == nullptr) {
@@ -516,7 +513,7 @@ int StorageProxy::IsSharedTable(const std::string &tableName, bool &IsSharedTabl
     return E_OK;
 }
 
-void StorageProxy::FillCloudGidIfSuccess(const OpType opType, const CloudSyncData &data)
+void StorageProxy::FillCloudGidIfSuccess(const OpType opType, const CloudSyncData& data)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -529,7 +526,7 @@ void StorageProxy::FillCloudGidIfSuccess(const OpType opType, const CloudSyncDat
     }
 }
 
-void StorageProxy::SetCloudTaskConfig(const CloudTaskConfig &config)
+void StorageProxy::SetCloudTaskConfig(const CloudTaskConfig& config)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -539,8 +536,8 @@ void StorageProxy::SetCloudTaskConfig(const CloudTaskConfig &config)
     store_->SetCloudTaskConfig(config);
 }
 
-std::pair<int, uint32_t> StorageProxy::GetAssetsByGidOrHashKey(const std::string &tableName, const std::string &gid,
-    const Bytes &hashKey, VBucket &assets)
+std::pair<int, uint32_t> StorageProxy::GetAssetsByGidOrHashKey(
+    const std::string& tableName, const std::string& gid, const Bytes& hashKey, VBucket& assets)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -555,7 +552,7 @@ std::pair<int, uint32_t> StorageProxy::GetAssetsByGidOrHashKey(const std::string
     return store_->GetAssetsByGidOrHashKey(tableSchema, gid, hashKey, assets);
 }
 
-int StorageProxy::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
+int StorageProxy::SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -564,7 +561,7 @@ int StorageProxy::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
     return store_->SetIAssetLoader(loader);
 }
 
-int StorageProxy::UpdateRecordFlag(const std::string &tableName, bool recordConflict, const LogInfo &logInfo)
+int StorageProxy::UpdateRecordFlag(const std::string& tableName, bool recordConflict, const LogInfo& logInfo)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -573,7 +570,7 @@ int StorageProxy::UpdateRecordFlag(const std::string &tableName, bool recordConf
     return store_->UpdateRecordFlag(tableName, recordConflict, logInfo);
 }
 
-int StorageProxy::GetCompensatedSyncQuery(std::vector<QuerySyncObject> &syncQuery)
+int StorageProxy::GetCompensatedSyncQuery(std::vector<QuerySyncObject>& syncQuery)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -582,8 +579,8 @@ int StorageProxy::GetCompensatedSyncQuery(std::vector<QuerySyncObject> &syncQuer
     return store_->GetCompensatedSyncQuery(syncQuery);
 }
 
-int StorageProxy::MarkFlagAsConsistent(const std::string &tableName, const DownloadData &downloadData,
-    const std::set<std::string> &gidFilters)
+int StorageProxy::MarkFlagAsConsistent(
+    const std::string& tableName, const DownloadData& downloadData, const std::set<std::string>& gidFilters)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -615,7 +612,7 @@ void StorageProxy::CleanAllWaterMark()
     cloudMetaData_->CleanAllWaterMark();
 }
 
-std::string StorageProxy::AppendWithUserIfNeed(const std::string &source) const
+std::string StorageProxy::AppendWithUserIfNeed(const std::string& source) const
 {
     if (user_.empty()) {
         return source;
@@ -623,7 +620,7 @@ std::string StorageProxy::AppendWithUserIfNeed(const std::string &source) const
     return source + "_" + user_;
 }
 
-int StorageProxy::GetCloudDbSchema(std::shared_ptr<DataBaseSchema> &cloudSchema)
+int StorageProxy::GetCloudDbSchema(std::shared_ptr<DataBaseSchema>& cloudSchema)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -636,7 +633,7 @@ std::pair<int, CloudSyncData> StorageProxy::GetLocalCloudVersion()
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
-        return {-E_INTERNAL_ERROR, {}};
+        return { -E_INTERNAL_ERROR, {} };
     }
     return store_->GetLocalCloudVersion();
 }
@@ -650,7 +647,7 @@ CloudSyncConfig StorageProxy::GetCloudSyncConfig() const
     return store_->GetCloudSyncConfig();
 }
 
-bool StorageProxy::IsTableExistReference(const std::string &table)
+bool StorageProxy::IsTableExistReference(const std::string& table)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -659,7 +656,7 @@ bool StorageProxy::IsTableExistReference(const std::string &table)
     return store_->IsTableExistReference(table);
 }
 
-void StorageProxy::ReleaseUploadRecord(const std::string &table, const CloudWaterType &type, Timestamp localWaterMark)
+void StorageProxy::ReleaseUploadRecord(const std::string& table, const CloudWaterType& type, Timestamp localWaterMark)
 {
     std::shared_lock<std::shared_mutex> readLock(storeMutex_);
     if (store_ == nullptr) {
@@ -668,12 +665,12 @@ void StorageProxy::ReleaseUploadRecord(const std::string &table, const CloudWate
     store_->ReleaseUploadRecord(table, type, localWaterMark);
 }
 
-bool StorageProxy::IsTagCloudUpdateLocal(const LogInfo &localInfo, const LogInfo &cloudInfo,
-    SingleVerConflictResolvePolicy policy)
+bool StorageProxy::IsTagCloudUpdateLocal(
+    const LogInfo& localInfo, const LogInfo& cloudInfo, SingleVerConflictResolvePolicy policy)
 {
     if (store_ == nullptr) {
         return false;
     }
     return store_->IsTagCloudUpdateLocal(localInfo, cloudInfo, policy);
 }
-}
+} // namespace DistributedDB

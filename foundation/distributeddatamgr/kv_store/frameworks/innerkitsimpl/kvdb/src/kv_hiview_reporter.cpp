@@ -29,9 +29,9 @@
 
 namespace OHOS::DistributedKv {
 
-static constexpr const char *EVENT_NAME = "DATABASE_CORRUPTED";
-static constexpr const char *DISTRIBUTED_DATAMGR = "DISTDATAMGR";
-constexpr const char *DB_CORRUPTED_POSTFIX = ".corruptedflg";
+static constexpr const char* EVENT_NAME = "DATABASE_CORRUPTED";
+static constexpr const char* DISTRIBUTED_DATAMGR = "DISTDATAMGR";
+constexpr const char* DB_CORRUPTED_POSTFIX = ".corruptedflg";
 struct KVDBCorruptedEvent {
     std::string bundleName;
     std::string moduleName;
@@ -46,7 +46,7 @@ struct KVDBCorruptedEvent {
     std::string appendix;
     std::string errorOccurTime;
 
-    explicit KVDBCorruptedEvent(const Options &options) : storeType("KVDB")
+    explicit KVDBCorruptedEvent(const Options& options) : storeType("KVDB")
     {
         moduleName = options.hapName;
         securityLevel = static_cast<uint32_t>(options.securityLevel);
@@ -55,9 +55,8 @@ struct KVDBCorruptedEvent {
     }
 };
 
-void KVDBFaultHiViewReporter::ReportKVDBCorruptedFault(
-    const Options &options, uint32_t errorCode, int32_t systemErrorNo,
-    const KvStoreTuple &storeTuple, const std::string &appendix)
+void KVDBFaultHiViewReporter::ReportKVDBCorruptedFault(const Options& options, uint32_t errorCode,
+    int32_t systemErrorNo, const KvStoreTuple& storeTuple, const std::string& appendix)
 {
     KVDBCorruptedEvent eventInfo(options);
     eventInfo.errorCode = errorCode;
@@ -85,7 +84,7 @@ std::string KVDBFaultHiViewReporter::GetCurrentMicrosecondTimeFormat()
     auto timestamp = value.count();
 
     std::time_t tt = std::chrono::system_clock::to_time_t(now);
-    std::tm *tm = std::localtime(&tt);
+    std::tm* tm = std::localtime(&tt);
     if (tm == nullptr) {
         ZLOGE("Failed localtime is nullptr");
         return "";
@@ -99,15 +98,15 @@ std::string KVDBFaultHiViewReporter::GetCurrentMicrosecondTimeFormat()
     return oss.str();
 }
 
-void KVDBFaultHiViewReporter::ReportCommonFault(const KVDBCorruptedEvent &eventInfo)
+void KVDBFaultHiViewReporter::ReportCommonFault(const KVDBCorruptedEvent& eventInfo)
 {
-    char *bundleName = const_cast<char *>(eventInfo.bundleName.c_str());
-    char *moduleName = const_cast<char *>(eventInfo.moduleName.c_str());
-    char *storeType = const_cast<char *>(eventInfo.storeType.c_str());
-    char *storeName = const_cast<char *>(eventInfo.storeName.c_str());
+    char* bundleName = const_cast<char*>(eventInfo.bundleName.c_str());
+    char* moduleName = const_cast<char*>(eventInfo.moduleName.c_str());
+    char* storeType = const_cast<char*>(eventInfo.storeType.c_str());
+    char* storeName = const_cast<char*>(eventInfo.storeName.c_str());
     uint32_t checkType = eventInfo.integrityCheck;
-    char *appendix = const_cast<char *>(eventInfo.appendix.c_str());
-    char *errorOccurTime = const_cast<char *>(eventInfo.errorOccurTime.c_str());
+    char* appendix = const_cast<char*>(eventInfo.appendix.c_str());
+    char* errorOccurTime = const_cast<char*>(eventInfo.errorOccurTime.c_str());
     HiSysEventParam params[] = {
         { .name = "BUNDLE_NAME", .t = HISYSEVENT_STRING, .v = { .s = bundleName }, .arraySize = 0 },
         { .name = "MODULE_NAME", .t = HISYSEVENT_STRING, .v = { .s = moduleName }, .arraySize = 0 },
@@ -126,7 +125,7 @@ void KVDBFaultHiViewReporter::ReportCommonFault(const KVDBCorruptedEvent &eventI
     OH_HiSysEvent_Write(DISTRIBUTED_DATAMGR, EVENT_NAME, HISYSEVENT_FAULT, params, sizeof(params) / sizeof(params[0]));
 }
 
-bool KVDBFaultHiViewReporter::IsReportCorruptedFault(const std::string &dbPath, const std::string &storeId)
+bool KVDBFaultHiViewReporter::IsReportCorruptedFault(const std::string& dbPath, const std::string& storeId)
 {
     if (dbPath.empty()) {
         ZLOGW("dbPath path is empty");
@@ -141,7 +140,7 @@ bool KVDBFaultHiViewReporter::IsReportCorruptedFault(const std::string &dbPath, 
     return true;
 }
 
-void KVDBFaultHiViewReporter::CreateCorruptedFlag(const std::string &dbPath, const std::string &storeId)
+void KVDBFaultHiViewReporter::CreateCorruptedFlag(const std::string& dbPath, const std::string& storeId)
 {
     if (dbPath.empty()) {
         ZLOGW("dbPath path is empty");
@@ -157,7 +156,7 @@ void KVDBFaultHiViewReporter::CreateCorruptedFlag(const std::string &dbPath, con
     close(fd);
 }
 
-void KVDBFaultHiViewReporter::DeleteCorruptedFlag(const std::string &dbPath, const std::string &storeId)
+void KVDBFaultHiViewReporter::DeleteCorruptedFlag(const std::string& dbPath, const std::string& storeId)
 {
     if (dbPath.empty()) {
         ZLOGW("dbPath path is empty");
@@ -171,7 +170,7 @@ void KVDBFaultHiViewReporter::DeleteCorruptedFlag(const std::string &dbPath, con
     }
 }
 
-std::string KVDBFaultHiViewReporter::GetDBPath(const std::string &path, const std::string &storeId)
+std::string KVDBFaultHiViewReporter::GetDBPath(const std::string& path, const std::string& storeId)
 {
     std::string reporterDir = "";
     DistributedDB::KvStoreDelegateManager::GetDatabaseDir(storeId, reporterDir);

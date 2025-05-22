@@ -25,9 +25,7 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 
 namespace OHOS {
 namespace Media {
-Thread::Thread(ThreadPriority priority) noexcept : id_(), name_(), priority_(priority), state_()
-{
-}
+Thread::Thread(ThreadPriority priority) noexcept : id_(), name_(), priority_(priority), state_() {}
 
 Thread::Thread(Thread&& other) noexcept
 {
@@ -37,11 +35,11 @@ Thread::Thread(Thread&& other) noexcept
 Thread& Thread::operator=(Thread&& other) noexcept
 {
     if (this != &other) {
-    AutoLock lock(mutex_);
-    id_ = other.id_;
-    name_ = std::move(other.name_);
-    priority_ = other.priority_;
-    state_ = std::move(other.state_);
+        AutoLock lock(mutex_);
+        id_ = other.id_;
+        name_ = std::move(other.name_);
+        priority_ = other.priority_;
+        state_ = std::move(other.state_);
     }
     return *this;
 }
@@ -80,7 +78,7 @@ bool Thread::CreateThread(const std::function<void()>& func)
     pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED);
     pthread_attr_setschedpolicy(&attr, SCHED_RR);
 #endif
-    struct sched_param sched = {static_cast<int>(priority_)};
+    struct sched_param sched = { static_cast<int>(priority_) };
     pthread_attr_setschedparam(&attr, &sched);
 #if defined(THREAD_STACK_SIZE) and THREAD_STACK_SIZE > 0
     pthread_attr_setstacksize(&attr, THREAD_STACK_SIZE);
@@ -114,8 +112,8 @@ void Thread::SetNameInternal()
     if (state_ && !name_.empty()) {
         constexpr int threadNameMaxSize = 15;
         if (name_.size() > threadNameMaxSize) {
-            MEDIA_LOG_W("task name " PUBLIC_LOG_S " exceed max size: " PUBLIC_LOG_D32,
-                        name_.c_str(), threadNameMaxSize);
+            MEDIA_LOG_W(
+                "task name " PUBLIC_LOG_S " exceed max size: " PUBLIC_LOG_D32, name_.c_str(), threadNameMaxSize);
             name_ = name_.substr(0, threadNameMaxSize);
         }
         pthread_setname_np(id_, name_.c_str());
@@ -127,7 +125,7 @@ void* Thread::Run(void* arg) // NOLINT: void*
     std::function<void()> func;
     std::string name;
     {
-        auto currentThread = static_cast<Thread *>(arg);
+        auto currentThread = static_cast<Thread*>(arg);
         AutoLock lock(currentThread->mutex_);
         auto state = currentThread->state_.get();
         if (state == nullptr) {
@@ -138,7 +136,7 @@ void* Thread::Run(void* arg) // NOLINT: void*
     }
     func();
     {
-        auto currentThread = static_cast<Thread *>(arg);
+        auto currentThread = static_cast<Thread*>(arg);
         AutoLock lock(currentThread->mutex_);
         currentThread->state_ = nullptr;
     }

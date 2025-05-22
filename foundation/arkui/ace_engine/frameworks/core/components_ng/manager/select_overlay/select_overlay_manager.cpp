@@ -66,8 +66,8 @@ RefPtr<SelectOverlayProxy> SelectOverlayManager::CreateAndShowSelectOverlay(
 
     auto taskExecutor = Container::CurrentTaskExecutor();
     taskExecutor->PostTask(
-        [weakRoot = rootNodeWeak_, overlayNode = selectOverlayNode, animation,
-            isUsingMouse = infoPtr->isUsingMouse, weak = WeakClaim(this), weakCaller = infoPtr->callerFrameNode] {
+        [weakRoot = rootNodeWeak_, overlayNode = selectOverlayNode, animation, isUsingMouse = infoPtr->isUsingMouse,
+            weak = WeakClaim(this), weakCaller = infoPtr->callerFrameNode] {
             auto selectOverlayManager = weak.Upgrade();
             CHECK_NULL_VOID(selectOverlayManager);
             CHECK_NULL_VOID(overlayNode);

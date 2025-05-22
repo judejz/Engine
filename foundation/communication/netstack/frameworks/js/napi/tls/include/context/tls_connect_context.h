@@ -33,7 +33,7 @@ class TLSConnectContext final : public BaseContext {
 public:
     friend class TLSSocketExec;
     TLSConnectContext() = delete;
-    explicit TLSConnectContext(napi_env env, EventManager *manager);
+    explicit TLSConnectContext(napi_env env, EventManager* manager);
 
 public:
     TLSConnectOptions connectOptions_;
@@ -42,13 +42,13 @@ public:
     std::vector<std::string> x509Certificates_;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
-    TLSConnectOptions ReadTLSConnectOptions(napi_env env, napi_value *params);
-    TLSSecureOptions ReadTLSSecureOptions(napi_env env, napi_value *params);
-    Socket::NetAddress ReadNetAddress(napi_env env, napi_value *params);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
+    TLSConnectOptions ReadTLSConnectOptions(napi_env env, napi_value* params);
+    TLSSecureOptions ReadTLSSecureOptions(napi_env env, napi_value* params);
+    Socket::NetAddress ReadNetAddress(napi_env env, napi_value* params);
 };
 using TLSListenContext = TLSConnectContext;
 } // namespace TlsSocket

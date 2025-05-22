@@ -41,23 +41,23 @@ std::string g_vdecName = "";
 struct OH_AVCodecCallback GetVoidCallback()
 {
     struct OH_AVCodecCallback cb;
-    cb.onError = [](OH_AVCodec *codec, int32_t errorCode, void *userData) {
+    cb.onError = [](OH_AVCodec* codec, int32_t errorCode, void* userData) {
         (void)codec;
         (void)errorCode;
         (void)userData;
     };
-    cb.onStreamChanged = [](OH_AVCodec *codec, OH_AVFormat *format, void *userData) {
+    cb.onStreamChanged = [](OH_AVCodec* codec, OH_AVFormat* format, void* userData) {
         (void)codec;
         (void)format;
         (void)userData;
     };
-    cb.onNeedInputBuffer = [](OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData) {
+    cb.onNeedInputBuffer = [](OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData) {
         (void)codec;
         (void)index;
         (void)buffer;
         (void)userData;
     };
-    cb.onNewOutputBuffer = [](OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData) {
+    cb.onNewOutputBuffer = [](OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData) {
         (void)codec;
         (void)index;
         (void)buffer;
@@ -68,24 +68,24 @@ struct OH_AVCodecCallback GetVoidCallback()
 struct OH_AVCodecAsyncCallback GetVoidAsyncCallback()
 {
     struct OH_AVCodecAsyncCallback cb;
-    cb.onError = [](OH_AVCodec *codec, int32_t errorCode, void *userData) {
+    cb.onError = [](OH_AVCodec* codec, int32_t errorCode, void* userData) {
         (void)codec;
         (void)errorCode;
         (void)userData;
     };
-    cb.onStreamChanged = [](OH_AVCodec *codec, OH_AVFormat *format, void *userData) {
+    cb.onStreamChanged = [](OH_AVCodec* codec, OH_AVFormat* format, void* userData) {
         (void)codec;
         (void)format;
         (void)userData;
     };
-    cb.onNeedInputData = [](OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData) {
+    cb.onNeedInputData = [](OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData) {
         (void)codec;
         (void)index;
         (void)data;
         (void)userData;
     };
-    cb.onNeedOutputData = [](OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                             void *userData) {
+    cb.onNeedOutputData = [](OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr,
+                              void* userData) {
         (void)codec;
         (void)index;
         (void)data;
@@ -102,8 +102,8 @@ public:
     void SetUp(void);
     void TearDown(void);
 
-    bool CreateVideoCodecByName(const std::string &decName);
-    bool CreateVideoCodecByMime(const std::string &decMime);
+    bool CreateVideoCodecByName(const std::string& decName);
+    bool CreateVideoCodecByMime(const std::string& decMime);
     void CreateByNameWithParam(int32_t param);
     void SetFormatWithParam(int32_t param);
     void PrepareSource(int32_t param);
@@ -115,14 +115,14 @@ protected:
     std::shared_ptr<VDecCallbackTest> vdecCallback_ = nullptr;
     std::shared_ptr<VDecCallbackTestExt> vdecCallbackExt_ = nullptr;
 #ifdef VIDEODEC_CAPI_UNIT_TEST
-    OH_AVCodec *codec_ = nullptr;
+    OH_AVCodec* codec_ = nullptr;
 #endif
 };
 
 void TEST_SUIT::SetUpTestCase(void)
 {
-    auto capability = CodecListMockFactory::GetCapabilityByCategory((CodecMimeType::VIDEO_AVC).data(), false,
-                                                                    AVCodecCategory::AVCODEC_HARDWARE);
+    auto capability = CodecListMockFactory::GetCapabilityByCategory(
+        (CodecMimeType::VIDEO_AVC).data(), false, AVCodecCategory::AVCODEC_HARDWARE);
     ASSERT_NE(nullptr, capability) << (CodecMimeType::VIDEO_AVC).data() << " can not found!" << std::endl;
     g_vdecName = capability->GetName();
 }
@@ -159,7 +159,7 @@ void TEST_SUIT::TearDown(void)
 #endif
 }
 
-bool TEST_SUIT::CreateVideoCodecByMime(const std::string &decMime)
+bool TEST_SUIT::CreateVideoCodecByMime(const std::string& decMime)
 {
     if (videoDec_->CreateVideoDecMockByMime(decMime) == false || videoDec_->SetCallback(vdecCallback_) != AV_ERR_OK) {
         return false;
@@ -167,7 +167,7 @@ bool TEST_SUIT::CreateVideoCodecByMime(const std::string &decMime)
     return true;
 }
 
-bool TEST_SUIT::CreateVideoCodecByName(const std::string &decName)
+bool TEST_SUIT::CreateVideoCodecByName(const std::string& decName)
 {
     if (videoDec_->isAVBufferMode_) {
         if (videoDec_->CreateVideoDecMockByName(decName) == false ||
@@ -188,20 +188,20 @@ void TEST_SUIT::CreateByNameWithParam(int32_t param)
     std::string codecName = "";
     switch (param) {
         case VCodecTestCode::SW_AVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_SOFTWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), false, AVCodecCategory::AVCODEC_SOFTWARE);
             break;
         case VCodecTestCode::HW_AVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_HARDWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), false, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         case VCodecTestCode::HW_HEVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_HEVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_HARDWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_HEVC.data(), false, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         default:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), false,
-                                                                        AVCodecCategory::AVCODEC_SOFTWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), false, AVCodecCategory::AVCODEC_SOFTWARE);
             break;
     }
     codecName = capability_->GetName();
@@ -218,7 +218,7 @@ void TEST_SUIT::PrepareSource(int32_t param)
     videoDec_->testParam_ = param;
     std::cout << "SourcePath: " << sourcePath << std::endl;
     videoDec_->SetSource(sourcePath);
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     string prefix = "/data/test/media/";
     string fileName = testInfo_->name();
     auto check = [](char it) { return it == '/'; };
@@ -432,7 +432,7 @@ HWTEST_F(TEST_SUIT, VideoDecoder_PushInputBuffer_Invalid_001, TestSize.Level1)
     codec_ = OH_VideoDecoder_CreateByMime((CodecMimeType::VIDEO_AVC).data());
     ASSERT_NE(nullptr, codec_);
     struct OH_AVCodecCallback cb = GetVoidCallback();
-    OH_AVCodecBufferAttr attr = {0, 0, 0, 0};
+    OH_AVCodecBufferAttr attr = { 0, 0, 0, 0 };
     EXPECT_EQ(AV_ERR_OK, OH_VideoDecoder_RegisterCallback(codec_, cb, nullptr));
     EXPECT_EQ(AV_ERR_INVALID_STATE, OH_VideoDecoder_PushInputData(codec_, 0, attr));
 }
@@ -1280,8 +1280,8 @@ HWTEST_P(TEST_SUIT, VideoDecoder_GetOutputDescription_004, TestSize.Level1)
  */
 HWTEST_F(TEST_SUIT, VideoDecoder_HDR_Function_001, TestSize.Level1)
 {
-    capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_HEVC.data(), false,
-                                                                AVCodecCategory::AVCODEC_HARDWARE);
+    capability_ = CodecListMockFactory::GetCapabilityByCategory(
+        CodecMimeType::VIDEO_HEVC.data(), false, AVCodecCategory::AVCODEC_HARDWARE);
     std::string codecName = capability_->GetName();
     if (codecName == "OMX.rk.video_decoder.hevc") {
         return;
@@ -1299,7 +1299,7 @@ HWTEST_F(TEST_SUIT, VideoDecoder_HDR_Function_001, TestSize.Level1)
     videoDec_->testParam_ = param;
     std::cout << "SourcePath: " << sourcePath << std::endl;
     videoDec_->SetSource(sourcePath);
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     string prefix = "/data/test/media/";
     string fileName = testInfo_->name();
     auto check = [](char it) { return it == '/'; };
@@ -1346,7 +1346,7 @@ HWTEST_P(TEST_SUIT, VideoDecoder_RenderOutputBufferAtTime_001, TestSize.Level1)
 }
 } // namespace
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     testing::GTEST_FLAG(output) = "xml:./";
     for (int i = 0; i < argc; ++i) {

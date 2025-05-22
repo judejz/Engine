@@ -53,8 +53,8 @@ napi_value ResultSetProxy::NewInstance(napi_env env, std::shared_ptr<NativeRdb::
         return nullptr;
     }
 
-    ResultSetProxy *proxy = nullptr;
-    status = napi_unwrap(env, instance, reinterpret_cast<void **>(&proxy));
+    ResultSetProxy* proxy = nullptr;
+    status = napi_unwrap(env, instance, reinterpret_cast<void**>(&proxy));
     if (proxy == nullptr) {
         LOG_ERROR("NewInstance native instance is nullptr! code:%{public}d!", status);
         return instance;
@@ -80,18 +80,18 @@ napi_value ResultSetProxy::Initialize(napi_env env, napi_callback_info info)
 {
     napi_value self = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &self, nullptr));
-    auto *proxy = new (std::nothrow) ResultSetProxy();
+    auto* proxy = new (std::nothrow) ResultSetProxy();
     if (proxy == nullptr) {
         LOG_ERROR("ResultSetProxy::Initialize new failed, proxy is nullptr.");
         return nullptr;
     }
-    auto finalize = [](napi_env env, void *data, void *hint) {
+    auto finalize = [](napi_env env, void* data, void* hint) {
         if (data != hint) {
-            LOG_ERROR("RdbStoreProxy memory corrupted! data:0x%016" PRIXPTR "hint:0x%016" PRIXPTR,
-                uintptr_t(data), uintptr_t(hint));
+            LOG_ERROR("RdbStoreProxy memory corrupted! data:0x%016" PRIXPTR "hint:0x%016" PRIXPTR, uintptr_t(data),
+                uintptr_t(hint));
             return;
         }
-        ResultSetProxy *proxy = reinterpret_cast<ResultSetProxy *>(data);
+        ResultSetProxy* proxy = reinterpret_cast<ResultSetProxy*>(data);
         delete proxy;
     };
     napi_status status = napi_wrap(env, self, proxy, finalize, proxy, nullptr);
@@ -116,7 +116,7 @@ ResultSetProxy::ResultSetProxy(std::shared_ptr<ResultSet> resultSet)
     SetInstance(std::move(resultSet));
 }
 
-ResultSetProxy &ResultSetProxy::operator=(std::shared_ptr<ResultSet> resultSet)
+ResultSetProxy& ResultSetProxy::operator=(std::shared_ptr<ResultSet> resultSet)
 {
     if (GetInstance() == resultSet) {
         return *this;
@@ -125,19 +125,19 @@ ResultSetProxy &ResultSetProxy::operator=(std::shared_ptr<ResultSet> resultSet)
     return *this;
 }
 
-ResultSetProxy *ResultSetProxy::GetInnerResultSet(napi_env env, napi_callback_info info)
+ResultSetProxy* ResultSetProxy::GetInnerResultSet(napi_env env, napi_callback_info info)
 {
     napi_value self = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &self, nullptr);
 
-    ResultSetProxy *proxy = nullptr;
-    napi_unwrap(env, self, reinterpret_cast<void **>(&proxy));
+    ResultSetProxy* proxy = nullptr;
+    napi_unwrap(env, self, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<InnerError>("napi_unwrap failed."));
     return proxy;
 }
 
-ResultSetProxy *ResultSetProxy::ParseInt32FieldByName(
-    napi_env env, napi_callback_info info, int32_t &field, const std::string name)
+ResultSetProxy* ResultSetProxy::ParseInt32FieldByName(
+    napi_env env, napi_callback_info info, int32_t& field, const std::string name)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     napi_value self = nullptr;
@@ -149,14 +149,14 @@ ResultSetProxy *ResultSetProxy::ParseInt32FieldByName(
     napi_status status = napi_get_value_int32(env, args[0], &field);
     RDB_NAPI_ASSERT(env, status == napi_ok, std::make_shared<ParamError>(name, "a number."));
 
-    ResultSetProxy *proxy = nullptr;
-    napi_unwrap(env, self, reinterpret_cast<void **>(&proxy));
+    ResultSetProxy* proxy = nullptr;
+    napi_unwrap(env, self, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("resultSet", "not null"));
     return proxy;
 }
 
-ResultSetProxy *ResultSetProxy::ParseFieldByName(
-    napi_env env, napi_callback_info info, std::string &field, const std::string name)
+ResultSetProxy* ResultSetProxy::ParseFieldByName(
+    napi_env env, napi_callback_info info, std::string& field, const std::string name)
 {
     napi_value self = nullptr;
     size_t argc = 1;
@@ -167,8 +167,8 @@ ResultSetProxy *ResultSetProxy::ParseFieldByName(
     field = JSUtils::Convert2String(env, args[0]);
     RDB_NAPI_ASSERT(env, !field.empty(), std::make_shared<ParamError>(name, "a non empty string."));
 
-    ResultSetProxy *proxy = nullptr;
-    napi_unwrap(env, self, reinterpret_cast<void **>(&proxy));
+    ResultSetProxy* proxy = nullptr;
+    napi_unwrap(env, self, reinterpret_cast<void**>(&proxy));
     RDB_NAPI_ASSERT(env, proxy && proxy->GetInstance(), std::make_shared<ParamError>("resultSet", "not null"));
     return proxy;
 }
@@ -176,7 +176,7 @@ ResultSetProxy *ResultSetProxy::ParseFieldByName(
 napi_value ResultSetProxy::GetAllColumnNames(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     std::vector<std::string> colNames;
@@ -191,7 +191,7 @@ napi_value ResultSetProxy::GetAllColumnNames(napi_env env, napi_callback_info in
 napi_value ResultSetProxy::GetColumnCount(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int32_t count = 0;
@@ -222,7 +222,7 @@ napi_value ResultSetProxy::GetColumnType(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GetRowCount(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int32_t result;
@@ -237,7 +237,7 @@ napi_value ResultSetProxy::GetRowCount(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GetRowIndex(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int32_t result;
@@ -252,7 +252,7 @@ napi_value ResultSetProxy::GetRowIndex(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::IsEnded(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
     bool result = false;
     resultSetProxy->GetInstance()->IsEnded(result);
@@ -263,7 +263,7 @@ napi_value ResultSetProxy::IsEnded(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::IsBegin(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     bool result = false;
@@ -278,7 +278,7 @@ napi_value ResultSetProxy::IsBegin(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::IsAtFirstRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     bool result = false;
@@ -293,7 +293,7 @@ napi_value ResultSetProxy::IsAtFirstRow(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::IsAtLastRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     bool result = false;
@@ -308,7 +308,7 @@ napi_value ResultSetProxy::IsAtLastRow(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::Close(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int errCode = resultSetProxy->GetInstance()->Close();
@@ -343,7 +343,7 @@ napi_value ResultSetProxy::GoTo(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GoToFirstRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int errCode = resultSetProxy->GetInstance()->GoToFirstRow();
@@ -353,7 +353,7 @@ napi_value ResultSetProxy::GoToFirstRow(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GoToLastRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int errCode = resultSetProxy->GetInstance()->GoToLastRow();
@@ -363,7 +363,7 @@ napi_value ResultSetProxy::GoToLastRow(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GoToNextRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int errCode = resultSetProxy->GetInstance()->GoToNextRow();
@@ -373,7 +373,7 @@ napi_value ResultSetProxy::GoToNextRow(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GoToPreviousRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     int errCode = resultSetProxy->GetInstance()->GoToPreviousRow();
@@ -548,7 +548,7 @@ napi_value ResultSetProxy::IsColumnNull(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GetRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     RowEntity rowEntity;
@@ -560,7 +560,7 @@ napi_value ResultSetProxy::GetRow(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GetSendableRow(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
 
     RowEntity rowEntity;
@@ -585,7 +585,7 @@ napi_value ResultSetProxy::GetValue(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::IsClosed(napi_env env, napi_callback_info info)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info);
     CHECK_RETURN_NULL(resultSetProxy && resultSetProxy->GetInstance());
     bool result = resultSetProxy->GetInstance()->IsClosed();
 

@@ -37,7 +37,7 @@ public:
     void SetWritingHeaderCallback(WritingHeaderCallback writingHeaderCallback) override;
 
     std::string GetCacheFileName() override;
-    
+
 private:
     void* request_ = nullptr;
     void RequestCallBack();

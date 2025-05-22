@@ -22,7 +22,7 @@ namespace OHOS {
 namespace ITypesUtil {
 using namespace UDMF;
 template<>
-bool Marshalling(const UnifiedData &input, MessageParcel &parcel)
+bool Marshalling(const UnifiedData& input, MessageParcel& parcel)
 {
     std::vector<uint8_t> dataBytes;
     auto recordTlv = TLVObject(dataBytes);
@@ -30,8 +30,8 @@ bool Marshalling(const UnifiedData &input, MessageParcel &parcel)
         LOG_ERROR(UDMF_SERVICE, "TLV writing failed!");
         return false;
     }
-    if (!parcel.WriteInt32(static_cast<int32_t>(dataBytes.size()))
-        || !parcel.WriteRawData(dataBytes.data(), dataBytes.size())) {
+    if (!parcel.WriteInt32(static_cast<int32_t>(dataBytes.size())) ||
+        !parcel.WriteRawData(dataBytes.data(), dataBytes.size())) {
         LOG_ERROR(UDMF_SERVICE, "Marshall unified data failed!");
         return false;
     }
@@ -39,7 +39,7 @@ bool Marshalling(const UnifiedData &input, MessageParcel &parcel)
 }
 
 template<>
-bool Unmarshalling(UnifiedData &output, MessageParcel &parcel)
+bool Unmarshalling(UnifiedData& output, MessageParcel& parcel)
 {
     auto size = parcel.ReadInt32();
     if (size == 0) {
@@ -51,7 +51,7 @@ bool Unmarshalling(UnifiedData &output, MessageParcel &parcel)
         LOG_ERROR(UDMF_SERVICE, "RawData is null!");
         return false;
     }
-    const uint8_t *data = reinterpret_cast<const uint8_t *>(rawData);
+    const uint8_t* data = reinterpret_cast<const uint8_t*>(rawData);
     std::vector<uint8_t> dataBytes(data, data + size);
     auto recordTlv = TLVObject(dataBytes);
     if (!TLVUtil::Reading(output, recordTlv)) {
@@ -62,7 +62,7 @@ bool Unmarshalling(UnifiedData &output, MessageParcel &parcel)
 }
 
 template<>
-bool Marshalling(const std::vector<UnifiedData> &input, MessageParcel &parcel)
+bool Marshalling(const std::vector<UnifiedData>& input, MessageParcel& parcel)
 {
     std::vector<uint8_t> dataSetBytes;
     auto recordTlv = TLVObject(dataSetBytes);
@@ -70,8 +70,8 @@ bool Marshalling(const std::vector<UnifiedData> &input, MessageParcel &parcel)
         LOG_ERROR(UDMF_SERVICE, "TLV writing failed!");
         return false;
     }
-    if (!parcel.WriteInt32(static_cast<int32_t>(dataSetBytes.size()))
-        || !parcel.WriteRawData(dataSetBytes.data(), dataSetBytes.size())) {
+    if (!parcel.WriteInt32(static_cast<int32_t>(dataSetBytes.size())) ||
+        !parcel.WriteRawData(dataSetBytes.data(), dataSetBytes.size())) {
         LOG_ERROR(UDMF_SERVICE, "Marshall unified data set failed!");
         return false;
     }
@@ -79,14 +79,14 @@ bool Marshalling(const std::vector<UnifiedData> &input, MessageParcel &parcel)
 }
 
 template<>
-bool Unmarshalling(std::vector<UnifiedData> &output, MessageParcel &parcel)
+bool Unmarshalling(std::vector<UnifiedData>& output, MessageParcel& parcel)
 {
     auto size = parcel.ReadInt32();
     if (size == 0) {
         LOG_ERROR(UDMF_SERVICE, "UnifiedDataSet is empty!");
         return false;
     }
-    const uint8_t *rawData = reinterpret_cast<const uint8_t *>(parcel.ReadRawData(size));
+    const uint8_t* rawData = reinterpret_cast<const uint8_t*>(parcel.ReadRawData(size));
     if (rawData == nullptr) {
         LOG_ERROR(UDMF_SERVICE, "RawData is null!");
         return false;
@@ -101,62 +101,62 @@ bool Unmarshalling(std::vector<UnifiedData> &output, MessageParcel &parcel)
 }
 
 template<>
-bool Marshalling(const Summary &input, MessageParcel &parcel)
+bool Marshalling(const Summary& input, MessageParcel& parcel)
 {
     return ITypesUtil::Marshal(parcel, input.summary, input.totalSize);
 }
 
 template<>
-bool Unmarshalling(Summary &output, MessageParcel &parcel)
+bool Unmarshalling(Summary& output, MessageParcel& parcel)
 {
     return ITypesUtil::Unmarshal(parcel, output.summary, output.totalSize);
 }
 
 template<>
-bool Marshalling(const Privilege &input, MessageParcel &parcel)
+bool Marshalling(const Privilege& input, MessageParcel& parcel)
 {
     return ITypesUtil::Marshal(parcel, input.tokenId, input.readPermission, input.writePermission);
 }
 
 template<>
-bool Unmarshalling(Privilege &output, MessageParcel &parcel)
+bool Unmarshalling(Privilege& output, MessageParcel& parcel)
 {
     return ITypesUtil::Unmarshal(parcel, output.tokenId, output.readPermission, output.writePermission);
 }
 
 template<>
-bool Marshalling(const CustomOption &input, MessageParcel &parcel)
+bool Marshalling(const CustomOption& input, MessageParcel& parcel)
 {
     return ITypesUtil::Marshal(parcel, input.intention);
 }
 
 template<>
-bool Unmarshalling(CustomOption &output, MessageParcel &parcel)
+bool Unmarshalling(CustomOption& output, MessageParcel& parcel)
 {
     return ITypesUtil::Unmarshal(parcel, output.intention);
 }
 
 template<>
-bool Marshalling(const QueryOption &input, MessageParcel &parcel)
+bool Marshalling(const QueryOption& input, MessageParcel& parcel)
 {
     return ITypesUtil::Marshal(parcel, input.key, input.intention);
 }
 
 template<>
-bool Unmarshalling(QueryOption &output, MessageParcel &parcel)
+bool Unmarshalling(QueryOption& output, MessageParcel& parcel)
 {
     return ITypesUtil::Unmarshal(parcel, output.key, output.intention);
 }
 
 template<>
-bool Marshalling(const UDType &input, MessageParcel &parcel)
+bool Marshalling(const UDType& input, MessageParcel& parcel)
 {
     int32_t type = input;
     return ITypesUtil::Marshal(parcel, type);
 }
 
 template<>
-bool Unmarshalling(UDType &output, MessageParcel &parcel)
+bool Unmarshalling(UDType& output, MessageParcel& parcel)
 {
     int32_t type;
     if (!ITypesUtil::Unmarshal(parcel, type)) {
@@ -172,14 +172,14 @@ bool Unmarshalling(UDType &output, MessageParcel &parcel)
 }
 
 template<>
-bool Marshalling(const Intention &input, MessageParcel &parcel)
+bool Marshalling(const Intention& input, MessageParcel& parcel)
 {
     int32_t intention = input;
     return ITypesUtil::Marshal(parcel, intention);
 }
 
 template<>
-bool Unmarshalling(Intention &output, MessageParcel &parcel)
+bool Unmarshalling(Intention& output, MessageParcel& parcel)
 {
     int32_t intention;
     if (!ITypesUtil::Unmarshal(parcel, intention)) {

@@ -20,7 +20,7 @@
 namespace OHOS {
 namespace TLVUtil {
 template<>
-bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
+bool CountBufferSize(const std::shared_ptr<UnifiedRecord>& input, TLVObject& data)
 {
     if (input == nullptr) {
         return false;
@@ -30,7 +30,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
     auto type = input->GetType();
     switch (type) {
         case UDType::TEXT: {
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -38,13 +38,13 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::PLAIN_TEXT: {
-            auto plainText = static_cast<PlainText *>(input.get());
+            auto plainText = static_cast<PlainText*>(input.get());
             if (plainText == nullptr) {
                 return false;
             }
             data.Count(plainText->GetContent());
             data.Count(plainText->GetAbstract());
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -52,13 +52,13 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::HTML: {
-            auto html = static_cast<Html *>(input.get());
+            auto html = static_cast<Html*>(input.get());
             if (html == nullptr) {
                 return false;
             }
             data.Count(html->GetHtmlContent());
             data.Count(html->GetPlainContent());
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -66,13 +66,13 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::HYPERLINK: {
-            auto link = static_cast<Link *>(input.get());
+            auto link = static_cast<Link*>(input.get());
             if (link == nullptr) {
                 return false;
             }
             data.Count(link->GetUrl());
             data.Count(link->GetDescription());
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -80,7 +80,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::FILE: {
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -90,13 +90,13 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::IMAGE: {
-            auto image = static_cast<Image *>(input.get());
+            auto image = static_cast<Image*>(input.get());
             if (image == nullptr) {
                 return false;
             }
             data.Count(image->GetUri());
             data.Count(image->GetRemoteUri());
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -104,13 +104,13 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::VIDEO: {
-            auto video = static_cast<Video *>(input.get());
+            auto video = static_cast<Video*>(input.get());
             if (video == nullptr) {
                 return false;
             }
             data.Count(video->GetUri());
             data.Count(video->GetRemoteUri());
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -118,13 +118,13 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::AUDIO: {
-            auto audio = static_cast<Audio *>(input.get());
+            auto audio = static_cast<Audio*>(input.get());
             if (audio == nullptr) {
                 return false;
             }
             data.Count(audio->GetUri());
             data.Count(audio->GetRemoteUri());
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -132,13 +132,13 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::FOLDER: {
-            auto folder = static_cast<Folder *>(input.get());
+            auto folder = static_cast<Folder*>(input.get());
             if (folder == nullptr) {
                 return false;
             }
             data.Count(folder->GetUri());
             data.Count(folder->GetRemoteUri());
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -146,7 +146,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::SYSTEM_DEFINED_RECORD: {
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -154,7 +154,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::SYSTEM_DEFINED_FORM: {
-            auto form = static_cast<SystemDefinedForm *>(input.get());
+            auto form = static_cast<SystemDefinedForm*>(input.get());
             if (form == nullptr) {
                 return false;
             }
@@ -163,7 +163,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             data.Count(form->GetBundleName());
             data.Count(form->GetAbilityName());
             data.Count(form->GetModule());
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -171,7 +171,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::SYSTEM_DEFINED_APP_ITEM: {
-            auto appItem = static_cast<SystemDefinedAppItem *>(input.get());
+            auto appItem = static_cast<SystemDefinedAppItem*>(input.get());
             if (appItem == nullptr) {
                 return false;
             }
@@ -181,7 +181,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             data.Count(appItem->GetAppLabelId());
             data.Count(appItem->GetBundleName());
             data.Count(appItem->GetAbilityName());
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -189,12 +189,12 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::SYSTEM_DEFINED_PIXEL_MAP: {
-            auto pixelMap = static_cast<SystemDefinedPixelMap *>(input.get());
+            auto pixelMap = static_cast<SystemDefinedPixelMap*>(input.get());
             if (pixelMap == nullptr) {
                 return false;
             }
             data.Count(pixelMap->GetRawData());
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -202,7 +202,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
             break;
         }
         case UDType::APPLICATION_DEFINED_RECORD: {
-            auto record = static_cast<ApplicationDefinedRecord *>(input.get());
+            auto record = static_cast<ApplicationDefinedRecord*>(input.get());
             if (record == nullptr) {
                 return false;
             }
@@ -219,7 +219,7 @@ bool CountBufferSize(const std::shared_ptr<UnifiedRecord> &input, TLVObject &dat
 }
 
 template<>
-bool CountBufferSize(const Runtime &input, TLVObject &data)
+bool CountBufferSize(const Runtime& input, TLVObject& data)
 {
     data.Count(input.key);
     data.Count(input.isPrivate);
@@ -241,7 +241,7 @@ bool CountBufferSize(const Runtime &input, TLVObject &data)
 }
 
 template<>
-bool CountBufferSize(const UnifiedData &input, TLVObject &data)
+bool CountBufferSize(const UnifiedData& input, TLVObject& data)
 {
     int32_t size = static_cast<int32_t>(input.GetRecords().size());
     data.Count(size);
@@ -254,7 +254,7 @@ bool CountBufferSize(const UnifiedData &input, TLVObject &data)
 }
 
 template<>
-bool CountBufferSize(const std::vector<UnifiedData> &input, TLVObject &data)
+bool CountBufferSize(const std::vector<UnifiedData>& input, TLVObject& data)
 {
     int32_t size = static_cast<int32_t>(input.size());
     data.Count(size);
@@ -267,140 +267,140 @@ bool CountBufferSize(const std::vector<UnifiedData> &input, TLVObject &data)
 }
 
 template<typename T>
-bool Writing(const T &input, TLVObject &data);
+bool Writing(const T& input, TLVObject& data);
 
 template<typename T>
-bool Reading(T &output, TLVObject &data);
+bool Reading(T& output, TLVObject& data);
 
 template<>
-bool Writing(const int32_t &input, TLVObject &data)
+bool Writing(const int32_t& input, TLVObject& data)
 {
     return data.WriteBasic(TAG::TAG_INT32, input);
 }
 
 template<>
-bool Reading(int32_t &output, TLVObject &data)
+bool Reading(int32_t& output, TLVObject& data)
 {
     return data.ReadBasic(output);
 }
 
 template<>
-bool Writing(const int64_t &input, TLVObject &data)
+bool Writing(const int64_t& input, TLVObject& data)
 {
     return data.WriteBasic(TAG::TAG_INT64, input);
 }
 
 template<>
-bool Reading(int64_t &output, TLVObject &data)
+bool Reading(int64_t& output, TLVObject& data)
 {
     return data.ReadBasic(output);
 }
 
 template<>
-bool Reading(uint32_t &output, TLVObject &data)
+bool Reading(uint32_t& output, TLVObject& data)
 {
     return data.ReadBasic(output);
 }
 
 template<>
-bool Writing(const uint32_t &input, TLVObject &data)
+bool Writing(const uint32_t& input, TLVObject& data)
 {
     return data.WriteBasic(TAG::TAG_UINT32, input);
 }
 
 template<>
-bool Reading(uint64_t &output, TLVObject &data)
+bool Reading(uint64_t& output, TLVObject& data)
 {
     return data.ReadBasic(output);
 }
 
 template<>
-bool Writing(const uint64_t &input, TLVObject &data)
+bool Writing(const uint64_t& input, TLVObject& data)
 {
     return data.WriteBasic(TAG::TAG_UINT64, input);
 }
 
 template<>
-bool Writing(const bool &input, TLVObject &data)
+bool Writing(const bool& input, TLVObject& data)
 {
     return data.WriteBasic(TAG::TAG_BOOL, input);
 }
 
 template<>
-bool Reading(bool &output, TLVObject &data)
+bool Reading(bool& output, TLVObject& data)
 {
     return data.ReadBasic(output);
 }
 
 template<>
-bool Writing(const std::string &input, TLVObject &data)
+bool Writing(const std::string& input, TLVObject& data)
 {
     return data.WriteString(input);
 }
 
 template<>
-bool Reading(std::string &output, TLVObject &data)
+bool Reading(std::string& output, TLVObject& data)
 {
     return data.ReadString(output);
 }
 
 template<>
-bool Writing(const std::vector<uint8_t> &input, TLVObject &data)
+bool Writing(const std::vector<uint8_t>& input, TLVObject& data)
 {
     return data.WriteVector(input);
 }
 
 template<>
-bool Reading(std::vector<uint8_t> &output, TLVObject &data)
+bool Reading(std::vector<uint8_t>& output, TLVObject& data)
 {
     return data.ReadVector(output);
 }
 
 template<>
-bool Writing(const UDVariant &input, TLVObject &data)
+bool Writing(const UDVariant& input, TLVObject& data)
 {
     return data.WriteVariant(input);
 }
 
 template<>
-bool Reading(UDVariant &output, TLVObject &data)
+bool Reading(UDVariant& output, TLVObject& data)
 {
     return data.ReadVariant(output);
 }
 
 template<>
-bool Writing(const ValueType &input, TLVObject &data)
+bool Writing(const ValueType& input, TLVObject& data)
 {
     return data.WriteVariant(input);
 }
 
 template<>
-bool Reading(ValueType &output, TLVObject &data)
+bool Reading(ValueType& output, TLVObject& data)
 {
     return data.ReadVariant(output);
 }
 
 template<>
-bool Writing(const UDDetails &input, TLVObject &data)
+bool Writing(const UDDetails& input, TLVObject& data)
 {
     return data.WriteMap(input);
 }
 
 template<>
-bool Reading(UDDetails &output, TLVObject &data)
+bool Reading(UDDetails& output, TLVObject& data)
 {
     return data.ReadMap(output);
 }
 
 template<>
-bool Writing(const UDType &input, TLVObject &data)
+bool Writing(const UDType& input, TLVObject& data)
 {
     int32_t type = input;
     return Writing(type, data);
 }
 
 template<>
-bool Reading(UDType &output, TLVObject &data)
+bool Reading(UDType& output, TLVObject& data)
 {
     int32_t type;
     if (!Reading(type, data)) {
@@ -414,13 +414,13 @@ bool Reading(UDType &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const Text &input, TLVObject &data)
+bool Writing(const Text& input, TLVObject& data)
 {
     return Writing(input.GetDetails(), data);
 }
 
 template<>
-bool Reading(Text &output, TLVObject &data)
+bool Reading(Text& output, TLVObject& data)
 {
     UDDetails details;
     if (!Reading(details, data)) {
@@ -431,7 +431,7 @@ bool Reading(Text &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const PlainText &input, TLVObject &data)
+bool Writing(const PlainText& input, TLVObject& data)
 {
     if (!Writing(input.GetContent(), data)) {
         return false;
@@ -443,7 +443,7 @@ bool Writing(const PlainText &input, TLVObject &data)
 }
 
 template<>
-bool Reading(PlainText &output, TLVObject &data)
+bool Reading(PlainText& output, TLVObject& data)
 {
     std::string content;
     std::string abstract;
@@ -464,7 +464,7 @@ bool Reading(PlainText &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const Html &input, TLVObject &data)
+bool Writing(const Html& input, TLVObject& data)
 {
     if (!Writing(input.GetHtmlContent(), data)) {
         return false;
@@ -476,7 +476,7 @@ bool Writing(const Html &input, TLVObject &data)
 }
 
 template<>
-bool Reading(Html &output, TLVObject &data)
+bool Reading(Html& output, TLVObject& data)
 {
     std::string htmlContent;
     std::string plainContent;
@@ -497,7 +497,7 @@ bool Reading(Html &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const Link &input, TLVObject &data)
+bool Writing(const Link& input, TLVObject& data)
 {
     if (!Writing(input.GetUrl(), data)) {
         return false;
@@ -509,7 +509,7 @@ bool Writing(const Link &input, TLVObject &data)
 }
 
 template<>
-bool Reading(Link &output, TLVObject &data)
+bool Reading(Link& output, TLVObject& data)
 {
     std::string url;
     std::string description;
@@ -530,7 +530,7 @@ bool Reading(Link &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const File &input, TLVObject &data)
+bool Writing(const File& input, TLVObject& data)
 {
     if (!Writing(input.GetUri(), data)) {
         return false;
@@ -545,7 +545,7 @@ bool Writing(const File &input, TLVObject &data)
 }
 
 template<>
-bool Reading(File &output, TLVObject &data)
+bool Reading(File& output, TLVObject& data)
 {
     std::string uri;
     std::string remoteUri;
@@ -566,40 +566,13 @@ bool Reading(File &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const Image &input, TLVObject &data)
+bool Writing(const Image& input, TLVObject& data)
 {
     return true;
 }
 
 template<>
-bool Reading(Image &output, TLVObject &data)
-{
-    std::string uri;
-    std::string remoteUri;
-    UDDetails details;
-    if (!Reading(uri, data)) {
-        return false;
-    }
-    if (!Reading(remoteUri, data)) {
-        return false;
-    }
-    if (!Reading(details, data)) {
-        return false;
-    }
-    output.SetUri(uri);
-    output.SetRemoteUri(remoteUri);
-    output.SetDetails(details);
-    return true;
-}
-
-template<>
-bool Writing(const Video &input, TLVObject &data)
-{
-    return true;
-}
-
-template<>
-bool Reading(Video &output, TLVObject &data)
+bool Reading(Image& output, TLVObject& data)
 {
     std::string uri;
     std::string remoteUri;
@@ -620,40 +593,13 @@ bool Reading(Video &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const Audio &input, TLVObject &data)
+bool Writing(const Video& input, TLVObject& data)
 {
     return true;
 }
 
 template<>
-bool Reading(Audio &output, TLVObject &data)
-{
-    std::string uri;
-    std::string remoteUri;
-    UDDetails details;
-    if (!Reading(uri, data)) {
-        return false;
-    }
-    if (!Reading(remoteUri, data)) {
-        return false;
-    }
-    if (!Reading(details, data)) {
-        return false;
-    }
-    output.SetUri(uri);
-    output.SetRemoteUri(remoteUri);
-    output.SetDetails(details);
-    return true;
-}
-
-template<>
-bool Writing(const Folder &input, TLVObject &data)
-{
-    return true;
-}
-
-template<>
-bool Reading(Folder &output, TLVObject &data)
+bool Reading(Video& output, TLVObject& data)
 {
     std::string uri;
     std::string remoteUri;
@@ -674,7 +620,61 @@ bool Reading(Folder &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const SystemDefinedRecord &input, TLVObject &data)
+bool Writing(const Audio& input, TLVObject& data)
+{
+    return true;
+}
+
+template<>
+bool Reading(Audio& output, TLVObject& data)
+{
+    std::string uri;
+    std::string remoteUri;
+    UDDetails details;
+    if (!Reading(uri, data)) {
+        return false;
+    }
+    if (!Reading(remoteUri, data)) {
+        return false;
+    }
+    if (!Reading(details, data)) {
+        return false;
+    }
+    output.SetUri(uri);
+    output.SetRemoteUri(remoteUri);
+    output.SetDetails(details);
+    return true;
+}
+
+template<>
+bool Writing(const Folder& input, TLVObject& data)
+{
+    return true;
+}
+
+template<>
+bool Reading(Folder& output, TLVObject& data)
+{
+    std::string uri;
+    std::string remoteUri;
+    UDDetails details;
+    if (!Reading(uri, data)) {
+        return false;
+    }
+    if (!Reading(remoteUri, data)) {
+        return false;
+    }
+    if (!Reading(details, data)) {
+        return false;
+    }
+    output.SetUri(uri);
+    output.SetRemoteUri(remoteUri);
+    output.SetDetails(details);
+    return true;
+}
+
+template<>
+bool Writing(const SystemDefinedRecord& input, TLVObject& data)
 {
     if (!Writing(input.GetDetails(), data)) {
         return false;
@@ -683,7 +683,7 @@ bool Writing(const SystemDefinedRecord &input, TLVObject &data)
 }
 
 template<>
-bool Reading(SystemDefinedRecord &output, TLVObject &data)
+bool Reading(SystemDefinedRecord& output, TLVObject& data)
 {
     UDDetails details;
     if (!Reading(details, data)) {
@@ -694,7 +694,7 @@ bool Reading(SystemDefinedRecord &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const SystemDefinedForm &input, TLVObject &data)
+bool Writing(const SystemDefinedForm& input, TLVObject& data)
 {
     if (!Writing(input.GetFormId(), data)) {
         return false;
@@ -715,7 +715,7 @@ bool Writing(const SystemDefinedForm &input, TLVObject &data)
 }
 
 template<>
-bool Reading(SystemDefinedForm &output, TLVObject &data)
+bool Reading(SystemDefinedForm& output, TLVObject& data)
 {
     int32_t formId;
     std::string formName;
@@ -751,7 +751,7 @@ bool Reading(SystemDefinedForm &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const SystemDefinedAppItem &input, TLVObject &data)
+bool Writing(const SystemDefinedAppItem& input, TLVObject& data)
 {
     if (!Writing(input.GetAppId(), data)) {
         return false;
@@ -775,7 +775,7 @@ bool Writing(const SystemDefinedAppItem &input, TLVObject &data)
 }
 
 template<>
-bool Reading(SystemDefinedAppItem &output, TLVObject &data)
+bool Reading(SystemDefinedAppItem& output, TLVObject& data)
 {
     std::string appId;
     std::string appName;
@@ -816,7 +816,7 @@ bool Reading(SystemDefinedAppItem &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const SystemDefinedPixelMap &input, TLVObject &data)
+bool Writing(const SystemDefinedPixelMap& input, TLVObject& data)
 {
     if (!Writing(input.GetRawData(), data)) {
         return false;
@@ -825,7 +825,7 @@ bool Writing(const SystemDefinedPixelMap &input, TLVObject &data)
 }
 
 template<>
-bool Reading(SystemDefinedPixelMap &output, TLVObject &data)
+bool Reading(SystemDefinedPixelMap& output, TLVObject& data)
 {
     std::vector<uint8_t> rawData;
     UDDetails details;
@@ -841,7 +841,7 @@ bool Reading(SystemDefinedPixelMap &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const ApplicationDefinedRecord &input, TLVObject &data)
+bool Writing(const ApplicationDefinedRecord& input, TLVObject& data)
 {
     if (!Writing(input.GetApplicationDefinedType(), data)) {
         return false;
@@ -853,7 +853,7 @@ bool Writing(const ApplicationDefinedRecord &input, TLVObject &data)
 }
 
 template<>
-bool Reading(ApplicationDefinedRecord &output, TLVObject &data)
+bool Reading(ApplicationDefinedRecord& output, TLVObject& data)
 {
     std::string type;
     std::vector<uint8_t> rawData;
@@ -869,7 +869,7 @@ bool Reading(ApplicationDefinedRecord &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
+bool Writing(const std::shared_ptr<UnifiedRecord>& input, TLVObject& data)
 {
     if (data.GetBuffer().size() == 0) {
         if (!CountBufferSize(input, data)) {
@@ -887,7 +887,7 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
     auto type = input->GetType();
     switch (type) {
         case UDType::TEXT: {
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -897,14 +897,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::PLAIN_TEXT: {
-            auto plainText = static_cast<PlainText *>(input.get());
+            auto plainText = static_cast<PlainText*>(input.get());
             if (plainText == nullptr) {
                 return false;
             }
             if (!Writing(*plainText, data)) {
                 return false;
             }
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -914,14 +914,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::HTML: {
-            auto html = static_cast<Html *>(input.get());
+            auto html = static_cast<Html*>(input.get());
             if (html == nullptr) {
                 return false;
             }
             if (!Writing(*html, data)) {
                 return false;
             }
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -931,14 +931,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::HYPERLINK: {
-            auto link = static_cast<Link *>(input.get());
+            auto link = static_cast<Link*>(input.get());
             if (link == nullptr) {
                 return false;
             }
             if (!Writing(*link, data)) {
                 return false;
             }
-            auto text = static_cast<Text *>(input.get());
+            auto text = static_cast<Text*>(input.get());
             if (text == nullptr) {
                 return false;
             }
@@ -948,7 +948,7 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::FILE: {
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -958,14 +958,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::IMAGE: {
-            auto image = static_cast<Image *>(input.get());
+            auto image = static_cast<Image*>(input.get());
             if (image == nullptr) {
                 return false;
             }
             if (!Writing(*image, data)) {
                 return false;
             }
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -975,14 +975,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::VIDEO: {
-            auto video = static_cast<Video *>(input.get());
+            auto video = static_cast<Video*>(input.get());
             if (video == nullptr) {
                 return false;
             }
             if (!Writing(*video, data)) {
                 return false;
             }
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -992,14 +992,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::AUDIO: {
-            auto audio = static_cast<Audio *>(input.get());
+            auto audio = static_cast<Audio*>(input.get());
             if (audio == nullptr) {
                 return false;
             }
             if (!Writing(*audio, data)) {
                 return false;
             }
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -1009,14 +1009,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::FOLDER: {
-            auto folder = static_cast<Folder *>(input.get());
+            auto folder = static_cast<Folder*>(input.get());
             if (folder == nullptr) {
                 return false;
             }
             if (!Writing(*folder, data)) {
                 return false;
             }
-            auto file = static_cast<File *>(input.get());
+            auto file = static_cast<File*>(input.get());
             if (file == nullptr) {
                 return false;
             }
@@ -1026,7 +1026,7 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::SYSTEM_DEFINED_RECORD: {
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -1036,14 +1036,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::SYSTEM_DEFINED_FORM: {
-            auto form = static_cast<SystemDefinedForm *>(input.get());
+            auto form = static_cast<SystemDefinedForm*>(input.get());
             if (form == nullptr) {
                 return false;
             }
             if (!Writing(*form, data)) {
                 return false;
             }
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -1053,14 +1053,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::SYSTEM_DEFINED_APP_ITEM: {
-            auto appItem = static_cast<SystemDefinedAppItem *>(input.get());
+            auto appItem = static_cast<SystemDefinedAppItem*>(input.get());
             if (appItem == nullptr) {
                 return false;
             }
             if (!Writing(*appItem, data)) {
                 return false;
             }
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -1070,14 +1070,14 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::SYSTEM_DEFINED_PIXEL_MAP: {
-            auto pixelMap = static_cast<SystemDefinedPixelMap *>(input.get());
+            auto pixelMap = static_cast<SystemDefinedPixelMap*>(input.get());
             if (pixelMap == nullptr) {
                 return false;
             }
             if (!Writing(*pixelMap, data)) {
                 return false;
             }
-            auto sdRecord = static_cast<SystemDefinedRecord *>(input.get());
+            auto sdRecord = static_cast<SystemDefinedRecord*>(input.get());
             if (sdRecord == nullptr) {
                 return false;
             }
@@ -1087,7 +1087,7 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
             break;
         }
         case UDType::APPLICATION_DEFINED_RECORD: {
-            auto record = static_cast<ApplicationDefinedRecord *>(input.get());
+            auto record = static_cast<ApplicationDefinedRecord*>(input.get());
             if (record == nullptr) {
                 return false;
             }
@@ -1107,9 +1107,9 @@ bool Writing(const std::shared_ptr<UnifiedRecord> &input, TLVObject &data)
 }
 
 template<>
-bool Reading(std::shared_ptr<UnifiedRecord> &output, TLVObject &data)
+bool Reading(std::shared_ptr<UnifiedRecord>& output, TLVObject& data)
 {
-    UDType type ;
+    UDType type;
     if (!Reading(type, data)) {
         return false;
     }
@@ -1245,7 +1245,7 @@ bool Reading(std::shared_ptr<UnifiedRecord> &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const UnifiedData &input, TLVObject &data)
+bool Writing(const UnifiedData& input, TLVObject& data)
 {
     if (data.GetBuffer().size() == 0) {
         if (!CountBufferSize(input, data)) {
@@ -1268,7 +1268,7 @@ bool Writing(const UnifiedData &input, TLVObject &data)
 }
 
 template<>
-bool Reading(UnifiedData &output, TLVObject &data)
+bool Reading(UnifiedData& output, TLVObject& data)
 {
     int32_t size;
     if (!Reading(size, data)) {
@@ -1285,7 +1285,7 @@ bool Reading(UnifiedData &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const std::vector<UnifiedData> &input, TLVObject &data)
+bool Writing(const std::vector<UnifiedData>& input, TLVObject& data)
 {
     if (!CountBufferSize(input, data)) {
         return false;
@@ -1306,7 +1306,7 @@ bool Writing(const std::vector<UnifiedData> &input, TLVObject &data)
 }
 
 template<>
-bool Reading(std::vector<UnifiedData> &output, TLVObject &data)
+bool Reading(std::vector<UnifiedData>& output, TLVObject& data)
 {
     int32_t size;
     if (!Reading(size, data)) {
@@ -1323,7 +1323,7 @@ bool Reading(std::vector<UnifiedData> &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const UnifiedKey &input, TLVObject &data)
+bool Writing(const UnifiedKey& input, TLVObject& data)
 {
     if (!Writing(input.key, data)) {
         return false;
@@ -1341,7 +1341,7 @@ bool Writing(const UnifiedKey &input, TLVObject &data)
 }
 
 template<>
-bool Reading(UnifiedKey &output, TLVObject &data)
+bool Reading(UnifiedKey& output, TLVObject& data)
 {
     std::string key;
     std::string intention;
@@ -1367,7 +1367,7 @@ bool Reading(UnifiedKey &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const Privilege &input, TLVObject &data)
+bool Writing(const Privilege& input, TLVObject& data)
 {
     if (!Writing(input.tokenId, data)) {
         return false;
@@ -1382,7 +1382,7 @@ bool Writing(const Privilege &input, TLVObject &data)
 }
 
 template<>
-bool Reading(Privilege &output, TLVObject &data)
+bool Reading(Privilege& output, TLVObject& data)
 {
     uint32_t tokenId;
     std::string readPermission;
@@ -1403,14 +1403,14 @@ bool Reading(Privilege &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const DataStatus &input, TLVObject &data)
+bool Writing(const DataStatus& input, TLVObject& data)
 {
     int32_t status = input;
     return Writing(status, data);
 }
 
 template<>
-bool Reading(DataStatus &output, TLVObject &data)
+bool Reading(DataStatus& output, TLVObject& data)
 {
     int32_t status;
     if (!Reading(status, data)) {
@@ -1424,7 +1424,7 @@ bool Reading(DataStatus &output, TLVObject &data)
 }
 
 template<>
-bool Writing(const Runtime &input, TLVObject &data)
+bool Writing(const Runtime& input, TLVObject& data)
 {
     (void)CountBufferSize(input, data);
     data.UpdateSize();
@@ -1474,7 +1474,7 @@ bool Writing(const Runtime &input, TLVObject &data)
 }
 
 template<>
-bool Reading(Runtime &output, TLVObject &data)
+bool Reading(Runtime& output, TLVObject& data)
 {
     UnifiedKey key;
     bool isPrivate;

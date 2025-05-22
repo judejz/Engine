@@ -41,7 +41,7 @@ using namespace std;
 using namespace CodecHDI;
 using namespace Media;
 
-std::shared_ptr<HCodec> HCodec::Create(const std::string &name)
+std::shared_ptr<HCodec> HCodec::Create(const std::string& name)
 {
     vector<CodecCompCapability> capList = GetCapList();
     shared_ptr<HCodec> codec;
@@ -68,7 +68,7 @@ std::shared_ptr<HCodec> HCodec::Create(const std::string &name)
     return codec;
 }
 
-int32_t HCodec::Init(Media::Meta &callerInfo)
+int32_t HCodec::Init(Media::Meta& callerInfo)
 {
     if (callerInfo.GetData(Tag::AV_CODEC_FORWARD_CALLER_PID, playerCaller_.pid) &&
         callerInfo.GetData(Tag::AV_CODEC_FORWARD_CALLER_PROCESS_NAME, playerCaller_.processName)) {
@@ -89,31 +89,25 @@ void HCodec::PrintCaller()
     }
 }
 
-int32_t HCodec::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t HCodec::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     HLOGI(">>");
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("callback", callback);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("callback", callback); };
     return DoSyncCall(MsgWhat::SET_CALLBACK, proc);
 }
 
-int32_t HCodec::Configure(const Format &format)
+int32_t HCodec::Configure(const Format& format)
 {
     SCOPED_TRACE();
     HLOGI("%s", format.Stringify().c_str());
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("format", format);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("format", format); };
     return DoSyncCall(MsgWhat::CONFIGURE, proc);
 }
 
 int32_t HCodec::SetOutputSurface(sptr<Surface> surface)
 {
     HLOGI(">>");
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("surface", surface);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("surface", surface); };
     return DoSyncCall(MsgWhat::SET_OUTPUT_SURFACE, proc);
 }
 
@@ -162,12 +156,10 @@ int32_t HCodec::NotifyEos()
     return DoSyncCall(MsgWhat::NOTIFY_EOS, nullptr);
 }
 
-int32_t HCodec::SetParameter(const Format &format)
+int32_t HCodec::SetParameter(const Format& format)
 {
     HLOGI("%s", format.Stringify().c_str());
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("params", format);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("params", format); };
     return DoSyncCall(MsgWhat::SET_PARAMETERS, proc);
 }
 
@@ -180,12 +172,11 @@ int32_t HCodec::GetInputFormat(Format& format)
         HLOGE("failed to get input format");
         return ret;
     }
-    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format),
-        AVCS_ERR_UNKNOWN, "input format not replied");
+    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format), AVCS_ERR_UNKNOWN, "input format not replied");
     return AVCS_ERR_OK;
 }
 
-int32_t HCodec::GetOutputFormat(Format &format)
+int32_t HCodec::GetOutputFormat(Format& format)
 {
     ParamSP reply;
     int32_t ret = DoSyncCallAndGetReply(MsgWhat::GET_OUTPUT_FORMAT, nullptr, reply);
@@ -193,8 +184,7 @@ int32_t HCodec::GetOutputFormat(Format &format)
         HLOGE("failed to get output format");
         return ret;
     }
-    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format),
-        AVCS_ERR_UNKNOWN, "output format not replied");
+    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("format", format), AVCS_ERR_UNKNOWN, "output format not replied");
     format.PutStringValue(MediaDescriptionKey::MD_KEY_CODEC_NAME, caps_.compName);
     format.PutIntValue("IS_VENDOR", 1);
     return AVCS_ERR_OK;
@@ -210,8 +200,7 @@ std::string HCodec::GetHidumperInfo()
         return "";
     }
     string info;
-    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("hidumper-info", info),
-        "", "hidumper info not replied");
+    IF_TRUE_RETURN_VAL_WITH_MSG(!reply->GetValue("hidumper-info", info), "", "hidumper info not replied");
     return info;
 }
 
@@ -232,9 +221,7 @@ sptr<Surface> HCodec::CreateInputSurface()
 int32_t HCodec::SetInputSurface(sptr<Surface> surface)
 {
     HLOGI(">>");
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue("surface", surface);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue("surface", surface); };
     return DoSyncCall(MsgWhat::SET_INPUT_SURFACE, proc);
 }
 
@@ -246,29 +233,22 @@ int32_t HCodec::SignalRequestIDRFrame()
 
 int32_t HCodec::QueueInputBuffer(uint32_t index)
 {
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue(BUFFER_ID, index);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue(BUFFER_ID, index); };
     return DoSyncCall(MsgWhat::QUEUE_INPUT_BUFFER, proc);
 }
 
 int32_t HCodec::RenderOutputBuffer(uint32_t index)
 {
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue(BUFFER_ID, index);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue(BUFFER_ID, index); };
     return DoSyncCall(MsgWhat::RENDER_OUTPUT_BUFFER, proc);
 }
 
 int32_t HCodec::ReleaseOutputBuffer(uint32_t index)
 {
-    std::function<void(ParamSP)> proc = [&](ParamSP msg) {
-        msg->SetValue(BUFFER_ID, index);
-    };
+    std::function<void(ParamSP)> proc = [&](ParamSP msg) { msg->SetValue(BUFFER_ID, index); };
     return DoSyncCall(MsgWhat::RELEASE_OUTPUT_BUFFER, proc);
 }
 /**************************** public functions end ****************************/
-
 
 HCodec::HCodec(CodecCompCapability caps, OMX_VIDEO_CODINGTYPE codingType, bool isEncoder)
     : caps_(caps), codingType_(codingType), isEncoder_(isEncoder)
@@ -276,8 +256,7 @@ HCodec::HCodec(CodecCompCapability caps, OMX_VIDEO_CODINGTYPE codingType, bool i
     debugMode_ = HiLogIsLoggable(HCODEC_DOMAIN, HCODEC_TAG, LOG_DEBUG);
     string dumpModeStr = OHOS::system::GetParameter("hcodec.dump", "0");
     dumpMode_ = static_cast<DumpMode>(strtoul(dumpModeStr.c_str(), nullptr, 2)); // 2 is binary
-    LOGI(">> debug mode = %d, dump mode = %s(%lu)",
-        debugMode_, dumpModeStr.c_str(), dumpMode_);
+    LOGI(">> debug mode = %d, dump mode = %s(%lu)", debugMode_, dumpModeStr.c_str(), dumpMode_);
 
     string isEncoderStr = isEncoder ? "enc." : "dec.";
     switch (static_cast<int>(codingType_)) {
@@ -316,7 +295,7 @@ HCodec::~HCodec()
     ReleaseComponent();
 }
 
-int32_t HCodec::HdiCallback::EventHandler(CodecEventType event, const EventInfo &info)
+int32_t HCodec::HdiCallback::EventHandler(CodecEventType event, const EventInfo& info)
 {
     LOGI("event = %d, data1 = %u, data2 = %u", event, info.data1, info.data2);
     ParamSP msg = make_shared<ParamBundle>();
@@ -358,7 +337,7 @@ int32_t HCodec::HdiCallback::FillBufferDone(int64_t appData, const OmxCodecBuffe
     return HDF_SUCCESS;
 }
 
-int32_t HCodec::SetFrameRateAdaptiveMode(const Format &format)
+int32_t HCodec::SetFrameRateAdaptiveMode(const Format& format)
 {
     if (!format.ContainKey(OHOS::Media::Tag::VIDEO_FRAME_RATE_ADAPTIVE_MODE)) {
         return AVCS_ERR_UNKNOWN;
@@ -401,7 +380,7 @@ int32_t HCodec::SetProcessName()
     return AVCS_ERR_OK;
 }
 
-int32_t HCodec::SetLowLatency(const Format &format)
+int32_t HCodec::SetLowLatency(const Format& format)
 {
     int32_t enableLowLatency;
     if (!format.GetIntValue(OHOS::Media::Tag::VIDEO_ENABLE_LOW_LATENCY, enableLowLatency)) {
@@ -419,11 +398,11 @@ int32_t HCodec::SetLowLatency(const Format &format)
     return AVCS_ERR_OK;
 }
 
-bool HCodec::GetPixelFmtFromUser(const Format &format)
+bool HCodec::GetPixelFmtFromUser(const Format& format)
 {
     optional<PixelFmt> fmt;
     VideoPixelFormat innerFmt;
-    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, *(int *)&innerFmt) &&
+    if (format.GetIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, *(int*)&innerFmt) &&
         innerFmt != VideoPixelFormat::SURFACE_FORMAT) {
         fmt = TypeConverter::InnerFmtToFmt(innerFmt);
     } else {
@@ -444,7 +423,7 @@ bool HCodec::GetPixelFmtFromUser(const Format &format)
     return true;
 }
 
-std::optional<double> HCodec::GetFrameRateFromUser(const Format &format)
+std::optional<double> HCodec::GetFrameRateFromUser(const Format& format)
 {
     double frameRateDouble;
     if (format.GetDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, frameRateDouble) && frameRateDouble > 0) {
@@ -500,7 +479,7 @@ int32_t HCodec::SetVideoPortInfo(OMX_DIRTYPE portIndex, const PortInfo& info)
             outputFormat_->PutDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, info.frameRate);
         }
     }
-    
+
     return (portIndex == OMX_DirInput) ? UpdateInPortFormat() : UpdateOutPortFormat();
 }
 
@@ -510,11 +489,11 @@ void HCodec::PrintPortDefinition(const OMX_PARAM_PORTDEFINITIONTYPE& def)
     HLOGI("----- %s port definition -----", (def.nPortIndex == OMX_DirInput) ? "INPUT" : "OUTPUT");
     HLOGI("bEnabled %d, bPopulated %d", def.bEnabled, def.bPopulated);
     HLOGI("nBufferCountActual %u, nBufferSize %u", def.nBufferCountActual, def.nBufferSize);
-    HLOGI("nFrameWidth x nFrameHeight (%u x %u), framerate %u(%.2f)",
-        video.nFrameWidth, video.nFrameHeight, video.xFramerate, video.xFramerate / FRAME_RATE_COEFFICIENT);
+    HLOGI("nFrameWidth x nFrameHeight (%u x %u), framerate %u(%.2f)", video.nFrameWidth, video.nFrameHeight,
+        video.xFramerate, video.xFramerate / FRAME_RATE_COEFFICIENT);
     HLOGI("    nStride x nSliceHeight (%u x %u)", video.nStride, video.nSliceHeight);
-    HLOGI("eCompressionFormat %d(%#x), eColorFormat %d(%#x)",
-        video.eCompressionFormat, video.eCompressionFormat, video.eColorFormat, video.eColorFormat);
+    HLOGI("eCompressionFormat %d(%#x), eColorFormat %d(%#x)", video.eCompressionFormat, video.eCompressionFormat,
+        video.eColorFormat, video.eColorFormat);
     HLOGI("----------------------------------");
 }
 
@@ -578,8 +557,8 @@ int32_t HCodec::AllocateAvHardwareBuffers(OMX_DIRTYPE portIndex, const OMX_PARAM
             outBuffer->fd, static_cast<int32_t>(def.nBufferSize), memFlag, isSecure_);
         IF_TRUE_RETURN_VAL_WITH_MSG(avAllocator == nullptr, AVCS_ERR_INVALID_VAL, "CreateHardwareAllocator failed");
 
-        std::shared_ptr<AVBuffer> avBuffer = AVBuffer::CreateAVBuffer(
-            avAllocator, static_cast<int32_t>(def.nBufferSize));
+        std::shared_ptr<AVBuffer> avBuffer =
+            AVBuffer::CreateAVBuffer(avAllocator, static_cast<int32_t>(def.nBufferSize));
         if (avBuffer == nullptr || avBuffer->memory_ == nullptr ||
             avBuffer->memory_->GetCapacity() != static_cast<int32_t>(def.nBufferSize)) {
             HLOGE("CreateAVBuffer failed");
@@ -587,12 +566,12 @@ int32_t HCodec::AllocateAvHardwareBuffers(OMX_DIRTYPE portIndex, const OMX_PARAM
         }
         SetCallerToBuffer(outBuffer->fd);
         BufferInfo bufInfo;
-        bufInfo.isInput        = (portIndex == OMX_DirInput) ? true : false;
-        bufInfo.owner          = BufferOwner::OWNED_BY_US;
-        bufInfo.surfaceBuffer  = nullptr;
-        bufInfo.avBuffer       = avBuffer;
-        bufInfo.omxBuffer      = outBuffer;
-        bufInfo.bufferId       = outBuffer->bufferId;
+        bufInfo.isInput = (portIndex == OMX_DirInput) ? true : false;
+        bufInfo.owner = BufferOwner::OWNED_BY_US;
+        bufInfo.surfaceBuffer = nullptr;
+        bufInfo.avBuffer = avBuffer;
+        bufInfo.omxBuffer = outBuffer;
+        bufInfo.bufferId = outBuffer->bufferId;
         bufInfo.CleanUpUnusedInfo();
         pool.push_back(bufInfo);
     }
@@ -609,8 +588,8 @@ int32_t HCodec::AllocateAvSharedBuffers(OMX_DIRTYPE portIndex, const OMX_PARAM_P
     vector<BufferInfo>& pool = (portIndex == OMX_DirInput) ? inputBufferPool_ : outputBufferPool_;
     pool.clear();
     for (uint32_t i = 0; i < def.nBufferCountActual; ++i) {
-        std::shared_ptr<AVBuffer> avBuffer = AVBuffer::CreateAVBuffer(avAllocator,
-                                                                      static_cast<int32_t>(def.nBufferSize));
+        std::shared_ptr<AVBuffer> avBuffer =
+            AVBuffer::CreateAVBuffer(avAllocator, static_cast<int32_t>(def.nBufferSize));
         if (avBuffer == nullptr || avBuffer->memory_ == nullptr ||
             avBuffer->memory_->GetCapacity() != static_cast<int32_t>(def.nBufferSize)) {
             HLOGE("CreateAVBuffer failed");
@@ -631,12 +610,12 @@ int32_t HCodec::AllocateAvSharedBuffers(OMX_DIRTYPE portIndex, const OMX_PARAM_P
             return AVCS_ERR_INVALID_VAL;
         }
         BufferInfo bufInfo;
-        bufInfo.isInput        = (portIndex == OMX_DirInput) ? true : false;
-        bufInfo.owner          = BufferOwner::OWNED_BY_US;
-        bufInfo.surfaceBuffer  = nullptr;
-        bufInfo.avBuffer       = avBuffer;
-        bufInfo.omxBuffer      = outBuffer;
-        bufInfo.bufferId       = outBuffer->bufferId;
+        bufInfo.isInput = (portIndex == OMX_DirInput) ? true : false;
+        bufInfo.owner = BufferOwner::OWNED_BY_US;
+        bufInfo.surfaceBuffer = nullptr;
+        bufInfo.avBuffer = avBuffer;
+        bufInfo.omxBuffer = outBuffer;
+        bufInfo.bufferId = outBuffer->bufferId;
         pool.push_back(bufInfo);
     }
     return AVCS_ERR_OK;
@@ -657,16 +636,16 @@ int32_t HCodec::AllocateAvSurfaceBuffers(OMX_DIRTYPE portIndex)
     vector<BufferInfo>& pool = (portIndex == OMX_DirInput) ? inputBufferPool_ : outputBufferPool_;
     pool.clear();
     for (uint32_t i = 0; i < def.nBufferCountActual; ++i) {
-        std::shared_ptr<AVBuffer> avBuffer = AVBuffer::CreateAVBuffer(avAllocator,
-                                                                      static_cast<int32_t>(def.nBufferSize));
+        std::shared_ptr<AVBuffer> avBuffer =
+            AVBuffer::CreateAVBuffer(avAllocator, static_cast<int32_t>(def.nBufferSize));
         if (avBuffer == nullptr || avBuffer->memory_ == nullptr) {
             HLOGE("CreateAVBuffer failed");
             return AVCS_ERR_NO_MEMORY;
         }
         sptr<SurfaceBuffer> surfaceBuffer = avBuffer->memory_->GetSurfaceBuffer();
         IF_TRUE_RETURN_VAL_WITH_MSG(surfaceBuffer == nullptr, AVCS_ERR_INVALID_VAL, "avbuffer has null surfacebuffer");
-        shared_ptr<OmxCodecBuffer> omxBuffer = isEncoder_ ?
-            DynamicSurfaceBufferToOmxBuffer() : SurfaceBufferToOmxBuffer(surfaceBuffer);
+        shared_ptr<OmxCodecBuffer> omxBuffer =
+            isEncoder_ ? DynamicSurfaceBufferToOmxBuffer() : SurfaceBufferToOmxBuffer(surfaceBuffer);
         IF_TRUE_RETURN_VAL(omxBuffer == nullptr, AVCS_ERR_INVALID_VAL);
         shared_ptr<OmxCodecBuffer> outBuffer = make_shared<OmxCodecBuffer>();
         int32_t hdiRet = compNode_->UseBuffer(portIndex, *omxBuffer, *outBuffer);
@@ -675,12 +654,12 @@ int32_t HCodec::AllocateAvSurfaceBuffers(OMX_DIRTYPE portIndex)
             return AVCS_ERR_INVALID_VAL;
         }
         BufferInfo bufInfo;
-        bufInfo.isInput        = (portIndex == OMX_DirInput) ? true : false;
-        bufInfo.owner          = BufferOwner::OWNED_BY_US;
-        bufInfo.surfaceBuffer  = surfaceBuffer;
-        bufInfo.avBuffer       = avBuffer;
-        bufInfo.omxBuffer      = outBuffer;
-        bufInfo.bufferId       = outBuffer->bufferId;
+        bufInfo.isInput = (portIndex == OMX_DirInput) ? true : false;
+        bufInfo.owner = BufferOwner::OWNED_BY_US;
+        bufInfo.surfaceBuffer = surfaceBuffer;
+        bufInfo.avBuffer = avBuffer;
+        bufInfo.omxBuffer = outBuffer;
+        bufInfo.bufferId = outBuffer->bufferId;
         bufInfo.needDealWithCache = needDealWithCache;
         pool.push_back(bufInfo);
     }
@@ -771,7 +750,7 @@ void HCodec::BufferInfo::EndCpuAccess()
 HCodec::BufferInfo* HCodec::FindBufferInfoByID(OMX_DIRTYPE portIndex, uint32_t bufferId)
 {
     vector<BufferInfo>& pool = (portIndex == OMX_DirInput) ? inputBufferPool_ : outputBufferPool_;
-    for (BufferInfo &info : pool) {
+    for (BufferInfo& info : pool) {
         if (info.bufferId == bufferId) {
             return &info;
         }
@@ -844,14 +823,14 @@ bool HCodec::WaitFence(const sptr<SyncFence>& fence)
     }
 }
 
-void HCodec::NotifyUserToFillThisInBuffer(BufferInfo &info)
+void HCodec::NotifyUserToFillThisInBuffer(BufferInfo& info)
 {
     SCOPED_TRACE_WITH_ID(info.bufferId);
     callback_->OnInputBufferAvailable(info.bufferId, info.avBuffer);
     ChangeOwner(info, BufferOwner::OWNED_BY_USER);
 }
 
-void HCodec::OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode)
+void HCodec::OnQueueInputBuffer(const MsgInfo& msg, BufferOperationMode mode)
 {
     uint32_t bufferId = 0;
     (void)msg.param->GetValue(BUFFER_ID, bufferId);
@@ -870,8 +849,7 @@ void HCodec::OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode)
         HLOGI("got first input");
         gotFirstInput_ = true;
     }
-    bufferInfo->omxBuffer->filledLen = static_cast<uint32_t>
-        (bufferInfo->avBuffer->memory_->GetSize());
+    bufferInfo->omxBuffer->filledLen = static_cast<uint32_t>(bufferInfo->avBuffer->memory_->GetSize());
     bufferInfo->omxBuffer->offset = static_cast<uint32_t>(bufferInfo->avBuffer->memory_->GetOffset());
     bufferInfo->omxBuffer->pts = bufferInfo->avBuffer->pts_;
     bufferInfo->omxBuffer->flag = UserFlagToOmxFlag(static_cast<AVCodecBufferFlag>(bufferInfo->avBuffer->flag_));
@@ -913,8 +891,8 @@ void HCodec::OnQueueInputBuffer(BufferOperationMode mode, BufferInfo* info)
     }
 }
 
-void HCodec::WrapSurfaceBufferToSlot(BufferInfo &info,
-    const sptr<SurfaceBuffer>& surfaceBuffer, int64_t pts, uint32_t flag)
+void HCodec::WrapSurfaceBufferToSlot(
+    BufferInfo& info, const sptr<SurfaceBuffer>& surfaceBuffer, int64_t pts, uint32_t flag)
 {
     info.surfaceBuffer = surfaceBuffer;
     info.omxBuffer->bufferhandle = new NativeBuffer(surfaceBuffer->GetBufferHandle());
@@ -925,7 +903,7 @@ void HCodec::WrapSurfaceBufferToSlot(BufferInfo &info,
     info.omxBuffer->flag = flag;
 }
 
-void HCodec::OnSignalEndOfInputStream(const MsgInfo &msg)
+void HCodec::OnSignalEndOfInputStream(const MsgInfo& msg)
 {
     ReplyErrorCode(msg.id, AVCS_ERR_UNSUPPORT);
 }
@@ -1011,7 +989,7 @@ void HCodec::OnOMXFillBufferDone(BufferOperationMode mode, BufferInfo& info, siz
     }
 }
 
-void HCodec::NotifyUserOutBufferAvaliable(BufferInfo &info)
+void HCodec::NotifyUserOutBufferAvaliable(BufferInfo& info)
 {
     SCOPED_TRACE_WITH_ID(info.bufferId);
     if (!gotFirstOutput_) {
@@ -1035,7 +1013,7 @@ void HCodec::NotifyUserOutBufferAvaliable(BufferInfo &info)
     ChangeOwner(info, BufferOwner::OWNED_BY_USER);
 }
 
-void HCodec::OnReleaseOutputBuffer(const MsgInfo &msg, BufferOperationMode mode)
+void HCodec::OnReleaseOutputBuffer(const MsgInfo& msg, BufferOperationMode mode)
 {
     uint32_t bufferId = 0;
     (void)msg.param->GetValue(BUFFER_ID, bufferId);
@@ -1081,7 +1059,7 @@ void HCodec::OnReleaseOutputBuffer(const MsgInfo &msg, BufferOperationMode mode)
     }
 }
 
-void HCodec::OnRenderOutputBuffer(const MsgInfo &msg, BufferOperationMode mode)
+void HCodec::OnRenderOutputBuffer(const MsgInfo& msg, BufferOperationMode mode)
 {
     ReplyErrorCode(msg.id, AVCS_ERR_UNSUPPORT);
 }
@@ -1105,8 +1083,7 @@ bool HCodec::IsAllBufferOwnedByUsOrSurface(OMX_DIRTYPE portIndex)
 {
     const vector<BufferInfo>& pool = (portIndex == OMX_DirInput) ? inputBufferPool_ : outputBufferPool_;
     for (const BufferInfo& info : pool) {
-        if (info.owner != BufferOwner::OWNED_BY_US &&
-            info.owner != BufferOwner::OWNED_BY_SURFACE) {
+        if (info.owner != BufferOwner::OWNED_BY_US && info.owner != BufferOwner::OWNED_BY_SURFACE) {
             return false;
         }
     }
@@ -1115,8 +1092,7 @@ bool HCodec::IsAllBufferOwnedByUsOrSurface(OMX_DIRTYPE portIndex)
 
 bool HCodec::IsAllBufferOwnedByUsOrSurface()
 {
-    return IsAllBufferOwnedByUsOrSurface(OMX_DirInput) &&
-           IsAllBufferOwnedByUsOrSurface(OMX_DirOutput);
+    return IsAllBufferOwnedByUsOrSurface(OMX_DirInput) && IsAllBufferOwnedByUsOrSurface(OMX_DirOutput);
 }
 
 void HCodec::ClearBufferPool(OMX_DIRTYPE portIndex)
@@ -1154,8 +1130,7 @@ void HCodec::EraseOutBuffersOwnedByUsOrSurface()
 int32_t HCodec::ForceShutdown(int32_t generation, bool isNeedNotifyCaller)
 {
     if (generation != stateGeneration_) {
-        HLOGE("ignoring stale force shutdown message: #%d (now #%d)",
-            generation, stateGeneration_);
+        HLOGE("ignoring stale force shutdown message: #%d (now #%d)", generation, stateGeneration_);
         return AVCS_ERR_OK;
     }
     HLOGI("force to shutdown");
@@ -1182,7 +1157,7 @@ int32_t HCodec::DoSyncCall(MsgWhat msgType, std::function<void(ParamSP)> oper)
     return DoSyncCallAndGetReply(msgType, oper, reply);
 }
 
-int32_t HCodec::DoSyncCallAndGetReply(MsgWhat msgType, std::function<void(ParamSP)> oper, ParamSP &reply)
+int32_t HCodec::DoSyncCallAndGetReply(MsgWhat msgType, std::function<void(ParamSP)> oper, ParamSP& reply)
 {
     ParamSP msg = make_shared<ParamBundle>();
     IF_TRUE_RETURN_VAL_WITH_MSG(msg == nullptr, AVCS_ERR_NO_MEMORY, "out of memory");
@@ -1195,19 +1170,19 @@ int32_t HCodec::DoSyncCallAndGetReply(MsgWhat msgType, std::function<void(ParamS
         return AVCS_ERR_UNKNOWN;
     }
     int32_t err;
-    IF_TRUE_RETURN_VAL_WITH_MSG(reply == nullptr || !reply->GetValue("err", err),
-        AVCS_ERR_UNKNOWN, "error code of msg %d not replied", msgType);
+    IF_TRUE_RETURN_VAL_WITH_MSG(reply == nullptr || !reply->GetValue("err", err), AVCS_ERR_UNKNOWN,
+        "error code of msg %d not replied", msgType);
     return err;
 }
 
-void HCodec::DeferMessage(const MsgInfo &info)
+void HCodec::DeferMessage(const MsgInfo& info)
 {
     deferredQueue_.push_back(info);
 }
 
 void HCodec::ProcessDeferredMessages()
 {
-    for (const MsgInfo &info : deferredQueue_) {
+    for (const MsgInfo& info : deferredQueue_) {
         StateMachine::OnMsgReceived(info);
     }
     deferredQueue_.clear();
@@ -1239,7 +1214,7 @@ void HCodec::ReplyErrorCode(MsgId id, int32_t err)
     PostReply(id, reply);
 }
 
-void HCodec::ChangeOmxToTargetState(CodecStateType &state, CodecStateType targetState)
+void HCodec::ChangeOmxToTargetState(CodecStateType& state, CodecStateType targetState)
 {
     int32_t ret = compNode_->SendCommand(CODEC_COMMAND_STATE_SET, targetState, {});
     if (ret != HDF_SUCCESS) {
@@ -1324,10 +1299,10 @@ int32_t HCodec::OnAllocateComponent()
         return AVCS_ERR_UNKNOWN;
     }
     compUniqueStr_ = "[" + to_string(componentId_) + "][" + shortName_ + "]";
-    inputOwnerStr_ = { compUniqueStr_ + "in_us", compUniqueStr_ + "in_user",
-                       compUniqueStr_ + "in_omx", compUniqueStr_ + "in_surface"};
-    outputOwnerStr_ = { compUniqueStr_ + "out_us", compUniqueStr_ + "out_user",
-                        compUniqueStr_ + "out_omx", compUniqueStr_ + "out_surface"};
+    inputOwnerStr_ = { compUniqueStr_ + "in_us", compUniqueStr_ + "in_user", compUniqueStr_ + "in_omx",
+        compUniqueStr_ + "in_surface" };
+    outputOwnerStr_ = { compUniqueStr_ + "out_us", compUniqueStr_ + "out_user", compUniqueStr_ + "out_omx",
+        compUniqueStr_ + "out_surface" };
     HLOGI("create omx node %s succ", caps_.compName.c_str());
     PrintCaller();
     return AVCS_ERR_OK;
@@ -1348,17 +1323,30 @@ void HCodec::ReleaseComponent()
 const char* HCodec::ToString(MsgWhat what)
 {
     static const map<MsgWhat, const char*> m = {
-        { INIT, "INIT" }, { SET_CALLBACK, "SET_CALLBACK" }, { CONFIGURE, "CONFIGURE" },
-        { CREATE_INPUT_SURFACE, "CREATE_INPUT_SURFACE" }, { SET_INPUT_SURFACE, "SET_INPUT_SURFACE" },
-        { SET_OUTPUT_SURFACE, "SET_OUTPUT_SURFACE" }, { START, "START" },
-        { GET_INPUT_FORMAT, "GET_INPUT_FORMAT" }, { GET_OUTPUT_FORMAT, "GET_OUTPUT_FORMAT" },
-        { SET_PARAMETERS, "SET_PARAMETERS" }, { REQUEST_IDR_FRAME, "REQUEST_IDR_FRAME" },
-        { FLUSH, "FLUSH" }, { QUEUE_INPUT_BUFFER, "QUEUE_INPUT_BUFFER" },
-        { NOTIFY_EOS, "NOTIFY_EOS" }, { RELEASE_OUTPUT_BUFFER, "RELEASE_OUTPUT_BUFFER" },
-        { RENDER_OUTPUT_BUFFER, "RENDER_OUTPUT_BUFFER" }, { STOP, "STOP" }, { RELEASE, "RELEASE" },
-        { CODEC_EVENT, "CODEC_EVENT" }, { OMX_EMPTY_BUFFER_DONE, "OMX_EMPTY_BUFFER_DONE" },
-        { OMX_FILL_BUFFER_DONE, "OMX_FILL_BUFFER_DONE" }, { GET_BUFFER_FROM_SURFACE, "GET_BUFFER_FROM_SURFACE" },
-        { CHECK_IF_STUCK, "CHECK_IF_STUCK" }, { FORCE_SHUTDOWN, "FORCE_SHUTDOWN" },
+        { INIT, "INIT" },
+        { SET_CALLBACK, "SET_CALLBACK" },
+        { CONFIGURE, "CONFIGURE" },
+        { CREATE_INPUT_SURFACE, "CREATE_INPUT_SURFACE" },
+        { SET_INPUT_SURFACE, "SET_INPUT_SURFACE" },
+        { SET_OUTPUT_SURFACE, "SET_OUTPUT_SURFACE" },
+        { START, "START" },
+        { GET_INPUT_FORMAT, "GET_INPUT_FORMAT" },
+        { GET_OUTPUT_FORMAT, "GET_OUTPUT_FORMAT" },
+        { SET_PARAMETERS, "SET_PARAMETERS" },
+        { REQUEST_IDR_FRAME, "REQUEST_IDR_FRAME" },
+        { FLUSH, "FLUSH" },
+        { QUEUE_INPUT_BUFFER, "QUEUE_INPUT_BUFFER" },
+        { NOTIFY_EOS, "NOTIFY_EOS" },
+        { RELEASE_OUTPUT_BUFFER, "RELEASE_OUTPUT_BUFFER" },
+        { RENDER_OUTPUT_BUFFER, "RENDER_OUTPUT_BUFFER" },
+        { STOP, "STOP" },
+        { RELEASE, "RELEASE" },
+        { CODEC_EVENT, "CODEC_EVENT" },
+        { OMX_EMPTY_BUFFER_DONE, "OMX_EMPTY_BUFFER_DONE" },
+        { OMX_FILL_BUFFER_DONE, "OMX_FILL_BUFFER_DONE" },
+        { GET_BUFFER_FROM_SURFACE, "GET_BUFFER_FROM_SURFACE" },
+        { CHECK_IF_STUCK, "CHECK_IF_STUCK" },
+        { FORCE_SHUTDOWN, "FORCE_SHUTDOWN" },
     };
     auto it = m.find(what);
     if (it != m.end()) {

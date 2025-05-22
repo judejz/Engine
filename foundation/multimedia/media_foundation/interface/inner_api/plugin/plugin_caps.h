@@ -17,7 +17,7 @@
 #define HISTREAMER_PLUGINS_CAPS_H
 
 #include <utility>
-#include <map> // NOLINT: used it
+#include <map>    // NOLINT: used it
 #include <vector> // NOLINT: used it
 #include "meta/meta_key.h"
 #include "meta/any.h"
@@ -26,13 +26,16 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 /// Indicates that the available capability type is an fixed value.
-template <typename T> using FixedCapability = T;
+template<typename T>
+using FixedCapability = T;
 
 /// Indicates that the available capability type is an interval value.
-template <typename T> using IntervalCapability  = std::pair<T, T>;
+template<typename T>
+using IntervalCapability = std::pair<T, T>;
 
 /// Indicates that the available capability types are discrete values.
-template <typename T> using DiscreteCapability = std::vector<T>;
+template<typename T>
+using DiscreteCapability = std::vector<T>;
 
 /**
  * @brief The Capability describes the input and output capabilities of the plugin.

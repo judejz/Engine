@@ -48,12 +48,12 @@ void MetadataManagerTest::SetUpTestCase()
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test ConvertMetadataToVec
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test ConvertMetadataToVec
+ */
 HWTEST_F(MetadataManagerTest, ConvertMetadataToVecTest, Function | SmallTest | Level2)
 {
     uint32_t metadata = 0;
@@ -67,12 +67,12 @@ HWTEST_F(MetadataManagerTest, ConvertMetadataToVecTest, Function | SmallTest | L
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test ConvertVecToMetadata
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test ConvertVecToMetadata
+ */
 HWTEST_F(MetadataManagerTest, ConvertVecToMetadataTest, Function | SmallTest | Level2)
 {
     std::vector<uint8_t> vec;
@@ -85,12 +85,12 @@ HWTEST_F(MetadataManagerTest, ConvertVecToMetadataTest, Function | SmallTest | L
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test ConvertColorSpaceTypeToInfo
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test ConvertColorSpaceTypeToInfo
+ */
 HWTEST_F(MetadataManagerTest, ConvertColorSpaceTypeToInfoTest, Function | SmallTest | Level2)
 {
     CM_ColorSpaceInfo colorSpaceInfo;
@@ -103,12 +103,12 @@ HWTEST_F(MetadataManagerTest, ConvertColorSpaceTypeToInfoTest, Function | SmallT
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test ConvertColorSpaceInfoToType
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test ConvertColorSpaceInfoToType
+ */
 HWTEST_F(MetadataManagerTest, ConvertColorSpaceInfoToTypeTest, Function | SmallTest | Level2)
 {
     CM_ColorSpaceInfo colorSpaceInfo = {
@@ -124,12 +124,12 @@ HWTEST_F(MetadataManagerTest, ConvertColorSpaceInfoToTypeTest, Function | SmallT
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test SetColorSpaceInfo and GetColorSpaceInfo
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test SetColorSpaceInfo and GetColorSpaceInfo
+ */
 HWTEST_F(MetadataManagerTest, ColorSpaceInfoTest, Function | SmallTest | Level2)
 {
     CM_ColorSpaceInfo infoSet = {
@@ -158,12 +158,12 @@ HWTEST_F(MetadataManagerTest, ColorSpaceInfoTest, Function | SmallTest | Level2)
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test SetColorSpaceType and GetColorSpaceType
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test SetColorSpaceType and GetColorSpaceType
+ */
 HWTEST_F(MetadataManagerTest, ColorSpaceTypeTest, Function | SmallTest | Level2)
 {
     auto retSet = MetadataHelper::SetColorSpaceType(buffer_, CM_SRGB_FULL);
@@ -182,12 +182,12 @@ HWTEST_F(MetadataManagerTest, ColorSpaceTypeTest, Function | SmallTest | Level2)
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test SetHDRMetadataType and GetHDRMetadataType
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test SetHDRMetadataType and GetHDRMetadataType
+ */
 HWTEST_F(MetadataManagerTest, HDRMetadataTypeTest, Function | SmallTest | Level2)
 {
     auto retSet = MetadataHelper::SetHDRMetadataType(buffer_, CM_VIDEO_HDR_VIVID);
@@ -206,12 +206,12 @@ HWTEST_F(MetadataManagerTest, HDRMetadataTypeTest, Function | SmallTest | Level2
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test SetHDRStaticMetadata and GetHDRStaticMetadata
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test SetHDRStaticMetadata and GetHDRStaticMetadata
+ */
 HWTEST_F(MetadataManagerTest, HDRStaticMetadataTest, Function | SmallTest | Level2)
 {
     HdrStaticMetadata metadataSet = {
@@ -256,16 +256,16 @@ HWTEST_F(MetadataManagerTest, HDRStaticMetadataTest, Function | SmallTest | Leve
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test SetHDRDynamicMetadata and GetHDRDynamicMetadata
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test SetHDRDynamicMetadata and GetHDRDynamicMetadata
+ */
 HWTEST_F(MetadataManagerTest, HDRDynamicMetadataTest, Function | SmallTest | Level2)
 {
-    std::vector<uint8_t> metadataSet{1, 18, 119, 33, 196, 253, 112, 171, 74, 230, 99, 23, 0, 244, 82, 138, 13, 158, 100,
-        41, 50, 189, 111, 144, 3, 153, 75, 210, 243, 237, 19, 12, 128};
+    std::vector<uint8_t> metadataSet { 1, 18, 119, 33, 196, 253, 112, 171, 74, 230, 99, 23, 0, 244, 82, 138, 13, 158,
+        100, 41, 50, 189, 111, 144, 3, 153, 75, 210, 243, 237, 19, 12, 128 };
 
     auto retSet = MetadataHelper::SetHDRDynamicMetadata(buffer_, metadataSet);
     ASSERT_TRUE(retSet == GSERROR_OK || GSErrorStr(retSet) == "<500 api call failed>with low error <Not supported>");
@@ -286,12 +286,12 @@ HWTEST_F(MetadataManagerTest, HDRDynamicMetadataTest, Function | SmallTest | Lev
 }
 
 /*
-* Function: MetadataManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: test SetHDRStaticMetadata and GetHDRStaticMetadata
-*/
+ * Function: MetadataManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: test SetHDRStaticMetadata and GetHDRStaticMetadata
+ */
 HWTEST_F(MetadataManagerTest, HDRStaticMetadataVecTest, Function | SmallTest | Level2)
 {
     HdrStaticMetadata metadata = {
@@ -329,4 +329,4 @@ HWTEST_F(MetadataManagerTest, HDRStaticMetadataVecTest, Function | SmallTest | L
     ASSERT_EQ(MetadataHelper::SetHDRStaticMetadata(nullBuffer_, metadataSet), GSERROR_NO_BUFFER);
     ASSERT_EQ(MetadataHelper::GetHDRStaticMetadata(nullBuffer_, metadataGet), GSERROR_NO_BUFFER);
 }
-}
+} // namespace OHOS

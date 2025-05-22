@@ -228,7 +228,8 @@ bool TextDeclaration::SetSpecializedStyle(const std::pair<std::string, std::stri
                     specializedStyle.textStyle.SetTextDecorationStyle(ConvertStrToTextDecorationStyle(val));
                 }
             } },
-        { DOM_TEXT_INDENT, [](const std::string& val, TextDeclaration& declaration) {
+        { DOM_TEXT_INDENT,
+            [](const std::string& val, TextDeclaration& declaration) {
                 auto& specializedStyle = declaration.MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
                 if (specializedStyle.IsValid()) {
                     specializedStyle.textStyle.SetTextIndent(StringToDimension(val));
@@ -255,7 +256,8 @@ bool TextDeclaration::SetSpecializedStyle(const std::pair<std::string, std::stri
                     specializedStyle.textStyle.SetTextVerticalAlign(ConvertStrToTextVerticalAlign(val));
                 }
             } },
-        { DOM_TEXT_WHITE_SPACE, [](const std::string& val, TextDeclaration& declaration) {
+        { DOM_TEXT_WHITE_SPACE,
+            [](const std::string& val, TextDeclaration& declaration) {
                 auto& specializedStyle = declaration.MaybeResetStyle<TextSpecializedStyle>(StyleTag::SPECIALIZED_STYLE);
                 if (specializedStyle.IsValid()) {
                     specializedStyle.textStyle.SetWhiteSpace(ConvertStrToWhiteSpace(val));
@@ -293,11 +295,9 @@ std::vector<Shadow> TextDeclaration::ParseTextShadow(const std::string& val, Tex
     std::vector<Shadow> textShadowList;
     std::vector<std::string> textShadowValues;
     StringUtils::SplitStr(val, ",", textShadowValues);
-    auto IsValidDimension = [](const std::string& str) {
-        return str.find("px") != std::string::npos || str == "0";
-    };
+    auto IsValidDimension = [](const std::string& str) { return str.find("px") != std::string::npos || str == "0"; };
 
-    for (auto &textShadowValue : textShadowValues) {
+    for (auto& textShadowValue : textShadowValues) {
         std::vector<std::string> textShadowProps;
         StringUtils::SplitStr(textShadowValue, " ", textShadowProps);
         Shadow textShadow;

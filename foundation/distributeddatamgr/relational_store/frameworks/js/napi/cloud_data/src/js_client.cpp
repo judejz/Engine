@@ -38,14 +38,14 @@ using namespace OHOS::AppDataMgrJsKit;
 napi_value SetCloudStrategy(napi_env env, napi_callback_info info)
 {
     auto ctxt = std::make_shared<CloudStrategyContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // strategy 1 required parameter， param 1 Optional parameter
         ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         int32_t strategy = -1;
         int status = JSUtils::Convert2ValueExt(env, argv[0], strategy);
-        ASSERT_BUSINESS_ERR(ctxt, status == JSUtils::OK && strategy >= 0 &&
-            strategy < static_cast<int32_t>(Strategy::STRATEGY_BUTT), Status::INVALID_ARGUMENT,
-            "The type of strategy must be StrategyType.");
+        ASSERT_BUSINESS_ERR(ctxt,
+            status == JSUtils::OK && strategy >= 0 && strategy < static_cast<int32_t>(Strategy::STRATEGY_BUTT),
+            Status::INVALID_ARGUMENT, "The type of strategy must be StrategyType.");
         ctxt->strategy = static_cast<Strategy>(strategy);
         if (argc == 1 || JSUtils::IsNull(env, argv[1])) {
             ctxt->SetDefault();
@@ -66,7 +66,8 @@ napi_value SetCloudStrategy(napi_env env, napi_callback_info info)
                 status = CloudService::NOT_SUPPORT;
             }
             ctxt->status = (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-                               ? napi_ok: napi_generic_failure;
+                               ? napi_ok
+                               : napi_generic_failure;
             return;
         }
         LOG_DEBUG("SetCloudStrategy execute");
@@ -80,9 +81,7 @@ napi_value SetCloudStrategy(napi_env env, napi_callback_info info)
 
 napi_value InitClient(napi_env env, napi_value exports)
 {
-    napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("setCloudStrategy", SetCloudStrategy)
-    };
+    napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("setCloudStrategy", SetCloudStrategy) };
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(properties) / sizeof(*properties), properties));
     return exports;
 }

@@ -100,10 +100,8 @@ bool DOMMarquee::SetSpecializedStyle(const std::pair<std::string, std::string>& 
                                      const DOMMarquee& node) { textStyle.SetFontSize(node.ParseDimension(val)); } },
         { DOM_MARQUEE_FONT_WEIGHT, [](TextStyle& textStyle, const std::string& val,
                                        const DOMMarquee&) { textStyle.SetFontWeight(ConvertStrToFontWeight(val)); } },
-        { DOM_MARQUEE_TEXT_ALIGN,
-            [](TextStyle& textStyle, const std::string& val, const DOMMarquee&) {
-                textStyle.SetTextAlign(ConvertStrToTextAlign(val));
-            } },
+        { DOM_MARQUEE_TEXT_ALIGN, [](TextStyle& textStyle, const std::string& val,
+                                      const DOMMarquee&) { textStyle.SetTextAlign(ConvertStrToTextAlign(val)); } },
     };
     auto operatorIter = BinarySearchFindIndex(textStyleOperators, ArraySize(textStyleOperators), style.first.c_str());
     if (operatorIter != -1) {

@@ -38,8 +38,8 @@ public:
     std::condition_variable startCond_;
     std::queue<uint32_t> inQueue_;
     std::queue<uint32_t> outQueue_;
-    std::queue<OH_AVBuffer *> inBufferQueue_;
-    std::queue<OH_AVBuffer *> outBufferQueue_;
+    std::queue<OH_AVBuffer*> inBufferQueue_;
+    std::queue<OH_AVBuffer*> outBufferQueue_;
 };
 
 class AudioBufferFlacEncDemo : public NoCopyable {
@@ -50,7 +50,7 @@ public:
 
 private:
     int32_t CreateEnc();
-    int32_t Configure(OH_AVFormat *format);
+    int32_t Configure(OH_AVFormat* format);
     int32_t Start();
     int32_t Stop();
     int32_t Flush();
@@ -58,15 +58,15 @@ private:
     int32_t Release();
     void InputFunc();
     void OutputFunc();
-    void HandleEOS(const uint32_t &index);
+    void HandleEOS(const uint32_t& index);
     bool InitFile();
 
     std::atomic<bool> isRunning_ = false;
     std::unique_ptr<std::ifstream> testFile_;
     std::unique_ptr<std::thread> inputLoop_;
     std::unique_ptr<std::thread> outputLoop_;
-    OH_AVCodec *audioEnc_;
-    AEncBufferSignal *signal_;
+    OH_AVCodec* audioEnc_;
+    AEncBufferSignal* signal_;
     struct OH_AVCodecCallback cb_;
     bool isFirstFrame_ = true;
     std::ifstream inputFile_;

@@ -21,33 +21,33 @@
 
 namespace OHOS::NetManagerStandard {
 namespace {
-    const int RING_BUFFER_POLL_TIME_OUT_MS = -1;
+const int RING_BUFFER_POLL_TIME_OUT_MS = -1;
 }
 bool NetsysBpfRingBuffer::existThread_ = true;
 
-uint64_t NetsysBpfRingBuffer::BpfMapPathNameToU64(const std::string &pathName)
+uint64_t NetsysBpfRingBuffer::BpfMapPathNameToU64(const std::string& pathName)
 {
     return static_cast<uint64_t>(reinterpret_cast<uintptr_t>(pathName.c_str()));
 }
 
-int32_t NetsysBpfRingBuffer::BpfSyscall(int32_t cmd, const bpf_attr &attr)
+int32_t NetsysBpfRingBuffer::BpfSyscall(int32_t cmd, const bpf_attr& attr)
 {
     return static_cast<int32_t>(syscall(__NR_bpf, cmd, &attr, sizeof(attr)));
 }
 
-int NetsysBpfRingBuffer::GetRingbufFd(const std::string &path, uint32_t fileFlags)
+int NetsysBpfRingBuffer::GetRingbufFd(const std::string& path, uint32_t fileFlags)
 {
-    bpf_attr bpfAttr{};
+    bpf_attr bpfAttr {};
     memset_s(&bpfAttr, sizeof(bpfAttr), 0, sizeof(bpfAttr));
     bpfAttr.pathname = BpfMapPathNameToU64(path);
     bpfAttr.file_flags = fileFlags;
     return BpfSyscall(BPF_OBJ_GET, bpfAttr);
 }
 
-int NetsysBpfRingBuffer::HandleNetworkPolicyEventCallback(void *ctx, void *data, size_t data_sz)
+int NetsysBpfRingBuffer::HandleNetworkPolicyEventCallback(void* ctx, void* data, size_t data_sz)
 {
     NETNATIVE_LOG_D("HandleNetworkPolicyEventCallback enter");
-    int32_t *e = (int32_t*)data;
+    int32_t* e = (int32_t*)data;
 
     if (NetPolicyClient::GetInstance().NotifyNetAccessPolicyDiag(*e) != NETMANAGER_SUCCESS) {
         NETNATIVE_LOGE("Notify to diag fail");
@@ -61,7 +61,7 @@ void NetsysBpfRingBuffer::ListenRingBufferThread(void)
 {
     auto ringbufFd = GetRingbufFd(RING_BUFFER_MAP_PATH, 0);
     if (ringbufFd > 0) {
-        struct ring_buffer *rb = NULL;
+        struct ring_buffer* rb = NULL;
         int err = 0;
         /* Set up ring buffer polling */
         rb = ring_buffer__new(ringbufFd, HandleNetworkPolicyEventCallback, NULL, NULL);
@@ -97,4 +97,4 @@ void NetsysBpfRingBuffer::ExistRingBufferPoll(void)
 {
     existThread_ = false;
 }
-}
+} // namespace OHOS::NetManagerStandard

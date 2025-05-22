@@ -25,8 +25,7 @@
 
 namespace OHOS::Ace::Platform {
 
-TextInputClientMgr::TextInputClientMgr() : clientId_(IME_CLIENT_ID_NONE), currentConnection_(nullptr)
-{}
+TextInputClientMgr::TextInputClientMgr() : clientId_(IME_CLIENT_ID_NONE), currentConnection_(nullptr) {}
 
 TextInputClientMgr::~TextInputClientMgr() = default;
 
@@ -60,7 +59,7 @@ bool TextInputClientMgr::AddCharacter(const wchar_t wideChar)
     std::wstring appendElement(1, wideChar);
     auto textEditingValue = std::make_shared<TextEditingValue>();
     textEditingValue->text = textEditingValue_.GetBeforeSelection() + StringUtils::ToString(appendElement) +
-        textEditingValue_.GetAfterSelection();
+                             textEditingValue_.GetAfterSelection();
     textEditingValue->UpdateSelection(std::max(textEditingValue_.selection.GetStart(), 0) + appendElement.length());
     SetTextEditingValue(*textEditingValue);
     return UpdateEditingValue(textEditingValue);

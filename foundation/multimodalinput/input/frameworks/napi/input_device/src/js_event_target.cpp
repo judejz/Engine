@@ -32,7 +32,7 @@ const std::string REMOVE_EVENT = "remove";
 
 struct DeviceItem {
     int32_t deviceId;
-    void *item;
+    void* item;
 };
 
 } // namespace
@@ -45,25 +45,25 @@ JsEventTarget::JsEventTarget()
     CK(ret.second, VAL_NOT_EXP);
 }
 
-void JsEventTarget::EmitAddedDeviceEvent(uv_work_t *work, int32_t status)
+void JsEventTarget::EmitAddedDeviceEvent(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::ReportData> reportData(static_cast<JsUtil::ReportData *>(work->data));
+    sptr<JsUtil::ReportData> reportData(static_cast<JsUtil::ReportData*>(work->data));
     reportData->DecStrongRef(nullptr);
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    JsUtil::DeletePtr<uv_work_t*>(work);
     auto addEvent = devListener_.find(CHANGED_TYPE);
     if (addEvent == devListener_.end()) {
         MMI_HILOGE("Find change event failed");
         return;
     }
-    for (const auto &item : addEvent->second) {
+    for (const auto& item : addEvent->second) {
         CHKPC(item->env);
         if (item->ref != reportData->ref) {
             continue;
@@ -79,41 +79,41 @@ void JsEventTarget::EmitAddedDeviceEvent(uv_work_t *work, int32_t status)
             CREATE_STRING_UTF8, scope);
         napi_value object = nullptr;
         CHKRV_SCOPE_DEL(item->env, napi_create_object(item->env, &object), CREATE_OBJECT, scope);
-        CHKRV_SCOPE_DEL(item->env, napi_set_named_property(item->env, object, "type", eventType), SET_NAMED_PROPERTY,
-            scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_set_named_property(item->env, object, "type", eventType), SET_NAMED_PROPERTY, scope);
         napi_value handler = nullptr;
-        CHKRV_SCOPE_DEL(item->env, napi_get_reference_value(item->env, item->ref, &handler), GET_REFERENCE_VALUE,
-            scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_get_reference_value(item->env, item->ref, &handler), GET_REFERENCE_VALUE, scope);
         napi_value deviceId = nullptr;
         CHKRV_SCOPE_DEL(item->env, napi_create_int32(item->env, reportData->deviceId, &deviceId), CREATE_INT32, scope);
-        CHKRV_SCOPE_DEL(item->env, napi_set_named_property(item->env, object, "deviceId", deviceId), SET_NAMED_PROPERTY,
-            scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_set_named_property(item->env, object, "deviceId", deviceId), SET_NAMED_PROPERTY, scope);
         napi_value ret = nullptr;
-        CHKRV_SCOPE_DEL(item->env, napi_call_function(item->env, nullptr, handler, 1, &object, &ret), CALL_FUNCTION,
-            scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_call_function(item->env, nullptr, handler, 1, &object, &ret), CALL_FUNCTION, scope);
         napi_close_handle_scope(item->env, scope);
     }
 }
 
-void JsEventTarget::EmitRemoveDeviceEvent(uv_work_t *work, int32_t status)
+void JsEventTarget::EmitRemoveDeviceEvent(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::ReportData> reportData(static_cast<JsUtil::ReportData *>(work->data));
+    sptr<JsUtil::ReportData> reportData(static_cast<JsUtil::ReportData*>(work->data));
     reportData->DecStrongRef(nullptr);
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    JsUtil::DeletePtr<uv_work_t*>(work);
     auto removeEvent = devListener_.find(CHANGED_TYPE);
     if (removeEvent == devListener_.end()) {
         MMI_HILOGE("Find change event failed");
         return;
     }
-    for (const auto &item : removeEvent->second) {
+    for (const auto& item : removeEvent->second) {
         CHKPC(item->env);
         if (item->ref != reportData->ref) {
             continue;
@@ -125,27 +125,28 @@ void JsEventTarget::EmitRemoveDeviceEvent(uv_work_t *work, int32_t status)
             return;
         }
         napi_value eventType = nullptr;
-        CHKRV_SCOPE_DEL(item->env, napi_create_string_utf8(item->env, REMOVE_EVENT.c_str(), NAPI_AUTO_LENGTH,
-            &eventType), CREATE_STRING_UTF8, scope);
+        CHKRV_SCOPE_DEL(item->env,
+            napi_create_string_utf8(item->env, REMOVE_EVENT.c_str(), NAPI_AUTO_LENGTH, &eventType), CREATE_STRING_UTF8,
+            scope);
         napi_value deviceId = nullptr;
         CHKRV_SCOPE_DEL(item->env, napi_create_int32(item->env, reportData->deviceId, &deviceId), CREATE_INT32, scope);
         napi_value object = nullptr;
         CHKRV_SCOPE_DEL(item->env, napi_create_object(item->env, &object), CREATE_OBJECT, scope);
-        CHKRV_SCOPE_DEL(item->env, napi_set_named_property(item->env, object, "type", eventType), SET_NAMED_PROPERTY,
-            scope);
-        CHKRV_SCOPE_DEL(item->env, napi_set_named_property(item->env, object, "deviceId", deviceId), SET_NAMED_PROPERTY,
-            scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_set_named_property(item->env, object, "type", eventType), SET_NAMED_PROPERTY, scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_set_named_property(item->env, object, "deviceId", deviceId), SET_NAMED_PROPERTY, scope);
         napi_value handler = nullptr;
-        CHKRV_SCOPE_DEL(item->env, napi_get_reference_value(item->env, item->ref, &handler), GET_REFERENCE_VALUE,
-            scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_get_reference_value(item->env, item->ref, &handler), GET_REFERENCE_VALUE, scope);
         napi_value ret = nullptr;
-        CHKRV_SCOPE_DEL(item->env, napi_call_function(item->env, nullptr, handler, 1, &object, &ret), CALL_FUNCTION,
-            scope);
+        CHKRV_SCOPE_DEL(
+            item->env, napi_call_function(item->env, nullptr, handler, 1, &object, &ret), CALL_FUNCTION, scope);
         napi_close_handle_scope(item->env, scope);
     }
 }
 
-void JsEventTarget::OnDeviceAdded(int32_t deviceId, const std::string &type)
+void JsEventTarget::OnDeviceAdded(int32_t deviceId, const std::string& type)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
@@ -155,17 +156,17 @@ void JsEventTarget::OnDeviceAdded(int32_t deviceId, const std::string &type)
         return;
     }
 
-    for (auto &item : changeEvent->second) {
+    for (auto& item : changeEvent->second) {
         CHKPC(item);
         CHKPC(item->env);
-        uv_loop_s *loop = nullptr;
+        uv_loop_s* loop = nullptr;
         CHKRV(napi_get_uv_event_loop(item->env, &loop), GET_UV_EVENT_LOOP);
-        uv_work_t *work = new (std::nothrow) uv_work_t;
+        uv_work_t* work = new (std::nothrow) uv_work_t;
         CHKPV(work);
         sptr<JsUtil::ReportData> reportData = new (std::nothrow) JsUtil::ReportData;
         if (reportData == nullptr) {
             MMI_HILOGE("Memory allocation failed");
-            JsUtil::DeletePtr<uv_work_t *>(work);
+            JsUtil::DeletePtr<uv_work_t*>(work);
             return;
         }
         reportData->deviceId = deviceId;
@@ -173,17 +174,17 @@ void JsEventTarget::OnDeviceAdded(int32_t deviceId, const std::string &type)
         reportData->IncStrongRef(nullptr);
         work->data = reportData.GetRefPtr();
         int32_t ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, EmitAddedDeviceEvent, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, EmitAddedDeviceEvent, uv_qos_user_initiated);
         if (ret != 0) {
             MMI_HILOGE("uv_queue_work_with_qos failed");
-            JsUtil::DeletePtr<uv_work_t *>(work);
+            JsUtil::DeletePtr<uv_work_t*>(work);
             reportData->DecStrongRef(nullptr);
             return;
         }
     }
 }
 
-void JsEventTarget::OnDeviceRemoved(int32_t deviceId, const std::string &type)
+void JsEventTarget::OnDeviceRemoved(int32_t deviceId, const std::string& type)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
@@ -192,17 +193,17 @@ void JsEventTarget::OnDeviceRemoved(int32_t deviceId, const std::string &type)
         MMI_HILOGE("Find %{public}s failed", CHANGED_TYPE.c_str());
         return;
     }
-    for (auto &item : changeEvent->second) {
+    for (auto& item : changeEvent->second) {
         CHKPC(item);
         CHKPC(item->env);
-        uv_loop_s *loop = nullptr;
+        uv_loop_s* loop = nullptr;
         CHKRV(napi_get_uv_event_loop(item->env, &loop), GET_UV_EVENT_LOOP);
-        uv_work_t *work = new (std::nothrow) uv_work_t;
+        uv_work_t* work = new (std::nothrow) uv_work_t;
         CHKPV(work);
         sptr<JsUtil::ReportData> reportData = new (std::nothrow) JsUtil::ReportData;
         if (reportData == nullptr) {
             MMI_HILOGE("Memory allocation failed");
-            JsUtil::DeletePtr<uv_work_t *>(work);
+            JsUtil::DeletePtr<uv_work_t*>(work);
             return;
         }
         reportData->deviceId = deviceId;
@@ -210,27 +211,27 @@ void JsEventTarget::OnDeviceRemoved(int32_t deviceId, const std::string &type)
         reportData->IncStrongRef(nullptr);
         work->data = reportData.GetRefPtr();
         int32_t ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, EmitRemoveDeviceEvent, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, EmitRemoveDeviceEvent, uv_qos_user_initiated);
         if (ret != 0) {
             MMI_HILOGE("uv_queue_work_with_qos failed");
-            JsUtil::DeletePtr<uv_work_t *>(work);
+            JsUtil::DeletePtr<uv_work_t*>(work);
             reportData->DecStrongRef(nullptr);
             return;
         }
     }
 }
 
-void JsEventTarget::CallIdsAsyncWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallIdsAsyncWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -244,7 +245,7 @@ void JsEventTarget::CallIdsAsyncWork(uv_work_t *work, int32_t status)
     CHKRV_SCOPE(cb->env, napi_create_array(cb->env, &arr[1]), CREATE_ARRAY, scope);
     uint32_t index = 0;
     napi_value value = nullptr;
-    for (const auto &item : cb->data.ids) {
+    for (const auto& item : cb->data.ids) {
         CHKRV_SCOPE(cb->env, napi_create_int32(cb->env, item, &value), CREATE_INT32, scope);
         CHKRV_SCOPE(cb->env, napi_set_element(cb->env, arr[1], index, value), SET_ELEMENT, scope);
         ++index;
@@ -259,17 +260,17 @@ void JsEventTarget::CallIdsAsyncWork(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallIdsPromiseWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallIdsPromiseWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -282,7 +283,7 @@ void JsEventTarget::CallIdsPromiseWork(uv_work_t *work, int32_t status)
     CHKRV_SCOPE(cb->env, napi_create_array(cb->env, &arr), CREATE_ARRAY, scope);
     uint32_t index = 0;
     napi_value value = nullptr;
-    for (const auto &item : cb->data.ids) {
+    for (const auto& item : cb->data.ids) {
         CHKRV_SCOPE(cb->env, napi_create_int32(cb->env, item, &value), CREATE_INT32, scope);
         CHKRV_SCOPE(cb->env, napi_set_element(cb->env, arr, index, value), SET_ELEMENT, scope);
         ++index;
@@ -291,16 +292,16 @@ void JsEventTarget::CallIdsPromiseWork(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::EmitJsIds(sptr<JsUtil::CallbackInfo> cb, std::vector<int32_t> &ids)
+void JsEventTarget::EmitJsIds(sptr<JsUtil::CallbackInfo> cb, std::vector<int32_t>& ids)
 {
     CALL_DEBUG_ENTER;
     CHKPV(cb);
     CHKPV(cb->env);
     cb->data.ids = ids;
     cb->errCode = RET_OK;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
@@ -308,37 +309,37 @@ void JsEventTarget::EmitJsIds(sptr<JsUtil::CallbackInfo> cb, std::vector<int32_t
     if (cb->isApi9) {
         if (cb->ref == nullptr) {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallDevListPromiseWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallDevListPromiseWork, uv_qos_user_initiated);
         } else {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallDevListAsyncWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallDevListAsyncWork, uv_qos_user_initiated);
         }
     } else {
         if (cb->ref == nullptr) {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallIdsPromiseWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallIdsPromiseWork, uv_qos_user_initiated);
         } else {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallIdsAsyncWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallIdsAsyncWork, uv_qos_user_initiated);
         }
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
-void JsEventTarget::CallDevAsyncWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallDevAsyncWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -359,17 +360,17 @@ void JsEventTarget::CallDevAsyncWork(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallDevPromiseWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallDevPromiseWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -396,9 +397,9 @@ void JsEventTarget::EmitJsDev(sptr<JsUtil::CallbackInfo> cb, std::shared_ptr<Inp
     CHKPV(cb->env);
     cb->data.device = device;
     cb->errCode = RET_OK;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
@@ -406,37 +407,37 @@ void JsEventTarget::EmitJsDev(sptr<JsUtil::CallbackInfo> cb, std::shared_ptr<Inp
     if (cb->isApi9) {
         if (cb->ref == nullptr) {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallDevInfoPromiseWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallDevInfoPromiseWork, uv_qos_user_initiated);
         } else {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallDevInfoAsyncWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallDevInfoAsyncWork, uv_qos_user_initiated);
         }
     } else {
         if (cb->ref == nullptr) {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallDevPromiseWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallDevPromiseWork, uv_qos_user_initiated);
         } else {
             ret = uv_queue_work_with_qos(
-                loop, work, [](uv_work_t *work) {}, CallDevAsyncWork, uv_qos_user_initiated);
+                loop, work, [](uv_work_t* work) {}, CallDevAsyncWork, uv_qos_user_initiated);
         }
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
-void JsEventTarget::CallKeystrokeAbilityPromise(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeystrokeAbilityPromise(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -467,8 +468,8 @@ void JsEventTarget::CallKeystrokeAbilityPromise(uv_work_t *work, int32_t status)
         for (size_t i = 0; i < cb->data.keystrokeAbility.size(); ++i) {
             napi_value ret = nullptr;
             napi_value isSupport = nullptr;
-            CHKRV_SCOPE(cb->env, napi_create_int32(cb->env, cb->data.keystrokeAbility[i] ? 1 : 0, &ret), CREATE_INT32,
-                scope);
+            CHKRV_SCOPE(
+                cb->env, napi_create_int32(cb->env, cb->data.keystrokeAbility[i] ? 1 : 0, &ret), CREATE_INT32, scope);
             CHKRV_SCOPE(cb->env, napi_coerce_to_bool(cb->env, ret, &isSupport), COERCE_TO_BOOL, scope);
             CHKRV_SCOPE(cb->env, napi_set_element(cb->env, callResult, static_cast<uint32_t>(i), isSupport),
                 SET_ELEMENT, scope);
@@ -478,17 +479,17 @@ void JsEventTarget::CallKeystrokeAbilityPromise(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallKeystrokeAbilityAsync(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeystrokeAbilityAsync(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -519,8 +520,8 @@ void JsEventTarget::CallKeystrokeAbilityAsync(uv_work_t *work, int32_t status)
         for (size_t i = 0; i < cb->data.keystrokeAbility.size(); ++i) {
             napi_value ret = nullptr;
             napi_value isSupport = nullptr;
-            CHKRV_SCOPE(cb->env, napi_create_int32(cb->env, cb->data.keystrokeAbility[i] ? 1 : 0, &ret), CREATE_INT32,
-                scope);
+            CHKRV_SCOPE(
+                cb->env, napi_create_int32(cb->env, cb->data.keystrokeAbility[i] ? 1 : 0, &ret), CREATE_INT32, scope);
             CHKRV_SCOPE(cb->env, napi_coerce_to_bool(cb->env, ret, &isSupport), COERCE_TO_BOOL, scope);
             CHKRV_SCOPE(cb->env, napi_set_element(cb->env, callResult[1], static_cast<uint32_t>(i), isSupport),
                 SET_ELEMENT, scope);
@@ -535,30 +536,30 @@ void JsEventTarget::CallKeystrokeAbilityAsync(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::EmitSupportKeys(sptr<JsUtil::CallbackInfo> cb, std::vector<bool> &keystrokeAbility)
+void JsEventTarget::EmitSupportKeys(sptr<JsUtil::CallbackInfo> cb, std::vector<bool>& keystrokeAbility)
 {
     CALL_DEBUG_ENTER;
     CHKPV(cb);
     CHKPV(cb->env);
     cb->data.keystrokeAbility = keystrokeAbility;
     cb->errCode = RET_OK;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
     int32_t ret;
     if (cb->ref == nullptr) {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeystrokeAbilityPromise, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeystrokeAbilityPromise, uv_qos_user_initiated);
     } else {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeystrokeAbilityAsync, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeystrokeAbilityAsync, uv_qos_user_initiated);
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
@@ -569,38 +570,38 @@ void JsEventTarget::EmitJsKeyboardType(sptr<JsUtil::CallbackInfo> cb, int32_t ke
     CHKPV(cb->env);
     cb->data.keyboardType = keyboardType;
     cb->errCode = RET_OK;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
     int32_t ret;
     if (cb->ref == nullptr) {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardTypePromise, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardTypePromise, uv_qos_user_initiated);
     } else {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardTypeAsync, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardTypeAsync, uv_qos_user_initiated);
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
-void JsEventTarget::CallKeyboardTypeAsync(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeyboardTypeAsync(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
 
@@ -640,17 +641,17 @@ void JsEventTarget::CallKeyboardTypeAsync(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallKeyboardTypePromise(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeyboardTypePromise(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
 
@@ -685,17 +686,17 @@ void JsEventTarget::CallKeyboardTypePromise(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallDevListAsyncWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallDevListAsyncWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -722,7 +723,7 @@ void JsEventTarget::CallDevListAsyncWork(uv_work_t *work, int32_t status)
         CHKRV_SCOPE(cb->env, napi_create_array(cb->env, &callResult[1]), CREATE_ARRAY, scope);
         uint32_t index = 0;
         napi_value value = nullptr;
-        for (const auto &item : cb->data.ids) {
+        for (const auto& item : cb->data.ids) {
             CHKRV_SCOPE(cb->env, napi_create_int32(cb->env, item, &value), CREATE_INT32, scope);
             CHKRV_SCOPE(cb->env, napi_set_element(cb->env, callResult[1], index, value), SET_ELEMENT, scope);
             ++index;
@@ -738,17 +739,17 @@ void JsEventTarget::CallDevListAsyncWork(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallDevListPromiseWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallDevListPromiseWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -778,7 +779,7 @@ void JsEventTarget::CallDevListPromiseWork(uv_work_t *work, int32_t status)
         CHKRV_SCOPE(cb->env, napi_create_array(cb->env, &callResult), CREATE_ARRAY, scope);
         uint32_t index = 0;
         napi_value value = nullptr;
-        for (const auto &item : cb->data.ids) {
+        for (const auto& item : cb->data.ids) {
             CHKRV_SCOPE(cb->env, napi_create_int32(cb->env, item, &value), CREATE_INT32, scope);
             CHKRV_SCOPE(cb->env, napi_set_element(cb->env, callResult, index, value), SET_ELEMENT, scope);
             ++index;
@@ -788,17 +789,17 @@ void JsEventTarget::CallDevListPromiseWork(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallDevInfoPromiseWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallDevInfoPromiseWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -839,17 +840,17 @@ void JsEventTarget::CallDevInfoPromiseWork(uv_work_t *work, int32_t status)
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallDevInfoAsyncWork(uv_work_t *work, int32_t status)
+void JsEventTarget::CallDevInfoAsyncWork(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
     napi_handle_scope scope = nullptr;
@@ -895,24 +896,24 @@ void JsEventTarget::EmitJsSetKeyboardRepeatDelay(sptr<JsUtil::CallbackInfo> cb, 
     CHKPV(cb->env);
     cb->data.keyboardRepeatDelay = 0;
     cb->errCode = errCode;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
     int32_t ret;
     if (cb->ref == nullptr) {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatDelayPromise, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatDelayPromise, uv_qos_user_initiated);
     } else {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatDelayAsync, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatDelayAsync, uv_qos_user_initiated);
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
@@ -923,38 +924,38 @@ void JsEventTarget::EmitJsKeyboardRepeatDelay(sptr<JsUtil::CallbackInfo> cb, int
     CHKPV(cb->env);
     cb->data.keyboardRepeatDelay = delay;
     cb->errCode = RET_OK;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
     int32_t ret;
     if (cb->ref == nullptr) {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatDelayPromise, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatDelayPromise, uv_qos_user_initiated);
     } else {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatDelayAsync, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatDelayAsync, uv_qos_user_initiated);
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
-void JsEventTarget::CallKeyboardRepeatDelayAsync(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeyboardRepeatDelayAsync(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
 
@@ -962,7 +963,7 @@ void JsEventTarget::CallKeyboardRepeatDelayAsync(uv_work_t *work, int32_t status
     napi_open_handle_scope(cb->env, &scope);
     CHKPV(scope);
 
-    napi_value callResult[2] = {0};
+    napi_value callResult[2] = { 0 };
     if (cb->errCode != RET_OK) {
         if (cb->errCode == RET_ERR) {
             napi_close_handle_scope(cb->env, scope);
@@ -990,24 +991,22 @@ void JsEventTarget::CallKeyboardRepeatDelayAsync(uv_work_t *work, int32_t status
     napi_value handler = nullptr;
     CHKRV_SCOPE(cb->env, napi_get_reference_value(cb->env, cb->ref, &handler), GET_REFERENCE_VALUE, scope);
     napi_value result = nullptr;
-    CHKRV_SCOPE(cb->env,
-        napi_call_function(cb->env, nullptr, handler, INPUT_PARAMETER_MIDDLE, callResult, &result),
-        CALL_FUNCTION,
-        scope);
+    CHKRV_SCOPE(cb->env, napi_call_function(cb->env, nullptr, handler, INPUT_PARAMETER_MIDDLE, callResult, &result),
+        CALL_FUNCTION, scope);
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallKeyboardRepeatDelayPromise(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeyboardRepeatDelayPromise(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
 
@@ -1050,24 +1049,24 @@ void JsEventTarget::EmitJsSetKeyboardRepeatRate(sptr<JsUtil::CallbackInfo> cb, i
     CHKPV(cb->env);
     cb->data.keyboardRepeatRate = 0;
     cb->errCode = errCode;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
     int32_t ret;
     if (cb->ref == nullptr) {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatRatePromise, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatRatePromise, uv_qos_user_initiated);
     } else {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatRateAsync, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatRateAsync, uv_qos_user_initiated);
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
@@ -1078,38 +1077,38 @@ void JsEventTarget::EmitJsKeyboardRepeatRate(sptr<JsUtil::CallbackInfo> cb, int3
     CHKPV(cb->env);
     cb->data.keyboardRepeatRate = rate;
     cb->errCode = RET_OK;
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(cb->env, &loop), GET_UV_EVENT_LOOP);
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
     cb->IncStrongRef(nullptr);
     work->data = cb.GetRefPtr();
     int32_t ret;
     if (cb->ref == nullptr) {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatRatePromise, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatRatePromise, uv_qos_user_initiated);
     } else {
         ret = uv_queue_work_with_qos(
-            loop, work, [](uv_work_t *work) {}, CallKeyboardRepeatRateAsync, uv_qos_user_initiated);
+            loop, work, [](uv_work_t* work) {}, CallKeyboardRepeatRateAsync, uv_qos_user_initiated);
     }
     if (ret != 0) {
         MMI_HILOGE("uv_queue_work_with_qos failed");
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
     }
 }
 
-void JsEventTarget::CallKeyboardRepeatRateAsync(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeyboardRepeatRateAsync(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
 
@@ -1117,7 +1116,7 @@ void JsEventTarget::CallKeyboardRepeatRateAsync(uv_work_t *work, int32_t status)
     napi_open_handle_scope(cb->env, &scope);
     CHKPV(scope);
 
-    napi_value callResult[2] = {0};
+    napi_value callResult[2] = { 0 };
     if (cb->errCode != RET_OK) {
         if (cb->errCode == RET_ERR) {
             napi_close_handle_scope(cb->env, scope);
@@ -1145,24 +1144,22 @@ void JsEventTarget::CallKeyboardRepeatRateAsync(uv_work_t *work, int32_t status)
     napi_value handler = nullptr;
     CHKRV_SCOPE(cb->env, napi_get_reference_value(cb->env, cb->ref, &handler), GET_REFERENCE_VALUE, scope);
     napi_value result = nullptr;
-    CHKRV_SCOPE(cb->env,
-        napi_call_function(cb->env, nullptr, handler, INPUT_PARAMETER_MIDDLE, callResult, &result),
-        CALL_FUNCTION,
-        scope);
+    CHKRV_SCOPE(cb->env, napi_call_function(cb->env, nullptr, handler, INPUT_PARAMETER_MIDDLE, callResult, &result),
+        CALL_FUNCTION, scope);
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::CallKeyboardRepeatRatePromise(uv_work_t *work, int32_t status)
+void JsEventTarget::CallKeyboardRepeatRatePromise(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
     if (work->data == nullptr) {
-        JsUtil::DeletePtr<uv_work_t *>(work);
+        JsUtil::DeletePtr<uv_work_t*>(work);
         MMI_HILOGE("Check data is nullptr");
         return;
     }
-    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo *>(work->data));
-    JsUtil::DeletePtr<uv_work_t *>(work);
+    sptr<JsUtil::CallbackInfo> cb(static_cast<JsUtil::CallbackInfo*>(work->data));
+    JsUtil::DeletePtr<uv_work_t*>(work);
     cb->DecStrongRef(nullptr);
     CHKPV(cb->env);
 
@@ -1191,14 +1188,13 @@ void JsEventTarget::CallKeyboardRepeatRatePromise(uv_work_t *work, int32_t statu
         }
         CHKRV_SCOPE(cb->env, napi_reject_deferred(cb->env, cb->deferred, callResult), REJECT_DEFERRED, scope);
     } else {
-        CHKRV_SCOPE(
-            cb->env, napi_create_int32(cb->env, cb->data.keyboardRepeatRate, &callResult), CREATE_INT32, scope);
+        CHKRV_SCOPE(cb->env, napi_create_int32(cb->env, cb->data.keyboardRepeatRate, &callResult), CREATE_INT32, scope);
         CHKRV_SCOPE(cb->env, napi_resolve_deferred(cb->env, cb->deferred, callResult), RESOLVE_DEFERRED, scope);
     }
     napi_close_handle_scope(cb->env, scope);
 }
 
-void JsEventTarget::AddListener(napi_env env, const std::string &type, napi_value handle)
+void JsEventTarget::AddListener(napi_env env, const std::string& type, napi_value handle)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
@@ -1208,7 +1204,7 @@ void JsEventTarget::AddListener(napi_env env, const std::string &type, napi_valu
         return;
     }
 
-    for (const auto &temp : iter->second) {
+    for (const auto& temp : iter->second) {
         CHKPC(temp);
         if (temp->env != env) {
             continue;
@@ -1230,7 +1226,7 @@ void JsEventTarget::AddListener(napi_env env, const std::string &type, napi_valu
     }
 }
 
-void JsEventTarget::RemoveListener(napi_env env, const std::string &type, napi_value handle)
+void JsEventTarget::RemoveListener(napi_env env, const std::string& type, napi_value handle)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);

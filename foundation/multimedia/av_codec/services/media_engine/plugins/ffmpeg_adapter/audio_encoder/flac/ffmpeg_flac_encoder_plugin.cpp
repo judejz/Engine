@@ -26,7 +26,7 @@ namespace {
 using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegFlacEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegFlacEncoderPlugin" };
 constexpr int32_t MIN_CHANNELS = 1;
 constexpr int32_t MAX_CHANNELS = 8;
 constexpr int32_t FLAC_MIN_BIT_RATE = 32000;
@@ -36,15 +36,22 @@ constexpr int32_t MAX_COMPLIANCE_LEVEL = 2;
 constexpr int32_t MAX_BITS_PER_SAMPLE = 4;
 constexpr int32_t SAMPLES = 9216;
 static const int32_t FLAC_ENCODER_SAMPLE_RATE_TABLE[] = {
-    8000, 16000, 22050, 24000, 32000, 44100, 48000, 88200, 96000,
+    8000,
+    16000,
+    22050,
+    24000,
+    32000,
+    44100,
+    48000,
+    88200,
+    96000,
 };
-static const uint64_t FLAC_CHANNEL_LAYOUT_TABLE[] = {AV_CH_LAYOUT_MONO,    AV_CH_LAYOUT_STEREO,  AV_CH_LAYOUT_SURROUND,
-                                                     AV_CH_LAYOUT_QUAD,    AV_CH_LAYOUT_5POINT0, AV_CH_LAYOUT_5POINT1,
-                                                     AV_CH_LAYOUT_6POINT1, AV_CH_LAYOUT_7POINT1};
+static const uint64_t FLAC_CHANNEL_LAYOUT_TABLE[] = { AV_CH_LAYOUT_MONO, AV_CH_LAYOUT_STEREO, AV_CH_LAYOUT_SURROUND,
+    AV_CH_LAYOUT_QUAD, AV_CH_LAYOUT_5POINT0, AV_CH_LAYOUT_5POINT1, AV_CH_LAYOUT_6POINT1, AV_CH_LAYOUT_7POINT1 };
 const std::map<int32_t, int32_t> BITS_PER_RAW_SAMPLE_MAP = {
-    {OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE, 16},
-    {OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S24LE, 24},
-    {OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S32LE, 32},
+    { OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE, 16 },
+    { OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S24LE, 24 },
+    { OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S32LE, 32 },
 };
 static std::set<OHOS::MediaAVCodec::AudioSampleFormat> supportedSampleFormats = {
     OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE,
@@ -58,8 +65,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegFlacEncoderPlugin::FFmpegFlacEncoderPlugin(const std::string& name)
     : CodecPlugin(name), channels_(0), basePlugin(std::make_unique<FFmpegBaseEncoder>())
-{
-}
+{}
 
 FFmpegFlacEncoderPlugin::~FFmpegFlacEncoderPlugin()
 {
@@ -70,32 +76,26 @@ FFmpegFlacEncoderPlugin::~FFmpegFlacEncoderPlugin()
 
 static bool CheckSampleRate(int32_t sampleRate)
 {
-    bool isExist = std::any_of(std::begin(FLAC_ENCODER_SAMPLE_RATE_TABLE),
-        std::end(FLAC_ENCODER_SAMPLE_RATE_TABLE), [sampleRate](int32_t value) {
-        return value == sampleRate;
-    });
+    bool isExist = std::any_of(std::begin(FLAC_ENCODER_SAMPLE_RATE_TABLE), std::end(FLAC_ENCODER_SAMPLE_RATE_TABLE),
+        [sampleRate](int32_t value) { return value == sampleRate; });
     return isExist;
 }
 
 static bool CheckChannelLayout(uint64_t channelLayout)
 {
-    bool isExist = std::any_of(std::begin(FLAC_CHANNEL_LAYOUT_TABLE),
-        std::end(FLAC_CHANNEL_LAYOUT_TABLE), [channelLayout](uint64_t value) {
-        return value == channelLayout;
-    });
+    bool isExist = std::any_of(std::begin(FLAC_CHANNEL_LAYOUT_TABLE), std::end(FLAC_CHANNEL_LAYOUT_TABLE),
+        [channelLayout](uint64_t value) { return value == channelLayout; });
     return isExist;
 }
 
 static bool CheckBitsPerSample(int32_t bitsPerCodedSample)
 {
-    bool isExist = std::any_of(BITS_PER_RAW_SAMPLE_MAP.begin(),
-        BITS_PER_RAW_SAMPLE_MAP.end(), [bitsPerCodedSample](const std::pair<int32_t, int32_t>& value) {
-        return value.first == bitsPerCodedSample;
-    });
+    bool isExist = std::any_of(BITS_PER_RAW_SAMPLE_MAP.begin(), BITS_PER_RAW_SAMPLE_MAP.end(),
+        [bitsPerCodedSample](const std::pair<int32_t, int32_t>& value) { return value.first == bitsPerCodedSample; });
     return isExist;
 }
 
-Status FFmpegFlacEncoderPlugin::SetContext(const std::shared_ptr<Meta> &format)
+Status FFmpegFlacEncoderPlugin::SetContext(const std::shared_ptr<Meta>& format)
 {
     int32_t complianceLevel;
     int32_t bitsPerCodedSample;
@@ -110,7 +110,7 @@ Status FFmpegFlacEncoderPlugin::SetContext(const std::shared_ptr<Meta> &format)
     return Status::OK;
 }
 
-bool FFmpegFlacEncoderPlugin::CheckBitRate(const std::shared_ptr<Meta> &format) const
+bool FFmpegFlacEncoderPlugin::CheckBitRate(const std::shared_ptr<Meta>& format) const
 {
     int64_t bitRate;
     if (!format->GetData(Tag::MEDIA_BITRATE, bitRate)) {
@@ -124,7 +124,7 @@ bool FFmpegFlacEncoderPlugin::CheckBitRate(const std::shared_ptr<Meta> &format) 
     return true;
 }
 
-Status FFmpegFlacEncoderPlugin::CheckFormat(const std::shared_ptr<Meta> &format)
+Status FFmpegFlacEncoderPlugin::CheckFormat(const std::shared_ptr<Meta>& format)
 {
     int32_t channelCount;
     int32_t sampleRate;
@@ -173,7 +173,7 @@ Status FFmpegFlacEncoderPlugin::CheckFormat(const std::shared_ptr<Meta> &format)
     return Status::OK;
 }
 
-Status FFmpegFlacEncoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegFlacEncoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     auto maxInputSize = GetInputBufferSize();
     auto maxOutputSize = GetOutputBufferSize();
@@ -183,7 +183,7 @@ Status FFmpegFlacEncoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
     return Status::OK;
 }
 
-Status FFmpegFlacEncoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegFlacEncoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     Status ret = basePlugin->AllocateContext("flac");
     if (ret != Status::OK) {
@@ -214,7 +214,7 @@ Status FFmpegFlacEncoderPlugin::SetParameter(const std::shared_ptr<Meta> &parame
         AVCODEC_LOGE("init failed, because OpenContext failed. ret=%{public}d", ret);
         return ret;
     }
-    
+
     audioParameter_ = *parameter;
 
     ret = basePlugin->InitFrame();
@@ -256,22 +256,22 @@ Status FFmpegFlacEncoderPlugin::Flush()
     return basePlugin->Flush();
 }
 
-Status FFmpegFlacEncoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegFlacEncoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegFlacEncoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outBuffer)
+Status FFmpegFlacEncoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outBuffer)
 {
     return basePlugin->ProcessReceiveData(outBuffer);
 }
 
-Status FFmpegFlacEncoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegFlacEncoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegFlacEncoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegFlacEncoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }

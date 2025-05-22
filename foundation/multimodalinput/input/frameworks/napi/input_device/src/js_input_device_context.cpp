@@ -62,7 +62,7 @@ napi_value JsInputDeviceContext::CreateInstance(napi_env env)
     napi_value jsClass = nullptr;
     napi_property_descriptor desc[] = {};
     napi_status status = napi_define_class(env, className, sizeof(className), JsInputDeviceContext::JsConstructor,
-                                           nullptr, sizeof(desc) / sizeof(desc[0]), nullptr, &jsClass);
+        nullptr, sizeof(desc) / sizeof(desc[0]), nullptr, &jsClass);
     CHKRP(status, DEFINE_CLASS);
 
     status = napi_set_named_property(env, global, "multimodalinput_input_device_class", jsClass);
@@ -72,7 +72,7 @@ napi_value JsInputDeviceContext::CreateInstance(napi_env env)
     CHKRP(napi_new_instance(env, jsClass, 0, nullptr, &jsInstance), NEW_INSTANCE);
     CHKRP(napi_set_named_property(env, global, "multimodal_input_device", jsInstance), SET_NAMED_PROPERTY);
 
-    JsInputDeviceContext *jsContext = nullptr;
+    JsInputDeviceContext* jsContext = nullptr;
     CHKRP(napi_unwrap(env, jsInstance, (void**)&jsContext), UNWRAP);
     CHKPP(jsContext);
     CHKRP(napi_create_reference(env, jsInstance, 1, &(jsContext->contextRef_)), CREATE_REFERENCE);
@@ -86,17 +86,20 @@ napi_value JsInputDeviceContext::JsConstructor(napi_env env, napi_callback_info 
 {
     CALL_DEBUG_ENTER;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, &data), GET_CB_INFO);
 
-    JsInputDeviceContext *jsContext = new (std::nothrow) JsInputDeviceContext();
+    JsInputDeviceContext* jsContext = new (std::nothrow) JsInputDeviceContext();
     CHKPP(jsContext);
-    napi_status status = napi_wrap(env, thisVar, jsContext, [](napi_env env, void* data, void* hin) {
-        MMI_HILOGI("jsvm ends");
-        JsInputDeviceContext *context = static_cast<JsInputDeviceContext*>(data);
-        delete context;
-        context = nullptr;
-    }, nullptr, nullptr);
+    napi_status status = napi_wrap(
+        env, thisVar, jsContext,
+        [](napi_env env, void* data, void* hin) {
+            MMI_HILOGI("jsvm ends");
+            JsInputDeviceContext* context = static_cast<JsInputDeviceContext*>(data);
+            delete context;
+            context = nullptr;
+        },
+        nullptr, nullptr);
     if (status != napi_ok) {
         delete jsContext;
         MMI_HILOGE("Failed to wrap native instance");
@@ -128,7 +131,7 @@ JsInputDeviceContext* JsInputDeviceContext::GetInstance(napi_env env)
         return nullptr;
     }
 
-    JsInputDeviceContext *instance = nullptr;
+    JsInputDeviceContext* instance = nullptr;
     CHKRP(napi_unwrap(env, object, (void**)&instance), UNWRAP);
     if (instance == nullptr) {
         MMI_HILOGE("instance is nullptr");
@@ -175,7 +178,7 @@ napi_value JsInputDeviceContext::On(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsInputDeviceContext *jsIds = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsIds = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsIds);
     auto jsInputDeviceMgr = jsIds->GetJsInputDeviceMgr();
     jsInputDeviceMgr->RegisterDevListener(env, type, argv[1]);
@@ -209,7 +212,7 @@ napi_value JsInputDeviceContext::Off(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    JsInputDeviceContext *jsIds = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsIds = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsIds);
     auto jsInputDeviceMgr = jsIds->GetJsInputDeviceMgr();
     if (argc == 1) {
@@ -236,7 +239,7 @@ napi_value JsInputDeviceContext::GetDeviceIds(napi_env env, napi_callback_info i
         return nullptr;
     }
 
-    JsInputDeviceContext *jsIds = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsIds = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsIds);
     auto jsInputDeviceMgr = jsIds->GetJsInputDeviceMgr();
     if (argc == 0) {
@@ -265,7 +268,7 @@ napi_value JsInputDeviceContext::GetDevice(napi_env env, napi_callback_info info
     }
     int32_t id = 0;
     CHKRP(napi_get_value_int32(env, argv[0], &id), GET_VALUE_INT32);
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     if (argc == 1) {
@@ -325,7 +328,7 @@ napi_value JsInputDeviceContext::SupportKeys(napi_env env, napi_callback_info in
         keyCodes.push_back(data);
     }
 
-    JsInputDeviceContext *jsContext = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsContext = JsInputDeviceContext::GetInstance(env);
     if (jsContext == nullptr) {
         MMI_HILOGE("jsContext is empty");
         return nullptr;
@@ -389,7 +392,7 @@ napi_value JsInputDeviceContext::SupportKeysSync(napi_env env, napi_callback_inf
         keyCodes.push_back(data);
     }
 
-    JsInputDeviceContext *jsContext = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsContext = JsInputDeviceContext::GetInstance(env);
     if (jsContext == nullptr) {
         MMI_HILOGE("jsContext is empty");
         return nullptr;
@@ -420,7 +423,7 @@ napi_value JsInputDeviceContext::GetKeyboardType(napi_env env, napi_callback_inf
     int32_t id = 0;
     CHKRP(napi_get_value_int32(env, argv[0], &id), GET_VALUE_INT32);
 
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     CHKPP(jsInputDeviceMgr);
@@ -455,7 +458,7 @@ napi_value JsInputDeviceContext::GetKeyboardTypeSync(napi_env env, napi_callback
     int32_t id = 0;
     CHKRP(napi_get_value_int32(env, argv[0], &id), GET_VALUE_INT32);
 
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     CHKPP(jsInputDeviceMgr);
@@ -470,7 +473,7 @@ napi_value JsInputDeviceContext::GetDeviceList(napi_env env, napi_callback_info 
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
 
-    JsInputDeviceContext *jsIds = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsIds = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsIds);
     auto jsInputDeviceMgr = jsIds->GetJsInputDeviceMgr();
     if (argc == 0) {
@@ -503,7 +506,7 @@ napi_value JsInputDeviceContext::GetDeviceInfo(napi_env env, napi_callback_info 
     int32_t id = 0;
     CHKRP(napi_get_value_int32(env, argv[0], &id), GET_VALUE_INT32);
 
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     if (argc == 1) {
@@ -536,7 +539,7 @@ napi_value JsInputDeviceContext::GetDeviceInfoSync(napi_env env, napi_callback_i
     int32_t id = 0;
     CHKRP(napi_get_value_int32(env, argv[0], &id), GET_VALUE_INT32);
 
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
 
@@ -566,7 +569,7 @@ napi_value JsInputDeviceContext::SetKeyboardRepeatDelay(napi_env env, napi_callb
     } else if (repeatDelay > MAX_KEY_REPEAT_DELAY) {
         repeatDelay = MAX_KEY_REPEAT_DELAY;
     }
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     if (argc == 1) {
@@ -603,7 +606,7 @@ napi_value JsInputDeviceContext::SetKeyboardRepeatRate(napi_env env, napi_callba
     } else if (repeatRate > MAX_KEY_REPEAT_RATE) {
         repeatRate = MAX_KEY_REPEAT_RATE;
     }
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     if (argc == 1) {
@@ -623,7 +626,7 @@ napi_value JsInputDeviceContext::GetKeyboardRepeatDelay(napi_env env, napi_callb
     size_t argc = 1;
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     if (argc == 0) {
@@ -643,7 +646,7 @@ napi_value JsInputDeviceContext::GetKeyboardRepeatRate(napi_env env, napi_callba
     size_t argc = 1;
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
-    JsInputDeviceContext *jsDev = JsInputDeviceContext::GetInstance(env);
+    JsInputDeviceContext* jsDev = JsInputDeviceContext::GetInstance(env);
     CHKPP(jsDev);
     auto jsInputDeviceMgr = jsDev->GetJsInputDeviceMgr();
     if (argc == 0) {
@@ -663,7 +666,7 @@ napi_value JsInputDeviceContext::EnumClassConstructor(napi_env env, napi_callbac
     size_t argc = 0;
     napi_value args[1] = { 0 };
     napi_value ret = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
     return ret;
 }
@@ -693,7 +696,8 @@ napi_value JsInputDeviceContext::CreateEnumKeyboardType(napi_env env, napi_value
     };
     napi_value result = nullptr;
     CHKRP(napi_define_class(env, "KeyboardType", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(desc) / sizeof(*desc), desc, &result), DEFINE_CLASS);
+              sizeof(desc) / sizeof(*desc), desc, &result),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "KeyboardType", result), SET_NAMED_PROPERTY);
     return exports;
 }

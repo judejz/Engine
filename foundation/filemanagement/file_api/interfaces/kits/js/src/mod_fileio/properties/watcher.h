@@ -27,7 +27,7 @@ public:
     static napi_value CreateWatcher(napi_env env, napi_callback_info info);
 
 private:
-    static void RunCommand(uv_fs_event_t *handle, const char *filename, int events, int status);
+    static void RunCommand(uv_fs_event_t* handle, const char* filename, int events, int status);
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

@@ -26,14 +26,7 @@ namespace AudioStandard {
 constexpr size_t AUDIO_DEVICE_INFO_SIZE_LIMIT = 30;
 constexpr int32_t INVALID_GROUP_ID = -1;
 
-enum API_VERSION {
-    API_7 = 7,
-    API_8,
-    API_9,
-    API_10,
-    API_11,
-    API_MAX = 1000
-};
+enum API_VERSION { API_7 = 7, API_8, API_9, API_10, API_11, API_MAX = 1000 };
 
 enum DeviceFlag {
     /**
@@ -294,12 +287,7 @@ enum DeviceInfoUpdateCommand {
     EXCEPTION_FLAG_UPDATE,
 };
 
-enum ConnectState {
-    CONNECTED,
-    SUSPEND_CONNECTED,
-    VIRTUAL_CONNECTED,
-    DEACTIVE_CONNECTED
-};
+enum ConnectState { CONNECTED, SUSPEND_CONNECTED, VIRTUAL_CONNECTED, DEACTIVE_CONNECTED };
 
 struct DevicePrivacyInfo {
     std::string deviceName;
@@ -309,13 +297,14 @@ struct DevicePrivacyInfo {
     DeviceUsage deviceUsage;
 };
 
-template<typename T> bool MarshallingSetInt32(const std::set<T> &value, Parcel &parcel)
+template<typename T>
+bool MarshallingSetInt32(const std::set<T>& value, Parcel& parcel)
 {
     size_t size = value.size();
     if (!parcel.WriteUint64(size)) {
         return false;
     }
-    for (const auto &i : value) {
+    for (const auto& i : value) {
         if (!parcel.WriteInt32(i)) {
             return false;
         }
@@ -323,8 +312,8 @@ template<typename T> bool MarshallingSetInt32(const std::set<T> &value, Parcel &
     return true;
 }
 
-template<typename T> std::set<T> UnmarshallingSetInt32(Parcel &parcel,
-    const size_t maxSize = std::numeric_limits<size_t>::max())
+template<typename T>
+std::set<T> UnmarshallingSetInt32(Parcel& parcel, const size_t maxSize = std::numeric_limits<size_t>::max())
 {
     size_t size = parcel.ReadUint64();
     // due to security concerns, sizelimit has been imposed
@@ -342,27 +331,26 @@ template<typename T> std::set<T> UnmarshallingSetInt32(Parcel &parcel,
 struct DeviceStreamInfo {
     AudioEncodingType encoding = AudioEncodingType::ENCODING_PCM;
     AudioSampleFormat format = AudioSampleFormat::INVALID_WIDTH;
-    AudioChannelLayout channelLayout  = AudioChannelLayout::CH_LAYOUT_UNKNOWN;
+    AudioChannelLayout channelLayout = AudioChannelLayout::CH_LAYOUT_UNKNOWN;
     std::set<AudioSamplingRate> samplingRate;
     std::set<AudioChannel> channels;
 
-    DeviceStreamInfo(AudioSamplingRate samplingRate_, AudioEncodingType encoding_, AudioSampleFormat format_,
-        AudioChannel channels_) : encoding(encoding_), format(format_),
-        samplingRate({samplingRate_}), channels({channels_})
+    DeviceStreamInfo(
+        AudioSamplingRate samplingRate_, AudioEncodingType encoding_, AudioSampleFormat format_, AudioChannel channels_)
+        : encoding(encoding_), format(format_), samplingRate({ samplingRate_ }), channels({ channels_ })
     {}
-    DeviceStreamInfo(AudioStreamInfo audioStreamInfo) : DeviceStreamInfo(audioStreamInfo.samplingRate,
-        audioStreamInfo.encoding, audioStreamInfo.format, audioStreamInfo.channels)
+    DeviceStreamInfo(AudioStreamInfo audioStreamInfo)
+        : DeviceStreamInfo(
+              audioStreamInfo.samplingRate, audioStreamInfo.encoding, audioStreamInfo.format, audioStreamInfo.channels)
     {}
     DeviceStreamInfo() = default;
 
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(static_cast<int32_t>(encoding))
-            && parcel.WriteInt32(static_cast<int32_t>(format))
-            && MarshallingSetInt32(samplingRate, parcel)
-            && MarshallingSetInt32(channels, parcel);
+        return parcel.WriteInt32(static_cast<int32_t>(encoding)) && parcel.WriteInt32(static_cast<int32_t>(format)) &&
+               MarshallingSetInt32(samplingRate, parcel) && MarshallingSetInt32(channels, parcel);
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         encoding = static_cast<AudioEncodingType>(parcel.ReadInt32());
         format = static_cast<AudioSampleFormat>(parcel.ReadInt32());
@@ -404,26 +392,19 @@ public:
 
     DeviceInfo() = default;
     ~DeviceInfo() = default;
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(static_cast<int32_t>(deviceType))
-            && parcel.WriteInt32(static_cast<int32_t>(deviceRole))
-            && parcel.WriteInt32(deviceId)
-            && parcel.WriteInt32(channelMasks)
-            && parcel.WriteInt32(channelIndexMasks)
-            && parcel.WriteString(deviceName)
-            && parcel.WriteString(macAddress)
-            && audioStreamInfo.Marshalling(parcel)
-            && parcel.WriteString(networkId)
-            && parcel.WriteString(displayName)
-            && parcel.WriteInt32(interruptGroupId)
-            && parcel.WriteInt32(volumeGroupId)
-            && parcel.WriteBool(isLowLatencyDevice)
-            && parcel.WriteBool(isArmUsbDevice)
-            && parcel.WriteInt32(a2dpOffloadFlag)
-            && parcel.WriteInt32(static_cast<int32_t>(deviceCategory));
+        return parcel.WriteInt32(static_cast<int32_t>(deviceType)) &&
+               parcel.WriteInt32(static_cast<int32_t>(deviceRole)) && parcel.WriteInt32(deviceId) &&
+               parcel.WriteInt32(channelMasks) && parcel.WriteInt32(channelIndexMasks) &&
+               parcel.WriteString(deviceName) && parcel.WriteString(macAddress) &&
+               audioStreamInfo.Marshalling(parcel) && parcel.WriteString(networkId) &&
+               parcel.WriteString(displayName) && parcel.WriteInt32(interruptGroupId) &&
+               parcel.WriteInt32(volumeGroupId) && parcel.WriteBool(isLowLatencyDevice) &&
+               parcel.WriteBool(isArmUsbDevice) && parcel.WriteInt32(a2dpOffloadFlag) &&
+               parcel.WriteInt32(static_cast<int32_t>(deviceCategory));
     }
-    bool Marshalling(Parcel &parcel, bool hasBTPermission, bool hasSystemPermission, int32_t apiVersion) const
+    bool Marshalling(Parcel& parcel, bool hasBTPermission, bool hasSystemPermission, int32_t apiVersion) const
     {
         DeviceType devType = deviceType;
         int32_t devId = deviceId;
@@ -440,7 +421,7 @@ public:
                 devId = 2; // 2 default mic device id.
             }
 
-            //If does not set sampleRates use SAMPLE_RATE_44100 instead.
+            // If does not set sampleRates use SAMPLE_RATE_44100 instead.
             if (streamInfo.samplingRate.empty()) {
                 streamInfo.samplingRate.insert(SAMPLE_RATE_44100);
             }
@@ -450,26 +431,25 @@ public:
             }
         }
 
-        return parcel.WriteInt32(static_cast<int32_t>(devType))
-            && parcel.WriteInt32(static_cast<int32_t>(deviceRole))
-            && parcel.WriteInt32(devId)
-            && parcel.WriteInt32(channelMasks)
-            && parcel.WriteInt32(channelIndexMasks)
-            && parcel.WriteString((!hasBTPermission && (deviceType == DEVICE_TYPE_BLUETOOTH_A2DP
-                || deviceType == DEVICE_TYPE_BLUETOOTH_SCO)) ? "" : deviceName)
-            && parcel.WriteString((!hasBTPermission && (deviceType == DEVICE_TYPE_BLUETOOTH_A2DP
-                || deviceType == DEVICE_TYPE_BLUETOOTH_SCO)) ? "" : macAddress)
-            && streamInfo.Marshalling(parcel)
-            && parcel.WriteString(hasSystemPermission ? networkId : "")
-            && parcel.WriteString(displayName)
-            && parcel.WriteInt32(hasSystemPermission ? interruptGroupId : INVALID_GROUP_ID)
-            && parcel.WriteInt32(hasSystemPermission ? volumeGroupId : INVALID_GROUP_ID)
-            && parcel.WriteBool(isLowLatencyDevice)
-            && parcel.WriteBool(isArmUsbDevice)
-            && parcel.WriteInt32(a2dpOffloadFlag)
-            && parcel.WriteInt32(static_cast<int32_t>(deviceCategory));
+        return parcel.WriteInt32(static_cast<int32_t>(devType)) &&
+               parcel.WriteInt32(static_cast<int32_t>(deviceRole)) && parcel.WriteInt32(devId) &&
+               parcel.WriteInt32(channelMasks) && parcel.WriteInt32(channelIndexMasks) &&
+               parcel.WriteString((!hasBTPermission && (deviceType == DEVICE_TYPE_BLUETOOTH_A2DP ||
+                                                           deviceType == DEVICE_TYPE_BLUETOOTH_SCO))
+                                      ? ""
+                                      : deviceName) &&
+               parcel.WriteString((!hasBTPermission && (deviceType == DEVICE_TYPE_BLUETOOTH_A2DP ||
+                                                           deviceType == DEVICE_TYPE_BLUETOOTH_SCO))
+                                      ? ""
+                                      : macAddress) &&
+               streamInfo.Marshalling(parcel) && parcel.WriteString(hasSystemPermission ? networkId : "") &&
+               parcel.WriteString(displayName) &&
+               parcel.WriteInt32(hasSystemPermission ? interruptGroupId : INVALID_GROUP_ID) &&
+               parcel.WriteInt32(hasSystemPermission ? volumeGroupId : INVALID_GROUP_ID) &&
+               parcel.WriteBool(isLowLatencyDevice) && parcel.WriteBool(isArmUsbDevice) &&
+               parcel.WriteInt32(a2dpOffloadFlag) && parcel.WriteInt32(static_cast<int32_t>(deviceCategory));
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         deviceType = static_cast<DeviceType>(parcel.ReadInt32());
         deviceRole = static_cast<DeviceRole>(parcel.ReadInt32());
@@ -522,10 +502,11 @@ public:
         return static_cast<int>(reason_);
     }
 
-    AudioStreamDeviceChangeReasonExt(const AudioStreamDeviceChangeReason &reason)
-        : reason_(static_cast<ExtEnum>(reason)) {}
+    AudioStreamDeviceChangeReasonExt(const AudioStreamDeviceChangeReason& reason)
+        : reason_(static_cast<ExtEnum>(reason))
+    {}
 
-    AudioStreamDeviceChangeReasonExt(const ExtEnum &reason) : reason_(reason) {}
+    AudioStreamDeviceChangeReasonExt(const ExtEnum& reason) : reason_(reason) {}
 
     bool IsOldDeviceUnavaliable() const
     {

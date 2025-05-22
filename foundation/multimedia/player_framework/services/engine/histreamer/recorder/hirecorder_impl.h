@@ -56,13 +56,13 @@ public:
     HiRecorderImpl(int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId);
     ~HiRecorderImpl();
     int32_t Init();
-    int32_t SetVideoSource(VideoSourceType source, int32_t &sourceId);
-    int32_t SetAudioSource(AudioSourceType source, int32_t &sourceId);
-    int32_t SetMetaSource(MetaSourceType source, int32_t &sourceId);
+    int32_t SetVideoSource(VideoSourceType source, int32_t& sourceId);
+    int32_t SetAudioSource(AudioSourceType source, int32_t& sourceId);
+    int32_t SetMetaSource(MetaSourceType source, int32_t& sourceId);
     int32_t SetAudioDataSource(const std::shared_ptr<IAudioDataSource>& audioSource, int32_t& sourceId);
     int32_t SetOutputFormat(OutputFormatType format);
-    int32_t SetObs(const std::weak_ptr<IRecorderEngineObs> &obs);
-    int32_t Configure(int32_t sourceId, const RecorderParam &recParam);
+    int32_t SetObs(const std::weak_ptr<IRecorderEngineObs>& obs);
+    int32_t Configure(int32_t sourceId, const RecorderParam& recParam);
     sptr<Surface> GetSurface(int32_t sourceId);
     sptr<Surface> GetMetaSurface(int32_t sourceId);
     int32_t Prepare();
@@ -71,42 +71,42 @@ public:
     int32_t Resume();
     int32_t Stop(bool isDrainAll);
     int32_t Reset();
-    int32_t SetParameter(int32_t sourceId, const RecorderParam &recParam);
-    void OnEvent(const Event &event);
+    int32_t SetParameter(int32_t sourceId, const RecorderParam& recParam);
+    void OnEvent(const Event& event);
     Status OnCallback(std::shared_ptr<Pipeline::Filter> filter, const Pipeline::FilterCallBackCommand cmd,
         Pipeline::StreamType outType);
-    void OnAudioCaptureChange(const AudioStandard::AudioCapturerChangeInfo &capturerChangeInfo);
-    int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo);
-    int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo);
+    void OnAudioCaptureChange(const AudioStandard::AudioCapturerChangeInfo& capturerChangeInfo);
+    int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo);
+    int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo);
     int32_t GetMaxAmplitude();
-    void SetCallingInfo(const std::string &bundleName, uint64_t instanceId);
+    void SetCallingInfo(const std::string& bundleName, uint64_t instanceId);
 
 private:
     void ConfigureAudioCapture();
-    void ConfigureAudio(const RecorderParam &recParam);
-    void ConfigureVideo(const RecorderParam &recParam);
-    void ConfigureMeta(int32_t sourceId, const RecorderParam &recParam);
-    void ConfigureMuxer(const RecorderParam &recParam);
-    bool CheckParamType(int32_t sourceId, const RecorderParam &recParam);
+    void ConfigureAudio(const RecorderParam& recParam);
+    void ConfigureVideo(const RecorderParam& recParam);
+    void ConfigureMeta(int32_t sourceId, const RecorderParam& recParam);
+    void ConfigureMuxer(const RecorderParam& recParam);
+    bool CheckParamType(int32_t sourceId, const RecorderParam& recParam);
     void OnStateChanged(StateId state);
-    void ConfigureVideoEncoderFormat(const RecorderParam &recParam);
-    void ConfigureVideoEnableTemporalScale(const RecorderParam &recParam);
+    void ConfigureVideoEncoderFormat(const RecorderParam& recParam);
+    void ConfigureVideoEnableTemporalScale(const RecorderParam& recParam);
     bool CheckAudioSourceType(AudioSourceType sourceType);
-    void ConfigureRotation(const RecorderParam &recParam);
+    void ConfigureRotation(const RecorderParam& recParam);
     int32_t PrepareMeta();
-    EncoderCapabilityData ConvertAudioEncoderInfo(MediaAVCodec::CapabilityData *capabilityData);
-    EncoderCapabilityData ConvertVideoEncoderInfo(MediaAVCodec::CapabilityData *capabilityData);
-    std::vector<EncoderCapabilityData> ConvertEncoderInfo(std::vector<MediaAVCodec::CapabilityData*> &capData);
+    EncoderCapabilityData ConvertAudioEncoderInfo(MediaAVCodec::CapabilityData* capabilityData);
+    EncoderCapabilityData ConvertVideoEncoderInfo(MediaAVCodec::CapabilityData* capabilityData);
+    std::vector<EncoderCapabilityData> ConvertEncoderInfo(std::vector<MediaAVCodec::CapabilityData*>& capData);
 
-    AudioRecorderChangeInfo ConvertCapturerChangeInfo(const AudioStandard::AudioCapturerChangeInfo &capturerChangeInfo);
-    std::atomic<uint32_t> audioCount_{0};
-    std::atomic<uint32_t> videoCount_{0};
-    std::atomic<uint32_t> audioSourceId_{0};
-    std::atomic<uint32_t> videoSourceId_{0};
-    int32_t appUid_{0};
-    int32_t appPid_{0};
-    int32_t appTokenId_{0};
-    int64_t appFullTokenId_{0};
+    AudioRecorderChangeInfo ConvertCapturerChangeInfo(const AudioStandard::AudioCapturerChangeInfo& capturerChangeInfo);
+    std::atomic<uint32_t> audioCount_ { 0 };
+    std::atomic<uint32_t> videoCount_ { 0 };
+    std::atomic<uint32_t> audioSourceId_ { 0 };
+    std::atomic<uint32_t> videoSourceId_ { 0 };
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
+    int32_t appTokenId_ { 0 };
+    int64_t appFullTokenId_ { 0 };
 
     std::shared_ptr<Pipeline::Pipeline> pipeline_;
     std::shared_ptr<Pipeline::AudioCaptureFilter> audioCaptureFilter_;
@@ -130,8 +130,8 @@ private:
     std::map<int32_t, std::shared_ptr<Meta>> metaDataFormats_;
 
     std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback> CapturerInfoChangeCallback_;
-    std::weak_ptr<IRecorderEngineObs> obs_{};
-    OutputFormatType outputFormatType_{OutputFormatType::FORMAT_BUTT};
+    std::weak_ptr<IRecorderEngineObs> obs_ {};
+    OutputFormatType outputFormatType_ { OutputFormatType::FORMAT_BUTT };
     int32_t fd_ = -1;
     int64_t maxDuration_ = 0;
     int64_t maxSize_ = 0;
@@ -142,17 +142,17 @@ private:
     Mutex stateMutex_ {};
     ConditionVariable cond_ {};
 
-    sptr<Surface> producerSurface_{nullptr};
-    sptr<Surface> producerMetaSurface_{nullptr};
-    sptr<Surface> consumerSurface_{nullptr};
+    sptr<Surface> producerSurface_ { nullptr };
+    sptr<Surface> producerMetaSurface_ { nullptr };
+    sptr<Surface> consumerSurface_ { nullptr };
 
-    static constexpr uint32_t ENCODE_USAGE = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE |
-        BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_VIDEO_ENCODER;
+    static constexpr uint32_t ENCODE_USAGE =
+        BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_VIDEO_ENCODER;
     std::string recorderId_;
     std::string avRecorderTag_ = "[AVRecorder]";
     std::string bundleName_;
     uint64_t instanceId_ = 0;
 };
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS
 #endif // HI_RECORDER_IMPL_H

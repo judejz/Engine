@@ -28,11 +28,11 @@ public:
     FileFilter() = default;
     ~FileFilter() = default;
 
-    explicit FileFilter(std::vector<std::string> suffix): suffix_(suffix) {}
-    FileFilter(const FileFilter &filter) = default;
-    FileFilter &operator=(const FileFilter& filter) = default;
+    explicit FileFilter(std::vector<std::string> suffix) : suffix_(suffix) {}
+    FileFilter(const FileFilter& filter) = default;
+    FileFilter& operator=(const FileFilter& filter) = default;
 
-    void SetSuffix(const std::vector<std::string> &suffix)
+    void SetSuffix(const std::vector<std::string>& suffix)
     {
         suffix_ = suffix;
     }
@@ -42,7 +42,7 @@ public:
         return suffix_;
     }
 
-    void SetDisplayName(const std::vector<std::string> &displayName)
+    void SetDisplayName(const std::vector<std::string>& displayName)
     {
         displayName_ = displayName;
     }
@@ -52,7 +52,7 @@ public:
         return displayName_;
     }
 
-    void SetMimeType(const std::vector<std::string> &mimeType)
+    void SetMimeType(const std::vector<std::string>& mimeType)
     {
         mimeType_ = mimeType;
     }
@@ -62,7 +62,7 @@ public:
         return mimeType_;
     }
 
-    void SetFileSizeOver(const int64_t &fileSizeOver)
+    void SetFileSizeOver(const int64_t& fileSizeOver)
     {
         fileSizeOver_ = fileSizeOver;
     }
@@ -72,7 +72,7 @@ public:
         return fileSizeOver_;
     }
 
-    void SetLastModifiedAfter(const double &lastModifiedAfter)
+    void SetLastModifiedAfter(const double& lastModifiedAfter)
     {
         lastModifiedAfter_ = lastModifiedAfter;
     }
@@ -82,7 +82,7 @@ public:
         return lastModifiedAfter_;
     }
 
-    void SetExcludeMedia(const bool &excludeMedia)
+    void SetExcludeMedia(const bool& excludeMedia)
     {
         excludeMedia_ = excludeMedia;
     }
@@ -92,7 +92,7 @@ public:
         return excludeMedia_;
     }
 
-    void SetHasFilter(const bool &hasFilter)
+    void SetHasFilter(const bool& hasFilter)
     {
         hasFilter_ = hasFilter;
     }
@@ -102,7 +102,7 @@ public:
         return hasFilter_;
     }
 
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
         if (!parcel.WriteStringVector(suffix_)) {
             return false;
@@ -128,7 +128,7 @@ public:
         return true;
     }
 
-    static FileFilter* Unmarshalling(Parcel &parcel)
+    static FileFilter* Unmarshalling(Parcel& parcel)
     {
         auto obj = new (std::nothrow) FileFilter();
         if (obj != nullptr && !obj->ReadFromParcel(parcel)) {
@@ -138,7 +138,7 @@ public:
         return obj;
     }
 
-    bool ReadFromParcel(Parcel &parcel)
+    bool ReadFromParcel(Parcel& parcel)
     {
         if (!parcel.ReadStringVector(&suffix_)) {
             return false;
@@ -150,7 +150,7 @@ public:
             return false;
         }
         fileSizeOver_ = parcel.ReadInt64();
-        lastModifiedAfter_  = parcel.ReadDouble();
+        lastModifiedAfter_ = parcel.ReadDouble();
         excludeMedia_ = parcel.ReadBool();
         hasFilter_ = parcel.ReadBool();
         return true;
@@ -182,43 +182,43 @@ public:
     FileFilterBuilder() = default;
     ~FileFilterBuilder() = default;
 
-    FileFilterBuilder& SetSuffix(const std::vector<std::string> &suffix)
+    FileFilterBuilder& SetSuffix(const std::vector<std::string>& suffix)
     {
         fileFilter_.SetSuffix(suffix);
         return *this;
     }
 
-    FileFilterBuilder& SetDisplayName(const std::vector<std::string> &displayName)
+    FileFilterBuilder& SetDisplayName(const std::vector<std::string>& displayName)
     {
         fileFilter_.SetDisplayName(displayName);
         return *this;
     }
 
-    FileFilterBuilder& SetMimeType(const std::vector<std::string> &mimeType)
+    FileFilterBuilder& SetMimeType(const std::vector<std::string>& mimeType)
     {
         fileFilter_.SetMimeType(mimeType);
         return *this;
     }
 
-    FileFilterBuilder& SetFileSizeOver(const int64_t &fileSizeOver)
+    FileFilterBuilder& SetFileSizeOver(const int64_t& fileSizeOver)
     {
         fileFilter_.SetFileSizeOver(fileSizeOver);
         return *this;
     }
 
-    FileFilterBuilder& SetLastModifiedAfter(const double &lastModifiedAfter)
+    FileFilterBuilder& SetLastModifiedAfter(const double& lastModifiedAfter)
     {
         fileFilter_.SetLastModifiedAfter(lastModifiedAfter);
         return *this;
     }
 
-    FileFilterBuilder& SetExcludeMedia(const bool &excludeMedia)
+    FileFilterBuilder& SetExcludeMedia(const bool& excludeMedia)
     {
         fileFilter_.SetExcludeMedia(excludeMedia);
         return *this;
     }
 
-    FileFilterBuilder& SetHasFilter(const bool &hasFilter)
+    FileFilterBuilder& SetHasFilter(const bool& hasFilter)
     {
         fileFilter_.SetHasFilter(hasFilter);
         return *this;

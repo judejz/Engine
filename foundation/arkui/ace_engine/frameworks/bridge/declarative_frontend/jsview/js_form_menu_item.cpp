@@ -44,7 +44,7 @@ constexpr int NUM_WANT_1 = 0;
 constexpr int NUM_DATA_2 = 1;
 constexpr int NUM_FUN_3 = 2;
 constexpr int NUM_CALLBACKNUM = 2;
-}
+} // namespace
 
 void JSFormMenuItem::JSBind(BindingTarget globalObj)
 {
@@ -52,14 +52,14 @@ void JSFormMenuItem::JSBind(BindingTarget globalObj)
     MethodOptions opt = MethodOptions::NONE;
     JSClass<JSFormMenuItem>::StaticMethod("create", &JSMenuItem::Create, opt);
     JSClass<JSFormMenuItem>::StaticMethod("onClick", &JSInteractableView::JsOnClick);
-    JSClass<JSFormMenuItem>::StaticMethod("onRequestPublishFormWithSnapshot",
-        &JSFormMenuItem::JsOnRequestPublishFormWithSnapshot);
+    JSClass<JSFormMenuItem>::StaticMethod(
+        "onRequestPublishFormWithSnapshot", &JSFormMenuItem::JsOnRequestPublishFormWithSnapshot);
     JSClass<JSFormMenuItem>::StaticMethod("onTouch", &JSInteractableView::JsOnTouch);
     JSClass<JSFormMenuItem>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-void JSFormMenuItem::RequestPublishFormWithSnapshot(JSRef<JSVal> wantValue,
-    const std::string& formBindingDataStr, RefPtr<JsFunction> jsCBFunc)
+void JSFormMenuItem::RequestPublishFormWithSnapshot(
+    JSRef<JSVal> wantValue, const std::string& formBindingDataStr, RefPtr<JsFunction> jsCBFunc)
 {
     RefPtr<WantWrap> wantWrap = CreateWantWrapFromNapiValue(wantValue);
     if (!wantWrap) {
@@ -81,7 +81,7 @@ void JSFormMenuItem::RequestPublishFormWithSnapshot(JSRef<JSVal> wantValue,
     CHECK_NULL_VOID(container);
     auto taskExecutor = container->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
-    auto numCallBack = [jsCBFunc, taskExecutor](int32_t errCode, int64_t& formId, std::string &errMsg) {
+    auto numCallBack = [jsCBFunc, taskExecutor](int32_t errCode, int64_t& formId, std::string& errMsg) {
         if (!jsCBFunc) {
             TAG_LOGE(AceLogTag::ACE_FORM, "jsCBFunc is null");
             return;

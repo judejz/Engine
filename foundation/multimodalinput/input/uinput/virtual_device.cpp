@@ -41,12 +41,9 @@ bool DoIoctl(int32_t fd, int32_t request, const uint32_t value)
 }
 } // namespace
 
-VirtualDevice::VirtualDevice(const char *deviceName, uint16_t productId)
-    : deviceName_(deviceName),
-      busType_(BUS_USB),
-      vendorId_(0x6006),
-      productId_(productId),
-      version_(1) {}
+VirtualDevice::VirtualDevice(const char* deviceName, uint16_t productId)
+    : deviceName_(deviceName), busType_(BUS_USB), vendorId_(0x6006), productId_(productId), version_(1)
+{}
 
 VirtualDevice::~VirtualDevice()
 {
@@ -64,31 +61,31 @@ bool VirtualDevice::SetUp()
         MMI_HILOGE("Failed to open uinput");
         return false;
     }
-    for (const auto &item : GetEventTypes()) {
+    for (const auto& item : GetEventTypes()) {
         if (!DoIoctl(fd_, UI_SET_EVBIT, item)) {
             MMI_HILOGE("Error setting event type:%{public}u", item);
             return false;
         }
     }
-    for (const auto &item : GetKeys()) {
+    for (const auto& item : GetKeys()) {
         if (!DoIoctl(fd_, UI_SET_KEYBIT, item)) {
             MMI_HILOGE("Error setting key:%{public}u", item);
             return false;
         }
     }
-    for (const auto &item :  GetProperties()) {
+    for (const auto& item : GetProperties()) {
         if (!DoIoctl(fd_, UI_SET_PROPBIT, item)) {
             MMI_HILOGE("Error setting property:%{public}u", item);
             return false;
         }
     }
-    for (const auto &item : GetAbs()) {
+    for (const auto& item : GetAbs()) {
         if (!DoIoctl(fd_, UI_SET_ABSBIT, item)) {
             MMI_HILOGE("Error setting property:%{public}u", item);
             return false;
         }
     }
-    for (const auto &item : GetRelBits()) {
+    for (const auto& item : GetRelBits()) {
         if (!DoIoctl(fd_, UI_SET_RELBIT, item)) {
             MMI_HILOGE("Error setting rel:%{public}u", item);
             return false;
@@ -136,34 +133,34 @@ bool VirtualDevice::EmitEvent(uint16_t type, uint16_t code, uint32_t value) cons
     return true;
 }
 
-const std::vector<uint32_t> &VirtualDevice::GetEventTypes() const
+const std::vector<uint32_t>& VirtualDevice::GetEventTypes() const
 {
     static const std::vector<uint32_t> evtTypes {};
     return evtTypes;
 }
 
-const std::vector<uint32_t> &VirtualDevice::GetKeys() const
+const std::vector<uint32_t>& VirtualDevice::GetKeys() const
 {
     static const std::vector<uint32_t> keys {};
     return keys;
 }
 
-const std::vector<uint32_t> &VirtualDevice::GetProperties() const
+const std::vector<uint32_t>& VirtualDevice::GetProperties() const
 {
     static const std::vector<uint32_t> properties {};
     return properties;
 }
 
-const std::vector<uint32_t> &VirtualDevice::GetAbs() const
+const std::vector<uint32_t>& VirtualDevice::GetAbs() const
 {
     static const std::vector<uint32_t> abs {};
     return abs;
 }
 
-const std::vector<uint32_t> &VirtualDevice::GetRelBits() const
+const std::vector<uint32_t>& VirtualDevice::GetRelBits() const
 {
     static const std::vector<uint32_t> relBits {};
     return relBits;
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

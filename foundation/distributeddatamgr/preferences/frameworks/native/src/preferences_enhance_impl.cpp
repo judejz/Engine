@@ -33,9 +33,7 @@
 namespace OHOS {
 namespace NativePreferences {
 
-PreferencesEnhanceImpl::PreferencesEnhanceImpl(const Options &options): PreferencesBase(options)
-{
-}
+PreferencesEnhanceImpl::PreferencesEnhanceImpl(const Options& options) : PreferencesBase(options) {}
 
 PreferencesEnhanceImpl::~PreferencesEnhanceImpl()
 {
@@ -50,7 +48,7 @@ int PreferencesEnhanceImpl::Init()
     return db_->Init(options_.filePath, options_.bundleName);
 }
 
-PreferencesValue PreferencesEnhanceImpl::Get(const std::string &key, const PreferencesValue &defValue)
+PreferencesValue PreferencesEnhanceImpl::Get(const std::string& key, const PreferencesValue& defValue)
 {
     if (CheckKey(key) != E_OK) {
         return defValue;
@@ -76,7 +74,7 @@ PreferencesValue PreferencesEnhanceImpl::Get(const std::string &key, const Prefe
     return item.second;
 }
 
-bool PreferencesEnhanceImpl::HasKey(const std::string &key)
+bool PreferencesEnhanceImpl::HasKey(const std::string& key)
 {
     if (CheckKey(key) != E_OK) {
         return false;
@@ -97,7 +95,7 @@ bool PreferencesEnhanceImpl::HasKey(const std::string &key)
     return true;
 }
 
-int PreferencesEnhanceImpl::Put(const std::string &key, const PreferencesValue &value)
+int PreferencesEnhanceImpl::Put(const std::string& key, const PreferencesValue& value)
 {
     int errCode = CheckKey(key);
     if (errCode != E_OK) {
@@ -135,7 +133,7 @@ int PreferencesEnhanceImpl::Put(const std::string &key, const PreferencesValue &
     return E_OK;
 }
 
-int PreferencesEnhanceImpl::Delete(const std::string &key)
+int PreferencesEnhanceImpl::Delete(const std::string& key)
 {
     int errCode = CheckKey(key);
     if (errCode != E_OK) {
@@ -180,7 +178,7 @@ std::map<std::string, PreferencesValue> PreferencesEnhanceImpl::GetAll()
     for (auto it = data.begin(); it != data.end(); it++) {
         std::string key(it->first.begin(), it->first.end());
         auto item = PreferencesValueParcel::UnmarshallingPreferenceValue(it->second);
-        result.insert({key, item.second});
+        result.insert({ key, item.second });
         if (item.first != E_OK) {
             LOG_ERROR("get key failed, errCode=%{public}d", errCode);
             return {};
@@ -189,13 +187,13 @@ std::map<std::string, PreferencesValue> PreferencesEnhanceImpl::GetAll()
     return result;
 }
 
-void PreferencesEnhanceImpl::NotifyPreferencesObserver(std::shared_ptr<PreferencesEnhanceImpl> pref,
-    const std::string &key, const PreferencesValue &value)
+void PreferencesEnhanceImpl::NotifyPreferencesObserver(
+    std::shared_ptr<PreferencesEnhanceImpl> pref, const std::string& key, const PreferencesValue& value)
 {
     std::shared_lock<std::shared_mutex> readLock(pref->mapSharedMutex_);
     LOG_DEBUG("notify observer size:%{public}zu", pref->dataObserversMap_.size());
-    for (const auto &[weakPrt, keys] : pref->dataObserversMap_) {
-        std::map<std::string, PreferencesValue> records = {{key, value}};
+    for (const auto& [weakPrt, keys] : pref->dataObserversMap_) {
+        std::map<std::string, PreferencesValue> records = { { key, value } };
         if (std::shared_ptr<PreferencesObserver> sharedPtr = weakPrt.lock()) {
             LOG_DEBUG("dataChange observer call, resultSize:%{public}zu", records.size());
             sharedPtr->OnChange(records);

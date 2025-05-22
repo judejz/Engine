@@ -26,9 +26,7 @@
 #include "sync_types.h"
 
 namespace DistributedDB {
-DeviceManager::DeviceManager() : communicator_(nullptr)
-{
-}
+DeviceManager::DeviceManager() : communicator_(nullptr) {}
 
 DeviceManager::~DeviceManager()
 {
@@ -46,29 +44,29 @@ uint32_t DeviceManager::CalculateLen()
 int DeviceManager::RegisterTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *msg) {
-        (void) msg;
+    func.computeFunc = [](const Message* msg) {
+        (void)msg;
         return DeviceManager::CalculateLen();
     };
     // LocalDataChanged has no dataPct
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
-        (void) buffer;
-        (void) length;
-        (void) inMsg;
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
+        (void)buffer;
+        (void)length;
+        (void)inMsg;
         return E_OK;
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
-        (void) buffer;
-        (void) length;
-        (void) inMsg;
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
+        (void)buffer;
+        (void)length;
+        (void)inMsg;
         return E_OK;
     };
     return MessageTransform::RegTransformFunction(LOCAL_DATA_CHANGED, func);
 }
 
 // Initialize the DeviceManager
-int DeviceManager::Initialize(ICommunicator *communicator, const std::function<void(std::string)> &onlineCallback,
-    const std::function<void(std::string)> &offlineCallback)
+int DeviceManager::Initialize(ICommunicator* communicator, const std::function<void(std::string)>& onlineCallback,
+    const std::function<void(std::string)>& offlineCallback)
 {
     if (communicator == nullptr) {
         return -E_INVALID_ARGS;
@@ -80,17 +78,17 @@ int DeviceManager::Initialize(ICommunicator *communicator, const std::function<v
     return E_OK;
 }
 
-void DeviceManager::RegDeviceOnLineCallBack(const std::function<void(std::string)> &callback)
+void DeviceManager::RegDeviceOnLineCallBack(const std::function<void(std::string)>& callback)
 {
     onlineCallback_ = callback;
 }
 
-void DeviceManager::RegDeviceOffLineCallBack(const std::function<void(std::string)> &callback)
+void DeviceManager::RegDeviceOffLineCallBack(const std::function<void(std::string)>& callback)
 {
     offlineCallback_ = callback;
 }
 
-void DeviceManager::OnDeviceConnectCallback(const std::string &targetDev, bool isConnect)
+void DeviceManager::OnDeviceConnectCallback(const std::string& targetDev, bool isConnect)
 {
     if (targetDev.empty()) {
         LOGE("[DeviceManager] DeviceConnectCallback invalid device!");
@@ -115,7 +113,7 @@ void DeviceManager::OnDeviceConnectCallback(const std::string &targetDev, bool i
     }
 }
 
-void DeviceManager::GetOnlineDevices(std::vector<std::string> &devices) const
+void DeviceManager::GetOnlineDevices(std::vector<std::string>& devices) const
 {
     std::lock_guard<std::mutex> lock(devicesLock_);
     devices.assign(devices_.begin(), devices_.end());
@@ -133,7 +131,7 @@ int DeviceManager::SendBroadCast(uint32_t msgId)
 
 int DeviceManager::SendLocalDataChanged()
 {
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_SEND_LOCAL_DATA_CHANGED_TO_COMMIT_REQUEST_RECV);
     }
@@ -142,19 +140,18 @@ int DeviceManager::SendLocalDataChanged()
     if (copyDevices.empty()) {
         LOGI("[DeviceManager] no device online to SendLocalDataChanged!");
     }
-    for (const auto &deviceId : copyDevices) {
-        Message *msg = new (std::nothrow) Message();
+    for (const auto& deviceId : copyDevices) {
+        Message* msg = new (std::nothrow) Message();
         if (msg == nullptr) {
             LOGE("[DeviceManager] Message alloc failed when SendBroadCast!");
             return -E_OUT_OF_MEMORY;
         }
         msg->SetMessageId(LOCAL_DATA_CHANGED);
         msg->SetTarget(deviceId);
-        SendConfig conf = {false, false, SEND_TIME_OUT, {}};
+        SendConfig conf = { false, false, SEND_TIME_OUT, {} };
         int errCode = communicator_->SendMessage(deviceId, msg, conf);
         if (errCode != E_OK) {
-            LOGE("[DeviceManager] SendLocalDataChanged to dev %s{private} failed. err %d",
-                deviceId.c_str(), errCode);
+            LOGE("[DeviceManager] SendLocalDataChanged to dev %s{private} failed. err %d", deviceId.c_str(), errCode);
             delete msg;
             msg = nullptr;
         }
@@ -163,7 +160,7 @@ int DeviceManager::SendLocalDataChanged()
 }
 #endif // OMIT_MULTI_VER
 
-bool DeviceManager::IsDeviceOnline(const std::string &deviceId) const
+bool DeviceManager::IsDeviceOnline(const std::string& deviceId) const
 {
     std::lock_guard<std::mutex> lock(devicesLock_);
     auto iter = std::find(devices_.begin(), devices_.end(), deviceId);

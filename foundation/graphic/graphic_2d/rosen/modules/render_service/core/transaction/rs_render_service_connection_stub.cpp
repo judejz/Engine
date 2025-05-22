@@ -233,12 +233,11 @@ bool CheckCreateNodeAndSurface(pid_t pid, RSSurfaceNodeType nodeType, SurfaceWin
     bool isNonSystemAppCalling = false;
     RSInterfaceCodeAccessVerifierBase::GetAccessType(isTokenTypeValid, isNonSystemAppCalling);
     if (isNonSystemAppCalling) {
-        if (nodeType != RSSurfaceNodeType::DEFAULT &&
-            nodeType != RSSurfaceNodeType::APP_WINDOW_NODE &&
+        if (nodeType != RSSurfaceNodeType::DEFAULT && nodeType != RSSurfaceNodeType::APP_WINDOW_NODE &&
             nodeType != RSSurfaceNodeType::SELF_DRAWING_NODE &&
             nodeType != RSSurfaceNodeType::UI_EXTENSION_COMMON_NODE) {
-            RS_LOGW("CREATE_NODE_AND_SURFACE NonSystemAppCalling invalid RSSurfaceNodeType %{public}d, pid %d",
-                typeNum, pid);
+            RS_LOGW("CREATE_NODE_AND_SURFACE NonSystemAppCalling invalid RSSurfaceNodeType %{public}d, pid %d", typeNum,
+                pid);
             return false;
         }
         if (windowType != SurfaceWindowType::DEFAULT_WINDOW) {
@@ -250,7 +249,7 @@ bool CheckCreateNodeAndSurface(pid_t pid, RSSurfaceNodeType nodeType, SurfaceWin
 
     return true;
 }
-}
+} // namespace
 
 int RSRenderServiceConnectionStub::OnRemoteRequest(
     uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
@@ -303,11 +302,11 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
                         const auto& nodeMap = RSMainThread::Instance()->GetContext().GetNodeMap();
                         pid_t conflictCommandPid = 0;
                         std::string commandMapDesc = "";
-                        if (!transactionData->IsCallingPidValid(callingPid, nodeMap, conflictCommandPid,
-                                                                commandMapDesc)) {
+                        if (!transactionData->IsCallingPidValid(
+                                callingPid, nodeMap, conflictCommandPid, commandMapDesc)) {
                             RS_LOGE("RSRenderServiceConnectionStub::COMMIT_TRANSACTION non-system callingPid %{public}d"
                                     " is denied to access commandPid %{public}d, commandMap = %{public}s",
-                                    callingPid, conflictCommandPid, commandMapDesc.c_str());
+                                callingPid, conflictCommandPid, commandMapDesc.c_str());
                         }
                     }
                     CommitTransaction(transactionData);
@@ -335,7 +334,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
                     if (!transactionData->IsCallingPidValid(callingPid, nodeMap, conflictCommandPid, commandMapDesc)) {
                         RS_LOGE("RSRenderServiceConnectionStub::COMMIT_TRANSACTION non-system callingPid %{public}d"
                                 " is denied to access commandPid %{public}d, commandMap = %{public}s",
-                                callingPid, conflictCommandPid, commandMapDesc.c_str());
+                            callingPid, conflictCommandPid, commandMapDesc.c_str());
                     }
                 }
                 CommitTransaction(transactionData);
@@ -353,7 +352,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             RS_PROFILER_PATCH_NODE_ID(data, nodeId);
             auto surfaceName = data.ReadString();
             auto bundleName = data.ReadString();
-            RSSurfaceRenderNodeConfig config = {.id = nodeId, .name = surfaceName, .bundleName = bundleName};
+            RSSurfaceRenderNodeConfig config = { .id = nodeId, .name = surfaceName, .bundleName = bundleName };
             if (!reply.WriteBool(CreateNode(config))) {
                 ret = ERR_INVALID_REPLY;
             }
@@ -377,10 +376,13 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
                 ret = ERR_INVALID_DATA;
                 break;
             }
-            RSSurfaceRenderNodeConfig config = {
-                .id = nodeId, .name = surfaceName, .bundleName = bundleName, .nodeType = type,
-                .isTextureExportNode = isTextureExportNode, .isSync = isSync,
-                .surfaceWindowType = surfaceWindowType};
+            RSSurfaceRenderNodeConfig config = { .id = nodeId,
+                .name = surfaceName,
+                .bundleName = bundleName,
+                .nodeType = type,
+                .isTextureExportNode = isTextureExportNode,
+                .isSync = isSync,
+                .surfaceWindowType = surfaceWindowType };
             sptr<Surface> surface = CreateNodeAndSurface(config);
             if (surface == nullptr) {
                 ret = ERR_NULL_OBJECT;
@@ -471,7 +473,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_SCREEN_SECURITY_EXEMPTION_LIST): {
             if (!securityManager_.IsInterfaceCodeAccessible(code)) {
                 RS_LOGE("RSRenderServiceConnectionStub::OnRemoteRequest no permission"
-                    "SET_VIRTUAL_SCREEN_SECURITY_EXEMPTION_LIST");
+                        "SET_VIRTUAL_SCREEN_SECURITY_EXEMPTION_LIST");
                 return ERR_INVALID_STATE;
             }
             // read the parcel data.
@@ -564,7 +566,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             uint32_t preferred = data.ReadUint32();
             uint32_t type = data.ReadUint32();
             int32_t animatorExpectedFrameRate = data.ReadInt32();
-            SyncFrameRateRange(id, {min, max, preferred, type}, animatorExpectedFrameRate);
+            SyncFrameRateRange(id, { min, max, preferred, type }, animatorExpectedFrameRate);
             break;
         }
         case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_SCREEN_CURRENT_REFRESH_RATE): {
@@ -922,8 +924,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(
-            RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_MIRROR_SCREEN_SCALE_MODE): {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_MIRROR_SCREEN_SCALE_MODE): {
             ScreenId id = data.ReadUint64();
             ScreenScaleMode scaleMode = static_cast<ScreenScaleMode>(data.ReadUint32());
             bool result = SetVirtualMirrorScreenScaleMode(id, scaleMode);
@@ -932,8 +933,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(
-            RSIRenderServiceConnectionInterfaceCode::SET_GLOBAL_DARK_COLOR_MODE): {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_GLOBAL_DARK_COLOR_MODE): {
             bool isDark = data.ReadBool();
             bool result = SetGlobalDarkColorMode(isDark);
             if (!reply.WriteBool(result)) {
@@ -1013,12 +1013,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             auto y = data.ReadInt32();
             auto w = data.ReadInt32();
             auto h = data.ReadInt32();
-            auto srcRect = Rect {
-                .x = x,
-                .y = y,
-                .w = w,
-                .h = h
-            };
+            auto srcRect = Rect { .x = x, .y = y, .w = w, .h = h };
             std::shared_ptr<Media::PixelMap> pixelMap = CreatePixelMapFromSurface(surface, srcRect);
             if (pixelMap) {
                 if (!reply.WriteBool(true)) {
@@ -1185,8 +1180,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
         case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_BITMAP): {
             NodeId id = data.ReadUint64();
             if (ExtractPid(id) != callingPid) {
-                RS_LOGW("The GetBitmap isn't legal, nodeId:%{public}" PRIu64 ", callingPid:%{public}d",
-                    id, callingPid);
+                RS_LOGW("The GetBitmap isn't legal, nodeId:%{public}" PRIu64 ", callingPid:%{public}d", id, callingPid);
                 break;
             }
             RS_PROFILER_PATCH_NODE_ID(data, id);
@@ -1204,8 +1198,8 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
         case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_PIXELMAP): {
             NodeId id = data.ReadUint64();
             if (ExtractPid(id) != callingPid) {
-                RS_LOGW("The GetPixelmap isn't legal, nodeId:%{public}" PRIu64 ", callingPid:%{public}d",
-                    id, callingPid);
+                RS_LOGW(
+                    "The GetPixelmap isn't legal, nodeId:%{public}" PRIu64 ", callingPid:%{public}d", id, callingPid);
                 break;
             }
             RS_PROFILER_PATCH_NODE_ID(data, id);
@@ -1246,7 +1240,8 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
                 }
             } else {
                 RS_LOGE("RSRenderServiceConnectionStub::OnRemoteRequest callingPid[%{public}d] "
-                    "no permission REGISTER_TYPEFACE", callingPid);
+                        "no permission REGISTER_TYPEFACE",
+                    callingPid);
             }
             if (!reply.WriteBool(result)) {
                 ret = ERR_INVALID_REPLY;
@@ -1260,14 +1255,15 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
                 UnRegisterTypeface(uniqueId);
             } else {
                 RS_LOGE("RSRenderServiceConnectionStub::OnRemoteRequest callingPid[%{public}d] "
-                    "no permission UNREGISTER_TYPEFACE", callingPid);
+                        "no permission UNREGISTER_TYPEFACE",
+                    callingPid);
             }
             break;
         }
         case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_SCREEN_SKIP_FRAME_INTERVAL): {
             if (!securityManager_.IsInterfaceCodeAccessible(code)) {
-                RS_LOGE("RSRenderServiceConnectionStub::OnRemoteRequest no permission to access"\
-                    "SET_SCREEN_SKIP_FRAME_INTERVAL");
+                RS_LOGE("RSRenderServiceConnectionStub::OnRemoteRequest no permission to access"
+                        "SET_SCREEN_SKIP_FRAME_INTERVAL");
                 return ERR_INVALID_STATE;
             }
             ScreenId id = data.ReadUint64();
@@ -1301,7 +1297,8 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             RS_PROFILER_PATCH_NODE_ID(data, id);
             if (ExtractPid(id) != callingPid) {
                 RS_LOGW("The RegisterSurfaceOcclusionChangeCallback isn't legal, nodeId:%{public}" PRIu64 ", "
-                    "callingPid:%{public}d", id, callingPid);
+                        "callingPid:%{public}d",
+                    id, callingPid);
                 ret = ERR_INVALID_DATA;
                 break;
             }
@@ -1333,7 +1330,8 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             RS_PROFILER_PATCH_NODE_ID(data, id);
             if (ExtractPid(id) != callingPid) {
                 RS_LOGW("The UnRegisterSurfaceOcclusionChangeCallback isn't legal, nodeId:%{public}" PRIu64 ", "
-                    "callingPid:%{public}d", id, callingPid);
+                        "callingPid:%{public}d",
+                    id, callingPid);
                 ret = ERR_INVALID_DATA;
                 break;
             }
@@ -1348,8 +1346,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             SetAppWindowNum(num);
             break;
         }
-        case static_cast<uint32_t>(
-            RSIRenderServiceConnectionInterfaceCode::SET_SYSTEM_ANIMATED_SCENES): {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_SYSTEM_ANIMATED_SCENES): {
             uint32_t systemAnimatedScenes = data.ReadUint32();
             bool result = SetSystemAnimatedScenes(static_cast<SystemAnimatedScenes>(systemAnimatedScenes));
             if (!reply.WriteBool(result)) {
@@ -1426,11 +1423,11 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_HARDWARE_ENABLED) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_HARDWARE_ENABLED): {
             auto id = data.ReadUint64();
             if (ExtractPid(id) != callingPid) {
-                RS_LOGW("The SetHardwareEnabled isn't legal, nodeId:%{public}" PRIu64 ", callingPid:%{public}d",
-                    id, callingPid);
+                RS_LOGW("The SetHardwareEnabled isn't legal, nodeId:%{public}" PRIu64 ", callingPid:%{public}d", id,
+                    callingPid);
                 break;
             }
             auto isEnabled = data.ReadBool();
@@ -1438,12 +1435,12 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             SetHardwareEnabled(id, isEnabled, selfDrawingType);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_LIGHT_FACTOR_STATUS) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_LIGHT_FACTOR_STATUS): {
             auto isSafe = data.ReadBool();
             NotifyLightFactorStatus(isSafe);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_PACKAGE_EVENT) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_PACKAGE_EVENT): {
             auto listSize = data.ReadUint32();
             const uint32_t MAX_LIST_SIZE = 50;
             if (listSize > MAX_LIST_SIZE) {
@@ -1457,25 +1454,29 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             NotifyPackageEvent(listSize, packageList);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_REFRESH_RATE_EVENT) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_REFRESH_RATE_EVENT): {
             EventInfo eventInfo = {
-                data.ReadString(), data.ReadBool(), data.ReadUint32(), data.ReadUint32(), data.ReadString(),
+                data.ReadString(),
+                data.ReadBool(),
+                data.ReadUint32(),
+                data.ReadUint32(),
+                data.ReadString(),
             };
             NotifyRefreshRateEvent(eventInfo);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_DYNAMIC_MODE_EVENT) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_DYNAMIC_MODE_EVENT): {
             auto enableDynamicMode = data.ReadBool();
             NotifyDynamicModeEvent(enableDynamicMode);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_TOUCH_EVENT) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::NOTIFY_TOUCH_EVENT): {
             auto touchStatus = data.ReadInt32();
             auto touchCnt = data.ReadInt32();
             NotifyTouchEvent(touchStatus, touchCnt);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REGISTER_HGM_CFG_CALLBACK) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REGISTER_HGM_CFG_CALLBACK): {
             auto remoteObject = data.ReadRemoteObject();
             if (remoteObject == nullptr) {
                 ret = ERR_NULL_OBJECT;
@@ -1492,14 +1493,13 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REFRESH_RATE_MODE_CHANGE_CALLBACK) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REFRESH_RATE_MODE_CHANGE_CALLBACK): {
             auto remoteObject = data.ReadRemoteObject();
             if (remoteObject == nullptr) {
                 ret = ERR_NULL_OBJECT;
                 break;
             }
-            sptr<RSIHgmConfigChangeCallback> callback =
-                iface_cast<RSIHgmConfigChangeCallback>(remoteObject);
+            sptr<RSIHgmConfigChangeCallback> callback = iface_cast<RSIHgmConfigChangeCallback>(remoteObject);
             if (callback == nullptr) {
                 ret = ERR_NULL_OBJECT;
                 break;
@@ -1510,7 +1510,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REFRESH_RATE_UPDATE_CALLBACK) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REFRESH_RATE_UPDATE_CALLBACK): {
             sptr<RSIHgmConfigChangeCallback> callback = nullptr;
             auto remoteObject = data.ReadRemoteObject();
             if (remoteObject != nullptr) {
@@ -1522,7 +1522,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_ROTATION_CACHE_ENABLED) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_ROTATION_CACHE_ENABLED): {
             if (!securityManager_.IsInterfaceCodeAccessible(code)) {
                 RS_LOGE("RSRenderServiceConnectionStub::OnRemoteRequest no permission SET_ROTATION_CACHE_ENABLED");
                 return ERR_INVALID_STATE;
@@ -1535,12 +1535,12 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             SetCacheEnabledForRotation(isEnabled);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_DEFAULT_DEVICE_ROTATION_OFFSET) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_DEFAULT_DEVICE_ROTATION_OFFSET): {
             uint32_t offset = data.ReadUint32();
             SetDefaultDeviceRotationOffset(offset);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_ACTIVE_DIRTY_REGION_INFO) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_ACTIVE_DIRTY_REGION_INFO): {
             const auto& activeDirtyRegionInfos = GetActiveDirtyRegionInfo();
             if (!reply.WriteInt32(activeDirtyRegionInfos.size())) {
                 ret = ERR_INVALID_REPLY;
@@ -1557,7 +1557,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_GLOBAL_DIRTY_REGION_INFO) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_GLOBAL_DIRTY_REGION_INFO): {
             const auto& globalDirtyRegionInfo = GetGlobalDirtyRegionInfo();
             if (!reply.WriteInt64(globalDirtyRegionInfo.globalDirtyRegionAreas) ||
                 !reply.WriteInt32(globalDirtyRegionInfo.globalFramesNumber) ||
@@ -1566,7 +1566,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_LAYER_COMPOSE_INFO) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::GET_LAYER_COMPOSE_INFO): {
             const auto& LayerComposeInfo = GetLayerComposeInfo();
             if (!reply.WriteInt32(LayerComposeInfo.uniformRenderFrameNumber) ||
                 !reply.WriteInt32(LayerComposeInfo.offlineComposeFrameNumber) ||
@@ -1575,8 +1575,8 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::
-            GET_HARDWARE_COMPOSE_DISABLED_REASON_INFO) : {
+        case static_cast<uint32_t>(
+            RSIRenderServiceConnectionInterfaceCode::GET_HARDWARE_COMPOSE_DISABLED_REASON_INFO): {
             const auto& hwcDisabledReasonInfos = GetHwcDisabledReasonInfo();
             if (!reply.WriteInt32(hwcDisabledReasonInfos.size())) {
                 ret = ERR_INVALID_REPLY;
@@ -1601,20 +1601,20 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             break;
         }
 #ifdef TP_FEATURE_ENABLE
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_TP_FEATURE_CONFIG) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_TP_FEATURE_CONFIG): {
             int32_t feature = data.ReadInt32();
             auto config = data.ReadCString();
             SetTpFeatureConfig(feature, config);
             break;
         }
 #endif
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_SCREEN_USING_STATUS) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VIRTUAL_SCREEN_USING_STATUS): {
             auto isVirtualScreenUsingStatus = data.ReadBool();
             SetVirtualScreenUsingStatus(isVirtualScreenUsingStatus);
             break;
         }
 
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_CURTAIN_SCREEN_USING_STATUS) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_CURTAIN_SCREEN_USING_STATUS): {
             auto isCurtainScreenOn = data.ReadBool();
             SetCurtainScreenUsingStatus(isCurtainScreenOn);
             break;
@@ -1637,12 +1637,12 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             }
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VMA_CACHE_STATUS) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::SET_VMA_CACHE_STATUS): {
             bool flag = data.ReadBool();
             SetVmaCacheStatus(flag);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REGISTER_SURFACE_BUFFER_CALLBACK) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::REGISTER_SURFACE_BUFFER_CALLBACK): {
             auto pid = data.ReadInt32();
             auto uid = data.ReadUint64();
             auto remoteObject = data.ReadRemoteObject();
@@ -1660,7 +1660,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
             RegisterSurfaceBufferCallback(pid, uid, callback);
             break;
         }
-        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::UNREGISTER_SURFACE_BUFFER_CALLBACK) : {
+        case static_cast<uint32_t>(RSIRenderServiceConnectionInterfaceCode::UNREGISTER_SURFACE_BUFFER_CALLBACK): {
             auto pid = data.ReadInt32();
             auto uid = data.ReadUint64();
             UnregisterSurfaceBufferCallback(pid, uid);
@@ -1677,7 +1677,7 @@ int RSRenderServiceConnectionStub::OnRemoteRequest(
 void RSRenderServiceConnectionStub::ReadDataBaseRs(DataBaseRs& info, MessageParcel& data)
 {
     info.appPid = data.ReadInt32();
-    info.eventType =  data.ReadInt32();
+    info.eventType = data.ReadInt32();
     info.versionCode = data.ReadInt32();
     info.uniqueId = data.ReadInt64();
     info.inputTime = data.ReadInt64();
@@ -1697,13 +1697,13 @@ void RSRenderServiceConnectionStub::ReadDataBaseRs(DataBaseRs& info, MessageParc
 void RSRenderServiceConnectionStub::ReadGameStateDataRs(GameStateData& info, MessageParcel& data)
 {
     info.pid = data.ReadInt32();
-    info.uid =  data.ReadInt32();
+    info.uid = data.ReadInt32();
     info.state = data.ReadInt32();
     info.renderTid = data.ReadInt32();
     info.bundleName = data.ReadString();
 }
 
-const RSInterfaceCodeSecurityManager RSRenderServiceConnectionStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSRenderServiceConnectionStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSIRenderServiceConnectionInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

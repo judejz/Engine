@@ -50,7 +50,7 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest001, TestSize.Level1)
     Napi::DrawableDescriptor drawableDescriptor;
     auto res = drawableDescriptor.GetPixelMap();
     EXPECT_EQ(res, nullptr);
-    ArkUI_DrawableDescriptor *drawDes = OH_ArkUI_CreateFromNapiDrawable(&drawableDescriptor);
+    ArkUI_DrawableDescriptor* drawDes = OH_ArkUI_CreateFromNapiDrawable(&drawableDescriptor);
     EXPECT_EQ(drawDes->size, 0);
     delete drawDes;
 }
@@ -185,7 +185,7 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest004, TestSize.Level1)
     auto res3 = drawableDescriptorFactory.Create(drawableInfo, resourceMgr, state, drawableType);
     EXPECT_EQ(res3, nullptr);
 
-    std::tuple<const char *, uint32_t, uint32_t> drawableInfoName(nullptr, ICONTYPE, DENSITY);
+    std::tuple<const char*, uint32_t, uint32_t> drawableInfoName(nullptr, ICONTYPE, DENSITY);
     auto res4 = drawableDescriptorFactory.Create(drawableInfoName, resourceMgr, state, drawableType);
     EXPECT_EQ(res4, nullptr);
 
@@ -213,8 +213,8 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest005, TestSize.Level1)
     std::string path = "path";
     uint32_t iconType = 1;
     uint32_t density = 2;
-    auto layeredDrawableDescriptor = Napi::LayeredDrawableDescriptor(
-        std::move(jsonBuf), len, std::move(resourceMgr), path, iconType, density);
+    auto layeredDrawableDescriptor =
+        Napi::LayeredDrawableDescriptor(std::move(jsonBuf), len, std::move(resourceMgr), path, iconType, density);
 
     /**
      * @tc.steps: step2. check
@@ -291,8 +291,8 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest008, TestSize.Level1)
     std::string path = "path";
     uint32_t iconType = 1;
     uint32_t density = 2;
-    auto layeredDrawableDescriptor = Napi::LayeredDrawableDescriptor(
-        std::move(jsonBuf), len, std::move(resourceMgr), path, iconType, density);
+    auto layeredDrawableDescriptor =
+        Napi::LayeredDrawableDescriptor(std::move(jsonBuf), len, std::move(resourceMgr), path, iconType, density);
 
     /**
      * @tc.steps: step2. check
@@ -452,7 +452,7 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest0010, TestSize.Level1)
 HWTEST_F(DrawableDescriptorTest, DrawableDescTest0011, TestSize.Level1)
 {
     /**
-     * @tc.steps: step1. pixelMap param not exist in pixelMapDrawable 
+     * @tc.steps: step1. pixelMap param not exist in pixelMapDrawable
      */
     std::shared_ptr<Global::Resource::ResourceManager> resMgr(Global::Resource::CreateResourceManager());
     auto layeredDrawable = Napi::LayeredDrawableDescriptor();
@@ -537,7 +537,7 @@ HWTEST_F(DrawableDescriptorTest, DrawableDescTest0014, TestSize.Level1)
     drawable.SetBackground(std::make_shared<Media::PixelMap>());
     drawable.SetMask(std::make_shared<Media::PixelMap>());
     /**
-     * @tc.steps: step3. check layeredDrawable is customized 
+     * @tc.steps: step3. check layeredDrawable is customized
      */
     EXPECT_TRUE(drawable.Customized());
 }

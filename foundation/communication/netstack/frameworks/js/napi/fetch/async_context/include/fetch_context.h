@@ -28,9 +28,9 @@ public:
 
     FetchContext() = delete;
 
-    explicit FetchContext(napi_env env, EventManager *manager);
+    explicit FetchContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
     [[nodiscard]] napi_value GetSuccessCallback() const;
 
@@ -51,7 +51,7 @@ private:
 
     napi_status SetCompleteCallback(napi_value callback);
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
     void ParseHeader(napi_value optionsValue);
 

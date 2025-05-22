@@ -32,16 +32,18 @@ public:
     ~HeifHardwareDecoder();
     sptr<SurfaceBuffer> AllocateOutputBuffer(uint32_t width, uint32_t height, int32_t pixelFmt);
     uint32_t DoDecode(const GridInfo& gridInfo, std::vector<std::vector<uint8_t>>& inputs, sptr<SurfaceBuffer>& output);
+
 private:
     class HeifDecoderCallback : public ImageCodecCallback {
     public:
         HeifDecoderCallback(HeifHardwareDecoder* heifDecoder);
         void OnError(ImageCodecError err) override;
-        void OnOutputFormatChanged(const Format &format) override;
+        void OnOutputFormatChanged(const Format& format) override;
         void OnInputBufferAvailable(uint32_t index, std::shared_ptr<ImageCodecBuffer> buffer) override;
         void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<ImageCodecBuffer> buffer) override;
         HeifHardwareDecoder* heifDecoder_;
     };
+
 private:
     struct RawYuvCopyInfo {
         uint8_t* yStart = 0;
@@ -51,6 +53,7 @@ private:
         uint32_t yOffset = 0;
         uint32_t uvOffset = 0;
     };
+
 private:
     static bool GetUvPlaneOffsetFromSurfaceBuffer(sptr<SurfaceBuffer>& surfaceBuffer, uint64_t& offset);
     bool IsHardwareDecodeSupported(const GridInfo& gridInfo);
@@ -58,14 +61,14 @@ private:
     bool ConfigureDecoder(const GridInfo& gridInfo, sptr<SurfaceBuffer>& output);
     bool SetOutputBuffer(const GridInfo& gridInfo, sptr<SurfaceBuffer> output);
     bool WaitForOmxToReturnInputBuffer(uint32_t& bufferId, std::shared_ptr<ImageCodecBuffer>& buffer);
-    int32_t PrepareInputCodecBuffer(const std::vector<std::vector<uint8_t>>& inputs, size_t inputIndex,
-                                    std::shared_ptr<ImageCodecBuffer>& buffer);
+    int32_t PrepareInputCodecBuffer(
+        const std::vector<std::vector<uint8_t>>& inputs, size_t inputIndex, std::shared_ptr<ImageCodecBuffer>& buffer);
     void SendInputBufferLoop(const std::vector<std::vector<uint8_t>>& inputs);
     bool WaitForOmxToReturnOutputBuffer(uint32_t& bufferId, std::shared_ptr<ImageCodecBuffer>& buffer);
     void AssembleOutput(uint32_t outputIndex, std::shared_ptr<ImageCodecBuffer>& buffer);
     static uint32_t CalculateDirtyLen(uint32_t displayLen, uint32_t gridLen, uint32_t totalGrid, uint32_t curGrid);
-    static bool CopyRawYuvData(const RawYuvCopyInfo& src, const RawYuvCopyInfo& dst,
-                               uint32_t dirtyWidth, uint32_t dirtyHeight);
+    static bool CopyRawYuvData(
+        const RawYuvCopyInfo& src, const RawYuvCopyInfo& dst, uint32_t dirtyWidth, uint32_t dirtyHeight);
     void ReceiveOutputBufferLoop();
     static int64_t GetTimestampInUs();
     void ReleaseDecoder();
@@ -77,9 +80,10 @@ private:
     void FlushOutput();
     std::string GetOutputPixelFmtDesc();
     void DumpOutput();
-    void DumpSingleInput(const std::string& type, const GridInfo& gridInfo,
-                         const std::vector<std::vector<uint8_t>>& inputs);
+    void DumpSingleInput(
+        const std::string& type, const GridInfo& gridInfo, const std::vector<std::vector<uint8_t>>& inputs);
     void DumpInput(const GridInfo& gridInfo, const std::vector<std::vector<uint8_t>>& inputs);
+
 private:
     static constexpr int32_t BUFFER_CIRCULATE_TIMEOUT_IN_MS = 1000;
     static constexpr uint32_t SAMPLE_RATIO_FOR_YUV420_SP = 2;

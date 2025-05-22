@@ -44,8 +44,8 @@ void CounterLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
                               : std::min(constraint->percentReference.Width(), constraint->maxSize.Width()));
     frameSize.SetWidth(std::max(frameWidthMax, constraint->minSize.Width()));
     auto frameHeightMax = ((constraint->selfIdealSize.Height().has_value())
-                              ? std::min(constraint->selfIdealSize.Height().value(), constraint->maxSize.Height())
-                              : std::min(constraint->percentReference.Height(), constraint->maxSize.Height()));
+                               ? std::min(constraint->selfIdealSize.Height().value(), constraint->maxSize.Height())
+                               : std::min(constraint->percentReference.Height(), constraint->maxSize.Height()));
     frameSize.SetHeight(std::max(frameHeightMax, constraint->minSize.Height()));
     geometryNode->SetFrameSize(frameSize);
     SizeF selfContentSize(frameSize.Width(), frameSize.Height());

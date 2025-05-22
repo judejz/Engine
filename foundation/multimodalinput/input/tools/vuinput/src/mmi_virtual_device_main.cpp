@@ -15,7 +15,7 @@
 
 #include "virtual_device.h"
 
-int32_t main(int32_t argc, char *argv[])
+int32_t main(int32_t argc, char* argv[])
 {
     if (!OHOS::MMI::VirtualDevice::CheckCommand(argc, argv)) {
         std::cout << "Try './vuinput --help' for more information" << std::endl;

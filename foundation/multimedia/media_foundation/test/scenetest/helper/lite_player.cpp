@@ -35,17 +35,11 @@ class PlayerCallbackImpl : public PlayerCallback {
         g_playFinished = true;
     }
 
-    void OnError(int32_t errorType, int32_t errorCode) override
-    {
-    }
+    void OnError(int32_t errorType, int32_t errorCode) override {}
 
-    void OnInfo(int type, int extra) override
-    {
-    }
+    void OnInfo(int type, int extra) override {}
 
-    void OnVideoSizeChanged(int width, int height) override
-    {
-    }
+    void OnVideoSizeChanged(int width, int height) override {}
 
     void OnRewindToComplete() override
     {
@@ -76,6 +70,7 @@ public:
     int32_t Release() override;
     int32_t SetVolume(float leftVolume, float rightVolume) override;
     int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) override;
+
 private:
     std::shared_ptr<Media::PlayerInterface> player_;
 };
@@ -165,9 +160,9 @@ int32_t TestPlayerImpl::SetVolume(float leftVolume, float rightVolume)
     return ret;
 }
 
-int32_t TestPlayerImpl::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t TestPlayerImpl::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     return 0;
 }
-}
+} // namespace OHOS::Media::Test
 #endif

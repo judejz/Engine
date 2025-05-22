@@ -237,7 +237,7 @@ void AceScopedPerformanceCheck::RecordFunctionTimeout()
     if (records_.empty()) {
         return;
     }
-    for (const auto &record : records_) {
+    for (const auto& record : records_) {
         if (record.first < AceChecker::GetFunctionTimeout()) {
             continue;
         }

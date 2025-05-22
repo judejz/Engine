@@ -37,23 +37,22 @@ struct EventManagerWrapper;
 #define MAX_PARAM_NUM 64
 
 namespace OHOS::NetStack::ModuleTemplate {
-typedef void (*Finalizer)(napi_env, void *data, void *);
+typedef void (*Finalizer)(napi_env, void* data, void*);
 
-template <class Context>
-napi_value InterfaceWithManagerWrapper(napi_env env, napi_callback_info info, const std::string &asyncWorkName,
-                                       bool (*Work)(napi_env, napi_value, Context *), AsyncWorkExecutor executor,
-                                       AsyncWorkCallback callback)
+template<class Context>
+napi_value InterfaceWithManagerWrapper(napi_env env, napi_callback_info info, const std::string& asyncWorkName,
+    bool (*Work)(napi_env, napi_value, Context*), AsyncWorkExecutor executor, AsyncWorkCallback callback)
 {
     NETSTACK_LOGI("js invoke %{public}s", asyncWorkName.c_str());
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    EventManagerWrapper *wrapper = nullptr;
-    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&wrapper));
+    EventManagerWrapper* wrapper = nullptr;
+    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&wrapper));
     if (napi_ret != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napi_ret is %{public}d", napi_ret);
         return NapiUtils::GetUndefined(env);
@@ -89,21 +88,20 @@ napi_value InterfaceWithManagerWrapper(napi_env env, napi_callback_info info, co
     return NapiUtils::GetUndefined(env);
 }
 
-template <class Context>
-napi_value InterfaceWithSharedManager(napi_env env, napi_callback_info info, const std::string &asyncWorkName,
-                                      bool (*Work)(napi_env, napi_value, Context *), AsyncWorkExecutor executor,
-                                      AsyncWorkCallback callback)
+template<class Context>
+napi_value InterfaceWithSharedManager(napi_env env, napi_callback_info info, const std::string& asyncWorkName,
+    bool (*Work)(napi_env, napi_value, Context*), AsyncWorkExecutor executor, AsyncWorkCallback callback)
 {
     NETSTACK_LOGI("js invoke %{public}s", asyncWorkName.c_str());
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    std::shared_ptr<EventManager> *sharedManager = nullptr;
-    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&sharedManager));
+    std::shared_ptr<EventManager>* sharedManager = nullptr;
+    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&sharedManager));
     if (napi_ret != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napi_ret is %{public}d", napi_ret);
         return NapiUtils::GetUndefined(env);
@@ -139,21 +137,20 @@ napi_value InterfaceWithSharedManager(napi_env env, napi_callback_info info, con
     return NapiUtils::GetUndefined(env);
 }
 
-template <class Context>
+template<class Context>
 napi_value InterfaceWithOutAsyncWorkWithManagerWrapper(napi_env env, napi_callback_info info,
-                                                       bool (*Work)(napi_env, napi_value, Context *),
-                                                       const std::string &asyncWorkName, AsyncWorkExecutor executor,
-                                                       AsyncWorkCallback callback)
+    bool (*Work)(napi_env, napi_value, Context*), const std::string& asyncWorkName, AsyncWorkExecutor executor,
+    AsyncWorkCallback callback)
 {
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    EventManagerWrapper *wrapper = nullptr;
-    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&wrapper));
+    EventManagerWrapper* wrapper = nullptr;
+    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&wrapper));
     if (napi_ret != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napi_ret is %{public}d", napi_ret);
         return NapiUtils::GetUndefined(env);
@@ -188,21 +185,20 @@ napi_value InterfaceWithOutAsyncWorkWithManagerWrapper(napi_env env, napi_callba
     return ret;
 }
 
-template <class Context>
+template<class Context>
 napi_value InterfaceWithOutAsyncWorkWithSharedManager(napi_env env, napi_callback_info info,
-                                                      bool (*Work)(napi_env, napi_value, Context *),
-                                                      const std::string &asyncWorkName, AsyncWorkExecutor executor,
-                                                      AsyncWorkCallback callback)
+    bool (*Work)(napi_env, napi_value, Context*), const std::string& asyncWorkName, AsyncWorkExecutor executor,
+    AsyncWorkCallback callback)
 {
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    std::shared_ptr<EventManager> *sharedManager = nullptr;
-    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&sharedManager));
+    std::shared_ptr<EventManager>* sharedManager = nullptr;
+    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&sharedManager));
     if (napi_ret != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napi_ret is %{public}d", napi_ret);
         return NapiUtils::GetUndefined(env);
@@ -237,21 +233,20 @@ napi_value InterfaceWithOutAsyncWorkWithSharedManager(napi_env env, napi_callbac
     return ret;
 }
 
-template <class Context>
-napi_value Interface(napi_env env, napi_callback_info info, const std::string &asyncWorkName,
-                     bool (*Work)(napi_env, napi_value, Context *), AsyncWorkExecutor executor,
-                     AsyncWorkCallback callback)
+template<class Context>
+napi_value Interface(napi_env env, napi_callback_info info, const std::string& asyncWorkName,
+    bool (*Work)(napi_env, napi_value, Context*), AsyncWorkExecutor executor, AsyncWorkCallback callback)
 {
     NETSTACK_LOGI("js invoke %{public}s", asyncWorkName.c_str());
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    EventManager *manager = nullptr;
-    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (napi_ret != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napi_ret is %{public}d", napi_ret);
         return NapiUtils::GetUndefined(env);
@@ -284,20 +279,20 @@ napi_value Interface(napi_env env, napi_callback_info info, const std::string &a
     return NapiUtils::GetUndefined(env);
 }
 
-template <class Context>
+template<class Context>
 napi_value InterfaceWithOutAsyncWork(napi_env env, napi_callback_info info,
-                                     bool (*Work)(napi_env, napi_value, Context *), const std::string &asyncWorkName,
-                                     AsyncWorkExecutor executor, AsyncWorkCallback callback)
+    bool (*Work)(napi_env, napi_value, Context*), const std::string& asyncWorkName, AsyncWorkExecutor executor,
+    AsyncWorkCallback callback)
 {
     static_assert(std::is_base_of<BaseContext, Context>::value);
 
     napi_value thisVal = nullptr;
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, &thisVal, nullptr));
 
-    EventManager *manager = nullptr;
-    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    auto napi_ret = napi_unwrap(env, thisVal, reinterpret_cast<void**>(&manager));
     if (napi_ret != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napi_ret is %{public}d", napi_ret);
         return NapiUtils::GetUndefined(env);
@@ -329,41 +324,41 @@ napi_value InterfaceWithOutAsyncWork(napi_env env, napi_callback_info info,
     return ret;
 }
 
-napi_value On(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-              bool asyncCallback);
+napi_value On(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value Once(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                bool asyncCallback);
+napi_value Once(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events);
+napi_value Off(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events);
 
-void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor> &properties,
-                 const std::string &className);
+void DefineClass(napi_env env, napi_value exports, const std::initializer_list<napi_property_descriptor>& properties,
+    const std::string& className);
 
-napi_value NewInstance(napi_env env, napi_callback_info info, const std::string &className, Finalizer finalizer);
+napi_value NewInstance(napi_env env, napi_callback_info info, const std::string& className, Finalizer finalizer);
 
-napi_value NewInstanceNoManager(napi_env env, napi_callback_info info, const std::string &name, Finalizer finalizer);
+napi_value NewInstanceNoManager(napi_env env, napi_callback_info info, const std::string& name, Finalizer finalizer);
 
-napi_value NewInstanceWithSharedManager(napi_env env, napi_callback_info info, const std::string &className,
-                                        Finalizer finalizer);
+napi_value NewInstanceWithSharedManager(
+    napi_env env, napi_callback_info info, const std::string& className, Finalizer finalizer);
 
-napi_value NewInstanceWithManagerWrapper(napi_env env, napi_callback_info info, const std::string &className,
-                                         Finalizer finalizer);
+napi_value NewInstanceWithManagerWrapper(
+    napi_env env, napi_callback_info info, const std::string& className, Finalizer finalizer);
 
-napi_value OnSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                           bool asyncCallback);
+napi_value OnSharedManager(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value OnceSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                             bool asyncCallback);
+napi_value OnceSharedManager(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value OffSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events);
+napi_value OffSharedManager(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events);
 
-napi_value OnManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                            bool asyncCallback);
+napi_value OnManagerWrapper(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value OnceManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events,
-                              bool asyncCallback);
+napi_value OnceManagerWrapper(
+    napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events, bool asyncCallback);
 
-napi_value OffManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string> &events);
+napi_value OffManagerWrapper(napi_env env, napi_callback_info info, const std::initializer_list<std::string>& events);
 } // namespace OHOS::NetStack::ModuleTemplate
 #endif /* COMMUNICATIONNETSTACK_NETSTACK_MODULE_TEMPLATE_H */

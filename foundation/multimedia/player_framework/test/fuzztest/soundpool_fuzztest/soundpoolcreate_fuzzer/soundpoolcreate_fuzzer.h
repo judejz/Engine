@@ -33,12 +33,12 @@ class SoundPoolCreateFuzzer : public TestSoundPool {
 public:
     SoundPoolCreateFuzzer();
     ~SoundPoolCreateFuzzer();
-    bool FuzzSoundPoolCreate(uint8_t *data, size_t size);
-    bool FuzzSoundPoolCreateFlags(uint8_t *data, size_t size);
+    bool FuzzSoundPoolCreate(uint8_t* data, size_t size);
+    bool FuzzSoundPoolCreateFlags(uint8_t* data, size_t size);
     static const int32_t waitTime3 = 3;
 };
 } // namespace Media
-bool FuzzTestSoundPoolCreate(uint8_t *data, size_t size);
-bool FuzzTestSoundPoolCreateFlags(uint8_t *data, size_t size);
+bool FuzzTestSoundPoolCreate(uint8_t* data, size_t size);
+bool FuzzTestSoundPoolCreateFlags(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

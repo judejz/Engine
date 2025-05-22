@@ -30,7 +30,7 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static tuple<bool, string, string> GetCreateStreamArgs(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, string, string> GetCreateStreamArgs(napi_env env, const NFuncArg& funcArg)
 {
     auto [resGetFirstArg, path, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!resGetFirstArg) {
@@ -60,7 +60,7 @@ napi_value CreateStream::Sync(napi_env env, napi_callback_info info)
         NError(EINVAL).ThrowErr(env);
         return nullptr;
     }
-    FILE *file = fopen(argPath.c_str(), argMode.c_str());
+    FILE* file = fopen(argPath.c_str(), argMode.c_str());
     if (!file) {
         HILOGE("Failed to fdopen file by path");
         NError(errno).ThrowErr(env);
@@ -92,7 +92,7 @@ napi_value CreateStream::Async(napi_env env, napi_callback_info info)
         return nullptr;
     }
     auto cbExec = [arg, argPath = move(argPath), argMode = move(argMode)]() -> NError {
-        FILE *file = fopen(argPath.c_str(), argMode.c_str());
+        FILE* file = fopen(argPath.c_str(), argMode.c_str());
         if (!file) {
             HILOGE("Failed to fdopen file by path");
             return NError(errno);

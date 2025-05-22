@@ -291,8 +291,7 @@ char** OH_UdmfRecord_GetTypes(OH_UdmfRecord* pThis, unsigned int* count);
  * @see OH_UdmfRecord Udmf_ErrCode.
  * @since 12
  */
-int OH_UdmfRecord_GetGeneralEntry(OH_UdmfRecord* pThis, const char* typeId,
-                                  unsigned char** entry, unsigned int* count);
+int OH_UdmfRecord_GetGeneralEntry(OH_UdmfRecord* pThis, const char* typeId, unsigned char** entry, unsigned int* count);
 
 /**
  * @brief Get one {OH_UdsPlainText} data from the {@link OH_UdmfRecord} record.
@@ -411,8 +410,7 @@ Udmf_ShareOption OH_UdmfProperty_GetShareOption(OH_UdmfProperty* pThis);
  * @see OH_UdmfProperty.
  * @since 12
  */
-int OH_UdmfProperty_GetExtrasIntParam(OH_UdmfProperty* pThis,
-                                      const char* key, int defaultValue);
+int OH_UdmfProperty_GetExtrasIntParam(OH_UdmfProperty* pThis, const char* key, int defaultValue);
 
 /**
  * @brief Get tag value from the {@link OH_UdmfProperty}.
@@ -477,8 +475,7 @@ int OH_UdmfProperty_SetExtrasIntParam(OH_UdmfProperty* pThis, const char* key, i
  * @see OH_UdmfProperty Udmf_ErrCode.
  * @since 12
  */
-int OH_UdmfProperty_SetExtrasStringParam(OH_UdmfProperty* pThis,
-                                         const char* key, const char* param);
+int OH_UdmfProperty_SetExtrasStringParam(OH_UdmfProperty* pThis, const char* key, const char* param);
 
 /**
  * @brief Get {@link OH_UdmfData} data from udmf database.
@@ -510,8 +507,7 @@ int OH_Udmf_GetUnifiedData(const char* key, Udmf_Intention intention, OH_UdmfDat
  * @see OH_UdmfProperty Udmf_Intention Udmf_ErrCode.
  * @since 12
  */
-int OH_Udmf_SetUnifiedData(Udmf_Intention intention, OH_UdmfData* unifiedData,
-                           char* key, unsigned int keyLen);
+int OH_Udmf_SetUnifiedData(Udmf_Intention intention, OH_UdmfData* unifiedData, char* key, unsigned int keyLen);
 
 #ifdef __cplusplus
 };

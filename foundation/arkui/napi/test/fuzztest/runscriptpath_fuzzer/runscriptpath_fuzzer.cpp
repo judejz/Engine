@@ -21,7 +21,6 @@ using namespace panda;
 using namespace panda::ecmascript;
 using panda::RuntimeOption;
 
-
 #define MAXBYTELEN sizeof(uint32_t)
 
 class Engine {
@@ -50,32 +49,33 @@ public:
             vm_ = nullptr;
         }
     }
+
 private:
-    EcmaVM* vm_ {nullptr};
-    ArkNativeEngine* arkNativeEngine_ {nullptr};
+    EcmaVM* vm_ { nullptr };
+    ArkNativeEngine* arkNativeEngine_ { nullptr };
 };
 
 static Engine g_nativeEngine;
 
 namespace OHOS {
-    void RunScriptPathFuzzTest(const uint8_t* data, size_t size)
-    {
-        if (size <= 0) {
-            return;
-        }
-        double input = 0;
-        if (size > MAXBYTELEN) {
-            size = MAXBYTELEN;
-        }
-        if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
-            std::cout << "memcpy_s failed!" << std::endl;
-            UNREACHABLE();
-        }
-
-        std::string result(reinterpret_cast<const char*>(data), size);
-        g_nativeEngine.RunScriptPath(result.c_str());
+void RunScriptPathFuzzTest(const uint8_t* data, size_t size)
+{
+    if (size <= 0) {
+        return;
     }
+    double input = 0;
+    if (size > MAXBYTELEN) {
+        size = MAXBYTELEN;
+    }
+    if (memcpy_s(&input, MAXBYTELEN, data, size) != 0) {
+        std::cout << "memcpy_s failed!" << std::endl;
+        UNREACHABLE();
+    }
+
+    std::string result(reinterpret_cast<const char*>(data), size);
+    g_nativeEngine.RunScriptPath(result.c_str());
 }
+} // namespace OHOS
 
 // Fuzzer entry point.
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

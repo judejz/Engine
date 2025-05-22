@@ -23,32 +23,34 @@ namespace AudioStandard {
 class PolicyProviderStub : public IRemoteStub<IPolicyProviderIpc> {
 public:
     virtual ~PolicyProviderStub() = default;
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-private:
-    static bool CheckInterfaceToken(MessageParcel &data);
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
-    int32_t HandleGetProcessDeviceInfo(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleInitSharedVolume(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetWakeupCapturer(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleSetCapturer(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleWakeupCapturerRemoved(MessageParcel &data, MessageParcel &reply);
-    int32_t HandleIsAbsVolumeSupported(MessageParcel &data, MessageParcel &reply);
+private:
+    static bool CheckInterfaceToken(MessageParcel& data);
+
+    int32_t HandleGetProcessDeviceInfo(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleInitSharedVolume(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetWakeupCapturer(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleSetCapturer(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleWakeupCapturerRemoved(MessageParcel& data, MessageParcel& reply);
+    int32_t HandleIsAbsVolumeSupported(MessageParcel& data, MessageParcel& reply);
 };
 
 class PolicyProviderWrapper : public PolicyProviderStub {
 public:
     ~PolicyProviderWrapper();
-    PolicyProviderWrapper(IPolicyProvider *policyWorker);
+    PolicyProviderWrapper(IPolicyProvider* policyWorker);
 
-    int32_t GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo) override;
-    int32_t InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer) override;
-    int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config) override;
-    int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-        uint32_t sessionId) override;
+    int32_t GetProcessDeviceInfo(const AudioProcessConfig& config, DeviceInfo& deviceInfo) override;
+    int32_t InitSharedVolume(std::shared_ptr<AudioSharedMemory>& buffer) override;
+    int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig& config) override;
+    int32_t NotifyCapturerAdded(
+        AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId) override;
     int32_t NotifyWakeUpCapturerRemoved() override;
     bool IsAbsVolumeSupported() override;
+
 private:
-    IPolicyProvider *policyWorker_;
+    IPolicyProvider* policyWorker_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

@@ -102,7 +102,7 @@ static napi_value ExportKVStoreType(napi_env env)
 static napi_value ExportSecurityLevel(napi_env env)
 {
     napi_value securityLevel = nullptr;
-    
+
     napi_create_object(env, &securityLevel);
     SetNamedProperty(env, securityLevel, "S1", (int32_t)SecurityLevel::S1);
     SetNamedProperty(env, securityLevel, "S2", (int32_t)SecurityLevel::S2);

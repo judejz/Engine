@@ -34,7 +34,7 @@ namespace {
 constexpr uint32_t CHANNEL_COUNT = 2;
 constexpr uint32_t SAMPLE_RATE = 44100;
 constexpr uint32_t DEFAULT_AAC_TYPE = 1;
-constexpr int64_t BITS_RATE[TYPE_MAX] = {199000, 261000, 60000, 320000};
+constexpr int64_t BITS_RATE[TYPE_MAX] = { 199000, 261000, 60000, 320000 };
 constexpr uint32_t AMRWB_SAMPLE_RATE = 16000;
 constexpr uint32_t AMRNB_SAMPLE_RATE = 8000;
 constexpr uint32_t OPUS_SAMPLE_RATE = 48000;
@@ -56,7 +56,7 @@ constexpr string_view INPUT_G711MU_FILE_PATH = "/data/test/media/g711mu_8kHz.dat
 constexpr string_view OUTPUT_G711MU_PCM_FILE_PATH = "/data/test/media/g711mu_8kHz_decode.pcm";
 } // namespace
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
@@ -64,7 +64,7 @@ static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
     cout << "Error received, errorCode:" << errorCode << endl;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -72,21 +72,21 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)codec;
-    ADecSignal *signal = static_cast<ADecSignal *>(userData);
+    ADecSignal* signal = static_cast<ADecSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                                    void *userData)
+static void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     (void)codec;
-    ADecSignal *signal = static_cast<ADecSignal *>(userData);
+    ADecSignal* signal = static_cast<ADecSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outQueue_.push(index);
     signal->outBufferQueue_.push(data);
@@ -138,20 +138,20 @@ void ADecDemo::RunCase(AudioFormatType audioType)
     DEMO_CHECK_AND_RETURN_LOG(InitFile(audioType), "Fatal: InitFile file failed");
     audioType_ = audioType;
     DEMO_CHECK_AND_RETURN_LOG(CreateDec() == AVCS_ERR_OK, "Fatal: CreateDec fail");
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     int32_t channelCount = 1;
     int32_t sampleRate = SAMPLE_RATE;
     if (audioType == TYPE_AAC) {
         channelCount = CHANNEL_COUNT;
         OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), DEFAULT_AAC_TYPE);
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     } else if (audioType == TYPE_AMRNB || audioType == TYPE_G711MU) {
         sampleRate = AMRNB_SAMPLE_RATE;
     } else if (audioType == TYPE_AMRWB) {
         sampleRate = AMRWB_SAMPLE_RATE;
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
     } else if (audioType == TYPE_OPUS) {
         sampleRate = OPUS_SAMPLE_RATE;
     }
@@ -159,11 +159,11 @@ void ADecDemo::RunCase(AudioFormatType audioType)
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), sampleRate);
     OH_AVFormat_SetLongValue(format, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[audioType]);
     if (audioType == TYPE_VORBIS) {
-        OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(
+            format, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), OH_BitsPerSample::SAMPLE_S16LE);
         int64_t extradataSize;
         DEMO_CHECK_AND_RETURN_LOG(inputFile_.is_open(), "Fatal: file is not open");
-        inputFile_.read(reinterpret_cast<char *>(&extradataSize), sizeof(int64_t));
+        inputFile_.read(reinterpret_cast<char*>(&extradataSize), sizeof(int64_t));
         DEMO_CHECK_AND_RETURN_LOG(inputFile_.gcount() == sizeof(int64_t), "Fatal: read extradataSize bytes error");
         if (extradataSize < 0) {
             return;
@@ -171,8 +171,7 @@ void ADecDemo::RunCase(AudioFormatType audioType)
         char buffer[extradataSize];
         inputFile_.read(buffer, extradataSize);
         DEMO_CHECK_AND_RETURN_LOG(inputFile_.gcount() == extradataSize, "Fatal: read extradata bytes error");
-        OH_AVFormat_SetBuffer(format, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t *)buffer,
-                              extradataSize);
+        OH_AVFormat_SetBuffer(format, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t*)buffer, extradataSize);
     }
     DEMO_CHECK_AND_RETURN_LOG(Configure(format) == AVCS_ERR_OK, "Fatal: Configure fail");
     DEMO_CHECK_AND_RETURN_LOG(Start() == AVCS_ERR_OK, "Fatal: Start fail");
@@ -226,14 +225,14 @@ int32_t ADecDemo::CreateDec()
     signal_ = new ADecSignal();
     DEMO_CHECK_AND_RETURN_RET_LOG(signal_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
 
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_AudioDecoder_SetCallback(audioDec_, cb_, signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t ADecDemo::Configure(OH_AVFormat *format)
+int32_t ADecDemo::Configure(OH_AVFormat* format)
 {
     return OH_AudioDecoder_Configure(audioDec_, format);
 }
@@ -352,7 +351,7 @@ void ADecDemo::HandleInputEOS(const uint32_t index)
     signal_->inQueue_.pop();
 }
 
-int32_t ADecDemo::HandleNormalInput(const uint32_t &index, const int64_t pts, const size_t size)
+int32_t ADecDemo::HandleNormalInput(const uint32_t& index, const int64_t pts, const size_t size)
 {
     OH_AVCodecBufferAttr info;
     info.size = size;
@@ -390,16 +389,16 @@ void ADecDemo::InputFunc()
         uint32_t index = signal_->inQueue_.front();
         auto buffer = signal_->inBufferQueue_.front();
         DEMO_CHECK_AND_BREAK_LOG(buffer != nullptr, "Fatal: GetInputBuffer fail");
-        inputFile_.read(reinterpret_cast<char *>(&size), sizeof(size));
+        inputFile_.read(reinterpret_cast<char*>(&size), sizeof(size));
         if (inputFile_.eof() || inputFile_.gcount() == 0 || size == 0) {
             HandleInputEOS(index);
             std::cout << "end buffer\n";
             break;
         }
         DEMO_CHECK_AND_BREAK_LOG(inputFile_.gcount() == sizeof(size), "Fatal: read size fail");
-        inputFile_.read(reinterpret_cast<char *>(&pts), sizeof(pts));
+        inputFile_.read(reinterpret_cast<char*>(&pts), sizeof(pts));
         DEMO_CHECK_AND_BREAK_LOG(inputFile_.gcount() == sizeof(pts), "Fatal: read pts fail");
-        inputFile_.read((char *)OH_AVMemory_GetAddr(buffer), size);
+        inputFile_.read((char*)OH_AVMemory_GetAddr(buffer), size);
         DEMO_CHECK_AND_BREAK_LOG(inputFile_.gcount() == size, "Fatal: read buffer fail");
 
         int32_t ret = HandleNormalInput(index, pts, size);
@@ -425,9 +424,9 @@ void ADecDemo::OutputFunc()
 
         uint32_t index = signal_->outQueue_.front();
         OH_AVCodecBufferAttr attr = signal_->attrQueue_.front();
-        OH_AVMemory *data = signal_->outBufferQueue_.front();
+        OH_AVMemory* data = signal_->outBufferQueue_.front();
         if (attr.flags != AVCODEC_BUFFER_FLAGS_EOS && data != nullptr) {
-            pcmOutputFile_.write(reinterpret_cast<char *>(OH_AVMemory_GetAddr(data)), attr.size);
+            pcmOutputFile_.write(reinterpret_cast<char*>(OH_AVMemory_GetAddr(data)), attr.size);
         }
 
         if (attr.flags == AVCODEC_BUFFER_FLAGS_EOS) {

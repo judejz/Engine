@@ -48,35 +48,34 @@ const int32_t NET_ID = 2;
 const int32_t SOCKET_FD = 2;
 const int32_t ZERO_VALUE = 0;
 const int32_t INVALID_VALUE = 10;
-constexpr const char *TEST_IDENT = "testIdent";
-constexpr const char *TEST_HOST = "testHost";
-constexpr const char *TEST_PROXY_HOST = "testHttpProxy";
-constexpr const char *TEST_IPV4_ADDR = "127.0.0.1";
-constexpr const char *TEST_IPV6_ADDR = "240C:1:1:1::1";
-constexpr const char *TEST_DOMAIN1 = ".com";
-constexpr const char *TEST_DOMAIN2 = "test.com";
-constexpr const char *TEST_DOMAIN3 = "testcom";
-constexpr const char *TEST_DOMAIN4 = "com.test";
-constexpr const char *TEST_DOMAIN5 = "test.co.uk";
-constexpr const char *TEST_DOMAIN6 = "test.com.com";
-constexpr const char *TEST_DOMAIN7 = "test1.test2.test3.test4.test5.com";
-constexpr const char *TEST_DOMAIN8 = "http://www.example.com";
-constexpr const char *TEST_DOMAIN9 = "https://www.example.com";
-constexpr const char *TEST_DOMAIN10 = "httpd://www.example.com";
-constexpr const char *TEST_LONG_HOST =
+constexpr const char* TEST_IDENT = "testIdent";
+constexpr const char* TEST_HOST = "testHost";
+constexpr const char* TEST_PROXY_HOST = "testHttpProxy";
+constexpr const char* TEST_IPV4_ADDR = "127.0.0.1";
+constexpr const char* TEST_IPV6_ADDR = "240C:1:1:1::1";
+constexpr const char* TEST_DOMAIN1 = ".com";
+constexpr const char* TEST_DOMAIN2 = "test.com";
+constexpr const char* TEST_DOMAIN3 = "testcom";
+constexpr const char* TEST_DOMAIN4 = "com.test";
+constexpr const char* TEST_DOMAIN5 = "test.co.uk";
+constexpr const char* TEST_DOMAIN6 = "test.com.com";
+constexpr const char* TEST_DOMAIN7 = "test1.test2.test3.test4.test5.com";
+constexpr const char* TEST_DOMAIN8 = "http://www.example.com";
+constexpr const char* TEST_DOMAIN9 = "https://www.example.com";
+constexpr const char* TEST_DOMAIN10 = "httpd://www.example.com";
+constexpr const char* TEST_LONG_HOST =
     "0123456789qwertyuiopasdfghjklzxcvbnm[]:;<>?!@#$%^&()AEFFEqwdqwrtfasfj4897qwe465791qwr87tq4fq7t8qt4654qwr";
-constexpr const char *TEST_LONG_EXCLUSION_LIST =
+constexpr const char* TEST_LONG_EXCLUSION_LIST =
     "www.test0.com,www.test1.com,www.test2.com,www.test3.com,www.test4.com,www.test5.com,www.test6.com,www.test7.com,"
     "www.test8.com,www.test9.com,www.test10.com,www.test11.com,www.test12.com,www.test12.com,www.test12.com,www.test13."
     "com,www.test14.com,www.test15.com,www.test16.com,www.test17.com,www.test18.com,www.test19.com,www.test20.com";
-constexpr const char *NET_CONN_MANAGER_WORK_THREAD = "NET_CONN_MANAGER_WORK_THREAD";
+constexpr const char* NET_CONN_MANAGER_WORK_THREAD = "NET_CONN_MANAGER_WORK_THREAD";
 constexpr int64_t TEST_UID = 1010;
 constexpr uint32_t TEST_NOTEXISTSUPPLIER = 1000;
 
 class TestDnsService : public DnsBaseService {
 public:
-    int32_t GetAddressesByName(const std::string &hostName, int32_t netId,
-                               std::vector<INetAddr> &addrInfo) override
+    int32_t GetAddressesByName(const std::string& hostName, int32_t netId, std::vector<INetAddr>& addrInfo) override
     {
         if (netId == TEST_NOTEXISTSUPPLIER) {
             return NETMANAGER_ERROR;
@@ -183,16 +182,16 @@ HWTEST_F(NetConnServiceTest, RegisterNetSupplierTest001, TestSize.Level1)
     std::set<NetCap> netCaps;
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_DEFAULT, TEST_IDENT,
-        netCaps, g_supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplier(
+        NetBearType::BEARER_DEFAULT, TEST_IDENT, netCaps, g_supplierId);
     EXPECT_EQ(ret, NET_CONN_ERR_NET_TYPE_NOT_FOUND);
 
-    ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_ETHERNET, TEST_IDENT,
-        netCaps, g_supplierId);
+    ret = NetConnService::GetInstance()->RegisterNetSupplier(
+        NetBearType::BEARER_ETHERNET, TEST_IDENT, netCaps, g_supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
-    ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_VPN, TEST_IDENT,
-        netCaps, g_vpnSupplierId);
+    ret = NetConnService::GetInstance()->RegisterNetSupplier(
+        NetBearType::BEARER_VPN, TEST_IDENT, netCaps, g_vpnSupplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -201,8 +200,8 @@ HWTEST_F(NetConnServiceTest, RegisterNetSupplierTest002, TestSize.Level1)
     std::set<NetCap> netCaps;
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNAL_DEFAULT);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
-    auto ret = NetConnService::GetInstance()->RegisterNetSupplier(NetBearType::BEARER_CELLULAR, TEST_IDENT,
-        netCaps, g_supplierId);
+    auto ret = NetConnService::GetInstance()->RegisterNetSupplier(
+        NetBearType::BEARER_CELLULAR, TEST_IDENT, netCaps, g_supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
@@ -283,8 +282,7 @@ HWTEST_F(NetConnServiceTest, RequestNetConnectionTest002, TestSize.Level1)
     vector<sptr<INetConnCallback>> uidCallbacks;
     for (int32_t i = 1; i <= 2000; ++i) {
         sptr<INetConnCallback> uidCallback = new (std::nothrow) NetConnCallbackStubCb();
-        ret = NetConnService::GetInstance()->RequestNetConnectionAsync(netSpecifier, uidCallback, 0,
-                                                                                        TEST_CALLBACK_UID);
+        ret = NetConnService::GetInstance()->RequestNetConnectionAsync(netSpecifier, uidCallback, 0, TEST_CALLBACK_UID);
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
         uidCallbacks.push_back(uidCallback);
     }
@@ -317,8 +315,7 @@ HWTEST_F(NetConnServiceTest, RegisterNetConnCallbackTest002, TestSize.Level1)
 {
     sptr<NetSpecifier> netSpecifier = new (std::nothrow) NetSpecifier();
     ASSERT_NE(netSpecifier, nullptr);
-    auto ret = NetConnService::GetInstance()->RegisterNetConnCallback(netSpecifier, g_callback,
-                                                                                        TEST_TIMEOUTMS);
+    auto ret = NetConnService::GetInstance()->RegisterNetConnCallback(netSpecifier, g_callback, TEST_TIMEOUTMS);
     EXPECT_EQ(ret, NETSYS_SUCCESS);
 }
 
@@ -330,8 +327,8 @@ HWTEST_F(NetConnServiceTest, RegisterNetConnCallbackTest003, TestSize.Level1)
     vector<sptr<INetConnCallback>> uidCallbacks;
     for (int32_t i = 1; i <= 2000; ++i) {
         sptr<INetConnCallback> uidCallback = new (std::nothrow) NetConnCallbackStubCb();
-        ret = NetConnService::GetInstance()->RegisterNetConnCallbackAsync(netSpecifier, uidCallback, 0,
-                                                                                        TEST_CALLBACK_UID);
+        ret = NetConnService::GetInstance()->RegisterNetConnCallbackAsync(
+            netSpecifier, uidCallback, 0, TEST_CALLBACK_UID);
         EXPECT_EQ(ret, NETMANAGER_SUCCESS);
         uidCallbacks.push_back(uidCallback);
     }
@@ -526,98 +523,98 @@ HWTEST_F(NetConnServiceTest, IsDefaultNetMeteredTest001, TestSize.Level1)
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest001, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_PROXY_HOST, 0, {}};
+    HttpProxy httpProxy = { TEST_PROXY_HOST, 0, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_EQ(ret, NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest002, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN1, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN1, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest003, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN2, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN2, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest004, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN3, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN3, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest005, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN4, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN4, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest006, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN5, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN5, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest007, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN6, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN6, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest008, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN7, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN7, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest009, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN8, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN8, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest010, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN9, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN9, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest011, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_DOMAIN10, 8080, {}};
+    HttpProxy httpProxy = { TEST_DOMAIN10, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest012, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_IPV4_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV4_ADDR, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest013, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_IPV6_ADDR, 8080, {}};
+    HttpProxy httpProxy = { TEST_IPV6_ADDR, 8080, {} };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_TRUE(ret == NETMANAGER_SUCCESS);
 }
 
 HWTEST_F(NetConnServiceTest, SetGlobalHttpProxyTest014, TestSize.Level1)
 {
-    HttpProxy httpProxy = {TEST_LONG_HOST, 8080, {TEST_LONG_EXCLUSION_LIST}};
+    HttpProxy httpProxy = { TEST_LONG_HOST, 8080, { TEST_LONG_EXCLUSION_LIST } };
     auto ret = NetConnService::GetInstance()->SetGlobalHttpProxy(httpProxy);
     ASSERT_EQ(ret, NETMANAGER_SUCCESS);
 }
@@ -876,8 +873,7 @@ HWTEST_F(NetConnServiceTest, NetConnServiceBranchTest002, TestSize.Level1)
 
 HWTEST_F(NetConnServiceTest, FactoryResetNetworkTest001, TestSize.Level1)
 {
-    NetConnService::GetInstance()->netFactoryResetCallback_ =
-        new (std::nothrow) NetFactoryResetCallback();
+    NetConnService::GetInstance()->netFactoryResetCallback_ = new (std::nothrow) NetFactoryResetCallback();
     ASSERT_NE(NetConnService::GetInstance()->netFactoryResetCallback_, nullptr);
     auto ret = NetConnService::GetInstance()->FactoryResetNetwork();
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
@@ -889,8 +885,7 @@ HWTEST_F(NetConnServiceTest, RegisterNetFactoryResetCallbackTest001, TestSize.Le
     auto ret = NetConnService::GetInstance()->RegisterNetFactoryResetCallback(callback);
     EXPECT_EQ(ret, NETMANAGER_ERR_LOCAL_PTR_NULL);
 
-    NetConnService::GetInstance()->netFactoryResetCallback_ =
-        new (std::nothrow) NetFactoryResetCallback();
+    NetConnService::GetInstance()->netFactoryResetCallback_ = new (std::nothrow) NetFactoryResetCallback();
     ASSERT_NE(NetConnService::GetInstance()->netFactoryResetCallback_, nullptr);
 
     callback = new (std::nothrow) NetFactoryResetCallbackStub();
@@ -974,8 +969,8 @@ HWTEST_F(NetConnServiceTest, FindSupplierWithInternetByBearerType001, TestSize.L
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
     uint32_t supplierId = 0;
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT,
-        netCaps, supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(
+        NetBearType::BEARER_WIFI, TEST_IDENT, netCaps, supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 
     std::vector<sptr<NetSupplier>> suppliers =
@@ -989,11 +984,11 @@ HWTEST_F(NetConnServiceTest, UpdateSupplierScore001, TestSize.Level1)
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
     uint32_t supplierId = 0;
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT,
-        netCaps, supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(
+        NetBearType::BEARER_WIFI, TEST_IDENT, netCaps, supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
-    NetConnService::GetInstance()->MakeDefaultNetWork(NetConnService::GetInstance()->defaultNetSupplier_,
-        NetConnService::GetInstance()->netSuppliers_[supplierId]);
+    NetConnService::GetInstance()->MakeDefaultNetWork(
+        NetConnService::GetInstance()->defaultNetSupplier_, NetConnService::GetInstance()->netSuppliers_[supplierId]);
     bool isBetter = false;
     ret = NetConnService::GetInstance()->UpdateSupplierScoreAsync(NetBearType::BEARER_WIFI, isBetter, supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
@@ -1008,8 +1003,8 @@ HWTEST_F(NetConnServiceTest, UpdateSupplierScore002, TestSize.Level1)
     netCaps.insert(NetCap::NET_CAPABILITY_MMS);
     netCaps.insert(NetCap::NET_CAPABILITY_INTERNET);
     uint32_t supplierId = 0;
-    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(NetBearType::BEARER_WIFI, TEST_IDENT,
-        netCaps, supplierId);
+    int32_t ret = NetConnService::GetInstance()->RegisterNetSupplierAsync(
+        NetBearType::BEARER_WIFI, TEST_IDENT, netCaps, supplierId);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
     bool isBetter = true;
     ret = NetConnService::GetInstance()->UpdateSupplierScoreAsync(NetBearType::BEARER_WIFI, isBetter, supplierId);

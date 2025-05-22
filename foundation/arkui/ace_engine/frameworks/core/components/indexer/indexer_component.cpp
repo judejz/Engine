@@ -287,8 +287,8 @@ void IndexerComponent::BuildIndexerItems()
         RefPtr<ArcComponent> arc =
             AceType::DynamicCast<ArcComponent>(GetChildren().empty() ? nullptr : GetChildren().front());
         if (arc) {
-            double arcLen = itemCount_ < maxShowCount_ ?
-                INDEXER_ARC_LENGTH / maxShowCount_ * (itemCount_ - 1) : INDEXER_ARC_LENGTH;
+            double arcLen =
+                itemCount_ < maxShowCount_ ? INDEXER_ARC_LENGTH / maxShowCount_ * (itemCount_ - 1) : INDEXER_ARC_LENGTH;
             arc->SetSweepAngle(arcLen);
         }
     }
@@ -435,8 +435,8 @@ int32_t IndexerComponent::AddSectionHead(
         AceType::MakeRefPtr<ComposedComponent>("section", "sectionComposed", listItem);
     sectionHeadIndex = indexerItem->GetSectionIndex();
     list_->InsertChild(sectionHeadIndex, composedItem);
-    LOGI("[indexer] strSectionHeadLabel:%{public}s, headStyle:%{public}s index:%{public}d",
-        strSectionHeadLabel.c_str(), headStyleStr.c_str(), sectionHeadIndex);
+    LOGI("[indexer] strSectionHeadLabel:%{public}s, headStyle:%{public}s index:%{public}d", strSectionHeadLabel.c_str(),
+        headStyleStr.c_str(), sectionHeadIndex);
     return sectionHeadIndex;
 }
 

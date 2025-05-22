@@ -26,7 +26,7 @@ namespace OHOS {
 namespace Media {
 #ifdef USE_VIDEO_PROCESSING_ENGINE
 namespace VideoProcessingEngine {
-    class DetailEnhancerVideo;
+class DetailEnhancerVideo;
 }
 #endif
 namespace Pipeline {
@@ -34,10 +34,9 @@ class VideoResizeFilter : public Filter, public std::enable_shared_from_this<Vid
 public:
     explicit VideoResizeFilter(std::string name, FilterType type);
     ~VideoResizeFilter() override;
-    Status SetCodecFormat(const std::shared_ptr<Meta> &format);
-    void Init(const std::shared_ptr<EventReceiver> &receiver,
-        const std::shared_ptr<FilterCallback> &callback) override;
-    Status Configure(const std::shared_ptr<Meta> &parameter);
+    Status SetCodecFormat(const std::shared_ptr<Meta>& format);
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
+    Status Configure(const std::shared_ptr<Meta>& parameter);
     sptr<Surface> GetInputSurface();
     Status SetOutputSurface(sptr<Surface> surface, int32_t width, int32_t height);
     Status DoPrepare() override;
@@ -48,25 +47,25 @@ public:
     Status DoFlush() override;
     Status DoRelease() override;
     Status NotifyNextFilterEos();
-    void SetParameter(const std::shared_ptr<Meta> &parameter) override;
-    void GetParameter(std::shared_ptr<Meta> &parameter) override;
-    Status LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
+    void SetParameter(const std::shared_ptr<Meta>& parameter) override;
+    void GetParameter(std::shared_ptr<Meta>& parameter) override;
+    Status LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
     FilterType GetFilterType();
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue, std::shared_ptr<Meta> &meta);
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta);
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta);
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta);
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta);
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta);
     void OnOutputBufferAvailable(uint32_t index, uint32_t flag);
-    void SetFaultEvent(const std::string &errMsg);
-    void SetFaultEvent(const std::string &errMsg, int32_t ret);
-    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string &bundleName, uint64_t instanceId);
+    void SetFaultEvent(const std::string& errMsg);
+    void SetFaultEvent(const std::string& errMsg, int32_t ret);
+    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId);
 
 protected:
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
+    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
+    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
     Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
 
 private:
@@ -90,17 +89,17 @@ private:
 
     std::mutex releaseBufferMutex_;
     std::condition_variable releaseBufferCondition_;
-    std::shared_ptr<Task> releaseBufferTask_{nullptr};
+    std::shared_ptr<Task> releaseBufferTask_ { nullptr };
     std::vector<std::pair<uint32_t, uint32_t>> indexs_;
-    int64_t eosPts_ {UINT32_MAX};
+    int64_t eosPts_ { UINT32_MAX };
     std::atomic<bool> isThreadExit_ = true;
 
     std::string bundleName_;
-    uint64_t instanceId_{0};
-    int32_t appUid_ {0};
-    int32_t appPid_ {0};
+    uint64_t instanceId_ { 0 };
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
 };
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS
 #endif // FILTERS_VIDEO_RESIZE_FILTER_H

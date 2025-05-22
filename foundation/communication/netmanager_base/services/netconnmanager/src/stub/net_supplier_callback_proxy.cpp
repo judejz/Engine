@@ -18,14 +18,14 @@
 #include "net_manager_constants.h"
 namespace OHOS {
 namespace NetManagerStandard {
-NetSupplierCallbackProxy::NetSupplierCallbackProxy(const sptr<IRemoteObject> &impl)
+NetSupplierCallbackProxy::NetSupplierCallbackProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<INetSupplierCallback>(impl)
 {}
 
 NetSupplierCallbackProxy::~NetSupplierCallbackProxy() {}
 
-int32_t NetSupplierCallbackProxy::RequestNetwork(const std::string &ident, const std::set<NetCap> &netCaps,
-                                                 const NetRequest &netrequest)
+int32_t NetSupplierCallbackProxy::RequestNetwork(
+    const std::string& ident, const std::set<NetCap>& netCaps, const NetRequest& netrequest)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -63,7 +63,7 @@ int32_t NetSupplierCallbackProxy::RequestNetwork(const std::string &ident, const
     return ret;
 }
 
-int32_t NetSupplierCallbackProxy::ReleaseNetwork(const std::string &ident, const std::set<NetCap> &netCaps)
+int32_t NetSupplierCallbackProxy::ReleaseNetwork(const std::string& ident, const std::set<NetCap>& netCaps)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -93,7 +93,7 @@ int32_t NetSupplierCallbackProxy::ReleaseNetwork(const std::string &ident, const
     return ret;
 }
 
-bool NetSupplierCallbackProxy::WriteInterfaceToken(MessageParcel &data)
+bool NetSupplierCallbackProxy::WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetSupplierCallbackProxy::GetDescriptor())) {
         NETMGR_LOG_E("WriteInterfaceToken failed");

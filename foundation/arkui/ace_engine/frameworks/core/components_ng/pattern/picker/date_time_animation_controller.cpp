@@ -36,11 +36,10 @@ void DateTimeAnimationController::PlayTitleInAnimation()
     animationOption.SetCurve(Curves::SHARP);
 
     renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0, 0));
-    AnimationUtils::Animate(animationOption,
-        [renderContext]() {
-            CHECK_NULL_VOID(renderContext);
-            renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0 - SEMI_CIRCLE_ANGEL, 0));
-        });
+    AnimationUtils::Animate(animationOption, [renderContext]() {
+        CHECK_NULL_VOID(renderContext);
+        renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0 - SEMI_CIRCLE_ANGEL, 0));
+    });
 }
 
 void DateTimeAnimationController::PlayTitleOutAnimation()
@@ -53,11 +52,10 @@ void DateTimeAnimationController::PlayTitleOutAnimation()
     animationOption.SetCurve(Curves::SHARP);
 
     renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0 - SEMI_CIRCLE_ANGEL, 0));
-    AnimationUtils::Animate(animationOption,
-        [renderContext]() {
-            CHECK_NULL_VOID(renderContext);
-            renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0, 0));
-        });
+    AnimationUtils::Animate(animationOption, [renderContext]() {
+        CHECK_NULL_VOID(renderContext);
+        renderContext->UpdateTransformRotate(Vector5F(0, 0, 1, 0, 0));
+    });
 }
 
 void DateTimeAnimationController::PlayMovingInAnimation()
@@ -78,8 +76,8 @@ void DateTimeAnimationController::PlayMovingInAnimation()
     yearRenderContext->UpdateTransformTranslate({ yearStart_, 0.0f, 0.0f });
     monthRenderContext->UpdateTransformTranslate({ monthStart_, 0.0f, 0.0f });
     dayRenderContext->UpdateTransformTranslate({ dayStart_, 0.0f, 0.0f });
-    AnimationUtils::Animate(animationOption,
-        [yearRenderContext, monthRenderContext, dayRenderContext, weak = AceType::WeakClaim(this)]() {
+    AnimationUtils::Animate(
+        animationOption, [yearRenderContext, monthRenderContext, dayRenderContext, weak = AceType::WeakClaim(this)]() {
             auto ref = weak.Upgrade();
             CHECK_NULL_VOID(ref);
             CHECK_NULL_VOID(yearRenderContext);
@@ -109,8 +107,8 @@ void DateTimeAnimationController::PlayMovingOutAnimation()
     yearRenderContext->UpdateTransformTranslate({ yearEnd_, 0.0f, 0.0f });
     monthRenderContext->UpdateTransformTranslate({ monthEnd_, 0.0f, 0.0f });
     dayRenderContext->UpdateTransformTranslate({ dayEnd_, 0.0f, 0.0f });
-    AnimationUtils::Animate(animationOption,
-        [yearRenderContext, monthRenderContext, dayRenderContext, weak = AceType::WeakClaim(this)]() {
+    AnimationUtils::Animate(
+        animationOption, [yearRenderContext, monthRenderContext, dayRenderContext, weak = AceType::WeakClaim(this)]() {
             auto ref = weak.Upgrade();
             CHECK_NULL_VOID(ref);
             CHECK_NULL_VOID(yearRenderContext);
@@ -164,13 +162,15 @@ void DateTimeAnimationController::PlayOldColumnOpacityInAnimation()
     });
     monthDaysRender->UpdateOpacity(1);
     timePickerRender->UpdateOpacity(1);
-    oldColumnOpacityInAnimation_ = AnimationUtils::StartAnimation(animationOption,
+    oldColumnOpacityInAnimation_ = AnimationUtils::StartAnimation(
+        animationOption,
         [monthDaysRender, timePickerRender]() {
             CHECK_NULL_VOID(monthDaysRender);
             CHECK_NULL_VOID(timePickerRender);
             monthDaysRender->UpdateOpacity(0);
             timePickerRender->UpdateOpacity(0);
-        }, animationOption.GetOnFinishEvent());
+        },
+        animationOption.GetOnFinishEvent());
 }
 
 void DateTimeAnimationController::PlayNewColumnOpacityInAnimation()
@@ -190,13 +190,12 @@ void DateTimeAnimationController::PlayNewColumnOpacityInAnimation()
 
     monthRender->UpdateOpacity(0);
     dayRender->UpdateOpacity(0);
-    AnimationUtils::Animate(animationOption,
-        [monthRender, dayRender]() {
-            CHECK_NULL_VOID(monthRender);
-            CHECK_NULL_VOID(dayRender);
-            monthRender->UpdateOpacity(1);
-            dayRender->UpdateOpacity(1);
-        });
+    AnimationUtils::Animate(animationOption, [monthRender, dayRender]() {
+        CHECK_NULL_VOID(monthRender);
+        CHECK_NULL_VOID(dayRender);
+        monthRender->UpdateOpacity(1);
+        dayRender->UpdateOpacity(1);
+    });
 }
 
 void DateTimeAnimationController::PlayYearColumnOpacityInAnimation()
@@ -281,13 +280,15 @@ void DateTimeAnimationController::PlayOldColumnOpacityOutAnimation()
 
     monthDaysRender->UpdateOpacity(0);
     timePickerRender->UpdateOpacity(0);
-    oldColumnOpacityOutAnimation_ = AnimationUtils::StartAnimation(animationOption,
+    oldColumnOpacityOutAnimation_ = AnimationUtils::StartAnimation(
+        animationOption,
         [monthDaysRender, timePickerRender]() {
             CHECK_NULL_VOID(monthDaysRender);
             CHECK_NULL_VOID(timePickerRender);
             monthDaysRender->UpdateOpacity(1);
             timePickerRender->UpdateOpacity(1);
-        }, animationOption.GetOnFinishEvent());
+        },
+        animationOption.GetOnFinishEvent());
 }
 
 void DateTimeAnimationController::PlayNewColumnOpacityOutAnimation()
@@ -308,13 +309,12 @@ void DateTimeAnimationController::PlayNewColumnOpacityOutAnimation()
 
     monthRender->UpdateOpacity(1);
     dayRender->UpdateOpacity(1);
-    AnimationUtils::Animate(animationOption,
-        [monthRender, dayRender]() {
-            CHECK_NULL_VOID(monthRender);
-            CHECK_NULL_VOID(dayRender);
-            monthRender->UpdateOpacity(0);
-            dayRender->UpdateOpacity(0);
-        });
+    AnimationUtils::Animate(animationOption, [monthRender, dayRender]() {
+        CHECK_NULL_VOID(monthRender);
+        CHECK_NULL_VOID(dayRender);
+        monthRender->UpdateOpacity(0);
+        dayRender->UpdateOpacity(0);
+    });
 }
 
 void DateTimeAnimationController::PlayYearColumnOpacityOutAnimation()
@@ -397,7 +397,6 @@ void DateTimeAnimationController::PlayOutAnimation()
     PlayButtonOpacityOutAnimation();
 }
 
-
 void DateTimeAnimationController::InitMoveRange()
 {
     yearEnd_ = 0.0;
@@ -416,7 +415,6 @@ void DateTimeAnimationController::InitMoveRange()
     monthStart_ = 0 - yearGeometry->GetFrameSize().Width();
     dayStart_ = monthStart_ - monthGeometry->GetFrameSize().Width();
 }
-
 
 void DateTimeAnimationController::SetDatePicker(const RefPtr<FrameNode>& value)
 {
@@ -452,4 +450,4 @@ void DateTimeAnimationController::Play(bool isIn)
         PlayOutAnimation();
     }
 }
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG

@@ -130,7 +130,7 @@ enum {
  * @since 8
  * @version 1.0
  */
-int32_t OH_GetImageInfo(napi_env env, napi_value value, OhosPixelMapInfo *info);
+int32_t OH_GetImageInfo(napi_env env, napi_value value, OhosPixelMapInfo* info);
 
 /**
  * @brief Obtains the memory address of a <b>PixelMap</b> object and locks the memory.

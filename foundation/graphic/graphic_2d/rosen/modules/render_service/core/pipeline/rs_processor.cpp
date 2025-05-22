@@ -61,7 +61,7 @@ void PerfRequest(int32_t perfRequestCode, bool onOffTag)
     RS_LOGD("RSProcessor::soc perf info [%{public}d %{public}d]", perfRequestCode, onOffTag);
 #endif
 }
-}
+} // namespace
 
 #ifdef FRAME_AWARE_TRACE
 bool RSProcessor::FrameAwareTraceBoost(size_t layerNum)
@@ -78,8 +78,8 @@ bool RSProcessor::FrameAwareTraceBoost(size_t layerNum)
 
     static std::chrono::steady_clock::time_point lastRequestPerfTime = std::chrono::steady_clock::now();
     auto currentTime = std::chrono::steady_clock::now();
-    bool isTimeOut = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - lastRequestPerfTime).
-        count() > PERF_TIME_OUT;
+    bool isTimeOut = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - lastRequestPerfTime).count() >
+                     PERF_TIME_OUT;
     if (isTimeOut || !ft.RenderFrameTraceIsOpen()) {
         if (!ft.RenderFrameTraceOpen()) {
             return false;
@@ -147,10 +147,9 @@ bool RSProcessor::InitForRenderThread(DrawableV2::RSDisplayRenderNodeDrawable& d
         screenTransformMatrix_ = mirrorNodeParam->GetMatrix();
         if (mirroredId_ != INVALID_SCREEN_ID) {
             auto mirroredScreenInfo = mirrorNodeParam->GetScreenInfo();
-            CalculateMirrorAdaptiveCoefficient(
-                static_cast<float>(screenInfo_.width), static_cast<float>(screenInfo_.height),
-                static_cast<float>(mirroredScreenInfo.width), static_cast<float>(mirroredScreenInfo.height)
-            );
+            CalculateMirrorAdaptiveCoefficient(static_cast<float>(screenInfo_.width),
+                static_cast<float>(screenInfo_.height), static_cast<float>(mirroredScreenInfo.width),
+                static_cast<float>(mirroredScreenInfo.height));
         }
     }
 
@@ -214,8 +213,8 @@ void RSProcessor::CalculateScreenTransformMatrix(const RSDisplayRenderNode& node
     }
 }
 
-void RSProcessor::CalculateMirrorAdaptiveCoefficient(float curWidth, float curHeight,
-    float mirroredWidth, float mirroredHeight)
+void RSProcessor::CalculateMirrorAdaptiveCoefficient(
+    float curWidth, float curHeight, float mirroredWidth, float mirroredHeight)
 {
     if (std::fabs(mirroredWidth) < 1e-6 || std::fabs(mirroredHeight) < 1e-6) {
         RS_LOGE("RSSoftwareProcessor::Init mirroredScreen width or height is zero");
@@ -229,8 +228,8 @@ void RSProcessor::MirrorScenePerf()
     needDisableMultiLayersPerf_ = true;
     static std::chrono::steady_clock::time_point lastRequestPerfTime = std::chrono::steady_clock::now();
     auto currentTime = std::chrono::steady_clock::now();
-    bool isTimeOut = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - lastRequestPerfTime).
-        count() > PERF_TIME_OUT;
+    bool isTimeOut = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - lastRequestPerfTime).count() >
+                     PERF_TIME_OUT;
     if (isTimeOut) {
         PerfRequest(PERF_LEVEL_3_REQUESTED_CODE, true);
         lastRequestPerfTime = currentTime;
@@ -260,8 +259,8 @@ void RSProcessor::MultiLayersPerf(size_t layerNum)
         curLayerLevel = 1;
     }
     auto currentTime = std::chrono::steady_clock::now();
-    bool isTimeOut = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - lastRequestPerfTime).
-        count() > PERF_TIME_OUT;
+    bool isTimeOut = std::chrono::duration_cast<std::chrono::milliseconds>(currentTime - lastRequestPerfTime).count() >
+                     PERF_TIME_OUT;
     if (curLayerLevel != lastLayerLevel || isTimeOut) {
         if (!isTimeOut) {
             RequestPerf(lastLayerLevel, false);
@@ -314,8 +313,7 @@ void RSProcessor::CalculateMirrorAdaptiveMatrix()
     offsetX +=
         (screenInfo_.GetRotatedWidth() - mirroredScreenInfo_.GetRotatedWidth() * mirrorAdaptiveCoefficient_) / 2.0f;
     offsetY +=
-        (screenInfo_.GetRotatedHeight() - mirroredScreenInfo_.GetRotatedHeight() * mirrorAdaptiveCoefficient_) /
-        2.0f;
+        (screenInfo_.GetRotatedHeight() - mirroredScreenInfo_.GetRotatedHeight() * mirrorAdaptiveCoefficient_) / 2.0f;
 
     mirrorAdaptiveMatrix_.PreRotate(rotation);
     mirrorAdaptiveMatrix_.PreTranslate(offsetX, offsetY);

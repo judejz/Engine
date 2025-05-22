@@ -27,15 +27,15 @@ RSProxyRenderNode::RSProxyRenderNode(
     : RSRenderNode(id, context), target_(target), targetId_(targetId)
 {
 #ifndef ROSEN_KEELS
-    MemoryInfo info = {sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE};
+    MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
     MemoryTrack::Instance().AddNodeRecord(id, info);
 #endif
 }
 
 RSProxyRenderNode::~RSProxyRenderNode()
 {
-    ROSEN_LOGD("RSProxyRenderNode::~RSProxyRenderNode, proxy id:%{public}" PRIu64 " target:%{public}" PRIu64,
-        GetId(), targetId_);
+    ROSEN_LOGD("RSProxyRenderNode::~RSProxyRenderNode, proxy id:%{public}" PRIu64 " target:%{public}" PRIu64, GetId(),
+        targetId_);
 #ifndef ROSEN_KEELS
     MemoryTrack::Instance().RemoveNodeRecord(GetId());
 #endif

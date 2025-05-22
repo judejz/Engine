@@ -31,8 +31,8 @@ AudioStreamTracker::AudioStreamTracker(AudioMode mode, int32_t clientUid)
 
 AudioStreamTracker::~AudioStreamTracker() {}
 
-void AudioStreamTracker::RegisterTracker(const AudioRegisterTrackerInfo &registerTrackerInfo,
-    const std::shared_ptr<AudioClientTracker> &clientTrackerObj)
+void AudioStreamTracker::RegisterTracker(
+    const AudioRegisterTrackerInfo& registerTrackerInfo, const std::shared_ptr<AudioClientTracker>& clientTrackerObj)
 {
     AUDIO_DEBUG_LOG("Register tracker entered");
     AudioStreamChangeInfo streamChangeInfo;
@@ -60,13 +60,13 @@ void AudioStreamTracker::RegisterTracker(const AudioRegisterTrackerInfo &registe
 }
 
 void AudioStreamTracker::UpdateTracker(const int32_t sessionId, const State state, const int32_t clientPid,
-    const AudioRendererInfo &rendererInfo, const AudioCapturerInfo &capturerInfo)
+    const AudioRendererInfo& rendererInfo, const AudioCapturerInfo& capturerInfo)
 {
     AUDIO_DEBUG_LOG("Update tracker entered");
     AudioStreamChangeInfo streamChangeInfo;
 
-    if (state_ == INVALID || (state_ == state &&
-        isOffloadAllowed == rendererInfo.isOffloadAllowed && pipeType == rendererInfo.pipeType)) {
+    if (state_ == INVALID ||
+        (state_ == state && isOffloadAllowed == rendererInfo.isOffloadAllowed && pipeType == rendererInfo.pipeType)) {
         AUDIO_DEBUG_LOG("Update tracker is called in wrong state/same state");
         return;
     }
@@ -92,7 +92,7 @@ void AudioStreamTracker::UpdateTracker(const int32_t sessionId, const State stat
 }
 
 void AudioStreamTracker::FetchOutputDeviceForTrack(const int32_t sessionId, const State state, const int32_t clientPid,
-    const AudioRendererInfo &rendererInfo, const AudioStreamDeviceChangeReasonExt reason)
+    const AudioRendererInfo& rendererInfo, const AudioStreamDeviceChangeReasonExt reason)
 {
     AUDIO_DEBUG_LOG("entered");
     if (eMode_ == AUDIO_MODE_PLAYBACK) {
@@ -106,8 +106,8 @@ void AudioStreamTracker::FetchOutputDeviceForTrack(const int32_t sessionId, cons
     }
 }
 
-void AudioStreamTracker::FetchInputDeviceForTrack(const int32_t sessionId, const State state, const int32_t clientPid,
-    const AudioCapturerInfo &capturerInfo)
+void AudioStreamTracker::FetchInputDeviceForTrack(
+    const int32_t sessionId, const State state, const int32_t clientPid, const AudioCapturerInfo& capturerInfo)
 {
     AUDIO_DEBUG_LOG("entered");
     if (eMode_ == AUDIO_MODE_RECORD) {

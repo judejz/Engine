@@ -37,16 +37,7 @@ enum class Action : int32_t {
     ACTION_UP = 8,
 };
 
-enum class Button : int32_t {
-    LEFT = 0,
-    MIDDLE = 1,
-    RIGHT = 2,
-    SIDE = 3,
-    EXTRA = 4,
-    FORWARD = 5,
-    BACK = 6,
-    TASK = 7
-};
+enum class Button : int32_t { LEFT = 0, MIDDLE = 1, RIGHT = 2, SIDE = 3, EXTRA = 4, FORWARD = 5, BACK = 6, TASK = 7 };
 
 enum class Axis : int32_t {
     SCROLL_VERTICAL = 0,
@@ -54,12 +45,7 @@ enum class Axis : int32_t {
     PINCH = 2,
 };
 
-enum class ToolType : int32_t {
-    UNKNOWN = 0,
-    MOUSE = 1,
-    JOYSTICK = 2,
-    TOUCHPAD = 3
-};
+enum class ToolType : int32_t { UNKNOWN = 0, MOUSE = 1, JOYSTICK = 2, TOUCHPAD = 3 };
 } // namespace
 
 napi_value JsMouseEvent::GetNapiInt32(napi_env env, int32_t code)
@@ -76,7 +62,7 @@ napi_value JsMouseEvent::EnumClassConstructor(napi_env env, napi_callback_info i
     size_t argc = 0;
     napi_value args[1] = { 0 };
     napi_value ret = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
     return ret;
 }
@@ -96,7 +82,8 @@ napi_value JsMouseEvent::HandleActionPropertyArr(napi_env env, napi_value export
     };
     napi_value action = nullptr;
     CHKRP(napi_define_class(env, "Action", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(actionArr) / sizeof(*actionArr), actionArr, &action), DEFINE_CLASS);
+              sizeof(actionArr) / sizeof(*actionArr), actionArr, &action),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "Action", action), SET_NAMED_PROPERTY);
     return action;
 }
@@ -112,7 +99,8 @@ napi_value JsMouseEvent::Export(napi_env env, napi_value exports)
     };
     napi_value toolType = nullptr;
     CHKRP(napi_define_class(env, "ToolType", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(toolTypeArr) / sizeof(*toolTypeArr), toolTypeArr, &toolType), DEFINE_CLASS);
+              sizeof(toolTypeArr) / sizeof(*toolTypeArr), toolTypeArr, &toolType),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "ToolType", toolType), SET_NAMED_PROPERTY);
 
     HandleActionPropertyArr(env, exports);
@@ -129,18 +117,20 @@ napi_value JsMouseEvent::Export(napi_env env, napi_value exports)
     };
     napi_value button = nullptr;
     CHKRP(napi_define_class(env, "Button", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(buttonArr) / sizeof(*buttonArr), buttonArr, &button), DEFINE_CLASS);
+              sizeof(buttonArr) / sizeof(*buttonArr), buttonArr, &button),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "Button", button), SET_NAMED_PROPERTY);
 
     napi_property_descriptor axisArr[] = {
         DECLARE_NAPI_STATIC_PROPERTY("SCROLL_VERTICAL", GetNapiInt32(env, static_cast<int32_t>(Axis::SCROLL_VERTICAL))),
-        DECLARE_NAPI_STATIC_PROPERTY("SCROLL_HORIZONTAL",
-            GetNapiInt32(env, static_cast<int32_t>(Axis::SCROLL_HORIZONTAL))),
+        DECLARE_NAPI_STATIC_PROPERTY(
+            "SCROLL_HORIZONTAL", GetNapiInt32(env, static_cast<int32_t>(Axis::SCROLL_HORIZONTAL))),
         DECLARE_NAPI_STATIC_PROPERTY("PINCH", GetNapiInt32(env, static_cast<int32_t>(Axis::PINCH))),
     };
     napi_value axis = nullptr;
     CHKRP(napi_define_class(env, "Axis", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(axisArr) / sizeof(*axisArr), axisArr, &axis), DEFINE_CLASS);
+              sizeof(axisArr) / sizeof(*axisArr), axisArr, &axis),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "Axis", axis), SET_NAMED_PROPERTY);
     return exports;
 }

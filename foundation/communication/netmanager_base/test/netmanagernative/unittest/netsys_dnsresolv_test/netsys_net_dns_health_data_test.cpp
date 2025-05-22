@@ -25,18 +25,18 @@ namespace {
 using namespace testing::ext;
 using ::testing::_;
 using ::testing::Return;
-}  // namespace
+} // namespace
 
 class ParcelMock : public Parcel {
 public:
     ParcelMock() {}
     virtual ~ParcelMock() {}
     MOCK_METHOD1(WriteUint32, bool(uint32_t));
-    MOCK_METHOD1(WriteString, bool(const std::string &));
+    MOCK_METHOD1(WriteString, bool(const std::string&));
     MOCK_METHOD1(WriteUint16, bool(uint16_t));
     MOCK_METHOD1(WriteBool, bool(bool));
     MOCK_METHOD1(ReadUint32, bool(uint32_t));
-    MOCK_METHOD1(ReadString, bool(const std::string &));
+    MOCK_METHOD1(ReadString, bool(const std::string&));
     MOCK_METHOD1(ReadUint16, bool(uint16_t));
     MOCK_METHOD1(ReadBool, bool(bool));
 };
@@ -156,5 +156,5 @@ HWTEST_F(NetDnsHealthReportTest, Unmarshalling_ShouldReturnFalse_WhenAllReadBool
     EXPECT_CALL(parcel, ReadBool(_)).WillOnce(Return(false));
     EXPECT_EQ(report.Unmarshalling(parcel, report), false);
 }
-}  // namespace NetsysNative
-}  // namespace OHOS
+} // namespace NetsysNative
+} // namespace OHOS

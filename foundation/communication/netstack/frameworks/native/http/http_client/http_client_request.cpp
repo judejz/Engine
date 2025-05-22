@@ -31,38 +31,34 @@ static constexpr const uint32_t HTTP_DEFAULT_PRIORITY = 500;
 static constexpr const uint32_t HTTP_MAX_PRIORITY = 1000;
 
 HttpClientRequest::HttpClientRequest()
-    : method_(HttpConstant::HTTP_METHOD_GET),
-      timeout_(HttpConstant::DEFAULT_READ_TIMEOUT),
-      connectTimeout_(HttpConstant::DEFAULT_CONNECT_TIMEOUT),
-      protocol_(HttpProtocol::HTTP_NONE),
-      proxyType_(HttpProxyType::NOT_USE),
-      priority_(HTTP_DEFAULT_PRIORITY)
-{
-}
+    : method_(HttpConstant::HTTP_METHOD_GET), timeout_(HttpConstant::DEFAULT_READ_TIMEOUT),
+      connectTimeout_(HttpConstant::DEFAULT_CONNECT_TIMEOUT), protocol_(HttpProtocol::HTTP_NONE),
+      proxyType_(HttpProxyType::NOT_USE), priority_(HTTP_DEFAULT_PRIORITY)
+{}
 
-void HttpClientRequest::SetURL(const std::string &url)
+void HttpClientRequest::SetURL(const std::string& url)
 {
     url_ = url;
 }
 
-void HttpClientRequest::SetHeader(const std::string &key, const std::string &val)
+void HttpClientRequest::SetHeader(const std::string& key, const std::string& val)
 {
     headers_[CommonUtils::ToLower(key)] = val;
 }
 
-bool HttpClientRequest::MethodForGet(const std::string &method)
+bool HttpClientRequest::MethodForGet(const std::string& method)
 {
     return (method == HttpConstant::HTTP_METHOD_HEAD || method == HttpConstant::HTTP_METHOD_OPTIONS ||
             method == HttpConstant::HTTP_METHOD_DELETE || method == HttpConstant::HTTP_METHOD_TRACE ||
             method == HttpConstant::HTTP_METHOD_GET || method == HttpConstant::HTTP_METHOD_CONNECT);
 }
 
-bool HttpClientRequest::MethodForPost(const std::string &method)
+bool HttpClientRequest::MethodForPost(const std::string& method)
 {
     return (method == HttpConstant::HTTP_METHOD_POST || method == HttpConstant::HTTP_METHOD_PUT);
 }
 
-void HttpClientRequest::SetMethod(const std::string &method)
+void HttpClientRequest::SetMethod(const std::string& method)
 {
     if (!MethodForGet(method) && !MethodForPost(method) && !method.empty()) {
         NETSTACK_LOGE("HttpClientRequest::SetMethod method %{public}s not supported", method.c_str());
@@ -72,9 +68,9 @@ void HttpClientRequest::SetMethod(const std::string &method)
     method_ = method;
 }
 
-void HttpClientRequest::SetBody(const void *data, size_t length)
+void HttpClientRequest::SetBody(const void* data, size_t length)
 {
-    body_.append(static_cast<const char *>(data), length);
+    body_.append(static_cast<const char*>(data), length);
 }
 
 void HttpClientRequest::SetTimeout(unsigned int timeout)
@@ -97,7 +93,7 @@ void HttpClientRequest::SetHttpProxyType(HttpProxyType type)
     proxyType_ = type;
 }
 
-void HttpClientRequest::SetCaPath(const std::string &path)
+void HttpClientRequest::SetCaPath(const std::string& path)
 {
     if (path.empty()) {
         NETSTACK_LOGE("HttpClientRequest::SetCaPath path is empty");
@@ -115,22 +111,22 @@ void HttpClientRequest::SetPriority(unsigned int priority)
     priority_ = priority;
 }
 
-const std::string &HttpClientRequest::GetURL() const
+const std::string& HttpClientRequest::GetURL() const
 {
     return url_;
 }
 
-const std::string &HttpClientRequest::GetMethod() const
+const std::string& HttpClientRequest::GetMethod() const
 {
     return method_;
 }
 
-const std::string &HttpClientRequest::GetBody() const
+const std::string& HttpClientRequest::GetBody() const
 {
     return body_;
 }
 
-const std::map<std::string, std::string> &HttpClientRequest::GetHeaders() const
+const std::map<std::string, std::string>& HttpClientRequest::GetHeaders() const
 {
     return headers_;
 }
@@ -155,7 +151,7 @@ HttpProxyType HttpClientRequest::GetHttpProxyType()
     return proxyType_;
 }
 
-const std::string &HttpClientRequest::GetCaPath()
+const std::string& HttpClientRequest::GetCaPath()
 {
     return caPath_;
 }
@@ -165,22 +161,22 @@ uint32_t HttpClientRequest::GetPriority() const
     return priority_;
 }
 
-void HttpClientRequest::SetHttpProxy(const HttpProxy &proxy)
+void HttpClientRequest::SetHttpProxy(const HttpProxy& proxy)
 {
     proxy_ = proxy;
 }
 
-const HttpProxy &HttpClientRequest::GetHttpProxy() const
+const HttpProxy& HttpClientRequest::GetHttpProxy() const
 {
     return proxy_;
 }
 
-void HttpClientRequest::SetRequestTime(const std::string &time)
+void HttpClientRequest::SetRequestTime(const std::string& time)
 {
     requestTime_ = time;
 }
 
-const std::string &HttpClientRequest::GetRequestTime() const
+const std::string& HttpClientRequest::GetRequestTime() const
 {
     return requestTime_;
 }

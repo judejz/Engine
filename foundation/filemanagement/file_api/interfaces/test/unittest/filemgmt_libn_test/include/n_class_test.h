@@ -27,6 +27,6 @@ public:
     void SetUp();
     void TearDown();
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif

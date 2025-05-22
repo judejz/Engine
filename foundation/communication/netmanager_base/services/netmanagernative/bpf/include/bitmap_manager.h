@@ -41,7 +41,7 @@ public:
 
     explicit Bitmap(uint32_t n);
 
-    Bitmap(const Bitmap &other);
+    Bitmap(const Bitmap& other);
 
     ~Bitmap() = default;
 
@@ -66,25 +66,25 @@ public:
      *
      * @return address
      */
-    uint32_t *Get();
+    uint32_t* Get();
 
     /**
      * and by bit
      *
      * @param other rule bitmap
      */
-    void And(const Bitmap &other);
+    void And(const Bitmap& other);
 
     /**
      * or by bit
      *
      * @param other rule bitmap
      */
-    void Or(const Bitmap &other);
+    void Or(const Bitmap& other);
 
-    bool operator == (const Bitmap &other) const;
+    bool operator==(const Bitmap& other) const;
 
-    Bitmap &operator = (const Bitmap &other);
+    Bitmap& operator=(const Bitmap& other);
 
 private:
     /**
@@ -99,7 +99,8 @@ private:
     bitmap_t bitmap_;
 };
 
-template <class T> class BpfUnorderedMap {
+template<class T>
+class BpfUnorderedMap {
 public:
     /**
      * if key is not exist in map insert value, or get value or with input value
@@ -107,7 +108,7 @@ public:
      * @param key input key
      * @param val rule bitmap
      */
-    void OrInsert(const T &key, const Bitmap &val)
+    void OrInsert(const T& key, const Bitmap& val)
     {
         auto it = map_.find(key);
         if (it == map_.end()) {
@@ -122,7 +123,7 @@ public:
      *
      * @param other rule bitmap
      */
-    void OrForEach(const Bitmap &other)
+    void OrForEach(const Bitmap& other)
     {
         auto it = map_.begin();
         for (; it != map_.end(); ++it) {
@@ -130,7 +131,7 @@ public:
         }
     }
 
-    int32_t Delete(const T &key)
+    int32_t Delete(const T& key)
     {
         return map_.erase(key);
     }
@@ -140,7 +141,7 @@ public:
         map_.clear();
     }
 
-    std::unordered_map<T, Bitmap> &Get()
+    std::unordered_map<T, Bitmap>& Get()
     {
         return map_;
     }
@@ -155,7 +156,7 @@ private:
 };
 
 struct BitmapHash {
-    uint64_t operator () (const Bitmap &bitmap) const
+    uint64_t operator()(const Bitmap& bitmap) const
     {
         return bitmap.SpecialHash();
     }
@@ -192,7 +193,7 @@ public:
      * @param list output vector
      * @return success:return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    static int32_t GetIp4AndMask(const in_addr &startAddr, const in_addr &endAddr, std::vector<Ip4Data> &list);
+    static int32_t GetIp4AndMask(const in_addr& startAddr, const in_addr& endAddr, std::vector<Ip4Data>& list);
 
     /**
      * convert ip4 string to uint32_t of network byte order
@@ -201,7 +202,7 @@ public:
      * @param ipInt ip4
      * @return success:NETFIREWALL_SUCCESS, fail:NETFIREWALL_IP_STR_ERR
      */
-    static int32_t GetIpUint32(const std::string &address, uint32_t &ipInt);
+    static int32_t GetIpUint32(const std::string& address, uint32_t& ipInt);
 
     static std::string Ip4ToStr(uint32_t ip);
 
@@ -213,7 +214,7 @@ public:
      * @param ip4Vec out put vector
      */
 
-    static void AddIp(uint32_t ip, uint32_t mask, std::vector<Ip4Data> &ip4Vec);
+    static void AddIp(uint32_t ip, uint32_t mask, std::vector<Ip4Data>& ip4Vec);
 
     /**
      * get biggest mask from startIp and endIp
@@ -252,7 +253,7 @@ public:
      * @param mask ip4 mask
      * @param ip input and output
      */
-    static void ChangeStart(uint32_t mask, uint32_t &ip);
+    static void ChangeStart(uint32_t mask, uint32_t& ip);
 
     /**
      * convert ip6segment to ip6 and mask list
@@ -262,9 +263,9 @@ public:
      * @param list output vector
      * @return if successed:return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    static int32_t GetIp6AndMask(const in6_addr &addr6Start, const in6_addr &addr6End, std::vector<Ip6Data> &list);
+    static int32_t GetIp6AndMask(const in6_addr& addr6Start, const in6_addr& addr6End, std::vector<Ip6Data>& list);
 
-    static std::string Addr6ToStr(const in6_addr &v6Addr);
+    static std::string Addr6ToStr(const in6_addr& v6Addr);
 
     /**
      * convert ip6 string to in6_addr of Network byte order
@@ -273,7 +274,7 @@ public:
      * @param addr output ip6
      * @return success:NETFIREWALL_SUCCESS, fail:NETFIREWALL_IP_STR_ERR
      */
-    static int32_t GetInAddr6(const std::string &ipStr, in6_addr &addr);
+    static int32_t GetInAddr6(const std::string& ipStr, in6_addr& addr);
 
     /**
      * get biggest prefixlen from start ip and end ip
@@ -282,7 +283,7 @@ public:
      * @param end end ip
      * @return ip6 prefixlen
      */
-    static uint32_t GetIp6Prefixlen(const in6_addr &start, const in6_addr &end);
+    static uint32_t GetIp6Prefixlen(const in6_addr& start, const in6_addr& end);
 
     /**
      * save ip6 and prefixlen to vector
@@ -291,7 +292,7 @@ public:
      * @param prefixlen ip6 prefixlen
      * @param list output vector
      */
-    static void AddIp6(const in6_addr &addr, uint32_t prefixlen, std::vector<Ip6Data> &list);
+    static void AddIp6(const in6_addr& addr, uint32_t prefixlen, std::vector<Ip6Data>& list);
 
     /**
      * get broadcast ip6 from ip6 and start bit of ip6, set ip to next ip of broadcast
@@ -299,7 +300,7 @@ public:
      * @param startBit start bit of ip6
      * @param start input and output
      */
-    static void ChangeIp6Start(uint32_t startBit, in6_addr &start);
+    static void ChangeIp6Start(uint32_t startBit, in6_addr& start);
 
     /**
      * find value of bit from ip6 from right to left
@@ -310,7 +311,7 @@ public:
      * @param value find value 0 or 1
      * @return if founded return index of bit of addr, otherwise return IPV6_BIT_COUNT
      */
-    static int32_t RfindIp6(const in6_addr &addr, uint32_t startBit, uint32_t endBit, uint8_t value);
+    static int32_t RfindIp6(const in6_addr& addr, uint32_t startBit, uint32_t endBit, uint8_t value);
 
     /**
      * find value of bit from ip6 from right to left
@@ -320,7 +321,7 @@ public:
      * @param value find value 0 or 1
      * @return if founded return bit index of addr, otherwise return IPV6_BIT_COUNT
      */
-    static int32_t FindIp6(const in6_addr &addr, uint32_t startBit, uint8_t value);
+    static int32_t FindIp6(const in6_addr& addr, uint32_t startBit, uint8_t value);
 };
 
 struct Ip4RuleBitmap {
@@ -345,7 +346,7 @@ public:
      *
      * @param bitmap rule bitmap
      */
-    void OrForEach(const Bitmap &bitmap)
+    void OrForEach(const Bitmap& bitmap)
     {
         auto it = ruleBitmapVec_.begin();
         for (; it != ruleBitmapVec_.end(); ++it) {
@@ -360,7 +361,7 @@ public:
      * @param mask ip mask
      * @param bitmap rule bitmap
      */
-    void OrInsert(uint32_t addr, uint32_t mask, Bitmap &bitmap)
+    void OrInsert(uint32_t addr, uint32_t mask, Bitmap& bitmap)
     {
         std::vector<Ip4RuleBitmapVector::iterator> matches;
         uint32_t networkAddr = GetNetworkAddress(addr, mask);
@@ -376,7 +377,7 @@ public:
             ruleBitmap.bitmap = bitmap;
             ruleBitmapVec_.emplace_back(std::move(ruleBitmap));
         } else {
-            for (const auto &it : matches) {
+            for (const auto& it : matches) {
                 it->bitmap.Or(bitmap);
             }
         }
@@ -387,7 +388,7 @@ public:
         ruleBitmapVec_.clear();
     }
 
-    std::vector<Ip4RuleBitmap> &Get()
+    std::vector<Ip4RuleBitmap>& Get()
     {
         return ruleBitmapVec_;
     }
@@ -416,7 +417,7 @@ public:
      *
      * @param bitmap rule bitmap
      */
-    void OrForEach(const Bitmap &bitmap)
+    void OrForEach(const Bitmap& bitmap)
     {
         auto it = ruleBitmapVec_.begin();
         for (; it != ruleBitmapVec_.end(); ++it) {
@@ -431,7 +432,7 @@ public:
      * @param prefixlen ip6 prefixlen
      * @param bitmap rule bitmap
      */
-    void OrInsert(const in6_addr &addr, uint32_t prefixlen, Bitmap &bitmap)
+    void OrInsert(const in6_addr& addr, uint32_t prefixlen, Bitmap& bitmap)
     {
         std::vector<Ip6RuleBitmapVector::iterator> matches;
         in6_addr networkAddr = {};
@@ -451,7 +452,7 @@ public:
             ruleBitmap.bitmap = bitmap;
             ruleBitmapVec_.emplace_back(std::move(ruleBitmap));
         } else {
-            for (const auto &it : matches) {
+            for (const auto& it : matches) {
                 it->bitmap.Or(bitmap);
             }
         }
@@ -462,13 +463,13 @@ public:
         ruleBitmapVec_.clear();
     }
 
-    std::vector<Ip6RuleBitmap> &Get()
+    std::vector<Ip6RuleBitmap>& Get()
     {
         return ruleBitmapVec_;
     }
 
 private:
-    void GetNetworkAddress(in6_addr addr, int prefixLen, in6_addr &out)
+    void GetNetworkAddress(in6_addr addr, int prefixLen, in6_addr& out)
     {
         int quotient = prefixLen / 8;
         int remainder = prefixLen % 8;
@@ -501,7 +502,7 @@ public:
      * @param end end of segment
      * @param bitmap rule itmap
      */
-    void AddMap(uint16_t start, uint16_t end, const Bitmap &bitmap)
+    void AddMap(uint16_t start, uint16_t end, const Bitmap& bitmap)
     {
         std::vector<uint32_t> indexs;
         SearchIntersection(start, end, indexs);
@@ -515,7 +516,7 @@ public:
         AddSegBitmapMap(list);
     }
 
-    std::vector<SegmentBitmap> &GetMap()
+    std::vector<SegmentBitmap>& GetMap()
     {
         return mapList_;
     }
@@ -528,7 +529,7 @@ private:
      * @param end end of segment
      * @param indexs has intersection index value in exist map
      */
-    void SearchIntersection(uint16_t start, uint16_t end, std::vector<uint32_t> &indexs)
+    void SearchIntersection(uint16_t start, uint16_t end, std::vector<uint32_t>& indexs)
     {
         for (size_t i = 0; i < mapList_.size(); ++i) {
             if (((start >= mapList_[i].start) && (start <= mapList_[i].end)) ||
@@ -538,7 +539,7 @@ private:
         }
     }
 
-    void DeleteSegBitmap(std::vector<uint32_t> &indexs)
+    void DeleteSegBitmap(std::vector<uint32_t>& indexs)
     {
         if (indexs.empty()) {
             return;
@@ -556,7 +557,7 @@ private:
      * @param end end of segment
      * @param bitmap rule bitmap
      */
-    void Insert(uint16_t start, uint16_t end, const Bitmap &bitmap)
+    void Insert(uint16_t start, uint16_t end, const Bitmap& bitmap)
     {
         SegmentBitmap segBitmap;
         segBitmap.start = start;
@@ -580,7 +581,7 @@ private:
      * @param bitmap rule bitmap
      * @param mapList map list
      */
-    void AddSegBitmap(uint16_t start, uint16_t end, const Bitmap &bitmap, std::vector<SegmentBitmap> &mapList)
+    void AddSegBitmap(uint16_t start, uint16_t end, const Bitmap& bitmap, std::vector<SegmentBitmap>& mapList)
     {
         if (start > end) {
             return;
@@ -592,7 +593,7 @@ private:
         mapList.emplace_back(tmpSegBitmap);
     }
 
-    void AddSegBitmapMap(const std::vector<SegmentBitmap> &mapList)
+    void AddSegBitmapMap(const std::vector<SegmentBitmap>& mapList)
     {
         auto it = mapList.begin();
         for (; it != mapList.end(); ++it) {
@@ -609,12 +610,12 @@ private:
      * @param indexs intersection indexs
      * @param list segment and rule bitmap map list
      */
-    void GetMapList(uint16_t start, uint16_t end, const Bitmap &bitmap, std::vector<uint32_t> &indexs,
-        std::vector<SegmentBitmap> &list)
+    void GetMapList(uint16_t start, uint16_t end, const Bitmap& bitmap, std::vector<uint32_t>& indexs,
+        std::vector<SegmentBitmap>& list)
     {
         uint32_t tmpStart = start;
         for (auto index : indexs) {
-            SegmentBitmap &segBitmap = mapList_[index];
+            SegmentBitmap& segBitmap = mapList_[index];
             if (tmpStart < segBitmap.start) {
                 AddSegBitmap(tmpStart, segBitmap.start - 1, bitmap, list);
                 Bitmap bmap(bitmap);
@@ -681,54 +682,54 @@ public:
      * @param ruleList fire wall list
      * @return success: return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    int32_t BuildBitmapMap(const std::vector<sptr<NetFirewallIpRule>> &ruleList);
+    int32_t BuildBitmapMap(const std::vector<sptr<NetFirewallIpRule>>& ruleList);
 
-    Ip4RuleBitmapVector &GetSrcIp4Map()
+    Ip4RuleBitmapVector& GetSrcIp4Map()
     {
         return srcIp4Map_.Get();
     }
 
-    Ip6RuleBitmapVector &GetSrcIp6Map()
+    Ip6RuleBitmapVector& GetSrcIp6Map()
     {
         return srcIp6Map_.Get();
     }
 
-    Ip4RuleBitmapVector &GetDstIp4Map()
+    Ip4RuleBitmapVector& GetDstIp4Map()
     {
         return dstIp4Map_.Get();
     }
 
-    Ip6RuleBitmapVector &GetDstIp6Map()
+    Ip6RuleBitmapVector& GetDstIp6Map()
     {
         return dstIp6Map_.Get();
     }
 
-    BpfPortMap &GetSrcPortMap()
+    BpfPortMap& GetSrcPortMap()
     {
         return srcPortMap_;
     }
 
-    BpfPortMap &GetDstPortMap()
+    BpfPortMap& GetDstPortMap()
     {
         return dstPortMap_;
     }
 
-    BpfProtoMap &GetProtoMap()
+    BpfProtoMap& GetProtoMap()
     {
         return protoMap_;
     }
 
-    BpfAppUidMap &GetAppIdMap()
+    BpfAppUidMap& GetAppIdMap()
     {
         return appUidMap_;
     }
 
-    BpfUidMap &GetUidMap()
+    BpfUidMap& GetUidMap()
     {
         return uidMap_;
     }
 
-    BpfActionMap &GetActionMap()
+    BpfActionMap& GetActionMap()
     {
         return actionMap_;
     }
@@ -746,7 +747,7 @@ private:
      * @param ruleList fire wall list
      * @return success: return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    int32_t BuildMarkBitmap(const std::vector<sptr<NetFirewallIpRule>> &ruleList);
+    int32_t BuildMarkBitmap(const std::vector<sptr<NetFirewallIpRule>>& ruleList);
 
     /**
      * build firewall rule bitmap map, with element not seted
@@ -754,7 +755,7 @@ private:
      * @param ruleList fire wall list
      * @return success: return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    void BuildNoMarkBitmap(const std::vector<sptr<NetFirewallIpRule>> &ruleList);
+    void BuildNoMarkBitmap(const std::vector<sptr<NetFirewallIpRule>>& ruleList);
 
     /**
      * insert ip and rule bitmap map
@@ -764,7 +765,7 @@ private:
      * @param bitmap rule bitmap
      * @return success: return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    int32_t InsertIpBitmap(const std::vector<NetFirewallIpParam> &ipInfo, bool isSrc, Bitmap &bitmap);
+    int32_t InsertIpBitmap(const std::vector<NetFirewallIpParam>& ipInfo, bool isSrc, Bitmap& bitmap);
 
     /**
      * convect port segement map to single port map
@@ -773,7 +774,7 @@ private:
      * @param portMap output single port and rule bitmap map
      * @return success: return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    void OrInsertPortBitmap(SegmentBitmapMap &portSegMap, BpfUnorderedMap<PortKey> &portMap);
+    void OrInsertPortBitmap(SegmentBitmapMap& portSegMap, BpfUnorderedMap<PortKey>& portMap);
 
     /**
      * judge protocols if need port map
@@ -791,7 +792,7 @@ private:
      * @param ip6Map ip6 and rule bitmap map
      * @return success: return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    int32_t InsertIp6SegBitmap(const NetFirewallIpParam &item, Bitmap &bitmap, Ip6RuleMap *ip6Map);
+    int32_t InsertIp6SegBitmap(const NetFirewallIpParam& item, Bitmap& bitmap, Ip6RuleMap* ip6Map);
 
     /**
      * insert ip4 segment and bitmap map
@@ -801,7 +802,7 @@ private:
      * @param ip4Map ip4 and rule bitmap map
      * @return success: return NETFIREWALL_SUCCESS, otherwise return error code
      */
-    int32_t InsertIp4SegBitmap(const NetFirewallIpParam &item, Bitmap &bitmap, Ip4RuleMap *ip4Map);
+    int32_t InsertIp4SegBitmap(const NetFirewallIpParam& item, Bitmap& bitmap, Ip4RuleMap* ip4Map);
 
     /**
      * save port segment and bitmap map to map list
@@ -810,7 +811,7 @@ private:
      * @param bitmap rule bitmap
      * @param portMap port segment and bitmap map list
      */
-    void AddPortBitmap(const std::vector<NetFirewallPortParam> &port, Bitmap &bitmap, SegmentBitmapMap &portMap);
+    void AddPortBitmap(const std::vector<NetFirewallPortParam>& port, Bitmap& bitmap, SegmentBitmapMap& portMap);
 
 private:
     Ip4RuleMap srcIp4Map_;

@@ -24,18 +24,18 @@ public:
     DISALLOW_COPY_AND_MOVE(WebSocketAsyncWork);
 
     /* executor */
-    static void ExecConnect(napi_env env, void *data);
+    static void ExecConnect(napi_env env, void* data);
 
-    static void ExecSend(napi_env env, void *data);
+    static void ExecSend(napi_env env, void* data);
 
-    static void ExecClose(napi_env env, void *data);
+    static void ExecClose(napi_env env, void* data);
 
     /* callback */
-    static void ConnectCallback(napi_env env, napi_status status, void *data);
+    static void ConnectCallback(napi_env env, napi_status status, void* data);
 
-    static void SendCallback(napi_env env, napi_status status, void *data);
+    static void SendCallback(napi_env env, napi_status status, void* data);
 
-    static void CloseCallback(napi_env env, napi_status status, void *data);
+    static void CloseCallback(napi_env env, napi_status status, void* data);
 };
 } // namespace OHOS::NetStack::Websocket
 #endif /* COMMUNICATIONNETSTACK_WEBSOCKET_ASYNC_WORK_H */

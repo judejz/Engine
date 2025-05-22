@@ -46,31 +46,16 @@ SafeMap<uint32_t, uint32_t> PulseAudioServiceAdapterImpl::sinkIndexSessionIDMap;
 SafeMap<uint32_t, uint32_t> PulseAudioServiceAdapterImpl::sourceIndexSessionIDMap;
 
 static const int32_t PA_SERVICE_IMPL_TIMEOUT = 5; // 5s
-static const unordered_map<std::string, AudioStreamType> STREAM_TYPE_STRING_ENUM_MAP = {
-    {"voice_call", STREAM_VOICE_CALL},
-    {"voice_call_assistant", STREAM_VOICE_CALL_ASSISTANT},
-    {"music", STREAM_MUSIC},
-    {"ring", STREAM_RING},
-    {"media", STREAM_MEDIA},
-    {"voice_assistant", STREAM_VOICE_ASSISTANT},
-    {"system", STREAM_SYSTEM},
-    {"alarm", STREAM_ALARM},
-    {"notification", STREAM_NOTIFICATION},
-    {"bluetooth_sco", STREAM_BLUETOOTH_SCO},
-    {"enforced_audible", STREAM_ENFORCED_AUDIBLE},
-    {"dtmf", STREAM_DTMF},
-    {"tts", STREAM_TTS},
-    {"accessibility", STREAM_ACCESSIBILITY},
-    {"recording", STREAM_RECORDING},
-    {"movie", STREAM_MOVIE},
-    {"game", STREAM_GAME},
-    {"speech", STREAM_SPEECH},
-    {"system_enforced", STREAM_SYSTEM_ENFORCED},
-    {"ultrasonic", STREAM_ULTRASONIC},
-    {"wakeup", STREAM_WAKEUP},
-    {"voice_message", STREAM_VOICE_MESSAGE},
-    {"navigation", STREAM_NAVIGATION}
-};
+static const unordered_map<std::string, AudioStreamType> STREAM_TYPE_STRING_ENUM_MAP = { { "voice_call",
+                                                                                             STREAM_VOICE_CALL },
+    { "voice_call_assistant", STREAM_VOICE_CALL_ASSISTANT }, { "music", STREAM_MUSIC }, { "ring", STREAM_RING },
+    { "media", STREAM_MEDIA }, { "voice_assistant", STREAM_VOICE_ASSISTANT }, { "system", STREAM_SYSTEM },
+    { "alarm", STREAM_ALARM }, { "notification", STREAM_NOTIFICATION }, { "bluetooth_sco", STREAM_BLUETOOTH_SCO },
+    { "enforced_audible", STREAM_ENFORCED_AUDIBLE }, { "dtmf", STREAM_DTMF }, { "tts", STREAM_TTS },
+    { "accessibility", STREAM_ACCESSIBILITY }, { "recording", STREAM_RECORDING }, { "movie", STREAM_MOVIE },
+    { "game", STREAM_GAME }, { "speech", STREAM_SPEECH }, { "system_enforced", STREAM_SYSTEM_ENFORCED },
+    { "ultrasonic", STREAM_ULTRASONIC }, { "wakeup", STREAM_WAKEUP }, { "voice_message", STREAM_VOICE_MESSAGE },
+    { "navigation", STREAM_NAVIGATION } };
 
 AudioServiceAdapter::~AudioServiceAdapter() = default;
 PulseAudioServiceAdapterImpl::~PulseAudioServiceAdapterImpl() = default;
@@ -81,7 +66,7 @@ unique_ptr<AudioServiceAdapter> AudioServiceAdapter::CreateAudioAdapter(unique_p
     return make_unique<PulseAudioServiceAdapterImpl>(cb);
 }
 
-PulseAudioServiceAdapterImpl::PulseAudioServiceAdapterImpl(unique_ptr<AudioServiceAdapterCallback> &cb)
+PulseAudioServiceAdapterImpl::PulseAudioServiceAdapterImpl(unique_ptr<AudioServiceAdapterCallback>& cb)
 {
     g_audioServiceAdapterCallback = move(cb);
 }
@@ -121,10 +106,9 @@ bool PulseAudioServiceAdapterImpl::Connect()
         AUDIO_DEBUG_LOG("pa context not ready... wait");
 
         // Wait for the context to be ready
-        AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::Connect", PA_SERVICE_IMPL_TIMEOUT,
-            [](void *) {
-                AUDIO_ERR_LOG("Connect timeout");
-            }, nullptr, XcollieFlag);
+        AudioXCollie audioXCollie(
+            "PulseAudioServiceAdapterImpl::Connect", PA_SERVICE_IMPL_TIMEOUT,
+            [](void*) { AUDIO_ERR_LOG("Connect timeout"); }, nullptr, XcollieFlag);
         pa_threaded_mainloop_wait(mMainLoop);
     }
 
@@ -143,7 +127,7 @@ bool PulseAudioServiceAdapterImpl::ConnectToPulseAudio()
     }
 
     swapStatus = 0;
-    pa_proplist *proplist = pa_proplist_new();
+    pa_proplist* proplist = pa_proplist_new();
     if (proplist == nullptr) {
         AUDIO_ERR_LOG("Connect to pulseAudio and new proplist return nullptr!");
         return false;
@@ -156,11 +140,10 @@ bool PulseAudioServiceAdapterImpl::ConnectToPulseAudio()
 
     CHECK_AND_RETURN_RET_LOG(mContext != nullptr, false, "creating pa context failed");
 
-    pa_context_set_state_callback(mContext,  PulseAudioServiceAdapterImpl::PaContextStateCb, this);
+    pa_context_set_state_callback(mContext, PulseAudioServiceAdapterImpl::PaContextStateCb, this);
     if (pa_context_connect(mContext, nullptr, PA_CONTEXT_NOFAIL, nullptr) < 0) {
         if (pa_context_errno(mContext) == PA_ERR_INVALID) {
-            AUDIO_ERR_LOG("pa context connect failed: %{public}s",
-                pa_strerror(pa_context_errno(mContext)));
+            AUDIO_ERR_LOG("pa context connect failed: %{public}s", pa_strerror(pa_context_errno(mContext)));
             goto Fail;
         }
     }
@@ -180,10 +163,9 @@ uint32_t PulseAudioServiceAdapterImpl::OpenAudioPort(string audioPortName, strin
 {
     AUDIO_INFO_LOG("OpenAudioPort enter.");
     int32_t XcollieFlag = (1 | 2); // flag 1 generate log file, flag 2 die when timeout, restart server
-    AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::OpenAudioPort", PA_SERVICE_IMPL_TIMEOUT,
-        [](void *) {
-            AUDIO_ERR_LOG("OpenAudioPort timeout");
-        }, nullptr, XcollieFlag);
+    AudioXCollie audioXCollie(
+        "PulseAudioServiceAdapterImpl::OpenAudioPort", PA_SERVICE_IMPL_TIMEOUT,
+        [](void*) { AUDIO_ERR_LOG("OpenAudioPort timeout"); }, nullptr, XcollieFlag);
     lock_guard<mutex> lock(lock_);
 
     unique_ptr<UserData> userData = make_unique<UserData>();
@@ -196,8 +178,8 @@ uint32_t PulseAudioServiceAdapterImpl::OpenAudioPort(string audioPortName, strin
         return ERROR;
     }
 
-    pa_operation *operation = pa_context_load_module(mContext, audioPortName.c_str(), moduleArgs.c_str(),
-        PaModuleLoadCb, reinterpret_cast<void*>(userData.get()));
+    pa_operation* operation = pa_context_load_module(
+        mContext, audioPortName.c_str(), moduleArgs.c_str(), PaModuleLoadCb, reinterpret_cast<void*>(userData.get()));
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_load_module returned nullptr");
         return PA_INVALID_INDEX;
@@ -209,8 +191,8 @@ uint32_t PulseAudioServiceAdapterImpl::OpenAudioPort(string audioPortName, strin
 
     pa_operation_unref(operation);
 
-    CHECK_AND_RETURN_RET_LOG(userData->idx != PA_INVALID_INDEX, PA_INVALID_INDEX,
-        "OpenAudioPort returned invalid index");
+    CHECK_AND_RETURN_RET_LOG(
+        userData->idx != PA_INVALID_INDEX, PA_INVALID_INDEX, "OpenAudioPort returned invalid index");
 
     return userData->idx;
 }
@@ -225,7 +207,7 @@ int32_t PulseAudioServiceAdapterImpl::CloseAudioPort(int32_t audioHandleIndex)
         return ERROR;
     }
 
-    pa_operation *operation = pa_context_unload_module(mContext, audioHandleIndex, nullptr, nullptr);
+    pa_operation* operation = pa_context_unload_module(mContext, audioHandleIndex, nullptr, nullptr);
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_unload_module returned nullptr!");
         return ERROR;
@@ -235,7 +217,7 @@ int32_t PulseAudioServiceAdapterImpl::CloseAudioPort(int32_t audioHandleIndex)
     return SUCCESS;
 }
 
-int32_t PulseAudioServiceAdapterImpl::SuspendAudioDevice(string &audioPortName, bool isSuspend)
+int32_t PulseAudioServiceAdapterImpl::SuspendAudioDevice(string& audioPortName, bool isSuspend)
 {
     AUDIO_INFO_LOG("[%{public}s] : [%{public}d]", audioPortName.c_str(), isSuspend);
     PaLockGuard palock(mMainLoop);
@@ -245,8 +227,8 @@ int32_t PulseAudioServiceAdapterImpl::SuspendAudioDevice(string &audioPortName, 
     }
 
     auto suspendFlag = isSuspend ? 1 : 0;
-    pa_operation *operation = pa_context_suspend_sink_by_name(mContext, audioPortName.c_str(), suspendFlag,
-        nullptr, nullptr);
+    pa_operation* operation =
+        pa_context_suspend_sink_by_name(mContext, audioPortName.c_str(), suspendFlag, nullptr, nullptr);
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_suspend_sink_by_name failed!");
         return ERR_OPERATION_FAILED;
@@ -257,7 +239,7 @@ int32_t PulseAudioServiceAdapterImpl::SuspendAudioDevice(string &audioPortName, 
     return SUCCESS;
 }
 
-bool PulseAudioServiceAdapterImpl::SetSinkMute(const std::string &sinkName, bool isMute, bool isSync)
+bool PulseAudioServiceAdapterImpl::SetSinkMute(const std::string& sinkName, bool isMute, bool isSync)
 {
     AUDIO_DEBUG_LOG("MuteAudioDevice: [%{public}s] : [%{public}d]", sinkName.c_str(), isMute);
 
@@ -270,13 +252,12 @@ bool PulseAudioServiceAdapterImpl::SetSinkMute(const std::string &sinkName, bool
 
     int muteFlag = isMute ? 1 : 0;
 
-    pa_operation *operation = nullptr;
+    pa_operation* operation = nullptr;
     if (isSync) {
         operation = pa_context_set_sink_mute_by_name(mContext, sinkName.c_str(), muteFlag,
-            PulseAudioServiceAdapterImpl::PaSinkMuteCb, reinterpret_cast<void *>(userData.get()));
+            PulseAudioServiceAdapterImpl::PaSinkMuteCb, reinterpret_cast<void*>(userData.get()));
     } else {
-        operation = pa_context_set_sink_mute_by_name(mContext, sinkName.c_str(), muteFlag,
-            nullptr, nullptr);
+        operation = pa_context_set_sink_mute_by_name(mContext, sinkName.c_str(), muteFlag, nullptr, nullptr);
     }
 
     if (operation == nullptr) {
@@ -286,10 +267,9 @@ bool PulseAudioServiceAdapterImpl::SetSinkMute(const std::string &sinkName, bool
 
     if (isSync) {
         while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
-            AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::SetSinkMute", PA_SERVICE_IMPL_TIMEOUT,
-                [](void *) {
-                    AUDIO_ERR_LOG("SetSinkMute timeout");
-                }, nullptr, XcollieFlag);
+            AudioXCollie audioXCollie(
+                "PulseAudioServiceAdapterImpl::SetSinkMute", PA_SERVICE_IMPL_TIMEOUT,
+                [](void*) { AUDIO_ERR_LOG("SetSinkMute timeout"); }, nullptr, XcollieFlag);
             pa_threaded_mainloop_wait(mMainLoop);
         }
     }
@@ -307,7 +287,7 @@ int32_t PulseAudioServiceAdapterImpl::SetDefaultSink(string name)
         return ERROR;
     }
 
-    pa_operation *operation = pa_context_set_default_sink(mContext, name.c_str(), nullptr, nullptr);
+    pa_operation* operation = pa_context_set_default_sink(mContext, name.c_str(), nullptr, nullptr);
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_set_default_sink failed!");
         return ERR_OPERATION_FAILED;
@@ -326,7 +306,7 @@ int32_t PulseAudioServiceAdapterImpl::SetDefaultSource(string name)
         return ERROR;
     }
 
-    pa_operation *operation = pa_context_set_default_source(mContext, name.c_str(), nullptr, nullptr);
+    pa_operation* operation = pa_context_set_default_source(mContext, name.c_str(), nullptr, nullptr);
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_set_default_source failed!");
         return ERR_OPERATION_FAILED;
@@ -337,10 +317,10 @@ int32_t PulseAudioServiceAdapterImpl::SetDefaultSource(string name)
     return SUCCESS;
 }
 
-void PulseAudioServiceAdapterImpl::PaGetSinksCb(pa_context *c, const pa_sink_info *i, int eol, void *userdata)
+void PulseAudioServiceAdapterImpl::PaGetSinksCb(pa_context* c, const pa_sink_info* i, int eol, void* userdata)
 {
-    UserData *userData = reinterpret_cast<UserData *>(userdata);
-    PulseAudioServiceAdapterImpl *thiz = userData->thiz;
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
+    PulseAudioServiceAdapterImpl* thiz = userData->thiz;
 
     if (eol < 0) {
         AUDIO_ERR_LOG("Failed to get sink information: %{public}s", pa_strerror(pa_context_errno(c)));
@@ -355,12 +335,11 @@ void PulseAudioServiceAdapterImpl::PaGetSinksCb(pa_context *c, const pa_sink_inf
 
     CHECK_AND_RETURN_LOG(i->proplist != nullptr, "Invalid Proplist for sink (%{public}d).", i->index);
 
-    const char *adapterCStr = pa_proplist_gets(i->proplist, PA_PROP_DEVICE_STRING);
+    const char* adapterCStr = pa_proplist_gets(i->proplist, PA_PROP_DEVICE_STRING);
     if (adapterCStr == nullptr) {
         adapterCStr = "";
     }
-    AUDIO_DEBUG_LOG("sink[%{public}d] device[%{public}s] name[%{public}s]", i->index, adapterCStr,
-        i->name);
+    AUDIO_DEBUG_LOG("sink[%{public}d] device[%{public}s] name[%{public}s]", i->index, adapterCStr, i->name);
     std::string sinkDeviceName(adapterCStr);
     std::string sinkName(i->name);
     SinkInfo sinkInfo = {};
@@ -374,10 +353,9 @@ std::vector<SinkInfo> PulseAudioServiceAdapterImpl::GetAllSinks()
 {
     AUDIO_INFO_LOG("GetAllSinks enter.");
     int32_t XcollieFlag = (1 | 2); // flag 1 generate log file, flag 2 die when timeout, restart server
-    AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::GetAllSinks", PA_SERVICE_IMPL_TIMEOUT,
-        [](void *) {
-            AUDIO_ERR_LOG("GetAllSinks timeout");
-        }, nullptr, XcollieFlag);
+    AudioXCollie audioXCollie(
+        "PulseAudioServiceAdapterImpl::GetAllSinks", PA_SERVICE_IMPL_TIMEOUT,
+        [](void*) { AUDIO_ERR_LOG("GetAllSinks timeout"); }, nullptr, XcollieFlag);
     lock_guard<mutex> lock(lock_);
     unique_ptr<UserData> userData = make_unique<UserData>();
     userData->thiz = this;
@@ -388,8 +366,8 @@ std::vector<SinkInfo> PulseAudioServiceAdapterImpl::GetAllSinks()
     PaLockGuard palock(mMainLoop);
     Trace trace("PulseAudioServiceAdapterImpl::GetAllSinks");
 
-    pa_operation *operation = pa_context_get_sink_info_list(mContext,
-        PulseAudioServiceAdapterImpl::PaGetSinksCb, reinterpret_cast<void*>(userData.get()));
+    pa_operation* operation = pa_context_get_sink_info_list(
+        mContext, PulseAudioServiceAdapterImpl::PaGetSinksCb, reinterpret_cast<void*>(userData.get()));
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_get_sink_info_list returned nullptr");
         return userData->sinkInfos;
@@ -429,8 +407,8 @@ int32_t PulseAudioServiceAdapterImpl::SetLocalDefaultSink(std::string name)
         uint32_t sink = sinkInput.deviceSinkId;
         // the sink inputs connected to remote device remain the same
         CHECK_AND_CONTINUE_LOG(std::find(remoteSinks.begin(), remoteSinks.end(), sink) == remoteSinks.end(),
-            "sink-input[%{public}d] connects with remote device[%{public}d]",
-            sinkInput.paStreamId, sinkInput.deviceSinkId);
+            "sink-input[%{public}d] connects with remote device[%{public}d]", sinkInput.paStreamId,
+            sinkInput.deviceSinkId);
         // move the remaining sink inputs to the default sink
         uint32_t invalidSinkId = PA_INVALID_INDEX;
         MoveSinkInputByIndexOrName(sinkInput.paStreamId, invalidSinkId, name);
@@ -439,12 +417,12 @@ int32_t PulseAudioServiceAdapterImpl::SetLocalDefaultSink(std::string name)
     return SUCCESS;
 }
 
-int32_t PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName(uint32_t sinkInputId, uint32_t sinkIndex,
-    std::string sinkName)
+int32_t PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName(
+    uint32_t sinkInputId, uint32_t sinkIndex, std::string sinkName)
 {
     lock_guard<mutex> lock(lock_);
     Trace trace("PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName:id:" + std::to_string(sinkInputId) +
-        +":index:" + std::to_string(sinkIndex) + ":name:" + sinkName);
+                +":index:" + std::to_string(sinkIndex) + ":name:" + sinkName);
 
     unique_ptr<UserData> userData = make_unique<UserData>();
     userData->thiz = this;
@@ -452,13 +430,13 @@ int32_t PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName(uint32_t sinkIn
 
     CHECK_AND_RETURN_RET_LOG(mContext != nullptr, ERROR, "mContext is nullptr");
     PaLockGuard palock(mMainLoop);
-    pa_operation *operation = nullptr;
+    pa_operation* operation = nullptr;
     if (sinkName.empty()) {
         operation = pa_context_move_sink_input_by_index(mContext, sinkInputId, sinkIndex,
-            PulseAudioServiceAdapterImpl::PaMoveSinkInputCb, reinterpret_cast<void *>(userData.get()));
+            PulseAudioServiceAdapterImpl::PaMoveSinkInputCb, reinterpret_cast<void*>(userData.get()));
     } else {
         operation = pa_context_move_sink_input_by_name(mContext, sinkInputId, sinkName.c_str(),
-            PulseAudioServiceAdapterImpl::PaMoveSinkInputCb, reinterpret_cast<void *>(userData.get()));
+            PulseAudioServiceAdapterImpl::PaMoveSinkInputCb, reinterpret_cast<void*>(userData.get()));
     }
 
     if (operation == nullptr) {
@@ -466,10 +444,9 @@ int32_t PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName(uint32_t sinkIn
         return ERROR;
     }
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
-        AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName", PA_SERVICE_IMPL_TIMEOUT,
-            [](void *) {
-                AUDIO_ERR_LOG("MoveSinkInputByIndexOrName timeout");
-            }, nullptr, XcollieFlag);
+        AudioXCollie audioXCollie(
+            "PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName", PA_SERVICE_IMPL_TIMEOUT,
+            [](void*) { AUDIO_ERR_LOG("MoveSinkInputByIndexOrName timeout"); }, nullptr, XcollieFlag);
         pa_threaded_mainloop_wait(mMainLoop);
     }
     pa_operation_unref(operation);
@@ -480,12 +457,12 @@ int32_t PulseAudioServiceAdapterImpl::MoveSinkInputByIndexOrName(uint32_t sinkIn
     return SUCCESS;
 }
 
-int32_t PulseAudioServiceAdapterImpl::MoveSourceOutputByIndexOrName(uint32_t sourceOutputId, uint32_t sourceIndex,
-    std::string sourceName)
+int32_t PulseAudioServiceAdapterImpl::MoveSourceOutputByIndexOrName(
+    uint32_t sourceOutputId, uint32_t sourceIndex, std::string sourceName)
 {
     lock_guard<mutex> lock(lock_);
     Trace trace("PulseAudioServiceAdapterImpl::MoveSourceOutputByIndexOrName:id:" + std::to_string(sourceOutputId) +
-        +":index:" + std::to_string(sourceIndex) + ":name:" + sourceName);
+                +":index:" + std::to_string(sourceIndex) + ":name:" + sourceName);
 
     unique_ptr<UserData> userData = make_unique<UserData>();
     userData->thiz = this;
@@ -496,13 +473,13 @@ int32_t PulseAudioServiceAdapterImpl::MoveSourceOutputByIndexOrName(uint32_t sou
         return ERROR;
     }
     PaLockGuard palock(mMainLoop);
-    pa_operation *operation = nullptr;
+    pa_operation* operation = nullptr;
     if (sourceName.empty()) {
         operation = pa_context_move_source_output_by_index(mContext, sourceOutputId, sourceIndex,
-            PulseAudioServiceAdapterImpl::PaMoveSourceOutputCb, reinterpret_cast<void *>(userData.get()));
+            PulseAudioServiceAdapterImpl::PaMoveSourceOutputCb, reinterpret_cast<void*>(userData.get()));
     } else {
         operation = pa_context_move_source_output_by_name(mContext, sourceOutputId, sourceName.c_str(),
-            PulseAudioServiceAdapterImpl::PaMoveSourceOutputCb, reinterpret_cast<void *>(userData.get()));
+            PulseAudioServiceAdapterImpl::PaMoveSourceOutputCb, reinterpret_cast<void*>(userData.get()));
     }
 
     if (operation == nullptr) {
@@ -510,10 +487,9 @@ int32_t PulseAudioServiceAdapterImpl::MoveSourceOutputByIndexOrName(uint32_t sou
         return ERROR;
     }
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
-        AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::MoveSourceOutputByIndexOrName",
-            PA_SERVICE_IMPL_TIMEOUT, [](void *) {
-                AUDIO_ERR_LOG("MoveSourceOutputByIndexOrName timeout");
-            }, nullptr, XcollieFlag);
+        AudioXCollie audioXCollie(
+            "PulseAudioServiceAdapterImpl::MoveSourceOutputByIndexOrName", PA_SERVICE_IMPL_TIMEOUT,
+            [](void*) { AUDIO_ERR_LOG("MoveSourceOutputByIndexOrName timeout"); }, nullptr, XcollieFlag);
         pa_threaded_mainloop_wait(mMainLoop);
     }
     pa_operation_unref(operation);
@@ -537,7 +513,7 @@ int32_t PulseAudioServiceAdapterImpl::SetVolumeDb(AudioStreamType streamType, fl
 
     CHECK_AND_RETURN_RET_LOG(mContext != nullptr, ERROR, "SetVolumeDb mContext is nullptr");
     PaLockGuard palock(mMainLoop);
-    pa_operation *operation = pa_context_get_sink_input_info_list(mContext,
+    pa_operation* operation = pa_context_get_sink_input_info_list(mContext,
         PulseAudioServiceAdapterImpl::PaGetSinkInputInfoVolumeNoSignalCb, reinterpret_cast<void*>(userData.get()));
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_get_sink_input_info_list nullptr");
@@ -556,10 +532,10 @@ int32_t PulseAudioServiceAdapterImpl::SetSourceOutputMute(int32_t uid, bool setM
     vector<SourceOutput> sourOutputs = GetAllSourceOutputs();
     lock_guard<mutex> lock(lock_);
     int32_t streamSet = 0;
-    for (uint32_t i = 0; i < sourOutputs.size(); i ++) {
+    for (uint32_t i = 0; i < sourOutputs.size(); i++) {
         if (sourOutputs[i].uid == uid) {
-            pa_operation_unref(pa_context_set_source_output_mute(mContext, sourOutputs[i].paStreamId, (setMute ? 1 : 0),
-                nullptr, nullptr));
+            pa_operation_unref(pa_context_set_source_output_mute(
+                mContext, sourOutputs[i].paStreamId, (setMute ? 1 : 0), nullptr, nullptr));
             AUDIO_DEBUG_LOG("set source output Mute : %{public}s for stream :uid %{public}d",
                 (setMute ? "true" : "false"), sourOutputs[i].uid);
             streamSet++;
@@ -583,18 +559,17 @@ vector<SinkInput> PulseAudioServiceAdapterImpl::GetAllSinkInputs()
     PaLockGuard palock(mMainLoop);
     Trace trace("PulseAudioServiceAdapterImpl::GetAllSinkInputs");
 
-    pa_operation *operation = pa_context_get_sink_input_info_list(mContext,
-        PulseAudioServiceAdapterImpl::PaGetAllSinkInputsCb, reinterpret_cast<void*>(userData.get()));
+    pa_operation* operation = pa_context_get_sink_input_info_list(
+        mContext, PulseAudioServiceAdapterImpl::PaGetAllSinkInputsCb, reinterpret_cast<void*>(userData.get()));
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_get_sink_input_info_list returned nullptr");
         return userData->sinkInputList;
     }
 
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
-        AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::GetAllSinkInputs", PA_SERVICE_IMPL_TIMEOUT,
-            [](void *) {
-                AUDIO_ERR_LOG("GetAllSinkInputs timeout");
-            }, nullptr, XcollieFlag);
+        AudioXCollie audioXCollie(
+            "PulseAudioServiceAdapterImpl::GetAllSinkInputs", PA_SERVICE_IMPL_TIMEOUT,
+            [](void*) { AUDIO_ERR_LOG("GetAllSinkInputs timeout"); }, nullptr, XcollieFlag);
         pa_threaded_mainloop_wait(mMainLoop);
     }
 
@@ -619,18 +594,17 @@ vector<SourceOutput> PulseAudioServiceAdapterImpl::GetAllSourceOutputs()
 
     PaLockGuard palock(mMainLoop);
 
-    pa_operation *operation = pa_context_get_source_output_info_list(mContext,
-        PulseAudioServiceAdapterImpl::PaGetAllSourceOutputsCb, reinterpret_cast<void*>(userData.get()));
+    pa_operation* operation = pa_context_get_source_output_info_list(
+        mContext, PulseAudioServiceAdapterImpl::PaGetAllSourceOutputsCb, reinterpret_cast<void*>(userData.get()));
     if (operation == nullptr) {
         AUDIO_ERR_LOG("pa_context_get_source_output_info_list returned nullptr");
         return userData->sourceOutputList;
     }
 
     while (pa_operation_get_state(operation) == PA_OPERATION_RUNNING) {
-        AudioXCollie audioXCollie("PulseAudioServiceAdapterImpl::GetAllSourceOutputs", PA_SERVICE_IMPL_TIMEOUT,
-            [](void *) {
-                AUDIO_ERR_LOG("GetAllSourceOutputs timeout");
-            }, nullptr, XcollieFlag);
+        AudioXCollie audioXCollie(
+            "PulseAudioServiceAdapterImpl::GetAllSourceOutputs", PA_SERVICE_IMPL_TIMEOUT,
+            [](void*) { AUDIO_ERR_LOG("GetAllSourceOutputs timeout"); }, nullptr, XcollieFlag);
         pa_threaded_mainloop_wait(mMainLoop);
     }
 
@@ -670,9 +644,9 @@ AudioStreamType PulseAudioServiceAdapterImpl::GetIdByStreamType(string streamTyp
     return stream;
 }
 
-void PulseAudioServiceAdapterImpl::PaMoveSinkInputCb(pa_context *c, int success, void *userdata)
+void PulseAudioServiceAdapterImpl::PaMoveSinkInputCb(pa_context* c, int success, void* userdata)
 {
-    UserData *userData = reinterpret_cast<UserData *>(userdata);
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
 
     AUDIO_DEBUG_LOG("result[%{public}d]", success);
     userData->moveResult = success;
@@ -682,9 +656,9 @@ void PulseAudioServiceAdapterImpl::PaMoveSinkInputCb(pa_context *c, int success,
     return;
 }
 
-void PulseAudioServiceAdapterImpl::PaMoveSourceOutputCb(pa_context *c, int success, void *userdata)
+void PulseAudioServiceAdapterImpl::PaMoveSourceOutputCb(pa_context* c, int success, void* userdata)
 {
-    UserData *userData = reinterpret_cast<UserData *>(userdata);
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
 
     AUDIO_INFO_LOG("result[%{public}d]", success);
     userData->moveResult = success;
@@ -694,16 +668,16 @@ void PulseAudioServiceAdapterImpl::PaMoveSourceOutputCb(pa_context *c, int succe
     return;
 }
 
-void PulseAudioServiceAdapterImpl::PaSinkMuteCb(pa_context *c, int success, void *userdata)
+void PulseAudioServiceAdapterImpl::PaSinkMuteCb(pa_context* c, int success, void* userdata)
 {
-    UserData *userData = reinterpret_cast<UserData *>(userdata);
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
     AUDIO_DEBUG_LOG("result[%{public}d]", success);
     pa_threaded_mainloop_signal(userData->thiz->mMainLoop, 0);
 }
 
-void PulseAudioServiceAdapterImpl::PaContextStateCb(pa_context *c, void *userdata)
+void PulseAudioServiceAdapterImpl::PaContextStateCb(pa_context* c, void* userdata)
 {
-    PulseAudioServiceAdapterImpl *thiz = reinterpret_cast<PulseAudioServiceAdapterImpl*>(userdata);
+    PulseAudioServiceAdapterImpl* thiz = reinterpret_cast<PulseAudioServiceAdapterImpl*>(userdata);
 
     switch (pa_context_get_state(c)) {
         case PA_CONTEXT_UNCONNECTED:
@@ -715,10 +689,11 @@ void PulseAudioServiceAdapterImpl::PaContextStateCb(pa_context *c, void *userdat
         case PA_CONTEXT_READY: {
             pa_context_set_subscribe_callback(c, PulseAudioServiceAdapterImpl::PaSubscribeCb, thiz);
 
-            pa_operation *operation = pa_context_subscribe(c, (pa_subscription_mask_t)
-                (PA_SUBSCRIPTION_MASK_SINK | PA_SUBSCRIPTION_MASK_SOURCE |
-                PA_SUBSCRIPTION_MASK_SINK_INPUT | PA_SUBSCRIPTION_MASK_SOURCE_OUTPUT |
-                PA_SUBSCRIPTION_MASK_CARD), nullptr, nullptr);
+            pa_operation* operation = pa_context_subscribe(c,
+                (pa_subscription_mask_t)(PA_SUBSCRIPTION_MASK_SINK | PA_SUBSCRIPTION_MASK_SOURCE |
+                                         PA_SUBSCRIPTION_MASK_SINK_INPUT | PA_SUBSCRIPTION_MASK_SOURCE_OUTPUT |
+                                         PA_SUBSCRIPTION_MASK_CARD),
+                nullptr, nullptr);
             if (operation == nullptr) {
                 pa_threaded_mainloop_signal(thiz->mMainLoop, 0);
                 return;
@@ -739,9 +714,9 @@ void PulseAudioServiceAdapterImpl::PaContextStateCb(pa_context *c, void *userdat
     }
 }
 
-void PulseAudioServiceAdapterImpl::PaModuleLoadCb(pa_context *c, uint32_t idx, void *userdata)
+void PulseAudioServiceAdapterImpl::PaModuleLoadCb(pa_context* c, uint32_t idx, void* userdata)
 {
-    UserData *userData = reinterpret_cast<UserData*>(userdata);
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
     if (idx == PA_INVALID_INDEX) {
         AUDIO_ERR_LOG("Failure: %{public}s", pa_strerror(pa_context_errno(c)));
         userData->idx = PA_INVALID_INDEX;
@@ -753,8 +728,8 @@ void PulseAudioServiceAdapterImpl::PaModuleLoadCb(pa_context *c, uint32_t idx, v
     return;
 }
 
-template <typename T>
-inline void CastValue(T &a, const char *raw)
+template<typename T>
+inline void CastValue(T& a, const char* raw)
 {
     if (raw == nullptr) {
         return;
@@ -764,15 +739,14 @@ inline void CastValue(T &a, const char *raw)
     valueStr >> a;
 }
 
-void PulseAudioServiceAdapterImpl::PaGetSinkInputInfoVolumeNoSignalCb(pa_context *c, const pa_sink_input_info *i,
-    int eol, void *userdata)
+void PulseAudioServiceAdapterImpl::PaGetSinkInputInfoVolumeNoSignalCb(
+    pa_context* c, const pa_sink_input_info* i, int eol, void* userdata)
 {
-    UserData *userData = reinterpret_cast<UserData*>(userdata);
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
 
     if (eol < 0) {
         delete userData;
-        AUDIO_ERR_LOG("Failed to get sink input information: %{public}s",
-            pa_strerror(pa_context_errno(c)));
+        AUDIO_ERR_LOG("Failed to get sink input information: %{public}s", pa_strerror(pa_context_errno(c)));
         return;
     }
 
@@ -783,27 +757,29 @@ void PulseAudioServiceAdapterImpl::PaGetSinkInputInfoVolumeNoSignalCb(pa_context
 
     CHECK_AND_RETURN_LOG(i->proplist != nullptr, "Invalid Proplist for sink input (%{public}d).", i->index);
 
-    const char *streamMode = pa_proplist_gets(i->proplist, "stream.mode");
-    if (streamMode != nullptr && streamMode == DUP_STREAM) { return; }
+    const char* streamMode = pa_proplist_gets(i->proplist, "stream.mode");
+    if (streamMode != nullptr && streamMode == DUP_STREAM) {
+        return;
+    }
 
     HandleSinkInputInfoVolume(c, i, userdata);
 }
 
-void PulseAudioServiceAdapterImpl::HandleSinkInputInfoVolume(pa_context *c, const pa_sink_input_info *i,
-    void *userdata)
+void PulseAudioServiceAdapterImpl::HandleSinkInputInfoVolume(pa_context* c, const pa_sink_input_info* i, void* userdata)
 {
-    UserData *userData = reinterpret_cast<UserData*>(userdata);
-    const char *streamtype = pa_proplist_gets(i->proplist, "stream.type");
-    const char *streamVolume = pa_proplist_gets(i->proplist, "stream.volumeFactor");
-    const char *streamPowerVolume = pa_proplist_gets(i->proplist, "stream.powerVolumeFactor");
-    const char *streamDuckVolume = pa_proplist_gets(i->proplist, "stream.duckVolumeFactor");
-    const char *sessionCStr = pa_proplist_gets(i->proplist, "stream.sessionID");
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
+    const char* streamtype = pa_proplist_gets(i->proplist, "stream.type");
+    const char* streamVolume = pa_proplist_gets(i->proplist, "stream.volumeFactor");
+    const char* streamPowerVolume = pa_proplist_gets(i->proplist, "stream.powerVolumeFactor");
+    const char* streamDuckVolume = pa_proplist_gets(i->proplist, "stream.duckVolumeFactor");
+    const char* sessionCStr = pa_proplist_gets(i->proplist, "stream.sessionID");
     int32_t uid = -1;
     int32_t pid = -1;
     CastValue<int32_t>(uid, pa_proplist_gets(i->proplist, "stream.client.uid"));
     CastValue<int32_t>(pid, pa_proplist_gets(i->proplist, "stream.client.pid"));
     CHECK_AND_RETURN_LOG((streamtype != nullptr) && (streamVolume != nullptr) && (streamPowerVolume != nullptr) &&
-        (streamDuckVolume != nullptr) && (sessionCStr != nullptr), "Invalid Stream parameter info.");
+                             (streamDuckVolume != nullptr) && (sessionCStr != nullptr),
+        "Invalid Stream parameter info.");
 
     uint32_t sessionID = 0;
     CastValue<uint32_t>(sessionID, sessionCStr);
@@ -824,14 +800,13 @@ void PulseAudioServiceAdapterImpl::HandleSinkInputInfoVolume(pa_context *c, cons
     pa_cvolume_set(&cv, i->channel_map.channels, volume);
 
     if (streamTypeID == userData->streamType || userData->isSubscribingCb) {
-        AUDIO_INFO_LOG("set pa volume type:%{public}d id:%{public}d vol:%{public}f db:%{public}f stream:%{public}f " \
-            "power:%{public}f duck:%{public}f", streamTypeID, sessionID, vol, volumeDbCb, volumeFactor,
-            powerVolumeFactor, duckVolumeFactor);
+        AUDIO_INFO_LOG("set pa volume type:%{public}d id:%{public}d vol:%{public}f db:%{public}f stream:%{public}f "
+                       "power:%{public}f duck:%{public}f",
+            streamTypeID, sessionID, vol, volumeDbCb, volumeFactor, powerVolumeFactor, duckVolumeFactor);
         pa_operation_unref(pa_context_set_sink_input_volume(c, i->index, &cv, nullptr, nullptr));
     }
     std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::VOLUME_CHANGE,
-        Media::MediaMonitor::BEHAVIOR_EVENT);
+        Media::MediaMonitor::AUDIO, Media::MediaMonitor::VOLUME_CHANGE, Media::MediaMonitor::BEHAVIOR_EVENT);
     bean->Add("ISOUTPUT", 1);
     bean->Add("STREAMID", static_cast<int32_t>(sessionID));
     bean->Add("APP_UID", uid);
@@ -845,16 +820,15 @@ void PulseAudioServiceAdapterImpl::HandleSinkInputInfoVolume(pa_context *c, cons
     Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 }
 
-void PulseAudioServiceAdapterImpl::PaGetSourceOutputNoSignalCb(pa_context *c, const pa_source_output_info *i,
-    int eol, void *userdata)
+void PulseAudioServiceAdapterImpl::PaGetSourceOutputNoSignalCb(
+    pa_context* c, const pa_source_output_info* i, int eol, void* userdata)
 {
     AUDIO_INFO_LOG("in eol[%{public}d]", eol);
-    UserData *userData = reinterpret_cast<UserData*>(userdata);
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
 
     if (eol < 0) {
         delete userData;
-        AUDIO_ERR_LOG("Failed to get source output information: %{public}s",
-            pa_strerror(pa_context_errno(c)));
+        AUDIO_ERR_LOG("Failed to get source output information: %{public}s", pa_strerror(pa_context_errno(c)));
         return;
     }
 
@@ -865,7 +839,7 @@ void PulseAudioServiceAdapterImpl::PaGetSourceOutputNoSignalCb(pa_context *c, co
 
     CHECK_AND_RETURN_LOG(i->proplist != nullptr, "Invalid proplist for source output (%{public}d).", i->index);
 
-    const char *streamSession = pa_proplist_gets(i->proplist, "stream.sessionID");
+    const char* streamSession = pa_proplist_gets(i->proplist, "stream.sessionID");
     CHECK_AND_RETURN_LOG(streamSession != nullptr, "Invalid stream parameter:sessionID.");
 
     std::stringstream sessionStr;
@@ -876,12 +850,12 @@ void PulseAudioServiceAdapterImpl::PaGetSourceOutputNoSignalCb(pa_context *c, co
     sourceIndexSessionIDMap.Insert(i->index, sessionID);
 }
 
-void PulseAudioServiceAdapterImpl::PaGetAllSinkInputsCb(pa_context *c, const pa_sink_input_info *i, int eol,
-    void *userdata)
+void PulseAudioServiceAdapterImpl::PaGetAllSinkInputsCb(
+    pa_context* c, const pa_sink_input_info* i, int eol, void* userdata)
 {
     AUDIO_DEBUG_LOG("in eol[%{public}d]", eol);
-    UserData *userData = reinterpret_cast<UserData *>(userdata);
-    PulseAudioServiceAdapterImpl *thiz = userData->thiz;
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
+    PulseAudioServiceAdapterImpl* thiz = userData->thiz;
 
     if (eol < 0) {
         AUDIO_ERR_LOG("Failed to get sink input information: %{public}s", pa_strerror(pa_context_errno(c)));
@@ -894,17 +868,16 @@ void PulseAudioServiceAdapterImpl::PaGetAllSinkInputsCb(pa_context *c, const pa_
         return;
     }
 
-    CHECK_AND_RETURN_LOG(i->proplist != nullptr,
-        "Invalid Proplist for sink input (%{public}d).", i->index);
+    CHECK_AND_RETURN_LOG(i->proplist != nullptr, "Invalid Proplist for sink input (%{public}d).", i->index);
 
-    const char *streamMode = pa_proplist_gets(i->proplist, "stream.mode");
+    const char* streamMode = pa_proplist_gets(i->proplist, "stream.mode");
     if (streamMode != nullptr && streamMode == DUP_STREAM) {
         AUDIO_INFO_LOG("Dup stream dismissed:%{public}u", i->index);
         return;
     }
 
     AudioStreamType audioStreamType = STREAM_DEFAULT;
-    const char *streamType = pa_proplist_gets(i->proplist, "stream.type");
+    const char* streamType = pa_proplist_gets(i->proplist, "stream.type");
     if (streamType != nullptr) {
         audioStreamType = thiz->GetIdByStreamType(streamType);
     }
@@ -928,12 +901,12 @@ void PulseAudioServiceAdapterImpl::PaGetAllSinkInputsCb(pa_context *c, const pa_
     userData->sinkInputList.push_back(sinkInput);
 }
 
-void PulseAudioServiceAdapterImpl::PaGetAllSourceOutputsCb(pa_context *c, const pa_source_output_info *i, int eol,
-    void *userdata)
+void PulseAudioServiceAdapterImpl::PaGetAllSourceOutputsCb(
+    pa_context* c, const pa_source_output_info* i, int eol, void* userdata)
 {
     AUDIO_INFO_LOG("in eol[%{public}d]", eol);
-    UserData *userData = reinterpret_cast<UserData *>(userdata);
-    PulseAudioServiceAdapterImpl *thiz = userData->thiz;
+    UserData* userData = reinterpret_cast<UserData*>(userdata);
+    PulseAudioServiceAdapterImpl* thiz = userData->thiz;
 
     if (eol < 0) {
         AUDIO_ERR_LOG("Failed to get source output information: %{public}s", pa_strerror(pa_context_errno(c)));
@@ -946,11 +919,10 @@ void PulseAudioServiceAdapterImpl::PaGetAllSourceOutputsCb(pa_context *c, const 
         return;
     }
 
-    CHECK_AND_RETURN_LOG(i->proplist != nullptr,
-        "Invalid Proplist for source output (%{public}d).", i->index);
+    CHECK_AND_RETURN_LOG(i->proplist != nullptr, "Invalid Proplist for source output (%{public}d).", i->index);
 
     int32_t sessionID = 0;
-    const char *sessionCStr = pa_proplist_gets(i->proplist, "stream.sessionID");
+    const char* sessionCStr = pa_proplist_gets(i->proplist, "stream.sessionID");
     if (sessionCStr != nullptr) {
         std::stringstream sessionStr;
         sessionStr << sessionCStr;
@@ -958,7 +930,7 @@ void PulseAudioServiceAdapterImpl::PaGetAllSourceOutputsCb(pa_context *c, const 
     }
 
     AudioStreamType audioStreamType = STREAM_DEFAULT;
-    const char *streamType = pa_proplist_gets(i->proplist, "stream.type");
+    const char* streamType = pa_proplist_gets(i->proplist, "stream.type");
     if (streamType != nullptr) {
         audioStreamType = thiz->GetIdByStreamType(streamType);
     }
@@ -975,16 +947,16 @@ void PulseAudioServiceAdapterImpl::PaGetAllSourceOutputsCb(pa_context *c, const 
     userData->sourceOutputList.push_back(sourceOutput);
 }
 
-void PulseAudioServiceAdapterImpl::ProcessSourceOutputEvent(pa_context *c, pa_subscription_event_type_t t, uint32_t idx,
-    void *userdata)
+void PulseAudioServiceAdapterImpl::ProcessSourceOutputEvent(
+    pa_context* c, pa_subscription_event_type_t t, uint32_t idx, void* userdata)
 {
     unique_ptr<UserData> userData = make_unique<UserData>();
-    PulseAudioServiceAdapterImpl *thiz = reinterpret_cast<PulseAudioServiceAdapterImpl*>(userdata);
+    PulseAudioServiceAdapterImpl* thiz = reinterpret_cast<PulseAudioServiceAdapterImpl*>(userdata);
     userData->thiz = thiz;
     if ((t & PA_SUBSCRIPTION_EVENT_TYPE_MASK) == PA_SUBSCRIPTION_EVENT_NEW) {
         PaLockGuard lock(thiz->mMainLoop);
-        pa_operation *operation = pa_context_get_source_output_info(c, idx,
-            PulseAudioServiceAdapterImpl::PaGetSourceOutputNoSignalCb, reinterpret_cast<void*>(userData.get()));
+        pa_operation* operation = pa_context_get_source_output_info(
+            c, idx, PulseAudioServiceAdapterImpl::PaGetSourceOutputNoSignalCb, reinterpret_cast<void*>(userData.get()));
         if (operation == nullptr) {
             AUDIO_ERR_LOG("pa_context_get_source_output_info nullptr");
             return;
@@ -998,11 +970,11 @@ void PulseAudioServiceAdapterImpl::ProcessSourceOutputEvent(pa_context *c, pa_su
     }
 }
 
-void PulseAudioServiceAdapterImpl::PaSubscribeCb(pa_context *c, pa_subscription_event_type_t t, uint32_t idx,
-    void *userdata)
+void PulseAudioServiceAdapterImpl::PaSubscribeCb(
+    pa_context* c, pa_subscription_event_type_t t, uint32_t idx, void* userdata)
 {
     unique_ptr<UserData> userData = make_unique<UserData>();
-    PulseAudioServiceAdapterImpl *thiz = reinterpret_cast<PulseAudioServiceAdapterImpl*>(userdata);
+    PulseAudioServiceAdapterImpl* thiz = reinterpret_cast<PulseAudioServiceAdapterImpl*>(userdata);
     userData->thiz = thiz;
     userData->isSubscribingCb = true;
     switch (t & PA_SUBSCRIPTION_EVENT_FACILITY_MASK) {
@@ -1015,7 +987,7 @@ void PulseAudioServiceAdapterImpl::PaSubscribeCb(pa_context *c, pa_subscription_
         case PA_SUBSCRIPTION_EVENT_SINK_INPUT:
             if ((t & PA_SUBSCRIPTION_EVENT_TYPE_MASK) == PA_SUBSCRIPTION_EVENT_NEW) {
                 PaLockGuard lock(thiz->mMainLoop);
-                pa_operation *operation = pa_context_get_sink_input_info(c, idx,
+                pa_operation* operation = pa_context_get_sink_input_info(c, idx,
                     PulseAudioServiceAdapterImpl::PaGetSinkInputInfoVolumeNoSignalCb,
                     reinterpret_cast<void*>(userData.get()));
                 if (operation == nullptr) {
@@ -1045,13 +1017,13 @@ int32_t PulseAudioServiceAdapterImpl::UpdateSwapDeviceStatus()
     PaLockGuard palock(mMainLoop);
 
     swapStatus = 1 - swapStatus;
-    pa_proplist *proplist = pa_proplist_new();
+    pa_proplist* proplist = pa_proplist_new();
     if (proplist == nullptr) {
         AUDIO_ERR_LOG("Update swap status and new proplist return nullptr!");
         return ERROR;
     }
     pa_proplist_sets(proplist, "device.swap.status", std::to_string(swapStatus).c_str());
-    pa_operation *operation = pa_context_proplist_update(mContext, PA_UPDATE_REPLACE, proplist, nullptr, nullptr);
+    pa_operation* operation = pa_context_proplist_update(mContext, PA_UPDATE_REPLACE, proplist, nullptr, nullptr);
     if (operation == nullptr) {
         AUDIO_ERR_LOG("UpdateClusterModule pa_context_proplist_update returned nullptr");
         return ERROR;

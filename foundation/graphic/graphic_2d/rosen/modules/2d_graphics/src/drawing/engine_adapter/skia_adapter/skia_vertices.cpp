@@ -36,15 +36,13 @@ const sk_sp<SkVertices> SkiaVertices::GetVertices() const
     return skiaVertices_;
 }
 
-bool SkiaVertices::MakeCopy(VertexMode mode, int vertexCount,
-    const Point positions[], const Point texs[], const ColorQuad colors[],
-    int indexCount, const uint16_t indices[])
+bool SkiaVertices::MakeCopy(VertexMode mode, int vertexCount, const Point positions[], const Point texs[],
+    const ColorQuad colors[], int indexCount, const uint16_t indices[])
 {
     std::vector<SkPoint> skPts = {};
     if (positions != nullptr) {
         skPts.resize(vertexCount);
-        if (memcpy_s(skPts.data(), skPts.size() * sizeof(SkPoint),
-            positions, vertexCount * sizeof(Point)) != EOK) {
+        if (memcpy_s(skPts.data(), skPts.size() * sizeof(SkPoint), positions, vertexCount * sizeof(Point)) != EOK) {
             return false;
         }
     }
@@ -52,8 +50,7 @@ bool SkiaVertices::MakeCopy(VertexMode mode, int vertexCount,
     std::vector<SkPoint> skTexs = {};
     if (texs != nullptr) {
         skTexs.resize(vertexCount);
-        if (memcpy_s(skTexs.data(), skTexs.size() * sizeof(SkPoint),
-            texs, vertexCount * sizeof(Point)) != EOK) {
+        if (memcpy_s(skTexs.data(), skTexs.size() * sizeof(SkPoint), texs, vertexCount * sizeof(Point)) != EOK) {
             return false;
         }
     }
@@ -61,28 +58,25 @@ bool SkiaVertices::MakeCopy(VertexMode mode, int vertexCount,
     std::vector<SkColor> skColors = {};
     if (colors != nullptr) {
         skColors.resize(vertexCount);
-        if (memcpy_s(skColors.data(), skColors.size() * sizeof(SkColor),
-            colors, vertexCount * sizeof(ColorQuad)) != EOK) {
+        if (memcpy_s(skColors.data(), skColors.size() * sizeof(SkColor), colors, vertexCount * sizeof(ColorQuad)) !=
+            EOK) {
             return false;
         }
     }
 
     skiaVertices_ = SkVertices::MakeCopy(static_cast<SkVertices::VertexMode>(mode), vertexCount,
-        skPts.empty() ? nullptr : skPts.data(),
-        skTexs.empty() ? nullptr : skTexs.data(),
-        skColors.empty() ? nullptr : skColors.data(),
-        indexCount, indices);
+        skPts.empty() ? nullptr : skPts.data(), skTexs.empty() ? nullptr : skTexs.data(),
+        skColors.empty() ? nullptr : skColors.data(), indexCount, indices);
     return true;
 }
 
-bool SkiaVertices::MakeCopy(VertexMode mode,
-    int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[])
+bool SkiaVertices::MakeCopy(
+    VertexMode mode, int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[])
 {
     std::vector<SkPoint> skPts = {};
     if (positions != nullptr) {
         skPts.resize(vertexCount);
-        if (memcpy_s(skPts.data(), skPts.size() * sizeof(SkPoint),
-            positions, vertexCount * sizeof(Point)) != EOK) {
+        if (memcpy_s(skPts.data(), skPts.size() * sizeof(SkPoint), positions, vertexCount * sizeof(Point)) != EOK) {
             return false;
         }
     }
@@ -90,8 +84,7 @@ bool SkiaVertices::MakeCopy(VertexMode mode,
     std::vector<SkPoint> skTexs = {};
     if (texs != nullptr) {
         skTexs.resize(vertexCount);
-        if (memcpy_s(skTexs.data(), skTexs.size() * sizeof(SkPoint),
-            texs, vertexCount * sizeof(Point)) != EOK) {
+        if (memcpy_s(skTexs.data(), skTexs.size() * sizeof(SkPoint), texs, vertexCount * sizeof(Point)) != EOK) {
             return false;
         }
     }
@@ -99,15 +92,14 @@ bool SkiaVertices::MakeCopy(VertexMode mode,
     std::vector<SkColor> skColors = {};
     if (colors != nullptr) {
         skColors.resize(vertexCount);
-        if (memcpy_s(skColors.data(), skColors.size() * sizeof(SkColor),
-            colors, vertexCount * sizeof(ColorQuad)) != EOK) {
+        if (memcpy_s(skColors.data(), skColors.size() * sizeof(SkColor), colors, vertexCount * sizeof(ColorQuad)) !=
+            EOK) {
             return false;
         }
     }
 
     skiaVertices_ = SkVertices::MakeCopy(static_cast<SkVertices::VertexMode>(mode), vertexCount,
-        skPts.empty() ? nullptr : skPts.data(),
-        skTexs.empty() ? nullptr : skTexs.data(),
+        skPts.empty() ? nullptr : skPts.data(), skTexs.empty() ? nullptr : skTexs.data(),
         skColors.empty() ? nullptr : skColors.data());
     return true;
 }
@@ -142,8 +134,8 @@ bool SkiaVertices::Deserialize(std::shared_ptr<Data> data)
 
 void SkiaVertices::SkiaBuilder::Init(VertexMode mode, int vertexCount, int indexCount, uint32_t flags)
 {
-    skiaVerticesBuilder_ = std::make_shared<SkVertices::Builder>(static_cast<SkVertices::VertexMode>(mode),
-        vertexCount, indexCount, flags);
+    skiaVerticesBuilder_ = std::make_shared<SkVertices::Builder>(
+        static_cast<SkVertices::VertexMode>(mode), vertexCount, indexCount, flags);
 }
 
 bool SkiaVertices::SkiaBuilder::IsValid()

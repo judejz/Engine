@@ -161,10 +161,11 @@ napi_value AttachBaseContext(napi_env env, void* value, void* hint)
     }
     napi_coerce_to_native_binding_object(env, contextObj, DetachCallbackFunc, AttachBaseContext, value, nullptr);
     auto workContext = new (std::nothrow) std::weak_ptr<Context>(ptr);
-    napi_wrap(env, contextObj, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, contextObj, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_DEBUG("Finalizer for weak_ptr base context is called");
-            delete static_cast<std::weak_ptr<Context> *>(data);
+            delete static_cast<std::weak_ptr<Context>*>(data);
         },
         nullptr, nullptr);
     return contextObj;
@@ -193,13 +194,13 @@ napi_value AttachApplicationContext(napi_env env, void* value, void* hint)
         HILOG_ERROR("Failed to get object");
         return nullptr;
     }
-    napi_coerce_to_native_binding_object(
-        env, contextObj, DetachCallbackFunc, AttachApplicationContext, value, nullptr);
+    napi_coerce_to_native_binding_object(env, contextObj, DetachCallbackFunc, AttachApplicationContext, value, nullptr);
     auto workContext = new (std::nothrow) std::weak_ptr<ApplicationContext>(ptr);
-    napi_wrap(env, contextObj, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, contextObj, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_DEBUG("Finalizer for weak_ptr application context is called");
-            delete static_cast<std::weak_ptr<ApplicationContext> *>(data);
+            delete static_cast<std::weak_ptr<ApplicationContext>*>(data);
         },
         nullptr, nullptr);
     return contextObj;
@@ -237,21 +238,22 @@ napi_value JsBaseContext::OnGetApplicationContext(napi_env env, NapiCallbackInfo
         AbilityRuntimeErrorUtil::Throw(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER);
         return CreateJsUndefined(env);
     }
-    
+
     napi_value object = systemModule->GetNapiValue();
     if (!CheckTypeForNapiValue(env, object, napi_object)) {
         HILOG_ERROR("Failed to get object");
         AbilityRuntimeErrorUtil::Throw(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER);
         return CreateJsUndefined(env);
     }
-    
+
     auto workContext = new (std::nothrow) std::weak_ptr<ApplicationContext>(applicationContext);
     napi_coerce_to_native_binding_object(
         env, object, DetachCallbackFunc, AttachApplicationContext, workContext, nullptr);
-    napi_wrap(env, object, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, object, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_DEBUG("Finalizer for weak_ptr application context is called");
-            delete static_cast<std::weak_ptr<ApplicationContext> *>(data);
+            delete static_cast<std::weak_ptr<ApplicationContext>*>(data);
         },
         nullptr, nullptr);
     return object;
@@ -301,10 +303,11 @@ napi_value JsBaseContext::OnCreateModuleContext(napi_env env, NapiCallbackInfo& 
         return CreateJsUndefined(env);
     }
     auto workContext = new (std::nothrow) std::weak_ptr<Context>(moduleContext);
-    napi_wrap(env, object, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, object, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_DEBUG("Finalizer for weak_ptr module context is called");
-            delete static_cast<std::weak_ptr<Context> *>(data);
+            delete static_cast<std::weak_ptr<Context>*>(data);
         },
         nullptr, nullptr);
     return object;
@@ -319,7 +322,7 @@ napi_value CreateJsBaseContext(napi_env env, std::shared_ptr<Context> context, b
         HILOG_WARN("invalid object.");
         return nullptr;
     }
-    
+
     auto jsContext = std::make_unique<JsBaseContext>(context);
     if (jsContext == nullptr) {
         HILOG_ERROR("jsContext is nullptr.");

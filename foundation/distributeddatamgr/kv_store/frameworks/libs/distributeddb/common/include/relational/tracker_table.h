@@ -33,12 +33,12 @@ public:
     virtual ~TrackerTable() {};
 
     std::string GetTableName() const;
-    const std::set<std::string> &GetTrackerColNames() const;
-    void Init(const TrackerSchema &schema);
+    const std::set<std::string>& GetTrackerColNames() const;
+    void Init(const TrackerSchema& schema);
     const std::string GetAssignValSql(bool isDelete = false) const;
     const std::string GetExtendAssignValSql(bool isDelete = false) const;
     const std::string GetDiffTrackerValSql() const;
-    const std::string GetDiffIncCursorSql(const std::string &tableName) const;
+    const std::string GetDiffIncCursorSql(const std::string& tableName) const;
     const std::string GetExtendName() const;
     std::string ToString() const;
     const std::vector<std::string> GetDropTempTriggerSql() const;
@@ -48,12 +48,12 @@ public:
     const std::string GetTempTriggerName(TriggerMode::TriggerModeEnum mode) const;
     const std::string GetTempUpdateTriggerSql() const;
     const std::string GetTempDeleteTriggerSql() const;
-    void SetTableName(const std::string &tableName);
-    void SetExtendName(const std::string &colName);
-    void SetTrackerNames(const std::set<std::string> &trackerNames);
+    void SetTableName(const std::string& tableName);
+    void SetExtendName(const std::string& colName);
+    void SetTrackerNames(const std::set<std::string>& trackerNames);
     bool IsEmpty() const;
-    bool IsChanging(const TrackerSchema &schema);
-    int ReBuildTempTrigger(sqlite3 *db, TriggerMode::TriggerModeEnum mode, const AfterBuildAction &action);
+    bool IsChanging(const TrackerSchema& schema);
+    int ReBuildTempTrigger(sqlite3* db, TriggerMode::TriggerModeEnum mode, const AfterBuildAction& action);
 
 private:
     std::string tableName_;

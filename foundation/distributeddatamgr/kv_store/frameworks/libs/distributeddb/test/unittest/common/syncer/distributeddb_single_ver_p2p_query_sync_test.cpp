@@ -39,68 +39,65 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string STORE_ID = "kv_store_sync_test";
-    const string SCHEMA_STORE_ID = "kv_store_sync_schema_test";
-    const std::string DEVICE_B = "deviceB";
+string g_testDir;
+const string STORE_ID = "kv_store_sync_test";
+const string SCHEMA_STORE_ID = "kv_store_sync_schema_test";
+const std::string DEVICE_B = "deviceB";
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreDelegateManager g_schemaMgr(SCHEMA_APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    DistributedDBToolsUnitTest g_tool;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    DBStatus g_schemaKvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
-    KvStoreNbDelegate* g_schemaKvDelegatePtr = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    KvVirtualDevice *g_deviceB = nullptr;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreDelegateManager g_schemaMgr(SCHEMA_APP_ID, USER_ID);
+KvStoreConfig g_config;
+DistributedDBToolsUnitTest g_tool;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+DBStatus g_schemaKvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
+KvStoreNbDelegate* g_schemaKvDelegatePtr = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
-    auto g_schemaKvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_schemaKvDelegateStatus), std::ref(g_schemaKvDelegatePtr));
-    const string SCHEMA_STRING =
-    "{\"SCHEMA_VERSION\":\"1.0\","
-    "\"SCHEMA_MODE\":\"STRICT\","
-    "\"SCHEMA_DEFINE\":{"
-    "\"field_name1\":\"BOOL\","
-    "\"field_name2\":\"BOOL\","
-    "\"field_name3\":\"INTEGER, NOT NULL\","
-    "\"field_name4\":\"LONG, DEFAULT 100\","
-    "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-    "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-    "\"field_name7\":\"LONG, DEFAULT 100\","
-    "\"field_name8\":\"LONG, DEFAULT 100\","
-    "\"field_name9\":\"LONG, DEFAULT 100\","
-    "\"field_name10\":\"LONG, DEFAULT 100\""
-    "},"
-    "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+auto g_schemaKvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_schemaKvDelegateStatus), std::ref(g_schemaKvDelegatePtr));
+const string SCHEMA_STRING = "{\"SCHEMA_VERSION\":\"1.0\","
+                             "\"SCHEMA_MODE\":\"STRICT\","
+                             "\"SCHEMA_DEFINE\":{"
+                             "\"field_name1\":\"BOOL\","
+                             "\"field_name2\":\"BOOL\","
+                             "\"field_name3\":\"INTEGER, NOT NULL\","
+                             "\"field_name4\":\"LONG, DEFAULT 100\","
+                             "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                             "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+                             "\"field_name7\":\"LONG, DEFAULT 100\","
+                             "\"field_name8\":\"LONG, DEFAULT 100\","
+                             "\"field_name9\":\"LONG, DEFAULT 100\","
+                             "\"field_name10\":\"LONG, DEFAULT 100\""
+                             "},"
+                             "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2\"]}";
 
-    const std::string SCHEMA_VALUE1 =
-    "{\"field_name1\":true,"
-    "\"field_name2\":false,"
-    "\"field_name3\":10,"
-    "\"field_name4\":20,"
-    "\"field_name5\":3.14,"
-    "\"field_name6\":\"3.1415\","
-    "\"field_name7\":100,"
-    "\"field_name8\":100,"
-    "\"field_name9\":100,"
-    "\"field_name10\":100}";
+const std::string SCHEMA_VALUE1 = "{\"field_name1\":true,"
+                                  "\"field_name2\":false,"
+                                  "\"field_name3\":10,"
+                                  "\"field_name4\":20,"
+                                  "\"field_name5\":3.14,"
+                                  "\"field_name6\":\"3.1415\","
+                                  "\"field_name7\":100,"
+                                  "\"field_name8\":100,"
+                                  "\"field_name9\":100,"
+                                  "\"field_name10\":100}";
 
-    const std::string SCHEMA_VALUE2 =
-    "{\"field_name1\":false,"
-    "\"field_name2\":true,"
-    "\"field_name3\":100,"
-    "\"field_name4\":200,"
-    "\"field_name5\":3.14,"
-    "\"field_name6\":\"3.1415\","
-    "\"field_name7\":100,"
-    "\"field_name8\":100,"
-    "\"field_name9\":100,"
-    "\"field_name10\":100}";
-}
+const std::string SCHEMA_VALUE2 = "{\"field_name1\":false,"
+                                  "\"field_name2\":true,"
+                                  "\"field_name3\":100,"
+                                  "\"field_name4\":200,"
+                                  "\"field_name5\":3.14,"
+                                  "\"field_name6\":\"3.1415\","
+                                  "\"field_name7\":100,"
+                                  "\"field_name8\":100,"
+                                  "\"field_name9\":100,"
+                                  "\"field_name10\":100}";
+} // namespace
 
 class DistributedDBSingleVerP2PQuerySyncTest : public testing::Test {
 public:
@@ -148,7 +145,7 @@ void DistributedDBSingleVerP2PQuerySyncTest::SetUp(void)
      */
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
 }
@@ -218,8 +215,8 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync001, TestSize.Level1)
     /**
      * @tc.steps: step1. deviceA put {k0, v0} - {k9, v9}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     const int dataSize = 10;
     for (int i = 0; i < dataSize; i++) {
         key.push_back(i);
@@ -229,8 +226,8 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync001, TestSize.Level1)
         key.pop_back();
         value.pop_back();
     }
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     status = g_kvDelegatePtr->Put(key2, value2);
     ASSERT_TRUE(status == OK);
 
@@ -247,7 +244,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync001, TestSize.Level1)
      * @tc.expected: step3. onComplete should be called, DeviceB have {k1,v1} - {k9, v9}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -280,8 +277,8 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync002, TestSize.Level1)
     /**
      * @tc.steps: step1. deviceA put {k0, v0} - {k9, v9}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     const int dataSize = 10;
     for (int i = 0; i < dataSize; i++) {
         key.push_back(i);
@@ -307,7 +304,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync002, TestSize.Level1)
      * @tc.expected: step3. onComplete should be called, DeviceB have {k4,v4} {k8, v8}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -340,13 +337,13 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync003, TestSize.Level1)
     /**
      * @tc.steps: step1. deviceA put {k, v}, {b, v}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     const int dataSize = 10;
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     status = g_kvDelegatePtr->Put(key2, value2);
     ASSERT_TRUE(status == OK);
 
@@ -360,8 +357,8 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync003, TestSize.Level1)
         key2.pop_back();
         value2.pop_back();
     }
-    Key key3 = {'3'};
-    Value value3 = {'3'};
+    Key key3 = { '3' };
+    Value value3 = { '3' };
     g_deviceB->PutData(key3, value3, 20, 0);
 
     /**
@@ -377,7 +374,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync003, TestSize.Level1)
      * @tc.expected: step3. onComplete should be called, DeviceA have {b0, v0} - {b9, v9}, DeviceB have {b, v}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -413,11 +410,11 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync004, TestSize.Level1)
     /**
      * @tc.steps: step1. deviceB put {k1, v1} - {k9, k9}, {b0, v0} - {b9, v9}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     const int dataSize = 10;
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     vector<std::pair<Key, Value>> key1Vec;
     vector<std::pair<Key, Value>> key2Vec;
     for (int i = 0; i < dataSize; i++) {
@@ -425,14 +422,14 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync004, TestSize.Level1)
         Value tmpValue(value);
         tmpKey.push_back(i);
         tmpValue.push_back(i);
-        key1Vec.push_back(pair<Key, Value> {tmpKey, tmpValue});
+        key1Vec.push_back(pair<Key, Value> { tmpKey, tmpValue });
     }
     for (int i = 0; i < dataSize; i++) {
         Key tmpKey(key2);
         Value tmpValue(value2);
         tmpKey.push_back(i);
         tmpValue.push_back(i);
-        key2Vec.push_back(pair<Key, Value> {tmpKey, tmpValue});
+        key2Vec.push_back(pair<Key, Value> { tmpKey, tmpValue });
     }
     for (int i = 0; i < dataSize; i++) {
         g_deviceB->PutData(key2Vec[i].first, key2Vec[i].second, 20 + i, 0);
@@ -452,7 +449,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync004, TestSize.Level1)
      * @tc.expected: step3. onComplete should be called, DeviceA have {b0, v0} - {b9, v9}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         EXPECT_TRUE(pair.second == OK);
     }
     VirtualDataItem item;
@@ -481,14 +478,15 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync005, TestSize.Level1)
     /**
      * @tc.steps: step1. deviceA put K1-K5
      */
-    ASSERT_EQ(g_kvDelegatePtr->PutBatch(
-        {{KEY_1, VALUE_1}, {KEY_2, VALUE_2}, {KEY_3, VALUE_3}, {KEY_4, VALUE_4}, {KEY_5, VALUE_5}}), OK);
+    ASSERT_EQ(g_kvDelegatePtr->PutBatch({ { KEY_1, VALUE_1 }, { KEY_2, VALUE_2 }, { KEY_3, VALUE_3 },
+                  { KEY_4, VALUE_4 }, { KEY_5, VALUE_5 } }),
+        OK);
 
     /**
      * @tc.steps: step2. deviceA sync K2,K4 and wait
      * @tc.expected: step2. sync should return OK.
      */
-    Query query = Query::Select().InKeys({KEY_2, KEY_4});
+    Query query = Query::Select().InKeys({ KEY_2, KEY_4 });
     std::map<std::string, DBStatus> result;
     ASSERT_EQ(g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result, query), OK);
 
@@ -496,7 +494,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync005, TestSize.Level1)
      * @tc.expected: step3. onComplete should be called.
      */
     ASSERT_EQ(result.size(), devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_EQ(pair.second, OK);
     }
@@ -531,7 +529,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync005, TestSize.Level1)
     result.clear();
     ASSERT_EQ(g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result, query), OVER_MAX_LIMITS);
 
-    query = Query::Select().InKeys({{}});
+    query = Query::Select().InKeys({ {} });
     result.clear();
     ASSERT_EQ(g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result, query), INVALID_ARGS);
 }
@@ -550,7 +548,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync006, TestSize.Level1)
      */
     InitNormalDb();
     uint32_t syncDevCount = 32u;
-    std::vector<KvVirtualDevice *> virtualDeviceVec(syncDevCount, nullptr);
+    std::vector<KvVirtualDevice*> virtualDeviceVec(syncDevCount, nullptr);
     const std::string device = "deviceTmp_";
     std::vector<std::string> devices;
     bool isError = false;
@@ -561,7 +559,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync006, TestSize.Level1)
             isError = true;
             break;
         }
-        VirtualSingleVerSyncDBInterface *tmpSyncInterface = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+        VirtualSingleVerSyncDBInterface* tmpSyncInterface = new (std::nothrow) VirtualSingleVerSyncDBInterface();
         if (tmpSyncInterface == nullptr) {
             isError = true;
             break;
@@ -581,8 +579,8 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync006, TestSize.Level1)
     /**
      * @tc.steps: step2. deviceA put {k0, v0}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     ASSERT_TRUE(g_kvDelegatePtr->Put(key, value) == OK);
     /**
      * @tc.steps: step3. deviceA call query sync and wait
@@ -596,7 +594,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, NormalSync006, TestSize.Level1)
      * @tc.expected: step3. onComplete should be called, DeviceB have {k1,v1} - {k9, v9}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         EXPECT_TRUE(pair.second == OK);
     }
     VirtualDataItem item;
@@ -618,10 +616,10 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, QueryRequestPacketTest001, Test
     auto kvEntry = new (std::nothrow) GenericSingleVerKvEntry;
     ASSERT_TRUE(kvEntry != nullptr);
     kvEntry->SetTimestamp(1);
-    SyncEntry syncData {.entries = {kvEntry}};
+    SyncEntry syncData { .entries = { kvEntry } };
 #ifndef OMIT_ZLIB
     ASSERT_TRUE(GenericSingleVerKvEntry::Compress(syncData.entries, syncData.compressedEntries,
-        {CompressAlgorithm::ZLIB, SOFTWARE_VERSION_CURRENT}) == E_OK);
+                    { CompressAlgorithm::ZLIB, SOFTWARE_VERSION_CURRENT }) == E_OK);
     packet->SetCompressAlgo(CompressAlgorithm::ZLIB);
     packet->SetFlag(4); // set IS_COMPRESS_DATA flag true
 #endif
@@ -630,10 +628,10 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, QueryRequestPacketTest001, Test
     packet->SetCompressData(syncData.compressedEntries);
     packet->SetEndWaterMark(INT8_MAX);
     packet->SetWaterMark(INT16_MAX, INT32_MAX, INT64_MAX);
-    QuerySyncObject syncQuery(Query::Select().PrefixKey({'2'}));
+    QuerySyncObject syncQuery(Query::Select().PrefixKey({ '2' }));
     packet->SetQuery(syncQuery);
     packet->SetQueryId(syncQuery.GetIdentify());
-    packet->SetReserved(std::vector<uint64_t> {INT8_MAX});
+    packet->SetReserved(std::vector<uint64_t> { INT8_MAX });
 
     /**
      * @tc.steps: step2. put the QuerySyncRequestPacket into a message.
@@ -672,7 +670,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, QueryRequestPacketTest001, Test
     EXPECT_EQ(outPacket->GetFlag(), static_cast<uint32_t>(4)); // check IS_COMPRESS_DATA flag true
 #endif
     EXPECT_EQ(outPacket->GetQueryId(), syncQuery.GetIdentify());
-    EXPECT_EQ(outPacket->GetReserved(), std::vector<uint64_t> {INT8_MAX});
+    EXPECT_EQ(outPacket->GetReserved(), std::vector<uint64_t> { INT8_MAX });
     EXPECT_EQ(outPacket->GetSendCode(), -E_NOT_SUPPORT);
     EXPECT_EQ(outPacket->GetData()[0]->GetTimestamp(), 1u);
 }
@@ -725,7 +723,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, QueryAckPacketTest001, TestSize
     packet.SetVersion(SOFTWARE_VERSION_CURRENT);
     packet.SetData(INT64_MAX);
     packet.SetRecvCode(-E_NOT_SUPPORT);
-    std::vector<uint64_t> reserved = {INT8_MAX};
+    std::vector<uint64_t> reserved = { INT8_MAX };
     packet.SetReserved(reserved);
 
     /**
@@ -741,7 +739,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, QueryAckPacketTest001, TestSize
      */
     int len = static_cast<int>(SingleVerSerializeManager::CalculateLen(&msg));
     LOGE("test leng = %d", len);
-    uint8_t *buffer = new (nothrow) uint8_t[len];
+    uint8_t* buffer = new (nothrow) uint8_t[len];
     ASSERT_TRUE(buffer != nullptr);
     int errCode = SingleVerSerializeManager::Serialization(buffer, len, &msg);
     ASSERT_EQ(errCode, E_OK);
@@ -762,7 +760,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, QueryAckPacketTest001, TestSize
     auto outPacket = outMsg.GetObject<DataAckPacket>();
     EXPECT_EQ(outPacket->GetVersion(), SOFTWARE_VERSION_CURRENT);
     EXPECT_EQ(outPacket->GetData(), static_cast<uint64_t>(INT64_MAX));
-    std::vector<uint64_t> reserved2 = {INT8_MAX};
+    std::vector<uint64_t> reserved2 = { INT8_MAX };
     EXPECT_EQ(outPacket->GetReserved(), reserved2);
     EXPECT_EQ(outPacket->GetRecvCode(), -E_NOT_SUPPORT);
     delete[] buffer;
@@ -1382,32 +1380,32 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyMetaDataQuerySync001, Tes
     const std::string queryId = "Q1";
 
     /**
-    * @tc.steps: step2. save deleteSync watermark
-    * @tc.expected: step2. E_OK
-    */
+     * @tc.steps: step2. save deleteSync watermark
+     * @tc.expected: step2. E_OK
+     */
     WaterMark deleteWaterMark = 1;
     EXPECT_EQ(meta.SetRecvDeleteSyncWaterMark(deviceId, deleteWaterMark), E_OK);
     EXPECT_EQ(meta.SetSendDeleteSyncWaterMark(deviceId, deleteWaterMark), E_OK);
 
     /**
-    * @tc.steps: step3. save querySync watermark
-    * @tc.expected: step2. E_OK
-    */
+     * @tc.steps: step3. save querySync watermark
+     * @tc.expected: step2. E_OK
+     */
     WaterMark queryWaterMark = 2;
     EXPECT_EQ(meta.SetRecvQueryWaterMark(queryId, deviceId, queryWaterMark), E_OK);
     EXPECT_EQ(meta.SetSendQueryWaterMark(queryId, deviceId, queryWaterMark), E_OK);
 
     /**
-    * @tc.steps: step4. initialize meta with storage
-    * @tc.expected: step4. E_OK
-    */
+     * @tc.steps: step4. initialize meta with storage
+     * @tc.expected: step4. E_OK
+     */
     Metadata anotherMeta;
     ASSERT_EQ(anotherMeta.Initialize(&storage), E_OK);
 
     /**
-    * @tc.steps: step5. verify delete sync data
-    * @tc.expected: step5. E_OK and waterMark equal to deleteWaterMark
-    */
+     * @tc.steps: step5. verify delete sync data
+     * @tc.expected: step5. E_OK and waterMark equal to deleteWaterMark
+     */
     WaterMark waterMark;
     EXPECT_EQ(anotherMeta.GetRecvDeleteSyncWaterMark(deviceId, waterMark), E_OK);
     EXPECT_EQ(waterMark, deleteWaterMark);
@@ -1415,9 +1413,9 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyMetaDataQuerySync001, Tes
     EXPECT_EQ(waterMark, deleteWaterMark);
 
     /**
-    * @tc.steps: step6. verify query sync data
-    * @tc.expected: step6. E_OK and waterMark equal to queryWaterMark
-    */
+     * @tc.steps: step6. verify query sync data
+     * @tc.expected: step6. E_OK and waterMark equal to queryWaterMark
+     */
     EXPECT_EQ(anotherMeta.GetRecvQueryWaterMark(queryId, deviceId, waterMark), E_OK);
     EXPECT_EQ(waterMark, queryWaterMark);
     EXPECT_EQ(anotherMeta.GetSendQueryWaterMark(queryId, deviceId, waterMark), E_OK);
@@ -1437,9 +1435,9 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyLruMap001, TestSize.Level
     const int maxCacheItems = 200;
 
     /**
-    * @tc.steps: step1. fill items to LruMap
-    * @tc.expected: step1. E_OK
-    */
+     * @tc.steps: step1. fill items to LruMap
+     * @tc.expected: step1. E_OK
+     */
     const int startCount = 0;
     for (int i = startCount; i < maxCacheItems; i++) {
         std::string key = std::to_string(i);
@@ -1449,27 +1447,27 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyLruMap001, TestSize.Level
     }
 
     /**
-    * @tc.steps: step2. get the first item
-    * @tc.expected: step2. E_OK first item will move to last
-    */
+     * @tc.steps: step2. get the first item
+     * @tc.expected: step2. E_OK first item will move to last
+     */
     std::string firstItemKey = std::to_string(startCount);
     QueryWaterMark firstItemValue;
     EXPECT_EQ(lruMap.Get(firstItemKey, firstItemValue), E_OK);
     EXPECT_EQ(firstItemValue.recvWaterMark, 1u);
 
     /**
-    * @tc.steps: step3. insert new items to LruMap
-    * @tc.expected: step3. the second items was removed
-    */
+     * @tc.steps: step3. insert new items to LruMap
+     * @tc.expected: step3. the second items was removed
+     */
     std::string key = std::to_string(maxCacheItems);
     QueryWaterMark value;
     value.recvWaterMark = maxCacheItems;
     EXPECT_EQ(lruMap.Put(key, value), E_OK);
 
     /**
-    * @tc.steps: step4. get the second item
-    * @tc.expected: step4. E_NOT_FOUND it was removed by algorithm
-    */
+     * @tc.steps: step4. get the second item
+     * @tc.expected: step4. E_NOT_FOUND it was removed by algorithm
+     */
     std::string secondItemKey = std::to_string(startCount + 1);
     QueryWaterMark secondItemValue;
     EXPECT_EQ(lruMap.Get(secondItemKey, secondItemValue), -E_NOT_FOUND);
@@ -1489,9 +1487,9 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyMetaDataInit001, TestSize
     VirtualSingleVerSyncDBInterface storage;
 
     /**
-    * @tc.steps: step1. initialize meta with storage
-    * @tc.expected: step1. E_OK
-    */
+     * @tc.steps: step1. initialize meta with storage
+     * @tc.expected: step1. E_OK
+     */
     ASSERT_EQ(meta.Initialize(&storage), E_OK);
 
     DeviceID deviceA = "DeviceA";
@@ -1499,9 +1497,9 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyMetaDataInit001, TestSize
     WaterMark setWaterMark = 1;
 
     /**
-    * @tc.steps: step2. meta save and get waterMark
-    * @tc.expected: step2. expect get the same waterMark
-    */
+     * @tc.steps: step2. meta save and get waterMark
+     * @tc.expected: step2. expect get the same waterMark
+     */
     EXPECT_EQ(meta.SaveLocalWaterMark(deviceA, setWaterMark), E_OK);
     EXPECT_EQ(meta.SaveLocalWaterMark(deviceB, setWaterMark), E_OK);
     WaterMark getWaterMark = 0;
@@ -1510,18 +1508,17 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyMetaDataInit001, TestSize
     meta.GetLocalWaterMark(deviceB, getWaterMark);
     EXPECT_EQ(getWaterMark, setWaterMark);
 
-
     /**
-    * @tc.steps: step3. init again
-    * @tc.expected: step3. E_OK
-    */
+     * @tc.steps: step3. init again
+     * @tc.expected: step3. E_OK
+     */
     Metadata anotherMeta;
     ASSERT_EQ(anotherMeta.Initialize(&storage), E_OK);
 
     /**
-    * @tc.steps: step4. get waterMark again
-    * @tc.expected: step4. expect get the same waterMark
-    */
+     * @tc.steps: step4. get waterMark again
+     * @tc.expected: step4. expect get the same waterMark
+     */
     anotherMeta.GetLocalWaterMark(deviceA, getWaterMark);
     EXPECT_EQ(getWaterMark, setWaterMark);
     anotherMeta.GetLocalWaterMark(deviceB, getWaterMark);
@@ -1529,26 +1526,26 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyMetaDataInit001, TestSize
 }
 
 namespace {
-void InitVerifyStorageEnvironment(Metadata &meta, VirtualSingleVerSyncDBInterface &storage,
-    const std::string &deviceId, const int &startCount, const uint32_t &maxStoreItems)
+void InitVerifyStorageEnvironment(Metadata& meta, VirtualSingleVerSyncDBInterface& storage, const std::string& deviceId,
+    const int& startCount, const uint32_t& maxStoreItems)
 {
     /**
-    * @tc.steps: step1. initialize meta with storage
-    * @tc.expected: step1. E_OK
-    */
+     * @tc.steps: step1. initialize meta with storage
+     * @tc.expected: step1. E_OK
+     */
     ASSERT_EQ(meta.Initialize(&storage), E_OK);
 
     /**
-    * @tc.steps: step2. fill items to metadata
-    * @tc.expected: step2. E_OK
-    */
+     * @tc.steps: step2. fill items to metadata
+     * @tc.expected: step2. E_OK
+     */
     for (uint32_t i = startCount; i < maxStoreItems; i++) {
         std::string queryId = std::to_string(i);
         WaterMark recvWaterMark = i + 1;
         EXPECT_EQ(meta.SetRecvQueryWaterMark(queryId, deviceId, recvWaterMark), E_OK);
     }
 }
-}
+} // namespace
 
 /**
  * @tc.name: VerifyManagerQuerySyncStorage 001
@@ -1568,40 +1565,40 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyManagerQuerySyncStorage00
     InitVerifyStorageEnvironment(meta, storage, deviceId, startCount, maxStoreItems);
 
     /**
-    * @tc.steps: step3. insert new items to metadata
-    * @tc.expected: step3. E_OK
-    */
+     * @tc.steps: step3. insert new items to metadata
+     * @tc.expected: step3. E_OK
+     */
     std::string newQueryId = std::to_string(maxStoreItems);
     WaterMark newWaterMark = maxStoreItems + 1;
     EXPECT_EQ(meta.SetRecvQueryWaterMark(newQueryId, deviceId, newWaterMark), E_OK);
 
     /**
-    * @tc.steps: step4. touch the first item
-    * @tc.expected: step4. E_OK update first item used time
-    */
+     * @tc.steps: step4. touch the first item
+     * @tc.expected: step4. E_OK update first item used time
+     */
     std::string firstItemKey = std::to_string(startCount);
     WaterMark firstWaterMark = 11u;
     EXPECT_EQ(meta.SetRecvQueryWaterMark(firstItemKey, deviceId, firstWaterMark), E_OK);
 
     /**
-    * @tc.steps: step5. initialize new meta with storage
-    * @tc.expected: step5. the second item will be removed
-    */
+     * @tc.steps: step5. initialize new meta with storage
+     * @tc.expected: step5. the second item will be removed
+     */
     Metadata newMeta;
     ASSERT_EQ(newMeta.Initialize(&storage), E_OK);
 
     /**
-    * @tc.steps: step6. touch the first item
-    * @tc.expected: step6. E_OK it still exist
-    */
+     * @tc.steps: step6. touch the first item
+     * @tc.expected: step6. E_OK it still exist
+     */
     WaterMark exceptWaterMark;
     EXPECT_EQ(newMeta.GetRecvQueryWaterMark(firstItemKey, deviceId, exceptWaterMark), E_OK);
     EXPECT_EQ(exceptWaterMark, firstWaterMark);
 
     /**
-    * @tc.steps: step7. get the second item
-    * @tc.expected: step7. NOT_FOUND secondWaterMark is zero
-    */
+     * @tc.steps: step7. get the second item
+     * @tc.expected: step7. NOT_FOUND secondWaterMark is zero
+     */
     WaterMark secondWaterMark;
     std::string secondQueryId = std::to_string(startCount + 1);
     EXPECT_EQ(newMeta.GetRecvQueryWaterMark(secondQueryId, deviceId, secondWaterMark), E_OK);
@@ -1678,27 +1675,27 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, VerifyManagerQuerySyncStorage00
     InitVerifyStorageEnvironment(meta, storage, deviceId, startCount, maxStoreItems);
 
     /**
-    * @tc.steps: step3. insert a wrong Value
-    * @tc.expected: step3. E_OK
-    */
+     * @tc.steps: step3. insert a wrong Value
+     * @tc.expected: step3. E_OK
+     */
     std::string newQueryId = std::to_string(maxStoreItems);
     Key dbKey;
-    DBCommon::StringToVector(QuerySyncWaterMarkHelper::GetQuerySyncPrefixKey()
-        + DBCommon::TransferHashString(deviceId) + newQueryId, dbKey);
+    DBCommon::StringToVector(
+        QuerySyncWaterMarkHelper::GetQuerySyncPrefixKey() + DBCommon::TransferHashString(deviceId) + newQueryId, dbKey);
     Value wrongValue;
     EXPECT_EQ(storage.PutMetaData(dbKey, wrongValue, false), E_OK);
 
     /**
-    * @tc.steps: step4. initialize new meta with storage
-    * @tc.expected: step4. E_OK
-    */
+     * @tc.steps: step4. initialize new meta with storage
+     * @tc.expected: step4. E_OK
+     */
     Metadata newMeta;
     ASSERT_EQ(newMeta.Initialize(&storage), E_OK);
 
     /**
-    * @tc.steps: step5. touch the first item
-    * @tc.expected: step5. E_OK still exit
-    */
+     * @tc.steps: step5. touch the first item
+     * @tc.expected: step5. E_OK still exit
+     */
     std::string firstItemKey = std::to_string(startCount);
     WaterMark exceptWaterMark;
     EXPECT_EQ(newMeta.GetRecvQueryWaterMark(firstItemKey, deviceId, exceptWaterMark), E_OK);
@@ -1728,8 +1725,8 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, AllPredicateQuerySync001, TestS
      */
     Value value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end());
     Value value2(SCHEMA_VALUE2.begin(), SCHEMA_VALUE2.end());
-    Key key = {'1'};
-    Key key2 = {'2'};
+    Key key = { '1' };
+    Key key2 = { '2' };
     const int dataSize = 4000;
     for (int i = 0; i < dataSize; i++) {
         key.push_back(i);
@@ -1756,7 +1753,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, AllPredicateQuerySync001, TestS
      * @tc.expected: step4. onComplete should be called, DeviceB have {key11, SCHEMA_VALUE1} - {key19, SCHEMA_VALUE1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -1826,8 +1823,8 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, AllPredicateQuerySync003, TestS
      */
     Value value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end());
     Value value2(SCHEMA_VALUE2.begin(), SCHEMA_VALUE2.end());
-    Key key = {'1'};
-    Key key2 = {'2'};
+    Key key = { '1' };
+    Key key2 = { '2' };
     const int dataSize = 10;
     for (int i = 0; i < dataSize; i++) {
         key.push_back(i);
@@ -1854,7 +1851,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, AllPredicateQuerySync003, TestS
      * @tc.expected: step4. onComplete should be called, DeviceB have {key1, SCHEMA_VALUE1} - {key9, SCHEMA_VALUE1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -1892,7 +1889,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, AllPredicateQuerySync004, TestS
      * @tc.steps: step2. deviceB put {key11, SCHEMA_VALUE1} - {key19, SCHEMA_VALUE1}
      */
     Value value(SCHEMA_VALUE1.begin(), SCHEMA_VALUE1.end());
-    Key key = {'1'};
+    Key key = { '1' };
     const int dataSize = 10;
     for (int i = 0; i < dataSize; i++) {
         key.push_back(i);
@@ -1915,7 +1912,7 @@ HWTEST_F(DistributedDBSingleVerP2PQuerySyncTest, AllPredicateQuerySync004, TestS
      * @tc.expected: step4. onComplete should be called, DeviceA have {key11, SCHEMA_VALUE1} - {key19, SCHEMA_VALUE1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }

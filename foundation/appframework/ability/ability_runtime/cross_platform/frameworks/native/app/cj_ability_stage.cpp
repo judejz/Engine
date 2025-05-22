@@ -58,7 +58,7 @@ CJ_EXPORT CurrentHapModuleInfo* FFICJCurrentHapModuleInfo(int64_t id)
     }
 
     CurrentHapModuleInfo* buffer = static_cast<CurrentHapModuleInfo*>(malloc(sizeof(CurrentHapModuleInfo)));
- 
+
     if (buffer == nullptr) {
         HILOG_ERROR("Create CurrentHapMoudleInfo failed, CurrentHapMoudleInfo is nullptr.");
         return nullptr;
@@ -144,7 +144,7 @@ std::shared_ptr<CJAbilityStage> CJAbilityStage::Create(
     return std::make_shared<CJAbilityStage>(cjAbilityStageObject);
 }
 
-void CJAbilityStage::Init(const std::shared_ptr<Context> &context)
+void CJAbilityStage::Init(const std::shared_ptr<Context>& context)
 {
     AbilityStage::Init(context);
     if (!cjAbilityStageObject_) {

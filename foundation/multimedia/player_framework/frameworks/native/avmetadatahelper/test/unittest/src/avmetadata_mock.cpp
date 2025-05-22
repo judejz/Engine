@@ -24,13 +24,9 @@ using namespace AVMetadataTestParam;
 
 namespace OHOS {
 namespace Media {
-AVMetadataMock::AVMetadataMock()
-{
-}
+AVMetadataMock::AVMetadataMock() {}
 
-AVMetadataMock::~AVMetadataMock()
-{
-}
+AVMetadataMock::~AVMetadataMock() {}
 
 bool AVMetadataMock::CreateAVMetadataHelper()
 {
@@ -42,13 +38,13 @@ bool AVMetadataMock::CreateAVMetadataHelper()
     return true;
 }
 
-int32_t AVMetadataMock::SetSource(const std::string &uri, int32_t usage)
+int32_t AVMetadataMock::SetSource(const std::string& uri, int32_t usage)
 {
     UNITTEST_INFO_LOG("%s %s", __FUNCTION__, uri.c_str());
     return avMetadataHelper_->SetSource(uri, usage);
 }
 
-int32_t AVMetadataMock::SetSource(const std::string &path, int64_t offset, int64_t size, int32_t usage)
+int32_t AVMetadataMock::SetSource(const std::string& path, int64_t offset, int64_t size, int32_t usage)
 {
     UNITTEST_INFO_LOG("%s %s", __FUNCTION__, path.c_str());
     std::string file = path.substr(strlen("file://"));
@@ -82,7 +78,7 @@ void AVMetadataMock::PrintMetadata()
 {
     UNITTEST_INFO_LOG("%s", __FUNCTION__);
     auto resultMetas = avMetadataHelper_->ResolveMetadata();
-    for (const auto &[key, value]: resultMetas) {
+    for (const auto& [key, value] : resultMetas) {
         std::string prettyValue = value;
         if (key == AV_KEY_DURATION) {
             int64_t resultDuration = 0;
@@ -134,8 +130,8 @@ void AVMetadataMock::Release()
 }
 
 // only valid for little-endian order.
-int32_t AVMetadataMock::RGB565ToRGB888(const unsigned short *rgb565Buf, int rgb565Size,
-    unsigned char *rgb888Buf, int rgb888Size)
+int32_t AVMetadataMock::RGB565ToRGB888(
+    const unsigned short* rgb565Buf, int rgb565Size, unsigned char* rgb888Buf, int rgb888Size)
 {
     if (rgb565Buf == nullptr || rgb565Size <= 0 || rgb888Buf == nullptr || rgb888Size <= 0) {
         return -1;
@@ -157,35 +153,34 @@ int32_t AVMetadataMock::RGB565ToRGB888(const unsigned short *rgb565Buf, int rgb5
     return 0;
 }
 
-void AVMetadataMock::FrameToFile(std::shared_ptr<PixelMap> frame,
-    const char *fileName, int64_t timeUs, int32_t queryOption)
+void AVMetadataMock::FrameToFile(
+    std::shared_ptr<PixelMap> frame, const char* fileName, int64_t timeUs, int32_t queryOption)
 {
-    const uint8_t *data = frame->GetPixels();
+    const uint8_t* data = frame->GetPixels();
     EXPECT_NE(data, nullptr);
     int32_t bufferSize = frame->GetByteCount();
     const uint8_t MAX_FILE_PATH_LENGTH = 255;
     char filePath[MAX_FILE_PATH_LENGTH];
     if (access("/data/test/ThumbnailBak", 0) != F_OK) {
-        mkdir("/data/test/ThumbnailBak", 0777);  // 0777 is the file permission.
+        mkdir("/data/test/ThumbnailBak", 0777); // 0777 is the file permission.
     }
     auto ret = sprintf_s(filePath, MAX_FILE_PATH_LENGTH,
-        "/data/test/ThumbnailBak/%s_time_%" PRIi64 "_option_%d_width_%d_height_%d_color_%d.pixel",
-        fileName, timeUs, queryOption, frame->GetWidth(), frame->GetHeight(), frame->GetPixelFormat());
+        "/data/test/ThumbnailBak/%s_time_%" PRIi64 "_option_%d_width_%d_height_%d_color_%d.pixel", fileName, timeUs,
+        queryOption, frame->GetWidth(), frame->GetHeight(), frame->GetPixelFormat());
     if (ret <= 0) {
         std::cout << "generate file path failed" << std::endl;
         return;
     }
-    FILE *desFile = fopen(filePath, "wb");
+    FILE* desFile = fopen(filePath, "wb");
     ASSERT_NE(desFile, nullptr);
     int64_t dstBufferSize = fwrite(data, bufferSize, 1, desFile);
     EXPECT_EQ(dstBufferSize, 1);
     (void)fclose(desFile);
 }
 
-void AVMetadataMock::SurfaceToFile(std::shared_ptr<AVSharedMemory> frame,
-    const char *fileName)
+void AVMetadataMock::SurfaceToFile(std::shared_ptr<AVSharedMemory> frame, const char* fileName)
 {
-    const uint8_t *data = frame->GetBase();
+    const uint8_t* data = frame->GetBase();
     EXPECT_NE(data, nullptr);
     int32_t bufferSize = frame->GetSize();
     uint32_t flag = frame->GetFlags();
@@ -199,15 +194,15 @@ void AVMetadataMock::SurfaceToFile(std::shared_ptr<AVSharedMemory> frame,
         std::cout << "generate file path failed, flag:" << flag << std::endl;
         return;
     }
-    FILE *desFile = fopen(filePath, "wb");
+    FILE* desFile = fopen(filePath, "wb");
     ASSERT_NE(desFile, nullptr);
     int64_t dstBufferSize = fwrite(data, bufferSize, 1, desFile);
     EXPECT_EQ(dstBufferSize, 1);
     (void)fclose(desFile);
 }
 
-void AVMetadataMock::FrameToJpeg(std::shared_ptr<PixelMap> frame,
-    const char *fileName, int64_t timeUs, int32_t queryOption)
+void AVMetadataMock::FrameToJpeg(
+    std::shared_ptr<PixelMap> frame, const char* fileName, int64_t timeUs, int32_t queryOption)
 {
     const uint8_t MAX_FILE_PATH_LENGTH = 255;
     char filePath[MAX_FILE_PATH_LENGTH];
@@ -215,8 +210,8 @@ void AVMetadataMock::FrameToJpeg(std::shared_ptr<PixelMap> frame,
         mkdir("/data/test/ThumbnailBak", 0777); // permission 0777
     }
     auto ret = sprintf_s(filePath, MAX_FILE_PATH_LENGTH,
-        "/data/test/ThumbnailBak/%s_time_%" PRIi64 "_option_%d_width_%d_height_%d_color_%d.jpg",
-        fileName, timeUs, queryOption, frame->GetWidth(), frame->GetHeight(), frame->GetPixelFormat());
+        "/data/test/ThumbnailBak/%s_time_%" PRIi64 "_option_%d_width_%d_height_%d_color_%d.jpg", fileName, timeUs,
+        queryOption, frame->GetWidth(), frame->GetHeight(), frame->GetPixelFormat());
     if (ret <= 0) {
         std::cout << "generate file path failed" << std::endl;
         return;
@@ -227,19 +222,19 @@ void AVMetadataMock::FrameToJpeg(std::shared_ptr<PixelMap> frame,
             std::cout << "invalid rgb888Size" << std::endl;
             return;
         }
-        uint8_t *rgb888 = new (std::nothrow) uint8_t[rgb888Size];
+        uint8_t* rgb888 = new (std::nothrow) uint8_t[rgb888Size];
         if (rgb888 == nullptr) {
             std::cout << "alloc mem failed" << std::endl;
             return;
         }
-        const uint16_t *rgb565Data = reinterpret_cast<const uint16_t *>(frame->GetPixels());
+        const uint16_t* rgb565Data = reinterpret_cast<const uint16_t*>(frame->GetPixels());
         ret = RGB565ToRGB888(rgb565Data, frame->GetByteCount() / RGB565_PIXEL_BYTES, rgb888, rgb888Size);
         if (ret != 0) {
             std::cout << "convert rgb565 to rgb888 failed" << std::endl;
-            delete [] rgb888;
+            delete[] rgb888;
             return;
         }
-        delete [] rgb888;
+        delete[] rgb888;
     } else if (frame->GetPixelFormat() == PixelFormat::RGB_888) {
         return;
     } else {
@@ -252,31 +247,27 @@ void AVMetadataMock::FrameToJpeg(std::shared_ptr<PixelMap> frame,
     std::cout << "save to " << filePath << std::endl;
 }
 
-int32_t AVMetadataMock::GetTimeByFrameIndex(uint32_t index, uint64_t &time)
+int32_t AVMetadataMock::GetTimeByFrameIndex(uint32_t index, uint64_t& time)
 {
     return avMetadataHelper_->GetTimeByFrameIndex(index, time);
 }
 
-int32_t AVMetadataMock::GetFrameIndexByTime(uint64_t time, uint32_t &index)
+int32_t AVMetadataMock::GetFrameIndexByTime(uint64_t time, uint32_t& index)
 {
     return avMetadataHelper_->GetFrameIndexByTime(time, index);
 }
 
-AVMetadataTestBase::AVMetadataTestBase()
-{
-}
+AVMetadataTestBase::AVMetadataTestBase() {}
 
-AVMetadataTestBase::~AVMetadataTestBase()
-{
-}
+AVMetadataTestBase::~AVMetadataTestBase() {}
 
-bool AVMetadataTestBase::StrToInt64(const std::string &str, int64_t &value)
+bool AVMetadataTestBase::StrToInt64(const std::string& str, int64_t& value)
 {
     if (str.empty() || (!isdigit(str.front()) && (str.front() != '-'))) {
         return false;
     }
 
-    char *end = nullptr;
+    char* end = nullptr;
     errno = 0;
     auto addr = str.c_str();
     auto result = strtoll(addr, &end, 10); /* 10 means decimal */
@@ -292,10 +283,10 @@ bool AVMetadataTestBase::StrToInt64(const std::string &str, int64_t &value)
     return true;
 }
 
-bool AVMetadataTestBase::CompareMetadata(int32_t key, const std::string &result, const std::string &expected)
+bool AVMetadataTestBase::CompareMetadata(int32_t key, const std::string& result, const std::string& expected)
 {
-    std::string keyStr = (AVMETA_KEY_TO_STRING_MAP.count(key) == 0) ?
-        std::string(AVMETA_KEY_TO_STRING_MAP.at(key)) : std::to_string(key);
+    std::string keyStr = (AVMETA_KEY_TO_STRING_MAP.count(key) == 0) ? std::string(AVMETA_KEY_TO_STRING_MAP.at(key))
+                                                                    : std::to_string(key);
 
     do {
         if (key == AV_KEY_DURATION) {
@@ -318,18 +309,18 @@ bool AVMetadataTestBase::CompareMetadata(int32_t key, const std::string &result,
         return true;
     } while (0);
 
-    UNITTEST_INFO_LOG(">>>>>>>>>>>>>>>>>>>>>>>>>>[resolve failed] key = %s, result = %s, expected = %s",
-        keyStr.c_str(), result.c_str(), expected.c_str());
+    UNITTEST_INFO_LOG(">>>>>>>>>>>>>>>>>>>>>>>>>>[resolve failed] key = %s, result = %s, expected = %s", keyStr.c_str(),
+        result.c_str(), expected.c_str());
     return false;
 }
 
-bool AVMetadataTestBase::CompareMetadata(const std::unordered_map<int32_t, std::string> &result,
-    const std::unordered_map<int32_t, std::string> &expected)
+bool AVMetadataTestBase::CompareMetadata(
+    const std::unordered_map<int32_t, std::string>& result, const std::unordered_map<int32_t, std::string>& expected)
 {
     std::string resultValue;
     bool success = true;
 
-    for (const auto &[key, expectedValue] : expected) {
+    for (const auto& [key, expectedValue] : expected) {
         if (result.count(key) == 0) {
             resultValue = "";
         } else {
@@ -354,11 +345,10 @@ std::string AVMetadataTestBase::GetPrettyDuration(int64_t duration) // ms
     int64_t milliSec = duration % msPerSec;
 
     std::ostringstream oss;
-    oss << std::setfill('0')
-        << std::setw(2) << hour << ":" // Set the width of the output field to 2 for hour.
-        << std::setw(2) << min << ":"  // Set the width of the output field to 2 for min.
-        << std::setw(2) << sec << "."  // Set the width of the output field to 2 for sec.
-        << std::setw(3) << milliSec;   // Set the width of the output field to 3 for milliSec.
+    oss << std::setfill('0') << std::setw(2) << hour << ":" // Set the width of the output field to 2 for hour.
+        << std::setw(2) << min << ":"                       // Set the width of the output field to 2 for min.
+        << std::setw(2) << sec << "."                       // Set the width of the output field to 2 for sec.
+        << std::setw(3) << milliSec;                        // Set the width of the output field to 3 for milliSec.
 
     return oss.str();
 }

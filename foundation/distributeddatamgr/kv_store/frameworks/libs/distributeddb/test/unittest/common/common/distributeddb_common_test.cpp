@@ -26,18 +26,18 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    std::string g_testDir;
+std::string g_testDir;
 
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
 
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
 
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        std::placeholders::_1, std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, std::placeholders::_1,
+    std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
 class DistributedDBCommonTest : public testing::Test {
 public:
@@ -85,8 +85,9 @@ HWTEST_F(DistributedDBCommonTest, RemoveAllFilesOfDirectory, TestSize.Level1)
 
     EXPECT_EQ(OS::CreateFileByFileName(g_testDir + "/fileLevel1_1"), E_OK);
     EXPECT_EQ(OS::CreateFileByFileName(g_testDir + "/dirLevel1_1/" + "/fileLevel2_1"), E_OK);
-    EXPECT_EQ(DBCommon::CreateDirectory(g_testDir + "/dirLevel1_1/" + "/dirLevel2_2/" +
-        "/dirLevel3_1/"+ "/fileLevel4_1/"), E_OK);
+    EXPECT_EQ(
+        DBCommon::CreateDirectory(g_testDir + "/dirLevel1_1/" + "/dirLevel2_2/" + "/dirLevel3_1/" + "/fileLevel4_1/"),
+        E_OK);
 
     EXPECT_EQ(DBCommon::RemoveAllFilesOfDirectory(g_testDir), E_OK);
 
@@ -120,14 +121,14 @@ HWTEST_F(DistributedDBCommonTest, SameProcessReLockFile, TestSize.Level1)
 {
     // block mode
     EXPECT_EQ(OS::CreateFileByFileName(g_testDir + "/blockmode"), E_OK);
-    OS::FileHandle *fd = nullptr;
+    OS::FileHandle* fd = nullptr;
     EXPECT_EQ(OS::OpenFile(g_testDir + "/blockmode", fd), E_OK);
 
     EXPECT_EQ(OS::FileLock(fd, true), E_OK);
     EXPECT_EQ(OS::FileLock(fd, true), E_OK);
 
     // normal mode
-    OS::FileHandle *fd2 = nullptr;
+    OS::FileHandle* fd2 = nullptr;
     EXPECT_EQ(OS::CreateFileByFileName(g_testDir + "/normalmode"), E_OK);
     EXPECT_EQ(OS::OpenFile(g_testDir + "/normalmode", fd2), E_OK);
     EXPECT_EQ(OS::FileLock(fd2, true), E_OK);
@@ -151,7 +152,7 @@ HWTEST_F(DistributedDBCommonTest, SameProcessReUnLockFile, TestSize.Level1)
 {
     // unlock normal file twice
     EXPECT_EQ(OS::CreateFileByFileName(g_testDir + "/normalmode"), E_OK);
-    OS::FileHandle *fd = nullptr;
+    OS::FileHandle* fd = nullptr;
     EXPECT_EQ(OS::OpenFile(g_testDir + "/normalmode", fd), E_OK);
     EXPECT_EQ(OS::FileUnlock(fd), E_OK);
     EXPECT_EQ(OS::CloseFile(fd), E_OK);
@@ -195,7 +196,7 @@ bool waitForStep(int step, int retryTimes)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     while (retryTimes >= 0 && !OS::CheckPathExistence(g_testDir + "/LOCK_step_" + std::to_string(step))) {
-        retryTimes = retryTimes - 1; // wait 10ms one times
+        retryTimes = retryTimes - 1;                                // wait 10ms one times
         std::this_thread::sleep_for(std::chrono::milliseconds(10)); // once 10 ms
     }
     return (retryTimes > 0);
@@ -205,7 +206,7 @@ void createStepFlag(int step)
 {
     EXPECT_EQ(OS::CreateFileByFileName(g_testDir + "/LOCK_step_" + std::to_string(step)), E_OK);
 }
-}
+} // namespace
 
 /**
  * @tc.name: DiffProcessLockFile
@@ -216,7 +217,7 @@ void createStepFlag(int step)
  */
 HWTEST_F(DistributedDBCommonTest, DiffProcessLockFile, TestSize.Level1)
 {
-    OS::FileHandle *fd = nullptr;
+    OS::FileHandle* fd = nullptr;
     EXPECT_EQ(OS::OpenFile(g_testDir + DBConstant::DB_LOCK_POSTFIX, fd), E_OK);
     EXPECT_EQ(OS::FileLock(fd, false), E_OK);
     sleep(1);
@@ -225,8 +226,7 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessLockFile, TestSize.Level1)
     ASSERT_TRUE(pid >= 0);
     if (pid < 0) {
         return;
-    }
-    else if (pid == 0) {
+    } else if (pid == 0) {
         LOGI("child process begin!");
         OS::FileHandle ChildFd;
         EXPECT_EQ(OS::OpenFile(g_testDir + DBConstant::DB_LOCK_POSTFIX, ChildFd), E_OK);
@@ -265,8 +265,7 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessLockFileBlocked, TestSize.Level1)
     ASSERT_TRUE(pid >= 0);
     if (pid < 0) {
         return;
-    }
-    else if (pid == 0) {
+    } else if (pid == 0) {
         LOGI("child process begin!");
         EXPECT_FALSE(OS::CheckPathExistence(g_testDir + "/LOCK_step_1"));
         OS::FileHandle ChildFd;
@@ -291,12 +290,12 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessLockFileBlocked, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DiffProcessGetDBBlocked
-  * @tc.desc: Test block other process get kvstore when db locked.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DiffProcessGetDBBlocked
+ * @tc.desc: Test block other process get kvstore when db locked.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBCommonTest, DiffProcessGetDBBlocked, TestSize.Level1)
 {
     std::string storeId = "DiffProcessGetDBBlocked";
@@ -315,7 +314,7 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessGetDBBlocked, TestSize.Level1)
     if (pid == 0) {
         LOGI("child process begin!");
         ASSERT_TRUE(waitForStep(1, 10));
-        KvStoreNbDelegate::Option option = {true, false, false};
+        KvStoreNbDelegate::Option option = { true, false, false };
         option.isNeedIntegrityCheck = true;
         g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
         EXPECT_TRUE(g_kvDelegateStatus == BUSY);
@@ -336,12 +335,12 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessGetDBBlocked, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DiffProcessDeleteDBBlocked
-  * @tc.desc: Test block other process delete kvstore when db locked.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DiffProcessDeleteDBBlocked
+ * @tc.desc: Test block other process delete kvstore when db locked.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBCommonTest, DiffProcessDeleteDBBlocked, TestSize.Level1)
 {
     std::string storeId = "DiffProcessDeleteDBBlocked";
@@ -353,7 +352,7 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessDeleteDBBlocked, TestSize.Level1)
     EXPECT_EQ(OS::CreateFileByFileName(lockFile), E_OK);
     LOGI("Create lock file[%s]", lockFile.c_str());
 
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.isNeedIntegrityCheck = true;
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -384,12 +383,12 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessDeleteDBBlocked, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DiffProcessGetDBBlocked001
-  * @tc.desc: Test block other process get kvstore when db locked.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DiffProcessGetDBBlocked001
+ * @tc.desc: Test block other process get kvstore when db locked.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBCommonTest, DiffProcessGetDBBlocked001, TestSize.Level1)
 {
     std::string storeId = "DiffProcessGetDBBlocked001";
@@ -408,7 +407,7 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessGetDBBlocked001, TestSize.Level1)
     if (pid == 0) {
         LOGI("child process begin!");
         ASSERT_TRUE(waitForStep(1, 10));
-        KvStoreNbDelegate::Option option = {true, false, false};
+        KvStoreNbDelegate::Option option = { true, false, false };
         option.isNeedIntegrityCheck = true;
         g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
         ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -430,16 +429,16 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessGetDBBlocked001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DiffProcessGetDB
-  * @tc.desc: Test block other process get kvstore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DiffProcessGetDB
+ * @tc.desc: Test block other process get kvstore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBCommonTest, DiffProcessGetDB, TestSize.Level1)
 {
     std::string storeId = "DiffProcessGetDB";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.isNeedIntegrityCheck = true;
     LOGI("begin fork new process!!");
     pid_t pid = fork();
@@ -465,16 +464,16 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessGetDB, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DiffProcessDeleteDB
-  * @tc.desc: Test block other process delete kvstore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DiffProcessDeleteDB
+ * @tc.desc: Test block other process delete kvstore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBCommonTest, DiffProcessDeleteDB, TestSize.Level1)
 {
     std::string storeId = "DiffProcessGetDB";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.isNeedIntegrityCheck = true;
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -503,16 +502,16 @@ HWTEST_F(DistributedDBCommonTest, DiffProcessDeleteDB, TestSize.Level1)
 }
 
 /**
-  * @tc.name: DiffProcessGetAndDeleteDB
-  * @tc.desc: Test block other process delete kvstore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: sunpeng
-  */
+ * @tc.name: DiffProcessGetAndDeleteDB
+ * @tc.desc: Test block other process delete kvstore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBCommonTest, DiffProcessGetAndDeleteDB, TestSize.Level1)
 {
     std::string storeId = "DiffProcessGetAndDeleteDB";
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     option.isNeedIntegrityCheck = true;
     g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -571,4 +570,4 @@ HWTEST_F(DistributedDBCommonTest, PerformanceAnalysisTest001, TestSize.Level1)
     EXPECT_EQ(count1, count1);
     EXPECT_EQ(count1, threadCount);
 }
-}
+} // namespace

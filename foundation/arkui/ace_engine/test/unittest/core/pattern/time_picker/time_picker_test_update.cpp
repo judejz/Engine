@@ -67,7 +67,7 @@ using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-    const int SHOW_COUNT = 7;
+const int SHOW_COUNT = 7;
 } // namespace
 class TimePickerPatternTestUpdate : public testing::Test {
 public:
@@ -115,20 +115,19 @@ void TimePickerPatternTestUpdate::TearDownTestSuite()
 void TimePickerPatternTestUpdate::SetUp()
 {
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
-    EXPECT_CALL(*themeManager, GetTheme(_))
-        .WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
-            if (type == IconTheme::TypeId()) {
-                return AceType::MakeRefPtr<IconTheme>();
-            } else if (type == DialogTheme::TypeId()) {
-                return AceType::MakeRefPtr<DialogTheme>();
-            } else if (type == PickerTheme::TypeId()) {
-                return MockThemeDefault::GetPickerTheme();
-            } else if (type == ButtonTheme::TypeId()) {
-                return AceType::MakeRefPtr<ButtonTheme>();
-            } else {
-                return nullptr;
-            }
-        });
+    EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly([](ThemeType type) -> RefPtr<Theme> {
+        if (type == IconTheme::TypeId()) {
+            return AceType::MakeRefPtr<IconTheme>();
+        } else if (type == DialogTheme::TypeId()) {
+            return AceType::MakeRefPtr<DialogTheme>();
+        } else if (type == PickerTheme::TypeId()) {
+            return MockThemeDefault::GetPickerTheme();
+        } else if (type == ButtonTheme::TypeId()) {
+            return AceType::MakeRefPtr<ButtonTheme>();
+        } else {
+            return nullptr;
+        }
+    });
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
 }
 
@@ -174,7 +173,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView002, TestSize.Level1)
     info1.fontWeight = FontWeight::W100;
     info2.fontWeight = FontWeight::W200;
     info3.fontWeight = FontWeight::W400;
-    
+
     buttonInfos.push_back(info1);
     buttonInfos.push_back(info2);
     buttonInfos.push_back(info3);
@@ -241,7 +240,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView003, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -280,7 +279,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView004, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -320,7 +319,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView005, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -329,7 +328,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView005, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval, Ace::FontStyle::ITALIC);
 }
@@ -361,7 +360,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView006, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -370,7 +369,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView006, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval, ButtonType::CIRCLE);
 }
@@ -402,7 +401,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView007, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -411,7 +410,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView007, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetButtonStyleValue();
     EXPECT_EQ(testval, ButtonStyleMode::EMPHASIZE);
 }
@@ -443,7 +442,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView008, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -452,7 +451,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView008, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetButtonRoleValue();
     EXPECT_EQ(testval, ButtonRole::ERROR);
 }
@@ -487,7 +486,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView009, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -498,7 +497,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView009, TestSize.Level1)
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetButtonRoleValue();
     EXPECT_EQ(testval, ButtonRole::ERROR);
-    
+
     sizet++;
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval2 = layoutProperty->GetButtonRoleValue();
@@ -535,7 +534,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView010, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -546,7 +545,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView010, TestSize.Level1)
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetButtonStyleValue();
     EXPECT_EQ(testval, ButtonStyleMode::EMPHASIZE);
-    
+
     sizet++;
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval2 = layoutProperty->GetButtonStyleValue();
@@ -583,7 +582,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView011, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -592,13 +591,13 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView011, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval, ButtonType::CIRCLE);
 
     sizet++;
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval2 = layoutProperty->GetTypeValue();
     EXPECT_EQ(testval2, ButtonType::CAPSULE);
 }
@@ -633,7 +632,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView012, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -642,13 +641,13 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView012, TestSize.Level1)
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(buttonTheme));
 
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval, Ace::FontStyle::ITALIC);
 
     sizet++;
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
-    
+
     auto testval2 = layoutProperty->GetFontStyleValue();
     EXPECT_EQ(testval2, Ace::FontStyle::NONE);
 }
@@ -682,7 +681,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView013, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -730,7 +729,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView014, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -778,7 +777,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView015, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -820,7 +819,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView016, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -858,7 +857,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView017, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -896,7 +895,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView018, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -937,7 +936,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView019, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -983,7 +982,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView020, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1032,7 +1031,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView021, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1081,7 +1080,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView022, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1123,7 +1122,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView023, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1134,7 +1133,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView023, TestSize.Level1)
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetFontSizeValue();
     EXPECT_EQ(testval, Dimension(1));
-    
+
     auto testval3 = layoutProperty->GetFontColorValue();
     EXPECT_EQ(testval3, Color::GREEN);
 }
@@ -1165,7 +1164,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView024, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1176,7 +1175,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView024, TestSize.Level1)
     TimePickerDialogView::UpdateButtonStyles(buttonInfos, sizet, layoutProperty, renderContext);
     auto testval = layoutProperty->GetFontSizeValue();
     EXPECT_EQ(testval, Dimension(100));
-    
+
     auto testval3 = layoutProperty->GetFontColorValue();
     EXPECT_EQ(testval3, Color::FOREGROUND);
 }
@@ -1212,7 +1211,7 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerDialogView025, TestSize.Level1)
         ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ButtonPattern>(); });
     CHECK_NULL_VOID(buttonNode);
     auto layoutProperty = buttonNode->GetLayoutProperty<ButtonLayoutProperty>();
-    
+
     auto renderContext = buttonNode->GetRenderContext();
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
@@ -1406,8 +1405,8 @@ HWTEST_F(TimePickerPatternTestUpdate, TimePickerModelNGTest002, TestSize.Level1)
     TimePickerDialogEvent timePickerDialogEvent;
     std::vector<ButtonInfo> buttonInfos;
 
-    timePickerDialogModelNG.SetTimePickerDialogShow(pickerDialog, settingData, std::move(onCancel),
-        std::move(onAccept), std::move(onChange), timePickerDialogEvent, buttonInfos);
+    timePickerDialogModelNG.SetTimePickerDialogShow(pickerDialog, settingData, std::move(onCancel), std::move(onAccept),
+        std::move(onChange), timePickerDialogEvent, buttonInfos);
     ASSERT_NE(frameNode, nullptr);
 }
 

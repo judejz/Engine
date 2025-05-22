@@ -35,6 +35,6 @@ std::shared_ptr<Context> GetStageModeContext(napi_env env, napi_value object)
     auto weakContext = static_cast<std::weak_ptr<Context>*>(wrapped);
     return weakContext != nullptr ? weakContext->lock() : nullptr;
 }
-}  // namespace Platform
-}  // namespace AbilityRuntime
-}  // namespace OHOS
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS

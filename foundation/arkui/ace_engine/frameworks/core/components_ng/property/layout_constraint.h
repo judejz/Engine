@@ -48,7 +48,7 @@ struct LayoutConstraintT {
             return false;
         }
         auto heightBothInf = GreaterOrEqualToInfinity(first.Height().value_or(0.0f)) &&
-                            GreaterOrEqualToInfinity(second.Height().value_or(0.0f));
+                             GreaterOrEqualToInfinity(second.Height().value_or(0.0f));
         if (!heightBothInf && !NearEqual(first.Height().value_or(0), second.Height().value_or(0))) {
             return false;
         }

@@ -38,17 +38,17 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 class NET_SYMBOL_VISIBLE NetPolicyService : public SystemAbility,
-                         public NetPolicyServiceStub,
-                         public std::enable_shared_from_this<NetPolicyService> {
+                                            public NetPolicyServiceStub,
+                                            public std::enable_shared_from_this<NetPolicyService> {
     DECLARE_DELAYED_SINGLETON(NetPolicyService)
     DECLARE_SYSTEM_ABILITY(NetPolicyService)
 
 public:
     void OnStart() override;
     void OnStop() override;
-    int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
+    int32_t Dump(int32_t fd, const std::vector<std::u16string>& args) override;
 
     /**
      * Set the network policy for the specified UID.
@@ -66,7 +66,7 @@ public:
      *      For details, see {@link NetUidPolicy}.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetPolicyByUid(uint32_t uid, uint32_t &policy) override;
+    int32_t GetPolicyByUid(uint32_t uid, uint32_t& policy) override;
 
     /**
      * Get the application UIDs of the specified policy.
@@ -75,7 +75,7 @@ public:
      * @param uids The list of UIDs
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids) override;
+    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids) override;
 
     /**
      * Get the status whether the specified uid app can access the metered network or non-metered network.
@@ -85,7 +85,7 @@ public:
      *      Return false means it's not allowed to access the network.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed) override;
+    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed) override;
 
     /**
      * Get the status whether the specified uid app can access the specified iface network.
@@ -95,42 +95,42 @@ public:
      *      Return false means it's not allowed to access the network.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed) override;
+    int32_t IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed) override;
 
     /**
      * Register network policy change callback.
      * @param callback Interface type pointer.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) override;
+    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) override;
 
     /**
      * Unregister network policy change callback.
      * @param callback Interface type pointer.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) override;
+    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) override;
 
     /**
      * Set policies by NetPolicyQuotaPolicy.
      * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies) override;
+    int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies) override;
 
     /**
      * Get network policies.
      * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies) override;
+    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies) override;
 
     /**
      * Reset network policies\rules\quota policies\firewall rules.
      * @param simId Specify the matched simId of quota policy.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t ResetPolicies(const std::string &simId) override;
+    int32_t ResetPolicies(const std::string& simId) override;
 
     /**
      * Control if apps can use data on background.
@@ -145,7 +145,7 @@ public:
      *      False is not allowed to use data on background.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetBackgroundPolicy(bool &backgroundPolicy) override;
+    int32_t GetBackgroundPolicy(bool& backgroundPolicy) override;
 
     /**
      * Get the background network restriction policy for the specified uid.
@@ -154,7 +154,7 @@ public:
      *      For details, see {@link NetBackgroundPolicy}.
      * @return uint32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid) override;
+    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid) override;
 
     /**
      * Update the limit or warning remind time of quota policy.
@@ -163,7 +163,7 @@ public:
      * @param remindType {@link RemindType}.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType) override;
+    int32_t UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType) override;
 
     /**
      * Set the UID into device idle allow list.
@@ -171,14 +171,14 @@ public:
      * @param isAllowed The UID is into allowed list or not.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) override;
+    int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) override;
 
     /**
      * Get the allow list of UID in device idle mode.
      * @param uids The list of UIDs
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetDeviceIdleTrustlist(std::vector<uint32_t> &uids) override;
+    int32_t GetDeviceIdleTrustlist(std::vector<uint32_t>& uids) override;
 
     /**
      * Process network policy in device idle mode.
@@ -193,7 +193,7 @@ public:
      * @param uids The list of UIDs.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetPowerSaveTrustlist(std::vector<uint32_t> &uids) override;
+    int32_t GetPowerSaveTrustlist(std::vector<uint32_t>& uids) override;
 
     /**
      * Set the UID into power save allow list.
@@ -201,7 +201,7 @@ public:
      * @param isAllowed The UID is into allowed list or not.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) override;
+    int32_t SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) override;
 
     /**
      * Process network policy in Power Save mode.
@@ -217,8 +217,8 @@ public:
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
     int32_t CheckPermission() override;
-	
-	/**
+
+    /**
      * factory reset net policies
      *
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
@@ -258,15 +258,15 @@ public:
      * @param status true for allowed, false for disallowed
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) override;
+    int32_t SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status) override;
 
 protected:
-    void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
-    void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
+    void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
+    void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
 
 private:
     void Init();
-    int32_t GetDumpMessage(std::string &message);
+    int32_t GetDumpMessage(std::string& message);
 
     void OnNetSysRestart();
     void UpdateNetAccessPolicyToMapFromDB();
@@ -310,6 +310,7 @@ private:
                 return NETMANAGER_ERR_LOCAL_PTR_NULL;
             }
         }
+
     private:
         std::shared_ptr<NetPolicyService> netPolicy_ = nullptr;
     };

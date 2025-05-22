@@ -30,7 +30,7 @@ using namespace OHOS::FileManagement::LibN;
 using namespace std;
 constexpr size_t MAX_XATTR_SIZE = 4096;
 
-static bool IsIllegalXattr(const char *key, const char *value)
+static bool IsIllegalXattr(const char* key, const char* value)
 {
     bool isIllegalKey = strnlen(key, MAX_XATTR_SIZE + 1) > MAX_XATTR_SIZE;
     if (isIllegalKey) {
@@ -43,9 +43,7 @@ static bool IsIllegalXattr(const char *key, const char *value)
     return isIllegalKey || isIllegalValue;
 }
 
-static int32_t GetXattrCore(const char *path,
-                            const char *key,
-                            std::shared_ptr<string> result)
+static int32_t GetXattrCore(const char* path, const char* key, std::shared_ptr<string> result)
 {
     ssize_t xAttrSize = getxattr(path, key, nullptr, 0);
     if (xAttrSize == -1 || xAttrSize == 0) {
@@ -166,17 +164,14 @@ napi_value Xattr::GetAsync(napi_env env, napi_callback_info info)
     };
     auto cbComplete = [result](napi_env env, NError err) -> NVal {
         if (err) {
-            return {env, err.GetNapiErr(env)};
+            return { env, err.GetNapiErr(env) };
         }
-        return {NVal::CreateUTF8String(env, *result)};
+        return { NVal::CreateUTF8String(env, *result) };
     };
     static const std::string PROCEDURE_NAME = "GetXattr";
     NVal thisVar(env, funcArg.GetThisVar());
-    return NAsyncWorkPromise(env, thisVar)
-        .Schedule(PROCEDURE_NAME, cbExec, cbComplete)
-        .val_;
+    return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_NAME, cbExec, cbComplete).val_;
 }
-
 
 napi_value Xattr::SetAsync(napi_env env, napi_callback_info info)
 {
@@ -220,14 +215,13 @@ napi_value Xattr::SetAsync(napi_env env, napi_callback_info info)
     };
     auto cbComplete = [](napi_env env, NError err) -> NVal {
         if (err) {
-            return {env, err.GetNapiErr(env)};
+            return { env, err.GetNapiErr(env) };
         }
         return NVal::CreateUndefined(env);
     };
     static const std::string PROCEDURE_NAME = "SetXattr";
     NVal thisVar(env, funcArg.GetThisVar());
-    return NAsyncWorkPromise(env, thisVar)
-        .Schedule(PROCEDURE_NAME, cbExec, cbComplete).val_;
+    return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_NAME, cbExec, cbComplete).val_;
 }
 } // namespace ModuleFileIO
 } // namespace FileManagement

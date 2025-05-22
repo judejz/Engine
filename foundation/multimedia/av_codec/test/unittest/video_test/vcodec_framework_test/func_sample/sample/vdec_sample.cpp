@@ -35,16 +35,14 @@ constexpr uint8_t H265_VPS = 32;
 constexpr uint8_t H265_SPS = 33;
 constexpr uint8_t H265_PPS = 34;
 constexpr uint32_t BUFFER_COUNT = 59;
-constexpr uint8_t SHA_AVC[SHA512_DIGEST_LENGTH] = {
-    0x3d, 0xc4, 0x3f, 0x67, 0x74, 0x18, 0xc6, 0xfb, 0xf3, 0x03, 0x56, 0x52, 0xf8, 0xa9, 0xf2, 0x7f,
-    0x54, 0xdb, 0xfc, 0x69, 0x82, 0xeb, 0x30, 0x34, 0x62, 0x2f, 0x87, 0x92, 0xcc, 0x31, 0xa2, 0xd3,
-    0x79, 0xa8, 0xc8, 0xc1, 0xae, 0x2e, 0x93, 0x58, 0x5f, 0x65, 0xf7, 0xab, 0x64, 0x32, 0xb3, 0x40,
-    0xf3, 0x3b, 0x01, 0x1a, 0x75, 0xfa, 0x0e, 0x57, 0xde, 0x48, 0x40, 0xc7, 0x92, 0x7d, 0x14, 0xe8};
-constexpr uint8_t SHA_HEVC[SHA512_DIGEST_LENGTH] = {
-    0x09, 0x48, 0x29, 0x0f, 0xe3, 0x2a, 0xe6, 0x27, 0x33, 0xb1, 0x02, 0x84, 0x57, 0xbd, 0x8a, 0x4d,
-    0xd1, 0xab, 0x3b, 0xa4, 0x1a, 0x33, 0xdd, 0x53, 0x3a, 0x0f, 0x16, 0x82, 0xea, 0xa6, 0x32, 0x6b,
-    0xef, 0x2f, 0x67, 0xaa, 0x70, 0xd6, 0xae, 0xd9, 0xbe, 0x87, 0x1b, 0x4e, 0xb6, 0x4b, 0x66, 0x6e,
-    0xaa, 0xbb, 0x15, 0x24, 0xc1, 0xb0, 0x17, 0xd2, 0x47, 0xf0, 0x19, 0x27, 0xbd, 0xfb, 0xfa, 0x9f};
+constexpr uint8_t SHA_AVC[SHA512_DIGEST_LENGTH] = { 0x3d, 0xc4, 0x3f, 0x67, 0x74, 0x18, 0xc6, 0xfb, 0xf3, 0x03, 0x56,
+    0x52, 0xf8, 0xa9, 0xf2, 0x7f, 0x54, 0xdb, 0xfc, 0x69, 0x82, 0xeb, 0x30, 0x34, 0x62, 0x2f, 0x87, 0x92, 0xcc, 0x31,
+    0xa2, 0xd3, 0x79, 0xa8, 0xc8, 0xc1, 0xae, 0x2e, 0x93, 0x58, 0x5f, 0x65, 0xf7, 0xab, 0x64, 0x32, 0xb3, 0x40, 0xf3,
+    0x3b, 0x01, 0x1a, 0x75, 0xfa, 0x0e, 0x57, 0xde, 0x48, 0x40, 0xc7, 0x92, 0x7d, 0x14, 0xe8 };
+constexpr uint8_t SHA_HEVC[SHA512_DIGEST_LENGTH] = { 0x09, 0x48, 0x29, 0x0f, 0xe3, 0x2a, 0xe6, 0x27, 0x33, 0xb1, 0x02,
+    0x84, 0x57, 0xbd, 0x8a, 0x4d, 0xd1, 0xab, 0x3b, 0xa4, 0x1a, 0x33, 0xdd, 0x53, 0x3a, 0x0f, 0x16, 0x82, 0xea, 0xa6,
+    0x32, 0x6b, 0xef, 0x2f, 0x67, 0xaa, 0x70, 0xd6, 0xae, 0xd9, 0xbe, 0x87, 0x1b, 0x4e, 0xb6, 0x4b, 0x66, 0x6e, 0xaa,
+    0xbb, 0x15, 0x24, 0xc1, 0xb0, 0x17, 0xd2, 0x47, 0xf0, 0x19, 0x27, 0xbd, 0xfb, 0xfa, 0x9f };
 
 uint8_t g_mdTest[SHA512_DIGEST_LENGTH];
 std::atomic<uint32_t> g_shaBufferCount = 0;
@@ -58,7 +56,7 @@ static inline int64_t GetTimeUs()
     return (static_cast<int64_t>(now.tv_sec) * 1000'000 + (now.tv_nsec / 1000));
 }
 
-void UpdateSHA(std::unique_ptr<std::ofstream> &outFile, const char *addr, int32_t size, bool needCheckSHA)
+void UpdateSHA(std::unique_ptr<std::ofstream>& outFile, const char* addr, int32_t size, bool needCheckSHA)
 {
     if (needCheckSHA) {
         ++g_shaBufferCount;
@@ -179,7 +177,7 @@ void VDecCallbackTestExt::OnNewOutputData(uint32_t index, std::shared_ptr<AVBuff
     signal_->outCond_.notify_all();
 }
 
-TestConsumerListener::TestConsumerListener(Surface *cs, std::string_view name, bool needCheckSHA)
+TestConsumerListener::TestConsumerListener(Surface* cs, std::string_view name, bool needCheckSHA)
 {
     cs_ = cs;
     needCheckSHA_ = needCheckSHA;
@@ -202,7 +200,7 @@ void TestConsumerListener::OnBufferAvailable()
     cs_->AcquireBuffer(buffer, flushFence, timestamp_, damage_);
 
     if (VideoDecSample::needDump_) {
-        (void)outFile_->write(reinterpret_cast<char *>(buffer->GetVirAddr()), buffer->GetSize());
+        (void)outFile_->write(reinterpret_cast<char*>(buffer->GetVirAddr()), buffer->GetSize());
     }
     cs_->ReleaseBuffer(buffer, -1);
 }
@@ -225,14 +223,14 @@ VideoDecSample::~VideoDecSample()
     }
 }
 
-bool VideoDecSample::CreateVideoDecMockByMime(const std::string &mime)
+bool VideoDecSample::CreateVideoDecMockByMime(const std::string& mime)
 {
     videoDec_ = VCodecMockFactory::CreateVideoDecMockByMime(mime);
     return videoDec_ != nullptr;
 }
 
 bool VideoDecSample::needDump_ = false;
-bool VideoDecSample::CreateVideoDecMockByName(const std::string &name)
+bool VideoDecSample::CreateVideoDecMockByName(const std::string& name)
 {
     videoDec_ = VCodecMockFactory::CreateVideoDecMockByName(name);
     return videoDec_ != nullptr;
@@ -361,7 +359,7 @@ int32_t VideoDecSample::SetParameter(std::shared_ptr<FormatMock> format)
     return videoDec_->SetParameter(format);
 }
 
-int32_t VideoDecSample::PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecSample::PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr)
 {
     if (videoDec_ == nullptr) {
         return AV_ERR_UNKNOWN;
@@ -427,13 +425,13 @@ bool VideoDecSample::IsValid()
     return videoDec_->IsValid();
 }
 
-void VideoDecSample::SetOutPath(const std::string &path)
+void VideoDecSample::SetOutPath(const std::string& path)
 {
     outPath_ = path + ".yuv";
     outSurfacePath_ = path + ".rgba";
 }
 
-void VideoDecSample::SetSource(const std::string &path)
+void VideoDecSample::SetSource(const std::string& path)
 {
     inPath_ = path;
 }
@@ -573,7 +571,7 @@ void VideoDecSample::InputLoopFunc()
     }
 }
 
-bool VideoDecSample::IsCodecData(const uint8_t *const bufferAddr)
+bool VideoDecSample::IsCodecData(const uint8_t* const bufferAddr)
 {
     uint8_t naluType = isH264Stream_ ? (bufferAddr[FRAME_HEAD_LEN] & H264_NALU_TYPE_MASK)
                                      : ((bufferAddr[FRAME_HEAD_LEN] & H265_NALU_TYPE_MASK) >> 1);
@@ -584,7 +582,7 @@ bool VideoDecSample::IsCodecData(const uint8_t *const bufferAddr)
     return false;
 }
 
-int32_t VideoDecSample::ReadOneFrame(uint8_t *bufferAddr, uint32_t &flags)
+int32_t VideoDecSample::ReadOneFrame(uint8_t* bufferAddr, uint32_t& flags)
 {
     char ch[FRAME_HEAD_LEN] = {};
     (void)inFile_->read(ch, FRAME_HEAD_LEN);
@@ -592,7 +590,7 @@ int32_t VideoDecSample::ReadOneFrame(uint8_t *bufferAddr, uint32_t &flags)
         static_cast<uint32_t>(((ch[3] & 0xFF)) | ((ch[2] & 0xFF) << OFFSET_8) | ((ch[1] & 0xFF) << OFFSET_16) |
                               ((ch[0] & 0xFF) << OFFSET_24)); // 0 1 2 3: avcc frame head offset
 
-    (void)inFile_->read(reinterpret_cast<char *>(bufferAddr + FRAME_HEAD_LEN), bufferSize);
+    (void)inFile_->read(reinterpret_cast<char*>(bufferAddr + FRAME_HEAD_LEN), bufferSize);
     bufferAddr[0] = 0;
     bufferAddr[1] = 0;
     bufferAddr[2] = 0; // 2: annexB frame head offset 2
@@ -606,7 +604,7 @@ int32_t VideoDecSample::ReadOneFrame(uint8_t *bufferAddr, uint32_t &flags)
 
 void VideoDecSample::CheckSHA()
 {
-    const uint8_t *sha = nullptr;
+    const uint8_t* sha = nullptr;
     switch (testParam_) {
         case VCodecTestParam::SW_AVC:
         case VCodecTestParam::HW_AVC:
@@ -633,9 +631,9 @@ int32_t VideoDecSample::InputLoopInner()
 {
     uint32_t index = signal_->inIndexQueue_.front();
     std::shared_ptr<AVMemoryMock> buffer = signal_->inMemoryQueue_.front();
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer != nullptr, AV_ERR_INVALID_VAL, "Fatal: GetInputBuffer fail, index: %d",
-                                      index);
-    struct OH_AVCodecBufferAttr attr = {0, 0, 0, AVCODEC_BUFFER_FLAG_NONE};
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        buffer != nullptr, AV_ERR_INVALID_VAL, "Fatal: GetInputBuffer fail, index: %d", index);
+    struct OH_AVCodecBufferAttr attr = { 0, 0, 0, AVCODEC_BUFFER_FLAG_NONE };
 
     auto bufferSize = ReadOneFrame(buffer->GetAddr(), attr.flags);
     if (inFile_->eof()) {
@@ -681,8 +679,8 @@ void VideoDecSample::OutputLoopFunc()
 
 int32_t VideoDecSample::OutputLoopInner()
 {
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(outFile_ != nullptr || !needDump_ || isSurfaceMode_, AV_ERR_INVALID_VAL,
-                                      "can not dump output file");
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        outFile_ != nullptr || !needDump_ || isSurfaceMode_, AV_ERR_INVALID_VAL, "can not dump output file");
     struct OH_AVCodecBufferAttr attr = signal_->outAttrQueue_.front();
     uint32_t index = signal_->outIndexQueue_.front();
     uint32_t ret = AV_ERR_OK;
@@ -692,9 +690,9 @@ int32_t VideoDecSample::OutputLoopInner()
         if (!outFile_->is_open()) {
             cout << "output data fail" << endl;
         } else {
-            UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer != nullptr, AV_ERR_INVALID_VAL,
-                                              "Fatal: GetOutputBuffer fail, exit. index: %d", index);
-            outFile_->write(reinterpret_cast<char *>(buffer->GetAddr()), attr.size);
+            UNITTEST_CHECK_AND_RETURN_RET_LOG(
+                buffer != nullptr, AV_ERR_INVALID_VAL, "Fatal: GetOutputBuffer fail, exit. index: %d", index);
+            outFile_->write(reinterpret_cast<char*>(buffer->GetAddr()), attr.size);
         }
     }
     if (!isSurfaceMode_) {
@@ -760,21 +758,21 @@ void VideoDecSample::CheckFormatKey()
 
 int32_t VideoDecSample::OutputLoopInnerExt()
 {
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(outFile_ != nullptr || !needDump_ || isSurfaceMode_, AV_ERR_INVALID_VAL,
-                                      "can not dump output file");
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        outFile_ != nullptr || !needDump_ || isSurfaceMode_, AV_ERR_INVALID_VAL, "can not dump output file");
     uint32_t index = signal_->outIndexQueue_.front();
     uint32_t ret;
     auto buffer = signal_->outBufferQueue_.front();
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer != nullptr, AV_ERR_INVALID_VAL,
-                                      "Fatal: GetOutputBuffer fail, exit, index: %d", index);
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        buffer != nullptr, AV_ERR_INVALID_VAL, "Fatal: GetOutputBuffer fail, exit, index: %d", index);
     CheckFormatKey();
     struct OH_AVCodecBufferAttr attr;
     (void)buffer->GetBufferAttr(attr);
     if (!isSurfaceMode_ && attr.flags != AVCODEC_BUFFER_FLAG_EOS) {
-        char *bufferAddr = reinterpret_cast<char *>(buffer->GetAddr());
+        char* bufferAddr = reinterpret_cast<char*>(buffer->GetAddr());
         int32_t size = (testParam_ == VCodecTestParam::SW_AVC) ? attr.size : buffer->GetNativeBuffer()->GetSize();
-        UNITTEST_CHECK_AND_RETURN_RET_LOG(bufferAddr != nullptr, AV_ERR_INVALID_VAL,
-                                          "Fatal: GetOutputBuffer fail, exit, index: %d", index);
+        UNITTEST_CHECK_AND_RETURN_RET_LOG(
+            bufferAddr != nullptr, AV_ERR_INVALID_VAL, "Fatal: GetOutputBuffer fail, exit, index: %d", index);
         UpdateSHA(outFile_, bufferAddr, size, needCheckSHA_);
         ret = FreeOutputBuffer(index);
         UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, ret, "Fatal: FreeOutputData fail index: %d", index);
@@ -829,9 +827,9 @@ int32_t VideoDecSample::InputLoopInnerExt()
 {
     uint32_t index = signal_->inIndexQueue_.front();
     std::shared_ptr<AVBufferMock> buffer = signal_->inBufferQueue_.front();
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(buffer != nullptr, AV_ERR_INVALID_VAL, "Fatal: GetInputBuffer fail, index: %d",
-                                      index);
-    struct OH_AVCodecBufferAttr attr = {0, 0, 0, AVCODEC_BUFFER_FLAG_NONE};
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(
+        buffer != nullptr, AV_ERR_INVALID_VAL, "Fatal: GetInputBuffer fail, index: %d", index);
+    struct OH_AVCodecBufferAttr attr = { 0, 0, 0, AVCODEC_BUFFER_FLAG_NONE };
 
     auto bufferSize = ReadOneFrame(buffer->GetAddr(), attr.flags);
     if (inFile_->eof()) {

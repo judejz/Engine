@@ -33,15 +33,15 @@ namespace {
 using namespace testing::ext;
 using namespace Security::AccessToken;
 using Security::AccessToken::AccessTokenID;
-static constexpr const char *KEY_PASS = "";
-static constexpr const char *PROTOCOL12 = "TLSv1.2";
-static constexpr const char *PROTOCOL13 = "TLSv1.3";
-static constexpr const char *IP_ADDRESS = "127.0.0.1";
-static constexpr const char *ALPN_PROTOCOL = "http/1.1";
-static constexpr const char *SIGNATURE_ALGORITHM = "rsa_pss_rsae_sha256:ECDSA+SHA256";
-static constexpr const char *CIPHER_SUITE = "AES256-SHA256";
-static constexpr const char *SEND_DATA = "How do you do";
-static constexpr const char *SEND_DATA_EMPTY = "";
+static constexpr const char* KEY_PASS = "";
+static constexpr const char* PROTOCOL12 = "TLSv1.2";
+static constexpr const char* PROTOCOL13 = "TLSv1.3";
+static constexpr const char* IP_ADDRESS = "127.0.0.1";
+static constexpr const char* ALPN_PROTOCOL = "http/1.1";
+static constexpr const char* SIGNATURE_ALGORITHM = "rsa_pss_rsae_sha256:ECDSA+SHA256";
+static constexpr const char* CIPHER_SUITE = "AES256-SHA256";
+static constexpr const char* SEND_DATA = "How do you do";
+static constexpr const char* SEND_DATA_EMPTY = "";
 static constexpr const size_t MAX_BUFFER_SIZE = 8192;
 const int PORT = 7838;
 const int SOCKET_FD = 5;
@@ -80,11 +80,11 @@ TLSConnectOptions BaseOption()
     return connectOptions;
 }
 
-HapInfoParams testInfoParms = {.bundleName = "TlsSocketBranchTest",
-                               .userID = 1,
-                               .instIndex = 0,
-                               .appIDDesc = "test",
-                               .isSystemApp = true};
+HapInfoParams testInfoParms = { .bundleName = "TlsSocketBranchTest",
+    .userID = 1,
+    .instIndex = 0,
+    .appIDDesc = "test",
+    .isSystemApp = true };
 
 PermissionDef testPermDef = {
     .permissionName = "ohos.permission.INTERNET",
@@ -98,18 +98,18 @@ PermissionDef testPermDef = {
 };
 
 PermissionStateFull testState = {
-    .grantFlags = {2},
-    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = { 2 },
+    .grantStatus = { PermissionState::PERMISSION_GRANTED },
     .isGeneral = true,
     .permissionName = "ohos.permission.INTERNET",
-    .resDeviceID = {"local"},
+    .resDeviceID = { "local" },
 };
 
 HapPolicyParams testPolicyPrams = {
     .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = {testPermDef},
-    .permStateList = {testState},
+    .permList = { testPermDef },
+    .permStateList = { testState },
 };
 } // namespace
 
@@ -163,7 +163,7 @@ HWTEST_F(TlsSocketBranchTest, BranchTest1, TestSize.Level2)
     std::string getCert = secureOption.GetCert();
     EXPECT_NE(getCert.data(), nullptr);
 
-    std::vector<std::string> protocolVec = {PROTOCOL12, PROTOCOL13};
+    std::vector<std::string> protocolVec = { PROTOCOL12, PROTOCOL13 };
     secureOption.SetProtocolChain(protocolVec);
     std::vector<std::string> getProtocol;
     getProtocol = secureOption.GetProtocolChain();
@@ -248,10 +248,10 @@ HWTEST_F(TlsSocketBranchTest, BranchTest5, TestSize.Level2)
     AccessToken token;
     TLSSocket tlsSocket;
     tlsSocket.OnError(
-        [](int32_t errorNumber, const std::string &errorString) { EXPECT_NE(TLSSOCKET_SUCCESS, errorNumber); });
+        [](int32_t errorNumber, const std::string& errorString) { EXPECT_NE(TLSSOCKET_SUCCESS, errorNumber); });
     tlsSocket.Connect(tlsConnectOptions, [](int32_t errCode) { EXPECT_NE(TLSSOCKET_SUCCESS, errCode); });
     std::string getData;
-    tlsSocket.OnMessage([&getData](const std::string &data, const Socket::SocketRemoteInfo &remoteInfo) {
+    tlsSocket.OnMessage([&getData](const std::string& data, const Socket::SocketRemoteInfo& remoteInfo) {
         EXPECT_STREQ(getData.data(), nullptr);
     });
     const std::string data = "how do you do?";
@@ -259,21 +259,21 @@ HWTEST_F(TlsSocketBranchTest, BranchTest5, TestSize.Level2)
     tcpSendOptions.SetData(data);
     tlsSocket.Send(tcpSendOptions, [](int32_t errCode) { EXPECT_EQ(errCode, TLS_ERR_SSL_NULL); });
     tlsSocket.GetSignatureAlgorithms(
-        [](int32_t errCode, const std::vector<std::string> &algorithms) { EXPECT_EQ(errCode, TLS_ERR_SSL_NULL); });
+        [](int32_t errCode, const std::vector<std::string>& algorithms) { EXPECT_EQ(errCode, TLS_ERR_SSL_NULL); });
     tlsSocket.GetCertificate(
-        [](int32_t errCode, const X509CertRawData &cert) { EXPECT_NE(errCode, TLSSOCKET_SUCCESS); });
+        [](int32_t errCode, const X509CertRawData& cert) { EXPECT_NE(errCode, TLSSOCKET_SUCCESS); });
     tlsSocket.GetCipherSuite(
-        [](int32_t errCode, const std::vector<std::string> &suite) { EXPECT_EQ(errCode, TLS_ERR_SSL_NULL); });
-    tlsSocket.GetProtocol([](int32_t errCode, const std::string &protocol) { EXPECT_EQ(errCode, TLSSOCKET_SUCCESS); });
+        [](int32_t errCode, const std::vector<std::string>& suite) { EXPECT_EQ(errCode, TLS_ERR_SSL_NULL); });
+    tlsSocket.GetProtocol([](int32_t errCode, const std::string& protocol) { EXPECT_EQ(errCode, TLSSOCKET_SUCCESS); });
     tlsSocket.GetRemoteCertificate(
-        [](int32_t errCode, const X509CertRawData &cert) { EXPECT_EQ(errCode, TLS_ERR_SSL_NULL); });
+        [](int32_t errCode, const X509CertRawData& cert) { EXPECT_EQ(errCode, TLS_ERR_SSL_NULL); });
     (void)tlsSocket.Close([](int32_t errCode) { EXPECT_FALSE(errCode == TLSSOCKET_SUCCESS); });
 }
 
 HWTEST_F(TlsSocketBranchTest, BranchTest7, TestSize.Level2)
 {
     TLSSocket tlsSocket;
-    TLSSocket::TLSSocketInternal *tlsSocketInternal = new TLSSocket::TLSSocketInternal();
+    TLSSocket::TLSSocketInternal* tlsSocketInternal = new TLSSocket::TLSSocketInternal();
 
     std::vector<std::string> alpnProtocols;
     alpnProtocols.push_back(ALPN_PROTOCOL);
@@ -312,7 +312,7 @@ HWTEST_F(TlsSocketBranchTest, BranchTest7, TestSize.Level2)
     setSharedSigals = tlsSocketInternal->SetSharedSigals();
     EXPECT_FALSE(setSharedSigals);
 
-    ssl_st *ssl = tlsSocketInternal->GetSSL();
+    ssl_st* ssl = tlsSocketInternal->GetSSL();
     EXPECT_NE(ssl, nullptr);
     delete tlsSocketInternal;
 }

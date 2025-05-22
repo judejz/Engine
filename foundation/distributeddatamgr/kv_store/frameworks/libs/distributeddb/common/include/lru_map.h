@@ -32,7 +32,7 @@ public:
 
     DISABLE_COPY_ASSIGN_MOVE(LruMap);
 
-    int Get(const K &key, V &outValue)
+    int Get(const K& key, V& outValue)
     {
         std::lock_guard<std::mutex> autoLock(lruLock_);
         if (cache_.find(key) == cache_.end()) {
@@ -42,19 +42,19 @@ public:
         return Elimination(key, outValue);
     }
 
-    int Put(const K &key, const V &inValue)
+    int Put(const K& key, const V& inValue)
     {
         std::lock_guard<std::mutex> autoLock(lruLock_);
         cache_[key] = inValue;
         return Elimination(key, inValue);
     }
 
-    void RemoveWithPrefixKey(const K &prefixKey)
+    void RemoveWithPrefixKey(const K& prefixKey)
     {
         std::lock_guard<std::mutex> autoLock(lruLock_);
         auto iterator = eliminationChain_.begin();
         while (iterator != eliminationChain_.end()) {
-            const K &key = (*iterator).first;
+            const K& key = (*iterator).first;
             if (key.find(prefixKey) == 0) {
                 (void)cache_.erase(key);
                 iterator = eliminationChain_.erase(iterator);
@@ -66,7 +66,7 @@ public:
 
 private:
     // move the node to last and remove the first node until the size less than limit
-    int Elimination(const K &key, const V &val)
+    int Elimination(const K& key, const V& val)
     {
         auto iterator = eliminationChain_.begin();
         while (iterator != eliminationChain_.end()) {
@@ -76,10 +76,10 @@ private:
             }
             iterator++;
         }
-        std::pair<K, V> entry = {key, val};
+        std::pair<K, V> entry = { key, val };
         eliminationChain_.push_back(entry);
         while (eliminationChain_.size() > MAX_CACHE_ITEMS) {
-            std::pair<K, V> &pair = eliminationChain_.front();
+            std::pair<K, V>& pair = eliminationChain_.front();
             cache_.erase(pair.first);
             eliminationChain_.pop_front();
         }

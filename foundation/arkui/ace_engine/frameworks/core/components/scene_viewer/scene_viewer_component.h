@@ -90,8 +90,8 @@ public:
         return cameraRotation_;
     }
 
-    void SetCameraPosition(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z,
-        AnimatableFloat distance, bool isAngular)
+    void SetCameraPosition(
+        AnimatableFloat x, AnimatableFloat y, AnimatableFloat z, AnimatableFloat distance, bool isAngular)
     {
         cameraPosition_.Set(x, y, z, distance, isAngular);
     }

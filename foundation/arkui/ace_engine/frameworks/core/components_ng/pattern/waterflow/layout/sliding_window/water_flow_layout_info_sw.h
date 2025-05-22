@@ -239,7 +239,7 @@ private:
         const WaterFlowSections::Section& prevSection, int32_t start, int32_t prevSegIdx);
 
     void ClearData();
-    
+
     /* cache */
     float startPos_ = 0.0f;
     float endPos_ = 0.0f;

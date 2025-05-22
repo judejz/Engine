@@ -37,13 +37,13 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
 namespace {
-static constexpr const char *PROTOCOL_TLSV13 = "TLSv13";
-static constexpr const char *PROTOCOL_TLSV12 = "TLSv12";
+static constexpr const char* PROTOCOL_TLSV13 = "TLSv13";
+static constexpr const char* PROTOCOL_TLSV12 = "TLSv12";
 
-void Finalize(napi_env, void *data, void *)
+void Finalize(napi_env, void* data, void*)
 {
     NETSTACK_LOGI("tls socket is finalized");
-    auto manager = reinterpret_cast<EventManager *>(data);
+    auto manager = reinterpret_cast<EventManager*>(data);
     if (manager != nullptr) {
         EventManager::SetInvalid(manager);
     }
@@ -53,15 +53,13 @@ void Finalize(napi_env, void *data, void *)
 napi_value TLSSocketModuleExports::TLSSocket::GetCertificate(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetCertificateContext>(env, info, FUNCTION_GET_CERTIFICATE, nullptr,
-                                                            TLSSocketAsyncWork::ExecGetCertificate,
-                                                            TLSSocketAsyncWork::GetCertificateCallback);
+        TLSSocketAsyncWork::ExecGetCertificate, TLSSocketAsyncWork::GetCertificateCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::GetProtocol(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetCipherSuitesContext>(env, info, FUNCTION_GET_PROTOCOL, nullptr,
-                                                             TLSSocketAsyncWork::ExecGetProtocol,
-                                                             TLSSocketAsyncWork::GetProtocolCallback);
+        TLSSocketAsyncWork::ExecGetProtocol, TLSSocketAsyncWork::GetProtocolCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::Connect(napi_env env, napi_callback_info info)
@@ -73,40 +71,37 @@ napi_value TLSSocketModuleExports::TLSSocket::Connect(napi_env env, napi_callbac
 napi_value TLSSocketModuleExports::TLSSocket::GetCipherSuites(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetCipherSuitesContext>(env, info, FUNCTION_GET_CIPHER_SUITE, nullptr,
-                                                             TLSSocketAsyncWork::ExecGetCipherSuites,
-                                                             TLSSocketAsyncWork::GetCipherSuitesCallback);
+        TLSSocketAsyncWork::ExecGetCipherSuites, TLSSocketAsyncWork::GetCipherSuitesCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::GetRemoteCertificate(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<GetRemoteCertificateContext>(env, info, FUNCTION_GET_REMOTE_CERTIFICATE, nullptr,
-                                                                  TLSSocketAsyncWork::ExecGetRemoteCertificate,
-                                                                  TLSSocketAsyncWork::GetRemoteCertificateCallback);
+        TLSSocketAsyncWork::ExecGetRemoteCertificate, TLSSocketAsyncWork::GetRemoteCertificateCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::GetSignatureAlgorithms(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<GetSignatureAlgorithmsContext>(
-        env, info, FUNCTION_GET_SIGNATURE_ALGORITHMS, nullptr, TLSSocketAsyncWork::ExecGetSignatureAlgorithms,
-        TLSSocketAsyncWork::GetSignatureAlgorithmsCallback);
+    return ModuleTemplate::Interface<GetSignatureAlgorithmsContext>(env, info, FUNCTION_GET_SIGNATURE_ALGORITHMS,
+        nullptr, TLSSocketAsyncWork::ExecGetSignatureAlgorithms, TLSSocketAsyncWork::GetSignatureAlgorithmsCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::Send(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<TLSSendContext>(env, info, FUNCTION_SEND, nullptr, TLSSocketAsyncWork::ExecSend,
-                                                     TLSSocketAsyncWork::SendCallback);
+    return ModuleTemplate::Interface<TLSSendContext>(
+        env, info, FUNCTION_SEND, nullptr, TLSSocketAsyncWork::ExecSend, TLSSocketAsyncWork::SendCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::Close(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<TLSNapiContext>(env, info, FUNCTION_CLOSE, nullptr, TLSSocketAsyncWork::ExecClose,
-                                                     TLSSocketAsyncWork::CloseCallback);
+    return ModuleTemplate::Interface<TLSNapiContext>(
+        env, info, FUNCTION_CLOSE, nullptr, TLSSocketAsyncWork::ExecClose, TLSSocketAsyncWork::CloseCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::Bind(napi_env env, napi_callback_info info)
 {
-    return ModuleTemplate::Interface<TLSBindContext>(env, info, FUNCTION_BIND, nullptr, TLSSocketAsyncWork::ExecBind,
-                                                     TLSSocketAsyncWork::BindCallback);
+    return ModuleTemplate::Interface<TLSBindContext>(
+        env, info, FUNCTION_BIND, nullptr, TLSSocketAsyncWork::ExecBind, TLSSocketAsyncWork::BindCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::GetState(napi_env env, napi_callback_info info)
@@ -118,22 +113,19 @@ napi_value TLSSocketModuleExports::TLSSocket::GetState(napi_env env, napi_callba
 napi_value TLSSocketModuleExports::TLSSocket::GetRemoteAddress(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<TLSGetRemoteAddressContext>(env, info, FUNCTION_GET_REMOTE_ADDRESS, nullptr,
-                                                                 TLSSocketAsyncWork::ExecGetRemoteAddress,
-                                                                 TLSSocketAsyncWork::GetRemoteAddressCallback);
+        TLSSocketAsyncWork::ExecGetRemoteAddress, TLSSocketAsyncWork::GetRemoteAddressCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::GetLocalAddress(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<TLSGetLocalAddressContext>(env, info, FUNCTION_GET_LOCAL_ADDRESS, nullptr,
-                                                                 TLSSocketAsyncWork::ExecGetLocalAddress,
-                                                                 TLSSocketAsyncWork::GetLocalAddressCallback);
+        TLSSocketAsyncWork::ExecGetLocalAddress, TLSSocketAsyncWork::GetLocalAddressCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::SetExtraOptions(napi_env env, napi_callback_info info)
 {
     return ModuleTemplate::Interface<TLSSetExtraOptionsContext>(env, info, FUNCTION_BIND, nullptr,
-                                                                TLSSocketAsyncWork::ExecSetExtraOptions,
-                                                                TLSSocketAsyncWork::SetExtraOptionsCallback);
+        TLSSocketAsyncWork::ExecSetExtraOptions, TLSSocketAsyncWork::SetExtraOptionsCallback);
 }
 
 napi_value TLSSocketModuleExports::TLSSocket::On(napi_env env, napi_callback_info info)
@@ -188,14 +180,14 @@ napi_value TLSSocketModuleExports::ConstructTLSSocketInstance(napi_env env, napi
     }
 
     size_t paramsCount = MAX_PARAM_NUM;
-    napi_value params[MAX_PARAM_NUM] = {nullptr};
+    napi_value params[MAX_PARAM_NUM] = { nullptr };
     NAPI_CALL(env, napi_get_cb_info(env, info, &paramsCount, params, nullptr, nullptr));
     if (paramsCount == 0) {
         return result;
     }
 
-    EventManager *manager = nullptr;
-    auto napiRet = napi_unwrap(env, result, reinterpret_cast<void **>(&manager));
+    EventManager* manager = nullptr;
+    auto napiRet = napi_unwrap(env, result, reinterpret_cast<void**>(&manager));
     if (napiRet != napi_ok) {
         NETSTACK_LOGE("get event manager in napi_unwrap failed, napiRet is %{public}d", napiRet);
         return nullptr;
@@ -209,7 +201,7 @@ napi_value TLSSocketModuleExports::ConstructTLSSocketInstance(napi_env env, napi
 
     context->ParseParams(params, paramsCount);
     if (context->IsParseOK()) {
-        TLSSocketAsyncWork::ExecInit(env, (void *)context);
+        TLSSocketAsyncWork::ExecInit(env, (void*)context);
     }
 
     if (context->IsNeedThrowException()) { // only api9 or later need throw exception.

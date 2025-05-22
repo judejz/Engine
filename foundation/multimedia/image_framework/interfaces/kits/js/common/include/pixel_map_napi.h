@@ -25,10 +25,7 @@
 
 namespace OHOS {
 namespace Media {
-enum class ImageType {
-    TYPE_UNKNOWN = 0,
-    TYPE_PIXEL_MAP = 1
-};
+enum class ImageType { TYPE_UNKNOWN = 0, TYPE_PIXEL_MAP = 1 };
 class PixelMapNapi {
 public:
     PixelMapNapi();
@@ -76,9 +73,10 @@ public:
     {
         return transferDetach_;
     }
+
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     // readonly property
     static napi_value GetIsEditable(napi_env env, napi_callback_info info);
@@ -90,15 +88,15 @@ private:
     static napi_value CreateUnpremultipliedPixelMap(napi_env env, napi_callback_info info);
     /* stattic method */
     static napi_value CreatePixelMapSync(napi_env env, napi_callback_info info);
-    static void CreatePixelMapComplete(napi_env env, napi_status status, void *data);
+    static void CreatePixelMapComplete(napi_env env, napi_status status, void* data);
     static napi_value Unmarshalling(napi_env env, napi_callback_info info);
-    static void UnmarshallingComplete(napi_env env, napi_status status, void *data);
+    static void UnmarshallingComplete(napi_env env, napi_status status, void* data);
     static napi_value CreatePixelMapFromParcel(napi_env env, napi_callback_info info);
     static napi_value CreatePixelMapFromSurface(napi_env env, napi_callback_info info);
     static napi_value CreatePixelMapFromSurfaceSync(napi_env env, napi_callback_info info);
-    static void CreatePixelMapFromSurfaceComplete(napi_env env, napi_status status, void *data);
-    static napi_value ThrowExceptionError(napi_env env,
-        const std::string &tag, const std::uint32_t &code, const std::string &info);
+    static void CreatePixelMapFromSurfaceComplete(napi_env env, napi_status status, void* data);
+    static napi_value ThrowExceptionError(
+        napi_env env, const std::string& tag, const std::uint32_t& code, const std::string& info);
 
     // methods
     static napi_value ReadPixelsToBuffer(napi_env env, napi_callback_info info);
@@ -170,7 +168,7 @@ public:
         return source;
     }
 
-    std::shared_ptr<PixelMap>& operator[](const uint32_t &key)
+    std::shared_ptr<PixelMap>& operator[](const uint32_t& key)
     {
         std::shared_lock<std::shared_mutex> lock(mutex_);
         return map_[key];
@@ -181,22 +179,23 @@ public:
         return map_.empty();
     }
 
-    bool Insert(const uint32_t &key, const std::shared_ptr<PixelMap> &value)
+    bool Insert(const uint32_t& key, const std::shared_ptr<PixelMap>& value)
     {
         std::unique_lock<std::shared_mutex> lock(mutex_);
-        if (!IsEmpty() && (map_.find(key) != map_.end())) map_.erase(key);
+        if (!IsEmpty() && (map_.find(key) != map_.end()))
+            map_.erase(key);
         auto ret = map_.insert(std::pair<uint32_t, std::shared_ptr<PixelMap>>(key, value));
         return ret.second;
     }
 
-    bool Find(const uint32_t &key)
+    bool Find(const uint32_t& key)
     {
         std::shared_lock<std::shared_mutex> lock(mutex_);
         auto it = map_.find(key);
         return it != map_.end() ? true : false;
     }
 
-    void Erase(const uint32_t &key)
+    void Erase(const uint32_t& key)
     {
         std::unique_lock<std::shared_mutex> lock(mutex_);
         if (map_.find(key) != map_.end()) {
@@ -216,7 +215,7 @@ private:
     PixelMapContainer() = default;
     PixelMapContainer(const PixelMapContainer&) = delete;
     PixelMapContainer(const PixelMapContainer&&) = delete;
-    PixelMapContainer &operator=(const PixelMapContainer&) = delete;
+    PixelMapContainer& operator=(const PixelMapContainer&) = delete;
     std::shared_mutex mutex_;
     std::map<uint32_t, std::shared_ptr<PixelMap>> map_;
 };

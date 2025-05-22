@@ -27,14 +27,9 @@
 #include "sqlite_single_ver_natural_store.h"
 
 namespace DistributedDB {
-SingleVerKVSyncer::SingleVerKVSyncer()
-    : autoSyncEnable_(false), triggerSyncTask_(true)
-{
-}
+SingleVerKVSyncer::SingleVerKVSyncer() : autoSyncEnable_(false), triggerSyncTask_(true) {}
 
-SingleVerKVSyncer::~SingleVerKVSyncer()
-{
-}
+SingleVerKVSyncer::~SingleVerKVSyncer() {}
 
 void SingleVerKVSyncer::EnableAutoSync(bool enable)
 {
@@ -90,8 +85,8 @@ void SingleVerKVSyncer::LocalDataChanged(int notifyEvent)
         triggerSyncTask_ = true;
         return;
     }
-    ISyncEngine *engine = syncEngine_;
-    ISyncInterface *storage = syncInterface_;
+    ISyncEngine* engine = syncEngine_;
+    ISyncInterface* storage = syncInterface_;
     RefObject::IncObjRef(engine);
     storage->IncRefCount();
     // To avoid many task were produced and waiting in the queue. For example, put value in a loop.
@@ -117,7 +112,7 @@ void SingleVerKVSyncer::LocalDataChanged(int notifyEvent)
 }
 
 // remote device online callback
-void SingleVerKVSyncer::RemoteDataChanged(const std::string &device)
+void SingleVerKVSyncer::RemoteDataChanged(const std::string& device)
 {
     LOGI("[SingleVerKVSyncer] device online dev %s", STR_MASK(device));
     if (!initialized_) {
@@ -154,26 +149,26 @@ void SingleVerKVSyncer::RemoteDataChanged(const std::string &device)
     // db online again ,trigger subscribe
     // if remote device online, subscribequery num is 0
     std::vector<QuerySyncObject> syncQueries;
-    static_cast<SingleVerSyncEngine *>(syncEngine_)->GetLocalSubscribeQueries(device, syncQueries);
+    static_cast<SingleVerSyncEngine*>(syncEngine_)->GetLocalSubscribeQueries(device, syncQueries);
     if (syncQueries.empty()) {
         LOGI("no need to trigger auto subscribe");
         return;
     }
     LOGI("[SingleVerKVSyncer] trigger local subscribe sync, queryNums=%zu", syncQueries.size());
-    for (const auto &query : syncQueries) {
+    for (const auto& query : syncQueries) {
         TriggerSubscribe(device, query);
     }
-    static_cast<SingleVerSyncEngine *>(syncEngine_)->PutUnfinishedSubQueries(device, syncQueries);
+    static_cast<SingleVerSyncEngine*>(syncEngine_)->PutUnfinishedSubQueries(device, syncQueries);
 }
 
-int SingleVerKVSyncer::SyncConditionCheck(const SyncParma &param, const ISyncEngine *engine,
-    ISyncInterface *storage) const
+int SingleVerKVSyncer::SyncConditionCheck(
+    const SyncParma& param, const ISyncEngine* engine, ISyncInterface* storage) const
 {
     if (!param.isQuerySync) {
         return E_OK;
     }
     QuerySyncObject query = param.syncQuery;
-    int errCode = static_cast<SingleVerKvDBSyncInterface *>(storage)->CheckAndInitQueryCondition(query);
+    int errCode = static_cast<SingleVerKvDBSyncInterface*>(storage)->CheckAndInitQueryCondition(query);
     if (errCode != E_OK) {
         LOGE("[SingleVerKVSyncer] QuerySyncObject check failed");
         return errCode;
@@ -192,7 +187,7 @@ int SingleVerKVSyncer::SyncConditionCheck(const SyncParma &param, const ISyncEng
     return engine->SubscribeLimitCheck(param.devices, query);
 }
 
-void SingleVerKVSyncer::TriggerSubscribe(const std::string &device, const QuerySyncObject &query)
+void SingleVerKVSyncer::TriggerSubscribe(const std::string& device, const QuerySyncObject& query)
 {
     if (!initialized_) {
         LOGE("[Syncer] Syncer has not Init");
@@ -222,7 +217,7 @@ void SingleVerKVSyncer::TriggerSubscribe(const std::string &device, const QueryS
     }
 }
 
-bool SingleVerKVSyncer::TryFullSync(const std::vector<std::string> &devices)
+bool SingleVerKVSyncer::TryFullSync(const std::vector<std::string>& devices)
 {
     if (!initialized_) {
         LOGE("[Syncer] Syncer has not Init");
@@ -240,14 +235,14 @@ bool SingleVerKVSyncer::TryFullSync(const std::vector<std::string> &devices)
     return true;
 }
 
-void SingleVerKVSyncer::TriggerSubQuerySync(const std::vector<std::string> &devices)
+void SingleVerKVSyncer::TriggerSubQuerySync(const std::vector<std::string>& devices)
 {
     if (!initialized_) {
         LOGE("[Syncer] Syncer has not Init");
         return;
     }
     std::shared_ptr<Metadata> metadata = nullptr;
-    ISyncInterface *syncInterface = nullptr;
+    ISyncInterface* syncInterface = nullptr;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
         if (metadata_ == nullptr || syncInterface_ == nullptr) {
@@ -258,10 +253,10 @@ void SingleVerKVSyncer::TriggerSubQuerySync(const std::vector<std::string> &devi
         syncInterface->IncRefCount();
     }
     int errCode;
-    for (auto &device : devices) {
+    for (auto& device : devices) {
         std::vector<QuerySyncObject> queries;
-        static_cast<SingleVerSyncEngine *>(syncEngine_)->GetRemoteSubscribeQueries(device, queries);
-        for (auto &query : queries) {
+        static_cast<SingleVerSyncEngine*>(syncEngine_)->GetRemoteSubscribeQueries(device, queries);
+        for (auto& query : queries) {
             std::string queryId = query.GetIdentify();
             WaterMark queryWaterMark = 0;
             uint64_t lastTimestamp = metadata->GetQueryLastTimestamp(device, queryId);
@@ -295,7 +290,7 @@ SyncerBasicInfo SingleVerKVSyncer::DumpSyncerBasicInfo()
     return basicInfo;
 }
 
-int SingleVerKVSyncer::InitSyncEngine(DistributedDB::ISyncInterface *syncInterface)
+int SingleVerKVSyncer::InitSyncEngine(DistributedDB::ISyncInterface* syncInterface)
 {
     int errCode = GenericSyncer::InitSyncEngine(syncInterface);
     if (errCode != E_OK) {
@@ -305,7 +300,7 @@ int SingleVerKVSyncer::InitSyncEngine(DistributedDB::ISyncInterface *syncInterfa
     return E_OK;
 }
 
-void SingleVerKVSyncer::TriggerAddSubscribeAsync(ISyncInterface *syncInterface)
+void SingleVerKVSyncer::TriggerAddSubscribeAsync(ISyncInterface* syncInterface)
 {
     if (syncInterface == nullptr || syncEngine_ == nullptr) {
         return;
@@ -314,7 +309,7 @@ void SingleVerKVSyncer::TriggerAddSubscribeAsync(ISyncInterface *syncInterface)
         return;
     }
     DBInfo dbInfo;
-    auto storage = static_cast<SyncGenericInterface *>(syncInterface);
+    auto storage = static_cast<SyncGenericInterface*>(syncInterface);
     storage->GetDBInfo(dbInfo);
     std::map<std::string, std::vector<QuerySyncObject>> subscribeQuery;
     RuntimeContext::GetInstance()->GetSubscribeQuery(dbInfo, subscribeQuery);
@@ -323,7 +318,7 @@ void SingleVerKVSyncer::TriggerAddSubscribeAsync(ISyncInterface *syncInterface)
         return;
     }
     storage->IncRefCount();
-    ISyncEngine *engine = syncEngine_;
+    ISyncEngine* engine = syncEngine_;
     RefObject::IncObjRef(engine);
     int errCode = RuntimeContext::GetInstance()->ScheduleTask([this, engine, storage, subscribeQuery]() {
         engine->AddSubscribe(storage, subscribeQuery);

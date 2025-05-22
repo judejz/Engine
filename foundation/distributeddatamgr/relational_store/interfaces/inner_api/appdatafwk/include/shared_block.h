@@ -92,15 +92,15 @@ public:
                 uint32_t size;
             } stringOrBlobValue;
         } cell;
-        API_EXPORT std::string GetString(SharedBlock *block) const;
-        API_EXPORT std::vector<uint8_t> GetBlob(SharedBlock *block) const;
-        API_EXPORT const uint8_t *GetRawData(SharedBlock *block) const;
+        API_EXPORT std::string GetString(SharedBlock* block) const;
+        API_EXPORT std::vector<uint8_t> GetBlob(SharedBlock* block) const;
+        API_EXPORT const uint8_t* GetRawData(SharedBlock* block) const;
     } __attribute((packed));
 
     /**
      * @brief Constructor.
      */
-    API_EXPORT SharedBlock(const std::string &name, sptr<Ashmem> ashmem, size_t size, bool readOnly);
+    API_EXPORT SharedBlock(const std::string& name, sptr<Ashmem> ashmem, size_t size, bool readOnly);
 
     /**
      * @brief Destructor.
@@ -115,7 +115,7 @@ public:
     /**
      * @brief Create a shared block.
      */
-    API_EXPORT static int Create(const std::string &name, size_t size, SharedBlock *&outSharedBlock);
+    API_EXPORT static int Create(const std::string& name, size_t size, SharedBlock*& outSharedBlock);
 
     /**
      * @brief Clear current shared block.
@@ -140,12 +140,12 @@ public:
     /**
      * @brief Put blob data to the shared block.
      */
-    API_EXPORT int PutBlob(uint32_t row, uint32_t column, const void *value, size_t Size);
+    API_EXPORT int PutBlob(uint32_t row, uint32_t column, const void* value, size_t Size);
 
     /**
      * @brief Put string data to the shared block.
      */
-    API_EXPORT int PutString(uint32_t row, uint32_t column, const char *value, size_t sizeIncludingNull);
+    API_EXPORT int PutString(uint32_t row, uint32_t column, const char* value, size_t sizeIncludingNull);
 
     /**
      * @brief Put long data to the shared block.
@@ -160,22 +160,22 @@ public:
     /**
      * @brief Put Asset data to the shared block.
      */
-    API_EXPORT int PutAsset(uint32_t row, uint32_t column, const void *value, size_t size);
+    API_EXPORT int PutAsset(uint32_t row, uint32_t column, const void* value, size_t size);
 
     /**
      * @brief Put Assets data to the shared block.
      */
-    API_EXPORT int PutAssets(uint32_t row, uint32_t column, const void *value, size_t size);
+    API_EXPORT int PutAssets(uint32_t row, uint32_t column, const void* value, size_t size);
 
     /**
      * @brief Put vector<float> data to the shared block.
      */
-    API_EXPORT int PutFloats(uint32_t row, uint32_t column, const void *value, size_t size);
+    API_EXPORT int PutFloats(uint32_t row, uint32_t column, const void* value, size_t size);
 
     /**
      * @brief Put BigInt data to the shared block.
      */
-    API_EXPORT int PutBigInt(uint32_t row, uint32_t column, const void *value, size_t size);
+    API_EXPORT int PutBigInt(uint32_t row, uint32_t column, const void* value, size_t size);
 
     /**
      * @brief Put Null data to the shared block.
@@ -185,22 +185,22 @@ public:
     /**
      * @brief Obtains the cell unit at the specified row and column.
      */
-    API_EXPORT CellUnit *GetCellUnit(uint32_t row, uint32_t column);
+    API_EXPORT CellUnit* GetCellUnit(uint32_t row, uint32_t column);
 
     /**
      * @brief Obtains string type data from cell unit.
      */
-    API_EXPORT const char *GetCellUnitValueString(CellUnit *cellUnit, size_t *outSizeIncludingNull)
+    API_EXPORT const char* GetCellUnitValueString(CellUnit* cellUnit, size_t* outSizeIncludingNull)
     {
         *outSizeIncludingNull = cellUnit->cell.stringOrBlobValue.size;
-        return static_cast<char *>(
+        return static_cast<char*>(
             OffsetToPtr(cellUnit->cell.stringOrBlobValue.offset, cellUnit->cell.stringOrBlobValue.size));
     }
 
     /**
      * @brief Obtains blob type data from cell unit.
      */
-    API_EXPORT const void *GetCellUnitValueBlob(CellUnit *cellUnit, size_t *outSize)
+    API_EXPORT const void* GetCellUnitValueBlob(CellUnit* cellUnit, size_t* outSize)
     {
         *outSize = cellUnit->cell.stringOrBlobValue.size;
         return OffsetToPtr(cellUnit->cell.stringOrBlobValue.offset, cellUnit->cell.stringOrBlobValue.size);
@@ -209,7 +209,7 @@ public:
     /**
      * @brief Obtains the mHeader of the current result set.
      */
-    API_EXPORT const void *GetHeader()
+    API_EXPORT const void* GetHeader()
     {
         return mHeader;
     }
@@ -257,17 +257,17 @@ public:
     /**
      * @brief Write message to parcel.
      */
-    API_EXPORT int WriteMessageParcel(MessageParcel &parcel);
+    API_EXPORT int WriteMessageParcel(MessageParcel& parcel);
 
     /**
      * @brief Read message to parcel.
      */
-    API_EXPORT static int ReadMessageParcel(MessageParcel &parcel, SharedBlock *&block);
+    API_EXPORT static int ReadMessageParcel(MessageParcel& parcel, SharedBlock*& block);
 
     /**
      * @brief Write raw data in block.
      */
-    API_EXPORT size_t SetRawData(const void *rawData, size_t size);
+    API_EXPORT size_t SetRawData(const void* rawData, size_t size);
 
     /**
      * @brief Obtains the fd of shared memory
@@ -331,15 +331,15 @@ public:
 private:
     std::string mName;
     sptr<Ashmem> ashmem_;
-    uint8_t *mData;
+    uint8_t* mData;
     size_t mSize;
     bool mReadOnly;
     static const size_t ROW_NUM_IN_A_GROUP = 128;
     static const uint32_t GROUP_NUM = 128;
     /**
-    * Default setting for SQLITE_MAX_COLUMN is 2000.
-    * We can set it at compile time to as large as 32767
-    */
+     * Default setting for SQLITE_MAX_COLUMN is 2000.
+     * We can set it at compile time to as large as 32767
+     */
     static const size_t COL_MAX_NUM = 32767;
 
     struct SharedBlockHeader {
@@ -362,7 +362,7 @@ private:
         uint32_t rowOffsets[ROW_NUM_IN_A_GROUP];
     };
 
-    SharedBlockHeader *mHeader;
+    SharedBlockHeader* mHeader;
 
     /**
      * Allocate a portion of the block. Returns the offset of the allocation.
@@ -370,14 +370,15 @@ private:
      */
     inline uint32_t Alloc(size_t size);
 
-    inline uint32_t *AllocRowOffset();
+    inline uint32_t* AllocRowOffset();
 
-    inline int PutBlobOrString(uint32_t row, uint32_t column, const void *value, size_t size, int32_t type);
+    inline int PutBlobOrString(uint32_t row, uint32_t column, const void* value, size_t size, int32_t type);
 
-    static int CreateSharedBlock(const std::string &name, size_t size, sptr<Ashmem> ashmem,
-        SharedBlock *&outSharedBlock);
+    static int CreateSharedBlock(
+        const std::string& name, size_t size, sptr<Ashmem> ashmem, SharedBlock*& outSharedBlock);
 
-    inline void *OffsetToPtr(uint32_t offset, uint32_t bufferSize = 0) {
+    inline void* OffsetToPtr(uint32_t offset, uint32_t bufferSize = 0)
+    {
         uint32_t safeOffset = offset;
         if (safeOffset + bufferSize > mSize) {
             return nullptr;

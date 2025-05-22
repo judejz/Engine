@@ -34,49 +34,49 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string STORE_ID = "kv_stroe_sync_test";
-    const int64_t TIME_OFFSET = 5000000;
-    const int WAIT_TIME = 1000;
-    const std::string DEVICE_A = "real_device";
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
+string g_testDir;
+const string STORE_ID = "kv_stroe_sync_test";
+const int64_t TIME_OFFSET = 5000000;
+const int WAIT_TIME = 1000;
+const std::string DEVICE_A = "real_device";
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    DistributedDBToolsUnitTest g_tool;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    KvVirtualDevice *g_deviceB = nullptr;
-    KvVirtualDevice *g_deviceC = nullptr;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+DistributedDBToolsUnitTest g_tool;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
+KvVirtualDevice* g_deviceC = nullptr;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 
-    void CalculateDataTest(uint32_t itemCount, uint32_t keySize, uint32_t valueSize)
-    {
-        for (uint32_t i = 0; i < itemCount; i++) {
-            std::vector<uint8_t> prefixKey = {'a', 'b', 'c'};
-            Key key = DistributedDBToolsUnitTest::GetRandPrefixKey(prefixKey, keySize);
-            Value value;
-            DistributedDBToolsUnitTest::GetRandomKeyValue(value, valueSize);
-            EXPECT_EQ(g_kvDelegatePtr->Put(key, value), OK);
-        }
-        size_t dataSize = g_kvDelegatePtr->GetSyncDataSize(DEVICE_B);
-        uint32_t expectedDataSize = (valueSize + keySize);
-        uint32_t externalSize = 70u;
-        uint32_t serialHeadLen = 8u;
-        LOGI("expectedDataSize=%u, v=%u", expectedDataSize, externalSize);
-        uint32_t maxDataSize = 1024u * 1024u;
-        if (itemCount * expectedDataSize >= maxDataSize) {
-            EXPECT_EQ(static_cast<uint32_t>(dataSize), maxDataSize);
-            return;
-        }
-        ASSERT_GE(static_cast<uint32_t>(dataSize), itemCount * expectedDataSize);
-        ASSERT_LE(static_cast<uint32_t>(dataSize), serialHeadLen + itemCount * (expectedDataSize + externalSize));
+void CalculateDataTest(uint32_t itemCount, uint32_t keySize, uint32_t valueSize)
+{
+    for (uint32_t i = 0; i < itemCount; i++) {
+        std::vector<uint8_t> prefixKey = { 'a', 'b', 'c' };
+        Key key = DistributedDBToolsUnitTest::GetRandPrefixKey(prefixKey, keySize);
+        Value value;
+        DistributedDBToolsUnitTest::GetRandomKeyValue(value, valueSize);
+        EXPECT_EQ(g_kvDelegatePtr->Put(key, value), OK);
     }
+    size_t dataSize = g_kvDelegatePtr->GetSyncDataSize(DEVICE_B);
+    uint32_t expectedDataSize = (valueSize + keySize);
+    uint32_t externalSize = 70u;
+    uint32_t serialHeadLen = 8u;
+    LOGI("expectedDataSize=%u, v=%u", expectedDataSize, externalSize);
+    uint32_t maxDataSize = 1024u * 1024u;
+    if (itemCount * expectedDataSize >= maxDataSize) {
+        EXPECT_EQ(static_cast<uint32_t>(dataSize), maxDataSize);
+        return;
+    }
+    ASSERT_GE(static_cast<uint32_t>(dataSize), itemCount * expectedDataSize);
+    ASSERT_LE(static_cast<uint32_t>(dataSize), serialHeadLen + itemCount * (expectedDataSize + externalSize));
+}
 
 class DistributedDBSingleVerP2PSimpleSyncTest : public testing::Test {
 public:
@@ -131,20 +131,18 @@ void DistributedDBSingleVerP2PSimpleSyncTest::SetUp(void)
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
 
     g_deviceC = new (std::nothrow) KvVirtualDevice(DEVICE_C);
     ASSERT_TRUE(g_deviceC != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceC != nullptr);
     ASSERT_EQ(g_deviceC->Initialize(g_communicatorAggregator, syncInterfaceC), E_OK);
 
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            return true;
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool { return true; };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 }
 
@@ -172,7 +170,7 @@ void DistributedDBSingleVerP2PSimpleSyncTest::TearDown(void)
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(nullCallback), OK);
 }
 
-void CheckWatermark(const std::string &dev, KvStoreNbDelegate *kvDelegatePtr, WatermarkInfo expectInfo,
+void CheckWatermark(const std::string& dev, KvStoreNbDelegate* kvDelegatePtr, WatermarkInfo expectInfo,
     bool sendEqual = true, bool receiveEqual = true)
 {
     auto [status, watermarkInfo] = kvDelegatePtr->GetWatermarkInfo(dev);
@@ -206,8 +204,8 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync001, TestSize.Level1
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
 
     WatermarkInfo info;
     CheckWatermark(g_deviceB->GetDeviceId(), g_kvDelegatePtr, info);
@@ -229,7 +227,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync001, TestSize.Level1
      * @tc.expected: step2. onComplete should be called, DeviceB,C have {k1,v1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -257,8 +255,8 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync002, TestSize.Level1
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -282,7 +280,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync002, TestSize.Level1
      * @tc.expected: step3. onComplete should be called, DeviceB,C have {k1,v2}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -310,8 +308,8 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync003, TestSize.Level1
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -329,7 +327,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync003, TestSize.Level1
      * @tc.expected: step3. sync should return OK.
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -364,15 +362,15 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync004, TestSize.Level1
     /**
      * @tc.steps: step1. deviceB put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     g_deviceB->PutData(key, value, 0, 0);
 
     /**
      * @tc.steps: step2. deviceB put {k2, v2}
      */
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     g_deviceC->PutData(key2, value2, 0, 0);
     ASSERT_TRUE(status == OK);
 
@@ -390,7 +388,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync004, TestSize.Level1
      * @tc.expected: step3. onComplete should be called, DeviceA have {k1, VALUE_1}, {K2. VALUE_2}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -418,12 +416,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync005, TestSize.Level2
     /**
      * @tc.steps: step1. deviceA put {k1, v1}, {k2, v2} t1
      */
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     status = g_kvDelegatePtr->Put(key1, value1);
     ASSERT_TRUE(status == OK);
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     status = g_kvDelegatePtr->Put(key2, value2);
     ASSERT_TRUE(status == OK);
 
@@ -432,16 +430,16 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync005, TestSize.Level2
      */
     Value value3;
     value3.push_back('3');
-    g_deviceB->PutData(key1, value3,
-        TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 0);
+    g_deviceB->PutData(
+        key1, value3, TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 0);
 
     /**
      * @tc.steps: step3. deviceC put {k2, v4} t2, t4 < t1
      */
     Value value4;
     value4.push_back('4');
-    g_deviceC->PutData(key2, value4,
-        TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 0);
+    g_deviceC->PutData(
+        key2, value4, TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 0);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
     /**
@@ -456,7 +454,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync005, TestSize.Level2
      * @tc.expected: step4. onComplete should be called, DeviceA have {k1, v3}, {k2. v2}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -480,12 +478,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync006, TestSize.Level2
     /**
      * @tc.steps: step1. deviceA put {k1, v1}, {k2, v2} t1
      */
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     DBStatus status = g_kvDelegatePtr->Put(key1, value1);
     ASSERT_TRUE(status == OK);
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     status = g_kvDelegatePtr->Put(key2, value2);
     ASSERT_TRUE(status == OK);
 
@@ -494,16 +492,16 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync006, TestSize.Level2
      */
     Key hashKey1;
     DistributedDBToolsUnitTest::CalcHash(key1, hashKey1);
-    g_deviceB->PutData(hashKey1, value1,
-        TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 1);
+    g_deviceB->PutData(
+        hashKey1, value1, TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 1);
 
     /**
      * @tc.steps: step3. deviceA put {k1, delete} t3, t3 < t1
      */
     Key hashKey2;
     DistributedDBToolsUnitTest::CalcHash(key2, hashKey2);
-    g_deviceC->PutData(hashKey2, value1,
-        TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 0);
+    g_deviceC->PutData(
+        hashKey2, value1, TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 0);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
     /**
@@ -521,7 +519,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync006, TestSize.Level2
      * @tc.expected: step4. onComplete should be called, DeviceA have {k2. v2} don't have k1
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -549,23 +547,23 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync007, TestSize.Level1
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     status = g_kvDelegatePtr->Put(key1, value1);
     EXPECT_TRUE(status == OK);
 
     /**
      * @tc.steps: step1. deviceB put {k2, v2}
      */
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     g_deviceB->PutData(key2, value2, 0, 0);
 
     /**
      * @tc.steps: step1. deviceB put {k3, v3}
      */
-    Key key3 = {'3'};
-    Value value3 = {'3'};
+    Key key3 = { '3' };
+    Value value3 = { '3' };
     g_deviceC->PutData(key3, value3, 0, 0);
 
     /**
@@ -577,7 +575,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync007, TestSize.Level1
     ASSERT_TRUE(status == OK);
 
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -624,29 +622,29 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync008, TestSize.Level2
     /**
      * @tc.steps: step1. deviceA put {k1, v1}, {k2, v2} t1
      */
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     status = g_kvDelegatePtr->Put(key1, value1);
     ASSERT_TRUE(status == OK);
 
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     status = g_kvDelegatePtr->Put(key2, value2);
     ASSERT_TRUE(status == OK);
 
     /**
      * @tc.steps: step2. deviceB put {k1, v3} t2, t2 > t1
      */
-    Value value3 = {'3'};
-    g_deviceB->PutData(key1, value3,
-        TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 0);
+    Value value3 = { '3' };
+    g_deviceB->PutData(
+        key1, value3, TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 0);
 
     /**
      * @tc.steps: step3. deviceB put {k1, v4} t3, t4 <t1
      */
-    Value value4 = {'4'};
-    g_deviceC->PutData(key2, value4,
-        TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 0);
+    Value value4 = { '4' };
+    g_deviceC->PutData(
+        key2, value4, TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 0);
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
 
     /**
@@ -657,7 +655,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync008, TestSize.Level2
     status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_PULL, result);
     ASSERT_TRUE(status == OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -701,13 +699,13 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync009, TestSize.Level2
     /**
      * @tc.steps: step1. deviceA put {k1, v1}, {k2, v2} t1
      */
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     status = g_kvDelegatePtr->Put(key1, value1);
     ASSERT_TRUE(status == OK);
 
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     status = g_kvDelegatePtr->Put(key2, value2);
     ASSERT_TRUE(status == OK);
 
@@ -716,16 +714,16 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync009, TestSize.Level2
      */
     Key hashKey1;
     DistributedDBToolsUnitTest::CalcHash(key1, hashKey1);
-    g_deviceB->PutData(hashKey1, value1,
-        TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 1);
+    g_deviceB->PutData(
+        hashKey1, value1, TimeHelper::GetSysCurrentTime() + g_deviceB->GetLocalTimeOffset() + TIME_OFFSET, 1);
 
     /**
      * @tc.steps: step3. deviceB put {k1, delete} t3, t2 < t1
      */
     Key hashKey2;
     DistributedDBToolsUnitTest::CalcHash(key2, hashKey2);
-    g_deviceC->PutData(hashKey2, value2,
-        TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 1);
+    g_deviceC->PutData(
+        hashKey2, value2, TimeHelper::GetSysCurrentTime() + g_deviceC->GetLocalTimeOffset() - TIME_OFFSET, 1);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
     /**
@@ -741,7 +739,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync009, TestSize.Level2
      *     deviceB have {k2. v2}, deviceC have {k2. v2}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -804,8 +802,8 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync011, TestSize.Level0
     /**
      * @tc.steps: step1. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -813,7 +811,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync011, TestSize.Level0
      * @tc.steps: step2. ori dev will be append test
      * @tc.expected: step2. sync should return OK.
      */
-    RuntimeConfig::SetTranslateToDeviceIdCallback([](const std::string &oriDevId, const StoreInfo &) {
+    RuntimeConfig::SetTranslateToDeviceIdCallback([](const std::string& oriDevId, const StoreInfo&) {
         std::string dev = oriDevId + "test";
         LOGI("translate %s to %s", oriDevId.c_str(), dev.c_str());
         return dev;
@@ -827,7 +825,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, NormalSync011, TestSize.Level0
      * @tc.expected: step2. onComplete should be called, Send watermark should not be zero
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -883,7 +881,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, LimitDataSync001, TestSize.Lev
      * @tc.expected: step3. onComplete should be called.
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         if (pair.first == g_deviceB->GetDeviceId()) {
             EXPECT_TRUE(pair.second != OK);
@@ -906,7 +904,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, LimitDataSync001, TestSize.Lev
      * @tc.expected: step4. onComplete should be called, DeviceA have {k2. v2}, don't have {k1, v1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -936,13 +934,13 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, LimitDataSync002, TestSize.Lev
     DistributedDBToolsUnitTest::GetRandomKeyValue(legalKey, DBConstant::MAX_KEY_SIZE); // 1K
     Value legalValue;
     DistributedDBToolsUnitTest::GetRandomKeyValue(legalValue, DBConstant::MAX_VALUE_SIZE); // 4M
-    Value emptyValue; // 0k
-    vector<Entry> illegalEntrys; // size is 512M + 1KB
+    Value emptyValue;                                                                      // 0k
+    vector<Entry> illegalEntrys;                                                           // size is 512M + 1KB
     for (int i = 0; i < 127; i++) { // 127 * (legalValue + legalKey) is equal to 508M + 127KB < 512M.
-        illegalEntrys.push_back({legalKey, legalValue});
+        illegalEntrys.push_back({ legalKey, legalValue });
     }
     for (int i = 0; i < 3970; i++) { // 3970 * legalKey is equal to 3970KB.
-        illegalEntrys.push_back({legalKey, emptyValue});
+        illegalEntrys.push_back({ legalKey, emptyValue });
     }
     /**
      * @tc.steps: step1. PutBatch with invalid entries inside which total length of the key and valud is more than 512M
@@ -957,7 +955,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, LimitDataSync002, TestSize.Lev
     status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_PULL, result);
     ASSERT_TRUE(status == OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         printf("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
@@ -1072,7 +1070,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, BlockSync001, TestSize.Level1)
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result, true);
     ASSERT_EQ(status, OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -1111,7 +1109,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, BlockSync002, TestSize.Level1)
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PULL_ONLY, result, true);
     ASSERT_EQ(status, OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -1155,7 +1153,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, BlockSync003, TestSize.Level1)
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_PULL, result, true);
     ASSERT_EQ(status, OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == OK);
     }
@@ -1217,7 +1215,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, BlockSync004, TestSize.Level2)
     status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result, true);
     EXPECT_EQ(status, OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == COMM_FAILURE);
     }
@@ -1265,20 +1263,20 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, BlockSync005, TestSize.Level2)
 }
 
 /**
-  * @tc.name: SyncQueue001
-  * @tc.desc: Invalid args check of Pragma GET_QUEUED_SYNC_SIZE SET_QUEUED_SYNC_LIMIT and
-  * GET_QUEUED_SYNC_LIMIT, expect return INVALID_ARGS.
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: SyncQueue001
+ * @tc.desc: Invalid args check of Pragma GET_QUEUED_SYNC_SIZE SET_QUEUED_SYNC_LIMIT and
+ * GET_QUEUED_SYNC_LIMIT, expect return INVALID_ARGS.
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue001, TestSize.Level3)
 {
     /**
      * @tc.steps:step1. Set PragmaCmd to be GET_QUEUED_SYNC_SIZE, and set param to be null
      * @tc.expected: step1. Expect return INVALID_ARGS.
      */
-    int *param = nullptr;
+    int* param = nullptr;
     PragmaData input = static_cast<PragmaData>(param);
     EXPECT_EQ(g_kvDelegatePtr->Pragma(GET_QUEUED_SYNC_SIZE, input), INVALID_ARGS);
 
@@ -1314,12 +1312,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue001, TestSize.Level3)
 }
 
 /**
-  * @tc.name: SyncQueue002
-  * @tc.desc: Pragma GET_QUEUED_SYNC_LIMIT and SET_QUEUED_SYNC_LIMIT
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: SyncQueue002
+ * @tc.desc: Pragma GET_QUEUED_SYNC_LIMIT and SET_QUEUED_SYNC_LIMIT
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue002, TestSize.Level3)
 {
     /**
@@ -1350,12 +1348,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue002, TestSize.Level3)
 }
 
 /**
-  * @tc.name: SyncQueue003
-  * @tc.desc: sync queue test
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: SyncQueue003
+ * @tc.desc: sync queue test
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue003, TestSize.Level3)
 {
     DBStatus status = OK;
@@ -1437,7 +1435,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue003, TestSize.Level3)
      * @tc.expected: step11. onComplete should be called, DeviceA,B,C have {k1,v1}~ {KEY_5,VALUE_5}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         EXPECT_TRUE(pair.second == OK);
     }
     VirtualDataItem item;
@@ -1459,12 +1457,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue003, TestSize.Level3)
 }
 
 /**
-  * @tc.name: SyncQueue004
-  * @tc.desc: sync queue full test
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: SyncQueue004
+ * @tc.desc: sync queue full test
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue004, TestSize.Level3)
 {
     DBStatus status = OK;
@@ -1502,12 +1500,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue004, TestSize.Level3)
 }
 
 /**
-  * @tc.name: SyncQueue005
-  * @tc.desc: block sync queue test
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: SyncQueue005
+ * @tc.desc: block sync queue test
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue005, TestSize.Level3)
 {
     std::vector<std::string> devices;
@@ -1569,12 +1567,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, SyncQueue005, TestSize.Level3)
 }
 
 /**
-  * @tc.name: CalculateSyncData001
-  * @tc.desc: Test sync data whose device never synced before
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: CalculateSyncData001
+ * @tc.desc: Test sync data whose device never synced before
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData001, TestSize.Level3)
 {
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
@@ -1588,17 +1586,17 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData001, TestSize
 }
 
 /**
-  * @tc.name: CalculateSyncData002
-  * @tc.desc: Test sync data whose device synced before, but sync data is less than 1M
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: CalculateSyncData002
+ * @tc.desc: Test sync data whose device synced before, but sync data is less than 1M
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData002, TestSize.Level3)
 {
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     EXPECT_EQ(g_kvDelegatePtr->Put(key1, value1), OK);
 
     std::vector<std::string> devices;
@@ -1607,7 +1605,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData002, TestSize
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result);
     ASSERT_TRUE(status == OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         EXPECT_TRUE(pair.second == OK);
     }
 
@@ -1618,17 +1616,17 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData002, TestSize
 }
 
 /**
-  * @tc.name: CalculateSyncData003
-  * @tc.desc: Test sync data whose device synced before, but sync data is larger than 1M
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: CalculateSyncData003
+ * @tc.desc: Test sync data whose device synced before, but sync data is larger than 1M
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData003, TestSize.Level3)
 {
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     EXPECT_EQ(g_kvDelegatePtr->Put(key1, value1), OK);
 
     std::vector<std::string> devices;
@@ -1637,7 +1635,7 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData003, TestSize
     DBStatus status = g_tool.SyncTest(g_kvDelegatePtr, devices, SYNC_MODE_PUSH_ONLY, result);
     ASSERT_TRUE(status == OK);
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         EXPECT_TRUE(pair.second == OK);
     }
     uint32_t keySize = 256u;
@@ -1647,12 +1645,12 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData003, TestSize
 }
 
 /**
-  * @tc.name: CalculateSyncData004
-  * @tc.desc: Test invalid device when call GetSyncDataSize interface
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: CalculateSyncData004
+ * @tc.desc: Test invalid device when call GetSyncDataSize interface
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData004, TestSize.Level3)
 {
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
@@ -1661,23 +1659,23 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData004, TestSize
 }
 
 /**
-  * @tc.name: CalculateSyncData005
-  * @tc.desc: Test CalculateSyncData and rekey Concurrently
-  * @tc.type: FUNC
-  * @tc.require: AR000HI2JS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: CalculateSyncData005
+ * @tc.desc: Test CalculateSyncData and rekey Concurrently
+ * @tc.type: FUNC
+ * @tc.require: AR000HI2JS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, CalculateSyncData005, TestSize.Level3)
 {
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     size_t dataSize = 0;
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     EXPECT_EQ(g_kvDelegatePtr->Put(key1, value1), OK);
     std::thread thread1([]() {
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        CipherPassword passwd; // random password
-        vector<uint8_t> passwdBuffer(10, 45);  // 10 and 45 as random password.
+        CipherPassword passwd;                // random password
+        vector<uint8_t> passwdBuffer(10, 45); // 10 and 45 as random password.
         passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
         g_kvDelegatePtr->Rekey(passwd);
     });
@@ -1764,10 +1762,10 @@ HWTEST_F(DistributedDBSingleVerP2PSimpleSyncTest, QuerySyncRetry001, TestSize.Le
      * @tc.expected: step4. onComplete should be called, and status is time_out
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_EQ(pair.second, OK);
     }
     g_communicatorAggregator->SetDropMessageTypeByDevice(DEVICE_B, UNKNOW_MESSAGE);
 }
-}
+} // namespace

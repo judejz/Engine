@@ -22,7 +22,6 @@ using namespace testing;
 using namespace testing::ext;
 using namespace OHOS::ConcurrentTask;
 
-
 class ConcurrentTaskClientTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -31,21 +30,13 @@ public:
     void TearDown();
 };
 
-void ConcurrentTaskClientTest::SetUpTestCase()
-{
-}
+void ConcurrentTaskClientTest::SetUpTestCase() {}
 
-void ConcurrentTaskClientTest::TearDownTestCase()
-{
-}
+void ConcurrentTaskClientTest::TearDownTestCase() {}
 
-void ConcurrentTaskClientTest::SetUp()
-{
-}
+void ConcurrentTaskClientTest::SetUp() {}
 
-void ConcurrentTaskClientTest::TearDown()
-{
-}
+void ConcurrentTaskClientTest::TearDown() {}
 
 /**
  * @tc.name: PushTaskTest
@@ -71,7 +62,7 @@ HWTEST_F(ConcurrentTaskClientTest, ReportDataTest, TestSize.Level1)
 HWTEST_F(ConcurrentTaskClientTest, QueryIntervalTest, TestSize.Level1)
 {
     int queryItem = 3;
-    IntervalReply queryRs = {87, 657, 357, 214};
+    IntervalReply queryRs = { 87, 657, 357, 214 };
     ConcurrentTaskClient::GetInstance().QueryInterval(queryItem, queryRs);
 }
 
@@ -89,7 +80,7 @@ HWTEST_F(ConcurrentTaskClientTest, StopRemoteObjectTest, TestSize.Level1)
  * @tc.name: PushTaskTest
  * @tc.desc: Test whether the PushTask interface are normal.
  * @tc.type: FUNC
-*/
+ */
 HWTEST_F(ConcurrentTaskClientTest, QueryDeadlineTest, TestSize.Level1)
 {
     int queryItem = 0;
@@ -104,7 +95,7 @@ HWTEST_F(ConcurrentTaskClientTest, QueryDeadlineTest, TestSize.Level1)
  * @tc.name: RequestAuthTest
  * @tc.desc: Test whether the RequestAuth interface are normal.
  * @tc.type: FUNC
-*/
+ */
 HWTEST_F(ConcurrentTaskClientTest, RequestAuthTest, TestSize.Level1)
 {
     std::unordered_map<std::string, std::string> payload;
@@ -112,5 +103,5 @@ HWTEST_F(ConcurrentTaskClientTest, RequestAuthTest, TestSize.Level1)
     payload["pid"] = "12345";
     ConcurrentTaskClient::GetInstance().RequestAuth(payload);
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

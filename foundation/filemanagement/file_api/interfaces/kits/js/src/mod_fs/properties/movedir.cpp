@@ -33,10 +33,10 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static int RecurMoveDir(const string &srcPath, const string &destPath, const int mode,
-    deque<struct ErrFiles> &errfiles);
+static int RecurMoveDir(
+    const string& srcPath, const string& destPath, const int mode, deque<struct ErrFiles>& errfiles);
 
-static tuple<bool, bool> JudgeExistAndEmpty(const string &path)
+static tuple<bool, bool> JudgeExistAndEmpty(const string& path)
 {
     std::error_code errCode;
     filesystem::path pathName(path);
@@ -49,7 +49,7 @@ static tuple<bool, bool> JudgeExistAndEmpty(const string &path)
     return { false, false };
 }
 
-static int RmDirectory(const string &path)
+static int RmDirectory(const string& path)
 {
     filesystem::path pathName(path);
     std::error_code errCode;
@@ -102,7 +102,7 @@ static tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>, int> ParseJsOperand(n
     return { true, move(src), move(dest), mode };
 }
 
-static int CopyAndDeleteFile(const string &src, const string &dest)
+static int CopyAndDeleteFile(const string& src, const string& dest)
 {
     filesystem::path dstPath(dest);
     std::error_code errCode;
@@ -121,7 +121,7 @@ static int CopyAndDeleteFile(const string &src, const string &dest)
     return RemovePath(src);
 }
 
-static int RenameFile(const string &src, const string &dest, const int mode, deque<struct ErrFiles> &errfiles)
+static int RenameFile(const string& src, const string& dest, const int mode, deque<struct ErrFiles>& errfiles)
 {
     filesystem::path dstPath(dest);
     std::error_code errCode;
@@ -147,7 +147,7 @@ static int RenameFile(const string &src, const string &dest, const int mode, deq
     return errCode.value();
 }
 
-static int32_t FilterFunc(const struct dirent *filename)
+static int32_t FilterFunc(const struct dirent* filename)
 {
     if (string_view(filename->d_name) == "." || string_view(filename->d_name) == "..") {
         return FILE_DISMATCH;
@@ -155,7 +155,7 @@ static int32_t FilterFunc(const struct dirent *filename)
     return FILE_MATCH;
 }
 
-static int RenameDir(const string &src, const string &dest, const int mode, deque<struct ErrFiles> &errfiles)
+static int RenameDir(const string& src, const string& dest, const int mode, deque<struct ErrFiles>& errfiles)
 {
     filesystem::path destPath(dest);
     std::error_code errCode;
@@ -187,7 +187,7 @@ struct NameListArg {
     int num;
 };
 
-static void Deleter(struct NameListArg *arg)
+static void Deleter(struct NameListArg* arg)
 {
     for (int i = 0; i < arg->num; i++) {
         free((arg->namelist)[i]);
@@ -196,8 +196,7 @@ static void Deleter(struct NameListArg *arg)
     free(arg->namelist);
 }
 
-static int RecurMoveDir(const string &srcPath, const string &destPath, const int mode,
-    deque<struct ErrFiles> &errfiles)
+static int RecurMoveDir(const string& srcPath, const string& destPath, const int mode, deque<struct ErrFiles>& errfiles)
 {
     filesystem::path dpath(destPath);
     if (!filesystem::is_directory(dpath)) {
@@ -205,7 +204,7 @@ static int RecurMoveDir(const string &srcPath, const string &destPath, const int
         return ERRNO_NOERR;
     }
 
-    unique_ptr<struct NameListArg, decltype(Deleter)*> ptr = {new struct NameListArg, Deleter};
+    unique_ptr<struct NameListArg, decltype(Deleter)*> ptr = { new struct NameListArg, Deleter };
     if (!ptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -242,7 +241,7 @@ static int RecurMoveDir(const string &srcPath, const string &destPath, const int
     return ERRNO_NOERR;
 }
 
-static int MoveDirFunc(const string &src, const string &dest, const int mode, deque<struct ErrFiles> &errfiles)
+static int MoveDirFunc(const string& src, const string& dest, const int mode, deque<struct ErrFiles>& errfiles)
 {
     size_t found = string(src).rfind('/');
     if (found == std::string::npos) {
@@ -283,7 +282,7 @@ static int MoveDirFunc(const string &src, const string &dest, const int mode, de
     return res;
 }
 
-static napi_value GetErrData(napi_env env, deque<struct ErrFiles> &errfiles)
+static napi_value GetErrData(napi_env env, deque<struct ErrFiles>& errfiles)
 {
     napi_value res = nullptr;
     napi_status status = napi_create_array(env, &res);
@@ -292,7 +291,7 @@ static napi_value GetErrData(napi_env env, deque<struct ErrFiles> &errfiles)
         return nullptr;
     }
     size_t index = 0;
-    for (auto &iter : errfiles) {
+    for (auto& iter : errfiles) {
         NVal obj = NVal::CreateObject(env);
         obj.AddProp("srcFile", NVal::CreateUTF8String(env, iter.srcFiles).val_);
         obj.AddProp("destFile", NVal::CreateUTF8String(env, iter.destFiles).val_);
@@ -367,8 +366,8 @@ napi_value MoveDir::Async(napi_env env, napi_callback_info info)
     auto cbComplCallback = [arg, mode = mode](napi_env env, NError err) -> NVal {
         if (arg->errNo == EEXIST) {
             napi_value data = err.GetNapiErr(env);
-            napi_status status = napi_set_named_property(env, data, FILEIO_TAG_ERR_DATA.c_str(),
-                GetErrData(env, arg->errfiles));
+            napi_status status =
+                napi_set_named_property(env, data, FILEIO_TAG_ERR_DATA.c_str(), GetErrData(env, arg->errfiles));
             if (status != napi_ok) {
                 HILOGE("Failed to set data property on Error");
             }
@@ -380,8 +379,8 @@ napi_value MoveDir::Async(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-            !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_MOVEDIR_NAME, cbExec, cbComplCallback).val_;
     } else {
         int cbIdex = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH);
@@ -390,6 +389,6 @@ napi_value MoveDir::Async(napi_env env, napi_callback_info info)
     }
 }
 
-} // ModuleFileIO
-} // FileManagement
-} // OHOS
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS

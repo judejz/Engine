@@ -59,8 +59,8 @@ std::optional<SizeF> TextAreaLayoutAlgorithm::MeasureContent(
     // Create paragraph.
     auto textFieldContentConstraint = CalculateContentMaxSizeWithCalculateConstraint(contentConstraint, layoutWrapper);
     if (IsNeedAdaptFontSize(textStyle, textFieldLayoutProperty, textFieldContentConstraint)) {
-        if (!AddAdaptFontSizeAndAnimations(textStyle, textFieldLayoutProperty, textFieldContentConstraint,
-            layoutWrapper)) {
+        if (!AddAdaptFontSizeAndAnimations(
+                textStyle, textFieldLayoutProperty, textFieldContentConstraint, layoutWrapper)) {
             return std::nullopt;
         }
     } else {
@@ -109,8 +109,9 @@ void TextAreaLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 
     auto finalWidth = 0;
     if (pattern->IsNormalInlineState() && pattern->HasFocus()) {
-        finalWidth = LessOrEqual(contentWidth, 0) ? 0 :
-            contentWidth + pattern->GetHorizontalPaddingAndBorderSum() + PARAGRAPH_SAVE_BOUNDARY;
+        finalWidth = LessOrEqual(contentWidth, 0)
+                         ? 0
+                         : contentWidth + pattern->GetHorizontalPaddingAndBorderSum() + PARAGRAPH_SAVE_BOUNDARY;
         frameSize.SetWidth(finalWidth);
         frameSize.SetHeight(contentHeight + pattern->GetVerticalPaddingAndBorderSum() + PARAGRAPH_SAVE_BOUNDARY);
     } else {
@@ -122,8 +123,8 @@ void TextAreaLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     layoutWrapper->GetGeometryNode()->SetFrameSize(frameSize.ConvertToSizeT());
 }
 
-void TextAreaLayoutAlgorithm::ConstraintHeight(LayoutWrapper* layoutWrapper, OptionalSizeF& frameSize,
-    float contentHeight)
+void TextAreaLayoutAlgorithm::ConstraintHeight(
+    LayoutWrapper* layoutWrapper, OptionalSizeF& frameSize, float contentHeight)
 {
     auto frameNode = layoutWrapper->GetHostNode();
     CHECK_NULL_VOID(frameNode);
@@ -132,8 +133,7 @@ void TextAreaLayoutAlgorithm::ConstraintHeight(LayoutWrapper* layoutWrapper, Opt
     auto textFieldLayoutProperty = pattern->GetLayoutProperty<TextFieldLayoutProperty>();
     CHECK_NULL_VOID(textFieldLayoutProperty);
     auto contentConstraint = layoutWrapper->GetLayoutProperty()->CreateContentConstraint();
-    auto textFieldContentConstraint =
-        CalculateContentMaxSizeWithCalculateConstraint(contentConstraint, layoutWrapper);
+    auto textFieldContentConstraint = CalculateContentMaxSizeWithCalculateConstraint(contentConstraint, layoutWrapper);
     if (textFieldContentConstraint.selfIdealSize.Height().has_value()) {
         if (LessOrEqual(textFieldContentConstraint.maxSize.Height(), 0)) {
             frameSize.SetHeight(textFieldContentConstraint.maxSize.Height());

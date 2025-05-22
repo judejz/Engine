@@ -44,21 +44,13 @@ bool QosInterfaceTest::IsLinuxOs()
     return strncmp(nameData.sysname, "Linux", cmpNum) == 0 ? true : false;
 }
 
-void QosInterfaceTest::SetUpTestCase()
-{
-}
+void QosInterfaceTest::SetUpTestCase() {}
 
-void QosInterfaceTest::TearDownTestCase()
-{
-}
+void QosInterfaceTest::TearDownTestCase() {}
 
-void QosInterfaceTest::SetUp()
-{
-}
+void QosInterfaceTest::SetUp() {}
 
-void QosInterfaceTest::TearDown()
-{
-}
+void QosInterfaceTest::TearDown() {}
 
 extern "C" {
 /**
@@ -162,9 +154,9 @@ HWTEST_F(QosInterfaceTest, AuthGetTest, TestSize.Level1)
 {
     unsigned int pid = getpid();
     unsigned int uaFlag1 = 0;
-    unsigned int *uaFlag = &uaFlag1;
+    unsigned int* uaFlag = &uaFlag1;
     unsigned int status1 = 0;
-    unsigned int *status = &status1;
+    unsigned int* status = &status1;
     int ret = AuthGet(pid);
     if (!IsLinuxOs()) {
         return;
@@ -250,24 +242,22 @@ HWTEST_F(QosInterfaceTest, QosLeaveForOtherTest, TestSize.Level1)
  * @tc.type: FUNC
  */
 
-static struct QosPolicyDatas g_defaultQosPolicy = {
-    .policyType = QOS_POLICY_DEFAULT,
+static struct QosPolicyDatas g_defaultQosPolicy = { .policyType = QOS_POLICY_DEFAULT,
     .policyFlag = QOS_FLAG_ALL,
     .policys = {
-        {0, 0, 0, 1024, 0},
-        {0, 0, 0, 1024, 0},
-        {0, 0, 0, 1024, 0},
-        {0, 0, 0, 1024, 0},
-        {0, 0, 0, 1024, 0},
-        {0, 0, 0, 1024, 0},
-        {0, 0, 0, 1024, 0},
-    }
-};
+        { 0, 0, 0, 1024, 0 },
+        { 0, 0, 0, 1024, 0 },
+        { 0, 0, 0, 1024, 0 },
+        { 0, 0, 0, 1024, 0 },
+        { 0, 0, 0, 1024, 0 },
+        { 0, 0, 0, 1024, 0 },
+        { 0, 0, 0, 1024, 0 },
+    } };
 
 HWTEST_F(QosInterfaceTest, QosPolicyTest, TestSize.Level1)
 {
     int ret = -1;
-    struct QosPolicyDatas *policyDatas = nullptr;
+    struct QosPolicyDatas* policyDatas = nullptr;
     ret = QosPolicySet(policyDatas);
     EXPECT_EQ(ret, -1);
 #if defined(ARM64_TEST) && ARM64_TEST
@@ -316,5 +306,5 @@ HWTEST_F(QosInterfaceTest, QosGetForOtherTest, TestSize.Level1)
     EXPECT_EQ(qos, level);
 }
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

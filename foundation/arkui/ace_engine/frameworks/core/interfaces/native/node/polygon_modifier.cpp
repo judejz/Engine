@@ -49,16 +49,16 @@ void ResetPolygonPoints(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIPolygonModifier* GetPolygonModifier()
 {
-    static const ArkUIPolygonModifier modifier = {SetPolygonPoints, ResetPolygonPoints};
+    static const ArkUIPolygonModifier modifier = { SetPolygonPoints, ResetPolygonPoints };
 
     return &modifier;
 }
 
 const CJUIPolygonModifier* GetCJUIPolygonModifier()
 {
-    static const CJUIPolygonModifier modifier = {SetPolygonPoints, ResetPolygonPoints};
+    static const CJUIPolygonModifier modifier = { SetPolygonPoints, ResetPolygonPoints };
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

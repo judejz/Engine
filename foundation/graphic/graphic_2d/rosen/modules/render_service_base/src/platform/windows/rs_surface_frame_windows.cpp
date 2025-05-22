@@ -19,15 +19,12 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceFrameWindows::RSSurfaceFrameWindows(int32_t width, int32_t height)
-    : width_(width), height_(height)
+RSSurfaceFrameWindows::RSSurfaceFrameWindows(int32_t width, int32_t height) : width_(width), height_(height)
 {
     addr_ = std::make_unique<uint32_t[]>(width_ * height_);
 }
 
-void RSSurfaceFrameWindows::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-}
+void RSSurfaceFrameWindows::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) {}
 
 int32_t RSSurfaceFrameWindows::GetBufferAge() const
 {

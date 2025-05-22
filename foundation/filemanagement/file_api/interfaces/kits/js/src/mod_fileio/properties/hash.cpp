@@ -33,7 +33,7 @@ enum HASH_ALGORITHM_TYPE {
     HASH_ALGORITHM_TYPE_UNSUPPORTED,
 };
 
-static HASH_ALGORITHM_TYPE GetHashAlgorithm(const unique_ptr<char[]> &alg, const size_t algLen)
+static HASH_ALGORITHM_TYPE GetHashAlgorithm(const unique_ptr<char[]>& alg, const size_t algLen)
 {
     if (algLen == string_view("md5").length() && string_view(alg.get()).compare("md5") == 0) {
         return HASH_ALGORITHM_TYPE_MD5;
@@ -46,7 +46,7 @@ static HASH_ALGORITHM_TYPE GetHashAlgorithm(const unique_ptr<char[]> &alg, const
     }
 }
 
-static tuple<bool, unique_ptr<char[]>, HASH_ALGORITHM_TYPE, bool> GetHashArgs(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, unique_ptr<char[]>, HASH_ALGORITHM_TYPE, bool> GetHashArgs(napi_env env, const NFuncArg& funcArg)
 {
     bool isPromise = false;
     auto [resGetFirstArg, path, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
@@ -92,7 +92,7 @@ napi_value Hash::Async(napi_env env, napi_callback_info info)
     auto arg = make_shared<string>();
     auto cbExec = [fpath = string(fpath.release()), arg, algType = algType](napi_env env) -> UniError {
         int ret = EIO;
-        string &res = *arg;
+        string& res = *arg;
         if (algType == HASH_ALGORITHM_TYPE_MD5) {
             tie(ret, res) = HashFile::HashWithMD5(fpath);
         } else if (algType == HASH_ALGORITHM_TYPE_SHA1) {

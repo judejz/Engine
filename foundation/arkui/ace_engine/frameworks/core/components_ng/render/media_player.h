@@ -138,7 +138,6 @@ public:
     }
 
 protected:
-
     ACE_DISALLOW_COPY_AND_MOVE(MediaPlayer);
 };
 } // namespace OHOS::Ace::NG

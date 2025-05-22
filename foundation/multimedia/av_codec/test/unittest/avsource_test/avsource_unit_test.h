@@ -31,11 +31,11 @@ public:
     void SetUp(void);
     // TearDown: Called after each test cases
     void TearDown(void);
-    int64_t GetFileSize(const std::string &fileName);
-    int32_t OpenFile(const std::string &fileName);
+    int64_t GetFileSize(const std::string& fileName);
+    int32_t OpenFile(const std::string& fileName);
     void ResetFormatValue();
 
-    void InitResource(const std::string &path, bool local);
+    void InitResource(const std::string& path, bool local);
     void CheckHevcInfo(const std::string resName);
 
 protected:
@@ -47,7 +47,7 @@ protected:
     int32_t streamsCount_ = 0;
     int32_t vTrackIdx_ = 0;
     int32_t aTrackIdx_ = 0;
-    uint8_t *addr_ = nullptr;
+    uint8_t* addr_ = nullptr;
     size_t buffSize_ = 0;
 
     struct FormatValue {

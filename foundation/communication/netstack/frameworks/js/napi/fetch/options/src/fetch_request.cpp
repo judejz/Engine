@@ -24,42 +24,42 @@ FetchRequest::FetchRequest() : method_(FetchConstant::HTTP_METHOD_GET)
     header_[CommonUtils::ToLower(FetchConstant::HTTP_CONTENT_TYPE)] = FetchConstant::HTTP_CONTENT_TYPE_JSON; // default
 }
 
-void FetchRequest::SetUrl(const std::string &url)
+void FetchRequest::SetUrl(const std::string& url)
 {
     url_ = url;
 }
 
-void FetchRequest::SetMethod(const std::string &method)
+void FetchRequest::SetMethod(const std::string& method)
 {
     method_ = method;
 }
 
-void FetchRequest::SetBody(const void *data, size_t length)
+void FetchRequest::SetBody(const void* data, size_t length)
 {
-    body_.append(static_cast<const char *>(data), length);
+    body_.append(static_cast<const char*>(data), length);
 }
 
-void FetchRequest::SetHeader(const std::string &key, const std::string &val)
+void FetchRequest::SetHeader(const std::string& key, const std::string& val)
 {
     header_[key] = val;
 }
 
-const std::string &FetchRequest::GetUrl() const
+const std::string& FetchRequest::GetUrl() const
 {
     return url_;
 }
 
-const std::string &FetchRequest::GetMethod() const
+const std::string& FetchRequest::GetMethod() const
 {
     return method_;
 }
 
-const std::string &FetchRequest::GetBody() const
+const std::string& FetchRequest::GetBody() const
 {
     return body_;
 }
 
-const std::map<std::string, std::string> &FetchRequest::GetHeader() const
+const std::map<std::string, std::string>& FetchRequest::GetHeader() const
 {
     return header_;
 }

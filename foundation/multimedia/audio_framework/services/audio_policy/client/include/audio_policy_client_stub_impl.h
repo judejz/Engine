@@ -29,81 +29,78 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioPolicyClientStubImpl : public AudioPolicyClientStub {
 public:
-    int32_t AddVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback> &cb);
-    int32_t RemoveVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback> &cb);
-    int32_t AddFocusInfoChangeCallback(const std::shared_ptr<AudioFocusInfoChangeCallback> &cb);
+    int32_t AddVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback>& cb);
+    int32_t RemoveVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback>& cb);
+    int32_t AddFocusInfoChangeCallback(const std::shared_ptr<AudioFocusInfoChangeCallback>& cb);
     int32_t RemoveFocusInfoChangeCallback();
-    int32_t AddDeviceChangeCallback(const DeviceFlag &flag,
-        const std::shared_ptr<AudioManagerDeviceChangeCallback> &cb);
-    int32_t RemoveDeviceChangeCallback(DeviceFlag flag, std::shared_ptr<AudioManagerDeviceChangeCallback> &cb);
-    int32_t AddRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback> &cb);
+    int32_t AddDeviceChangeCallback(
+        const DeviceFlag& flag, const std::shared_ptr<AudioManagerDeviceChangeCallback>& cb);
+    int32_t RemoveDeviceChangeCallback(DeviceFlag flag, std::shared_ptr<AudioManagerDeviceChangeCallback>& cb);
+    int32_t AddRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback>& cb);
     int32_t RemoveRingerModeCallback();
-    int32_t RemoveRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback> &cb);
-    int32_t AddMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback> &cb);
+    int32_t RemoveRingerModeCallback(const std::shared_ptr<AudioRingerModeCallback>& cb);
+    int32_t AddMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback>& cb);
     int32_t RemoveMicStateChangeCallback();
     bool HasMicStateChangeCallback();
-    int32_t AddPreferredOutputDeviceChangeCallback(
-        const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback> &cb);
+    int32_t AddPreferredOutputDeviceChangeCallback(const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback>& cb);
     int32_t RemovePreferredOutputDeviceChangeCallback();
-    int32_t AddPreferredInputDeviceChangeCallback(
-        const std::shared_ptr<AudioPreferredInputDeviceChangeCallback> &cb);
+    int32_t AddPreferredInputDeviceChangeCallback(const std::shared_ptr<AudioPreferredInputDeviceChangeCallback>& cb);
     int32_t RemovePreferredInputDeviceChangeCallback();
-    int32_t AddRendererStateChangeCallback(const std::shared_ptr<AudioRendererStateChangeCallback> &cb);
+    int32_t AddRendererStateChangeCallback(const std::shared_ptr<AudioRendererStateChangeCallback>& cb);
     int32_t RemoveRendererStateChangeCallback(
-        const std::vector<std::shared_ptr<AudioRendererStateChangeCallback>> &callbacks);
-    int32_t RemoveRendererStateChangeCallback(
-        const std::shared_ptr<AudioRendererStateChangeCallback> &callback);
+        const std::vector<std::shared_ptr<AudioRendererStateChangeCallback>>& callbacks);
+    int32_t RemoveRendererStateChangeCallback(const std::shared_ptr<AudioRendererStateChangeCallback>& callback);
     size_t GetRendererStateChangeCallbackSize() const;
-    int32_t AddCapturerStateChangeCallback(const std::shared_ptr<AudioCapturerStateChangeCallback> &cb);
+    int32_t AddCapturerStateChangeCallback(const std::shared_ptr<AudioCapturerStateChangeCallback>& cb);
     int32_t RemoveCapturerStateChangeCallback();
     size_t GetCapturerStateChangeCallbackSize() const;
     int32_t AddDeviceChangeWithInfoCallback(
-        const uint32_t sessionId, const std::weak_ptr<DeviceChangeWithInfoCallback> &cb);
+        const uint32_t sessionId, const std::weak_ptr<DeviceChangeWithInfoCallback>& cb);
     int32_t RemoveDeviceChangeWithInfoCallback(const uint32_t sessionId);
-    int32_t AddHeadTrackingDataRequestedChangeCallback(const std::string &macAddress,
-        const std::shared_ptr<HeadTrackingDataRequestedChangeCallback> &cb);
-    int32_t RemoveHeadTrackingDataRequestedChangeCallback(const std::string &macAddress);
-    int32_t AddSpatializationEnabledChangeCallback(const std::shared_ptr<AudioSpatializationEnabledChangeCallback> &cb);
+    int32_t AddHeadTrackingDataRequestedChangeCallback(
+        const std::string& macAddress, const std::shared_ptr<HeadTrackingDataRequestedChangeCallback>& cb);
+    int32_t RemoveHeadTrackingDataRequestedChangeCallback(const std::string& macAddress);
+    int32_t AddSpatializationEnabledChangeCallback(const std::shared_ptr<AudioSpatializationEnabledChangeCallback>& cb);
     int32_t RemoveSpatializationEnabledChangeCallback();
-    int32_t AddHeadTrackingEnabledChangeCallback(const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback> &cb);
+    int32_t AddHeadTrackingEnabledChangeCallback(const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback>& cb);
     int32_t RemoveHeadTrackingEnabledChangeCallback();
     size_t GetFocusInfoChangeCallbackSize() const;
-    int32_t AddAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &cb);
+    int32_t AddAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& cb);
     int32_t RemoveAudioSessionCallback();
-    int32_t RemoveAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &cb);
+    int32_t RemoveAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& cb);
     size_t GetAudioSessionCallbackSize() const;
 
-    void OnRecreateRendererStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt reason) override;
-    void OnRecreateCapturerStreamEvent(const uint32_t sessionId, const int32_t streamFlag,
-        const AudioStreamDeviceChangeReasonExt reason) override;
+    void OnRecreateRendererStreamEvent(
+        const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason) override;
+    void OnRecreateCapturerStreamEvent(
+        const uint32_t sessionId, const int32_t streamFlag, const AudioStreamDeviceChangeReasonExt reason) override;
     void OnVolumeKeyEvent(VolumeEvent volumeEvent) override;
-    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList) override;
-    void OnAudioFocusRequested(const AudioInterrupt &requestFocus) override;
-    void OnAudioFocusAbandoned(const AudioInterrupt &abandonFocus) override;
-    void OnDeviceChange(const DeviceChangeAction &deviceChangeAction) override;
-    void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override;
-    void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) override;
-    void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) override;
-    void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) override;
+    void OnAudioFocusInfoChange(const std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList) override;
+    void OnAudioFocusRequested(const AudioInterrupt& requestFocus) override;
+    void OnAudioFocusAbandoned(const AudioInterrupt& abandonFocus) override;
+    void OnDeviceChange(const DeviceChangeAction& deviceChangeAction) override;
+    void OnRingerModeUpdated(const AudioRingerMode& ringerMode) override;
+    void OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent) override;
+    void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) override;
+    void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) override;
     void OnRendererStateChange(
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos) override;
+        std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos) override;
     void OnCapturerStateChange(
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) override;
-    void OnRendererDeviceChange(const uint32_t sessionId,
-        const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReasonExt reason) override;
-    void OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool> &changeInfo) override;
-    void OnSpatializationEnabledChange(const bool &enabled) override;
-    void OnSpatializationEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) override;
-    void OnHeadTrackingEnabledChange(const bool &enabled) override;
-    void OnHeadTrackingEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) override;
-    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent) override;
+        std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) override;
+    void OnRendererDeviceChange(
+        const uint32_t sessionId, const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReasonExt reason) override;
+    void OnHeadTrackingDeviceChange(const std::unordered_map<std::string, bool>& changeInfo) override;
+    void OnSpatializationEnabledChange(const bool& enabled) override;
+    void OnSpatializationEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) override;
+    void OnHeadTrackingEnabledChange(const bool& enabled) override;
+    void OnHeadTrackingEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) override;
+    void OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent) override;
 
 private:
-    std::vector<sptr<AudioDeviceDescriptor>> DeviceFilterByFlag(DeviceFlag flag,
-        const std::vector<sptr<AudioDeviceDescriptor>>& desc);
+    std::vector<sptr<AudioDeviceDescriptor>> DeviceFilterByFlag(
+        DeviceFlag flag, const std::vector<sptr<AudioDeviceDescriptor>>& desc);
 
     std::vector<std::weak_ptr<VolumeKeyEventCallback>> volumeKeyEventCallbackList_;
     std::vector<std::shared_ptr<AudioFocusInfoChangeCallback>> focusInfoChangeCallbackList_;
@@ -118,11 +115,10 @@ private:
     std::vector<std::shared_ptr<AudioHeadTrackingEnabledChangeCallback>> headTrackingEnabledChangeCallbackList_;
     std::vector<std::shared_ptr<AudioSessionCallback>> audioSessionCallbackList_;
 
-    std::unordered_map<uint32_t,
-        std::weak_ptr<DeviceChangeWithInfoCallback>> deviceChangeWithInfoCallbackMap_;
+    std::unordered_map<uint32_t, std::weak_ptr<DeviceChangeWithInfoCallback>> deviceChangeWithInfoCallbackMap_;
 
-    std::unordered_map<std::string,
-        std::shared_ptr<HeadTrackingDataRequestedChangeCallback>> headTrackingDataRequestedChangeCallbackMap_;
+    std::unordered_map<std::string, std::shared_ptr<HeadTrackingDataRequestedChangeCallback>>
+        headTrackingDataRequestedChangeCallbackMap_;
 
     std::mutex volumeKeyEventMutex_;
     mutable std::mutex focusInfoChangeMutex_;

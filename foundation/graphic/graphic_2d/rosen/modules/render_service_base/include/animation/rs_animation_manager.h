@@ -89,7 +89,7 @@ private:
     friend class RSProfiler;
 #endif
 
-    FrameRateRange rsRange_ = {0, 0, 0};
+    FrameRateRange rsRange_ = { 0, 0, 0 };
     RSAnimationRateDecider rateDecider_;
     FrameRateGetFunc frameRateGetFunc_;
 };

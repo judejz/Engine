@@ -31,11 +31,11 @@ public:
 
     explicit LRUCache(size_t capacity);
 
-    std::unordered_map<std::string, std::string> Get(const std::string &key);
+    std::unordered_map<std::string, std::string> Get(const std::string& key);
 
-    void Put(const std::string &key, const std::unordered_map<std::string, std::string> &value);
+    void Put(const std::string& key, const std::unordered_map<std::string, std::string>& value);
 
-    void MergeOtherCache(const LRUCache &other);
+    void MergeOtherCache(const LRUCache& other);
 
     cJSON* WriteCacheToJsonValue();
 
@@ -53,9 +53,9 @@ private:
         Node(std::string key, std::unordered_map<std::string, std::string> value);
     };
 
-    void AddNode(const Node &node);
+    void AddNode(const Node& node);
 
-    void MoveNodeToHead(const std::list<Node>::iterator &it);
+    void MoveNodeToHead(const std::list<Node>::iterator& it);
 
     void EraseTailNode();
 

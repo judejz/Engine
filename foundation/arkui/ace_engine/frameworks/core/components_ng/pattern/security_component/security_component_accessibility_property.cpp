@@ -54,14 +54,11 @@ std::string SecurityComponentAccessibilityProperty::GetText() const
             return std::string();
         }
         if (nodeType == V2::LOCATION_BUTTON_ETS_TAG) {
-            value = theme->GetLocationDescriptions(
-                static_cast<int32_t>(LocationButtonLocationDescription::LOCATING));
+            value = theme->GetLocationDescriptions(static_cast<int32_t>(LocationButtonLocationDescription::LOCATING));
         } else if (nodeType == V2::PASTE_BUTTON_ETS_TAG) {
-            value = theme->GetPasteDescriptions(
-                static_cast<int32_t>(PasteButtonPasteDescription::PASTE));
+            value = theme->GetPasteDescriptions(static_cast<int32_t>(PasteButtonPasteDescription::PASTE));
         } else if (nodeType == V2::SAVE_BUTTON_ETS_TAG) {
-            value = theme->GetSaveDescriptions(
-                static_cast<int32_t>(SaveButtonSaveDescription::SAVE));
+            value = theme->GetSaveDescriptions(static_cast<int32_t>(SaveButtonSaveDescription::SAVE));
         }
     }
     return value;

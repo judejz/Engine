@@ -102,7 +102,7 @@ private:
     std::map<int32_t, RefPtr<Component>> newListItemsMap_;
     std::vector<RefPtr<Component>> needRefreshItems_;
     std::vector<RefPtr<Component>> itemComponents_;
-    std::pair<int32_t, int32_t> itemVectorHit_ {-1, -1};
+    std::pair<int32_t, int32_t> itemVectorHit_ { -1, -1 };
     RefPtr<Component> listComponent_;
     bool needRefresh_ = false;
     bool isJsCard_ = false;

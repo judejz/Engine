@@ -18,4 +18,4 @@
 
 void AVMuxerDemoCase(void);
 
-#endif  // AVMUXER_DEMO_RUNNER_H
+#endif // AVMUXER_DEMO_RUNNER_H

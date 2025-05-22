@@ -45,37 +45,37 @@ napi_value HtmlNapi::New(napi_env env, napi_callback_info info)
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *html = new (std::nothrow) HtmlNapi();
+    auto* html = new (std::nothrow) HtmlNapi();
     ASSERT_ERR(ctxt->env, html != nullptr, Status::E_ERROR, "no memory for html!");
     html->value_ = std::make_shared<Html>();
     ASSERT_CALL(env, napi_wrap(env, ctxt->self, html, Destructor, nullptr, nullptr), html);
     return ctxt->self;
 }
 
-void HtmlNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void HtmlNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "HtmlNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *html = new (std::nothrow) HtmlNapi();
+    auto* html = new (std::nothrow) HtmlNapi();
     ASSERT_ERR_VOID(env, html != nullptr, Status::E_ERROR, "no memory for html!");
     html->value_ = std::static_pointer_cast<Html>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, html, Destructor, nullptr, nullptr), html);
 }
 
-void HtmlNapi::Destructor(napi_env env, void *data, void *hint)
+void HtmlNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "HtmlNapi finalize.");
-    auto *html = static_cast<HtmlNapi *>(data);
+    auto* html = static_cast<HtmlNapi*>(data);
     ASSERT_VOID(html != nullptr, "finalize null!");
     delete html;
 }
 
-HtmlNapi *HtmlNapi::GetHtml(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
+HtmlNapi* HtmlNapi::GetHtml(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "HtmlNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<HtmlNapi *>(ctxt->native);
+    return static_cast<HtmlNapi*>(ctxt->native);
 }
 
 napi_value HtmlNapi::GetPlainContent(napi_env env, napi_callback_info info)
@@ -83,8 +83,7 @@ napi_value HtmlNapi::GetPlainContent(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "HtmlNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto html = GetHtml(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, html->value_->GetPlainContent(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set plain content failed!");
     return ctxt->output;
@@ -95,18 +94,17 @@ napi_value HtmlNapi::SetPlainContent(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "HtmlNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string plainContent;
-    auto input = [env, ctxt, &plainContent](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &plainContent](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], plainContent);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter plainContent type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter plainContent type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto html = static_cast<HtmlNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto html = static_cast<HtmlNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
     html->value_->SetPlainContent(plainContent);
     return nullptr;
 }
@@ -116,8 +114,7 @@ napi_value HtmlNapi::GetHtmlContent(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "HtmlNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto html = GetHtml(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, html->value_->GetHtmlContent(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set html failed!");
     return ctxt->output;
@@ -128,18 +125,17 @@ napi_value HtmlNapi::SetHtmlContent(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "HtmlNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string htmlContent;
-    auto input = [env, ctxt, &htmlContent](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &htmlContent](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], htmlContent);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter htmlContent type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter htmlContent type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto html = static_cast<HtmlNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto html = static_cast<HtmlNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (html != nullptr && html->value_ != nullptr), Status::E_ERROR, "invalid object!");
     html->value_->SetHtmlContent(htmlContent);
     return nullptr;
 }

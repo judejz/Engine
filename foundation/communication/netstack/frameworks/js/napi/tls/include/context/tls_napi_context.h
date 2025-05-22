@@ -34,7 +34,7 @@ namespace TlsSocket {
 class TLSNapiContext final : public BaseContext {
 public:
     TLSNapiContext() = delete;
-    explicit TLSNapiContext(napi_env env, EventManager *manager);
+    explicit TLSNapiContext(napi_env env, EventManager* manager);
 
 public:
     std::string protocol_;
@@ -47,10 +47,10 @@ public:
     Socket::NetAddress address_;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+    void ParseParams(napi_value* params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 
 using GetCipherSuitesContext = TLSNapiContext;

@@ -82,14 +82,14 @@ std::string GetSourceTypeName(PerfSourceType sourceType)
         case PERF_KEY_EVENT:
             type = "KEY_EVENT";
             break;
-        default :
+        default:
             type = "UNKNOWN_SOURCE";
             break;
     }
     return type;
 }
 
-void ConvertToRsData(OHOS::Rosen::DataBaseRs &dataRs, DataBase& data)
+void ConvertToRsData(OHOS::Rosen::DataBaseRs& dataRs, DataBase& data)
 {
     dataRs.eventType = static_cast<int32_t>(data.eventType);
     dataRs.sceneId = data.sceneId;
@@ -114,30 +114,27 @@ void ReportPerfEventToRS(DataBase& data)
     OHOS::Rosen::DataBaseRs dataRs;
     ConvertToRsData(dataRs, data);
     switch (dataRs.eventType) {
-        case EVENT_RESPONSE:
-            {
-                ACE_SCOPED_TRACE("EVENT_REPORT_RESPONSE_RS sceneId = %s, uniqueId = %lld",
-                    dataRs.sceneId.c_str(), static_cast<long long> (dataRs.uniqueId));
-                Rosen::RSInterfaces::GetInstance().ReportEventResponse(dataRs);
-                break;
+        case EVENT_RESPONSE: {
+            ACE_SCOPED_TRACE("EVENT_REPORT_RESPONSE_RS sceneId = %s, uniqueId = %lld", dataRs.sceneId.c_str(),
+                static_cast<long long>(dataRs.uniqueId));
+            Rosen::RSInterfaces::GetInstance().ReportEventResponse(dataRs);
+            break;
+        }
+        case EVENT_COMPLETE: {
+            if (data.needReportRs) {
+                ACE_SCOPED_TRACE("EVENT_REPORT_COMPLETE_RS sceneId = %s, uniqueId = %lld", dataRs.sceneId.c_str(),
+                    static_cast<long long>(dataRs.uniqueId));
+                Rosen::RSInterfaces::GetInstance().ReportEventComplete(dataRs);
             }
-        case EVENT_COMPLETE:
-            {
-                if (data.needReportRs) {
-                    ACE_SCOPED_TRACE("EVENT_REPORT_COMPLETE_RS sceneId = %s, uniqueId = %lld",
-                        dataRs.sceneId.c_str(), static_cast<long long> (dataRs.uniqueId));
-                    Rosen::RSInterfaces::GetInstance().ReportEventComplete(dataRs);
-                }
-                break;
-            }
-        case EVENT_JANK_FRAME:
-            {
-                ACE_SCOPED_TRACE("EVENT_REPORT_JANK_RS sceneId = %s, uniqueId = %lld",
-                    dataRs.sceneId.c_str(), static_cast<long long> (dataRs.uniqueId));
-                Rosen::RSInterfaces::GetInstance().ReportEventJankFrame(dataRs);
-                break;
-            }
-        default :
+            break;
+        }
+        case EVENT_JANK_FRAME: {
+            ACE_SCOPED_TRACE("EVENT_REPORT_JANK_RS sceneId = %s, uniqueId = %lld", dataRs.sceneId.c_str(),
+                static_cast<long long>(dataRs.uniqueId));
+            Rosen::RSInterfaces::GetInstance().ReportEventJankFrame(dataRs);
+            break;
+        }
+        default:
             break;
     }
 }
@@ -155,13 +152,13 @@ void ReportPerfEventToUI(DataBase data)
                 EventReport::ReportEventJankFrame(data);
             }
             break;
-        default :
+        default:
             break;
     }
 }
 
-void SceneRecord::InitRecord(const std::string& sId, PerfActionType aType, PerfSourceType sType, const std::string& nt,
-    int64_t time)
+void SceneRecord::InitRecord(
+    const std::string& sId, PerfActionType aType, PerfSourceType sType, const std::string& nt, int64_t time)
 {
     sceneId = sId;
     actionType = aType;
@@ -229,11 +226,9 @@ bool SceneRecord::IsFirstFrame()
 
 bool SceneRecord::IsDisplayAnimator(const std::string& sceneId)
 {
-    if (sceneId == PerfConstants::APP_LIST_FLING || sceneId == PerfConstants::APP_SWIPER_SCROLL
-        || sceneId == PerfConstants::SNAP_RECENT_ANI
-        || sceneId == PerfConstants::WINDOW_RECT_RESIZE
-        || sceneId == PerfConstants::WINDOW_RECT_MOVE
-        || sceneId == PerfConstants::LAUNCHER_SPRINGBACK_SCROLL) {
+    if (sceneId == PerfConstants::APP_LIST_FLING || sceneId == PerfConstants::APP_SWIPER_SCROLL ||
+        sceneId == PerfConstants::SNAP_RECENT_ANI || sceneId == PerfConstants::WINDOW_RECT_RESIZE ||
+        sceneId == PerfConstants::WINDOW_RECT_MOVE || sceneId == PerfConstants::LAUNCHER_SPRINGBACK_SCROLL) {
         return true;
     }
     return false;
@@ -279,7 +274,7 @@ void PerfMonitor::Start(const std::string& sceneId, PerfActionType type, const s
     if (record == nullptr) {
         record = new SceneRecord();
         record->InitRecord(sceneId, type, mSourceType, note, inputTime);
-        mRecords.insert(std::pair<std::string, SceneRecord*> (sceneId, record));
+        mRecords.insert(std::pair<std::string, SceneRecord*>(sceneId, record));
         RecordBaseInfo(record);
         AceAsyncTraceBegin(0, sceneId.c_str());
     }
@@ -309,25 +304,22 @@ void PerfMonitor::RecordInputEvent(PerfActionType type, PerfSourceType sourceTyp
         time = GetCurrentRealTimeNs();
     }
     switch (type) {
-        case LAST_DOWN:
-            {
-                ACE_SCOPED_TRACE("RecordInputEvent: last_down=%lld(ns)", static_cast<long long>(time));
-                mInputTime[LAST_DOWN] = time;
-                break;
-            }
-        case LAST_UP:
-            {
-                ACE_SCOPED_TRACE("RecordInputEvent: last_up=%lld(ns)", static_cast<long long>(time));
-                mInputTime[LAST_UP] = time;
-                isResponseExclusion = true;
-                break;
-            }
-        case FIRST_MOVE:
-            {
-                ACE_SCOPED_TRACE("RecordInputEvent: first_move=%lld(ns)", static_cast<long long>(time));
-                mInputTime[FIRST_MOVE] = time;
-                break;
-            }
+        case LAST_DOWN: {
+            ACE_SCOPED_TRACE("RecordInputEvent: last_down=%lld(ns)", static_cast<long long>(time));
+            mInputTime[LAST_DOWN] = time;
+            break;
+        }
+        case LAST_UP: {
+            ACE_SCOPED_TRACE("RecordInputEvent: last_up=%lld(ns)", static_cast<long long>(time));
+            mInputTime[LAST_UP] = time;
+            isResponseExclusion = true;
+            break;
+        }
+        case FIRST_MOVE: {
+            ACE_SCOPED_TRACE("RecordInputEvent: first_move=%lld(ns)", static_cast<long long>(time));
+            mInputTime[FIRST_MOVE] = time;
+            break;
+        }
         default:
             break;
     }
@@ -337,7 +329,7 @@ void PerfMonitor::SetFrameTime(int64_t vsyncTime, int64_t duration, double jank,
 {
     std::lock_guard<std::mutex> Lock(mMutex);
     mVsyncTime = vsyncTime;
-    int32_t skippedFrames = static_cast<int32_t> (jank);
+    int32_t skippedFrames = static_cast<int32_t>(jank);
     for (auto it = mRecords.begin(); it != mRecords.end();) {
         if (it->second != nullptr) {
             (it->second)->RecordFrame(vsyncTime, duration, skippedFrames);
@@ -387,8 +379,8 @@ std::string PerfMonitor::GetPageName()
     return baseInfo.pageName;
 }
 
-void PerfMonitor::ReportPageShowMsg(const std::string& pageUrl, const std::string& bundleName,
-                                    const std::string& pageName)
+void PerfMonitor::ReportPageShowMsg(
+    const std::string& pageUrl, const std::string& bundleName, const std::string& pageName)
 {
     EventReport::ReportPageShowMsg(pageUrl, bundleName, pageName);
 }
@@ -417,7 +409,7 @@ SceneRecord* PerfMonitor::GetRecord(const std::string& sceneId)
 
 void PerfMonitor::RemoveRecord(const std::string& sceneId)
 {
-    std::map <std::string, SceneRecord*>::iterator iter = mRecords.find(sceneId);
+    std::map<std::string, SceneRecord*>::iterator iter = mRecords.find(sceneId);
     if (iter != mRecords.end()) {
         if (iter->second != nullptr) {
             delete iter->second;
@@ -511,7 +503,7 @@ void PerfMonitor::ReportPerfEvent(PerfEventType type, DataBase& data)
         case EVENT_JANK_FRAME:
             data.eventType = EVENT_JANK_FRAME;
             break;
-        default :
+        default:
             break;
     }
     ReportPerfEventToUI(data);
@@ -521,26 +513,24 @@ void PerfMonitor::ReportPerfEvent(PerfEventType type, DataBase& data)
 bool PerfMonitor::IsExceptResponseTime(int64_t time, const std::string& sceneId)
 {
     int64_t currentRealTimeNs = GetCurrentRealTimeNs();
-    static set<std::string> exceptSceneSet = {
-        PerfConstants::APP_LIST_FLING, PerfConstants::SCREEN_ROTATION_ANI,
+    static set<std::string> exceptSceneSet = { PerfConstants::APP_LIST_FLING, PerfConstants::SCREEN_ROTATION_ANI,
         PerfConstants::SHOW_INPUT_METHOD_ANIMATION, PerfConstants::HIDE_INPUT_METHOD_ANIMATION,
         PerfConstants::APP_TRANSITION_FROM_OTHER_APP, PerfConstants::APP_TRANSITION_TO_OTHER_APP,
         PerfConstants::VOLUME_BAR_SHOW, PerfConstants::PC_APP_CENTER_GESTURE_OPERATION,
         PerfConstants::PC_GESTURE_TO_RECENT, PerfConstants::PC_SHORTCUT_SHOW_DESKTOP,
         PerfConstants::PC_ALT_TAB_TO_RECENT, PerfConstants::PC_SHOW_DESKTOP_GESTURE_OPERATION,
-        PerfConstants::PC_SHORTCUT_RESTORE_DESKTOP, PerfConstants::PC_SHORTCUT_TO_RECENT,
-        PerfConstants::PC_EXIT_RECENT, PerfConstants::PC_SHORTCUT_TO_APP_CENTER_ON_RECENT,
-        PerfConstants::PC_SHORTCUT_TO_APP_CENTER, PerfConstants::PC_SHORTCUT_EXIT_APP_CENTER,
-        PerfConstants::WINDOW_TITLE_BAR_MINIMIZED, PerfConstants::WINDOW_RECT_MOVE,
-        PerfConstants::APP_EXIT_FROM_WINDOW_TITLE_BAR_CLOSED, PerfConstants::WINDOW_TITLE_BAR_RECOVER,
-        PerfConstants::LAUNCHER_APP_LAUNCH_FROM_OTHER, PerfConstants::WINDOW_RECT_RESIZE,
-        PerfConstants::WINDOW_TITLE_BAR_MAXIMIZED, PerfConstants::LAUNCHER_APP_LAUNCHE_FROM_TRANSITION
-    };
+        PerfConstants::PC_SHORTCUT_RESTORE_DESKTOP, PerfConstants::PC_SHORTCUT_TO_RECENT, PerfConstants::PC_EXIT_RECENT,
+        PerfConstants::PC_SHORTCUT_TO_APP_CENTER_ON_RECENT, PerfConstants::PC_SHORTCUT_TO_APP_CENTER,
+        PerfConstants::PC_SHORTCUT_EXIT_APP_CENTER, PerfConstants::WINDOW_TITLE_BAR_MINIMIZED,
+        PerfConstants::WINDOW_RECT_MOVE, PerfConstants::APP_EXIT_FROM_WINDOW_TITLE_BAR_CLOSED,
+        PerfConstants::WINDOW_TITLE_BAR_RECOVER, PerfConstants::LAUNCHER_APP_LAUNCH_FROM_OTHER,
+        PerfConstants::WINDOW_RECT_RESIZE, PerfConstants::WINDOW_TITLE_BAR_MAXIMIZED,
+        PerfConstants::LAUNCHER_APP_LAUNCHE_FROM_TRANSITION };
     if (exceptSceneSet.find(sceneId) != exceptSceneSet.end()) {
         return true;
     }
-    if ((sceneId == PerfConstants::ABILITY_OR_PAGE_SWITCH && currentRealTimeNs - time > RESPONSE_TIMEOUT)
-        || (sceneId == PerfConstants::CLOSE_FOLDER_ANI && currentRealTimeNs - time > RESPONSE_TIMEOUT)) {
+    if ((sceneId == PerfConstants::ABILITY_OR_PAGE_SWITCH && currentRealTimeNs - time > RESPONSE_TIMEOUT) ||
+        (sceneId == PerfConstants::CLOSE_FOLDER_ANI && currentRealTimeNs - time > RESPONSE_TIMEOUT)) {
         return true;
     }
     return false;
@@ -580,9 +570,7 @@ void PerfMonitor::SetAppForeground(bool isShow)
 void PerfMonitor::CheckExclusionWindow(const std::string& windowName)
 {
     isExclusionWindow = false;
-    if (windowName == "softKeyboard1" ||
-        windowName == "SCBWallpaper1" ||
-        windowName == "SCBStatusBar15") {
+    if (windowName == "softKeyboard1" || windowName == "SCBWallpaper1" || windowName == "SCBStatusBar15") {
         isExclusionWindow = true;
     }
 }
@@ -620,10 +608,8 @@ bool PerfMonitor::IsSceneIdInSceneWhiteList(const std::string& sceneId)
     if (sceneId == PerfConstants::LAUNCHER_APP_LAUNCH_FROM_ICON ||
         sceneId == PerfConstants::LAUNCHER_APP_LAUNCH_FROM_DOCK ||
         sceneId == PerfConstants::LAUNCHER_APP_LAUNCH_FROM_MISSON ||
-        sceneId == PerfConstants::LAUNCHER_APP_SWIPE_TO_HOME ||
-        sceneId == PerfConstants::LAUNCHER_APP_BACK_TO_HOME ||
-        sceneId == PerfConstants::EXIT_RECENT_2_HOME_ANI ||
-        sceneId == PerfConstants::APP_SWIPER_FLING ||
+        sceneId == PerfConstants::LAUNCHER_APP_SWIPE_TO_HOME || sceneId == PerfConstants::LAUNCHER_APP_BACK_TO_HOME ||
+        sceneId == PerfConstants::EXIT_RECENT_2_HOME_ANI || sceneId == PerfConstants::APP_SWIPER_FLING ||
         sceneId == PerfConstants::ABILITY_OR_PAGE_SWITCH) {
         return true;
     }

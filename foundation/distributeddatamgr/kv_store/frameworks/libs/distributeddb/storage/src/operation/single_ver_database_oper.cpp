@@ -22,13 +22,12 @@
 #include "platform_specific.h"
 
 namespace DistributedDB {
-SingleVerDatabaseOper::SingleVerDatabaseOper(SQLiteSingleVerNaturalStore *naturalStore,
-    SQLiteStorageEngine *storageEngine)
-    : singleVerNaturalStore_(naturalStore),
-      storageEngine_(storageEngine)
+SingleVerDatabaseOper::SingleVerDatabaseOper(
+    SQLiteSingleVerNaturalStore* naturalStore, SQLiteStorageEngine* storageEngine)
+    : singleVerNaturalStore_(naturalStore), storageEngine_(storageEngine)
 {}
 
-int SingleVerDatabaseOper::SetSecOpt(const std::string &path, bool isDir) const
+int SingleVerDatabaseOper::SetSecOpt(const std::string& path, bool isDir) const
 {
     std::string currentMetaPath = path + "/" + DBConstant::METADB_DIR;
     std::string currentMainPath = path + "/" + DBConstant::MAINDB_DIR;
@@ -53,7 +52,7 @@ int SingleVerDatabaseOper::SetSecOpt(const std::string &path, bool isDir) const
     return E_OK;
 }
 
-int SingleVerDatabaseOper::Rekey(const CipherPassword &passwd)
+int SingleVerDatabaseOper::Rekey(const CipherPassword& passwd)
 {
     if (singleVerNaturalStore_ == nullptr || storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -62,7 +61,7 @@ int SingleVerDatabaseOper::Rekey(const CipherPassword &passwd)
     return ExecuteRekey(passwd, singleVerNaturalStore_->GetDbProperties());
 }
 
-int SingleVerDatabaseOper::Import(const std::string &filePath, const CipherPassword &passwd)
+int SingleVerDatabaseOper::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (singleVerNaturalStore_ == nullptr || storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -71,7 +70,7 @@ int SingleVerDatabaseOper::Import(const std::string &filePath, const CipherPassw
     return ExecuteImport(filePath, passwd, singleVerNaturalStore_->GetDbProperties());
 }
 
-int SingleVerDatabaseOper::Export(const std::string &filePath, const CipherPassword &passwd) const
+int SingleVerDatabaseOper::Export(const std::string& filePath, const CipherPassword& passwd) const
 {
     if (singleVerNaturalStore_ == nullptr || storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -80,7 +79,7 @@ int SingleVerDatabaseOper::Export(const std::string &filePath, const CipherPassw
     return ExecuteExport(filePath, passwd, singleVerNaturalStore_->GetDbProperties());
 }
 
-bool SingleVerDatabaseOper::RekeyPreHandle(const CipherPassword &passwd, int &errCode)
+bool SingleVerDatabaseOper::RekeyPreHandle(const CipherPassword& passwd, int& errCode)
 {
     if (singleVerNaturalStore_->GetDbProperties().GetBoolProp(KvDBProperties::MEMORY_MODE, false)) {
         errCode = -E_NOT_SUPPORT;
@@ -105,7 +104,7 @@ bool SingleVerDatabaseOper::RekeyPreHandle(const CipherPassword &passwd, int &er
     return true;
 }
 
-int SingleVerDatabaseOper::BackupDb(const CipherPassword &passwd) const
+int SingleVerDatabaseOper::BackupDb(const CipherPassword& passwd) const
 {
     std::string filePrefix;
     int errCode = GetCtrlFilePrefix(singleVerNaturalStore_->GetDbProperties(), filePrefix);
@@ -121,8 +120,8 @@ int SingleVerDatabaseOper::BackupDb(const CipherPassword &passwd) const
         return errCode;
     }
 
-    std::vector<std::string> dbDir {DBConstant::MAINDB_DIR, DBConstant::METADB_DIR, DBConstant::CACHEDB_DIR};
-    for (const auto &item : dbDir) {
+    std::vector<std::string> dbDir { DBConstant::MAINDB_DIR, DBConstant::METADB_DIR, DBConstant::CACHEDB_DIR };
+    for (const auto& item : dbDir) {
         if (DBCommon::CreateDirectory(backupDir + "/" + item) != E_OK) {
             return -E_SYSTEM_API_FAIL;
         }
@@ -158,7 +157,7 @@ int SingleVerDatabaseOper::CloseStorages()
     return errCode;
 }
 
-int SingleVerDatabaseOper::RekeyPostHandle(const CipherPassword &passwd)
+int SingleVerDatabaseOper::RekeyPostHandle(const CipherPassword& passwd)
 {
     CipherType cipherType;
     CipherPassword oldPasswd;
@@ -170,13 +169,13 @@ int SingleVerDatabaseOper::RekeyPostHandle(const CipherPassword &passwd)
     return InitStorageEngine();
 }
 
-int SingleVerDatabaseOper::ExportMainDB(const std::string &currentDir, const CipherPassword &passwd,
-    const std::string &dbDir) const
+int SingleVerDatabaseOper::ExportMainDB(
+    const std::string& currentDir, const CipherPassword& passwd, const std::string& dbDir) const
 {
-    std::string backupDbName = dbDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
-    std::string currentDb = currentDir + "/" + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
+    std::string backupDbName =
+        dbDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    std::string currentDb =
+        currentDir + "/" + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
 
     CipherType cipherType;
     CipherPassword currPasswd;
@@ -190,13 +189,13 @@ int SingleVerDatabaseOper::ExportMainDB(const std::string &currentDir, const Cip
     return errCode;
 }
 
-int SingleVerDatabaseOper::ExportMetaDB(const std::string &currentDir, const CipherPassword &passwd,
-    const std::string &dbDir) const
+int SingleVerDatabaseOper::ExportMetaDB(
+    const std::string& currentDir, const CipherPassword& passwd, const std::string& dbDir) const
 {
-    std::string backupDbName = dbDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE +
-        DBConstant::DB_EXTENSION;
-    std::string currentDb = currentDir + "/" + DBConstant::METADB_DIR  + "/" + DBConstant::SINGLE_VER_META_STORE +
-        DBConstant::DB_EXTENSION;
+    std::string backupDbName =
+        dbDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
+    std::string currentDb =
+        currentDir + "/" + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
     if (!OS::CheckPathExistence(currentDb)) { // Is S2 label, can access
         LOGD("No metaDB, no need Export metaDB.");
         return E_OK;
@@ -204,8 +203,8 @@ int SingleVerDatabaseOper::ExportMetaDB(const std::string &currentDir, const Cip
 
     // Set metaDB db passwd same as mainDB temp, may be not need
     LOGI("Begin the sqlite meta database export.");
-    int errCode = SQLiteUtils::ExportDatabase(currentDb, CipherType::DEFAULT, CipherPassword(),
-        backupDbName, CipherPassword());
+    int errCode =
+        SQLiteUtils::ExportDatabase(currentDb, CipherType::DEFAULT, CipherPassword(), backupDbName, CipherPassword());
     if (errCode != E_OK) {
         LOGE("Export the database failed:%d", errCode);
     }
@@ -213,8 +212,8 @@ int SingleVerDatabaseOper::ExportMetaDB(const std::string &currentDir, const Cip
     return errCode;
 }
 
-int SingleVerDatabaseOper::ExportAllDatabases(const std::string &currentDir, const CipherPassword &passwd,
-    const std::string &dbDir) const
+int SingleVerDatabaseOper::ExportAllDatabases(
+    const std::string& currentDir, const CipherPassword& passwd, const std::string& dbDir) const
 {
     int errCode = ExportMainDB(currentDir, passwd, dbDir);
     if (errCode != E_OK) {
@@ -230,23 +229,23 @@ int SingleVerDatabaseOper::ExportAllDatabases(const std::string &currentDir, con
     return errCode;
 }
 
-int SingleVerDatabaseOper::BackupDatabase(const ImportFileInfo &info) const
+int SingleVerDatabaseOper::BackupDatabase(const ImportFileInfo& info) const
 {
-    std::string currentMainFile = info.currentDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
-    std::string backupMainFile = info.backupDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
+    std::string currentMainFile =
+        info.currentDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    std::string backupMainFile =
+        info.backupDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     int errCode = DBCommon::CopyFile(currentMainFile, backupMainFile);
     if (errCode != E_OK) {
         LOGE("Backup the current database error:%d", errCode);
         return errCode;
     }
 
-    std::string currentMetaFile = info.currentDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE +
-        DBConstant::DB_EXTENSION;
+    std::string currentMetaFile =
+        info.currentDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
     if (OS::CheckPathExistence(currentMetaFile)) {
         std::string backupMetaFile = info.backupDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE +
-            DBConstant::DB_EXTENSION;
+                                     DBConstant::DB_EXTENSION;
         errCode = DBCommon::CopyFile(currentMetaFile, backupMetaFile);
         if (errCode != E_OK) {
             LOGE("Backup the current database error:%d", errCode);
@@ -256,7 +255,7 @@ int SingleVerDatabaseOper::BackupDatabase(const ImportFileInfo &info) const
     return E_OK;
 }
 
-int SingleVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) const
+int SingleVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo& info) const
 {
     storageEngine_->Release();
     // create the pre flag file.
@@ -273,8 +272,8 @@ int SingleVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) con
         return errCode;
     }
 
-    std::vector<std::string> dbDir {DBConstant::MAINDB_DIR, DBConstant::METADB_DIR, DBConstant::CACHEDB_DIR};
-    for (const auto &item : dbDir) {
+    std::vector<std::string> dbDir { DBConstant::MAINDB_DIR, DBConstant::METADB_DIR, DBConstant::CACHEDB_DIR };
+    for (const auto& item : dbDir) {
         if (DBCommon::CreateDirectory(info.backupDir + "/" + item) != E_OK) {
             return -E_SYSTEM_API_FAIL;
         }
@@ -308,7 +307,7 @@ int SingleVerDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) con
     return errCode;
 }
 
-int SingleVerDatabaseOper::ClearCurrentDatabase(const ImportFileInfo &info) const
+int SingleVerDatabaseOper::ClearCurrentDatabase(const ImportFileInfo& info) const
 {
     int errCode = DBCommon::RemoveAllFilesOfDirectory(info.currentDir, false);
     if (errCode != E_OK) {
@@ -316,7 +315,7 @@ int SingleVerDatabaseOper::ClearCurrentDatabase(const ImportFileInfo &info) cons
     }
 
     std::vector<std::string> dbExtensionVec { DBConstant::MAINDB_DIR, DBConstant::METADB_DIR, DBConstant::CACHEDB_DIR };
-    for (const auto &item : dbExtensionVec) {
+    for (const auto& item : dbExtensionVec) {
         if (DBCommon::CreateDirectory(info.currentDir + "/" + item) != E_OK) {
             return -E_SYSTEM_API_FAIL;
         }
@@ -324,19 +323,18 @@ int SingleVerDatabaseOper::ClearCurrentDatabase(const ImportFileInfo &info) cons
     return errCode;
 }
 
-int SingleVerDatabaseOper::ImportUnpackedMainDatabase(const ImportFileInfo &info,
-    const CipherPassword &srcPasswd) const
+int SingleVerDatabaseOper::ImportUnpackedMainDatabase(const ImportFileInfo& info, const CipherPassword& srcPasswd) const
 {
-    std::string unpackedMainFile = info.unpackedDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
-    std::string currentMainFile = info.currentDir + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    std::string unpackedMainFile =
+        info.unpackedDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    std::string currentMainFile =
+        info.currentDir + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     CipherType cipherType;
     CipherPassword passwd;
     singleVerNaturalStore_->GetDbProperties().GetPassword(cipherType, passwd);
 
-    std::string unpackedOldMainFile = info.unpackedDir + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
+    std::string unpackedOldMainFile =
+        info.unpackedDir + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     bool isMainDbExisted = OS::CheckPathExistence(unpackedMainFile);
     bool isOldMainDbExisted = OS::CheckPathExistence(unpackedOldMainFile); // version < 3, mainDb in singer_ver/
     if (isMainDbExisted && isOldMainDbExisted) {
@@ -363,15 +361,15 @@ int SingleVerDatabaseOper::ImportUnpackedMainDatabase(const ImportFileInfo &info
     return errCode;
 }
 
-int SingleVerDatabaseOper::ImportUnpackedMetaDatabase(const ImportFileInfo &info) const
+int SingleVerDatabaseOper::ImportUnpackedMetaDatabase(const ImportFileInfo& info) const
 {
     LOGI("MetaDB existed, need import, no need upgrade!");
-    std::string unpackedMetaFile = info.unpackedDir + DBConstant::METADB_DIR + "/" +
-        DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
-    std::string currentMetaFile = info.currentDir + DBConstant::METADB_DIR + "/" +
-        DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
-    int errCode = SQLiteUtils::ExportDatabase(unpackedMetaFile, CipherType::DEFAULT, CipherPassword(),
-        currentMetaFile, CipherPassword());
+    std::string unpackedMetaFile =
+        info.unpackedDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
+    std::string currentMetaFile =
+        info.currentDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
+    int errCode = SQLiteUtils::ExportDatabase(
+        unpackedMetaFile, CipherType::DEFAULT, CipherPassword(), currentMetaFile, CipherPassword());
     if (errCode != E_OK) {
         LOGE("export the unpacked meta database to current error:%d", errCode);
         errCode = -E_INVALID_FILE;
@@ -379,10 +377,10 @@ int SingleVerDatabaseOper::ImportUnpackedMetaDatabase(const ImportFileInfo &info
     return errCode;
 }
 
-int SingleVerDatabaseOper::ImportUnpackedDatabase(const ImportFileInfo &info, const CipherPassword &srcPasswd) const
+int SingleVerDatabaseOper::ImportUnpackedDatabase(const ImportFileInfo& info, const CipherPassword& srcPasswd) const
 {
-    std::string unpackedMetaFile = info.unpackedDir + DBConstant::METADB_DIR + "/" +
-        DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
+    std::string unpackedMetaFile =
+        info.unpackedDir + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
     bool metaDbExisted = OS::CheckPathExistence(unpackedMetaFile);
     int errCode = ClearCurrentDatabase(info);
     if (errCode != E_OK) {
@@ -427,17 +425,17 @@ int SingleVerDatabaseOper::ImportPostHandle() const
 }
 
 // private begin
-int SingleVerDatabaseOper::RunExportLogic(const CipherPassword &passwd, const std::string &filePrefix) const
+int SingleVerDatabaseOper::RunExportLogic(const CipherPassword& passwd, const std::string& filePrefix) const
 {
-    std::string currentMainDb = filePrefix + "/" + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    std::string currentMainDb =
+        filePrefix + "/" + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     CipherType cipherType;
     CipherPassword currPasswd;
     singleVerNaturalStore_->GetDbProperties().GetPassword(cipherType, currPasswd);
 
     // get backup db name
     std::string backupMainDbName = filePrefix + DBConstant::PATH_BACKUP_POSTFIX + "/" + DBConstant::MAINDB_DIR + "/" +
-        DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+                                   DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
 
     int errCode = SQLiteUtils::ExportDatabase(currentMainDb, cipherType, currPasswd, backupMainDbName, passwd);
     if (errCode != E_OK) {
@@ -445,8 +443,8 @@ int SingleVerDatabaseOper::RunExportLogic(const CipherPassword &passwd, const st
         return errCode;
     }
 
-    std::string currentMetaDb = filePrefix + "/" + DBConstant::METADB_DIR + "/" +
-        DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
+    std::string currentMetaDb =
+        filePrefix + "/" + DBConstant::METADB_DIR + "/" + DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
     if (!OS::CheckPathExistence(currentMetaDb)) {
         LOGD("No metaDB, no need Export metaDB.");
         return E_OK;
@@ -454,10 +452,10 @@ int SingleVerDatabaseOper::RunExportLogic(const CipherPassword &passwd, const st
 
     LOGI("Begin export metaDB to back up!");
     std::string backupMetaDbName = filePrefix + DBConstant::PATH_BACKUP_POSTFIX + "/" + DBConstant::METADB_DIR + "/" +
-        DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
+                                   DBConstant::SINGLE_VER_META_STORE + DBConstant::DB_EXTENSION;
     // Set metaDB db passwd same as mainDB temp, may be not need
-    errCode = SQLiteUtils::ExportDatabase(currentMetaDb, CipherType::DEFAULT, CipherPassword(),
-        backupMetaDbName, CipherPassword());
+    errCode = SQLiteUtils::ExportDatabase(
+        currentMetaDb, CipherType::DEFAULT, CipherPassword(), backupMetaDbName, CipherPassword());
     if (errCode != E_OK) {
         LOGE("single ver database export metaDb fail, errCode = [%d]", errCode);
         return errCode;
@@ -471,7 +469,7 @@ int SingleVerDatabaseOper::InitStorageEngine()
     InitDataBaseOption(option);
     bool isMemoryMode = singleVerNaturalStore_->GetDbProperties().GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     // Use 1 read handle to check passwd
-    StorageEngineAttr poolSize = {0, 1, 1, 16}; // at most 1 write 16 read.
+    StorageEngineAttr poolSize = { 0, 1, 1, 16 }; // at most 1 write 16 read.
     if (isMemoryMode) {
         poolSize.minWriteNum = 1; // keep at least one connection.
     }
@@ -484,14 +482,14 @@ int SingleVerDatabaseOper::InitStorageEngine()
     return errCode;
 }
 
-void SingleVerDatabaseOper::InitDataBaseOption(OpenDbProperties &option) const
+void SingleVerDatabaseOper::InitDataBaseOption(OpenDbProperties& option) const
 {
     const KvDBProperties properties = singleVerNaturalStore_->GetDbProperties();
     const std::string dataDir = properties.GetStringProp(KvDBProperties::DATA_DIR, "");
     const std::string identifierDir = properties.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
-    std::string uri = dataDir + "/" + identifierDir + "/" + DBConstant::SINGLE_SUB_DIR + "/" +
-        DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
-    bool isMemoryDb  = properties.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
+    std::string uri = dataDir + "/" + identifierDir + "/" + DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::MAINDB_DIR +
+                      "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    bool isMemoryDb = properties.GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     if (isMemoryDb) {
         uri = identifierDir + DBConstant::SQLITE_MEMDB_IDENTIFY;
         LOGD("Begin create memory natural store database");
@@ -507,20 +505,20 @@ void SingleVerDatabaseOper::InitDataBaseOption(OpenDbProperties &option) const
     securityOpt.securityLabel = properties.GetSecLabel();
     securityOpt.securityFlag = properties.GetSecFlag();
 
-    option = {uri, isCreate, isMemoryDb, createTableSqls, cipherType, passwd};
+    option = { uri, isCreate, isMemoryDb, createTableSqls, cipherType, passwd };
     std::string dirPath = dataDir + "/" + identifierDir + "/" + DBConstant::SINGLE_SUB_DIR;
     option.subdir = dirPath;
     option.securityOpt = securityOpt;
     option.conflictReslovePolicy = properties.GetIntProp(KvDBProperties::CONFLICT_RESOLVE_POLICY, 0);
 }
 
-int SingleVerDatabaseOper::RunRekeyLogic(CipherType type, const CipherPassword &passwd)
+int SingleVerDatabaseOper::RunRekeyLogic(CipherType type, const CipherPassword& passwd)
 {
     OpenDbProperties option;
     InitDataBaseOption(option);
     option.createIfNecessary = true;
     option.cipherType = type;
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
 
     // open one temporary connection.
     int errCode = SQLiteUtils::OpenDatabase(option, db);

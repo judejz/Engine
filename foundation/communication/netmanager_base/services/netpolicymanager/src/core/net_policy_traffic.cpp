@@ -36,9 +36,9 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *BROADCAST_QUOTA_WARNING = "Net Policy Quota Warning";
-constexpr const char *BROADCAST_QUOTA_LIMIT_REMIND = "Net Policy Quota Limit Remind";
-constexpr const char *BROADCAST_QUOTA_LIMIT = "Net Policy Quota Limit";
+constexpr const char* BROADCAST_QUOTA_WARNING = "Net Policy Quota Warning";
+constexpr const char* BROADCAST_QUOTA_LIMIT_REMIND = "Net Policy Quota Limit Remind";
+constexpr const char* BROADCAST_QUOTA_LIMIT = "Net Policy Quota Limit";
 } // namespace
 
 void NetPolicyTraffic::Init()
@@ -57,7 +57,7 @@ void NetPolicyTraffic::Init()
     ReadQuotaPolicies();
 }
 
-bool NetPolicyTraffic::IsValidQuotaPolicy(const NetQuotaPolicy &quotaPolicy)
+bool NetPolicyTraffic::IsValidQuotaPolicy(const NetQuotaPolicy& quotaPolicy)
 {
     int32_t netType = quotaPolicy.networkmatchrule.netType;
     if (!IsValidNetType(netType)) {
@@ -104,7 +104,7 @@ bool NetPolicyTraffic::IsValidNetRemindType(uint32_t remindType)
     }
 }
 
-int32_t NetPolicyTraffic::UpdateQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyTraffic::UpdateQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     if (quotaPolicies.empty()) {
         NETMGR_LOG_E("SetNetQuotaPolicies size is empty");
@@ -144,13 +144,13 @@ int32_t NetPolicyTraffic::UpdateQuotaPoliciesInner()
     return NETMANAGER_SUCCESS;
 }
 
-void NetPolicyTraffic::FormalizeQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies)
+void NetPolicyTraffic::FormalizeQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     quotaPolicies_.clear();
     for (auto quotaPolicy : quotaPolicies) {
         if (!IsValidQuotaPolicy(quotaPolicy)) {
             NETMGR_LOG_E("UpdateQuotaPolicies invalid quota policy netType[%{public}d], periodDuration[%{public}s]",
-                         quotaPolicy.networkmatchrule.netType, quotaPolicy.quotapolicy.periodDuration.c_str());
+                quotaPolicy.networkmatchrule.netType, quotaPolicy.quotapolicy.periodDuration.c_str());
             continue;
         }
         if (quotaPolicy.quotapolicy.limitBytes == DATA_USAGE_UNKNOWN) {
@@ -175,7 +175,7 @@ void NetPolicyTraffic::FormalizeQuotaPolicies(const std::vector<NetQuotaPolicy> 
 const std::vector<std::string> NetPolicyTraffic::UpdateMeteredIfacesQuota()
 {
     std::vector<std::string> newMeteredIfaces;
-    for (auto &quotaPolicy : quotaPolicies_) {
+    for (auto& quotaPolicy : quotaPolicies_) {
         std::string iface = GetMatchIfaces(quotaPolicy);
         // set quota for metered iface.
         if (iface == UNKNOW_IFACE || !quotaPolicy.quotapolicy.metered) {
@@ -196,12 +196,12 @@ const std::vector<std::string> NetPolicyTraffic::UpdateMeteredIfacesQuota()
     return newMeteredIfaces;
 }
 
-void NetPolicyTraffic::UpdateMeteredIfaces(std::vector<std::string> &newMeteredIfaces)
+void NetPolicyTraffic::UpdateMeteredIfaces(std::vector<std::string>& newMeteredIfaces)
 {
     NETMGR_LOG_D("UpdateMeteredIfaces size[%{public}zu]", newMeteredIfaces.size());
     meteredIfaces_.clear();
     meteredIfaces_.reserve(newMeteredIfaces.size());
-    for (auto &iface : newMeteredIfaces) {
+    for (auto& iface : newMeteredIfaces) {
         meteredIfaces_.push_back(iface);
     }
     // notify the callback of metered ifaces changed.
@@ -211,7 +211,7 @@ void NetPolicyTraffic::UpdateMeteredIfaces(std::vector<std::string> &newMeteredI
 void NetPolicyTraffic::UpdateQuotaNotify()
 {
     NetmanagerHiTrace::NetmanagerStartSyncTrace("Traverse cellular network start");
-    for (auto &quotaPolicy : quotaPolicies_) {
+    for (auto& quotaPolicy : quotaPolicies_) {
         NetmanagerHiTrace::NetmanagerStartSyncTrace("Get the start time of the metering cycle start");
         int64_t start = quotaPolicy.GetPeriodStart();
         NetmanagerHiTrace::NetmanagerFinishSyncTrace("Get the start time of the metering cycle end");
@@ -245,13 +245,12 @@ void NetPolicyTraffic::UpdateQuotaNotify()
     NetmanagerHiTrace::NetmanagerFinishSyncTrace("Traverse cellular network end");
 }
 
-int64_t NetPolicyTraffic::GetQuotaRemain(NetQuotaPolicy &quotaPolicy)
+int64_t NetPolicyTraffic::GetQuotaRemain(NetQuotaPolicy& quotaPolicy)
 {
     int64_t start = quotaPolicy.GetPeriodStart();
     int64_t totalQuota = GetTotalQuota(quotaPolicy);
     NETMGR_LOG_D("GetQuotaRemain totalQuota[%{public}s] limit[%{public}s] start[%{public}s]",
-                 std::to_string(totalQuota).c_str(), std::to_string(quotaPolicy.quotapolicy.limitBytes).c_str(),
-                 ctime(&start));
+        std::to_string(totalQuota).c_str(), std::to_string(quotaPolicy.quotapolicy.limitBytes).c_str(), ctime(&start));
     // calculate the quota for each policy.
     bool hasLimit = quotaPolicy.quotapolicy.limitBytes != DATA_USAGE_UNKNOWN;
     int64_t quota = LONG_MAX;
@@ -266,16 +265,16 @@ int64_t NetPolicyTraffic::GetQuotaRemain(NetQuotaPolicy &quotaPolicy)
     return quota < 0 ? 0 : quota;
 }
 
-void NetPolicyTraffic::UpdateNetEnableStatus(const NetQuotaPolicy &quotaPolicy)
+void NetPolicyTraffic::UpdateNetEnableStatus(const NetQuotaPolicy& quotaPolicy)
 {
     NETMGR_LOG_D("UpdateNetEnableStatus metered[%{public}d] quotapolicy.limitAction[%{public}d]",
-                 quotaPolicy.quotapolicy.metered, quotaPolicy.quotapolicy.limitAction);
+        quotaPolicy.quotapolicy.metered, quotaPolicy.quotapolicy.limitAction);
     if (quotaPolicy.quotapolicy.metered || quotaPolicy.quotapolicy.limitAction == LIMIT_ACTION_ACCESS_DISABLED) {
         SetNetworkEnableStatus(quotaPolicy, false);
     }
 }
 
-int32_t NetPolicyTraffic::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies)
+int32_t NetPolicyTraffic::GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     quotaPolicies.clear();
     quotaPolicies = quotaPolicies_;
@@ -283,7 +282,7 @@ int32_t NetPolicyTraffic::GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quota
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyTraffic::UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType)
+int32_t NetPolicyTraffic::UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType)
 {
     if (!IsValidNetType(netType)) {
         NETMGR_LOG_E("NetPolicyType is invalid policy[%{public}d]", netType);
@@ -295,7 +294,7 @@ int32_t NetPolicyTraffic::UpdateRemindPolicy(int32_t netType, const std::string 
     }
 
     for (uint32_t i = 0; i < quotaPolicies_.size(); ++i) {
-        NetQuotaPolicy &quotaPolicy = quotaPolicies_[i];
+        NetQuotaPolicy& quotaPolicy = quotaPolicies_[i];
         int32_t netTypeTemp = quotaPolicy.networkmatchrule.netType;
         std::string iccidTemp = quotaPolicy.networkmatchrule.simId;
         if (netTypeTemp == netType && iccidTemp == simId) {
@@ -316,14 +315,14 @@ int32_t NetPolicyTraffic::UpdateRemindPolicy(int32_t netType, const std::string 
     return NETMANAGER_SUCCESS;
 }
 
-const std::vector<std::string> &NetPolicyTraffic::GetMeteredIfaces()
+const std::vector<std::string>& NetPolicyTraffic::GetMeteredIfaces()
 {
     return meteredIfaces_;
 }
 
-int32_t NetPolicyTraffic::ResetPolicies(const std::string &simId)
+int32_t NetPolicyTraffic::ResetPolicies(const std::string& simId)
 {
-    for (auto &quotaPolicy : quotaPolicies_) {
+    for (auto& quotaPolicy : quotaPolicies_) {
         if (quotaPolicy.networkmatchrule.simId == simId) {
             quotaPolicy.Reset();
         }
@@ -333,17 +332,17 @@ int32_t NetPolicyTraffic::ResetPolicies(const std::string &simId)
 
 int32_t NetPolicyTraffic::ResetPolicies()
 {
-    for (auto &quotaPolicy : quotaPolicies_) {
+    for (auto& quotaPolicy : quotaPolicies_) {
         NETMGR_LOG_I("NetPolicyTraffic::ResetPolicies [%{public}s.", quotaPolicy.networkmatchrule.simId.c_str());
         quotaPolicy.Reset();
     }
     return UpdateQuotaPoliciesInner();
 }
 
-void NetPolicyTraffic::ReachedLimit(const std::string &iface)
+void NetPolicyTraffic::ReachedLimit(const std::string& iface)
 {
     NETMGR_LOG_D("ReachedLimit iface:%{public}s.", iface.c_str());
-    auto &ifaces = GetMeteredIfaces();
+    auto& ifaces = GetMeteredIfaces();
     if (std::find(ifaces.begin(), ifaces.end(), iface) != ifaces.end()) {
         UpdateQuotaPoliciesInner();
     }
@@ -354,7 +353,7 @@ void NetPolicyTraffic::UpdateNetPolicy()
     UpdateQuotaPoliciesInner();
 }
 
-int64_t NetPolicyTraffic::GetTotalQuota(NetQuotaPolicy &quotaPolicy)
+int64_t NetPolicyTraffic::GetTotalQuota(NetQuotaPolicy& quotaPolicy)
 {
     std::string iface = GetMatchIfaces(quotaPolicy);
     NetStatsInfo info;
@@ -380,7 +379,7 @@ bool NetPolicyTraffic::WriteQuotaPolicies()
     return GetFileInst()->WriteQuotaPolicies(quotaPolicies_);
 }
 
-const std::string NetPolicyTraffic::GetMatchIfaces(const NetQuotaPolicy &quotaPolicy)
+const std::string NetPolicyTraffic::GetMatchIfaces(const NetQuotaPolicy& quotaPolicy)
 {
     std::string ident = "";
     if (quotaPolicy.networkmatchrule.netType == BEARER_CELLULAR) {
@@ -396,11 +395,11 @@ const std::string NetPolicyTraffic::GetMatchIfaces(const NetQuotaPolicy &quotaPo
     }
     GetNetCenterInst().GetIfaceNameByType(static_cast<NetBearType>(quotaPolicy.networkmatchrule.netType), ident, iface);
     NETMGR_LOG_D("GetMatchIfaces netType: %{public}d ident: %{public}s iface: %{public}s.",
-                 quotaPolicy.networkmatchrule.netType, ident.c_str(), iface.c_str());
+        quotaPolicy.networkmatchrule.netType, ident.c_str(), iface.c_str());
     return iface;
 }
 
-void NetPolicyTraffic::SetNetworkEnableStatus(const NetQuotaPolicy &quotaPolicy, bool enable)
+void NetPolicyTraffic::SetNetworkEnableStatus(const NetQuotaPolicy& quotaPolicy, bool enable)
 {
     NETMGR_LOG_D("SetNetworkEnableStatus enable: %{public}d ", enable);
 }
@@ -420,17 +419,17 @@ void NetPolicyTraffic::NotifyQuotaLimit(int64_t totalQuota)
     PublishQuotaEvent(COMMON_EVENT_NET_QUOTA_LIMIT, BROADCAST_QUOTA_LIMIT, totalQuota);
 }
 
-void NetPolicyTraffic::PublishQuotaEvent(const std::string &action, const std::string &describe, int64_t quota)
+void NetPolicyTraffic::PublishQuotaEvent(const std::string& action, const std::string& describe, int64_t quota)
 {
     BroadcastInfo info;
     info.action = action;
     info.data = describe;
     info.permission = Permission::CONNECTIVITY_INTERNAL;
-    std::map<std::string, int64_t> param = {{"totalQuota", quota}};
+    std::map<std::string, int64_t> param = { { "totalQuota", quota } };
     BroadcastManager::GetInstance().SendBroadcast(info, param);
 }
 
-bool NetPolicyTraffic::IsValidPeriodDuration(const std::string &periodDuration)
+bool NetPolicyTraffic::IsValidPeriodDuration(const std::string& periodDuration)
 {
     if (periodDuration.empty() || periodDuration.size() < PERIOD_DURATION_SIZE) {
         NETMGR_LOG_E("periodDuration is illegal");
@@ -458,12 +457,12 @@ bool NetPolicyTraffic::IsValidPeriodDuration(const std::string &periodDuration)
             return true;
         }
     }
-    NETMGR_LOG_E("Invalid periodDuration start [%{public}d],Invalid periodDuration cycle [%{public}s]", start,
-                 cycle.c_str());
+    NETMGR_LOG_E(
+        "Invalid periodDuration start [%{public}d],Invalid periodDuration cycle [%{public}s]", start, cycle.c_str());
     return false;
 }
 
-bool NetPolicyTraffic::IsQuotaPolicyExist(int32_t netType, const std::string &simId)
+bool NetPolicyTraffic::IsQuotaPolicyExist(int32_t netType, const std::string& simId)
 {
     std::vector<NetQuotaPolicy> quotaPolicies;
     GetFileInst()->ReadQuotaPolicies(quotaPolicies);
@@ -482,20 +481,20 @@ bool NetPolicyTraffic::IsQuotaPolicyExist(int32_t netType, const std::string &si
     return false;
 }
 
-void NetPolicyTraffic::HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent> &policyEvent)
+void NetPolicyTraffic::HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent>& policyEvent)
 {
     NETMGR_LOG_D("NetPolicyTraffic HandleEvent");
 }
 
-void NetPolicyTraffic::GetDumpMessage(std::string &message)
+void NetPolicyTraffic::GetDumpMessage(std::string& message)
 {
     static const std::string TAB = "    ";
     message.append(TAB + "MeteredIfaces: {");
     std::for_each(meteredIfaces_.begin(), meteredIfaces_.end(),
-                  [&message](const std::string &item) { message.append(item + ", "); });
+        [&message](const std::string& item) { message.append(item + ", "); });
     message.append("}\n");
     message.append(TAB + "QuotaPolicies:\n");
-    std::for_each(quotaPolicies_.begin(), quotaPolicies_.end(), [&message](const auto &item) {
+    std::for_each(quotaPolicies_.begin(), quotaPolicies_.end(), [&message](const auto& item) {
         message.append(TAB + TAB + "NetType: " + std::to_string(item.networkmatchrule.netType) + "\n" + TAB + TAB +
                        "simId: " + item.networkmatchrule.simId + "\n" + TAB + TAB +
                        "Ident: " + item.networkmatchrule.ident + "\n");
@@ -505,10 +504,10 @@ void NetPolicyTraffic::GetDumpMessage(std::string &message)
                        "Summary: " + item.quotapolicy.summary + "\n");
         message.append(TAB + TAB + "quotapolicy.warningBytes: " + std::to_string(item.quotapolicy.warningBytes) + "\n");
         message.append(TAB + TAB + "quotapolicy.limitBytes: " + std::to_string(item.quotapolicy.limitBytes) + "\n");
-        message.append(TAB + TAB +
-                       "quotapolicy.lastWarningRemind: " + std::to_string(item.quotapolicy.lastWarningRemind) + "\n");
-        message.append(TAB + TAB + "quotapolicy.lastLimitRemind: " + std::to_string(item.quotapolicy.lastLimitRemind) +
-                       "\n");
+        message.append(
+            TAB + TAB + "quotapolicy.lastWarningRemind: " + std::to_string(item.quotapolicy.lastWarningRemind) + "\n");
+        message.append(
+            TAB + TAB + "quotapolicy.lastLimitRemind: " + std::to_string(item.quotapolicy.lastLimitRemind) + "\n");
         message.append(TAB + TAB + "Metered: " + std::to_string(item.quotapolicy.metered) + "\n" + TAB + TAB +
                        "Ident: " + item.networkmatchrule.ident + "\n");
         message.append(TAB + TAB + "quotapolicy.limitAction: " + std::to_string(item.quotapolicy.limitAction) + "\n" +

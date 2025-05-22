@@ -23,12 +23,11 @@
 #include "db_common.h"
 
 namespace DistributedDB {
-LocalDatabaseOper::LocalDatabaseOper(SQLiteLocalKvDB *localKvDb, SQLiteStorageEngine *storageEngine)
-    : localKvDb_(localKvDb),
-      storageEngine_(storageEngine)
+LocalDatabaseOper::LocalDatabaseOper(SQLiteLocalKvDB* localKvDb, SQLiteStorageEngine* storageEngine)
+    : localKvDb_(localKvDb), storageEngine_(storageEngine)
 {}
 
-int LocalDatabaseOper::Rekey(const CipherPassword &passwd)
+int LocalDatabaseOper::Rekey(const CipherPassword& passwd)
 {
     if (localKvDb_ == nullptr || storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -37,7 +36,7 @@ int LocalDatabaseOper::Rekey(const CipherPassword &passwd)
     return ExecuteRekey(passwd, localKvDb_->GetDbProperties());
 }
 
-int LocalDatabaseOper::Import(const std::string &filePath, const CipherPassword &passwd)
+int LocalDatabaseOper::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (localKvDb_ == nullptr || storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -46,12 +45,12 @@ int LocalDatabaseOper::Import(const std::string &filePath, const CipherPassword 
     return ExecuteImport(filePath, passwd, localKvDb_->GetDbProperties());
 }
 
-int LocalDatabaseOper::Export(const std::string &filePath, const CipherPassword &passwd) const
+int LocalDatabaseOper::Export(const std::string& filePath, const CipherPassword& passwd) const
 {
     return ExecuteExport(filePath, passwd, localKvDb_->GetDbProperties());
 }
 
-bool LocalDatabaseOper::RekeyPreHandle(const CipherPassword &passwd, int &errCode)
+bool LocalDatabaseOper::RekeyPreHandle(const CipherPassword& passwd, int& errCode)
 {
     CipherType cipherType;
     CipherPassword cachePasswd;
@@ -71,7 +70,7 @@ bool LocalDatabaseOper::RekeyPreHandle(const CipherPassword &passwd, int &errCod
     return true;
 }
 
-int LocalDatabaseOper::BackupDb(const CipherPassword &passwd) const
+int LocalDatabaseOper::BackupDb(const CipherPassword& passwd) const
 {
     std::string filePrefix;
     int errCode = GetCtrlFilePrefix(localKvDb_->GetDbProperties(), filePrefix);
@@ -110,7 +109,7 @@ int LocalDatabaseOper::CloseStorages()
     return errCode;
 }
 
-int LocalDatabaseOper::RekeyPostHandle(const CipherPassword &passwd)
+int LocalDatabaseOper::RekeyPostHandle(const CipherPassword& passwd)
 {
     CipherType cipherType;
     CipherPassword oldPasswd;
@@ -119,8 +118,8 @@ int LocalDatabaseOper::RekeyPostHandle(const CipherPassword &passwd)
     return localKvDb_->InitDatabaseContext(localKvDb_->GetDbProperties());
 }
 
-int LocalDatabaseOper::ExportAllDatabases(const std::string &currentDir, const CipherPassword &passwd,
-    const std::string &dbDir) const
+int LocalDatabaseOper::ExportAllDatabases(
+    const std::string& currentDir, const CipherPassword& passwd, const std::string& dbDir) const
 {
     std::string backupDbName = dbDir + DBConstant::LOCAL_DATABASE_NAME + DBConstant::DB_EXTENSION;
     std::string currentDb = currentDir + "/" + DBConstant::LOCAL_DATABASE_NAME + DBConstant::DB_EXTENSION;
@@ -135,7 +134,7 @@ int LocalDatabaseOper::ExportAllDatabases(const std::string &currentDir, const C
     return errCode;
 }
 
-int LocalDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) const
+int LocalDatabaseOper::BackupCurrentDatabase(const ImportFileInfo& info) const
 {
     storageEngine_->Release();
     // create the pre flag file.
@@ -153,10 +152,8 @@ int LocalDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) const
         return errCode;
     }
 
-    std::string currentFile = info.currentDir + DBConstant::LOCAL_DATABASE_NAME +
-        DBConstant::DB_EXTENSION;
-    std::string backupFile = info.backupDir + DBConstant::LOCAL_DATABASE_NAME +
-        DBConstant::DB_EXTENSION;
+    std::string currentFile = info.currentDir + DBConstant::LOCAL_DATABASE_NAME + DBConstant::DB_EXTENSION;
+    std::string backupFile = info.backupDir + DBConstant::LOCAL_DATABASE_NAME + DBConstant::DB_EXTENSION;
     errCode = DBCommon::CopyFile(currentFile, backupFile);
     if (errCode != E_OK) {
         LOGE("Backup the current database error:%d", errCode);
@@ -170,7 +167,7 @@ int LocalDatabaseOper::BackupCurrentDatabase(const ImportFileInfo &info) const
     return errCode;
 }
 
-int LocalDatabaseOper::ImportUnpackedDatabase(const ImportFileInfo &info, const CipherPassword &srcPasswd) const
+int LocalDatabaseOper::ImportUnpackedDatabase(const ImportFileInfo& info, const CipherPassword& srcPasswd) const
 {
     // create backup dir
     int errCode = DBCommon::RemoveAllFilesOfDirectory(info.currentDir, false);

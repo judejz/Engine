@@ -46,8 +46,8 @@ public:
     bool IsSingleton(const std::string& moduleName, const std::string& abilityName);
     void PrepareAbilityDelegator(const std::string& bundleName, const std::string& moduleName,
         const std::string& testRunerName, const std::string& timeout);
-    void DispatchOnAbilityResult(const std::string& instanceName, int32_t requestCode, int32_t resultCode,
-        const std::string& wantParams);
+    void DispatchOnAbilityResult(
+        const std::string& instanceName, int32_t requestCode, int32_t resultCode, const std::string& wantParams);
     void ParseHspModuleJson(const std::string& moduleName);
 
 private:

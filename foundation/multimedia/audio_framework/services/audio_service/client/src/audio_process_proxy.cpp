@@ -23,7 +23,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-bool ProcessCbStub::CheckInterfaceToken(MessageParcel &data)
+bool ProcessCbStub::CheckInterfaceToken(MessageParcel& data)
 {
     static auto localDescriptor = IProcessCb::GetDescriptor();
     auto remoteDescriptor = data.ReadInterfaceToken();
@@ -31,7 +31,7 @@ bool ProcessCbStub::CheckInterfaceToken(MessageParcel &data)
     return true;
 }
 
-int ProcessCbStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int ProcessCbStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     bool ret = CheckInterfaceToken(data);
     CHECK_AND_RETURN_RET(ret, AUDIO_ERR);
@@ -48,22 +48,18 @@ int ProcessCbStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessagePa
     }
 }
 
-int32_t ProcessCbStub::HandleOnEndpointChange(MessageParcel &data, MessageParcel &reply)
+int32_t ProcessCbStub::HandleOnEndpointChange(MessageParcel& data, MessageParcel& reply)
 {
     int32_t status = data.ReadInt32();
     reply.WriteInt32(OnEndpointChange(status));
     return AUDIO_OK;
 }
 
-AudioProcessProxy::AudioProcessProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IAudioProcess>(impl)
-{
-}
+AudioProcessProxy::AudioProcessProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IAudioProcess>(impl) {}
 
-AudioProcessProxy::~AudioProcessProxy()
-{
-}
+AudioProcessProxy::~AudioProcessProxy() {}
 
-int32_t AudioProcessProxy::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t AudioProcessProxy::ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -79,7 +75,7 @@ int32_t AudioProcessProxy::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
     return SUCCESS;
 }
 
-int32_t AudioProcessProxy::GetSessionId(uint32_t &sessionId)
+int32_t AudioProcessProxy::GetSessionId(uint32_t& sessionId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -187,8 +183,7 @@ int32_t AudioProcessProxy::RegisterProcessCb(sptr<IRemoteObject> object)
 
     CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR, "Write descriptor failed!");
 
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, ERR_NULL_OBJECT,
-        "RegisterProcessCb object is null");
+    CHECK_AND_RETURN_RET_LOG(object != nullptr, ERR_NULL_OBJECT, "RegisterProcessCb object is null");
 
     data.WriteRemoteObject(object);
 
@@ -198,7 +193,7 @@ int32_t AudioProcessProxy::RegisterProcessCb(sptr<IRemoteObject> object)
     return reply.ReadInt32();
 }
 
-int32_t AudioProcessProxy::RegisterThreadPriority(uint32_t tid, const std::string &bundleName)
+int32_t AudioProcessProxy::RegisterThreadPriority(uint32_t tid, const std::string& bundleName)
 {
     MessageParcel data;
     MessageParcel reply;

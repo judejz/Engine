@@ -23,8 +23,8 @@ using namespace std;
 const static std::string TEST_URI_PATH = "http://127.0.0.1:4666/";
 const static std::string M3U8_PATH_1 = "test_cbr/test_cbr.m3u8";
 const static std::map<std::string, std::string> httpHeader = {
-    {"User-Agent", "userAgent"},
-    {"Referer", "DEF"},
+    { "User-Agent", "userAgent" },
+    { "Referer", "DEF" },
 };
 std::unique_ptr<MediaAVCodec::HttpServerDemo> g_server = nullptr;
 void HlsPlayListDownloaderUnitTest::SetUpTestCase(void) {}
@@ -153,4 +153,4 @@ HWTEST_F(HlsPlayListDownloaderUnitTest, IS_LIVE, TestSize.Level1)
     bool isLive = downloader.IsLive();
     EXPECT_FALSE(isLive);
 }
-}
+} // namespace OHOS::Media::Plugins::HttpPlugin

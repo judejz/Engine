@@ -57,17 +57,18 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-KvStoreDelegate *g_observerSnapDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_observerSnapManager = nullptr;
+KvStoreDelegate* g_observerSnapDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_observerSnapManager = nullptr;
 void DistributeddbKvObserverSnapTest::SetUpTestCase(void)
 {
     MST_LOG("SetUpTestCase before all cases local[%d].", IS_LOCAL);
     RemoveDir(DIRECTOR);
-    g_observerSnapDelegate = DistributedTestTools::GetDelegateSuccess(g_observerSnapManager,
-        g_kvdbParameter1, g_kvOption);
+    g_observerSnapDelegate =
+        DistributedTestTools::GetDelegateSuccess(g_observerSnapManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(g_observerSnapManager != nullptr && g_observerSnapDelegate != nullptr);
     (void)g_passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
     (void)g_passwd2.SetValue(PASSWD_VECTOR_2.data(), PASSWD_VECTOR_2.size());
@@ -89,17 +90,15 @@ void DistributeddbKvObserverSnapTest::TearDownTestCase(void)
 void DistributeddbKvObserverSnapTest::SetUp(void)
 {
     ASSERT_TRUE(g_observerSnapDelegate != nullptr);
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 }
 
-void DistributeddbKvObserverSnapTest::TearDown(void)
-{
-}
+void DistributeddbKvObserverSnapTest::TearDown(void) {}
 
 /*
  * @tc.name: Register 001
@@ -118,7 +117,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register001, TestSize.Level1)
      * @tc.steps: step1. RegisterSnapObserver base on kv db snap.
      * @tc.expected: step1. Register successfully.
      */
-    KvStoreSnapshotDelegate *snap = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snap = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_NE(snap, nullptr);
 
     DBStatus statusRelease = g_observerSnapDelegate->ReleaseKvStoreSnapshot(snap);
@@ -141,7 +140,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register002, TestSize.Level1)
      * @tc.steps: step1. Register a null observer base on kv db snap.
      * @tc.expected: step1. Register successfully.
      */
-    KvStoreSnapshotDelegate *snap = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, nullptr);
+    KvStoreSnapshotDelegate* snap = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, nullptr);
     EXPECT_NE(snap, nullptr);
 
     DBStatus statusRelease = g_observerSnapDelegate->ReleaseKvStoreSnapshot(snap);
@@ -166,9 +165,9 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register003, TestSize.Level1)
      * @tc.steps: step1. Register observer 6 times base on kv db snap.
      * @tc.expected: step1. First register is successful and 5 times later return null.
      */
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_NE(snapShot, nullptr);
-    KvStoreSnapshotDelegate *snap = nullptr;
+    KvStoreSnapshotDelegate* snap = nullptr;
     for (int time = OPER_CNT_START; time < static_cast<int>(OPER_CNT_END); ++time) {
         snap = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
         EXPECT_EQ(snap, nullptr);
@@ -207,7 +206,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register004, TestSize.Level1)
      * @tc.steps: step1. Register observer1 bases on kv db snap.
      * @tc.expected: step1. Register successfully.
      */
-    KvStoreSnapshotDelegate *snapShot1 = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer1);
+    KvStoreSnapshotDelegate* snapShot1 = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer1);
     EXPECT_NE(snapShot1, nullptr);
 
     /**
@@ -225,7 +224,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register004, TestSize.Level1)
      * @tc.steps: step3. register a null observer bases on kv db snap.
      * @tc.expected: step3. register successfully.
      */
-    KvStoreSnapshotDelegate *snapShotNull = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, nullptr);
+    KvStoreSnapshotDelegate* snapShotNull = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, nullptr);
     EXPECT_NE(snapShotNull, nullptr);
 
     /**
@@ -243,7 +242,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register004, TestSize.Level1)
      * @tc.steps: step5. register observer2 bases on kv db snap.
      * @tc.expected: step5. register successfully.
      */
-    KvStoreSnapshotDelegate *snapShot2 = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer2);
+    KvStoreSnapshotDelegate* snapShot2 = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer2);
     EXPECT_NE(snapShot2, nullptr);
 
     /**
@@ -284,7 +283,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register005, TestSize.Level1)
      * @tc.steps: step1. Register observer1 bases on kv db snap.
      * @tc.expected: step1. Register successfully to construct observer exist.
      */
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_NE(snapShot, nullptr);
 
     /**
@@ -334,7 +333,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register006, TestSize.Level1)
      * @tc.steps: step1. Register observer1 bases on kv db snap.
      * @tc.expected: step1. Register successfully to construct observer exist.
      */
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_NE(snapShot, nullptr);
 
     /**
@@ -347,8 +346,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register006, TestSize.Level1)
         snapShot = nullptr;
         if (time == OPER_CNT_START) {
             EXPECT_TRUE(statusRelease == DBStatus::OK);
-        }
-        else {
+        } else {
             EXPECT_TRUE(statusRelease != DBStatus::OK);
         }
     }
@@ -375,8 +373,8 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register007, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_observerSnapDelegate);
 
-    KvStoreDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     delegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter2_1_1, g_kvOption);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
     EXPECT_TRUE(delegate != nullptr) << "fail to create exist kvdb";
@@ -386,7 +384,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register007, TestSize.Level1)
      * @tc.expected: step1. Register successfully and unregister failed.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_NE(snapShot, nullptr);
     DBStatus statusRelease = delegate->ReleaseKvStoreSnapshot(snapShot);
     EXPECT_TRUE(statusRelease != DBStatus::OK);
@@ -413,10 +411,10 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register008, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_observerSnapDelegate);
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     KvOption option = g_kvOption;
     delegate1 = DistributedTestTools::GetDelegateSuccess(manager1, g_kvdbParameter2, option);
     ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr);
@@ -429,7 +427,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register008, TestSize.Level1)
      * @tc.expected: step1. Register successfully and close failed, observer1 return a changed data info.
      */
     KvStoreObserverImpl observer1;
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(delegate1, &observer1);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(delegate1, &observer1);
     EXPECT_NE(snapShot, nullptr);
     EXPECT_TRUE(manager1->CloseKvStore(delegate1) != OK);
     DBStatus status = DistributedTestTools::Put(*delegate2, KEY_1, VALUE_1);
@@ -474,8 +472,8 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register009, TestSize.Level1)
 {
     DistributedTestTools::Clear(*g_observerSnapDelegate);
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
     delegate1 = DistributedTestTools::GetDelegateSuccess(manager1, g_kvdbParameter2, g_kvOption);
     ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr);
 
@@ -484,7 +482,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Register009, TestSize.Level1)
      * @tc.expected: step1. Register successfully and close failed, observer1 return a changed data info.
      */
     KvStoreObserverImpl observer1;
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(delegate1, &observer1);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(delegate1, &observer1);
     EXPECT_NE(snapShot, nullptr);
     EXPECT_TRUE(manager1->CloseKvStore(delegate1) != OK);
 
@@ -531,7 +529,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange001, TestSize.Level1)
      * @tc.expected: step1. Register successfully to construct observer exist.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapShot != nullptr);
 
     /**
@@ -571,7 +569,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange002, TestSize.Level1)
     DBStatus statusPut = DistributedTestTools::PutBatch(*g_observerSnapDelegate, entries1);
     EXPECT_TRUE(statusPut == DBStatus::OK);
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -611,7 +609,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange003, TestSize.Level1)
     DBStatus statusPut = DistributedTestTools::PutBatch(*g_observerSnapDelegate, entries1);
     EXPECT_TRUE(statusPut == DBStatus::OK);
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -646,7 +644,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange004, TestSize.Level1)
      * @tc.expected: step1. operate successfully.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
     vector<Entry> entries1;
     entries1.push_back(ENTRY_1);
@@ -687,7 +685,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange005, TestSize.Level1)
     DBStatus statusPut = DistributedTestTools::PutBatch(*g_observerSnapDelegate, entries1);
     EXPECT_TRUE(statusPut == DBStatus::OK);
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -729,7 +727,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange006, TestSize.Level1)
     DBStatus statusPut = DistributedTestTools::PutBatch(*g_observerSnapDelegate, entries1);
     EXPECT_TRUE(statusPut == DBStatus::OK);
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -769,7 +767,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange007, TestSize.Level1)
     EXPECT_TRUE(statusPut == DBStatus::OK);
 
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -804,7 +802,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange008, TestSize.Level1)
      * @tc.expected: step1. register successfully and put failed.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     DBStatus statusPut = DistributedTestTools::Put(*g_observerSnapDelegate, KEY_EMPTY, OK_VALUE_1);
@@ -839,7 +837,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange009, TestSize.Level1)
      * @tc.expected: step1. register successfully and putBatch failed.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     vector<Entry> entries;
@@ -861,8 +859,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange009, TestSize.Level1)
     EXPECT_EQ(statusRelease, DBStatus::OK);
 }
 
-void ObserverSnapVerifyInsert(KvStoreDelegate *&delegate1,
-    vector<KvStoreObserverImpl> &observers)
+void ObserverSnapVerifyInsert(KvStoreDelegate*& delegate1, vector<KvStoreObserverImpl>& observers)
 {
     vector<DistributedDB::Entry> insertEntries1;
     vector<DistributedDB::Entry> insertEntries2;
@@ -878,7 +875,7 @@ void ObserverSnapVerifyInsert(KvStoreDelegate *&delegate1,
     observers[1].Clear();
 }
 
-vector<Entry> ObserverSnapVerifyInsertBatch(KvStoreDelegate *&delegate1, vector<KvStoreObserverImpl> &observers)
+vector<Entry> ObserverSnapVerifyInsertBatch(KvStoreDelegate*& delegate1, vector<KvStoreObserverImpl>& observers)
 {
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
@@ -893,8 +890,8 @@ vector<Entry> ObserverSnapVerifyInsertBatch(KvStoreDelegate *&delegate1, vector<
     return entriesBatch;
 }
 
-void ObserverSnapVerifyDelete(KvStoreDelegate *&delegate1, vector<KvStoreObserverImpl> &observers,
-    DistributedDB::Entry &entry)
+void ObserverSnapVerifyDelete(
+    KvStoreDelegate*& delegate1, vector<KvStoreObserverImpl>& observers, DistributedDB::Entry& entry)
 {
     vector<DistributedDB::Entry> deleteEntries;
     DBStatus statusDelete = DistributedTestTools::Delete(*delegate1, KEY_A_1);
@@ -910,9 +907,8 @@ void ObserverSnapVerifyDelete(KvStoreDelegate *&delegate1, vector<KvStoreObserve
     observers[1].Clear();
 }
 
-void ObserverSnapVerifyUpdate(KvStoreDelegate *&delegate1, KvStoreDelegate *&delegate2,
-    vector<KvStoreObserverImpl> &observers, vector<Entry> &entriesBatch,
-    KvStoreSnapshotDelegate *&snapshot2)
+void ObserverSnapVerifyUpdate(KvStoreDelegate*& delegate1, KvStoreDelegate*& delegate2,
+    vector<KvStoreObserverImpl>& observers, vector<Entry>& entriesBatch, KvStoreSnapshotDelegate*& snapshot2)
 {
     DBStatus statusPut = DistributedTestTools::Put(*delegate1, KEY_1, VALUE_2);
     EXPECT_TRUE(statusPut == DBStatus::OK);
@@ -941,8 +937,8 @@ void ObserverSnapVerifyUpdate(KvStoreDelegate *&delegate1, KvStoreDelegate *&del
     observers[0].Clear();
 }
 
-void ObserverSnapVerifyDeleteBatch(KvStoreDelegate *&delegate1, vector<KvStoreObserverImpl> &observers,
-    vector<Entry> &entriesBatch)
+void ObserverSnapVerifyDeleteBatch(
+    KvStoreDelegate*& delegate1, vector<KvStoreObserverImpl>& observers, vector<Entry>& entriesBatch)
 {
     vector<DistributedDB::Entry> deleteEntries1;
     vector<Key> keys1;
@@ -979,17 +975,15 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange010, TestSize.Level2)
 {
     DistributedTestTools::Clear(*g_observerSnapDelegate);
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager1 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
-    delegate1 = DistributedTestTools::GetDelegateSuccess(manager1,
-        g_kvdbParameter2, g_kvOption);
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
+    delegate1 = DistributedTestTools::GetDelegateSuccess(manager1, g_kvdbParameter2, g_kvOption);
     ASSERT_TRUE(manager1 != nullptr && delegate1 != nullptr) << "fail to create exist kvdb";
     KvOption option = g_kvOption;
     option.createIfNecessary = IS_NOT_NEED_CREATE;
-    delegate2 = DistributedTestTools::GetDelegateSuccess(manager2,
-        g_kvdbParameter2, option);
+    delegate2 = DistributedTestTools::GetDelegateSuccess(manager2, g_kvdbParameter2, option);
     ASSERT_TRUE(manager2 != nullptr && delegate2 != nullptr);
     KvStoreObserverImpl observer1, observer2;
     vector<KvStoreObserverImpl> observers;
@@ -1000,14 +994,14 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange010, TestSize.Level2)
      * @tc.steps: step1. register observer1 bases on kv db snap1.
      * @tc.expected: step1. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot1 = DistributedTestTools::RegisterSnapObserver(delegate1, &observers[0]);
+    KvStoreSnapshotDelegate* snapshot1 = DistributedTestTools::RegisterSnapObserver(delegate1, &observers[0]);
     EXPECT_TRUE(snapshot1 != nullptr);
 
     /**
      * @tc.steps: step2. register observer2 bases on kv db snap2.
      * @tc.expected: step2. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot2 = DistributedTestTools::RegisterSnapObserver(delegate2, &observers[1]);
+    KvStoreSnapshotDelegate* snapshot2 = DistributedTestTools::RegisterSnapObserver(delegate2, &observers[1]);
     EXPECT_TRUE(snapshot2 != nullptr);
 
     /**
@@ -1060,7 +1054,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange010, TestSize.Level2)
     manager2 = nullptr;
 }
 
-vector<Entry> ObserverSnapVerifyTransactionCommit(KvStoreDelegate *&delegate1, KvStoreObserverImpl &observer1)
+vector<Entry> ObserverSnapVerifyTransactionCommit(KvStoreDelegate*& delegate1, KvStoreObserverImpl& observer1)
 {
     vector<Entry> entryBatches;
     vector<Key> allKeys;
@@ -1105,7 +1099,7 @@ vector<Entry> ObserverSnapVerifyTransactionCommit(KvStoreDelegate *&delegate1, K
     return entryBatches;
 }
 
-void ObserverSnapVerifyTransactionRollback(KvStoreDelegate *&delegate2, KvStoreObserverImpl &observer2)
+void ObserverSnapVerifyTransactionRollback(KvStoreDelegate*& delegate2, KvStoreObserverImpl& observer2)
 {
     vector<Entry> entriesBatch;
     vector<Key> allKeys2;
@@ -1160,17 +1154,16 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange011, TestSize.Level2)
     KvStoreObserverImpl observer1;
     KvStoreObserverImpl observer2;
 
-    KvStoreDelegate *delegate1 = nullptr;
-    KvStoreDelegateManager *transactionManager1 = nullptr;
-    delegate1 = DistributedTestTools::GetDelegateSuccess(transactionManager1,
-        g_kvdbParameter2, g_kvOption);
+    KvStoreDelegate* delegate1 = nullptr;
+    KvStoreDelegateManager* transactionManager1 = nullptr;
+    delegate1 = DistributedTestTools::GetDelegateSuccess(transactionManager1, g_kvdbParameter2, g_kvOption);
     ASSERT_TRUE(transactionManager1 != nullptr && delegate1 != nullptr);
 
     /**
      * @tc.steps: step1. register observer1 bases on kv db snap.
      * @tc.expected: step1. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot1 = DistributedTestTools::RegisterSnapObserver(delegate1, &observer1);
+    KvStoreSnapshotDelegate* snapshot1 = DistributedTestTools::RegisterSnapObserver(delegate1, &observer1);
     EXPECT_TRUE(snapshot1 != nullptr);
 
     /**
@@ -1189,17 +1182,16 @@ HWTEST_F(DistributeddbKvObserverSnapTest, DataChange011, TestSize.Level2)
     EXPECT_TRUE(transactionManager1->CloseKvStore(delegate1) == OK);
     delegate1 = nullptr;
 
-    KvStoreDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *transactionManager2 = nullptr;
-    delegate2 = DistributedTestTools::GetDelegateSuccess(transactionManager2,
-        g_kvdbParameter1_2_2, g_kvOption);
+    KvStoreDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* transactionManager2 = nullptr;
+    delegate2 = DistributedTestTools::GetDelegateSuccess(transactionManager2, g_kvdbParameter1_2_2, g_kvOption);
     ASSERT_TRUE(transactionManager2 != nullptr && delegate2 != nullptr);
 
     /**
      * @tc.steps: step4. register observer2 bases on kv db snap.
      * @tc.expected: step4. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot2 = DistributedTestTools::RegisterSnapObserver(delegate2, &observer2);
+    KvStoreSnapshotDelegate* snapshot2 = DistributedTestTools::RegisterSnapObserver(delegate2, &observer2);
     EXPECT_TRUE(snapshot2 != nullptr);
 
     /**
@@ -1236,7 +1228,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance001, TestSize.Level3)
      * @tc.steps: step1. register an observer bases on kv db snap.
      * @tc.expected: step1. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
     auto tick = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
 
@@ -1251,8 +1243,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance001, TestSize.Level3)
     EXPECT_TRUE(VerifyObserverResult(observer, CHANGED_ONE_TIME, INSERT_LIST, insertEntries));
     observer.Clear();
     double duration = std::chrono::duration_cast<microseconds>(observer.GetOnChangeTime() - tick).count();
-    MST_LOG(" Getting notice from subscribing to insert a record costs: %lldus.",
-        static_cast<long long int>(duration));
+    MST_LOG(" Getting notice from subscribing to insert a record costs: %lldus.", static_cast<long long int>(duration));
 
     /**
      * @tc.steps: step3. put (k1,v2) to db and caclute the time of observer return info.
@@ -1266,8 +1257,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance001, TestSize.Level3)
     EXPECT_TRUE(VerifyObserverResult(observer, CHANGED_ONE_TIME, UPDATE_LIST, updateEntries));
     observer.Clear();
     duration = std::chrono::duration_cast<microseconds>(observer.GetOnChangeTime() - tick).count();
-    MST_LOG(" Getting notice from subscribing to update a record costs: %lldus.",
-        static_cast<long long int>(duration));
+    MST_LOG(" Getting notice from subscribing to update a record costs: %lldus.", static_cast<long long int>(duration));
 
     /**
      * @tc.steps: step4. delete (k1) from db and caclute the time of observer return info.
@@ -1281,15 +1271,14 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance001, TestSize.Level3)
     EXPECT_TRUE(VerifyObserverResult(observer, CHANGED_ONE_TIME, DELETE_LIST, deleteEntries));
     observer.Clear();
     duration = std::chrono::duration_cast<microseconds>(observer.GetOnChangeTime() - tick).count();
-    MST_LOG(" Getting notice from subscribing to delete a record costs: %lldus.",
-        static_cast<long long int>(duration));
+    MST_LOG(" Getting notice from subscribing to delete a record costs: %lldus.", static_cast<long long int>(duration));
 
     DBStatus statusRelease = g_observerSnapDelegate->ReleaseKvStoreSnapshot(snapshot);
     snapshot = nullptr;
     EXPECT_EQ(statusRelease, DBStatus::OK);
 }
 
-void ObserverSnapBatchPerformance(KvStoreObserverImpl &observer, vector<Entry> &entriesBatch)
+void ObserverSnapBatchPerformance(KvStoreObserverImpl& observer, vector<Entry>& entriesBatch)
 {
     for (auto itEntriesBatch = entriesBatch.begin(); itEntriesBatch != entriesBatch.end(); ++itEntriesBatch) {
         itEntriesBatch->value.push_back('A');
@@ -1301,8 +1290,8 @@ void ObserverSnapBatchPerformance(KvStoreObserverImpl &observer, vector<Entry> &
     observer.Clear();
 
     double duration = std::chrono::duration_cast<microseconds>(observer.GetOnChangeTime() - tick).count();
-    MST_LOG(" Getting notice from subscribing to update 10 records costs: %lldus.",
-        static_cast<long long int>(duration));
+    MST_LOG(
+        " Getting notice from subscribing to update 10 records costs: %lldus.", static_cast<long long int>(duration));
     observer.Clear();
 }
 
@@ -1323,7 +1312,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance002, TestSize.Level3)
      * @tc.steps: step1. register an observer bases on kv db snap.
      * @tc.expected: step1. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -1340,8 +1329,8 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance002, TestSize.Level3)
     EXPECT_TRUE(VerifyObserverResult(observer, CHANGED_ONE_TIME, INSERT_LIST, entriesBatch));
     observer.Clear();
     double duration = std::chrono::duration_cast<microseconds>(observer.GetOnChangeTime() - tick).count();
-    MST_LOG(" Getting notice from subscribing to insert 10 records costs: %lldus.",
-        static_cast<long long int>(duration));
+    MST_LOG(
+        " Getting notice from subscribing to insert 10 records costs: %lldus.", static_cast<long long int>(duration));
 
     /**
      * @tc.steps: step3. updateBatch (keys,values) and caclute the time of observer return info.
@@ -1361,16 +1350,16 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance002, TestSize.Level3)
     observer.Clear();
 
     duration = std::chrono::duration_cast<microseconds>(observer.GetOnChangeTime() - tick).count();
-    MST_LOG(" Getting notice from subscribing to delete 10 records costs: %lldus.",
-        static_cast<long long int>(duration));
+    MST_LOG(
+        " Getting notice from subscribing to delete 10 records costs: %lldus.", static_cast<long long int>(duration));
 
     DBStatus statusRelease = g_observerSnapDelegate->ReleaseKvStoreSnapshot(snapshot);
     snapshot = nullptr;
     EXPECT_EQ(statusRelease, DBStatus::OK);
 }
 
-void ObserverSnapTransactionPerformance(vector<Entry> &entriesBatch,
-    vector<Key> &allKeys, KvStoreObserverImpl &observer)
+void ObserverSnapTransactionPerformance(
+    vector<Entry>& entriesBatch, vector<Key>& allKeys, KvStoreObserverImpl& observer)
 {
     for (auto itEntriesBatch = entriesBatch.begin(); itEntriesBatch != entriesBatch.end(); ++itEntriesBatch) {
         itEntriesBatch->value.push_back('A');
@@ -1399,8 +1388,7 @@ void ObserverSnapTransactionPerformance(vector<Entry> &entriesBatch,
     EXPECT_TRUE(VerifyObserverResult(observer, CHANGED_ONE_TIME, DELETE_LIST, entriesBatch));
     observer.Clear();
     duration = std::chrono::duration_cast<microseconds>(observer.GetOnChangeTime() - tick).count();
-    MST_LOG("Getting notice from subscribing to delete a record costs: %lldus.",
-        static_cast<long long int>(duration));
+    MST_LOG("Getting notice from subscribing to delete a record costs: %lldus.", static_cast<long long int>(duration));
 }
 
 /*
@@ -1420,7 +1408,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance003, TestSize.Level3)
      * @tc.steps: step1. register an observer bases on kv db snap.
      * @tc.expected: step1. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -1473,7 +1461,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance004, TestSize.Level3)
      * @tc.steps: step1. register an observer bases on kv db snap.
      * @tc.expected: step1. register successfully.
      */
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     vector<DistributedDB::Entry> insertEntries;
@@ -1502,7 +1490,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance005, TestSize.Level3)
      * @tc.expected: step1. register successfully.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     vector<DistributedDB::Entry> insertEntries;
@@ -1530,7 +1518,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance006, TestSize.Level3)
      * @tc.expected: step1. register successfully.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(g_observerSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     vector<DistributedDB::Entry> insertEntries;
@@ -1552,8 +1540,8 @@ HWTEST_F(DistributeddbKvObserverSnapTest, Performance006, TestSize.Level3)
  */
 HWTEST_F(DistributeddbKvObserverSnapTest, RekeyDb001, TestSize.Level1)
 {
-    KvStoreDelegate *kvObserverSnapDelegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* kvObserverSnapDelegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     KvOption option;
 
     kvObserverSnapDelegate = DistributedTestTools::GetDelegateSuccess(manager, g_kvdbParameter2, option);
@@ -1564,7 +1552,7 @@ HWTEST_F(DistributeddbKvObserverSnapTest, RekeyDb001, TestSize.Level1)
      * @tc.expected: step1. register successfully.
      */
     KvStoreObserverImpl observer;
-    KvStoreSnapshotDelegate *snapshot = DistributedTestTools::RegisterSnapObserver(kvObserverSnapDelegate, &observer);
+    KvStoreSnapshotDelegate* snapshot = DistributedTestTools::RegisterSnapObserver(kvObserverSnapDelegate, &observer);
     EXPECT_TRUE(snapshot != nullptr);
 
     /**
@@ -1585,5 +1573,5 @@ HWTEST_F(DistributeddbKvObserverSnapTest, RekeyDb001, TestSize.Level1)
     delete manager;
     manager = nullptr;
 }
-}
+} // namespace DistributedDBKvObserverSnap
 #endif // OMIT_MULTI_VER

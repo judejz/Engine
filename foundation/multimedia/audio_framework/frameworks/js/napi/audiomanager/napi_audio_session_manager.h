@@ -41,30 +41,30 @@ private:
         int32_t contentType;
         bool isTrue;
         bool isActive;
-        NapiAudioSessionMgr *objectInfo;
+        NapiAudioSessionMgr* objectInfo;
         AudioSessionStrategy audioSessionStrategy;
     };
 
     static napi_value Construct(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value On(napi_env env, napi_callback_info info);
     static napi_value Off(napi_env env, napi_callback_info info);
     static bool CheckContextStatus(std::shared_ptr<AudioSessionMgrAsyncContext> context);
     static napi_value ActivateAudioSession(napi_env env, napi_callback_info info);
     static napi_value DeactivateAudioSession(napi_env env, napi_callback_info info);
     static napi_value IsAudioSessionActivated(napi_env env, napi_callback_info info);
-    static void RegisterCallback(napi_env env, napi_value jsThis, napi_value *args, const std::string &cbName);
+    static void RegisterCallback(napi_env env, napi_value jsThis, napi_value* args, const std::string& cbName);
     static void UnregisterCallback(napi_env env, napi_value jsThis);
-    static void UnregisterCallbackCarryParam(napi_env env, napi_value jsThis, napi_value *args);
-    static void RegisterAudioSessionCallback(napi_env env, napi_value *args,
-        const std::string &cbName, NapiAudioSessionMgr *napiSessionMgr);
-    static void UnsetAudioSessionCallback(napi_env env, napi_value *args,
-        const std::string &cbName, NapiAudioSessionMgr *napiSessionMgr);
+    static void UnregisterCallbackCarryParam(napi_env env, napi_value jsThis, napi_value* args);
+    static void RegisterAudioSessionCallback(
+        napi_env env, napi_value* args, const std::string& cbName, NapiAudioSessionMgr* napiSessionMgr);
+    static void UnsetAudioSessionCallback(
+        napi_env env, napi_value* args, const std::string& cbName, NapiAudioSessionMgr* napiSessionMgr);
 
     napi_env env_;
-    AudioSessionManager *audioSessionMngr_;
+    AudioSessionManager* audioSessionMngr_;
     std::shared_ptr<AudioSessionCallback> audioSessionCallbackNapi_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_SESSION_MANAGER_H */

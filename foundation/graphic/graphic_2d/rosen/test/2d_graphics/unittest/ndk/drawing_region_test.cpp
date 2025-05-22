@@ -61,7 +61,7 @@ HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionTest_region001, TestSize.Le
 HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionSetRectTest_region002, TestSize.Level1)
 {
     OH_Drawing_Region* region = OH_Drawing_RegionCreate();
-    OH_Drawing_Rect* rect=OH_Drawing_RectCreate(0.0f, 0.0f, 256.0f, 256.0f);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 256.0f, 256.0f);
     EXPECT_TRUE(OH_Drawing_RegionSetRect(region, rect));
     OH_Drawing_RegionSetRect(nullptr, rect);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
@@ -84,7 +84,7 @@ HWTEST_F(NativeDrawingRegionTest, NativeDrawingRegionContainsTest_region003, Tes
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(100.0f, 100.0f, 256.0f, 256.0f);
     OH_Drawing_RegionSetRect(region, rect);
     EXPECT_TRUE(OH_Drawing_RegionContains(region, 150, 180)); // 150: point's x, 180 point's y
-    EXPECT_FALSE(OH_Drawing_RegionContains(region, 10, 20)); // 10: point's x, 20 point's y
+    EXPECT_FALSE(OH_Drawing_RegionContains(region, 10, 20));  // 10: point's x, 20 point's y
     OH_Drawing_RegionDestroy(region);
     OH_Drawing_RectDestroy(rect);
 }

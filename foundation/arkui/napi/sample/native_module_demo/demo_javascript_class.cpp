@@ -21,12 +21,7 @@ static napi_value DemoJavascriptClassSub(napi_env env, napi_callback_info info);
 static napi_value DemoJavascriptClassMul(napi_env env, napi_callback_info info);
 static napi_value DemoJavascriptClassDiv(napi_env env, napi_callback_info info);
 
-enum TestEnum {
-    ONE = 0,
-    TWO,
-    THREE,
-    FOUR
-};
+enum TestEnum { ONE = 0, TWO, THREE, FOUR };
 
 /*
  * Class Init
@@ -56,7 +51,7 @@ void DemoJavascriptClassInit(napi_env env, napi_value exports)
 
     napi_value result = nullptr;
     napi_define_class(env, "DemoClass", NAPI_AUTO_LENGTH, DemoJavascriptClassConstructor, nullptr,
-                      sizeof(descriptors) / sizeof(*descriptors), descriptors, &result);
+        sizeof(descriptors) / sizeof(*descriptors), descriptors, &result);
 
     napi_set_named_property(env, exports, "DemoClass", result);
 }

@@ -20,7 +20,7 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "AVScreenCaptureNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "AVScreenCaptureNapi" };
 }
 
 namespace OHOS {
@@ -28,9 +28,9 @@ namespace Media {
 thread_local napi_ref AVScreenCaptureNapi::constructor_ = nullptr;
 const std::string CLASS_NAME = "AVScreenCapture";
 std::map<std::string, AVScreenCaptureNapi::AvScreenCaptureTaskqFunc> AVScreenCaptureNapi::taskQFuncs_ = {
-    {AVScreenCapturegOpt::START_RECORDING, &AVScreenCaptureNapi::StartRecording},
-    {AVScreenCapturegOpt::STOP_RECORDING, &AVScreenCaptureNapi::StopRecording},
-    {AVScreenCapturegOpt::RELEASE, &AVScreenCaptureNapi::Release},
+    { AVScreenCapturegOpt::START_RECORDING, &AVScreenCaptureNapi::StartRecording },
+    { AVScreenCapturegOpt::STOP_RECORDING, &AVScreenCaptureNapi::StopRecording },
+    { AVScreenCapturegOpt::RELEASE, &AVScreenCaptureNapi::Release },
 };
 
 AVScreenCaptureNapi::AVScreenCaptureNapi()
@@ -45,10 +45,9 @@ AVScreenCaptureNapi::~AVScreenCaptureNapi()
 
 napi_value AVScreenCaptureNapi::Init(napi_env env, napi_value exports)
 {
-    napi_property_descriptor staticProperty[] = {
-        DECLARE_NAPI_STATIC_FUNCTION("createAVScreenCaptureRecorder", JsCreateAVScreenRecorder),
-        DECLARE_NAPI_STATIC_FUNCTION("reportAVScreenCaptureUserChoice", JsReportAVScreenCaptureUserChoice)
-    };
+    napi_property_descriptor staticProperty[] = { DECLARE_NAPI_STATIC_FUNCTION(
+                                                      "createAVScreenCaptureRecorder", JsCreateAVScreenRecorder),
+        DECLARE_NAPI_STATIC_FUNCTION("reportAVScreenCaptureUserChoice", JsReportAVScreenCaptureUserChoice) };
 
     napi_property_descriptor properties[] = {
         DECLARE_NAPI_FUNCTION("init", JsInit),
@@ -63,7 +62,7 @@ napi_value AVScreenCaptureNapi::Init(napi_env env, napi_value exports)
 
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "Failed to define AVScreenCapture class");
 
     status = napi_create_reference(env, constructor, 1, &constructor_);
@@ -90,7 +89,7 @@ napi_value AVScreenCaptureNapi::Constructor(napi_env env, napi_callback_info inf
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "failed to napi_get_cb_info");
 
-    AVScreenCaptureNapi *jsScreenCapture = new(std::nothrow) AVScreenCaptureNapi();
+    AVScreenCaptureNapi* jsScreenCapture = new (std::nothrow) AVScreenCaptureNapi();
     CHECK_AND_RETURN_RET_LOG(jsScreenCapture != nullptr, result, "failed to new AVScreenCaptureNapi");
 
     jsScreenCapture->env_ = env;
@@ -104,8 +103,8 @@ napi_value AVScreenCaptureNapi::Constructor(napi_env env, napi_callback_info inf
     CHECK_AND_RETURN_RET_LOG(jsScreenCapture->screenCaptureCb_ != nullptr, result, "failed to CreateScreenCaptureCb");
     (void)jsScreenCapture->screenCapture_->SetScreenCaptureCallback(jsScreenCapture->screenCaptureCb_);
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(jsScreenCapture),
-                       AVScreenCaptureNapi::Destructor, nullptr, nullptr);
+    status = napi_wrap(
+        env, jsThis, reinterpret_cast<void*>(jsScreenCapture), AVScreenCaptureNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsScreenCapture;
         MEDIA_LOGE("Failed to wrap native instance");
@@ -116,12 +115,12 @@ napi_value AVScreenCaptureNapi::Constructor(napi_env env, napi_callback_info inf
     return jsThis;
 }
 
-void AVScreenCaptureNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void AVScreenCaptureNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     MediaTrace trace("AVScreenCaptureNapi::Destructor");
     (void)finalize;
     if (nativeObject != nullptr) {
-        AVScreenCaptureNapi *napi = reinterpret_cast<AVScreenCaptureNapi *>(nativeObject);
+        AVScreenCaptureNapi* napi = reinterpret_cast<AVScreenCaptureNapi*>(nativeObject);
         if (napi->taskQue_ != nullptr) {
             (void)napi->taskQue_->Stop();
         }
@@ -161,9 +160,10 @@ napi_value AVScreenCaptureNapi::JsCreateAVScreenRecorder(napi_env env, napi_call
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsCreateAVScreenRecorder", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        MEDIA_LOGD("JsCreateAVScreenRecorder napi_create_async_work");
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) { MEDIA_LOGD("JsCreateAVScreenRecorder napi_create_async_work"); },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
 
@@ -171,13 +171,12 @@ napi_value AVScreenCaptureNapi::JsCreateAVScreenRecorder(napi_env env, napi_call
     return result;
 }
 
-RetInfo GetReturnInfo(int32_t errCode, const std::string &operate, const std::string &param,
-    const std::string &add = "")
+RetInfo GetReturnInfo(
+    int32_t errCode, const std::string& operate, const std::string& param, const std::string& add = "")
 {
-    MEDIA_LOGE("failed to %{public}s, param %{public}s, errCode = %{public}d",
-        operate.c_str(), param.c_str(), errCode);
+    MEDIA_LOGE("failed to %{public}s, param %{public}s, errCode = %{public}d", operate.c_str(), param.c_str(), errCode);
     MediaServiceExtErrCodeAPI9 err = MSErrorToExtErrorAPI9(static_cast<MediaServiceErrCode>(errCode));
-    
+
     std::string message;
     if (err == MSERR_EXT_API9_INVALID_PARAMETER) {
         message = MSExtErrorAPI9ToString(err, param, "") + add;
@@ -192,7 +191,7 @@ RetInfo GetReturnInfo(int32_t errCode, const std::string &operate, const std::st
 napi_value AVScreenCaptureNapi::JsReportAVScreenCaptureUserChoice(napi_env env, napi_callback_info info)
 {
     MediaTrace trace("AVScreenCapture::JsReportAVScreenCaptureUserChoice");
-    const std::string &opt = AVScreenCapturegOpt::REPORT_USER_CHOICE;
+    const std::string& opt = AVScreenCapturegOpt::REPORT_USER_CHOICE;
     MEDIA_LOGI("Js %{public}s Start", opt.c_str());
 
     const int32_t maxParam = 2; // config + callbackRef
@@ -217,27 +216,27 @@ napi_value AVScreenCaptureNapi::JsReportAVScreenCaptureUserChoice(napi_env env, 
 
     napi_valuetype valueType = napi_undefined;
     if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_number) {
-        asyncCtx->AVScreenCaptureSignError(MSERR_INCORRECT_PARAMETER_TYPE, "ReportUserChoice", "sessionId",
-            "sessionId is not number");
+        asyncCtx->AVScreenCaptureSignError(
+            MSERR_INCORRECT_PARAMETER_TYPE, "ReportUserChoice", "sessionId", "sessionId is not number");
         return result;
     }
     int32_t sessionId;
     status = napi_get_value_int32(env, args[0], &sessionId);
     if (status != napi_ok) {
-        asyncCtx->AVScreenCaptureSignError(MSERR_INCORRECT_PARAMETER_TYPE, "ReportUserChoice", "sessionId",
-            "UserChoice get sessionId failed");
+        asyncCtx->AVScreenCaptureSignError(
+            MSERR_INCORRECT_PARAMETER_TYPE, "ReportUserChoice", "sessionId", "UserChoice get sessionId failed");
         return result;
     }
 
     valueType = napi_undefined;
     if (napi_typeof(env, args[1], &valueType) != napi_ok || valueType != napi_string) {
-        asyncCtx->AVScreenCaptureSignError(MSERR_INCORRECT_PARAMETER_TYPE, "ReportUserChoice", "choice",
-            "choice is not string");
+        asyncCtx->AVScreenCaptureSignError(
+            MSERR_INCORRECT_PARAMETER_TYPE, "ReportUserChoice", "choice", "choice is not string");
         return result;
     }
     std::string choice = CommonNapi::GetStringArgument(env, args[1]);
-    MEDIA_LOGI("JsReportAVScreenCaptureUserChoice sessionId: %{public}d, choice: %{public}s",
-        sessionId, choice.c_str());
+    MEDIA_LOGI(
+        "JsReportAVScreenCaptureUserChoice sessionId: %{public}d, choice: %{public}s", sessionId, choice.c_str());
 
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
     asyncCtx->controller_ = ScreenCaptureControllerFactory::CreateScreenCaptureController();
@@ -246,7 +245,7 @@ napi_value AVScreenCaptureNapi::JsReportAVScreenCaptureUserChoice(napi_env env, 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, opt.c_str(), NAPI_AUTO_LENGTH, &resource);
     NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, AsyncJsReportAVScreenCaptureUserChoice,
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
 
@@ -256,7 +255,7 @@ napi_value AVScreenCaptureNapi::JsReportAVScreenCaptureUserChoice(napi_env env, 
 
 void AVScreenCaptureNapi::AsyncJsReportAVScreenCaptureUserChoice(napi_env env, void* data)
 {
-    AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext *>(data);
+    AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext*>(data);
     CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
 
     if (asyncCtx->task_) {
@@ -271,7 +270,7 @@ void AVScreenCaptureNapi::AsyncJsReportAVScreenCaptureUserChoice(napi_env env, v
 napi_value AVScreenCaptureNapi::JsInit(napi_env env, napi_callback_info info)
 {
     MediaTrace trace("AVScreenCapture::JsInit");
-    const std::string &opt = AVScreenCapturegOpt::INIT;
+    const std::string& opt = AVScreenCapturegOpt::INIT;
     MEDIA_LOGI("Js %{public}s Start", opt.c_str());
 
     const int32_t maxParam = 2; // config + callbackRef
@@ -297,18 +296,21 @@ napi_value AVScreenCaptureNapi::JsInit(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, opt.c_str(), NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
 
-        if (asyncCtx->task_) {
-            auto result = asyncCtx->task_->GetResult();
-            if (result.Value().first != MSERR_EXT_API9_OK) {
-                asyncCtx->SignError(result.Value().first, result.Value().second);
-            }
-        }
-        MEDIA_LOGI("The js thread of init finishes execution and returns");
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+                           if (asyncCtx->task_) {
+                               auto result = asyncCtx->task_->GetResult();
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   asyncCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                           MEDIA_LOGI("The js thread of init finishes execution and returns");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
 
@@ -319,17 +321,17 @@ napi_value AVScreenCaptureNapi::JsInit(napi_env env, napi_callback_info info)
 napi_value AVScreenCaptureNapi::JsStartRecording(napi_env env, napi_callback_info info)
 {
     MediaTrace trace("AVScreenCapture::JsStartRecording");
-    return ExecuteByPromise(env, info,  AVScreenCapturegOpt::START_RECORDING);
+    return ExecuteByPromise(env, info, AVScreenCapturegOpt::START_RECORDING);
 }
 
 napi_value AVScreenCaptureNapi::JsStopRecording(napi_env env, napi_callback_info info)
 {
     MediaTrace trace("AVScreenCapture::JsStopRecording");
-    return ExecuteByPromise(env, info,  AVScreenCapturegOpt::STOP_RECORDING);
+    return ExecuteByPromise(env, info, AVScreenCapturegOpt::STOP_RECORDING);
 }
 
-napi_status AVScreenCaptureNapi::GetWindowIDsVectorParams(std::vector<uint64_t> &windowIDsVec, napi_env env,
-    napi_value* args)
+napi_status AVScreenCaptureNapi::GetWindowIDsVectorParams(
+    std::vector<uint64_t>& windowIDsVec, napi_env env, napi_value* args)
 {
     uint32_t array_length;
     napi_status status = napi_get_array_length(env, args[0], &array_length);
@@ -353,7 +355,7 @@ napi_status AVScreenCaptureNapi::GetWindowIDsVectorParams(std::vector<uint64_t> 
 napi_value AVScreenCaptureNapi::JsSkipPrivacyMode(napi_env env, napi_callback_info info)
 {
     MediaTrace trace("AVScreenCapture::JsSkipPrivacyMode");
-    const std::string &opt = AVScreenCapturegOpt::SKIP_PRIVACY_MODE;
+    const std::string& opt = AVScreenCapturegOpt::SKIP_PRIVACY_MODE;
     MEDIA_LOGI("Js %{public}s Start", opt.c_str());
     size_t argCount = 1; // arg[0] vector
     napi_value args[1] = { nullptr };
@@ -367,24 +369,30 @@ napi_value AVScreenCaptureNapi::JsSkipPrivacyMode(napi_env env, napi_callback_in
     std::vector<uint64_t> windowIDsVec;
     napi_get_cb_info(env, info, &argCount, args, nullptr, nullptr);
     napi_status status = GetWindowIDsVectorParams(windowIDsVec, env, args);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, (asyncCtx->AVScreenCaptureSignError(MSERR_EXT_API9_INVALID_PARAMETER,
-        "SkipPrivacyMode", "SkipPrivacyMode get value failed"), result), "failed to GetWindowIDsVectorParams");
+    CHECK_AND_RETURN_RET_LOG(status == napi_ok,
+        (asyncCtx->AVScreenCaptureSignError(
+             MSERR_EXT_API9_INVALID_PARAMETER, "SkipPrivacyMode", "SkipPrivacyMode get value failed"),
+            result),
+        "failed to GetWindowIDsVectorParams");
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
     asyncCtx->task_ = AVScreenCaptureNapi::GetSkipPrivacyModeTask(asyncCtx, windowIDsVec);
     (void)asyncCtx->napi->taskQue_->EnqueueTask(asyncCtx->task_);
     napi_value resource = nullptr;
     napi_create_string_utf8(env, opt.c_str(), NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-        if (asyncCtx->task_) {
-            auto result = asyncCtx->task_->GetResult();
-            if (result.Value().first != MSERR_EXT_API9_OK) {
-                asyncCtx->SignError(result.Value().first, result.Value().second);
-            }
-        }
-        MEDIA_LOGI("The js thread of init finishes execution and returns");
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                           if (asyncCtx->task_) {
+                               auto result = asyncCtx->task_->GetResult();
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   asyncCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                           MEDIA_LOGI("The js thread of init finishes execution and returns");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
     MEDIA_LOGI("Js %{public}s End", opt.c_str());
@@ -394,7 +402,7 @@ napi_value AVScreenCaptureNapi::JsSkipPrivacyMode(napi_env env, napi_callback_in
 napi_value AVScreenCaptureNapi::JsSetMicrophoneEnabled(napi_env env, napi_callback_info info)
 {
     MediaTrace trace("AVScreenCapture::JsSetMicrophoneEnabled");
-    const std::string &opt = AVScreenCapturegOpt::SET_MIC_ENABLE;
+    const std::string& opt = AVScreenCapturegOpt::SET_MIC_ENABLE;
     MEDIA_LOGI("Js %{public}s Start", opt.c_str());
 
     const int32_t maxParam = 1; // config + callbackRef
@@ -412,15 +420,15 @@ napi_value AVScreenCaptureNapi::JsSetMicrophoneEnabled(napi_env env, napi_callba
 
     napi_valuetype valueType = napi_undefined;
     if (argCount < 1 || napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_boolean) {
-        asyncCtx->AVScreenCaptureSignError(MSERR_EXT_API9_INVALID_PARAMETER, "SetMivcrophoneEnable",
-            "setMicrophone input is not boolean");
+        asyncCtx->AVScreenCaptureSignError(
+            MSERR_EXT_API9_INVALID_PARAMETER, "SetMivcrophoneEnable", "setMicrophone input is not boolean");
         return result;
     }
     bool enable;
     napi_status status = napi_get_value_bool(env, args[0], &enable);
     if (status != napi_ok) {
-        asyncCtx->AVScreenCaptureSignError(MSERR_EXT_API9_INVALID_PARAMETER, "SetMivcrophoneEnable",
-            "setMicrophone get value failed");
+        asyncCtx->AVScreenCaptureSignError(
+            MSERR_EXT_API9_INVALID_PARAMETER, "SetMivcrophoneEnable", "setMicrophone get value failed");
         return result;
     }
 
@@ -430,18 +438,21 @@ napi_value AVScreenCaptureNapi::JsSetMicrophoneEnabled(napi_env env, napi_callba
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, opt.c_str(), NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
 
-        if (asyncCtx->task_) {
-            auto result = asyncCtx->task_->GetResult();
-            if (result.Value().first != MSERR_EXT_API9_OK) {
-                asyncCtx->SignError(result.Value().first, result.Value().second);
-            }
-        }
-        MEDIA_LOGI("The js thread of init finishes execution and returns");
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+                           if (asyncCtx->task_) {
+                               auto result = asyncCtx->task_->GetResult();
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   asyncCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                           MEDIA_LOGI("The js thread of init finishes execution and returns");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
 
@@ -452,7 +463,7 @@ napi_value AVScreenCaptureNapi::JsSetMicrophoneEnabled(napi_env env, napi_callba
 napi_value AVScreenCaptureNapi::JsRelease(napi_env env, napi_callback_info info)
 {
     MediaTrace trace("AVScreenCapture::JsRelease");
-    return ExecuteByPromise(env, info,  AVScreenCapturegOpt::RELEASE);
+    return ExecuteByPromise(env, info, AVScreenCapturegOpt::RELEASE);
 }
 
 napi_value AVScreenCaptureNapi::JsSetEventCallback(napi_env env, napi_callback_info info)
@@ -464,7 +475,7 @@ napi_value AVScreenCaptureNapi::JsSetEventCallback(napi_env env, napi_callback_i
 
     size_t argCount = 2;
     napi_value args[2] = { nullptr, nullptr };
-    AVScreenCaptureNapi *avScreenCaptureNapi = AVScreenCaptureNapi::GetJsInstanceAndArgs(env, info, argCount, args);
+    AVScreenCaptureNapi* avScreenCaptureNapi = AVScreenCaptureNapi::GetJsInstanceAndArgs(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(avScreenCaptureNapi != nullptr, result, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
@@ -476,8 +487,7 @@ napi_value AVScreenCaptureNapi::JsSetEventCallback(napi_env env, napi_callback_i
     }
 
     std::string callbackName = CommonNapi::GetStringArgument(env, args[0]);
-    if (callbackName != AVScreenCaptureEvent::EVENT_ERROR &&
-        callbackName != AVScreenCaptureEvent::EVENT_STATE_CHANGE) {
+    if (callbackName != AVScreenCaptureEvent::EVENT_ERROR && callbackName != AVScreenCaptureEvent::EVENT_STATE_CHANGE) {
         avScreenCaptureNapi->ErrorCallback(MSERR_INVALID_VAL, "SetEventCallback");
         return result;
     }
@@ -502,7 +512,7 @@ napi_value AVScreenCaptureNapi::JsCancelEventCallback(napi_env env, napi_callbac
 
     size_t argCount = 1;
     napi_value args[1] = { nullptr };
-    AVScreenCaptureNapi *avScreenCaptureNapi = AVScreenCaptureNapi::GetJsInstanceAndArgs(env, info, argCount, args);
+    AVScreenCaptureNapi* avScreenCaptureNapi = AVScreenCaptureNapi::GetJsInstanceAndArgs(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(avScreenCaptureNapi != nullptr, result, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
@@ -512,8 +522,7 @@ napi_value AVScreenCaptureNapi::JsCancelEventCallback(napi_env env, napi_callbac
     }
 
     std::string callbackName = CommonNapi::GetStringArgument(env, args[0]);
-    if (callbackName != AVScreenCaptureEvent::EVENT_ERROR &&
-        callbackName != AVScreenCaptureEvent::EVENT_STATE_CHANGE) {
+    if (callbackName != AVScreenCaptureEvent::EVENT_ERROR && callbackName != AVScreenCaptureEvent::EVENT_STATE_CHANGE) {
         avScreenCaptureNapi->ErrorCallback(MSERR_INVALID_VAL, "CancelEventCallback");
         return result;
     }
@@ -525,14 +534,14 @@ napi_value AVScreenCaptureNapi::JsCancelEventCallback(napi_env env, napi_callbac
 }
 
 std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetInitTask(
-    const std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx)
+    const std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx)
 {
     return std::make_shared<TaskHandler<RetInfo>>([napi = asyncCtx->napi, config = asyncCtx->config_]() {
-        const std::string &option = AVScreenCapturegOpt::INIT;
+        const std::string& option = AVScreenCapturegOpt::INIT;
         MEDIA_LOGI("%{public}s Start", option.c_str());
 
-        CHECK_AND_RETURN_RET(napi != nullptr && napi->screenCapture_ != nullptr,
-            GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
+        CHECK_AND_RETURN_RET(
+            napi != nullptr && napi->screenCapture_ != nullptr, GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
 
         int32_t ret = napi->screenCapture_->Init(config);
         CHECK_AND_RETURN_RET(ret == MSERR_OK, ((void)napi->screenCapture_->Release(), GetReturnInfo(ret, "Init", "")));
@@ -543,14 +552,14 @@ std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetInitTask(
 }
 
 std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetSkipPrivacyModeTask(
-    const std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, const std::vector<uint64_t> windowIDsVec)
+    const std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, const std::vector<uint64_t> windowIDsVec)
 {
     return std::make_shared<TaskHandler<RetInfo>>([napi = asyncCtx->napi, windowIDsVec]() {
-        const std::string &option = AVScreenCapturegOpt::SKIP_PRIVACY_MODE;
+        const std::string& option = AVScreenCapturegOpt::SKIP_PRIVACY_MODE;
         MEDIA_LOGI("%{public}s Start", option.c_str());
-        CHECK_AND_RETURN_RET(napi != nullptr && napi->screenCapture_ != nullptr,
-            GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
-        int32_t ret = napi->screenCapture_->SkipPrivacyMode(const_cast<std::vector<uint64_t> &>(windowIDsVec));
+        CHECK_AND_RETURN_RET(
+            napi != nullptr && napi->screenCapture_ != nullptr, GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
+        int32_t ret = napi->screenCapture_->SkipPrivacyMode(const_cast<std::vector<uint64_t>&>(windowIDsVec));
         CHECK_AND_RETURN_RET(ret == MSERR_OK, GetReturnInfo(MSERR_UNKNOWN, option, ""));
         MEDIA_LOGI("%{public}s End", option.c_str());
         return RetInfo(MSERR_EXT_API9_OK, "");
@@ -558,14 +567,14 @@ std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetSkipPrivacyModeTas
 }
 
 std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetSetMicrophoneEnableTask(
-    const std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx, const bool enable)
+    const std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, const bool enable)
 {
     return std::make_shared<TaskHandler<RetInfo>>([napi = asyncCtx->napi, enable]() {
-        const std::string &option = AVScreenCapturegOpt::SET_MIC_ENABLE;
+        const std::string& option = AVScreenCapturegOpt::SET_MIC_ENABLE;
         MEDIA_LOGI("%{public}s Start", option.c_str());
 
-        CHECK_AND_RETURN_RET(napi != nullptr && napi->screenCapture_ != nullptr,
-            GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
+        CHECK_AND_RETURN_RET(
+            napi != nullptr && napi->screenCapture_ != nullptr, GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
 
         int32_t ret = napi->screenCapture_->SetMicrophoneEnabled(enable);
         CHECK_AND_RETURN_RET(ret == MSERR_OK, GetReturnInfo(MSERR_UNKNOWN, option, ""));
@@ -575,18 +584,17 @@ std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetSetMicrophoneEnabl
     });
 }
 
-AVScreenCaptureNapi *AVScreenCaptureNapi::GetJsInstanceAndArgs(
-    napi_env env, napi_callback_info info, size_t &argCount, napi_value *args)
+AVScreenCaptureNapi* AVScreenCaptureNapi::GetJsInstanceAndArgs(
+    napi_env env, napi_callback_info info, size_t& argCount, napi_value* args)
 {
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
     MEDIA_LOGI("argCount:%{public}zu", argCount);
 
-    AVScreenCaptureNapi *screenCaptureNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&screenCaptureNapi));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && screenCaptureNapi != nullptr, nullptr,
-        "failed to retrieve instance");
+    AVScreenCaptureNapi* screenCaptureNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&screenCaptureNapi));
+    CHECK_AND_RETURN_RET_LOG(status == napi_ok && screenCaptureNapi != nullptr, nullptr, "failed to retrieve instance");
 
     return screenCaptureNapi;
 }
@@ -614,8 +622,8 @@ RetInfo AVScreenCaptureNapi::Release()
     return RetInfo(MSERR_EXT_API9_OK, "");
 }
 
-int32_t AVScreenCaptureNapi::GetConfig(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx,
-    napi_env env, napi_value args)
+int32_t AVScreenCaptureNapi::GetConfig(
+    std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args)
 {
     napi_valuetype valueType = napi_undefined;
     if (args == nullptr || napi_typeof(env, args, &valueType) != napi_ok || valueType != napi_object) {
@@ -627,36 +635,36 @@ int32_t AVScreenCaptureNapi::GetConfig(std::unique_ptr<AVScreenCaptureAsyncConte
     asyncCtx->config_.captureMode = CaptureMode::CAPTURE_HOME_SCREEN;
     asyncCtx->config_.dataType = DataType::CAPTURE_FILE;
 
-    int32_t ret =  GetAudioInfo(asyncCtx, env, args);
+    int32_t ret = GetAudioInfo(asyncCtx, env, args);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "failed to GetAudioInfo");
-    ret =  GetVideoInfo(asyncCtx, env, args);
+    ret = GetVideoInfo(asyncCtx, env, args);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "failed to GetVideoInfo");
-    ret =  GetRecorderInfo(asyncCtx, env, args);
+    ret = GetRecorderInfo(asyncCtx, env, args);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "failed to GetRecorderInfo");
     return MSERR_OK;
 }
 
-int32_t AVScreenCaptureNapi::GetAudioInfo(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx,
-    napi_env env, napi_value args)
+int32_t AVScreenCaptureNapi::GetAudioInfo(
+    std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args)
 {
     int32_t audioSampleRate = AVSCREENCAPTURE_DEFAULT_AUDIO_SAMPLE_RATE;
     int32_t audioChannels = AVSCREENCAPTURE_DEFAULT_AUDIO_CHANNELS;
     int32_t audioBitrate = AVSCREENCAPTURE_DEFAULT_AUDIO_BIT_RATE;
 
-    AudioCaptureInfo &micConfig = asyncCtx->config_.audioInfo.micCapInfo;
-    AudioCaptureInfo &innerConfig = asyncCtx->config_.audioInfo.innerCapInfo;
-    AudioEncInfo &encoderConfig = asyncCtx->config_.audioInfo.audioEncInfo;
+    AudioCaptureInfo& micConfig = asyncCtx->config_.audioInfo.micCapInfo;
+    AudioCaptureInfo& innerConfig = asyncCtx->config_.audioInfo.innerCapInfo;
+    AudioEncInfo& encoderConfig = asyncCtx->config_.audioInfo.audioEncInfo;
 
     int32_t ret = AVScreenCaptureNapi::GetPropertyInt32(env, args, "audioSampleRate", audioSampleRate);
-    CHECK_AND_RETURN_RET(ret == MSERR_OK,
-        (asyncCtx->AVScreenCaptureSignError(ret, "getAudioSampleRate", "audioSampleRate"), ret));
+    CHECK_AND_RETURN_RET(
+        ret == MSERR_OK, (asyncCtx->AVScreenCaptureSignError(ret, "getAudioSampleRate", "audioSampleRate"), ret));
     micConfig.audioSampleRate = audioSampleRate;
     innerConfig.audioSampleRate = audioSampleRate;
     MEDIA_LOGI("input audioSampleRate %{public}d", micConfig.audioSampleRate);
 
     ret = AVScreenCaptureNapi::GetPropertyInt32(env, args, "audioChannelCount", audioChannels);
-    CHECK_AND_RETURN_RET(ret == MSERR_OK,
-        (asyncCtx->AVScreenCaptureSignError(ret, "getAudioChannelCount", "audioChannelCount"), ret));
+    CHECK_AND_RETURN_RET(
+        ret == MSERR_OK, (asyncCtx->AVScreenCaptureSignError(ret, "getAudioChannelCount", "audioChannelCount"), ret));
     micConfig.audioChannels = audioChannels;
     innerConfig.audioChannels = audioChannels;
     MEDIA_LOGI("input audioChannelCount %{public}d", micConfig.audioChannels);
@@ -664,28 +672,28 @@ int32_t AVScreenCaptureNapi::GetAudioInfo(std::unique_ptr<AVScreenCaptureAsyncCo
     innerConfig.audioSource = AudioCaptureSourceType::ALL_PLAYBACK;
 
     ret = AVScreenCaptureNapi::GetPropertyInt32(env, args, "audioBitrate", audioBitrate);
-    CHECK_AND_RETURN_RET(ret == MSERR_OK,
-        (asyncCtx->AVScreenCaptureSignError(ret, "getAudioBitrate", "audioBitrate"), ret));
+    CHECK_AND_RETURN_RET(
+        ret == MSERR_OK, (asyncCtx->AVScreenCaptureSignError(ret, "getAudioBitrate", "audioBitrate"), ret));
     encoderConfig.audioBitrate = audioBitrate;
     encoderConfig.audioCodecformat = AudioCodecFormat::AAC_LC;
     MEDIA_LOGI("input audioBitrate %{public}d", encoderConfig.audioBitrate);
     return MSERR_OK;
 }
 
-int32_t AVScreenCaptureNapi::GetVideoInfo(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx,
-    napi_env env, napi_value args)
+int32_t AVScreenCaptureNapi::GetVideoInfo(
+    std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args)
 {
     int32_t videoBitrate = AVSCREENCAPTURE_DEFAULT_VIDEO_BIT_RATE;
     int32_t preset = AVScreenCaptureRecorderPreset::SCREEN_RECORD_PRESET_H264_AAC_MP4;
     int32_t frameWidth = AVSCREENCAPTURE_DEFAULT_FRAME_WIDTH;
     int32_t frameHeight = AVSCREENCAPTURE_DEFAULT_FRAME_HEIGHT;
 
-    VideoEncInfo &encoderConfig = asyncCtx->config_.videoInfo.videoEncInfo;
-    VideoCaptureInfo &videoConfig = asyncCtx->config_.videoInfo.videoCapInfo;
+    VideoEncInfo& encoderConfig = asyncCtx->config_.videoInfo.videoEncInfo;
+    VideoCaptureInfo& videoConfig = asyncCtx->config_.videoInfo.videoCapInfo;
 
     int32_t ret = AVScreenCaptureNapi::GetPropertyInt32(env, args, "videoBitrate", videoBitrate);
-    CHECK_AND_RETURN_RET(ret == MSERR_OK,
-        (asyncCtx->AVScreenCaptureSignError(ret, "getVideoBitrate", "videoBitrate"), ret));
+    CHECK_AND_RETURN_RET(
+        ret == MSERR_OK, (asyncCtx->AVScreenCaptureSignError(ret, "getVideoBitrate", "videoBitrate"), ret));
     encoderConfig.videoBitrate = videoBitrate;
     encoderConfig.videoFrameRate = AVSCREENCAPTURE_DEFAULT_VIDEO_FRAME_RATE;
     MEDIA_LOGI("input videoBitrate %{public}d", encoderConfig.videoBitrate);
@@ -698,23 +706,23 @@ int32_t AVScreenCaptureNapi::GetVideoInfo(std::unique_ptr<AVScreenCaptureAsyncCo
     MEDIA_LOGI("input videoCodec %{public}d", encoderConfig.videoCodec);
 
     ret = AVScreenCaptureNapi::GetPropertyInt32(env, args, "frameWidth", frameWidth);
-    CHECK_AND_RETURN_RET(ret == MSERR_OK,
-        (asyncCtx->AVScreenCaptureSignError(ret, "getFrameWidth", "frameWidth"), ret));
+    CHECK_AND_RETURN_RET(
+        ret == MSERR_OK, (asyncCtx->AVScreenCaptureSignError(ret, "getFrameWidth", "frameWidth"), ret));
     videoConfig.videoFrameWidth = frameWidth;
     ret = AVScreenCaptureNapi::GetPropertyInt32(env, args, "frameHeight", frameHeight);
-    CHECK_AND_RETURN_RET(ret == MSERR_OK,
-        (asyncCtx->AVScreenCaptureSignError(ret, "getFrameHeight", "frameHeight"), ret));
+    CHECK_AND_RETURN_RET(
+        ret == MSERR_OK, (asyncCtx->AVScreenCaptureSignError(ret, "getFrameHeight", "frameHeight"), ret));
     videoConfig.videoFrameHeight = frameHeight;
-    MEDIA_LOGI("input frameWidth %{public}d, frameHeight %{public}d",
-        videoConfig.videoFrameWidth, videoConfig.videoFrameHeight);
+    MEDIA_LOGI("input frameWidth %{public}d, frameHeight %{public}d", videoConfig.videoFrameWidth,
+        videoConfig.videoFrameHeight);
     videoConfig.videoSource = VideoSourceType::VIDEO_SOURCE_SURFACE_RGBA;
     return MSERR_OK;
 }
 
-int32_t AVScreenCaptureNapi::GetRecorderInfo(std::unique_ptr<AVScreenCaptureAsyncContext> &asyncCtx,
-    napi_env env, napi_value args)
+int32_t AVScreenCaptureNapi::GetRecorderInfo(
+    std::unique_ptr<AVScreenCaptureAsyncContext>& asyncCtx, napi_env env, napi_value args)
 {
-    RecorderInfo &recorderConfig = asyncCtx->config_.recorderInfo;
+    RecorderInfo& recorderConfig = asyncCtx->config_.recorderInfo;
     recorderConfig.fileFormat = AVSCREENCAPTURE_DEFAULT_FILE_FORMAT;
     int32_t fd = -1;
     (void)CommonNapi::GetPropertyInt32(env, args, "fd", fd);
@@ -725,7 +733,7 @@ int32_t AVScreenCaptureNapi::GetRecorderInfo(std::unique_ptr<AVScreenCaptureAsyn
     return MSERR_OK;
 }
 
-int32_t AVScreenCaptureNapi::CheckVideoCodecFormat(const int32_t &preset)
+int32_t AVScreenCaptureNapi::CheckVideoCodecFormat(const int32_t& preset)
 {
     if (static_cast<int32_t>(AVScreenCaptureRecorderPreset::SCREEN_RECORD_PRESET_H264_AAC_MP4) <= preset &&
         static_cast<int32_t>(AVScreenCaptureRecorderPreset::SCREEN_RECORD_PRESET_H265_AAC_MP4) >= preset) {
@@ -734,7 +742,7 @@ int32_t AVScreenCaptureNapi::CheckVideoCodecFormat(const int32_t &preset)
     return MSERR_INVALID_VAL;
 }
 
-VideoCodecFormat AVScreenCaptureNapi::GetVideoCodecFormat(const int32_t &preset)
+VideoCodecFormat AVScreenCaptureNapi::GetVideoCodecFormat(const int32_t& preset)
 {
     const std::map<AVScreenCaptureRecorderPreset, VideoCodecFormat> presetToCodecFormat = {
         { AVScreenCaptureRecorderPreset::SCREEN_RECORD_PRESET_H264_AAC_MP4, VideoCodecFormat::H264 },
@@ -748,7 +756,7 @@ VideoCodecFormat AVScreenCaptureNapi::GetVideoCodecFormat(const int32_t &preset)
     return codecFormat;
 }
 
-void AVScreenCaptureNapi::ErrorCallback(int32_t errCode, const std::string &operate, const std::string &add)
+void AVScreenCaptureNapi::ErrorCallback(int32_t errCode, const std::string& operate, const std::string& add)
 {
     MEDIA_LOGE("failed to %{public}s, errCode = %{public}d", operate.c_str(), errCode);
     CHECK_AND_RETURN_LOG(screenCaptureCb_ != nullptr, "screenCaptureCb_ is nullptr!");
@@ -759,7 +767,7 @@ void AVScreenCaptureNapi::ErrorCallback(int32_t errCode, const std::string &oper
     napiCb->SendErrorCallback(errCode, msg);
 }
 
-void AVScreenCaptureNapi::StateCallback(const AVScreenCaptureStateCode &stateCode)
+void AVScreenCaptureNapi::StateCallback(const AVScreenCaptureStateCode& stateCode)
 {
     MEDIA_LOGI("Change state to %{public}d", stateCode);
     CHECK_AND_RETURN_LOG(screenCaptureCb_ != nullptr, "screenCaptureCb_ is nullptr!");
@@ -767,7 +775,7 @@ void AVScreenCaptureNapi::StateCallback(const AVScreenCaptureStateCode &stateCod
     napiCb->SendStateCallback(stateCode);
 }
 
-void AVScreenCaptureNapi::SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void AVScreenCaptureNapi::SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     eventCbMap_[callbackName] = ref;
     CHECK_AND_RETURN_LOG(screenCaptureCb_ != nullptr, "screenCaptureCb_ is nullptr!");
@@ -775,7 +783,7 @@ void AVScreenCaptureNapi::SetCallbackReference(const std::string &callbackName, 
     napiCb->SaveCallbackReference(callbackName, ref);
 }
 
-void AVScreenCaptureNapi::CancelCallbackReference(const std::string &callbackName)
+void AVScreenCaptureNapi::CancelCallbackReference(const std::string& callbackName)
 {
     CHECK_AND_RETURN_LOG(screenCaptureCb_ != nullptr, "screenCaptureCb_ is nullptr!");
     auto napiCb = std::static_pointer_cast<AVScreenCaptureCallback>(screenCaptureCb_);
@@ -791,12 +799,12 @@ void AVScreenCaptureNapi::CancelCallback()
 }
 
 std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetPromiseTask(
-    AVScreenCaptureNapi *avnapi, const std::string &opt)
+    AVScreenCaptureNapi* avnapi, const std::string& opt)
 {
     return std::make_shared<TaskHandler<RetInfo>>([napi = avnapi, option = opt]() {
         MEDIA_LOGI("%{public}s Start", option.c_str());
-        CHECK_AND_RETURN_RET(napi != nullptr && napi->screenCapture_ != nullptr,
-            GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
+        CHECK_AND_RETURN_RET(
+            napi != nullptr && napi->screenCapture_ != nullptr, GetReturnInfo(MSERR_INVALID_OPERATION, option, ""));
 
         RetInfo ret(MSERR_EXT_API9_OPERATE_NOT_PERMIT, "");
         auto itFunc = taskQFuncs_.find(option);
@@ -804,18 +812,18 @@ std::shared_ptr<TaskHandler<RetInfo>> AVScreenCaptureNapi::GetPromiseTask(
         auto memberFunc = itFunc->second;
         CHECK_AND_RETURN_RET_LOG(memberFunc != nullptr, ret, "memberFunc is nullptr!");
         ret = (napi->*memberFunc)();
-        
+
         MEDIA_LOGI("%{public}s End", option.c_str());
         return ret;
     });
 }
 
-napi_value AVScreenCaptureNapi::ExecuteByPromise(napi_env env, napi_callback_info info, const std::string &opt)
+napi_value AVScreenCaptureNapi::ExecuteByPromise(napi_env env, napi_callback_info info, const std::string& opt)
 {
     MEDIA_LOGI("Js %{public}s Start", opt.c_str());
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
-    size_t argCount = 1; // Only callbackRef parameter
+    size_t argCount = 1;              // Only callbackRef parameter
     napi_value args[1] = { nullptr }; // Only callbackRef parameter
 
     auto asyncCtx = std::make_unique<AVScreenCaptureAsyncContext>(env);
@@ -833,22 +841,26 @@ napi_value AVScreenCaptureNapi::ExecuteByPromise(napi_env env, napi_callback_inf
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, opt.c_str(), NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           AVScreenCaptureAsyncContext* asyncCtx = reinterpret_cast<AVScreenCaptureAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
 
-        if (asyncCtx->task_) {
-            auto result = asyncCtx->task_->GetResult();
-            if (result.Value().first != MSERR_EXT_API9_OK) {
-                asyncCtx->SignError(result.Value().first, result.Value().second);
-            }
+                           if (asyncCtx->task_) {
+                               auto result = asyncCtx->task_->GetResult();
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   asyncCtx->SignError(result.Value().first, result.Value().second);
+                               }
 
-            if (result.Value().first == MSERR_EXT_API9_OK) {
-                asyncCtx->JsResult = std::make_unique<MediaJsResultString>(result.Value().second);
-            }
-        }
-        MEDIA_LOGI("The js thread of %{public}s finishes execution and returns", asyncCtx->opt_.c_str());
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+                               if (result.Value().first == MSERR_EXT_API9_OK) {
+                                   asyncCtx->JsResult = std::make_unique<MediaJsResultString>(result.Value().second);
+                               }
+                           }
+                           MEDIA_LOGI(
+                               "The js thread of %{public}s finishes execution and returns", asyncCtx->opt_.c_str());
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work_with_qos(env, asyncCtx->work, napi_qos_user_initiated));
     asyncCtx.release();
 
@@ -856,8 +868,8 @@ napi_value AVScreenCaptureNapi::ExecuteByPromise(napi_env env, napi_callback_inf
     return result;
 }
 
-int32_t AVScreenCaptureNapi::GetPropertyInt32(napi_env env, napi_value configObj, const std::string &type,
-    int32_t &result)
+int32_t AVScreenCaptureNapi::GetPropertyInt32(
+    napi_env env, napi_value configObj, const std::string& type, int32_t& result)
 {
     napi_value item = nullptr;
     bool exist = false;
@@ -887,8 +899,8 @@ int32_t AVScreenCaptureNapi::GetPropertyInt32(napi_env env, napi_value configObj
     return MSERR_OK;
 }
 
-void AVScreenCaptureAsyncContext::AVScreenCaptureSignError(int32_t errCode, const std::string &operate,
-    const std::string &param, const std::string &add)
+void AVScreenCaptureAsyncContext::AVScreenCaptureSignError(
+    int32_t errCode, const std::string& operate, const std::string& param, const std::string& add)
 {
     RetInfo retInfo = GetReturnInfo(errCode, operate, param, add);
     SignError(retInfo.first, retInfo.second);

@@ -22,11 +22,8 @@ constexpr int32_t ABS_MAX_X = 6400;
 constexpr int32_t ABS_MAX_Y = 4000;
 constexpr int32_t ABS_PRESSURE_MAX = 8191;
 
-AbsInfo absInfos[] = {
-    { ABS_X, 0, ABS_MAX_X, 0, 0 },
-    { ABS_Y, 0, ABS_MAX_Y, 0, 0 },
-    { ABS_PRESSURE, 0, ABS_PRESSURE_MAX, 0, 0 }
-};
+AbsInfo absInfos[] = { { ABS_X, 0, ABS_MAX_X, 0, 0 }, { ABS_Y, 0, ABS_MAX_Y, 0, 0 },
+    { ABS_PRESSURE, 0, ABS_PRESSURE_MAX, 0, 0 } };
 } // namespace
 
 VirtualSingleFinger::VirtualSingleFinger() : VirtualDevice("Virtual SingleFinger", BUS_USB, 0x56a, 0x392)
@@ -37,7 +34,7 @@ VirtualSingleFinger::VirtualSingleFinger() : VirtualDevice("Virtual SingleFinger
     properties_ = { INPUT_PROP_POINTER };
     switches_ = { SW_MUTE_DEVICE };
 
-    for (const auto &item : absInfos) {
+    for (const auto& item : absInfos) {
         SetAbsValue(item);
     }
 }

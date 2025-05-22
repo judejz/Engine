@@ -229,7 +229,7 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0113, TestSize.Level1)
     // focusScopeId_ is empty
     focusHub->focusPriority_ = FocusPriority::PRIOR;
     focusHub->SetFocusScopePriority("", 2000);
-    ASSERT_EQ(focusHub->focusPriority_,  FocusPriority::AUTO);
+    ASSERT_EQ(focusHub->focusPriority_, FocusPriority::AUTO);
 }
 
 /**
@@ -335,10 +335,9 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNg0119, TestSize.Level1)
     auto eventHub = AceType::MakeRefPtr<EventHub>();
     auto focusHub = AceType::MakeRefPtr<FocusHub>(eventHub);
     ASSERT_NE(focusHub, nullptr);
-    
+
     ASSERT_FALSE(focusHub->IsFocusAbleChildOf(nullptr));
 }
-
 
 /**
  * @tc.name: FocusHubTestNg0120
@@ -1530,4 +1529,4 @@ HWTEST_F(FocusHubTestNg, FocusHubTestNgtest022, TestSize.Level1)
     EXPECT_TRUE(parentFocusHub->AcceptFocusOfPriorityChild());
     parentFocusHub->SetLastWeakFocusToPreviousInFocusView();
 }
-} // namespace OHOS::Ace::NG123456
+} // namespace OHOS::Ace::NG

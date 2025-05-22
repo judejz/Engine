@@ -28,15 +28,15 @@ using namespace OHOS::DistributedRdb::RelationalStore;
 
 class DataMgrService : public IRemoteProxy<CloudData::IKvStoreDataService> {
 public:
-    explicit DataMgrService(const sptr<IRemoteObject> &impl);
+    explicit DataMgrService(const sptr<IRemoteObject>& impl);
     ~DataMgrService() = default;
-    sptr<IRemoteObject> GetFeatureInterface(const std::string &name) override;
+    sptr<IRemoteObject> GetFeatureInterface(const std::string& name) override;
 };
 
 class CloudDeath : public IRemoteObject::DeathRecipient {
 public:
-    explicit CloudDeath(std::function<void()> action) : action_(std::move(action)){};
-    void OnRemoteDied(const wptr<IRemoteObject> &object) override
+    explicit CloudDeath(std::function<void()> action) : action_(std::move(action)) {};
+    void OnRemoteDied(const wptr<IRemoteObject>& object) override
     {
         if (action_) {
             action_();
@@ -47,7 +47,7 @@ private:
     std::function<void()> action_;
 };
 
-CloudManager &CloudManager::GetInstance()
+CloudManager& CloudManager::GetInstance()
 {
     static CloudManager instance;
     return instance;
@@ -93,18 +93,16 @@ std::pair<int32_t, std::shared_ptr<CloudService>> CloudManager::GetCloudService(
         return std::make_pair(CloudService::Status::FEATURE_UNAVAILABLE, nullptr);
     }
 
-    cloudService_ = std::shared_ptr<CloudService>(proxy.GetRefPtr(), [holder = proxy](const auto *) {});
+    cloudService_ = std::shared_ptr<CloudService>(proxy.GetRefPtr(), [holder = proxy](const auto*) {});
     if (cloudService_ == nullptr) {
         return std::make_pair(CloudService::Status::FEATURE_UNAVAILABLE, nullptr);
     }
     return std::make_pair(CloudService::Status::SUCCESS, cloudService_);
 }
 
-DataMgrService::DataMgrService(const sptr<IRemoteObject> &impl) : IRemoteProxy<CloudData::IKvStoreDataService>(impl)
-{
-}
+DataMgrService::DataMgrService(const sptr<IRemoteObject>& impl) : IRemoteProxy<CloudData::IKvStoreDataService>(impl) {}
 
-sptr<IRemoteObject> DataMgrService::GetFeatureInterface(const std::string &name)
+sptr<IRemoteObject> DataMgrService::GetFeatureInterface(const std::string& name)
 {
     LOG_INFO("%s", name.c_str());
     MessageParcel data;
@@ -119,9 +117,9 @@ sptr<IRemoteObject> DataMgrService::GetFeatureInterface(const std::string &name)
     }
 
     MessageParcel reply;
-    MessageOption mo{ MessageOption::TF_SYNC };
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(CloudKvStoreInterfaceCode::GET_FEATURE_INTERFACE), data, reply, mo);
+    MessageOption mo { MessageOption::TF_SYNC };
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(CloudKvStoreInterfaceCode::GET_FEATURE_INTERFACE), data, reply, mo);
     if (error != 0) {
         LOG_ERROR("SendRequest returned %{public}d", error);
         return nullptr;

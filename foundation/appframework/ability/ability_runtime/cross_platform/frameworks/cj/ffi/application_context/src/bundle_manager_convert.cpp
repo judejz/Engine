@@ -38,13 +38,13 @@ const std::string PATH_PREFIX = "/data/app/el1/bundle/public";
 const std::string CODE_PATH_PREFIX = "/data/storage/el1/bundle/";
 const std::string CONTEXT_DATA_STORAGE_BUNDLE("/data/storage/el1/bundle/");
 
-char *MallocCString(const std::string &origin)
+char* MallocCString(const std::string& origin)
 {
     if (origin.empty()) {
         return nullptr;
     }
     auto len = origin.length() + 1;
-    char* res = static_cast<char *>(malloc(sizeof(char) * len));
+    char* res = static_cast<char*>(malloc(sizeof(char) * len));
     if (res == nullptr) {
         APP_LOGE("MallocCString malloc failed");
         return nullptr;
@@ -63,11 +63,11 @@ void ClearCharPointer(char** ptr, int count)
 CArrString ConvertArrString(std::vector<std::string> vecStr)
 {
     if (vecStr.size() == 0) {
-        return {nullptr, 0};
+        return { nullptr, 0 };
     }
-    char **retValue = static_cast<char **>(malloc(sizeof(char *) * vecStr.size()));
+    char** retValue = static_cast<char**>(malloc(sizeof(char*) * vecStr.size()));
     if (retValue == nullptr) {
-        return {nullptr, 0};
+        return { nullptr, 0 };
     }
 
     for (size_t i = 0; i < vecStr.size(); i++) {
@@ -75,11 +75,11 @@ CArrString ConvertArrString(std::vector<std::string> vecStr)
         if (retValue[i] == nullptr) {
             ClearCharPointer(retValue, i);
             free(retValue);
-            return {nullptr, 0};
+            return { nullptr, 0 };
         }
     }
 
-    return {retValue, vecStr.size()};
+    return { retValue, vecStr.size() };
 }
 
 // RetUsedScene ConvertUsedScene(const AppExecFwk::RequestPermissionUsedScene& usedScence)
@@ -114,7 +114,7 @@ CArrMetadata ConvertArrMetadata(const std::vector<AppExecFwk::Metadata>& cData)
     data.size = static_cast<int64_t>(cData.size());
     data.head = nullptr;
     if (data.size > 0) {
-        RetMetadata *retValue = reinterpret_cast<RetMetadata *>(malloc(sizeof(RetMetadata) * data.size));
+        RetMetadata* retValue = reinterpret_cast<RetMetadata*>(malloc(sizeof(RetMetadata) * data.size));
         if (retValue != nullptr) {
             for (int32_t i = 0; i < data.size; i++) {
                 retValue[i] = ConvertMetadata(cData[i]);
@@ -134,10 +134,10 @@ CArrMoMeta ConvertArrMoMeta(const std::map<std::string, std::vector<AppExecFwk::
     arrMdata.size = static_cast<int64_t>(metadata.size());
     arrMdata.head = nullptr;
     if (arrMdata.size > 0) {
-        ModuleMetadata* retValue = reinterpret_cast<ModuleMetadata *>(malloc(sizeof(ModuleMetadata) * arrMdata.size));
+        ModuleMetadata* retValue = reinterpret_cast<ModuleMetadata*>(malloc(sizeof(ModuleMetadata) * arrMdata.size));
         if (retValue != nullptr) {
             int32_t i = 0;
-            for (const auto &item : metadata) {
+            for (const auto& item : metadata) {
                 retValue[i].moduleName = MallocCString(item.first);
                 retValue[i++].metadata = ConvertArrMetadata(item.second);
             }
@@ -149,7 +149,6 @@ CArrMoMeta ConvertArrMoMeta(const std::map<std::string, std::vector<AppExecFwk::
     }
     return arrMdata;
 }
-
 
 // RetSkillUri ConvertSkillUri(const AppExecFwk::SkillUri& cUri)
 // {
@@ -488,7 +487,7 @@ RetAbilityInfoV2 ConvertAbilityInfoV2(const AppExecFwk::AbilityInfo& cAbilityInf
     abInfo.supportWindowModes.size = static_cast<int64_t>(cAbilityInfos.windowModes.size());
     abInfo.supportWindowModes.head = nullptr;
     if (abInfo.supportWindowModes.size > 0) {
-        int32_t *retValue = static_cast<int32_t *>(malloc(sizeof(int32_t) * abInfo.supportWindowModes.size));
+        int32_t* retValue = static_cast<int32_t*>(malloc(sizeof(int32_t) * abInfo.supportWindowModes.size));
         if (retValue != nullptr) {
             for (int32_t i = 0; i < abInfo.supportWindowModes.size; i++) {
                 retValue[i] = static_cast<int32_t>(cAbilityInfos.windowModes[i]);
@@ -539,8 +538,8 @@ CArrRetAbilityInfoV2 ConvertArrAbilityInfoV2(const std::vector<AppExecFwk::Abili
     abInfo.size = static_cast<int64_t>(abilityInfos.size());
     abInfo.head = nullptr;
     if (abInfo.size > 0) {
-        RetAbilityInfoV2 *retValue =
-            reinterpret_cast<RetAbilityInfoV2 *>(malloc(sizeof(RetAbilityInfoV2) * abInfo.size));
+        RetAbilityInfoV2* retValue =
+            reinterpret_cast<RetAbilityInfoV2*>(malloc(sizeof(RetAbilityInfoV2) * abInfo.size));
         if (retValue != nullptr) {
             for (int32_t i = 0; i < abInfo.size; i++) {
                 retValue[i] = ConvertAbilityInfoV2(abilityInfos[i]);
@@ -781,8 +780,8 @@ RetHapModuleInfoV2 OHOS_ConvertHapInfoV2(void* param)
 //     if (hapInfos.size == 0) {
 //         return hapInfos;
 //     }
-//     RetHapModuleInfo *retValue = reinterpret_cast<RetHapModuleInfo *>(malloc(sizeof(RetHapModuleInfo) * hapInfos.size));
-//     if (retValue == nullptr) {
+//     RetHapModuleInfo *retValue = reinterpret_cast<RetHapModuleInfo *>(malloc(sizeof(RetHapModuleInfo) *
+//     hapInfos.size)); if (retValue == nullptr) {
 //         APP_LOGE("ConvertArrHapInfo malloc failed");
 //         return hapInfos;
 //     }
@@ -1008,6 +1007,6 @@ RetHapModuleInfoV2 OHOS_ConvertHapInfoV2(void* param)
 // }
 
 // } // Convert
-} // BundleManager
-} // CJSystemapi
-} // OHOS
+} // namespace Platform
+} // namespace AbilityRuntime
+} // namespace OHOS

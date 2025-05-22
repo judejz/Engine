@@ -29,11 +29,9 @@ namespace AudioStandard {
 
 class OHAudioDeviceChangedCallback : public AudioManagerDeviceChangeCallback {
 public:
-    explicit OHAudioDeviceChangedCallback(OH_AudioRoutingManager_OnDeviceChangedCallback callback)
-        : callback_(callback)
-    {
-    }
-    void OnDeviceChange(const DeviceChangeAction &deviceChangeAction) override;
+    explicit OHAudioDeviceChangedCallback(OH_AudioRoutingManager_OnDeviceChangedCallback callback) : callback_(callback)
+    {}
+    void OnDeviceChange(const DeviceChangeAction& deviceChangeAction) override;
 
     OH_AudioRoutingManager_OnDeviceChangedCallback GetCallback()
     {
@@ -65,20 +63,20 @@ public:
     }
     OH_AudioDeviceDescriptorArray* GetDevices(DeviceFlag deviceFlag);
 
-    OH_AudioDeviceDescriptorArray *ConvertDesc(std::vector<sptr<AudioDeviceDescriptor>> &desc);
-    OH_AudioDeviceDescriptorArray *GetAvailableDevices(AudioDeviceUsage deviceUsage);
-    OH_AudioDeviceDescriptorArray *GetPreferredOutputDevice(StreamUsage streamUsage);
-    OH_AudioDeviceDescriptorArray *GetPreferredInputDevice(SourceType sourceType);
+    OH_AudioDeviceDescriptorArray* ConvertDesc(std::vector<sptr<AudioDeviceDescriptor>>& desc);
+    OH_AudioDeviceDescriptorArray* GetAvailableDevices(AudioDeviceUsage deviceUsage);
+    OH_AudioDeviceDescriptorArray* GetPreferredOutputDevice(StreamUsage streamUsage);
+    OH_AudioDeviceDescriptorArray* GetPreferredInputDevice(SourceType sourceType);
 
-    OH_AudioCommon_Result SetDeviceChangeCallback(const DeviceFlag flag,
-        OH_AudioRoutingManager_OnDeviceChangedCallback callback);
-    OH_AudioCommon_Result UnsetDeviceChangeCallback(DeviceFlag flag,
-        OH_AudioRoutingManager_OnDeviceChangedCallback ohOnDeviceChangedcallback);
+    OH_AudioCommon_Result SetDeviceChangeCallback(
+        const DeviceFlag flag, OH_AudioRoutingManager_OnDeviceChangedCallback callback);
+    OH_AudioCommon_Result UnsetDeviceChangeCallback(
+        DeviceFlag flag, OH_AudioRoutingManager_OnDeviceChangedCallback ohOnDeviceChangedcallback);
 
 private:
     OHAudioRoutingManager();
-    static OHAudioRoutingManager *ohAudioRoutingManager_;
-    AudioSystemManager *audioSystemManager_ = AudioSystemManager::GetInstance();
+    static OHAudioRoutingManager* ohAudioRoutingManager_;
+    AudioSystemManager* audioSystemManager_ = AudioSystemManager::GetInstance();
     std::vector<std::shared_ptr<OHAudioDeviceChangedCallback>> ohAudioOnDeviceChangedCallbackArray_;
 };
 OHAudioRoutingManager* OHAudioRoutingManager::ohAudioRoutingManager_ = nullptr;

@@ -21,16 +21,16 @@
 #include "stream_id_manager.h"
 
 namespace {
-    // audiorender max concurrency.
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "StreamIDManager"};
-    static const std::string THREAD_POOL_NAME = "OS_StreamMgr";
-    static const int32_t MAX_THREADS_NUM = std::thread::hardware_concurrency() >= 4 ? 2 : 1;
-}
+// audiorender max concurrency.
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "StreamIDManager" };
+static const std::string THREAD_POOL_NAME = "OS_StreamMgr";
+static const int32_t MAX_THREADS_NUM = std::thread::hardware_concurrency() >= 4 ? 2 : 1;
+} // namespace
 
 namespace OHOS {
 namespace Media {
-StreamIDManager::StreamIDManager(int32_t maxStreams,
-    AudioStandard::AudioRendererInfo audioRenderInfo) : audioRendererInfo_(audioRenderInfo), maxStreams_(maxStreams)
+StreamIDManager::StreamIDManager(int32_t maxStreams, AudioStandard::AudioRendererInfo audioRenderInfo)
+    : audioRendererInfo_(audioRenderInfo), maxStreams_(maxStreams)
 {
     MEDIA_LOGI("Construction StreamIDManager.");
     InitThreadPool();
@@ -65,8 +65,8 @@ int32_t StreamIDManager::InitThreadPool()
         return MSERR_OK;
     }
     streamPlayingThreadPool_ = std::make_unique<ThreadPool>(THREAD_POOL_NAME);
-    CHECK_AND_RETURN_RET_LOG(streamPlayingThreadPool_ != nullptr, MSERR_INVALID_VAL,
-        "Failed to obtain playing ThreadPool");
+    CHECK_AND_RETURN_RET_LOG(
+        streamPlayingThreadPool_ != nullptr, MSERR_INVALID_VAL, "Failed to obtain playing ThreadPool");
     if (maxStreams_ > MAX_PLAY_STREAMS_NUMBER) {
         maxStreams_ = MAX_PLAY_STREAMS_NUMBER;
         MEDIA_LOGI("more than max play stream number, align to max play strem number.");
@@ -99,17 +99,16 @@ int32_t StreamIDManager::Play(std::shared_ptr<SoundParser> soundParser, PlayPara
             std::deque<std::shared_ptr<AudioBufferEntry>> cacheData;
             soundParser->GetSoundData(cacheData);
             size_t cacheDataTotalSize = soundParser->GetSoundDataTotalSize();
-            MEDIA_LOGI("cacheData size:%{public}zu , cacheDataTotalSize:%{public}zu",
-                cacheData.size(), cacheDataTotalSize);
-            auto cacheBuffer =
-                std::make_shared<CacheBuffer>(soundParser->GetSoundTrackFormat(), cacheData, cacheDataTotalSize,
-                     soundID, streamID);
+            MEDIA_LOGI(
+                "cacheData size:%{public}zu , cacheDataTotalSize:%{public}zu", cacheData.size(), cacheDataTotalSize);
+            auto cacheBuffer = std::make_shared<CacheBuffer>(
+                soundParser->GetSoundTrackFormat(), cacheData, cacheDataTotalSize, soundID, streamID);
             CHECK_AND_RETURN_RET_LOG(cacheBuffer != nullptr, -1, "failed to create cache buffer");
             CHECK_AND_RETURN_RET_LOG(callback_ != nullptr, MSERR_INVALID_VAL, "Invalid callback.");
             cacheBuffer->SetCallback(callback_);
             cacheBufferCallback_ = std::make_shared<CacheBufferCallBack>(weak_from_this());
-            CHECK_AND_RETURN_RET_LOG(cacheBufferCallback_ != nullptr, MSERR_INVALID_VAL,
-                "Invalid cachebuffer callback");
+            CHECK_AND_RETURN_RET_LOG(
+                cacheBufferCallback_ != nullptr, MSERR_INVALID_VAL, "Invalid cachebuffer callback");
             cacheBuffer->SetCacheBufferCallback(cacheBufferCallback_);
             if (frameWriteCallback_ != nullptr) {
                 cacheBuffer->SetFrameWriteCallback(frameWriteCallback_);
@@ -127,15 +126,15 @@ int32_t StreamIDManager::SetPlay(const int32_t soundID, const int32_t streamID, 
         InitThreadPool();
     }
 
-    CHECK_AND_RETURN_RET_LOG(streamPlayingThreadPool_ != nullptr, MSERR_INVALID_VAL,
-        "Failed to obtain stream play threadpool.");
+    CHECK_AND_RETURN_RET_LOG(
+        streamPlayingThreadPool_ != nullptr, MSERR_INVALID_VAL, "Failed to obtain stream play threadpool.");
     // CacheBuffer must prepare before play.
     std::shared_ptr<CacheBuffer> freshCacheBuffer = FindCacheBuffer(streamID);
     CHECK_AND_RETURN_RET_LOG(freshCacheBuffer != nullptr, -1, "Invalid fresh cache buffer");
     freshCacheBuffer->PreparePlay(streamID, audioRendererInfo_, playParameters);
     int32_t tempMaxStream = maxStreams_;
-    MEDIA_LOGI("StreamIDManager cur task num:%{public}zu, maxStreams_:%{public}d",
-        playingStreamIDs_.size(), maxStreams_);
+    MEDIA_LOGI(
+        "StreamIDManager cur task num:%{public}zu, maxStreams_:%{public}d", playingStreamIDs_.size(), maxStreams_);
     if (playingStreamIDs_.size() < static_cast<size_t>(tempMaxStream)) {
         AddPlayTask(streamID, playParameters);
     } else {
@@ -246,8 +245,8 @@ void StreamIDManager::QueueAndSortWillPlayStreamID(StreamIDAndPlayParamsInfo fre
 int32_t StreamIDManager::AddPlayTask(const int32_t streamID, const PlayParams playParameters)
 {
     ThreadPool::Task streamPlayTask = [this, streamID] { this->DoPlay(streamID); };
-    CHECK_AND_RETURN_RET_LOG(streamPlayingThreadPool_ != nullptr, MSERR_INVALID_VAL,
-        "Failed to obtain playing ThreadPool");
+    CHECK_AND_RETURN_RET_LOG(
+        streamPlayingThreadPool_ != nullptr, MSERR_INVALID_VAL, "Failed to obtain playing ThreadPool");
     CHECK_AND_RETURN_RET_LOG(streamPlayTask != nullptr, MSERR_INVALID_VAL, "Failed to obtain stream play Task");
     streamPlayingThreadPool_->AddTask(streamPlayTask);
     std::lock_guard lock(streamIDManagerLock_);
@@ -317,7 +316,7 @@ int32_t StreamIDManager::ReorderStream(int32_t streamID, int32_t priority)
         int32_t playingStreamID = playingStreamIDs_[i];
         MEDIA_LOGD("StreamIDManager::ReorderStream  playingStreamID:%{public}d", playingStreamID);
     }
-    
+
     int32_t willPlaySize = static_cast<int32_t>(willPlayStreamInfos_.size());
     for (int32_t i = 0; i < willPlaySize - 1; ++i) {
         for (int32_t j = 0; j < willPlaySize - 1 - i; ++j) {
@@ -374,20 +373,20 @@ void StreamIDManager::OnPlayFinished()
     }
     if (!willPlayStreamInfos_.empty()) {
         MEDIA_LOGI("StreamIDManager OnPlayFinished will play streams non empty, get the front.");
-        StreamIDAndPlayParamsInfo willPlayStreamInfo =  willPlayStreamInfos_.front();
+        StreamIDAndPlayParamsInfo willPlayStreamInfo = willPlayStreamInfos_.front();
         AddPlayTask(willPlayStreamInfo.streamID, willPlayStreamInfo.playParameters);
         std::lock_guard lock(streamIDManagerLock_);
         willPlayStreamInfos_.pop_front();
     }
 }
 
-int32_t StreamIDManager::SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback)
+int32_t StreamIDManager::SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback)
 {
     callback_ = callback;
     return MSERR_OK;
 }
 
-int32_t StreamIDManager::SetFrameWriteCallback(const std::shared_ptr<ISoundPoolFrameWriteCallback> &callback)
+int32_t StreamIDManager::SetFrameWriteCallback(const std::shared_ptr<ISoundPoolFrameWriteCallback>& callback)
 {
     frameWriteCallback_ = callback;
     return MSERR_OK;

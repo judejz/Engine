@@ -23,7 +23,7 @@
 namespace OHOS {
 namespace NotificationNapi {
 napi_value Common::GetNotificationRequestByNumber(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
     // id?: number
@@ -47,7 +47,7 @@ napi_value Common::GetNotificationRequestByNumber(
 }
 
 napi_value Common::GetNotificationRequestByString(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
     // groupName?: string
@@ -58,7 +58,7 @@ napi_value Common::GetNotificationRequestByString(
 }
 
 napi_value Common::GetNotificationRequestByBool(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
     // isOngoing?: boolean
@@ -90,7 +90,7 @@ napi_value Common::GetNotificationRequestByBool(
 }
 
 napi_value Common::GetNotificationRequestByCustom(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
     // content: NotificationContent
@@ -100,7 +100,7 @@ napi_value Common::GetNotificationRequestByCustom(
     return NapiGetNull(env);
 }
 
-napi_value Common::GetNotificationRequest(const napi_env &env, const napi_value &value, NotificationRequest &request)
+napi_value Common::GetNotificationRequest(const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
     if (!GetNotificationRequestByNumber(env, value, request)) {
@@ -118,7 +118,7 @@ napi_value Common::GetNotificationRequest(const napi_env &env, const napi_value 
     return NapiGetNull(env);
 }
 
-napi_value Common::GetNotificationId(const napi_env &env, const napi_value &value, NotificationRequest &request)
+napi_value Common::GetNotificationId(const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -171,7 +171,7 @@ napi_value Common::GetNotificationIsOngoing(const napi_env& env, const napi_valu
 }
 
 napi_value Common::GetNotificationDeliveryTime(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -196,7 +196,7 @@ napi_value Common::GetNotificationDeliveryTime(
 }
 
 napi_value Common::GetNotificationtapDismissed(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -220,7 +220,7 @@ napi_value Common::GetNotificationtapDismissed(
     return NapiGetNull(env);
 }
 
-napi_value Common::GetNotificationGroupName(const napi_env &env, const napi_value &value, NotificationRequest &request)
+napi_value Common::GetNotificationGroupName(const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -237,7 +237,7 @@ napi_value Common::GetNotificationGroupName(const napi_env &env, const napi_valu
             LOGE("Wrong argument type. String expected.");
             return nullptr;
         }
-        char str[STR_MAX_SIZE] = {0};
+        char str[STR_MAX_SIZE] = { 0 };
         NAPI_CALL(env, napi_get_value_string_utf8(env, result, str, STR_MAX_SIZE - 1, &strLen));
         request.SetGroupName(str);
     }
@@ -246,7 +246,7 @@ napi_value Common::GetNotificationGroupName(const napi_env &env, const napi_valu
 }
 
 napi_value Common::GetNotificationAutoDeletedTime(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -271,7 +271,7 @@ napi_value Common::GetNotificationAutoDeletedTime(
 }
 
 napi_value Common::GetNotificationIsAlertOnce(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -296,7 +296,7 @@ napi_value Common::GetNotificationIsAlertOnce(
 }
 
 napi_value Common::GetNotificationIsStopwatch(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -321,7 +321,7 @@ napi_value Common::GetNotificationIsStopwatch(
 }
 
 napi_value Common::GetNotificationIsCountDown(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -346,7 +346,7 @@ napi_value Common::GetNotificationIsCountDown(
 }
 
 napi_value Common::GetNotificationShowDeliveryTime(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -371,7 +371,7 @@ napi_value Common::GetNotificationShowDeliveryTime(
 }
 
 napi_value Common::GetNotificationBadgeNumber(
-    const napi_env &env, const napi_value &value, NotificationRequest &request)
+    const napi_env& env, const napi_value& value, NotificationRequest& request)
 {
     LOGD("enter");
 
@@ -400,5 +400,5 @@ napi_value Common::GetNotificationBadgeNumber(
 
     return NapiGetNull(env);
 }
-}
-}
+} // namespace NotificationNapi
+} // namespace OHOS

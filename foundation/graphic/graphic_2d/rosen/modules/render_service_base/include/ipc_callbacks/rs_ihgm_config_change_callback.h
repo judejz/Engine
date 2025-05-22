@@ -30,7 +30,7 @@ public:
     virtual void OnHgmRefreshRateModeChanged(int32_t refreshRateModeName) = 0;
     virtual void OnHgmRefreshRateUpdate(int32_t refreshRateUpdate) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

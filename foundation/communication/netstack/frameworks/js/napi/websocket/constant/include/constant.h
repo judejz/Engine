@@ -38,12 +38,12 @@ enum WebsocketErrorCode {
 };
 
 static const std::map<int32_t, std::string> WEBSOCKET_ERR_MAP = {
-    {WEBSOCKET_CONNECT_FAILED, "Websocket connect failed"},
-    {WEBSOCKET_ERROR_CODE_URL_ERROR, "Websocket url error"},
-    {WEBSOCKET_ERROR_CODE_FILE_NOT_EXIST, "Websocket file not exist"},
-    {WEBSOCKET_ERROR_CODE_CONNECT_AlREADY_EXIST, "Websocket connection exist"},
-    {WEBSOCKET_NOT_ALLOWED_HOST, "It is not allowed to access this domain"},
-    {WEBSOCKET_UNKNOWN_OTHER_ERROR, "Websocket Unknown Other Error"}};
+    { WEBSOCKET_CONNECT_FAILED, "Websocket connect failed" }, { WEBSOCKET_ERROR_CODE_URL_ERROR, "Websocket url error" },
+    { WEBSOCKET_ERROR_CODE_FILE_NOT_EXIST, "Websocket file not exist" },
+    { WEBSOCKET_ERROR_CODE_CONNECT_AlREADY_EXIST, "Websocket connection exist" },
+    { WEBSOCKET_NOT_ALLOWED_HOST, "It is not allowed to access this domain" },
+    { WEBSOCKET_UNKNOWN_OTHER_ERROR, "Websocket Unknown Other Error" }
+};
 
 enum {
     CLOSE_REASON_NORMAL_CLOSE [[maybe_unused]] = 1000,
@@ -72,36 +72,36 @@ enum class WebsocketProxyType {
 
 class ContextKey final {
 public:
-    static const char *HEADER;
+    static const char* HEADER;
 
-    static const char *CAPATH;
-    static const char *CLIENT_CERT;
-    static const char *CERT_PATH;
-    static const char *KEY_PATH;
-    static const char *KEY_PASSWD;
+    static const char* CAPATH;
+    static const char* CLIENT_CERT;
+    static const char* CERT_PATH;
+    static const char* KEY_PATH;
+    static const char* KEY_PASSWD;
 
-    static const char *PROXY;
-    static const char *PROTCOL;
-    static const char *USE_SYSTEM_PROXY;
-    static const char *NOT_USE_PROXY;
+    static const char* PROXY;
+    static const char* PROTCOL;
+    static const char* USE_SYSTEM_PROXY;
+    static const char* NOT_USE_PROXY;
 
-    static const char *WEBSOCKET_PROXY_HOST;
-    static const char *WEBSOCKET_PROXY_PORT;
-    static const char *WEBSOCKET_PROXY_EXCLUSION_LIST;
-    static const char *WEBSOCKET_PROXY_EXCLUSIONS_SEPARATOR;
+    static const char* WEBSOCKET_PROXY_HOST;
+    static const char* WEBSOCKET_PROXY_PORT;
+    static const char* WEBSOCKET_PROXY_EXCLUSION_LIST;
+    static const char* WEBSOCKET_PROXY_EXCLUSIONS_SEPARATOR;
 
-    static const char *CODE;
-    static const char *REASON;
+    static const char* CODE;
+    static const char* REASON;
 };
 
 class EventName final {
 public:
-    static const char *EVENT_OPEN;
-    static const char *EVENT_MESSAGE;
-    static const char *EVENT_CLOSE;
-    static const char *EVENT_ERROR;
-    static const char *EVENT_DATA_END;
-    static const char *EVENT_HEADER_RECEIVE;
+    static const char* EVENT_OPEN;
+    static const char* EVENT_MESSAGE;
+    static const char* EVENT_CLOSE;
+    static const char* EVENT_ERROR;
+    static const char* EVENT_DATA_END;
+    static const char* EVENT_HEADER_RECEIVE;
 };
 } // namespace OHOS::NetStack::Websocket
 #endif /* COMMUNICATIONNETSTACK_CONSTANT_H */

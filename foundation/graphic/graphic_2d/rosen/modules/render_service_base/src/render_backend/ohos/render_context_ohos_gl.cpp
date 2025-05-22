@@ -66,18 +66,17 @@ static bool CheckEglExtension(const char* extensions, const char* extension)
     return false;
 }
 
-static EGLDisplay GetPlatformEglDisplay(EGLenum platform, EGLNativeDisplayType nativeDisplay,
-    const EGLint* attributeList)
+static EGLDisplay GetPlatformEglDisplay(
+    EGLenum platform, EGLNativeDisplayType nativeDisplay, const EGLint* attributeList)
 {
     static GetPlatformDisplayExt eglGetPlatformDisplayExt = NULL;
 
     if (!eglGetPlatformDisplayExt) {
         const char* extensions = eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS);
-        if (extensions &&
-            (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
-                CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
-            eglGetPlatformDisplayExt = reinterpret_cast<GetPlatformDisplayExt>(
-                eglGetProcAddress(EGL_GET_PLATFORM_DISPLAY_EXT));
+        if (extensions && (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
+                              CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
+            eglGetPlatformDisplayExt =
+                reinterpret_cast<GetPlatformDisplayExt>(eglGetProcAddress(EGL_GET_PLATFORM_DISPLAY_EXT));
         }
     }
 
@@ -88,8 +87,9 @@ static EGLDisplay GetPlatformEglDisplay(EGLenum platform, EGLNativeDisplayType n
     return eglGetDisplay(nativeDisplay);
 }
 
-RenderContextOhosGl::RenderContextOhosGl() noexcept: nativeWindow_(nullptr), eglDisplay_(EGL_NO_DISPLAY),
-    eglContext_(EGL_NO_CONTEXT), eglSurface_(EGL_NO_SURFACE), config_(nullptr)
+RenderContextOhosGl::RenderContextOhosGl() noexcept
+    : nativeWindow_(nullptr), eglDisplay_(EGL_NO_DISPLAY), eglContext_(EGL_NO_CONTEXT), eglSurface_(EGL_NO_SURFACE),
+      config_(nullptr)
 {}
 
 RenderContextOhosGl::~RenderContextOhosGl()
@@ -196,7 +196,7 @@ void RenderContextOhosGl::MakeCurrent(void* curSurface, void* curContext)
 
 void* RenderContextOhosGl::CreateContext(bool share)
 {
-    static const EGLint context_attribs[] = {EGL_CONTEXT_CLIENT_VERSION, EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE};
+    static const EGLint context_attribs[] = { EGL_CONTEXT_CLIENT_VERSION, EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE };
     EGLContext context = EGL_NO_CONTEXT;
     if (!share) {
         context = eglCreateContext(eglDisplay_, config_, EGL_NO_CONTEXT, context_attribs);
@@ -299,9 +299,9 @@ void RenderContextOhosGl::DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame
     EGLint eglRect[size * 4]; // 4 is size of RectI.
     int index = 0;
     for (const RectI& rect : rects) {
-        eglRect[index * 4] = rect.left_; // 4 is size of RectI.
-        eglRect[index * 4 + 1] = rect.top_; // 4 is size of RectI.
-        eglRect[index * 4 + 2] = rect.width_; // 4 is size of RectI, 2 is the index of the width_ subscript.
+        eglRect[index * 4] = rect.left_;       // 4 is size of RectI.
+        eglRect[index * 4 + 1] = rect.top_;    // 4 is size of RectI.
+        eglRect[index * 4 + 2] = rect.width_;  // 4 is size of RectI, 2 is the index of the width_ subscript.
         eglRect[index * 4 + 3] = rect.height_; // 4 is size of RectI, 3 is the index of the height_ subscript.
         index++;
     }
@@ -349,7 +349,7 @@ void RenderContextOhosGl::CreatePbufferSurface()
 
     if ((extensions != nullptr) && (!CheckEglExtension(extensions, EGL_KHR_SURFACELESS_CONTEXT)) &&
         (pbufferSurface_ == EGL_NO_SURFACE)) {
-        EGLint attribs[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+        EGLint attribs[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
         pbufferSurface_ = eglCreatePbufferSurface(eglDisplay_, config_, attribs);
         if (pbufferSurface_ == EGL_NO_SURFACE) {
             LOGE("Failed to create pbuffer surface");
@@ -373,5 +373,5 @@ void RenderContextOhosGl::SetEGLState()
     eglState->eglContext = eglContext_;
     LOGD("Set egl state successfully");
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

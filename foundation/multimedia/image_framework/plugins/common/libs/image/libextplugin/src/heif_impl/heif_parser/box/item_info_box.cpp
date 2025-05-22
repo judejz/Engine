@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-heif_error HeifIinfBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIinfBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     uint8_t boxVersion = GetVersion();
@@ -33,7 +33,7 @@ void HeifIinfBox::InferFullBoxVersion()
     SetVersion(children_.size() > 0xFFFF ? HEIF_BOX_VERSION_ONE : HEIF_BOX_VERSION_ZERO);
 }
 
-heif_error HeifIinfBox::Write(HeifStreamWriter &writer) const
+heif_error HeifIinfBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
     uint8_t boxVersion = GetVersion();
@@ -43,7 +43,7 @@ heif_error HeifIinfBox::Write(HeifStreamWriter &writer) const
     return err;
 }
 
-heif_error HeifInfeBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifInfeBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
 
@@ -92,7 +92,7 @@ void HeifInfeBox::SetHidden(bool hidden)
     SetFlags(isHidden_ ? (GetFlags() | 0x01) : (GetFlags() & ~(0x00000001)));
 }
 
-heif_error HeifInfeBox::Write(HeifStreamWriter &writer) const
+heif_error HeifInfeBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
@@ -134,7 +134,7 @@ heif_error HeifInfeBox::Write(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-heif_error HeifPtimBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifPtimBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     uint8_t boxVersion = GetVersion();
@@ -147,7 +147,7 @@ void HeifPtimBox::InferFullBoxVersion()
     SetVersion(itemId_ <= 0xFFFF ? HEIF_BOX_VERSION_ZERO : HEIF_BOX_VERSION_ONE);
 }
 
-heif_error HeifPtimBox::Write(HeifStreamWriter &writer) const
+heif_error HeifPtimBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 

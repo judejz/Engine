@@ -54,7 +54,7 @@ int RSSurfaceBufferCallbackStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSSurfaceBufferCallbackStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSSurfaceBufferCallbackStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSISurfaceBufferCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

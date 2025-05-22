@@ -64,7 +64,6 @@ constexpr Dimension LOADING_TEXT_TOP_MARGIN = 16.0_vp;
 constexpr Dimension LOADING_TEXT_DISPLAY_DISTANCE = 80.0_vp;
 } // namespace
 
-
 Dimension RefreshPattern::GetTriggerRefreshDisTance()
 {
     if (hasLoadingText_) {
@@ -82,8 +81,7 @@ void RefreshPattern::OnAttachToFrameNode()
     host->GetRenderContext()->UpdateClipEdge(true);
 }
 
-bool RefreshPattern::OnDirtyLayoutWrapperSwap(
-    const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
+bool RefreshPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config)
 {
     if (isRemoveCustomBuilder_ || isTextNodeChanged_) {
         UpdateFirstChildPlacement();
@@ -236,7 +234,7 @@ void RefreshPattern::UpdateLoadingTextOpacity(float opacity)
     CHECK_NULL_VOID(loadingTextRenderContext);
     if (opacity > 0.0f) {
         opacity = std::clamp(scrollOffset_ - static_cast<float>(LOADING_TEXT_DISPLAY_DISTANCE.ConvertToPx()), 0.0f,
-            static_cast<float>(TRIGGER_REFRESH_WITH_TEXT_DISTANCE.ConvertToPx() -
+                      static_cast<float>(TRIGGER_REFRESH_WITH_TEXT_DISTANCE.ConvertToPx() -
                                          LOADING_TEXT_DISPLAY_DISTANCE.ConvertToPx())) /
                   static_cast<float>(
                       TRIGGER_REFRESH_WITH_TEXT_DISTANCE.ConvertToPx() - LOADING_TEXT_DISPLAY_DISTANCE.ConvertToPx());
@@ -265,7 +263,7 @@ void RefreshPattern::InitProgressColumn()
     CHECK_NULL_VOID(theme);
     loadingTextLayoutProperty->UpdateTextColor(theme->GetTextStyle().GetTextColor());
     loadingTextLayoutProperty->UpdateFontSize(theme->GetTextStyle().GetFontSize());
-    
+
     PaddingProperty textpadding;
     textpadding.top = CalcLength(TRIGGER_LOADING_DISTANCE.ConvertToPx() + LOADING_TEXT_TOP_MARGIN.ConvertToPx());
     auto prop = columnNode_->GetLayoutProperty<LinearLayoutProperty>();
@@ -789,10 +787,10 @@ float RefreshPattern::GetLoadingVisibleHeight()
 
 void RefreshPattern::SpeedTriggerAnimation(float speed)
 {
-    auto targetOffset = (isSourceFromAnimation_ ||
-                            LessNotEqual(scrollOffset_, refreshOffset_.ConvertToPx()) || !pullToRefresh_)
-                            ? 0.0f
-                            : refreshOffset_.ConvertToPx();
+    auto targetOffset =
+        (isSourceFromAnimation_ || LessNotEqual(scrollOffset_, refreshOffset_.ConvertToPx()) || !pullToRefresh_)
+            ? 0.0f
+            : refreshOffset_.ConvertToPx();
     auto dealSpeed = 0.0f;
     if (!NearEqual(scrollOffset_, targetOffset)) {
         dealSpeed = speed / (targetOffset - scrollOffset_);

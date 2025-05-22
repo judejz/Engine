@@ -48,7 +48,7 @@ public:
     static const std::string DATABASE_NAME;
     static std::shared_ptr<RdbStore> store_;
 
-    virtual int OnProcessMsg(const std::string &strMsg, int len, std::string &strReturnValue, int returnBufL);
+    virtual int OnProcessMsg(const std::string& strMsg, int len, std::string& strReturnValue, int returnBufL);
     using SyncOption = DistributedRdb::SyncOption;
     using SyncCallback = DistributedRdb::AsyncBrief;
 };
@@ -58,8 +58,8 @@ std::shared_ptr<RdbStore> DistributedTestAgent::store_ = nullptr;
 
 class DistributedTestOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
@@ -68,23 +68,19 @@ const std::string DistributedTestOpenCallback::CREATE_TABLE_TEST =
                                                                   "name TEXT NOT NULL, age INTEGER, salary "
                                                                   "REAL, blobType BLOB)");
 
-int DistributedTestOpenCallback::OnCreate(RdbStore &store)
+int DistributedTestOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int DistributedTestOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int DistributedTestOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
-DistributedTestAgent::DistributedTestAgent()
-{
-}
+DistributedTestAgent::DistributedTestAgent() {}
 
-DistributedTestAgent::~DistributedTestAgent()
-{
-}
+DistributedTestAgent::~DistributedTestAgent() {}
 
 bool DistributedTestAgent::SetUp()
 {
@@ -96,7 +92,7 @@ bool DistributedTestAgent::TearDown()
     return true;
 }
 
-int DistributedTestAgent::OnProcessMsg(const std::string &strMsg, int len, std::string &strReturnValue, int returnBufL)
+int DistributedTestAgent::OnProcessMsg(const std::string& strMsg, int len, std::string& strReturnValue, int returnBufL)
 {
     int errCode = E_OK;
     RdbStoreConfig config(DistributedTestAgent::DATABASE_NAME);
@@ -105,7 +101,7 @@ int DistributedTestAgent::OnProcessMsg(const std::string &strMsg, int len, std::
     config.SetEncryptStatus(true);
     DistributedTestOpenCallback helper;
     DistributedTestAgent::store_ = RdbHelper::GetRdbStore(config, 1, helper, errCode);
-    std::shared_ptr<RdbStore> &store_ = DistributedTestAgent::store_;
+    std::shared_ptr<RdbStore>& store_ = DistributedTestAgent::store_;
 
     int64_t id;
     ValuesBucket values;
@@ -113,7 +109,7 @@ int DistributedTestAgent::OnProcessMsg(const std::string &strMsg, int len, std::
     values.PutString("name", std::string("zhangsan"));
     values.PutInt("age", AGE);
     values.PutDouble("salary", SALARY);
-    values.PutBlob("blobType", std::vector<uint8_t>{ 1, 2, 3 });
+    values.PutBlob("blobType", std::vector<uint8_t> { 1, 2, 3 });
     int status = -2;
 
     std::vector<std::string> tables = { "test" };
@@ -126,7 +122,7 @@ int DistributedTestAgent::OnProcessMsg(const std::string &strMsg, int len, std::
     predicate.InAllDevices();
 
     std::shared_ptr<ResultSet> resultSet =
-        store_->QuerySql("SELECT * FROM test WHERE name = ?", std::vector<std::string>{ "zhangsan" });
+        store_->QuerySql("SELECT * FROM test WHERE name = ?", std::vector<std::string> { "zhangsan" });
     if (resultSet != nullptr) {
         int position;
         int columnIndex;

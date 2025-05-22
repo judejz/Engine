@@ -158,8 +158,8 @@ napi_value JsApplicationContextUtils::On(napi_env env, napi_callback_info info)
 
 napi_value JsApplicationContextUtils::GetRunningProcessInformation(napi_env env, napi_callback_info info)
 {
-    GET_NAPI_INFO_WITH_NAME_AND_CALL(env, info, JsApplicationContextUtils,
-        OnGetRunningProcessInformation, APPLICATION_CONTEXT_NAME);
+    GET_NAPI_INFO_WITH_NAME_AND_CALL(
+        env, info, JsApplicationContextUtils, OnGetRunningProcessInformation, APPLICATION_CONTEXT_NAME);
 }
 
 napi_value JsApplicationContextUtils::OnOn(napi_env env, NapiCallbackInfo& info)
@@ -255,7 +255,7 @@ napi_value JsApplicationContextUtils::OnOff(napi_env env, const NapiCallbackInfo
         napi_get_value_int32(env, info.argv[1], &callbackId);
         HILOG_DEBUG("callbackId is %{public}d.", callbackId);
     }
-    
+
     if (type == "abilityLifecycle") {
         return OnOffAbilityLifecycle(env, info, callbackId);
     }
@@ -279,20 +279,19 @@ napi_value JsApplicationContextUtils::OnOffAbilityLifecycle(
 
     std::weak_ptr<JsAbilityLifecycleCallback> callbackWeak(callback_);
     NapiAsyncTask::CompleteCallback complete = [callbackWeak, callbackId](
-                                               napi_env env, NapiAsyncTask &task, int32_t status) {
+                                                   napi_env env, NapiAsyncTask& task, int32_t status) {
         auto callback = callbackWeak.lock();
         if (callback == nullptr) {
             HILOG_ERROR("callback is nullptr");
-            task.Reject(env, CreateJsError(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER,
-                "callback is nullptr"));
+            task.Reject(env, CreateJsError(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER, "callback is nullptr"));
             return;
         }
 
         HILOG_INFO("OnOffAbilityLifecycle begin");
         if (!callback->UnRegister(callbackId)) {
             HILOG_ERROR("call UnRegister failed!");
-            task.Reject(env, CreateJsError(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER,
-                "call UnRegister failed!"));
+            task.Reject(
+                env, CreateJsError(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER, "call UnRegister failed!"));
             return;
         }
 
@@ -307,8 +306,8 @@ napi_value JsApplicationContextUtils::OnOffAbilityLifecycle(
 
 napi_value JsApplicationContextUtils::GetApplicationContext(napi_env env, napi_callback_info info)
 {
-    GET_NAPI_INFO_WITH_NAME_AND_CALL(env, info, JsApplicationContextUtils,
-        OnGetApplicationContext, APPLICATION_CONTEXT_NAME);
+    GET_NAPI_INFO_WITH_NAME_AND_CALL(
+        env, info, JsApplicationContextUtils, OnGetApplicationContext, APPLICATION_CONTEXT_NAME);
 }
 
 napi_value JsApplicationContextUtils::OnGetApplicationContext(napi_env env, NapiCallbackInfo& info)
@@ -338,10 +337,11 @@ napi_value JsApplicationContextUtils::OnGetApplicationContext(napi_env env, Napi
     auto workContext = new (std::nothrow) std::weak_ptr<ApplicationContext>(applicationContext);
     napi_coerce_to_native_binding_object(
         env, contextObj, DetachCallbackFunc, AttachApplicationContext, workContext, nullptr);
-    napi_wrap(env, contextObj, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, contextObj, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_INFO("Finalizer for weak_ptr application context is called");
-            delete static_cast<std::weak_ptr<ApplicationContext> *>(data);
+            delete static_cast<std::weak_ptr<ApplicationContext>*>(data);
         },
         nullptr, nullptr);
     return contextObj;
@@ -349,8 +349,8 @@ napi_value JsApplicationContextUtils::OnGetApplicationContext(napi_env env, Napi
 
 napi_value JsApplicationContextUtils::CreateModuleContext(napi_env env, napi_callback_info info)
 {
-    GET_NAPI_INFO_WITH_NAME_AND_CALL(env, info, JsApplicationContextUtils,
-        OnCreateModuleContext, APPLICATION_CONTEXT_NAME);
+    GET_NAPI_INFO_WITH_NAME_AND_CALL(
+        env, info, JsApplicationContextUtils, OnCreateModuleContext, APPLICATION_CONTEXT_NAME);
 }
 
 napi_value JsApplicationContextUtils::OnCreateModuleContext(napi_env env, NapiCallbackInfo& info)
@@ -368,15 +368,15 @@ napi_value JsApplicationContextUtils::OnCreateModuleContext(napi_env env, NapiCa
     if (!ConvertFromJsValue(env, info.argv[0], moduleName)) {
         HILOG_ERROR("Parse moduleName failed");
         AbilityRuntimeErrorUtil::Throw(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER);
-            return CreateJsUndefined(env);
+        return CreateJsUndefined(env);
     }
     moduleContext = applicationContext->CreateModuleContext(moduleName);
     if (!moduleContext) {
         HILOG_ERROR("failed to create module context.");
         AbilityRuntimeErrorUtil::Throw(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER);
-            return CreateJsUndefined(env);
+        return CreateJsUndefined(env);
     }
-    
+
     napi_value value = CreateJsBaseContext(env, moduleContext, true);
     auto systemModule = JsRuntime::LoadSystemModuleByEngine(env, "application.Context", &value, 1);
     if (systemModule == nullptr) {
@@ -384,20 +384,21 @@ napi_value JsApplicationContextUtils::OnCreateModuleContext(napi_env env, NapiCa
         AbilityRuntimeErrorUtil::Throw(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER);
         return CreateJsUndefined(env);
     }
-    
+
     napi_value contextObj = systemModule->GetNapiValue();
     if (!CheckTypeForNapiValue(env, contextObj, napi_object)) {
         HILOG_ERROR("Failed to get context native object");
         AbilityRuntimeErrorUtil::Throw(env, ERR_ABILITY_RUNTIME_EXTERNAL_INVALID_PARAMETER);
         return CreateJsUndefined(env);
     }
-    
+
     auto workContext = new (std::nothrow) std::weak_ptr<Context>(moduleContext);
     napi_coerce_to_native_binding_object(env, contextObj, DetachCallbackFunc, AttachBaseContext, workContext, nullptr);
-    napi_wrap(env, contextObj, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, contextObj, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_INFO("Finalizer for weak_ptr module context is called");
-            delete static_cast<std::weak_ptr<Context> *>(data);
+            delete static_cast<std::weak_ptr<Context>*>(data);
         },
         nullptr, nullptr);
     return contextObj;
@@ -454,7 +455,7 @@ napi_value JsApplicationContextUtils::OnGetRunningProcessInformation(napi_env en
         auto context = applicationContext.lock();
         if (!context) {
             task.Reject(env, CreateJsError(env, ERR_ABILITY_RUNTIME_EXTERNAL_CONTEXT_NOT_EXIST,
-                "applicationContext if already released."));
+                                 "applicationContext if already released."));
             return;
         }
         std::vector<RunningProcessInfo> processInfos;
@@ -462,15 +463,15 @@ napi_value JsApplicationContextUtils::OnGetRunningProcessInformation(napi_env en
         if (ret == 0) {
             task.Resolve(env, CreateJsProcessRunningInfoArray(env, processInfos));
         } else {
-            task.Reject(env,
-                CreateJsError(env, ERR_ABILITY_RUNTIME_EXTERNAL_INTERNAL_ERROR, "Get process infos failed."));
+            task.Reject(
+                env, CreateJsError(env, ERR_ABILITY_RUNTIME_EXTERNAL_INTERNAL_ERROR, "Get process infos failed."));
         }
     };
 
     napi_value lastParam = (info.argc == ARGC_ONE) ? info.argv[INDEX_ZERO] : nullptr;
     napi_value result = nullptr;
-    NapiAsyncTask::Schedule("JsApplicationContextUtils::OnGetRunningProcessInformation",
-        env, CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
+    NapiAsyncTask::Schedule("JsApplicationContextUtils::OnGetRunningProcessInformation", env,
+        CreateAsyncTaskWithLastParam(env, lastParam, nullptr, std::move(complete), &result));
     return result;
 }
 
@@ -484,10 +485,9 @@ void JsApplicationContextUtils::BindNativeApplicationContext(napi_env env, napi_
     BindNativeProperty(env, object, "bundleCodeDir", JsApplicationContextUtils::GetBundleCodeDir);
     BindNativeFunction(env, object, "on", MD_NAME, JsApplicationContextUtils::On);
     BindNativeFunction(env, object, "off", MD_NAME, JsApplicationContextUtils::Off);
-    BindNativeFunction(env, object, "getApplicationContext", MD_NAME,
-        JsApplicationContextUtils::GetApplicationContext);
-    BindNativeFunction(env, object, "getRunningProcessInformation", MD_NAME,
-        JsApplicationContextUtils::GetRunningProcessInformation);
+    BindNativeFunction(env, object, "getApplicationContext", MD_NAME, JsApplicationContextUtils::GetApplicationContext);
+    BindNativeFunction(
+        env, object, "getRunningProcessInformation", MD_NAME, JsApplicationContextUtils::GetRunningProcessInformation);
     BindNativeFunction(env, object, "createModuleContext", MD_NAME, JsApplicationContextUtils::CreateModuleContext);
 }
 } // namespace Platform

@@ -45,7 +45,7 @@ const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, Di
     DialogAlignment::CENTER_START, DialogAlignment::CENTER_END, DialogAlignment::BOTTOM_START,
     DialogAlignment::BOTTOM_END };
 const std::regex DIMENSION_REGEX(R"(^[-+]?\d+(?:\.\d+)?(?:px|vp|fp|lpx)?$)", std::regex::icase);
-}
+} // namespace
 
 std::unique_ptr<TextPickerModel> TextPickerModel::textPickerInstance_ = nullptr;
 std::unique_ptr<TextPickerDialogModel> TextPickerDialogModel::textPickerDialogInstance_ = nullptr;
@@ -129,8 +129,7 @@ ButtonInfo ParseButtonStyle(const JSRef<JSObject>& pickerButtonParamObject)
 {
     ButtonInfo buttonInfo;
     if (pickerButtonParamObject->GetProperty("type")->IsNumber()) {
-        buttonInfo.type =
-            static_cast<ButtonType>(pickerButtonParamObject->GetProperty("type")->ToNumber<int32_t>());
+        buttonInfo.type = static_cast<ButtonType>(pickerButtonParamObject->GetProperty("type")->ToNumber<int32_t>());
     }
     if (pickerButtonParamObject->GetProperty("style")->IsNumber()) {
         auto styleModeIntValue = pickerButtonParamObject->GetProperty("style")->ToNumber<int32_t>();
@@ -951,8 +950,7 @@ void JSTextPicker::SetGradientHeight(const JSCallbackInfo& info)
                 height = pickerTheme->GetGradientHeight();
             }
         }
-        if ((height.Unit() == DimensionUnit::PERCENT) &&
-            ((height.Value() > 1.0f) || (height.Value() < 0.0f))) {
+        if ((height.Unit() == DimensionUnit::PERCENT) && ((height.Value() > 1.0f) || (height.Value() < 0.0f))) {
             if (pickerTheme) {
                 height = pickerTheme->GetGradientHeight();
             } else {
@@ -1159,7 +1157,7 @@ void JSTextPicker::SetSelectedIndex(const JSCallbackInfo& info)
     }
 }
 
-bool JSTextPicker::CheckDividerValue(const Dimension &dimension)
+bool JSTextPicker::CheckDividerValue(const Dimension& dimension)
 {
     if (dimension.Value() >= 0.0f && dimension.Unit() != DimensionUnit::PERCENT) {
         return true;
@@ -1184,12 +1182,12 @@ void JSTextPicker::SetDivider(const JSCallbackInfo& info)
 
     if (info.Length() >= 1 && info[0]->IsObject()) {
         JSRef<JSObject> obj = JSRef<JSObject>::Cast(info[0]);
-       
+
         Dimension strokeWidth = defaultStrokeWidth;
         if (ConvertFromJSValueNG(obj->GetProperty("strokeWidth"), strokeWidth) && CheckDividerValue(strokeWidth)) {
             divider.strokeWidth = strokeWidth;
         }
-        
+
         Color color = defaultColor;
         if (ConvertFromJSValue(obj->GetProperty("color"), color)) {
             divider.color = color;
@@ -1201,7 +1199,7 @@ void JSTextPicker::SetDivider(const JSCallbackInfo& info)
         }
 
         Dimension endMargin = defaultMargin;
-        if (ConvertFromJSValueNG(obj->GetProperty("endMargin"), endMargin) &&  CheckDividerValue(endMargin)) {
+        if (ConvertFromJSValueNG(obj->GetProperty("endMargin"), endMargin) && CheckDividerValue(endMargin)) {
             divider.endMargin = endMargin;
         }
     } else if (info.Length() >= 1 && info[0]->IsNull()) {

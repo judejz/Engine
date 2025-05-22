@@ -28,22 +28,22 @@
 namespace DistributedDB {
 class SQLiteLocalKvDBSnapshot : public IKvDBSnapshot {
 public:
-    explicit SQLiteLocalKvDBSnapshot(IKvDBConnection *connect);
+    explicit SQLiteLocalKvDBSnapshot(IKvDBConnection* connect);
     ~SQLiteLocalKvDBSnapshot();
 
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(SQLiteLocalKvDBSnapshot);
 
     // Get the value of the key
-    int Get(const Key &key, Value &value) const override;
+    int Get(const Key& key, Value& value) const override;
 
     // Get the entries of the key set
-    int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const override;
+    int GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const override;
 
     void Close();
 
 private:
-    IKvDBConnection *connect_;
+    IKvDBConnection* connect_;
 };
 } // namespace DistributedDB
 #endif // OMIT_MULTI_VER

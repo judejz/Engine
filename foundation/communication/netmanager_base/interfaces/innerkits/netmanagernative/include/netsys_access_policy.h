@@ -27,7 +27,7 @@ class NetworkAccessPolicy {
 public:
     NetworkAccessPolicy() = default;
     bool wifiAllow = true;     // true means allow. false means deny.
-    bool cellularAllow = true;  // true means allow. false means deny.
+    bool cellularAllow = true; // true means allow. false means deny.
 };
 
 class AccessPolicyParameter {

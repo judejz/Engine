@@ -19,18 +19,17 @@
 #include "single_ver_sync_engine.h"
 
 namespace DistributedDB {
-int SingleVerRelationalSyncer::Initialize(ISyncInterface *syncInterface, bool isNeedActive)
+int SingleVerRelationalSyncer::Initialize(ISyncInterface* syncInterface, bool isNeedActive)
 {
     int errCode = SingleVerSyncer::Initialize(syncInterface, isNeedActive);
     if (errCode != E_OK) {
         return errCode;
     }
     auto callback = [this] { SchemaChangeCallback(); };
-    return static_cast<RelationalDBSyncInterface *>(syncInterface)->
-        RegisterSchemaChangedCallback(callback);
+    return static_cast<RelationalDBSyncInterface*>(syncInterface)->RegisterSchemaChangedCallback(callback);
 }
 
-int SingleVerRelationalSyncer::Sync(const SyncParma &param, uint64_t connectionId)
+int SingleVerRelationalSyncer::Sync(const SyncParma& param, uint64_t connectionId)
 {
     if (QuerySyncPreCheck(param) != E_OK) {
         return -E_NOT_SUPPORT;
@@ -38,9 +37,9 @@ int SingleVerRelationalSyncer::Sync(const SyncParma &param, uint64_t connectionI
     return GenericSyncer::Sync(param, connectionId);
 }
 
-int SingleVerRelationalSyncer::PrepareSync(const SyncParma &param, uint32_t syncId, uint64_t connectionId)
+int SingleVerRelationalSyncer::PrepareSync(const SyncParma& param, uint32_t syncId, uint64_t connectionId)
 {
-    const auto &syncInterface = static_cast<RelationalDBSyncInterface *>(syncInterface_);
+    const auto& syncInterface = static_cast<RelationalDBSyncInterface*>(syncInterface_);
     std::vector<QuerySyncObject> tablesQuery;
     if (param.isQuerySync) {
         tablesQuery.push_back(param.syncQuery);
@@ -66,19 +65,19 @@ int SingleVerRelationalSyncer::PrepareSync(const SyncParma &param, uint32_t sync
     return E_OK;
 }
 
-int SingleVerRelationalSyncer::GenerateEachSyncTask(const SyncParma &param, uint32_t syncId,
-    const std::vector<QuerySyncObject> &tablesQuery, uint64_t connectionId, std::set<uint32_t> &subSyncIdSet)
+int SingleVerRelationalSyncer::GenerateEachSyncTask(const SyncParma& param, uint32_t syncId,
+    const std::vector<QuerySyncObject>& tablesQuery, uint64_t connectionId, std::set<uint32_t>& subSyncIdSet)
 {
     SyncParma subParam = param;
     subParam.isQuerySync = true;
     int errCode = E_OK;
-    for (const QuerySyncObject &table : tablesQuery) {
+    for (const QuerySyncObject& table : tablesQuery) {
         uint32_t subSyncId = GenerateSyncId();
         std::string hashTableName = DBCommon::TransferHashString(table.GetRelationTableName());
         LOGI("[SingleVerRelationalSyncer] SubSyncId %" PRIu32 " create by SyncId %" PRIu32 ", hashTableName = %s",
             subSyncId, syncId, STR_MASK(DBCommon::TransferStringToHex(hashTableName)));
         subParam.syncQuery = table;
-        subParam.onComplete = [this, subSyncId, syncId, param](const std::map<std::string, int> &devicesMap) {
+        subParam.onComplete = [this, subSyncId, syncId, param](const std::map<std::string, int>& devicesMap) {
             DoOnSubSyncComplete(subSyncId, syncId, param, devicesMap);
         };
         {
@@ -98,14 +97,14 @@ int SingleVerRelationalSyncer::GenerateEachSyncTask(const SyncParma &param, uint
 }
 
 void SingleVerRelationalSyncer::DoOnSubSyncComplete(const uint32_t subSyncId, const uint32_t syncId,
-    const SyncParma &param, const std::map<std::string, int> &devicesMap)
+    const SyncParma& param, const std::map<std::string, int>& devicesMap)
 {
     bool allFinish = true;
     {
         std::lock_guard<std::mutex> lockGuard(syncMapLock_);
         fullSyncIdMap_[syncId].erase(subSyncId);
         allFinish = fullSyncIdMap_[syncId].empty();
-        for (const auto &item : devicesMap) {
+        for (const auto& item : devicesMap) {
             resMap_[syncId][item.first][param.syncQuery.GetRelationTableName()] = static_cast<int>(item.second);
         }
     }
@@ -115,9 +114,9 @@ void SingleVerRelationalSyncer::DoOnSubSyncComplete(const uint32_t subSyncId, co
     }
 }
 
-void SingleVerRelationalSyncer::DoRollBack(std::set<uint32_t> &subSyncIdSet)
+void SingleVerRelationalSyncer::DoRollBack(std::set<uint32_t>& subSyncIdSet)
 {
-    for (const auto &removeId : subSyncIdSet) {
+    for (const auto& removeId : subSyncIdSet) {
         int retCode = RemoveSyncOperation(static_cast<int>(removeId));
         if (retCode != E_OK) {
             LOGW("[SingleVerRelationalSyncer] RemoveSyncOperation failed errCode:%d, syncId:%d", retCode, removeId);
@@ -125,7 +124,7 @@ void SingleVerRelationalSyncer::DoRollBack(std::set<uint32_t> &subSyncIdSet)
     }
 }
 
-void SingleVerRelationalSyncer::DoOnComplete(const SyncParma &param, uint32_t syncId)
+void SingleVerRelationalSyncer::DoOnComplete(const SyncParma& param, uint32_t syncId)
 {
     if (!param.relationOnComplete) {
         return;
@@ -136,10 +135,9 @@ void SingleVerRelationalSyncer::DoOnComplete(const SyncParma &param, uint32_t sy
         std::lock_guard<std::mutex> lockGuard(syncMapLock_);
         tmpMap = resMap_[syncId];
     }
-    for (const auto &devicesRes : tmpMap) {
-        for (const auto &tableRes : devicesRes.second) {
-            syncRes[devicesRes.first].push_back(
-                {tableRes.first, static_cast<DBStatus>(tableRes.second)});
+    for (const auto& devicesRes : tmpMap) {
+        for (const auto& tableRes : devicesRes.second) {
+            syncRes[devicesRes.first].push_back({ tableRes.first, static_cast<DBStatus>(tableRes.second) });
         }
     }
     param.relationOnComplete(syncRes);
@@ -172,14 +170,14 @@ void SingleVerRelationalSyncer::SchemaChangeCallback()
     }
 }
 
-int SingleVerRelationalSyncer::SyncConditionCheck(const SyncParma &param, const ISyncEngine *engine,
-    ISyncInterface *storage) const
+int SingleVerRelationalSyncer::SyncConditionCheck(
+    const SyncParma& param, const ISyncEngine* engine, ISyncInterface* storage) const
 {
     if (!param.isQuerySync) {
         return E_OK;
     }
     QuerySyncObject query = param.syncQuery;
-    int errCode = static_cast<RelationalDBSyncInterface *>(storage)->CheckAndInitQueryCondition(query);
+    int errCode = static_cast<RelationalDBSyncInterface*>(storage)->CheckAndInitQueryCondition(query);
     if (errCode != E_OK) {
         LOGE("[SingleVerRelationalSyncer] QuerySyncObject check failed");
         return errCode;
@@ -190,7 +188,7 @@ int SingleVerRelationalSyncer::SyncConditionCheck(const SyncParma &param, const 
     return E_OK;
 }
 
-int SingleVerRelationalSyncer::QuerySyncPreCheck(const SyncParma &param) const
+int SingleVerRelationalSyncer::QuerySyncPreCheck(const SyncParma& param) const
 {
     if (!param.syncQuery.GetRelationTableNames().empty()) {
         LOGE("[SingleVerRelationalSyncer] sync with not support query");
@@ -209,5 +207,5 @@ int SingleVerRelationalSyncer::QuerySyncPreCheck(const SyncParma &param) const
     }
     return E_OK;
 }
-}
+} // namespace DistributedDB
 #endif

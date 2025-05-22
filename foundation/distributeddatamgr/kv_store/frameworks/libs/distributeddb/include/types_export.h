@@ -25,13 +25,13 @@
 
 namespace DistributedDB {
 #ifdef _WIN32
-    #ifdef DB_DLL_EXPORT
-        #define DB_API __declspec(dllexport)
-    #else
-        #define DB_API
-    #endif
+#ifdef DB_DLL_EXPORT
+#define DB_API __declspec(dllexport)
 #else
-    #define DB_API __attribute__ ((visibility ("default")))
+#define DB_API
+#endif
+#else
+#define DB_API __attribute__((visibility("default")))
 #endif
 
 #define DB_SYMBOL DB_API
@@ -61,21 +61,21 @@ public:
     DB_API CipherPassword();
     DB_API ~CipherPassword();
 
-    DB_API bool operator==(const CipherPassword &input) const;
-    DB_API bool operator!=(const CipherPassword &input) const;
+    DB_API bool operator==(const CipherPassword& input) const;
+    DB_API bool operator!=(const CipherPassword& input) const;
 
     DB_API size_t GetSize() const;
-    DB_API const uint8_t *GetData() const;
-    DB_API int SetValue(const uint8_t *inputData, size_t inputSize);
+    DB_API const uint8_t* GetData() const;
+    DB_API int SetValue(const uint8_t* inputData, size_t inputSize);
     DB_API int Clear();
 
 private:
     static const size_t MAX_PASSWORD_SIZE = 128;
-    uint8_t data_[MAX_PASSWORD_SIZE] = {UCHAR_MAX};
+    uint8_t data_[MAX_PASSWORD_SIZE] = { UCHAR_MAX };
     size_t size_ = 0;
 };
 
-using PragmaData = void *;
+using PragmaData = void*;
 
 struct PragmaEntryDeviceIdentifier {
     Key key;
@@ -83,7 +83,7 @@ struct PragmaEntryDeviceIdentifier {
     std::string deviceIdentifier;
 };
 
-using KvStoreNbPublishAction = std::function<void (const Entry &local, const Entry *sync, bool isLocalLastest)>;
+using KvStoreNbPublishAction = std::function<void(const Entry& local, const Entry* sync, bool isLocalLastest)>;
 
 struct PragmaDeviceIdentifier {
     std::string deviceID;
@@ -92,7 +92,7 @@ struct PragmaDeviceIdentifier {
 
 enum WipePolicy {
     RETAIN_STALE_DATA = 1, // remote stale data will be retained in syncing when remote db rebuiled.
-    WIPE_STALE_DATA // remote stale data will be wiped when in syncing remote db rebuiled.
+    WIPE_STALE_DATA        // remote stale data will be wiped when in syncing remote db rebuiled.
 };
 
 // We don't parse, read or modify the array type, so there are not a corresponding array value
@@ -108,10 +108,10 @@ struct FieldValue {
 };
 
 enum PermissionCheckFlag {
-    CHECK_FLAG_SEND = 1, // send
-    CHECK_FLAG_RECEIVE = 2, // receive
+    CHECK_FLAG_SEND = 1,     // send
+    CHECK_FLAG_RECEIVE = 2,  // receive
     CHECK_FLAG_AUTOSYNC = 4, // autosync flag
-    CHECK_FLAG_SPONSOR = 8, // sync sponsor
+    CHECK_FLAG_SPONSOR = 8,  // sync sponsor
 };
 
 struct PermissionCheckParam {
@@ -137,24 +137,24 @@ struct PermissionConditionParam {
     int32_t instanceId = 0;
 };
 
-using PermissionCheckCallback = std::function<bool (const std::string &userId, const std::string &appId,
-    const std::string &storeId, uint8_t flag)>;
+using PermissionCheckCallback =
+    std::function<bool(const std::string& userId, const std::string& appId, const std::string& storeId, uint8_t flag)>;
 
-using PermissionCheckCallbackV2 = std::function<bool (const std::string &userId, const std::string &appId,
-    const std::string &storeId, const std::string &deviceId, uint8_t flag)>;
+using PermissionCheckCallbackV2 = std::function<bool(const std::string& userId, const std::string& appId,
+    const std::string& storeId, const std::string& deviceId, uint8_t flag)>;
 
-using PermissionCheckCallbackV3 = std::function<bool (const PermissionCheckParam &param, uint8_t flag)>;
+using PermissionCheckCallbackV3 = std::function<bool(const PermissionCheckParam& param, uint8_t flag)>;
 
-using StoreStatusNotifier = std::function<void (std::string userId, std::string appId, std::string storeId,
+using StoreStatusNotifier = std::function<void(std::string userId, std::string appId, std::string storeId,
     const std::string deviceId, bool onlineStatus)>; // status, 1: online, 0: offline
 
-using SyncActivationCheckCallback = std::function<bool (const std::string &userId, const std::string &appId,
-    const std::string &storeId)>;
+using SyncActivationCheckCallback =
+    std::function<bool(const std::string& userId, const std::string& appId, const std::string& storeId)>;
 
-using SyncActivationCheckCallbackV2 = std::function<bool (const ActivationCheckParam &param)>;
+using SyncActivationCheckCallbackV2 = std::function<bool(const ActivationCheckParam& param)>;
 
 using PermissionConditionCallback =
-    std::function<std::map<std::string, std::string> (const PermissionConditionParam &param)>;
+    std::function<std::map<std::string, std::string>(const PermissionConditionParam& param)>;
 
 enum AutoLaunchStatus {
     WRITE_OPENED = 1,
@@ -162,56 +162,41 @@ enum AutoLaunchStatus {
     INVALID_PARAM = 3, // AutoLaunchRequestCallback, if param check failed
 };
 
-using AutoLaunchNotifier = std::function<void (const std::string &userId,
-    const std::string &appId, const std::string &storeId, AutoLaunchStatus status)>;
+using AutoLaunchNotifier = std::function<void(
+    const std::string& userId, const std::string& appId, const std::string& storeId, AutoLaunchStatus status)>;
 
-enum SecurityLabel : int {
-    INVALID_SEC_LABEL = -1,
-    NOT_SET = 0,
-    S0,
-    S1,
-    S2,
-    S3,
-    S4
-};
+enum SecurityLabel : int { INVALID_SEC_LABEL = -1, NOT_SET = 0, S0, S1, S2, S3, S4 };
 
 // security flag type
-enum SecurityFlag : int {
-    INVALID_SEC_FLAG = -1,
-    ECE = 0,
-    SECE
-};
+enum SecurityFlag : int { INVALID_SEC_FLAG = -1, ECE = 0, SECE };
 
 struct SecurityOption {
     int securityLabel = 0; // the securityLabel is the class of data sensitive, see enum SecurityLabel
     int securityFlag = 0;  // the securityFlag is the encryption method of the file only used for S3 like 0:ECE, 1:SECE
-    bool operator==(const SecurityOption &rhs) const
+    bool operator==(const SecurityOption& rhs) const
     {
         return securityLabel == rhs.securityLabel && securityFlag == rhs.securityFlag;
     }
 };
 
 enum class ResultSetCacheMode : int {
-    CACHE_FULL_ENTRY = 0,       // Ordinary mode efficient when sequential access, the default mode
-    CACHE_ENTRY_ID_ONLY = 1,    // Special mode efficient when random access
+    CACHE_FULL_ENTRY = 0,    // Ordinary mode efficient when sequential access, the default mode
+    CACHE_ENTRY_ID_ONLY = 1, // Special mode efficient when random access
 };
 
 struct RemotePushNotifyInfo {
     std::string deviceId;
 };
-using RemotePushFinishedNotifier = std::function<void (const RemotePushNotifyInfo &info)>;
+using RemotePushFinishedNotifier = std::function<void(const RemotePushNotifyInfo& info)>;
 using RemotePushFinisheNotifier = RemotePushFinishedNotifier; // To correct spelling errors in the previous version
 
-enum class CompressAlgorithm : uint8_t {
-    NONE = 0,
-    ZLIB = 1
-};
+enum class CompressAlgorithm : uint8_t { NONE = 0, ZLIB = 1 };
 
 struct StoreInfo {
     std::string userId;
     std::string appId;
     std::string storeId;
 };
-using TranslateToDeviceIdCallback = std::function<std::string (const std::string &oriDevId, const StoreInfo &info)>;
+using TranslateToDeviceIdCallback = std::function<std::string(const std::string& oriDevId, const StoreInfo& info)>;
 } // namespace DistributedDB
 #endif // DISTRIBUTEDDB_TYPES_EXPORT_H

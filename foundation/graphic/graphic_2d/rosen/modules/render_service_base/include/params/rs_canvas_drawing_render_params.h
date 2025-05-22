@@ -34,6 +34,7 @@ public:
         isNeedProcess_ = isNeedProcess;
         needSync_ = true;
     }
+
 private:
     std::atomic<bool> isNeedProcess_ = false;
 };

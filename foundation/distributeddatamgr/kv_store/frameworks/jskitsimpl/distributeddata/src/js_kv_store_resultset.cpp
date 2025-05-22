@@ -25,8 +25,7 @@ namespace OHOS::DistributedData {
 
 napi_value JsKVStoreResultSet::Constructor(napi_env env)
 {
-    const napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("getCount", JsKVStoreResultSet::GetCount),
+    const napi_property_descriptor properties[] = { DECLARE_NAPI_FUNCTION("getCount", JsKVStoreResultSet::GetCount),
         DECLARE_NAPI_FUNCTION("getPosition", JsKVStoreResultSet::GetPosition),
         DECLARE_NAPI_FUNCTION("moveToFirst", JsKVStoreResultSet::MoveToFirst),
         DECLARE_NAPI_FUNCTION("moveToLast", JsKVStoreResultSet::MoveToLast),
@@ -38,8 +37,7 @@ napi_value JsKVStoreResultSet::Constructor(napi_env env)
         DECLARE_NAPI_FUNCTION("isLast", JsKVStoreResultSet::IsLast),
         DECLARE_NAPI_FUNCTION("isBeforeFirst", JsKVStoreResultSet::IsBeforeFirst),
         DECLARE_NAPI_FUNCTION("isAfterLast", JsKVStoreResultSet::IsAfterLast),
-        DECLARE_NAPI_FUNCTION("getEntry", JsKVStoreResultSet::GetEntry)
-    };
+        DECLARE_NAPI_FUNCTION("getEntry", JsKVStoreResultSet::GetEntry) };
     size_t count = sizeof(properties) / sizeof(properties[0]);
     return JSUtil::DefineClass(env, "KVStoreResultSet", properties, count, JsKVStoreResultSet::New);
 }
@@ -52,7 +50,7 @@ napi_value JsKVStoreResultSet::New(napi_env env, napi_callback_info info)
     NAPI_ASSERT(env, ctxt->status == napi_ok, "invalid arguments!");
 
     JsKVStoreResultSet* resultSet = new (std::nothrow) JsKVStoreResultSet();
-    NAPI_ASSERT(env, resultSet !=nullptr, "no memory for resultSet");
+    NAPI_ASSERT(env, resultSet != nullptr, "no memory for resultSet");
 
     auto finalize = [](napi_env env, void* data, void* hint) {
         ZLOGD("kvStoreResultSet finalize.");

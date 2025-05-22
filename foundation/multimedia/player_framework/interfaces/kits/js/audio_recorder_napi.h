@@ -43,7 +43,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     static napi_value CreateAudioRecorder(napi_env env, napi_callback_info info);
     static napi_value CreateAudioRecorderAsync(napi_env env, napi_callback_info info);
     static napi_value Prepare(napi_env env, napi_callback_info info);
@@ -55,8 +55,8 @@ private:
     static napi_value Release(napi_env env, napi_callback_info info);
     static napi_value On(napi_env env, napi_callback_info info);
     void ErrorCallback(MediaServiceExtErrCode errCode);
-    void StateCallback(const std::string &callbackName);
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
+    void StateCallback(const std::string& callbackName);
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
     void CancelCallback();
     struct AudioRecorderProperties {
         AudioRecorderProperties();
@@ -69,12 +69,12 @@ private:
         int32_t numberOfChannels;
         Location location;
     };
-    int32_t GetAudioProperties(napi_env env, napi_value args, AudioRecorderProperties &properties);
-    bool GetAudioEncAndFileFormat(napi_env env, napi_value args, AudioRecorderProperties &properties);
-    int32_t GetAudioUriPath(napi_env env, napi_value args, std::string &uriPath);
-    int32_t OnPrepare(const std::string &uriPath, const AudioRecorderProperties &properties);
-    int32_t SetUri(const std::string &uriPath);
-    int32_t CheckValidPath(const std::string &filePath, std::string &realPath);
+    int32_t GetAudioProperties(napi_env env, napi_value args, AudioRecorderProperties& properties);
+    bool GetAudioEncAndFileFormat(napi_env env, napi_value args, AudioRecorderProperties& properties);
+    int32_t GetAudioUriPath(napi_env env, napi_value args, std::string& uriPath);
+    int32_t OnPrepare(const std::string& uriPath, const AudioRecorderProperties& properties);
+    int32_t SetUri(const std::string& uriPath);
+    int32_t CheckValidPath(const std::string& filePath, std::string& realPath);
     AudioRecorderNapi();
     ~AudioRecorderNapi();
 

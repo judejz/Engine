@@ -380,10 +380,7 @@ enum class BorderImageDirection {
     END,
 };
 
-enum class TimePickerFormat {
-    HOUR_MINUTE,
-    HOUR_MINUTE_SECOND
-};
+enum class TimePickerFormat { HOUR_MINUTE, HOUR_MINUTE_SECOND };
 
 enum class SrcType {
     UNSUPPORTED = -1,

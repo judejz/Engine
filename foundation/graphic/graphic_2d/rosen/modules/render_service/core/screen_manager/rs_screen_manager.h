@@ -61,14 +61,8 @@ public:
 
     virtual void SetScreenMirror(ScreenId id, ScreenId toMirror) = 0;
 
-    virtual ScreenId CreateVirtualScreen(
-        const std::string &name,
-        uint32_t width,
-        uint32_t height,
-        sptr<Surface> surface,
-        ScreenId mirrorId = 0,
-        int flags = 0,
-        std::vector<uint64_t> whiteList = {}) = 0;
+    virtual ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height,
+        sptr<Surface> surface, ScreenId mirrorId = 0, int flags = 0, std::vector<uint64_t> whiteList = {}) = 0;
 
     virtual int32_t SetVirtualScreenBlackList(ScreenId id, const std::vector<uint64_t>& blackList) = 0;
 
@@ -82,7 +76,7 @@ public:
     virtual void GetCastScreenBlackList(std::unordered_set<uint64_t>& screenBlackList) = 0;
 
     virtual bool GetCastScreenEnableSkipWindow(ScreenId id) = 0;
-    
+
     virtual std::unordered_set<uint64_t> GetVirtualScreenBlackList(ScreenId id) = 0;
 
     virtual int32_t SetVirtualScreenSurface(ScreenId id, sptr<Surface> surface) = 0;
@@ -133,9 +127,9 @@ public:
     // Can only be called after QueryScreenState and the state is ScreenState::HDI_OUTPUT_ENABLE;
     virtual std::shared_ptr<HdiOutput> GetOutput(ScreenId id) const = 0;
 
-    virtual int32_t AddScreenChangeCallback(const sptr<RSIScreenChangeCallback> &callback) = 0;
+    virtual int32_t AddScreenChangeCallback(const sptr<RSIScreenChangeCallback>& callback) = 0;
 
-    virtual void RemoveScreenChangeCallback(const sptr<RSIScreenChangeCallback> &callback) = 0;
+    virtual void RemoveScreenChangeCallback(const sptr<RSIScreenChangeCallback>& callback) = 0;
 
     virtual void ProcessScreenHotPlugEvents() = 0;
 
@@ -212,7 +206,7 @@ public:
     virtual bool IsScreenPowerOff(ScreenId id) const = 0;
 
     virtual void DisablePowerOffRenderControl(ScreenId id) = 0;
-    
+
     virtual int GetDisableRenderControlScreensCount() const = 0;
 
 #ifdef USE_VIDEO_PROCESSING_ENGINE
@@ -220,7 +214,7 @@ public:
 #endif
 
 #ifdef RS_SUBSCRIBE_SENSOR_ENABLE
-    virtual void HandlePostureData(const SensorEvent * const event) = 0;
+    virtual void HandlePostureData(const SensorEvent* const event) = 0;
 #endif
     virtual void ForceRefreshOneFrameIfNoRNV() = 0;
 
@@ -237,19 +231,15 @@ struct ScreenHotPlugEvent {
     bool connected = false;
 };
 
-enum class FoldState : uint32_t {
-    UNKNOW,
-    FOLDED,
-    EXPAND
-};
+enum class FoldState : uint32_t { UNKNOW, FOLDED, EXPAND };
 
 class RSScreenManager : public OHOS::Rosen::RSScreenManager {
 public:
     static sptr<OHOS::Rosen::RSScreenManager> GetInstance() noexcept;
 
     // noncopyable
-    RSScreenManager(const RSScreenManager &) = delete;
-    RSScreenManager &operator=(const RSScreenManager &) = delete;
+    RSScreenManager(const RSScreenManager&) = delete;
+    RSScreenManager& operator=(const RSScreenManager&) = delete;
 
     bool Init() noexcept override;
 
@@ -264,14 +254,8 @@ public:
 
     void SetScreenMirror(ScreenId id, ScreenId toMirror) override;
 
-    ScreenId CreateVirtualScreen(
-        const std::string &name,
-        uint32_t width,
-        uint32_t height,
-        sptr<Surface> surface,
-        ScreenId mirrorId,
-        int32_t flags,
-        std::vector<uint64_t> whiteList) override;
+    ScreenId CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height, sptr<Surface> surface,
+        ScreenId mirrorId, int32_t flags, std::vector<uint64_t> whiteList) override;
 
     int32_t SetVirtualScreenBlackList(ScreenId id, const std::vector<uint64_t>& blackList) override;
 
@@ -285,7 +269,7 @@ public:
     void GetCastScreenBlackList(std::unordered_set<uint64_t>& screenBlackList) override;
 
     bool GetCastScreenEnableSkipWindow(ScreenId id) override;
-    
+
     std::unordered_set<uint64_t> GetVirtualScreenBlackList(ScreenId id) override;
 
     int32_t SetVirtualScreenSurface(ScreenId id, sptr<Surface> surface) override;
@@ -318,7 +302,7 @@ public:
 
     ScreenRotation GetScreenCorrection(ScreenId id) const override;
 
-    RSScreenData GetScreenData(ScreenId id) const  override;
+    RSScreenData GetScreenData(ScreenId id) const override;
 
     ScreenInfo QueryDefaultScreenInfo() const override;
 
@@ -332,9 +316,9 @@ public:
 
     std::shared_ptr<HdiOutput> GetOutput(ScreenId id) const override;
 
-    int32_t AddScreenChangeCallback(const sptr<RSIScreenChangeCallback> &callback) override;
+    int32_t AddScreenChangeCallback(const sptr<RSIScreenChangeCallback>& callback) override;
 
-    void RemoveScreenChangeCallback(const sptr<RSIScreenChangeCallback> &callback) override;
+    void RemoveScreenChangeCallback(const sptr<RSIScreenChangeCallback>& callback) override;
 
     void ProcessScreenHotPlugEvents() override;
 
@@ -428,7 +412,7 @@ public:
 #endif
 
 #ifdef RS_SUBSCRIBE_SENSOR_ENABLE
-    void HandlePostureData(const SensorEvent * const event) override;
+    void HandlePostureData(const SensorEvent* const event) override;
 #endif
     void ForceRefreshOneFrameIfNoRNV() override;
 
@@ -440,19 +424,19 @@ private:
     RSScreenManager();
     ~RSScreenManager() noexcept override;
 
-    static void OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connected, void *data);
-    void OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected);
-    static void OnRefresh(ScreenId id, void *data);
+    static void OnHotPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data);
+    void OnHotPlugEvent(std::shared_ptr<HdiOutput>& output, bool connected);
+    static void OnRefresh(ScreenId id, void* data);
     void OnRefreshEvent(ScreenId id);
-    static void OnHwcDead(void *data);
+    static void OnHwcDead(void* data);
     void OnHwcDeadEvent();
-    static void OnScreenVBlankIdle(uint32_t devId, uint64_t ns, void *data);
+    static void OnScreenVBlankIdle(uint32_t devId, uint64_t ns, void* data);
     void OnScreenVBlankIdleEvent(uint32_t devId, uint64_t ns);
     void CleanAndReinit();
-    void ProcessScreenConnectedLocked(std::shared_ptr<HdiOutput> &output);
-    void AddScreenToHgm(std::shared_ptr<HdiOutput> &output);
-    void ProcessScreenDisConnectedLocked(std::shared_ptr<HdiOutput> &output);
-    void RemoveScreenFromHgm(std::shared_ptr<HdiOutput> &output);
+    void ProcessScreenConnectedLocked(std::shared_ptr<HdiOutput>& output);
+    void AddScreenToHgm(std::shared_ptr<HdiOutput>& output);
+    void ProcessScreenDisConnectedLocked(std::shared_ptr<HdiOutput>& output);
+    void RemoveScreenFromHgm(std::shared_ptr<HdiOutput>& output);
     void HandleDefaultScreenDisConnectedLocked();
     void ForceRefreshOneFrame() const;
     std::vector<ScreenHotPlugEvent> pendingHotPlugEvents_;
@@ -499,7 +483,7 @@ private:
 
     mutable std::mutex mutex_;
     mutable std::mutex blackListMutex_;
-    HdiBackend *composer_ = nullptr;
+    HdiBackend* composer_ = nullptr;
     ScreenId defaultScreenId_ = INVALID_SCREEN_ID;
     std::map<ScreenId, std::unique_ptr<OHOS::Rosen::RSScreen>> screens_;
     std::queue<ScreenId> freeVirtualScreenIds_;

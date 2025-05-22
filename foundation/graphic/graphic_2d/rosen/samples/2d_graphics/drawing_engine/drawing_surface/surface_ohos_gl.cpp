@@ -20,10 +20,7 @@
 
 namespace OHOS {
 namespace Rosen {
-SurfaceOhosGl::SurfaceOhosGl(const sptr<Surface>& producer)
-    : SurfaceOhos(producer), frame_(nullptr)
-{
-}
+SurfaceOhosGl::SurfaceOhosGl(const sptr<Surface>& producer) : SurfaceOhos(producer), frame_(nullptr) {}
 
 SurfaceOhosGl::~SurfaceOhosGl()
 {

@@ -30,9 +30,8 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SYSTEM_PLAY
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-static AutoRegisterFilter<SurfaceEncoderFilter> g_registerSurfaceEncoderFilter("builtin.recorder.videoencoder",
-    FilterType::FILTERTYPE_VENC,
-    [](const std::string& name, const FilterType type) {
+static AutoRegisterFilter<SurfaceEncoderFilter> g_registerSurfaceEncoderFilter(
+    "builtin.recorder.videoencoder", FilterType::FILTERTYPE_VENC, [](const std::string& name, const FilterType type) {
         return std::make_shared<SurfaceEncoderFilter>(name, FilterType::FILTERTYPE_VENC);
     });
 
@@ -40,9 +39,8 @@ class SurfaceEncoderFilterLinkCallback : public FilterLinkCallback {
 public:
     explicit SurfaceEncoderFilterLinkCallback(std::shared_ptr<SurfaceEncoderFilter> surfaceEncoderFilter)
         : surfaceEncoderFilter_(std::move(surfaceEncoderFilter))
-    {
-    }
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &queue, std::shared_ptr<Meta> &meta) override
+    {}
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& queue, std::shared_ptr<Meta>& meta) override
     {
         if (auto surfaceEncoderFilter = surfaceEncoderFilter_.lock()) {
             surfaceEncoderFilter->OnLinkedResult(queue, meta);
@@ -50,7 +48,7 @@ public:
             MEDIA_LOG_I("invalid surfaceEncoderFilter");
         }
     }
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta) override
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto surfaceEncoderFilter = surfaceEncoderFilter_.lock()) {
             surfaceEncoderFilter->OnUnlinkedResult(meta);
@@ -58,7 +56,7 @@ public:
             MEDIA_LOG_I("invalid surfaceEncoderFilter");
         }
     }
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta) override
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta) override
     {
         if (auto surfaceEncoderFilter = surfaceEncoderFilter_.lock()) {
             surfaceEncoderFilter->OnUpdatedResult(meta);
@@ -66,6 +64,7 @@ public:
             MEDIA_LOG_I("invalid surfaceEncoderFilter");
         }
     }
+
 private:
     std::weak_ptr<SurfaceEncoderFilter> surfaceEncoderFilter_;
 };
@@ -74,8 +73,7 @@ class SurfaceEncoderAdapterCallback : public EncoderAdapterCallback {
 public:
     explicit SurfaceEncoderAdapterCallback(std::shared_ptr<SurfaceEncoderFilter> surfaceEncoderFilter)
         : surfaceEncoderFilter_(std::move(surfaceEncoderFilter))
-    {
-    }
+    {}
 
     void OnError(MediaAVCodec::AVCodecErrorType type, int32_t errorCode)
     {
@@ -86,15 +84,13 @@ public:
         }
     }
 
-    void OnOutputFormatChanged(const std::shared_ptr<Meta> &format)
-    {
-    }
+    void OnOutputFormatChanged(const std::shared_ptr<Meta>& format) {}
 
 private:
     std::weak_ptr<SurfaceEncoderFilter> surfaceEncoderFilter_;
 };
 
-SurfaceEncoderFilter::SurfaceEncoderFilter(std::string name, FilterType type): Filter(name, type)
+SurfaceEncoderFilter::SurfaceEncoderFilter(std::string name, FilterType type) : Filter(name, type)
 {
     MEDIA_LOG_I("encoder filter create");
 }
@@ -106,14 +102,14 @@ SurfaceEncoderFilter::~SurfaceEncoderFilter()
 
 void SurfaceEncoderFilter::OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode)
 {
-    MEDIA_LOG_E("AVCodec error happened. ErrorType: %{public}d, errorCode: %{public}d",
-        static_cast<int32_t>(errorType), errorCode);
+    MEDIA_LOG_E("AVCodec error happened. ErrorType: %{public}d, errorCode: %{public}d", static_cast<int32_t>(errorType),
+        errorCode);
     if (eventReceiver_ != nullptr) {
-        eventReceiver_->OnEvent({"surface_encoder_filter", EventType::EVENT_ERROR, MSERR_VID_ENC_FAILED});
+        eventReceiver_->OnEvent({ "surface_encoder_filter", EventType::EVENT_ERROR, MSERR_VID_ENC_FAILED });
     }
 }
 
-Status SurfaceEncoderFilter::SetCodecFormat(const std::shared_ptr<Meta> &format)
+Status SurfaceEncoderFilter::SetCodecFormat(const std::shared_ptr<Meta>& format)
 {
     MEDIA_LOG_I("SetCodecFormat");
     std::string codecMimeType;
@@ -125,8 +121,8 @@ Status SurfaceEncoderFilter::SetCodecFormat(const std::shared_ptr<Meta> &format)
     return Status::OK;
 }
 
-void SurfaceEncoderFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
-    const std::shared_ptr<FilterCallback> &callback)
+void SurfaceEncoderFilter::Init(
+    const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback)
 {
     MEDIA_LOG_I("Init");
     eventReceiver_ = receiver;
@@ -144,14 +140,14 @@ void SurfaceEncoderFilter::Init(const std::shared_ptr<EventReceiver> &receiver,
             mediaCodec_->SetEncoderAdapterCallback(encoderAdapterCallback);
         } else {
             MEDIA_LOG_I("Init mediaCodec fail");
-            eventReceiver_->OnEvent({"surface_encoder_filter", EventType::EVENT_ERROR, Status::ERROR_UNKNOWN});
+            eventReceiver_->OnEvent({ "surface_encoder_filter", EventType::EVENT_ERROR, Status::ERROR_UNKNOWN });
         }
         surface_ = nullptr;
         isUpdateCodecNeeded_ = false;
     }
 }
 
-Status SurfaceEncoderFilter::Configure(const std::shared_ptr<Meta> &parameter)
+Status SurfaceEncoderFilter::Configure(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("Configure");
     if (mediaCodec_ == nullptr) {
@@ -161,7 +157,7 @@ Status SurfaceEncoderFilter::Configure(const std::shared_ptr<Meta> &parameter)
     return mediaCodec_->Configure(parameter);
 }
 
-Status SurfaceEncoderFilter::SetWatermark(std::shared_ptr<AVBuffer> &waterMarkBuffer)
+Status SurfaceEncoderFilter::SetWatermark(std::shared_ptr<AVBuffer>& waterMarkBuffer)
 {
     MEDIA_LOG_I("SetWatermark");
     if (mediaCodec_ == nullptr) {
@@ -200,8 +196,8 @@ sptr<Surface> SurfaceEncoderFilter::GetInputSurface()
 Status SurfaceEncoderFilter::DoPrepare()
 {
     MEDIA_LOG_I("Prepare");
-    filterCallback_->OnCallback(shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED,
-        StreamType::STREAMTYPE_ENCODED_VIDEO);
+    filterCallback_->OnCallback(
+        shared_from_this(), FilterCallBackCommand::NEXT_FILTER_NEEDED, StreamType::STREAMTYPE_ENCODED_VIDEO);
     return Status::OK;
 }
 
@@ -273,7 +269,7 @@ Status SurfaceEncoderFilter::NotifyEos(int64_t pts)
     return mediaCodec_->NotifyEos(pts);
 }
 
-void SurfaceEncoderFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
+void SurfaceEncoderFilter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     if (mediaCodec_ == nullptr) {
@@ -282,8 +278,7 @@ void SurfaceEncoderFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
     bool isEos = false;
     int64_t eosPts = UINT32_MAX;
     if (parameter->Find(Tag::MEDIA_END_OF_STREAM) != parameter->end() &&
-        parameter->Get<Tag::MEDIA_END_OF_STREAM>(isEos) &&
-        parameter->Get<Tag::USER_FRAME_PTS>(eosPts)) {
+        parameter->Get<Tag::MEDIA_END_OF_STREAM>(isEos) && parameter->Get<Tag::USER_FRAME_PTS>(eosPts)) {
         if (isEos) {
             MEDIA_LOG_I("lastBuffer PTS: " PUBLIC_LOG_D64, eosPts);
             NotifyEos(eosPts);
@@ -293,12 +288,12 @@ void SurfaceEncoderFilter::SetParameter(const std::shared_ptr<Meta> &parameter)
     mediaCodec_->SetParameter(parameter);
 }
 
-void SurfaceEncoderFilter::GetParameter(std::shared_ptr<Meta> &parameter)
+void SurfaceEncoderFilter::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("GetParameter");
 }
 
-Status SurfaceEncoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status SurfaceEncoderFilter::LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("LinkNext");
     nextFilter_ = nextFilter;
@@ -309,13 +304,13 @@ Status SurfaceEncoderFilter::LinkNext(const std::shared_ptr<Filter> &nextFilter,
     return Status::OK;
 }
 
-Status SurfaceEncoderFilter::UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status SurfaceEncoderFilter::UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UpdateNext");
     return Status::OK;
 }
 
-Status SurfaceEncoderFilter::UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType)
+Status SurfaceEncoderFilter::UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType)
 {
     MEDIA_LOG_I("UnLinkNext");
     return Status::OK;
@@ -326,16 +321,16 @@ FilterType SurfaceEncoderFilter::GetFilterType()
     return filterType_;
 }
 
-Status SurfaceEncoderFilter::OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status SurfaceEncoderFilter::OnLinked(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnLinked");
     onLinkedResultCallback_ = callback;
     return Status::OK;
 }
 
-Status SurfaceEncoderFilter::OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-    const std::shared_ptr<FilterLinkCallback> &callback)
+Status SurfaceEncoderFilter::OnUpdated(
+    StreamType inType, const std::shared_ptr<Meta>& meta, const std::shared_ptr<FilterLinkCallback>& callback)
 {
     MEDIA_LOG_I("OnUpdated");
     return Status::OK;
@@ -347,8 +342,8 @@ Status SurfaceEncoderFilter::OnUnLinked(StreamType inType, const std::shared_ptr
     return Status::OK;
 }
 
-void SurfaceEncoderFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue,
-    std::shared_ptr<Meta> &meta)
+void SurfaceEncoderFilter::OnLinkedResult(
+    const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnLinkedResult");
     mediaCodec_->SetOutputBufferQueue(outputBufferQueue);
@@ -357,18 +352,18 @@ void SurfaceEncoderFilter::OnLinkedResult(const sptr<AVBufferQueueProducer> &out
     }
 }
 
-void SurfaceEncoderFilter::OnUpdatedResult(std::shared_ptr<Meta> &meta)
+void SurfaceEncoderFilter::OnUpdatedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUpdatedResult");
 }
 
-void SurfaceEncoderFilter::OnUnlinkedResult(std::shared_ptr<Meta> &meta)
+void SurfaceEncoderFilter::OnUnlinkedResult(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("OnUnlinkedResult");
 }
 
-void SurfaceEncoderFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
-    const std::string &bundleName, uint64_t instanceId)
+void SurfaceEncoderFilter::SetCallingInfo(
+    int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId)
 {
     appUid_ = appUid;
     appPid_ = appPid;
@@ -379,5 +374,5 @@ void SurfaceEncoderFilter::SetCallingInfo(int32_t appUid, int32_t appPid,
     }
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

@@ -37,7 +37,7 @@ struct sw_sync_create_fence_data {
 };
 
 #define SYNC_IOC_CREATE_SW_SYNC_FENCE _IOWR('W', 0, struct sw_sync_create_fence_data)
-#define SYNC_IOC_INCREASE_TIMELINE    _IOW('W', 1, unsigned int)
+#define SYNC_IOC_INCREASE_TIMELINE _IOW('W', 1, unsigned int)
 
 static inline bool IsSupportSoftwareSync(void)
 {

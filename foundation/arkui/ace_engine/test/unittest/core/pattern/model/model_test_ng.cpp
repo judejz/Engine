@@ -44,12 +44,12 @@ using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-    uint32_t testKey = UINT32_MAX / 2;
-    std::string testPath = "/data/local";
-    constexpr int32_t PLATFORM_VERSION_11 = 11;
-    Render3D::SurfaceType testSurfaceType = OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
-    ModelViewContext testContext { "moudleTest", "moudleTest", testSurfaceType };
-}
+uint32_t testKey = UINT32_MAX / 2;
+std::string testPath = "/data/local";
+constexpr int32_t PLATFORM_VERSION_11 = 11;
+Render3D::SurfaceType testSurfaceType = OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
+ModelViewContext testContext { "moudleTest", "moudleTest", testSurfaceType };
+} // namespace
 
 class TestSceneAdapter : public Render3D::ISceneAdapter {
     bool LoadPluginsAndInit()
@@ -82,6 +82,7 @@ class ModelTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
+
 private:
     ModelViewNG modelViewNG;
 };
@@ -106,7 +107,7 @@ HWTEST_F(ModelTestNg, ModelViewNgTest001, TestSize.Level1)
     auto pipeline = PipelineContext::GetCurrentContext();
     ASSERT_NE(pipeline, nullptr);
     pipeline->SetMinPlatformVersion(PLATFORM_VERSION_11);
-    
+
     // Create ModelViewNG
     modelViewNG.Create(testContext);
 
@@ -470,4 +471,3 @@ HWTEST_F(ModelTestNg, ModelViewNgTest006, TestSize.Level1)
     EXPECT_EQ(modelTouchHandler.HandleTouchEvent(touchEventInfo, 0, 0), true);
 }
 } // namespace OHOS::Ace::NG
-

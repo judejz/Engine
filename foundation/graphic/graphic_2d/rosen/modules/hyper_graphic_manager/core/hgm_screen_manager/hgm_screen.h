@@ -116,14 +116,14 @@ private:
     class ScreenProfile {
     public:
         ScreenProfile(int32_t width, int32_t height, uint32_t rate, int32_t modeId)
-            : width_(width), height_(height), refreshrate_(rate), modeId_(modeId) {}
+            : width_(width), height_(height), refreshrate_(rate), modeId_(modeId)
+        {}
 
         ~ScreenProfile() = default;
 
         bool operator==(const ScreenProfile& rValue) const
         {
-            if (rValue.GetWidth() != width_ || rValue.GetHeight() != height_ ||
-                rValue.GetRate() != refreshrate_) {
+            if (rValue.GetWidth() != width_ || rValue.GetHeight() != height_ || rValue.GetRate() != refreshrate_) {
                 return false;
             }
             return true;
@@ -182,5 +182,5 @@ private:
     uint32_t minRefreshRateRange_ = 1;
     uint32_t maxRefreshRateRange_ = 120;
 };
-} // namespace Ohos::Rosen
+} // namespace OHOS::Rosen
 #endif // HGM_SCREEN_H

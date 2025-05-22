@@ -37,7 +37,7 @@ static tuple<bool, int64_t, bool, int64_t, unique_ptr<char[]>> GetReadTextArg(na
     int64_t len = 0;
     bool succ = false;
     bool hasLen = false;
-    unique_ptr<char[]> encoding { new char[]{ "utf-8" } };
+    unique_ptr<char[]> encoding { new char[] { "utf-8" } };
 
     if (op.HasProp("offset") && !op.GetProp("offset").TypeIs(napi_undefined)) {
         tie(succ, offset) = op.GetProp("offset").ToInt64();
@@ -68,19 +68,19 @@ static tuple<bool, int64_t, bool, int64_t, unique_ptr<char[]>> GetReadTextArg(na
     return { true, offset, hasLen, len, move(encoding) };
 }
 
-static NError ReadTextAsync(const std::string &path, std::shared_ptr<AsyncReadTextArg> arg, int64_t offset,
-                            bool hasLen, int64_t len)
+static NError ReadTextAsync(
+    const std::string& path, std::shared_ptr<AsyncReadTextArg> arg, int64_t offset, bool hasLen, int64_t len)
 {
     OHOS::DistributedFS::FDGuard sfd;
     struct stat statbf;
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!open_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
     }
-    int ret = uv_fs_open(nullptr, open_req.get(), path.c_str(), O_RDONLY,
-                         S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
+    int ret =
+        uv_fs_open(nullptr, open_req.get(), path.c_str(), O_RDONLY, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
     if (ret < 0) {
         HILOGE("Failed to open file, ret: %{public}d", ret);
         return NError(errno);
@@ -103,9 +103,9 @@ static NError ReadTextAsync(const std::string &path, std::shared_ptr<AsyncReadTe
 
     len = (!hasLen || len > statbf.st_size) ? statbf.st_size : len;
     string buffer(len, '\0');
-    uv_buf_t readbuf = uv_buf_init(const_cast<char *>(buffer.c_str()), static_cast<unsigned int>(len));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    uv_buf_t readbuf = uv_buf_init(const_cast<char*>(buffer.c_str()), static_cast<unsigned int>(len));
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!read_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -121,23 +121,21 @@ static NError ReadTextAsync(const std::string &path, std::shared_ptr<AsyncReadTe
 
 static int OpenFile(const std::string& path)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup
-    };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (open_req == nullptr) {
         HILOGE("Failed to request heap memory.");
         return -ENOMEM;
     }
 
-    return uv_fs_open(nullptr, open_req.get(), path.c_str(), O_RDONLY,
-        S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
+    return uv_fs_open(nullptr, open_req.get(), path.c_str(), O_RDONLY, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP, nullptr);
 }
 
 static int ReadFromFile(int fd, int64_t offset, string& buffer)
 {
-    uv_buf_t readbuf = uv_buf_init(const_cast<char *>(buffer.c_str()), static_cast<unsigned int>(buffer.size()));
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    uv_buf_t readbuf = uv_buf_init(const_cast<char*>(buffer.c_str()), static_cast<unsigned int>(buffer.size()));
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> read_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (read_req == nullptr) {
         HILOGE("Failed to request heap memory.");
         return -ENOMEM;
@@ -241,8 +239,8 @@ napi_value ReadText::Async(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_READTEXT_NAME, cbExec, cbComplete).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD)]);

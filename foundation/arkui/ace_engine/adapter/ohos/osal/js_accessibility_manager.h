@@ -108,11 +108,9 @@ public:
     bool SendAccessibilitySyncEvent(
         const AccessibilityEvent& accessibilityEvent, Accessibility::AccessibilityEventInfo eventInfo);
     bool TransferAccessibilityAsyncEvent(
-        const Accessibility::AccessibilityEventInfo& eventInfo,
-        int64_t uiExtensionOffset) override;
+        const Accessibility::AccessibilityEventInfo& eventInfo, int64_t uiExtensionOffset) override;
     void SendExtensionAccessibilityEvent(
-        const Accessibility::AccessibilityEventInfo& eventInfo,
-        int64_t uiExtensionOffset) override;
+        const Accessibility::AccessibilityEventInfo& eventInfo, int64_t uiExtensionOffset) override;
     void SearchElementInfoByAccessibilityId(const int64_t elementId, const int32_t requestId,
         Accessibility::AccessibilityElementOperatorCallback& callback, const int32_t mode, const int32_t windowId);
     void SearchElementInfosByText(const int64_t elementId, const std::string& text, const int32_t requestId,
@@ -146,8 +144,8 @@ public:
     bool ExecuteWebActionNG(int64_t elementId, Accessibility::ActionType action, const RefPtr<NG::FrameNode>& frameNode,
         const RefPtr<NG::PipelineContext>& ngPipeline);
     void SetWebAccessibilityState(bool state);
-    void UpdateAccessibilityFocusId(const RefPtr<PipelineBase>& context, int64_t accessibilityId,
-        bool isFocus) override;
+    void UpdateAccessibilityFocusId(
+        const RefPtr<PipelineBase>& context, int64_t accessibilityId, bool isFocus) override;
     int64_t GetAccessibilityFocusId() const override;
 #endif
     void GetResultOfFocusMoveSearchNG(
@@ -156,16 +154,16 @@ public:
     std::string GetPagePath();
 
     void RegisterAccessibilityChildTreeCallback(
-        int64_t elementId, const std::shared_ptr<AccessibilityChildTreeCallback> &callback) override;
+        int64_t elementId, const std::shared_ptr<AccessibilityChildTreeCallback>& callback) override;
 
     void DeregisterAccessibilityChildTreeCallback(int64_t elementId) override;
 
-    void RegisterInteractionOperationAsChildTree(uint32_t parentWindowId, int32_t parentTreeId,
-        int64_t parentElementId) override;
-    void SetAccessibilityGetParentRectHandler(std::function<void(int32_t &, int32_t &)> &&callback) override;
+    void RegisterInteractionOperationAsChildTree(
+        uint32_t parentWindowId, int32_t parentTreeId, int64_t parentElementId) override;
+    void SetAccessibilityGetParentRectHandler(std::function<void(int32_t&, int32_t&)>&& callback) override;
     void DeregisterInteractionOperationAsChildTree() override;
-    void SendEventToAccessibilityWithNode(const AccessibilityEvent& accessibilityEvent,
-        const RefPtr<AceType>& node, const RefPtr<PipelineBase>& context) override;
+    void SendEventToAccessibilityWithNode(const AccessibilityEvent& accessibilityEvent, const RefPtr<AceType>& node,
+        const RefPtr<PipelineBase>& context) override;
 
 protected:
     void OnDumpInfoNG(const std::vector<std::string>& params, uint32_t windowId) override;
@@ -195,7 +193,7 @@ private:
         void ClearFocus() override;
         void OutsideTouch() override;
         void GetCursorPosition(const int64_t elementId, const int32_t requestId,
-            Accessibility::AccessibilityElementOperatorCallback &callback) override;
+            Accessibility::AccessibilityElementOperatorCallback& callback) override;
         void SetChildTreeIdAndWinId(const int64_t nodeId, const int32_t treeId, const int32_t childWindowId) override;
         void SetBelongTreeId(const int32_t treeId) override;
 
@@ -291,8 +289,8 @@ private:
         Accessibility::AccessibilityElementInfo& info, const RefPtr<PipelineBase>& context,
         const RefPtr<NG::FrameNode>& root, RefPtr<NG::FrameNode>& outputExtensionNode);
     void TransferExecuteAction(int64_t elementId, RefPtr<NG::FrameNode>& node,
-        const std::map<std::string, std::string>& actionArguments,
-        Accessibility::ActionType& action, int64_t uiExtensionOffset);
+        const std::map<std::string, std::string>& actionArguments, Accessibility::ActionType& action,
+        int64_t uiExtensionOffset);
     RefPtr<NG::FrameNode> FindNodeFromRootByExtensionId(const RefPtr<NG::FrameNode>& root, const int64_t uiExtensionId);
 
     void DumpProperty(const RefPtr<AccessibilityNode>& node);
@@ -306,49 +304,45 @@ private:
 
     RefPtr<NG::PipelineContext> GetPipelineByWindowId(uint32_t windowId);
     void DumpTreeNG(bool useWindowId, uint32_t windowId, int64_t rootId, bool isDumpSimplify = false);
-    void DumpTreeNG(const RefPtr<NG::FrameNode>& parent, int32_t depth,
-        int64_t nodeID, const CommonProperty& commonProperty, bool isDumpSimplify = false);
+    void DumpTreeNG(const RefPtr<NG::FrameNode>& parent, int32_t depth, int64_t nodeID,
+        const CommonProperty& commonProperty, bool isDumpSimplify = false);
     void DumpTreeNodeSafeAreaInfoNg(const RefPtr<NG::FrameNode>& node);
     void DumpPadding(const std::unique_ptr<NG::PaddingProperty>& padding, std::string label);
     void DumpBorder(const std::unique_ptr<NG::BorderWidthProperty>& border, std::string label);
     void DumpTreeNodeCommonInfoNg(const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty);
     void DumpTreeNodeSimplifyInfoNG(
         const RefPtr<NG::FrameNode>& node, int32_t depth, const CommonProperty& commonProperty, int32_t childSize);
-    void DumpTreeAccessibilityNodeNG(const RefPtr<NG::UINode>& uiNodeParent,
-        int32_t depth, int64_t nodeID, const CommonProperty& commonProperty);
-    bool CheckDumpInfoParams(const std::vector<std::string> &params);
+    void DumpTreeAccessibilityNodeNG(
+        const RefPtr<NG::UINode>& uiNodeParent, int32_t depth, int64_t nodeID, const CommonProperty& commonProperty);
+    bool CheckDumpInfoParams(const std::vector<std::string>& params);
 
-    void GenerateCommonProperty(const RefPtr<PipelineBase>& context, CommonProperty& output,
-        const RefPtr<PipelineBase>& mainContext);
+    void GenerateCommonProperty(
+        const RefPtr<PipelineBase>& context, CommonProperty& output, const RefPtr<PipelineBase>& mainContext);
 
     void FindText(const RefPtr<NG::UINode>& node, std::list<Accessibility::AccessibilityElementInfo>& infos,
-        const RefPtr<NG::PipelineContext>& context,
-        const CommonProperty& commonProperty, const SearchParameter& searchParam);
+        const RefPtr<NG::PipelineContext>& context, const CommonProperty& commonProperty,
+        const SearchParameter& searchParam);
 
     void FindTextByTextHint(const RefPtr<NG::UINode>& node, std::list<Accessibility::AccessibilityElementInfo>& infos,
-        const RefPtr<NG::PipelineContext>& context,
-        const CommonProperty& commonProperty, const SearchParameter& searchParam);
+        const RefPtr<NG::PipelineContext>& context, const CommonProperty& commonProperty,
+        const SearchParameter& searchParam);
 
     void UpdateAccessibilityElementInfo(
         const RefPtr<NG::FrameNode>& node, Accessibility::AccessibilityElementInfo& nodeInfo);
 
     void UpdateVirtualNodeInfo(std::list<Accessibility::AccessibilityElementInfo>& infos,
-        Accessibility::AccessibilityElementInfo& nodeInfo,
-        const RefPtr<NG::UINode>& uiVirtualNode, const CommonProperty& commonProperty,
-        const RefPtr<NG::PipelineContext>& ngPipeline);
+        Accessibility::AccessibilityElementInfo& nodeInfo, const RefPtr<NG::UINode>& uiVirtualNode,
+        const CommonProperty& commonProperty, const RefPtr<NG::PipelineContext>& ngPipeline);
 
-    void UpdateVirtualNodeChildAccessibilityElementInfo(
+    void UpdateVirtualNodeChildAccessibilityElementInfo(const RefPtr<NG::FrameNode>& node,
+        const CommonProperty& commonProperty, Accessibility::AccessibilityElementInfo& nodeParentInfo,
+        Accessibility::AccessibilityElementInfo& nodeInfo, const RefPtr<NG::PipelineContext>& ngPipeline);
+
+    void UpdateVirtualNodeAccessibilityElementInfo(const RefPtr<NG::FrameNode>& parent,
         const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty,
-        Accessibility::AccessibilityElementInfo& nodeParentInfo, Accessibility::AccessibilityElementInfo& nodeInfo,
-        const RefPtr<NG::PipelineContext>& ngPipeline);
+        Accessibility::AccessibilityElementInfo& nodeInfo, const RefPtr<NG::PipelineContext>& ngPipeline);
 
-    void UpdateVirtualNodeAccessibilityElementInfo(
-        const RefPtr<NG::FrameNode>& parent, const RefPtr<NG::FrameNode>& node,
-        const CommonProperty& commonProperty, Accessibility::AccessibilityElementInfo& nodeInfo,
-        const RefPtr<NG::PipelineContext>& ngPipeline);
-
-    void UpdateAccessibilityElementInfo(
-        const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty,
+    void UpdateAccessibilityElementInfo(const RefPtr<NG::FrameNode>& node, const CommonProperty& commonProperty,
         Accessibility::AccessibilityElementInfo& nodeInfo, const RefPtr<NG::PipelineContext>& ngPipeline);
 
     void UpdateCacheInfoNG(std::list<Accessibility::AccessibilityElementInfo>& infos, const RefPtr<NG::FrameNode>& node,
@@ -362,7 +356,7 @@ private:
     void NotifySetChildTreeIdAndWinId(int64_t elementId, const int32_t treeId, const int32_t childWindowId);
 
     bool CheckIsChildElement(
-        int64_t &elementId, const std::vector<std::string>& params, std::vector<std::string>& info);
+        int64_t& elementId, const std::vector<std::string>& params, std::vector<std::string>& info);
 
     void UpdateElementInfoTreeId(Accessibility::AccessibilityElementInfo& info);
 
@@ -370,11 +364,8 @@ private:
 
     bool NeedRegisterChildTree(uint32_t parentWindowId, int32_t parentTreeId, int64_t parentElementId);
 
-    void FillEventInfoWithNode(
-        const RefPtr<NG::FrameNode>& node,
-        Accessibility::AccessibilityEventInfo& eventInfo,
-        const RefPtr<NG::PipelineContext>& context,
-        int64_t elementId);
+    void FillEventInfoWithNode(const RefPtr<NG::FrameNode>& node, Accessibility::AccessibilityEventInfo& eventInfo,
+        const RefPtr<NG::PipelineContext>& context, int64_t elementId);
 
     std::string callbackKey_;
     uint32_t windowId_ = 0;

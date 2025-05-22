@@ -50,8 +50,9 @@ void BadgeDeclaration::InitializeStyle()
 bool BadgeDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(BadgeDeclaration&, const std::string&)> badgeAttrOperators[] = {
-        { DOM_BADGE_COUNT, [](BadgeDeclaration& declaration, const std::string& value) {
-            declaration.SetMessageCount(static_cast<int64_t>(StringUtils::StringToLongInt(value)));
+        { DOM_BADGE_COUNT,
+            [](BadgeDeclaration& declaration, const std::string& value) {
+                declaration.SetMessageCount(static_cast<int64_t>(StringUtils::StringToLongInt(value)));
             } },
         { DOM_BADGE_LABEL,
             [](BadgeDeclaration& declaration, const std::string& value) { declaration.SetBadgeLabel(value); } },

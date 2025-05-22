@@ -91,12 +91,12 @@ struct AudioSourceFaultInfo {
     std::string errMsg;
 };
 
-__attribute__((visibility("default"))) void FaultEventWrite(FaultType faultType, const std::string& msg,
-                                                            const std::string& module);
+__attribute__((visibility("default"))) void FaultEventWrite(
+    FaultType faultType, const std::string& msg, const std::string& module);
 __attribute__((visibility("default"))) void ServiceStartEventWrite(uint32_t useTime, const std::string& module);
 __attribute__((visibility("default"))) void CodecStartEventWrite(CodecDfxInfo& codecDfxInfo);
-__attribute__((visibility("default"))) void CodecStopEventWrite(pid_t clientPid, uid_t clientUid,
-                                                                int32_t codecInstanceId);
+__attribute__((visibility("default"))) void CodecStopEventWrite(
+    pid_t clientPid, uid_t clientUid, int32_t codecInstanceId);
 __attribute__((visibility("default"))) void DemuxerInitEventWrite(uint32_t downloadSize, std::string sourceType);
 __attribute__((visibility("default"))) void FaultDemuxerEventWrite(DemuxerFaultInfo& demuxerFaultInfo);
 __attribute__((visibility("default"))) void FaultAudioCodecEventWrite(AudioCodecFaultInfo& audioCodecFaultInfo);

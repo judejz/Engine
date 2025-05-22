@@ -35,128 +35,124 @@ static const int32_t RENDERER_TYPE = 1;
 static const int32_t CAPTURER_TYPE = 2;
 constexpr int32_t UNDEFINED_SIZE = -1;
 
-static OHOS::AudioStandard::OHAudioStreamBuilder *convertBuilder(OH_AudioStreamBuilder *builder)
+static OHOS::AudioStandard::OHAudioStreamBuilder* convertBuilder(OH_AudioStreamBuilder* builder)
 {
-    return (OHOS::AudioStandard::OHAudioStreamBuilder*) builder;
+    return (OHOS::AudioStandard::OHAudioStreamBuilder*)builder;
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetSamplingRate(OH_AudioStreamBuilder *builder, int32_t rate)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetSamplingRate(OH_AudioStreamBuilder* builder, int32_t rate)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->SetSamplingRate(rate);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelCount(OH_AudioStreamBuilder *builder, int32_t channelCount)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelCount(OH_AudioStreamBuilder* builder, int32_t channelCount)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->SetChannelCount(channelCount);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetSampleFormat(OH_AudioStreamBuilder *builder,
-    OH_AudioStream_SampleFormat format)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetSampleFormat(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_SampleFormat format)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     AudioSampleFormat sampleFormat = (AudioSampleFormat)format;
     return audioStreamBuilder->SetSampleFormat(sampleFormat);
 }
 
-
-OH_AudioStream_Result OH_AudioStreamBuilder_SetFrameSizeInCallback(OH_AudioStreamBuilder *builder,
-    int32_t frameSize)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetFrameSizeInCallback(OH_AudioStreamBuilder* builder, int32_t frameSize)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->SetPreferredFrameSize(frameSize);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetEncodingType(OH_AudioStreamBuilder *builder,
-    OH_AudioStream_EncodingType encodingType)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetEncodingType(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_EncodingType encodingType)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     AudioEncodingType type = (AudioEncodingType)encodingType;
     return audioStreamBuilder->SetEncodingType(type);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetLatencyMode(OH_AudioStreamBuilder *builder,
-    OH_AudioStream_LatencyMode latencyMode)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetLatencyMode(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_LatencyMode latencyMode)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     int32_t innerLatencyMode = (int32_t)latencyMode;
     return audioStreamBuilder->SetLatencyMode(innerLatencyMode);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelLayout(OH_AudioStreamBuilder *builder,
-    OH_AudioChannelLayout channelLayout)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetChannelLayout(
+    OH_AudioStreamBuilder* builder, OH_AudioChannelLayout channelLayout)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     AudioChannelLayout layout = (AudioChannelLayout)channelLayout;
     return audioStreamBuilder->SetChannelLayout(layout);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInfo(OH_AudioStreamBuilder *builder,
-    OH_AudioStream_Usage usage)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInfo(OH_AudioStreamBuilder* builder, OH_AudioStream_Usage usage)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->SetRendererInfo(static_cast<StreamUsage>(usage));
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererCallback(OH_AudioStreamBuilder *builder,
-    OH_AudioRenderer_Callbacks callbacks, void *userData)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_Callbacks callbacks, void* userData)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->SetRendererCallback(callbacks, userData);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerInfo(OH_AudioStreamBuilder *builder,
-    OH_AudioStream_SourceType sourceType)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerInfo(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_SourceType sourceType)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     SourceType type = (SourceType)sourceType;
     return audioStreamBuilder->SetSourceType(type);
 }
 
-
-OH_AudioStream_Result OH_AudioStreamBuilder_Create(OH_AudioStreamBuilder **builder, OH_AudioStream_Type type)
+OH_AudioStream_Result OH_AudioStreamBuilder_Create(OH_AudioStreamBuilder** builder, OH_AudioStream_Type type)
 {
     int32_t streamType = type == AUDIOSTREAM_TYPE_RENDERER ? RENDERER_TYPE : CAPTURER_TYPE;
-    OHAudioStreamBuilder *streamBuilder = new OHAudioStreamBuilder(streamType);
+    OHAudioStreamBuilder* streamBuilder = new OHAudioStreamBuilder(streamType);
 
     *builder = (OH_AudioStreamBuilder*)streamBuilder;
 
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerCallback(OH_AudioStreamBuilder *builder,
-    OH_AudioCapturer_Callbacks callbacks, void *userData)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetCapturerCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioCapturer_Callbacks callbacks, void* userData)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
 
     return audioStreamBuilder->SetCapturerCallback(callbacks, userData);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererOutputDeviceChangeCallback(OH_AudioStreamBuilder *builder,
-    OH_AudioRenderer_OutputDeviceChangeCallback callback, void *userData)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererOutputDeviceChangeCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_OutputDeviceChangeCallback callback, void* userData)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
 
     return audioStreamBuilder->SetRendererOutputDeviceChangeCallback(callback, userData);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererPrivacy(OH_AudioStreamBuilder* builder,
-    OH_AudioStream_PrivacyType privacy)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererPrivacy(
+    OH_AudioStreamBuilder* builder, OH_AudioStream_PrivacyType privacy)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
 
     if (privacy != AUDIO_STREAM_PRIVACY_TYPE_PUBLIC && privacy != AUDIO_STREAM_PRIVACY_TYPE_PRIVATE) {
@@ -167,41 +163,41 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererPrivacy(OH_AudioStreamBui
     return audioStreamBuilder->SetRendererPrivacy((AudioPrivacyType)privacy);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(OH_AudioStreamBuilder *builder,
-    OH_AudioRenderer_WriteDataWithMetadataCallback callback, void *userData)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_WriteDataWithMetadataCallback callback, void* userData)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->SetWriteDataWithMetadataCallback(callback, userData);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererWriteDataCallback(OH_AudioStreamBuilder* builder,
-    OH_AudioRenderer_OnWriteDataCallback callback, void* userData)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererWriteDataCallback(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer_OnWriteDataCallback callback, void* userData)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->SetRendererWriteDataCallback(callback, userData);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_GenerateRenderer(OH_AudioStreamBuilder *builder,
-    OH_AudioRenderer **audioRenderer)
+OH_AudioStream_Result OH_AudioStreamBuilder_GenerateRenderer(
+    OH_AudioStreamBuilder* builder, OH_AudioRenderer** audioRenderer)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->Generate(audioRenderer);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(OH_AudioStreamBuilder *builder,
-    OH_AudioCapturer **audioCapturer)
+OH_AudioStream_Result OH_AudioStreamBuilder_GenerateCapturer(
+    OH_AudioStreamBuilder* builder, OH_AudioCapturer** audioCapturer)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     return audioStreamBuilder->Generate(audioCapturer);
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_Destroy(OH_AudioStreamBuilder *builder)
+OH_AudioStream_Result OH_AudioStreamBuilder_Destroy(OH_AudioStreamBuilder* builder)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
     if (audioStreamBuilder != nullptr) {
         delete audioStreamBuilder;
@@ -211,13 +207,14 @@ OH_AudioStream_Result OH_AudioStreamBuilder_Destroy(OH_AudioStreamBuilder *build
     return AUDIOSTREAM_ERROR_ILLEGAL_STATE;
 }
 
-OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInterruptMode(OH_AudioStreamBuilder* builder,
-    OH_AudioInterrupt_Mode mode)
+OH_AudioStream_Result OH_AudioStreamBuilder_SetRendererInterruptMode(
+    OH_AudioStreamBuilder* builder, OH_AudioInterrupt_Mode mode)
 {
-    OHAudioStreamBuilder *audioStreamBuilder = convertBuilder(builder);
+    OHAudioStreamBuilder* audioStreamBuilder = convertBuilder(builder);
     CHECK_AND_RETURN_RET_LOG(audioStreamBuilder != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert builder failed");
-    CHECK_AND_RETURN_RET_LOG((mode == AUDIOSTREAM_INTERRUPT_MODE_SHARE ||
-        mode == AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT), AUDIOSTREAM_ERROR_INVALID_PARAM, "mode is invalid");
+    CHECK_AND_RETURN_RET_LOG(
+        (mode == AUDIOSTREAM_INTERRUPT_MODE_SHARE || mode == AUDIOSTREAM_INTERRUPT_MODE_INDEPENDENT),
+        AUDIOSTREAM_ERROR_INVALID_PARAM, "mode is invalid");
     InterruptMode interruptMode = static_cast<InterruptMode>(mode);
     return audioStreamBuilder->SetInterruptMode(interruptMode);
 }
@@ -298,7 +295,6 @@ OH_AudioStream_Result OHAudioStreamBuilder::SetSampleFormat(AudioSampleFormat sa
     return AUDIOSTREAM_SUCCESS;
 }
 
-
 OH_AudioStream_Result OHAudioStreamBuilder::SetPreferredFrameSize(int32_t frameSize)
 {
     preferredFrameSize_ = frameSize;
@@ -328,7 +324,6 @@ OH_AudioStream_Result OHAudioStreamBuilder::SetSourceType(SourceType type)
     return AUDIOSTREAM_SUCCESS;
 }
 
-
 OH_AudioStream_Result OHAudioStreamBuilder::SetLatencyMode(int32_t latencyMode)
 {
     latencyMode_ = latencyMode;
@@ -341,33 +336,20 @@ OH_AudioStream_Result OHAudioStreamBuilder::SetChannelLayout(AudioChannelLayout 
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OHAudioStreamBuilder::Generate(OH_AudioRenderer **renderer)
+OH_AudioStream_Result OHAudioStreamBuilder::Generate(OH_AudioRenderer** renderer)
 {
     AUDIO_INFO_LOG("Generate OHAudioRenderer");
-    CHECK_AND_RETURN_RET_LOG(streamType_ == RENDERER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "Error, invalid type input");
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ == RENDERER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "Error, invalid type input");
 
-    AudioStreamInfo streamInfo = {
-        (AudioSamplingRate)samplingRate_,
-        encodingType_,
-        sampleFormat_,
-        (AudioChannel)channelCount_,
-        channelLayout_
-    };
+    AudioStreamInfo streamInfo = { (AudioSamplingRate)samplingRate_, encodingType_, sampleFormat_,
+        (AudioChannel)channelCount_, channelLayout_ };
 
-    AudioRendererInfo rendererInfo = {
-        CONTENT_TYPE_UNKNOWN,
-        usage_,
-        latencyMode_
-    };
+    AudioRendererInfo rendererInfo = { CONTENT_TYPE_UNKNOWN, usage_, latencyMode_ };
 
-    AudioRendererOptions options = {
-        streamInfo,
-        rendererInfo,
-        privacyType_
-    };
+    AudioRendererOptions options = { streamInfo, rendererInfo, privacyType_ };
 
-    OHAudioRenderer *audioRenderer = new OHAudioRenderer();
+    OHAudioRenderer* audioRenderer = new OHAudioRenderer();
     if (audioRenderer->Initialize(options)) {
         audioRenderer->SetRendererCallbackType(writeDataCallbackType_);
         audioRenderer->SetRendererCallback(rendererCallbacks_, userData_, metadataUserData_);
@@ -385,30 +367,19 @@ OH_AudioStream_Result OHAudioStreamBuilder::Generate(OH_AudioRenderer **renderer
     return AUDIOSTREAM_ERROR_INVALID_PARAM;
 }
 
-OH_AudioStream_Result OHAudioStreamBuilder::Generate(OH_AudioCapturer **capturer)
+OH_AudioStream_Result OHAudioStreamBuilder::Generate(OH_AudioCapturer** capturer)
 {
     AUDIO_INFO_LOG("Generate OHAudioCapturer");
-    CHECK_AND_RETURN_RET_LOG(streamType_ == CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "Error, invalid type input");
-    AudioStreamInfo streamInfo = {
-        (AudioSamplingRate)samplingRate_,
-        encodingType_,
-        sampleFormat_,
-        (AudioChannel)channelCount_,
-        channelLayout_
-    };
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ == CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "Error, invalid type input");
+    AudioStreamInfo streamInfo = { (AudioSamplingRate)samplingRate_, encodingType_, sampleFormat_,
+        (AudioChannel)channelCount_, channelLayout_ };
 
-    AudioCapturerInfo capturerInfo = {
-        sourceType_,
-        latencyMode_
-    };
+    AudioCapturerInfo capturerInfo = { sourceType_, latencyMode_ };
 
-    AudioCapturerOptions options = {
-        streamInfo,
-        capturerInfo
-    };
+    AudioCapturerOptions options = { streamInfo, capturerInfo };
 
-    OHAudioCapturer *audioCapturer = new OHAudioCapturer();
+    OHAudioCapturer* audioCapturer = new OHAudioCapturer();
     if (audioCapturer->Initialize(options)) {
         audioCapturer->SetCapturerCallback(capturerCallbacks_, userData_);
         *capturer = (OH_AudioCapturer*)audioCapturer;
@@ -420,30 +391,30 @@ OH_AudioStream_Result OHAudioStreamBuilder::Generate(OH_AudioCapturer **capturer
     return AUDIOSTREAM_ERROR_INVALID_PARAM;
 }
 
-OH_AudioStream_Result OHAudioStreamBuilder::SetRendererCallback(OH_AudioRenderer_Callbacks callbacks, void *userData)
+OH_AudioStream_Result OHAudioStreamBuilder::SetRendererCallback(OH_AudioRenderer_Callbacks callbacks, void* userData)
 {
-    CHECK_AND_RETURN_RET_LOG(streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "SetRendererCallback Error, invalid type input");
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "SetRendererCallback Error, invalid type input");
     writeDataCallbackType_ = WRITE_DATA_CALLBACK_WITHOUT_RESULT;
     rendererCallbacks_.callbacks = callbacks;
     userData_ = userData;
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OHAudioStreamBuilder::SetCapturerCallback(OH_AudioCapturer_Callbacks callbacks, void *userData)
+OH_AudioStream_Result OHAudioStreamBuilder::SetCapturerCallback(OH_AudioCapturer_Callbacks callbacks, void* userData)
 {
-    CHECK_AND_RETURN_RET_LOG(streamType_ != RENDERER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "SetCapturerCallback Error, invalid type input");
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ != RENDERER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "SetCapturerCallback Error, invalid type input");
     capturerCallbacks_ = callbacks;
     userData_ = userData;
     return AUDIOSTREAM_SUCCESS;
 }
 
 OH_AudioStream_Result OHAudioStreamBuilder::SetRendererOutputDeviceChangeCallback(
-    OH_AudioRenderer_OutputDeviceChangeCallback callback, void *userData)
+    OH_AudioRenderer_OutputDeviceChangeCallback callback, void* userData)
 {
-    CHECK_AND_RETURN_RET_LOG(streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "SetRendererCallback Error, invalid type input");
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "SetRendererCallback Error, invalid type input");
     outputDeviceChangecallback_ = callback;
     outputDeviceChangeuserData_ = userData;
     return AUDIOSTREAM_SUCCESS;
@@ -451,32 +422,32 @@ OH_AudioStream_Result OHAudioStreamBuilder::SetRendererOutputDeviceChangeCallbac
 
 OH_AudioStream_Result OHAudioStreamBuilder::SetRendererPrivacy(AudioPrivacyType privacyType)
 {
-    CHECK_AND_RETURN_RET_LOG(streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "SetRendererPrivacy Error, invalid type input");
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "SetRendererPrivacy Error, invalid type input");
     privacyType_ = privacyType;
     return AUDIOSTREAM_SUCCESS;
 }
 
 OH_AudioStream_Result OHAudioStreamBuilder::SetInterruptMode(InterruptMode mode)
 {
-    CHECK_AND_RETURN_RET_LOG(streamType_ == RENDERER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "Error, invalid type input");
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ == RENDERER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "Error, invalid type input");
     interruptMode_ = mode;
     return AUDIOSTREAM_SUCCESS;
 }
 
 OH_AudioStream_Result OHAudioStreamBuilder::SetWriteDataWithMetadataCallback(
-    OH_AudioRenderer_WriteDataWithMetadataCallback callback, void *userData)
+    OH_AudioRenderer_WriteDataWithMetadataCallback callback, void* userData)
 {
-    CHECK_AND_RETURN_RET_LOG(streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
-        "SetRendererCallback Error, invalid type input");
+    CHECK_AND_RETURN_RET_LOG(
+        streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM, "SetRendererCallback Error, invalid type input");
     rendererCallbacks_.writeDataWithMetadataCallback = callback;
     metadataUserData_ = userData;
     return AUDIOSTREAM_SUCCESS;
 }
 
 OH_AudioStream_Result OHAudioStreamBuilder::SetRendererWriteDataCallback(
-    OH_AudioRenderer_OnWriteDataCallback callback, void *userData)
+    OH_AudioRenderer_OnWriteDataCallback callback, void* userData)
 {
     CHECK_AND_RETURN_RET_LOG(streamType_ != CAPTURER_TYPE, AUDIOSTREAM_ERROR_INVALID_PARAM,
         "Set renderer callback error, invalid type input.");
@@ -485,5 +456,5 @@ OH_AudioStream_Result OHAudioStreamBuilder::SetRendererWriteDataCallback(
     userData_ = userData;
     return AUDIOSTREAM_SUCCESS;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

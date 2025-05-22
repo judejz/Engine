@@ -38,8 +38,8 @@ public:
 HWTEST_F(ImagePackerExTest, ImagePackerExTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePackerExTest: ImagePackerExTest001 start";
-    ImagePackerEx *imageEx = new ImagePackerEx();
-    std::ostream &outputStream = std::cout;
+    ImagePackerEx* imageEx = new ImagePackerEx();
+    std::ostream& outputStream = std::cout;
     PackOption option;
     option.format = "image/jpeg";
     imageEx->StartPacking(outputStream, option);
@@ -53,5 +53,5 @@ HWTEST_F(ImagePackerExTest, ImagePackerExTest001, TestSize.Level3)
     ASSERT_NE(ret, SUCCESS);
     GTEST_LOG_(INFO) << "ImagePackerExTest: ImagePackerExTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

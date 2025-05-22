@@ -51,7 +51,7 @@ namespace Rosen {
 namespace {
 constexpr uint32_t UNI_RENDER_VSYNC_OFFSET = 5000000;
 const std::string BOOTEVENT_RENDER_SERVICE_READY = "bootevent.renderservice.ready";
-}
+} // namespace
 RSRenderService::RSRenderService() {}
 
 RSRenderService::~RSRenderService() noexcept {}
@@ -59,9 +59,7 @@ RSRenderService::~RSRenderService() noexcept {}
 bool RSRenderService::Init()
 {
     system::SetParameter(BOOTEVENT_RENDER_SERVICE_READY.c_str(), "false");
-    std::thread preLoadSysTTFThread([]() {
-        Drawing::FontMgr::CreateDefaultFontMgr();
-    });
+    std::thread preLoadSysTTFThread([]() { Drawing::FontMgr::CreateDefaultFontMgr(); });
     preLoadSysTTFThread.detach();
 
     if (RSSystemParameters::GetTcacheEnabled()) {
@@ -121,10 +119,12 @@ bool RSRenderService::Init()
     mainThread_->vsyncGenerator_ = generator;
     mainThread_->Init();
     mainThread_->SetAppVSyncDistributor(appVSyncDistributor_);
-    mainThread_->PostTask([]() {
-        system::SetParameter(BOOTEVENT_RENDER_SERVICE_READY.c_str(), "true");
-        RS_LOGI("Set boot render service started true");
-        }, "BOOTEVENT_RENDER_SERVICE_READY", 0, AppExecFwk::EventQueue::Priority::VIP);
+    mainThread_->PostTask(
+        []() {
+            system::SetParameter(BOOTEVENT_RENDER_SERVICE_READY.c_str(), "true");
+            RS_LOGI("Set boot render service started true");
+        },
+        "BOOTEVENT_RENDER_SERVICE_READY", 0, AppExecFwk::EventQueue::Priority::VIP);
 
     // Wait samgr ready for up to 5 second to ensure adding service to samgr.
     int status = WaitParameter("bootevent.samgr.ready", "true", 5);
@@ -162,14 +162,10 @@ void RSRenderService::RegisterRcdMsg()
             auto& rcdInstance = RSSingleton<RoundCornerDisplay>::GetInstance();
             auto& msgBus = RSSingleton<RsMessageBus>::GetInstance();
             msgBus.RegisterTopic<uint32_t, uint32_t>(
-                TOPIC_RCD_DISPLAY_SIZE, &rcdInstance,
-                &RoundCornerDisplay::UpdateDisplayParameter);
+                TOPIC_RCD_DISPLAY_SIZE, &rcdInstance, &RoundCornerDisplay::UpdateDisplayParameter);
             msgBus.RegisterTopic<ScreenRotation>(
-                TOPIC_RCD_DISPLAY_ROTATION, &rcdInstance,
-                &RoundCornerDisplay::UpdateOrientationStatus);
-            msgBus.RegisterTopic<int>(
-                TOPIC_RCD_DISPLAY_NOTCH, &rcdInstance,
-                &RoundCornerDisplay::UpdateNotchStatus);
+                TOPIC_RCD_DISPLAY_ROTATION, &rcdInstance, &RoundCornerDisplay::UpdateOrientationStatus);
+            msgBus.RegisterTopic<int>(TOPIC_RCD_DISPLAY_NOTCH, &rcdInstance, &RoundCornerDisplay::UpdateNotchStatus);
             isRcdServiceRegister_ = true;
             RS_LOGD("RSSubThreadManager::RegisterRcdMsg Registed rcd renderservice end");
             return;
@@ -328,8 +324,8 @@ void RSRenderService::DumpHelpInfo(std::string& dumpString) const
         .append("|flush rs jank stats hisysevent\n");
 }
 
-void RSRenderService::FPSDUMPProcess(std::unordered_set<std::u16string>& argSets,
-    std::string& dumpString, const std::u16string& arg) const
+void RSRenderService::FPSDUMPProcess(
+    std::unordered_set<std::u16string>& argSets, std::string& dumpString, const std::u16string& arg) const
 {
     auto iter = argSets.find(arg);
     if (iter != argSets.end()) {
@@ -340,37 +336,40 @@ void RSRenderService::FPSDUMPProcess(std::unordered_set<std::u16string>& argSets
         }
         auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
         if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-            RSHardwareThread::Instance().ScheduleTask(
-                [this, &dumpString, &layerArg]() { return screenManager_->FpsDump(dumpString, layerArg); }).wait();
+            RSHardwareThread::Instance()
+                .ScheduleTask(
+                    [this, &dumpString, &layerArg]() { return screenManager_->FpsDump(dumpString, layerArg); })
+                .wait();
         } else {
-            mainThread_->ScheduleTask(
-                [this, &dumpString, &layerArg]() { return screenManager_->FpsDump(dumpString, layerArg); }).wait();
+            mainThread_
+                ->ScheduleTask(
+                    [this, &dumpString, &layerArg]() { return screenManager_->FpsDump(dumpString, layerArg); })
+                .wait();
         }
     }
 }
 
-void RSRenderService::FPSDUMPClearProcess(std::unordered_set<std::u16string>& argSets,
-    std::string& dumpString, const std::u16string& arg) const
+void RSRenderService::FPSDUMPClearProcess(
+    std::unordered_set<std::u16string>& argSets, std::string& dumpString, const std::u16string& arg) const
 {
     auto iter = argSets.find(arg);
     if (iter != argSets.end()) {
         std::string layerArg;
         argSets.erase(iter);
         if (!argSets.empty()) {
-            layerArg = std::wstring_convert<
-            std::codecvt_utf8_utf16<char16_t>, char16_t> {}.to_bytes(*argSets.begin());
+            layerArg = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.to_bytes(*argSets.begin());
         }
         auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
         if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-            RSHardwareThread::Instance().ScheduleTask(
-                [this, &dumpString, &layerArg]() {
-                    return screenManager_->ClearFpsDump(dumpString, layerArg);
-                }).wait();
+            RSHardwareThread::Instance()
+                .ScheduleTask(
+                    [this, &dumpString, &layerArg]() { return screenManager_->ClearFpsDump(dumpString, layerArg); })
+                .wait();
         } else {
-            mainThread_->ScheduleTask(
-                [this, &dumpString, &layerArg]() {
-                    return screenManager_->ClearFpsDump(dumpString, layerArg);
-                }).wait();
+            mainThread_
+                ->ScheduleTask(
+                    [this, &dumpString, &layerArg]() { return screenManager_->ClearFpsDump(dumpString, layerArg); })
+                .wait();
         }
     }
 }
@@ -415,11 +414,15 @@ void RSRenderService::WindowHitchsDump(
         }
         auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
         if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-            RSHardwareThread::Instance().ScheduleTask(
-                [this, &dumpString, &layerArg]() { return screenManager_->HitchsDump(dumpString, layerArg); }).wait();
+            RSHardwareThread::Instance()
+                .ScheduleTask(
+                    [this, &dumpString, &layerArg]() { return screenManager_->HitchsDump(dumpString, layerArg); })
+                .wait();
         } else {
-            mainThread_->ScheduleTask(
-                [this, &dumpString, &layerArg]() { return screenManager_->HitchsDump(dumpString, layerArg); }).wait();
+            mainThread_
+                ->ScheduleTask(
+                    [this, &dumpString, &layerArg]() { return screenManager_->HitchsDump(dumpString, layerArg); })
+                .wait();
         }
     }
 }
@@ -432,25 +435,23 @@ void RSRenderService::DumpSurfaceNode(std::string& dumpString, NodeId id) const
     const auto& nodeMap = mainThread_->GetContext().GetNodeMap();
     auto node = nodeMap.GetRenderNode<RSSurfaceRenderNode>(id);
     if (node == nullptr) {
-        dumpString +=  std::to_string(id) + " is invalid ID\n";
+        dumpString += std::to_string(id) + " is invalid ID\n";
         return;
     }
     dumpString += "ID: " + std::to_string(node->GetId()) + "\n";
     dumpString += "Name: " + node->GetName() + "\n";
     dumpString += "SrcRect: [" + std::to_string(node->GetSrcRect().left_) + "," +
-        std::to_string(node->GetSrcRect().top_) + "," +
-        std::to_string(node->GetSrcRect().width_) + "," +
-        std::to_string(node->GetSrcRect().height_) + "]\n";
+                  std::to_string(node->GetSrcRect().top_) + "," + std::to_string(node->GetSrcRect().width_) + "," +
+                  std::to_string(node->GetSrcRect().height_) + "]\n";
     dumpString += "DstRect: [" + std::to_string(node->GetDstRect().left_) + "," +
-        std::to_string(node->GetDstRect().top_) + "," +
-        std::to_string(node->GetDstRect().width_) + "," +
-        std::to_string(node->GetDstRect().height_) + "]\n";
+                  std::to_string(node->GetDstRect().top_) + "," + std::to_string(node->GetDstRect().width_) + "," +
+                  std::to_string(node->GetDstRect().height_) + "]\n";
     dumpString += "CornerRadius: [" + std::to_string(node->GetRenderProperties().GetCornerRadius().x_) + "," +
-        std::to_string(node->GetRenderProperties().GetCornerRadius().y_) + "," +
-        std::to_string(node->GetRenderProperties().GetCornerRadius().z_) + "," +
-        std::to_string(node->GetRenderProperties().GetCornerRadius().w_) + "]\n";
+                  std::to_string(node->GetRenderProperties().GetCornerRadius().y_) + "," +
+                  std::to_string(node->GetRenderProperties().GetCornerRadius().z_) + "," +
+                  std::to_string(node->GetRenderProperties().GetCornerRadius().w_) + "]\n";
     dumpString += "Bounds: [" + std::to_string(node->GetRenderProperties().GetBoundsWidth()) + "," +
-        std::to_string(node->GetRenderProperties().GetBoundsHeight()) + "]\n";
+                  std::to_string(node->GetRenderProperties().GetBoundsHeight()) + "]\n";
     if (auto& contextClipRegion = node->contextClipRect_) {
         dumpString += "ContextClipRegion: [" + std::to_string(contextClipRegion->GetWidth()) + "," +
                       std::to_string(contextClipRegion->GetHeight()) + "]\n";
@@ -460,7 +461,7 @@ void RSRenderService::DumpSurfaceNode(std::string& dumpString, NodeId id) const
     dumpString += "Zorder: " + std::to_string(node->GetRenderProperties().GetPositionZ()) + "\n";
     dumpString += "IsOnTheTree: " + std::to_string(node->IsOnTheTree()) + "\n";
     dumpString += "Visible: " + std::to_string(node->GetRenderProperties().GetVisible()) + "\n";
-    dumpString += "OcclusionBg: " + std::to_string(node->GetAbilityBgAlpha())+ "\n";
+    dumpString += "OcclusionBg: " + std::to_string(node->GetAbilityBgAlpha()) + "\n";
     dumpString += "Alpha: " + std::to_string(node->GetRenderProperties().GetAlpha()) +
                   "(include ContextAlpha: " + std::to_string(node->contextAlpha_) + ")\n";
     dumpString += "GlobalAlpha: " + std::to_string(node->GetGlobalAlpha()) + "\n";
@@ -475,9 +476,8 @@ void RSRenderService::DumpSurfaceNode(std::string& dumpString, NodeId id) const
 
 static bool IsNumber(const std::string& type)
 {
-    auto number = static_cast<uint32_t>(std::count_if(type.begin(), type.end(), [](unsigned char c) {
-        return std::isdigit(c);
-    }));
+    auto number =
+        static_cast<uint32_t>(std::count_if(type.begin(), type.end(), [](unsigned char c) { return std::isdigit(c); }));
     return number == type.length();
 }
 
@@ -497,10 +497,11 @@ void RSRenderService::DumpMem(std::unordered_set<std::u16string>& argSets, std::
         if (!type.empty() && IsNumber(type)) {
             pid = std::stoi(type);
         }
-        mainThread_->ScheduleTask(
-            [this, &argSets, &dumpString, &type, &pid]() {
+        mainThread_
+            ->ScheduleTask([this, &argSets, &dumpString, &type, &pid]() {
                 return mainThread_->DumpMem(argSets, dumpString, type, pid);
-            }).wait();
+            })
+            .wait();
         return;
     }
 }
@@ -540,40 +541,34 @@ void RSRenderService::DoDump(std::unordered_set<std::u16string>& argSets, std::s
     if (argSets.count(arg9) || argSets.count(arg1) != 0) {
         auto renderType = RSUniRenderJudgement::GetUniRenderEnabledType();
         if (renderType == UniRenderEnabledType::UNI_RENDER_ENABLED_FOR_ALL) {
-            RSHardwareThread::Instance().ScheduleTask(
-                [this, &dumpString]() { screenManager_->DisplayDump(dumpString); }).wait();
+            RSHardwareThread::Instance()
+                .ScheduleTask([this, &dumpString]() { screenManager_->DisplayDump(dumpString); })
+                .wait();
         } else {
-            mainThread_->ScheduleTask(
-                [this, &dumpString]() { screenManager_->DisplayDump(dumpString); }).wait();
+            mainThread_->ScheduleTask([this, &dumpString]() { screenManager_->DisplayDump(dumpString); }).wait();
         }
     }
     if (argSets.count(arg9) || argSets.count(arg2) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { return screenManager_->SurfaceDump(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { return screenManager_->SurfaceDump(dumpString); }).wait();
     }
     if (argSets.count(arg9) || argSets.count(arg4) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpNodesNotOnTheTree(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpNodesNotOnTheTree(dumpString); }).wait();
     }
     if (argSets.count(arg9) || argSets.count(arg5) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpAllNodesMemSize(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpAllNodesMemSize(dumpString); }).wait();
     }
     if (argSets.count(arg9) || argSets.count(arg6) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpRenderServiceTree(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpRenderServiceTree(dumpString); }).wait();
     }
     if (argSets.count(arg9) || argSets.count(arg6_1) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() {DumpRenderServiceTree(dumpString, false); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpRenderServiceTree(dumpString, false); }).wait();
     }
-    if (argSets.count(arg9) ||argSets.count(arg7) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpRSEvenParam(dumpString); }).wait();
+    if (argSets.count(arg9) || argSets.count(arg7) != 0) {
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpRSEvenParam(dumpString); }).wait();
     }
     if (argSets.count(arg10)) {
-        mainThread_->ScheduleTask(
-            [this, &argSets, &dumpString]() { return mainThread_->TrimMem(argSets, dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &argSets, &dumpString]() { return mainThread_->TrimMem(argSets, dumpString); })
+            .wait();
     }
     if (argSets.count(arg11)) {
         DumpMem(argSets, dumpString);
@@ -581,10 +576,11 @@ void RSRenderService::DoDump(std::unordered_set<std::u16string>& argSets, std::s
     if (auto iter = argSets.find(arg12) != argSets.end()) {
         argSets.erase(arg12);
         if (!argSets.empty()) {
-            NodeId id = static_cast<NodeId>(std::atoll(std::wstring_convert<
-                std::codecvt_utf8_utf16<char16_t>, char16_t>{}.to_bytes(*argSets.begin()).c_str()));
-            mainThread_->ScheduleTask(
-                [this, &dumpString, &id]() { return DumpSurfaceNode(dumpString, id); }).wait();
+            NodeId id =
+                static_cast<NodeId>(std::atoll(std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}
+                                                   .to_bytes(*argSets.begin())
+                                                   .c_str()));
+            mainThread_->ScheduleTask([this, &dumpString, &id]() { return DumpSurfaceNode(dumpString, id); }).wait();
         }
     }
     FPSDUMPProcess(argSets, dumpString, arg3);
@@ -593,8 +589,8 @@ void RSRenderService::DoDump(std::unordered_set<std::u16string>& argSets, std::s
     if (auto iter = argSets.find(arg18) != argSets.end()) {
         argSets.erase(arg18);
         if (!argSets.empty()) {
-            std::string logFlag = std::wstring_convert<
-                std::codecvt_utf8_utf16<char16_t>, char16_t>{}.to_bytes(*argSets.begin());
+            std::string logFlag =
+                std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.to_bytes(*argSets.begin());
             if (RSLogManager::GetInstance().SetRSLogFlag(logFlag)) {
                 dumpString.append("Successed to set flag: " + logFlag + "\n");
             } else {
@@ -603,20 +599,16 @@ void RSRenderService::DoDump(std::unordered_set<std::u16string>& argSets, std::s
         }
     }
     if (argSets.size() == 0 || argSets.count(arg8) != 0 || dumpString.empty()) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpHelpInfo(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpHelpInfo(dumpString); }).wait();
     }
     if (argSets.count(arg9) || argSets.count(arg15) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpRefreshRateCounts(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpRefreshRateCounts(dumpString); }).wait();
     }
     if (argSets.count(arg16) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpClearRefreshRateCounts(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpClearRefreshRateCounts(dumpString); }).wait();
     }
     if (argSets.count(arg19) != 0) {
-        mainThread_->ScheduleTask(
-            [this, &dumpString]() { DumpJankStatsRs(dumpString); }).wait();
+        mainThread_->ScheduleTask([this, &dumpString]() { DumpJankStatsRs(dumpString); }).wait();
     }
 }
 } // namespace Rosen

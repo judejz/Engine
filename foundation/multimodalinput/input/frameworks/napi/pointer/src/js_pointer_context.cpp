@@ -50,8 +50,8 @@ napi_value JsPointerContext::CreateInstance(napi_env env)
     constexpr char className[] = "JsPointerContext";
     napi_value jsClass = nullptr;
     napi_property_descriptor desc[] = {};
-    napi_status status = napi_define_class(env, className, sizeof(className), JsPointerContext::CreateJsObject,
-                                           nullptr, sizeof(desc) / sizeof(desc[0]), nullptr, &jsClass);
+    napi_status status = napi_define_class(env, className, sizeof(className), JsPointerContext::CreateJsObject, nullptr,
+        sizeof(desc) / sizeof(desc[0]), nullptr, &jsClass);
     CHKRP(status, DEFINE_CLASS);
 
     status = napi_set_named_property(env, global, "multimodalinput_pointer_class", jsClass);
@@ -61,7 +61,7 @@ napi_value JsPointerContext::CreateInstance(napi_env env)
     CHKRP(napi_new_instance(env, jsClass, 0, nullptr, &jsInstance), NEW_INSTANCE);
     CHKRP(napi_set_named_property(env, global, "multimodal_pointer", jsInstance), SET_NAMED_PROPERTY);
 
-    JsPointerContext *jsContext = nullptr;
+    JsPointerContext* jsContext = nullptr;
     CHKRP(napi_unwrap(env, jsInstance, (void**)&jsContext), UNWRAP);
     CHKPP(jsContext);
     CHKRP(napi_create_reference(env, jsInstance, 1, &(jsContext->contextRef_)), CREATE_REFERENCE);
@@ -75,16 +75,19 @@ napi_value JsPointerContext::CreateJsObject(napi_env env, napi_callback_info inf
 {
     CALL_DEBUG_ENTER;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, &data), GET_CB_INFO);
 
-    JsPointerContext *jsContext = new (std::nothrow) JsPointerContext();
+    JsPointerContext* jsContext = new (std::nothrow) JsPointerContext();
     CHKPP(jsContext);
-    napi_status status = napi_wrap(env, thisVar, jsContext, [](napi_env env, void* data, void* hin) {
-        MMI_HILOGI("Jsvm ends");
-        JsPointerContext *context = static_cast<JsPointerContext*>(data);
-        delete context;
-    }, nullptr, nullptr);
+    napi_status status = napi_wrap(
+        env, thisVar, jsContext,
+        [](napi_env env, void* data, void* hin) {
+            MMI_HILOGI("Jsvm ends");
+            JsPointerContext* context = static_cast<JsPointerContext*>(data);
+            delete context;
+        },
+        nullptr, nullptr);
     if (status != napi_ok) {
         delete jsContext;
         THROWERR(env, "Failed to wrap native instance");
@@ -113,7 +116,7 @@ JsPointerContext* JsPointerContext::GetInstance(napi_env env)
         return nullptr;
     }
 
-    JsPointerContext *instance = nullptr;
+    JsPointerContext* instance = nullptr;
     CHKRP(napi_unwrap(env, object, (void**)&instance), UNWRAP);
     if (instance == nullptr) {
         THROWERR(env, "instance is nullptr");
@@ -146,7 +149,7 @@ napi_value JsPointerContext::SetPointerVisible(napi_env env, napi_callback_info 
     bool visible = true;
     CHKRP(napi_get_value_bool(env, argv[0], &visible), GET_VALUE_BOOL);
 
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
         return jsPointerMgr->SetPointerVisible(env, visible);
@@ -178,7 +181,7 @@ napi_value JsPointerContext::SetPointerVisibleSync(napi_env env, napi_callback_i
     bool visible = true;
     CHKRP(napi_get_value_bool(env, argv[0], &visible), GET_VALUE_BOOL);
 
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->SetPointerVisibleSync(env, visible);
@@ -191,7 +194,7 @@ napi_value JsPointerContext::IsPointerVisible(napi_env env, napi_callback_info i
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
 
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 0) {
         return jsPointerMgr->IsPointerVisible(env);
@@ -208,7 +211,7 @@ napi_value JsPointerContext::IsPointerVisible(napi_env env, napi_callback_info i
 napi_value JsPointerContext::IsPointerVisibleSync(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->IsPointerVisibleSync(env);
@@ -237,7 +240,7 @@ napi_value JsPointerContext::SetPointerColor(napi_env env, napi_callback_info in
     } else if (color > MAX_POINTER_COLOR) {
         color = MAX_POINTER_COLOR;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
@@ -257,7 +260,7 @@ napi_value JsPointerContext::GetPointerColor(napi_env env, napi_callback_info in
     size_t argc = 1;
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 0) {
@@ -295,7 +298,7 @@ napi_value JsPointerContext::SetPointerColorSync(napi_env env, napi_callback_inf
     } else if (color > MAX_POINTER_COLOR) {
         color = MAX_POINTER_COLOR;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->SetPointerColorSync(env, color);
@@ -304,7 +307,7 @@ napi_value JsPointerContext::SetPointerColorSync(napi_env env, napi_callback_inf
 napi_value JsPointerContext::GetPointerColorSync(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->GetPointerColorSync(env);
@@ -333,7 +336,7 @@ napi_value JsPointerContext::SetPointerSpeed(napi_env env, napi_callback_info in
     } else if (pointerSpeed > MAX_SPEED) {
         pointerSpeed = MAX_SPEED;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
         return jsPointerMgr->SetPointerSpeed(env, pointerSpeed);
@@ -369,7 +372,7 @@ napi_value JsPointerContext::SetPointerSpeedSync(napi_env env, napi_callback_inf
     } else if (pointerSpeed > MAX_SPEED) {
         pointerSpeed = MAX_SPEED;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->SetPointerSpeedSync(env, pointerSpeed);
@@ -381,7 +384,7 @@ napi_value JsPointerContext::GetPointerSpeed(napi_env env, napi_callback_info in
     size_t argc = 1;
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 0) {
         return jsPointerMgr->GetPointerSpeed(env);
@@ -398,7 +401,7 @@ napi_value JsPointerContext::GetPointerSpeed(napi_env env, napi_callback_info in
 napi_value JsPointerContext::GetPointerSpeedSync(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->GetPointerSpeedSync(env);
@@ -427,7 +430,7 @@ napi_value JsPointerContext::SetMouseScrollRows(napi_env env, napi_callback_info
     } else if (rows > MAX_ROWS) {
         rows = MAX_ROWS;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
@@ -447,7 +450,7 @@ napi_value JsPointerContext::GetMouseScrollRows(napi_env env, napi_callback_info
     size_t argc = 1;
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 0) {
@@ -497,7 +500,7 @@ napi_value JsPointerContext::SetPointerLocation(napi_env env, napi_callback_info
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "y is invalid");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == INPUT_PARAMETER) {
@@ -537,12 +540,12 @@ napi_value JsPointerContext::SetCustomCursor(napi_env env, napi_callback_info in
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "pixelMap is invalid.");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CursorFocus cursorFocus;
     if (argc == INPUT_PARAMETER) {
-        return jsPointerMgr->SetCustomCursor(env, windowId, (void *)pixelMap.get(), cursorFocus);
+        return jsPointerMgr->SetCustomCursor(env, windowId, (void*)pixelMap.get(), cursorFocus);
     }
 
     cursorFocus.x = GetCursorFocusX(env, argv[INPUT_PARAMETER]);
@@ -550,14 +553,14 @@ napi_value JsPointerContext::SetCustomCursor(napi_env env, napi_callback_info in
         return nullptr;
     }
     if (argc == THREE_PARAMETERS) {
-        return jsPointerMgr->SetCustomCursor(env, windowId, (void *)pixelMap.get(), cursorFocus);
+        return jsPointerMgr->SetCustomCursor(env, windowId, (void*)pixelMap.get(), cursorFocus);
     }
 
     cursorFocus.y = GetCursorFocusY(env, argv[THREE_PARAMETERS]);
     if (cursorFocus.y == INVALID_VALUE) {
         return nullptr;
     }
-    return jsPointerMgr->SetCustomCursor(env, windowId, (void *)pixelMap.get(), cursorFocus);
+    return jsPointerMgr->SetCustomCursor(env, windowId, (void*)pixelMap.get(), cursorFocus);
 }
 
 napi_value JsPointerContext::SetCustomCursorSync(napi_env env, napi_callback_info info)
@@ -586,12 +589,12 @@ napi_value JsPointerContext::SetCustomCursorSync(napi_env env, napi_callback_inf
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "pixelMap is invalid");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CursorFocus cursorFocus;
     if (argc == INPUT_PARAMETER) {
-        return jsPointerMgr->SetCustomCursorSync(env, windowId, (void *)pixelMap.get(), cursorFocus);
+        return jsPointerMgr->SetCustomCursorSync(env, windowId, (void*)pixelMap.get(), cursorFocus);
     }
 
     cursorFocus.x = GetCursorFocusX(env, argv[INPUT_PARAMETER]);
@@ -599,14 +602,14 @@ napi_value JsPointerContext::SetCustomCursorSync(napi_env env, napi_callback_inf
         return nullptr;
     }
     if (argc == THREE_PARAMETERS) {
-        return jsPointerMgr->SetCustomCursorSync(env, windowId, (void *)pixelMap.get(), cursorFocus);
+        return jsPointerMgr->SetCustomCursorSync(env, windowId, (void*)pixelMap.get(), cursorFocus);
     }
 
     cursorFocus.y = GetCursorFocusY(env, argv[THREE_PARAMETERS]);
     if (cursorFocus.y == INVALID_VALUE) {
         return nullptr;
     }
-    return jsPointerMgr->SetCustomCursorSync(env, windowId, (void *)pixelMap.get(), cursorFocus);
+    return jsPointerMgr->SetCustomCursorSync(env, windowId, (void*)pixelMap.get(), cursorFocus);
 }
 
 int32_t JsPointerContext::GetWindowId(napi_env env, napi_value value)
@@ -677,7 +680,7 @@ napi_value JsPointerContext::SetPointerSize(napi_env env, napi_callback_info inf
     } else if (size > MAX_POINTER_SIZE) {
         size = MAX_POINTER_SIZE;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
@@ -697,7 +700,7 @@ napi_value JsPointerContext::GetPointerSize(napi_env env, napi_callback_info inf
     size_t argc = 1;
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 0) {
@@ -735,7 +738,7 @@ napi_value JsPointerContext::SetPointerSizeSync(napi_env env, napi_callback_info
     } else if (size > MAX_POINTER_SIZE) {
         size = MAX_POINTER_SIZE;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->SetPointerSizeSync(env, size);
@@ -744,7 +747,7 @@ napi_value JsPointerContext::SetPointerSizeSync(napi_env env, napi_callback_info
 napi_value JsPointerContext::GetPointerSizeSync(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->GetPointerSizeSync(env);
@@ -785,7 +788,7 @@ napi_value JsPointerContext::SetPointerStyle(napi_env env, napi_callback_info in
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "Pointer style does not exist");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == INPUT_PARAMETER) {
         return jsPointerMgr->SetPointerStyle(env, windowid, pointerStyle);
@@ -833,7 +836,7 @@ napi_value JsPointerContext::SetPointerStyleSync(napi_env env, napi_callback_inf
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "Pointer style does not exist");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->SetPointerStyleSync(env, windowid, pointerStyle);
@@ -862,7 +865,7 @@ napi_value JsPointerContext::GetPointerStyle(napi_env env, napi_callback_info in
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "Windowid is invalid");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
         return jsPointerMgr->GetPointerStyle(env, windowid);
@@ -898,7 +901,7 @@ napi_value JsPointerContext::GetPointerStyleSync(napi_env env, napi_callback_inf
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "WindowId is invalid");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     return jsPointerMgr->GetPointerStyleSync(env, windowId);
@@ -984,8 +987,8 @@ napi_value JsPointerContext::CreatePointerStyle(napi_env env, napi_value exports
     napi_value middle_btn_south_west = nullptr;
     CHKRP(napi_create_int32(env, MOUSE_ICON::MIDDLE_BTN_SOUTH_WEST, &middle_btn_south_west), CREATE_INT32);
     napi_value middle_btn_north_south_west_east = nullptr;
-    CHKRP(napi_create_int32(env, MOUSE_ICON::MIDDLE_BTN_NORTH_SOUTH_WEST_EAST,
-        &middle_btn_north_south_west_east), CREATE_INT32);
+    CHKRP(napi_create_int32(env, MOUSE_ICON::MIDDLE_BTN_NORTH_SOUTH_WEST_EAST, &middle_btn_north_south_west_east),
+        CREATE_INT32);
     napi_value horizontal_text_cursor = nullptr;
     CHKRP(napi_create_int32(env, MOUSE_ICON::HORIZONTAL_TEXT_CURSOR, &horizontal_text_cursor), CREATE_INT32);
     napi_value cursor_cross = nullptr;
@@ -1045,7 +1048,8 @@ napi_value JsPointerContext::CreatePointerStyle(napi_env env, napi_value exports
     };
     napi_value result = nullptr;
     CHKRP(napi_define_class(env, "PointerStyle", NAPI_AUTO_LENGTH, EnumConstructor, nullptr,
-        sizeof(desc) / sizeof(*desc), desc, &result), DEFINE_CLASS);
+              sizeof(desc) / sizeof(*desc), desc, &result),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "PointerStyle", result), SET_NAMED_PROPERTY);
     return exports;
 }
@@ -1067,7 +1071,8 @@ napi_value JsPointerContext::CreateTouchpadRightClickType(napi_env env, napi_val
     };
     napi_value result = nullptr;
     CHKRP(napi_define_class(env, "RightClickType", NAPI_AUTO_LENGTH, EnumConstructor, nullptr,
-        sizeof(desc) / sizeof(*desc), desc, &result), DEFINE_CLASS);
+              sizeof(desc) / sizeof(*desc), desc, &result),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "RightClickType", result), SET_NAMED_PROPERTY);
     return exports;
 }
@@ -1078,7 +1083,7 @@ napi_value JsPointerContext::EnumConstructor(napi_env env, napi_callback_info in
     size_t argc = 0;
     napi_value args[1] = { 0 };
     napi_value ret = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
     return ret;
 }
@@ -1100,7 +1105,7 @@ napi_value JsPointerContext::EnterCaptureMode(napi_env env, napi_callback_info i
 
     int32_t windowId = 0;
     CHKRP(napi_get_value_int32(env, argv[0], &windowId), GET_VALUE_INT32);
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
@@ -1131,7 +1136,7 @@ napi_value JsPointerContext::LeaveCaptureMode(napi_env env, napi_callback_info i
     int32_t windowId = 0;
     CHKRP(napi_get_value_int32(env, argv[0], &windowId), GET_VALUE_INT32);
 
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
@@ -1158,7 +1163,8 @@ napi_value JsPointerContext::CreateMousePrimaryButton(napi_env env, napi_value e
     };
     napi_value result = nullptr;
     CHKRP(napi_define_class(env, "PrimaryButton", NAPI_AUTO_LENGTH, EnumConstructor, nullptr,
-        sizeof(desc) / sizeof(*desc), desc, &result), DEFINE_CLASS);
+              sizeof(desc) / sizeof(*desc), desc, &result),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "PrimaryButton", result), SET_NAMED_PROPERTY);
     return exports;
 }
@@ -1186,7 +1192,7 @@ napi_value JsPointerContext::SetMousePrimaryButton(napi_env env, napi_callback_i
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "Mouse primary button does not exist");
         return nullptr;
     }
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
@@ -1206,7 +1212,7 @@ napi_value JsPointerContext::GetMousePrimaryButton(napi_env env, napi_callback_i
     size_t argc = 1;
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 0) {
@@ -1239,7 +1245,7 @@ napi_value JsPointerContext::SetHoverScrollState(napi_env env, napi_callback_inf
     bool state = true;
     CHKRP(napi_get_value_bool(env, argv[0], &state), GET_VALUE_BOOL);
 
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 1) {
@@ -1260,7 +1266,7 @@ napi_value JsPointerContext::GetHoverScrollState(napi_env env, napi_callback_inf
     napi_value argv[1];
     CHKRP(napi_get_cb_info(env, info, &argc, argv, nullptr, nullptr), GET_CB_INFO);
 
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     if (argc == 0) {
@@ -1304,8 +1310,8 @@ napi_value JsPointerContext::SetTouchpadBoolData(napi_env env, napi_callback_inf
     return func(env, switchFlag, argv[1]);
 }
 
-napi_value JsPointerContext::SetTouchpadInt32Data(napi_env env, napi_callback_info info, SetTouchpadInt32DataFunc func,
-    int32_t dataMax, int32_t dataMin)
+napi_value JsPointerContext::SetTouchpadInt32Data(
+    napi_env env, napi_callback_info info, SetTouchpadInt32DataFunc func, int32_t dataMax, int32_t dataMin)
 {
     CALL_DEBUG_ENTER;
     size_t argc = 2;
@@ -1363,11 +1369,11 @@ napi_value JsPointerContext::GetTouchpadData(napi_env env, napi_callback_info in
 napi_value JsPointerContext::SetTouchpadScrollSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, bool switchFlag, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, bool switchFlag, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadScrollSwitch(env, switchFlag, handle);
     };
     return SetTouchpadBoolData(env, info, func);
@@ -1376,11 +1382,11 @@ napi_value JsPointerContext::SetTouchpadScrollSwitch(napi_env env, napi_callback
 napi_value JsPointerContext::GetTouchpadScrollSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadScrollSwitch(env, handle);
     };
     return GetTouchpadData(env, info, func);
@@ -1389,11 +1395,11 @@ napi_value JsPointerContext::GetTouchpadScrollSwitch(napi_env env, napi_callback
 napi_value JsPointerContext::SetTouchpadScrollDirection(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, bool state, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, bool state, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadScrollDirection(env, state, handle);
     };
     return SetTouchpadBoolData(env, info, func);
@@ -1402,11 +1408,11 @@ napi_value JsPointerContext::SetTouchpadScrollDirection(napi_env env, napi_callb
 napi_value JsPointerContext::GetTouchpadScrollDirection(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadScrollDirection(env, handle);
     };
     return GetTouchpadData(env, info, func);
@@ -1415,11 +1421,11 @@ napi_value JsPointerContext::GetTouchpadScrollDirection(napi_env env, napi_callb
 napi_value JsPointerContext::SetTouchpadTapSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, bool switchFlag, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, bool switchFlag, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadTapSwitch(env, switchFlag, handle);
     };
     return SetTouchpadBoolData(env, info, func);
@@ -1428,11 +1434,11 @@ napi_value JsPointerContext::SetTouchpadTapSwitch(napi_env env, napi_callback_in
 napi_value JsPointerContext::GetTouchpadTapSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadTapSwitch(env, handle);
     };
     return GetTouchpadData(env, info, func);
@@ -1441,11 +1447,11 @@ napi_value JsPointerContext::GetTouchpadTapSwitch(napi_env env, napi_callback_in
 napi_value JsPointerContext::SetTouchpadPointerSpeed(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, int32_t data, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, int32_t data, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadPointerSpeed(env, data, handle);
     };
     return SetTouchpadInt32Data(env, info, func, MAX_SPEED, MIN_SPEED);
@@ -1454,11 +1460,11 @@ napi_value JsPointerContext::SetTouchpadPointerSpeed(napi_env env, napi_callback
 napi_value JsPointerContext::GetTouchpadPointerSpeed(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadPointerSpeed(env, handle);
     };
     return GetTouchpadData(env, info, func);
@@ -1467,11 +1473,11 @@ napi_value JsPointerContext::GetTouchpadPointerSpeed(napi_env env, napi_callback
 napi_value JsPointerContext::SetTouchpadPinchSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, bool switchFlag, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, bool switchFlag, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadPinchSwitch(env, switchFlag, handle);
     };
     return SetTouchpadBoolData(env, info, func);
@@ -1480,11 +1486,11 @@ napi_value JsPointerContext::SetTouchpadPinchSwitch(napi_env env, napi_callback_
 napi_value JsPointerContext::GetTouchpadPinchSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadPinchSwitch(env, handle);
     };
     return GetTouchpadData(env, info, func);
@@ -1493,11 +1499,11 @@ napi_value JsPointerContext::GetTouchpadPinchSwitch(napi_env env, napi_callback_
 napi_value JsPointerContext::SetTouchpadSwipeSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, bool switchFlag, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, bool switchFlag, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadSwipeSwitch(env, switchFlag, handle);
     };
     return SetTouchpadBoolData(env, info, func);
@@ -1506,11 +1512,11 @@ napi_value JsPointerContext::SetTouchpadSwipeSwitch(napi_env env, napi_callback_
 napi_value JsPointerContext::GetTouchpadSwipeSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadSwipeSwitch(env, handle);
     };
     return GetTouchpadData(env, info, func);
@@ -1519,11 +1525,11 @@ napi_value JsPointerContext::GetTouchpadSwipeSwitch(napi_env env, napi_callback_
 napi_value JsPointerContext::SetTouchpadRightClickType(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, int32_t data, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, int32_t data, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadRightClickType(env, data, handle);
     };
     return SetTouchpadInt32Data(env, info, func, MAX_SPEED, MIN_SPEED);
@@ -1532,11 +1538,11 @@ napi_value JsPointerContext::SetTouchpadRightClickType(napi_env env, napi_callba
 napi_value JsPointerContext::GetTouchpadRightClickType(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadRightClickType(env, handle);
     };
     return GetTouchpadData(env, info, func);
@@ -1545,11 +1551,11 @@ napi_value JsPointerContext::GetTouchpadRightClickType(napi_env env, napi_callba
 napi_value JsPointerContext::SetTouchpadRotateSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, bool rotateSwitch, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, bool rotateSwitch, napi_value handle) -> napi_value {
         return jsPointerMgr->SetTouchpadRotateSwitch(env, rotateSwitch, handle);
     };
     return SetTouchpadBoolData(env, info, func);
@@ -1558,11 +1564,11 @@ napi_value JsPointerContext::SetTouchpadRotateSwitch(napi_env env, napi_callback
 napi_value JsPointerContext::GetTouchpadRotateSwitch(napi_env env, napi_callback_info info)
 {
     CALL_DEBUG_ENTER;
-    JsPointerContext *jsPointer = JsPointerContext::GetInstance(env);
+    JsPointerContext* jsPointer = JsPointerContext::GetInstance(env);
     CHKPP(jsPointer);
     auto jsPointerMgr = jsPointer->GetJsPointerMgr();
     CHKPP(jsPointerMgr);
-    auto func = [jsPointerMgr] (napi_env env, napi_value handle) -> napi_value {
+    auto func = [jsPointerMgr](napi_env env, napi_value handle) -> napi_value {
         return jsPointerMgr->GetTouchpadRotateSwitch(env, handle);
     };
     return GetTouchpadData(env, info, func);

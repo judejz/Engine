@@ -88,7 +88,7 @@ std::shared_ptr<KVDBServiceClient> KVDBServiceClient::GetInstance()
         return nullptr;
     }
 
-    instance_.reset(client.GetRefPtr(), [client](auto *) mutable { client = nullptr; });
+    instance_.reset(client.GetRefPtr(), [client](auto*) mutable { client = nullptr; });
     return instance_;
 }
 
@@ -98,16 +98,16 @@ void KVDBServiceClient::ServiceDeath::OnRemoteDied()
     instance_ = nullptr;
 }
 
-KVDBServiceClient::KVDBServiceClient(const sptr<IRemoteObject> &handle) : IRemoteProxy(handle)
+KVDBServiceClient::KVDBServiceClient(const sptr<IRemoteObject>& handle) : IRemoteProxy(handle)
 {
     remote_ = Remote();
 }
 
-Status KVDBServiceClient::GetStoreIds(const AppId &appId, std::vector<StoreId> &storeIds)
+Status KVDBServiceClient::GetStoreIds(const AppId& appId, std::vector<StoreId>& storeIds)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_STORE_IDS),
-                              reply, appId, StoreId(), storeIds);
+    int32_t status = IPC_SEND(
+        static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_STORE_IDS), reply, appId, StoreId(), storeIds);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s", status, appId.appId.c_str());
     }
@@ -115,11 +115,11 @@ Status KVDBServiceClient::GetStoreIds(const AppId &appId, std::vector<StoreId> &
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::BeforeCreate(const AppId &appId, const StoreId &storeId, const Options &options)
+Status KVDBServiceClient::BeforeCreate(const AppId& appId, const StoreId& storeId, const Options& options)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_BEFORE_CREATE),
-                              reply, appId, storeId, options);
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_BEFORE_CREATE), reply, appId, storeId, options);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -128,11 +128,11 @@ Status KVDBServiceClient::BeforeCreate(const AppId &appId, const StoreId &storeI
 }
 
 Status KVDBServiceClient::AfterCreate(
-    const AppId &appId, const StoreId &storeId, const Options &options, const std::vector<uint8_t> &password)
+    const AppId& appId, const StoreId& storeId, const Options& options, const std::vector<uint8_t>& password)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_AFTER_CREATE),
-                              reply, appId, storeId, options, password);
+    int32_t status = IPC_SEND(
+        static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_AFTER_CREATE), reply, appId, storeId, options, password);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s, encrypt:%{public}d", status,
             appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(), options.encrypt);
@@ -140,11 +140,10 @@ Status KVDBServiceClient::AfterCreate(
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::Delete(const AppId &appId, const StoreId &storeId)
+Status KVDBServiceClient::Delete(const AppId& appId, const StoreId& storeId)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_DELETE),
-                              reply, appId, storeId);
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_DELETE), reply, appId, storeId);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -152,11 +151,10 @@ Status KVDBServiceClient::Delete(const AppId &appId, const StoreId &storeId)
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::Close(const AppId &appId, const StoreId &storeId)
+Status KVDBServiceClient::Close(const AppId& appId, const StoreId& storeId)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_CLOSE),
-        reply, appId, storeId);
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_CLOSE), reply, appId, storeId);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -164,11 +162,11 @@ Status KVDBServiceClient::Close(const AppId &appId, const StoreId &storeId)
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::Sync(const AppId &appId, const StoreId &storeId, SyncInfo &syncInfo)
+Status KVDBServiceClient::Sync(const AppId& appId, const StoreId& storeId, SyncInfo& syncInfo)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SYNC), reply, appId, storeId,
-                              syncInfo.seqId, syncInfo.mode, syncInfo.devices, syncInfo.delay, syncInfo.query);
+        syncInfo.seqId, syncInfo.mode, syncInfo.devices, syncInfo.delay, syncInfo.query);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s, sequenceId:%{public}" PRIu64, status,
             appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(), syncInfo.seqId);
@@ -176,7 +174,7 @@ Status KVDBServiceClient::Sync(const AppId &appId, const StoreId &storeId, SyncI
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::CloudSync(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo)
+Status KVDBServiceClient::CloudSync(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(
@@ -188,58 +186,23 @@ Status KVDBServiceClient::CloudSync(const AppId &appId, const StoreId &storeId, 
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::SyncExt(const AppId &appId, const StoreId &storeId, SyncInfo &syncInfo)
+Status KVDBServiceClient::SyncExt(const AppId& appId, const StoreId& storeId, SyncInfo& syncInfo)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SYNC_EXT), reply, appId,
-        storeId, syncInfo.seqId, syncInfo.mode, syncInfo.devices, syncInfo.delay, syncInfo.query);
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SYNC_EXT), reply, appId, storeId,
+        syncInfo.seqId, syncInfo.mode, syncInfo.devices, syncInfo.delay, syncInfo.query);
     if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s, sequenceId:%{public}" PRIu64,
-            status, appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(), syncInfo.seqId);
+        ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s, sequenceId:%{public}" PRIu64, status,
+            appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(), syncInfo.seqId);
     }
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::NotifyDataChange(const AppId &appId, const StoreId &storeId, uint64_t delay)
+Status KVDBServiceClient::NotifyDataChange(const AppId& appId, const StoreId& storeId, uint64_t delay)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(
         static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_NOTIFY_DATA_CHANGE), reply, appId, storeId, delay);
-    if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s",
-            status, appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str());
-    }
-    return static_cast<Status>(status);
-}
-
-Status KVDBServiceClient::RegServiceNotifier(const AppId &appId, sptr<IKVDBNotifier> notifier)
-{
-    MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_REGISTER_NOTIFIER), reply,
-                              appId, StoreId(), notifier->AsObject().GetRefPtr());
-    if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x, appId:%{public}s, notifier:0x%{public}x", status, appId.appId.c_str(),
-            StoreUtil::Anonymous(notifier.GetRefPtr()));
-    }
-    return static_cast<Status>(status);
-}
-
-Status KVDBServiceClient::UnregServiceNotifier(const AppId &appId)
-{
-    MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_UNREGISTER_NOTIFIER),
-                              reply, appId, StoreId());
-    if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x, appId:%{public}s", status, appId.appId.c_str());
-    }
-    return static_cast<Status>(status);
-}
-
-Status KVDBServiceClient::SetSyncParam(const AppId &appId, const StoreId &storeId, const KvSyncParam &syncParam)
-{
-    MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SET_SYNC_PARAM), reply,
-                              appId, storeId, syncParam.allowedDelayMs);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -247,11 +210,46 @@ Status KVDBServiceClient::SetSyncParam(const AppId &appId, const StoreId &storeI
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::GetSyncParam(const AppId &appId, const StoreId &storeId, KvSyncParam &syncParam)
+Status KVDBServiceClient::RegServiceNotifier(const AppId& appId, sptr<IKVDBNotifier> notifier)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_SYNC_PARAM),
-                              reply, appId, storeId);
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_REGISTER_NOTIFIER), reply, appId,
+        StoreId(), notifier->AsObject().GetRefPtr());
+    if (status != SUCCESS) {
+        ZLOGE("status:0x%{public}x, appId:%{public}s, notifier:0x%{public}x", status, appId.appId.c_str(),
+            StoreUtil::Anonymous(notifier.GetRefPtr()));
+    }
+    return static_cast<Status>(status);
+}
+
+Status KVDBServiceClient::UnregServiceNotifier(const AppId& appId)
+{
+    MessageParcel reply;
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_UNREGISTER_NOTIFIER), reply, appId, StoreId());
+    if (status != SUCCESS) {
+        ZLOGE("status:0x%{public}x, appId:%{public}s", status, appId.appId.c_str());
+    }
+    return static_cast<Status>(status);
+}
+
+Status KVDBServiceClient::SetSyncParam(const AppId& appId, const StoreId& storeId, const KvSyncParam& syncParam)
+{
+    MessageParcel reply;
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SET_SYNC_PARAM), reply, appId,
+        storeId, syncParam.allowedDelayMs);
+    if (status != SUCCESS) {
+        ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
+            StoreUtil::Anonymous(storeId.storeId).c_str());
+    }
+    return static_cast<Status>(status);
+}
+
+Status KVDBServiceClient::GetSyncParam(const AppId& appId, const StoreId& storeId, KvSyncParam& syncParam)
+{
+    MessageParcel reply;
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_SYNC_PARAM), reply, appId, storeId);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -261,11 +259,10 @@ Status KVDBServiceClient::GetSyncParam(const AppId &appId, const StoreId &storeI
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::EnableCapability(const AppId &appId, const StoreId &storeId)
+Status KVDBServiceClient::EnableCapability(const AppId& appId, const StoreId& storeId)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_ENABLE_CAP),
-                              reply, appId, storeId);
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_ENABLE_CAP), reply, appId, storeId);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -273,11 +270,11 @@ Status KVDBServiceClient::EnableCapability(const AppId &appId, const StoreId &st
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::DisableCapability(const AppId &appId, const StoreId &storeId)
+Status KVDBServiceClient::DisableCapability(const AppId& appId, const StoreId& storeId)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_DISABLE_CAP),
-                              reply, appId, storeId);
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_DISABLE_CAP), reply, appId, storeId);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -285,12 +282,12 @@ Status KVDBServiceClient::DisableCapability(const AppId &appId, const StoreId &s
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::SetCapability(const AppId &appId, const StoreId &storeId,
-    const std::vector<std::string> &local, const std::vector<std::string> &remote)
+Status KVDBServiceClient::SetCapability(const AppId& appId, const StoreId& storeId,
+    const std::vector<std::string>& local, const std::vector<std::string>& remote)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SET_CAP),
-                              reply, appId, storeId, local, remote);
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SET_CAP), reply, appId, storeId, local, remote);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
             StoreUtil::Anonymous(storeId.storeId).c_str());
@@ -298,11 +295,11 @@ Status KVDBServiceClient::SetCapability(const AppId &appId, const StoreId &store
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::AddSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo)
+Status KVDBServiceClient::AddSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_ADD_SUB),
-                              reply, appId, storeId, syncInfo.seqId, syncInfo.devices, syncInfo.query);
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_ADD_SUB), reply, appId, storeId,
+        syncInfo.seqId, syncInfo.devices, syncInfo.query);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s, query:%{public}s", status,
             appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(),
@@ -311,11 +308,11 @@ Status KVDBServiceClient::AddSubscribeInfo(const AppId &appId, const StoreId &st
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::RmvSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo)
+Status KVDBServiceClient::RmvSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_RMV_SUB),
-                              reply, appId, storeId, syncInfo.seqId, syncInfo.devices, syncInfo.query);
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_RMV_SUB), reply, appId, storeId,
+        syncInfo.seqId, syncInfo.devices, syncInfo.query);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s, query:%{public}s", status,
             appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(),
@@ -324,11 +321,11 @@ Status KVDBServiceClient::RmvSubscribeInfo(const AppId &appId, const StoreId &st
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::Subscribe(const AppId &appId, const StoreId &storeId, sptr<IKvStoreObserver> observer)
+Status KVDBServiceClient::Subscribe(const AppId& appId, const StoreId& storeId, sptr<IKvStoreObserver> observer)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SUB),
-                              reply, appId, storeId, observer->AsObject());
+    int32_t status = IPC_SEND(
+        static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SUB), reply, appId, storeId, observer->AsObject());
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s, observer:0x%{public}x", status,
             appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(),
@@ -337,11 +334,11 @@ Status KVDBServiceClient::Subscribe(const AppId &appId, const StoreId &storeId, 
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::Unsubscribe(const AppId &appId, const StoreId &storeId, sptr<IKvStoreObserver> observer)
+Status KVDBServiceClient::Unsubscribe(const AppId& appId, const StoreId& storeId, sptr<IKvStoreObserver> observer)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_UNSUB),
-                              reply, appId, storeId, observer->AsObject().GetRefPtr());
+    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_UNSUB), reply, appId, storeId,
+        observer->AsObject().GetRefPtr());
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s, storeId:%{public}s, observer:0x%{public}x", status,
             appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str(),
@@ -350,21 +347,20 @@ Status KVDBServiceClient::Unsubscribe(const AppId &appId, const StoreId &storeId
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::GetBackupPassword(
-    const AppId &appId, const StoreId &storeId, std::vector<uint8_t> &password)
+Status KVDBServiceClient::GetBackupPassword(const AppId& appId, const StoreId& storeId, std::vector<uint8_t>& password)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_PASSWORD),
-                              reply, appId, storeId);
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_PASSWORD), reply, appId, storeId);
     if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status,
-            appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str());
+        ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
+            StoreUtil::Anonymous(storeId.storeId).c_str());
     }
     ITypesUtil::Unmarshal(reply, password);
     return static_cast<Status>(status);
 }
 
-sptr<KVDBNotifierClient> KVDBServiceClient::GetServiceAgent(const AppId &appId)
+sptr<KVDBNotifierClient> KVDBServiceClient::GetServiceAgent(const AppId& appId)
 {
     std::lock_guard<decltype(agentMtx_)> lockGuard(agentMtx_);
     if (serviceAgent_ != nullptr) {
@@ -379,42 +375,42 @@ sptr<KVDBNotifierClient> KVDBServiceClient::GetServiceAgent(const AppId &appId)
     return serviceAgent_;
 }
 
-Status KVDBServiceClient::PutSwitch(const AppId &appId, const SwitchData &data)
+Status KVDBServiceClient::PutSwitch(const AppId& appId, const SwitchData& data)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(
-        static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_PUT_SWITCH), reply, appId, StoreId(), data);
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_PUT_SWITCH), reply, appId, StoreId(), data);
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s", status, appId.appId.c_str());
     }
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::GetSwitch(const AppId &appId, const std::string &networkId, SwitchData &data)
+Status KVDBServiceClient::GetSwitch(const AppId& appId, const std::string& networkId, SwitchData& data)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(
-        static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_SWITCH), reply, appId, StoreId(), networkId);
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_GET_SWITCH), reply, appId, StoreId(), networkId);
     if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x, appId:%{public}s, networkId:%{public}s",
-            status, appId.appId.c_str(), StoreUtil::Anonymous(networkId).c_str());
+        ZLOGE("status:0x%{public}x, appId:%{public}s, networkId:%{public}s", status, appId.appId.c_str(),
+            StoreUtil::Anonymous(networkId).c_str());
     }
     ITypesUtil::Unmarshal(reply, data);
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::SubscribeSwitchData(const AppId &appId)
+Status KVDBServiceClient::SubscribeSwitchData(const AppId& appId)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(
-        static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SUBSCRIBE_SWITCH_DATA), reply, appId, StoreId());
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SUBSCRIBE_SWITCH_DATA), reply, appId, StoreId());
     if (status != SUCCESS) {
         ZLOGE("status:0x%{public}x, appId:%{public}s", status, appId.appId.c_str());
     }
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::UnsubscribeSwitchData(const AppId &appId)
+Status KVDBServiceClient::UnsubscribeSwitchData(const AppId& appId)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(
@@ -425,26 +421,26 @@ Status KVDBServiceClient::UnsubscribeSwitchData(const AppId &appId)
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::SetConfig(const AppId &appId, const StoreId &storeId, const StoreConfig &storeConfig)
+Status KVDBServiceClient::SetConfig(const AppId& appId, const StoreId& storeId, const StoreConfig& storeConfig)
 {
     MessageParcel reply;
-    int32_t status = IPC_SEND(
-        static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SET_CONFIG), reply, appId, storeId, storeConfig);
+    int32_t status =
+        IPC_SEND(static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_SET_CONFIG), reply, appId, storeId, storeConfig);
     if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status,
-            appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str());
+        ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
+            StoreUtil::Anonymous(storeId.storeId).c_str());
     }
     return static_cast<Status>(status);
 }
 
-Status KVDBServiceClient::RemoveDeviceData(const AppId &appId, const StoreId &storeId, const std::string &device)
+Status KVDBServiceClient::RemoveDeviceData(const AppId& appId, const StoreId& storeId, const std::string& device)
 {
     MessageParcel reply;
     int32_t status = IPC_SEND(
         static_cast<uint32_t>(KVDBServiceInterfaceCode::TRANS_REMOVE_DEVICE_DATA), reply, appId, storeId, device);
     if (status != SUCCESS) {
-        ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status,
-            appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str());
+        ZLOGE("status:0x%{public}x appId:%{public}s, storeId:%{public}s", status, appId.appId.c_str(),
+            StoreUtil::Anonymous(storeId.storeId).c_str());
     }
     return static_cast<Status>(status);
 }

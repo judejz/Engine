@@ -174,13 +174,13 @@ public:
     bool GetTwoHorizontalDirectionAligned() const
     {
         return (relativeLeftAligned_ && relativeRightAligned_) || (relativeRightAligned_ && relativeMiddleAligned_) ||
-            (relativeLeftAligned_ && relativeMiddleAligned_);
+               (relativeLeftAligned_ && relativeMiddleAligned_);
     }
 
     bool GetTwoVerticalDirectionAligned() const
     {
         return (relativeTopAligned_ && relativeCenterAligned_) || (relativeBottomAligned_ && relativeCenterAligned_) ||
-            (relativeTopAligned_ && relativeBottomAligned_);
+               (relativeTopAligned_ && relativeBottomAligned_);
     }
 
     bool GetAligned(AlignDirection& alignDirection);

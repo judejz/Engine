@@ -76,13 +76,13 @@ public:
     static napi_value UnsetEventCallback(napi_env env, napi_callback_info info);
     void SaveEventCallbackReferrence(const std::string eventType, std::shared_ptr<AutoRef> callbackPair);
     void ClearEventCallbackReferrence(const std::string eventType);
-    static bool CheckMediaKeySystemStatus(MediaKeySystemNapi *napi,
-        std::shared_ptr<MediaKeySystemAsyncContext> context);
+    static bool CheckMediaKeySystemStatus(
+        MediaKeySystemNapi* napi, std::shared_ptr<MediaKeySystemAsyncContext> context);
     static bool CheckContextStatus(std::shared_ptr<MediaKeySystemAsyncContext> context);
 
 private:
     static napi_value MediaKeySystemNapiConstructor(napi_env env, napi_callback_info info);
-    static void MediaKeySystemNapiDestructor(napi_env env, void *nativeObject, void *finalize);
+    static void MediaKeySystemNapiDestructor(napi_env env, void* nativeObject, void* finalize);
 
     static thread_local napi_ref sConstructor_;
     napi_env env_;

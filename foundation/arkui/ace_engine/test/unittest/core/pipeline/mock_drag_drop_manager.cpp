@@ -74,8 +74,7 @@ void DragDropManager::OnTextDragEnd(float globalX, float globalY, const std::str
 
 void DragDropManager::onDragCancel() {}
 
-void DragDropManager::FireOnDragEvent(
-    const RefPtr<FrameNode>& frameNode, const PointerEvent& pointerEvent,
+void DragDropManager::FireOnDragEvent(const RefPtr<FrameNode>& frameNode, const PointerEvent& pointerEvent,
     DragEventType type, const std::string& extraInfo)
 {}
 

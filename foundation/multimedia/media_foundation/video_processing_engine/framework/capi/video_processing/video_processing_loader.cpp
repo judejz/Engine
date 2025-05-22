@@ -25,7 +25,7 @@ const std::string VPE_IMPL_LIBRARY_PATH = "libvideo_processing_capi_impl.so";
 
 VideoProcessingNdkLoader& VideoProcessingNdkLoader::Get()
 {
-    static VideoProcessingNdkLoader loader{};
+    static VideoProcessingNdkLoader loader {};
     return loader;
 }
 
@@ -74,8 +74,8 @@ VideoProcessing_ErrorCode VideoProcessingNdkLoader::DeinitializeEnvironment()
     return CallNdk([](IVideoProcessingNdk* intfNdk) { return intfNdk->DeinitializeEnvironment(); });
 }
 
-bool VideoProcessingNdkLoader::IsColorSpaceConversionSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo,
-    const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)
+bool VideoProcessingNdkLoader::IsColorSpaceConversionSupported(
+    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo* destinationVideoInfo)
 {
     return CallSupportNdk([sourceVideoInfo, destinationVideoInfo](IVideoProcessingNdk* intfNdk) {
         return intfNdk->IsColorSpaceConversionSupported(sourceVideoInfo, destinationVideoInfo);
@@ -91,9 +91,8 @@ bool VideoProcessingNdkLoader::IsMetadataGenerationSupported(const VideoProcessi
 
 VideoProcessing_ErrorCode VideoProcessingNdkLoader::Create(OH_VideoProcessing** videoProcessor, int type)
 {
-    return CallNdk([videoProcessor, type](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->Create(videoProcessor, type);
-    });
+    return CallNdk(
+        [videoProcessor, type](IVideoProcessingNdk* intfNdk) { return intfNdk->Create(videoProcessor, type); });
 }
 
 VideoProcessing_ErrorCode VideoProcessingNdkLoader::Destroy(OH_VideoProcessing* videoProcessor)
@@ -101,44 +100,40 @@ VideoProcessing_ErrorCode VideoProcessingNdkLoader::Destroy(OH_VideoProcessing* 
     return CallNdk([videoProcessor](IVideoProcessingNdk* intfNdk) { return intfNdk->Destroy(videoProcessor); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::RegisterCallback(OH_VideoProcessing* videoProcessor,
-    const VideoProcessing_Callback* callback, void* userData)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::RegisterCallback(
+    OH_VideoProcessing* videoProcessor, const VideoProcessing_Callback* callback, void* userData)
 {
     return CallNdk([videoProcessor, callback, userData](IVideoProcessingNdk* intfNdk) {
         return intfNdk->RegisterCallback(videoProcessor, callback, userData);
     });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::SetSurface(OH_VideoProcessing* videoProcessor,
-    const OHNativeWindow* window)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::SetSurface(
+    OH_VideoProcessing* videoProcessor, const OHNativeWindow* window)
 {
-    return CallNdk([videoProcessor, window](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->SetSurface(videoProcessor, window);
-    });
+    return CallNdk(
+        [videoProcessor, window](IVideoProcessingNdk* intfNdk) { return intfNdk->SetSurface(videoProcessor, window); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::GetSurface(OH_VideoProcessing* videoProcessor,
-    OHNativeWindow** window)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::GetSurface(
+    OH_VideoProcessing* videoProcessor, OHNativeWindow** window)
 {
-    return CallNdk([videoProcessor, window](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->GetSurface(videoProcessor, window);
-    });
+    return CallNdk(
+        [videoProcessor, window](IVideoProcessingNdk* intfNdk) { return intfNdk->GetSurface(videoProcessor, window); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::SetParameter(OH_VideoProcessing* videoProcessor,
-    const OH_AVFormat* parameter)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::SetParameter(
+    OH_VideoProcessing* videoProcessor, const OH_AVFormat* parameter)
 {
-    return CallNdk([videoProcessor, parameter](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->SetParameter(videoProcessor, parameter);
-    });
+    return CallNdk([videoProcessor, parameter](
+                       IVideoProcessingNdk* intfNdk) { return intfNdk->SetParameter(videoProcessor, parameter); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::GetParameter(OH_VideoProcessing* videoProcessor,
-    OH_AVFormat* parameter)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::GetParameter(
+    OH_VideoProcessing* videoProcessor, OH_AVFormat* parameter)
 {
-    return CallNdk([videoProcessor, parameter](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->GetParameter(videoProcessor, parameter);
-    });
+    return CallNdk([videoProcessor, parameter](
+                       IVideoProcessingNdk* intfNdk) { return intfNdk->GetParameter(videoProcessor, parameter); });
 }
 
 VideoProcessing_ErrorCode VideoProcessingNdkLoader::Start(OH_VideoProcessing* videoProcessor)
@@ -151,46 +146,39 @@ VideoProcessing_ErrorCode VideoProcessingNdkLoader::Stop(OH_VideoProcessing* vid
     return CallNdk([videoProcessor](IVideoProcessingNdk* intfNdk) { return intfNdk->Stop(videoProcessor); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::RenderOutputBuffer(OH_VideoProcessing* videoProcessor,
-    uint32_t index)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::RenderOutputBuffer(
+    OH_VideoProcessing* videoProcessor, uint32_t index)
 {
-    return CallNdk([videoProcessor, index](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->RenderOutputBuffer(videoProcessor, index);
-    });
+    return CallNdk([videoProcessor, index](
+                       IVideoProcessingNdk* intfNdk) { return intfNdk->RenderOutputBuffer(videoProcessor, index); });
 }
 
 VideoProcessing_ErrorCode VideoProcessingNdkLoader::Create(VideoProcessing_Callback** callback)
 {
-    return CallNdk([callback](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->Create(callback);
-    });
+    return CallNdk([callback](IVideoProcessingNdk* intfNdk) { return intfNdk->Create(callback); });
 }
 
 VideoProcessing_ErrorCode VideoProcessingNdkLoader::Destroy(VideoProcessing_Callback* callback)
 {
-    return CallNdk([callback](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->Destroy(callback);
-    });
+    return CallNdk([callback](IVideoProcessingNdk* intfNdk) { return intfNdk->Destroy(callback); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::BindOnError(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnError onError)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::BindOnError(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnError onError)
 {
-    return CallNdk([callback, onError](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->BindOnError(callback, onError);
-    });
+    return CallNdk(
+        [callback, onError](IVideoProcessingNdk* intfNdk) { return intfNdk->BindOnError(callback, onError); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::BindOnState(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnState onState)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::BindOnState(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnState onState)
 {
-    return CallNdk([callback, onState](IVideoProcessingNdk* intfNdk) {
-        return intfNdk->BindOnState(callback, onState);
-    });
+    return CallNdk(
+        [callback, onState](IVideoProcessingNdk* intfNdk) { return intfNdk->BindOnState(callback, onState); });
 }
 
-VideoProcessing_ErrorCode VideoProcessingNdkLoader::BindOnNewOutputBuffer(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)
+VideoProcessing_ErrorCode VideoProcessingNdkLoader::BindOnNewOutputBuffer(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)
 {
     return CallNdk([callback, onNewOutputBuffer](IVideoProcessingNdk* intfNdk) {
         return intfNdk->BindOnNewOutputBuffer(callback, onNewOutputBuffer);
@@ -205,8 +193,8 @@ bool VideoProcessingNdkLoader::LoadLibraryLocked()
         return false;
     }
 
-    if (!LoadInterfaceLocked(videoProcessing_, destroyVideoProcessingFunc_,
-        "CreateVideoProcessingNdk", "DestroyVideoProcessingNdk", path)) {
+    if (!LoadInterfaceLocked(videoProcessing_, destroyVideoProcessingFunc_, "CreateVideoProcessingNdk",
+            "DestroyVideoProcessingNdk", path)) {
         UnloadLibraryLocked();
         return false;
     }
@@ -225,7 +213,7 @@ void VideoProcessingNdkLoader::UnloadLibraryLocked()
         destroyVideoProcessingFunc_ = nullptr;
     }
 
-    if (libHandle_ != nullptr)  {
+    if (libHandle_ != nullptr) {
         dlclose(libHandle_);
         libHandle_ = nullptr;
     }
@@ -248,15 +236,15 @@ bool VideoProcessingNdkLoader::LoadInterfaceLocked(IVideoProcessingNdk*& interfa
 {
     createNdkFunc createFunc = reinterpret_cast<createNdkFunc>(dlsym(libHandle_, createFuncName.c_str()));
     if (createFunc == nullptr) {
-        VPE_LOGE("Failed to locate %{public}s in %{public}s - %{public}s",
-            createFuncName.c_str(), path.c_str(), path.c_str());
+        VPE_LOGE("Failed to locate %{public}s in %{public}s - %{public}s", createFuncName.c_str(), path.c_str(),
+            path.c_str());
         UnloadLibraryLocked();
         return false;
     }
     destroyFunc = reinterpret_cast<destroyNdkFunc>(dlsym(libHandle_, destroyFuncName.c_str()));
     if (destroyFunc == nullptr) {
-        VPE_LOGE("Failed to locate %{public}s in %{public}s - %{public}s",
-            destroyFuncName.c_str(), path.c_str(), path.c_str());
+        VPE_LOGE("Failed to locate %{public}s in %{public}s - %{public}s", destroyFuncName.c_str(), path.c_str(),
+            path.c_str());
         UnloadLibraryLocked();
         return false;
     }

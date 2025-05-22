@@ -25,8 +25,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioRingerModeCallback::NapiAudioRingerModeCallback(napi_env env)
-    : env_(env)
+NapiAudioRingerModeCallback::NapiAudioRingerModeCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("instance create");
 }
@@ -36,14 +35,14 @@ NapiAudioRingerModeCallback::~NapiAudioRingerModeCallback()
     AUDIO_DEBUG_LOG("instance destroy");
 }
 
-void NapiAudioRingerModeCallback::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void NapiAudioRingerModeCallback::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
     const int32_t refCount = ARGS_ONE;
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "NapiAudioRingerModeCallback: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "NapiAudioRingerModeCallback: creating reference for callback fail");
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
     if (callbackName == RINGERMODE_CALLBACK_NAME) {
         ringerModeCallback_ = cb;
@@ -81,7 +80,7 @@ bool NapiAudioRingerModeCallback::IsSameCallback(const napi_value args)
     return isEquals;
 }
 
-void NapiAudioRingerModeCallback::OnRingerModeUpdated(const AudioRingerMode &ringerMode)
+void NapiAudioRingerModeCallback::OnRingerModeUpdated(const AudioRingerMode& ringerMode)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     AUDIO_DEBUG_LOG("NapiAudioRingerModeCallback: ringer mode: %{public}d", ringerMode);
@@ -117,16 +116,15 @@ static NapiAudioEnum::AudioRingMode GetJsAudioRingMode(int32_t ringerMode)
     return result;
 }
 
-void NapiAudioRingerModeCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioRingerModeCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioRingerModeJsCallback> context(
-        static_cast<AudioRingerModeJsCallback*>(work->data),
-        [work](AudioRingerModeJsCallback* ptr) {
+        static_cast<AudioRingerModeJsCallback*>(work->data), [work](AudioRingerModeJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioRingerModeJsCallback *event = reinterpret_cast<AudioRingerModeJsCallback *>(work->data);
+    AudioRingerModeJsCallback* event = reinterpret_cast<AudioRingerModeJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
@@ -140,8 +138,8 @@ void NapiAudioRingerModeCallback::WorkCallbackInterruptDone(uv_work_t *work, int
         CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
         napi_value args[ARGS_ONE] = { nullptr };
         NapiParamUtils::SetValueInt32(env, GetJsAudioRingMode(event->ringerMode), args[PARAM0]);
         CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr,
@@ -150,19 +148,18 @@ void NapiAudioRingerModeCallback::WorkCallbackInterruptDone(uv_work_t *work, int
         const size_t argCount = ARGS_ONE;
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call ringer mode callback",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call ringer mode callback", request.c_str());
     } while (0);
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioRingerModeCallback::OnJsCallbackRingerMode(std::unique_ptr<AudioRingerModeJsCallback> &jsCb)
+void NapiAudioRingerModeCallback::OnJsCallbackRingerMode(std::unique_ptr<AudioRingerModeJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackRingerMode: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -170,9 +167,9 @@ void NapiAudioRingerModeCallback::OnJsCallbackRingerMode(std::unique_ptr<AudioRi
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;

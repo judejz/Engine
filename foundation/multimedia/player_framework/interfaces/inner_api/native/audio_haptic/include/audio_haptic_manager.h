@@ -29,18 +29,18 @@ class AudioHapticManager {
 public:
     virtual ~AudioHapticManager() = default;
 
-    virtual int32_t RegisterSource(const std::string &audioUri, const std::string &hapticUri) = 0;
+    virtual int32_t RegisterSource(const std::string& audioUri, const std::string& hapticUri) = 0;
 
-    virtual int32_t RegisterSourceWithEffectId(const std::string &audioUri, const std::string &effectId) = 0;
+    virtual int32_t RegisterSourceWithEffectId(const std::string& audioUri, const std::string& effectId) = 0;
 
-    virtual int32_t UnregisterSource(const int32_t &sourceID) = 0;
+    virtual int32_t UnregisterSource(const int32_t& sourceID) = 0;
 
-    virtual int32_t SetAudioLatencyMode(const int32_t &sourceID, const AudioLatencyMode &latencyMode) = 0;
+    virtual int32_t SetAudioLatencyMode(const int32_t& sourceID, const AudioLatencyMode& latencyMode) = 0;
 
-    virtual int32_t SetStreamUsage(const int32_t &sourceID, const AudioStandard::StreamUsage &streamUsage) = 0;
+    virtual int32_t SetStreamUsage(const int32_t& sourceID, const AudioStandard::StreamUsage& streamUsage) = 0;
 
-    virtual std::shared_ptr<AudioHapticPlayer> CreatePlayer(const int32_t &sourceID,
-        const AudioHapticPlayerOptions &audioHapticPlayerOptions) = 0;
+    virtual std::shared_ptr<AudioHapticPlayer> CreatePlayer(
+        const int32_t& sourceID, const AudioHapticPlayerOptions& audioHapticPlayerOptions) = 0;
 };
 
 class __attribute__((visibility("default"))) AudioHapticManagerFactory {
@@ -53,6 +53,6 @@ private:
     AudioHapticManagerFactory() = default;
     ~AudioHapticManagerFactory() = default;
 };
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // AUDIO_HAPTIC_MANAGER_H

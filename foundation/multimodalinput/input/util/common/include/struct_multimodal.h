@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef STRUCT_MULTIMODAL_H
 #define STRUCT_MULTIMODAL_H
 
@@ -26,10 +26,7 @@ inline constexpr int32_t MAX_UUIDSIZE { 64 };
 inline constexpr int32_t SYSTEMUID { 1000 };
 inline constexpr int32_t MAX_SOLTED_COORDS_NUMS { 10 };
 
-enum SENIOR_DEVICE_TYPE {
-    INPUT_DEVICE_AISENSOR = 31,
-    INPUT_DEVICE_KNUCKLE = 41
-};
+enum SENIOR_DEVICE_TYPE { INPUT_DEVICE_AISENSOR = 31, INPUT_DEVICE_KNUCKLE = 41 };
 
 enum DEVICE_TYPE {
     DEVICE_TYPE_UNKNOWN = -1,
@@ -46,15 +43,9 @@ enum DEVICE_TYPE {
     DEVICE_TYPE_VIRTUAL_KEYBOARD = 10,
 };
 
-enum BUTTON_STATE {
-    BUTTON_STATE_RELEASED = 0,
-    BUTTON_STATE_PRESSED = 1
-};
+enum BUTTON_STATE { BUTTON_STATE_RELEASED = 0, BUTTON_STATE_PRESSED = 1 };
 
-enum KEY_STATE {
-    KEY_STATE_RELEASED,
-    KEY_STATE_PRESSED
-};
+enum KEY_STATE { KEY_STATE_RELEASED, KEY_STATE_PRESSED };
 
 enum POINTER_AXIS {
     POINTER_AXIS_SCROLL_VERTICAL = 0,

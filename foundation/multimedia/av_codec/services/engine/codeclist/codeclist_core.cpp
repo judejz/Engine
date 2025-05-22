@@ -20,7 +20,7 @@
 #include "codec_ability_singleton.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListCore"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListCore" };
 constexpr float EPSINON = 0.0001;
 } // namespace
 
@@ -37,7 +37,7 @@ CodecListCore::~CodecListCore()
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-bool CodecListCore::CheckBitrate(const Format &format, const CapabilityData &data)
+bool CodecListCore::CheckBitrate(const Format& format, const CapabilityData& data)
 {
     int64_t targetBitrate;
     if (!format.ContainKey("bitrate")) {
@@ -51,7 +51,7 @@ bool CodecListCore::CheckBitrate(const Format &format, const CapabilityData &dat
     return true;
 }
 
-bool CodecListCore::CheckVideoResolution(const Format &format, const CapabilityData &data)
+bool CodecListCore::CheckVideoResolution(const Format& format, const CapabilityData& data)
 {
     int32_t targetWidth;
     int32_t targetHeight;
@@ -68,7 +68,7 @@ bool CodecListCore::CheckVideoResolution(const Format &format, const CapabilityD
     return true;
 }
 
-bool CodecListCore::CheckVideoPixelFormat(const Format &format, const CapabilityData &data)
+bool CodecListCore::CheckVideoPixelFormat(const Format& format, const CapabilityData& data)
 {
     int32_t targetPixelFormat;
     if (!format.ContainKey("pixel_format")) {
@@ -82,7 +82,7 @@ bool CodecListCore::CheckVideoPixelFormat(const Format &format, const Capability
     return true;
 }
 
-bool CodecListCore::CheckVideoFrameRate(const Format &format, const CapabilityData &data)
+bool CodecListCore::CheckVideoFrameRate(const Format& format, const CapabilityData& data)
 {
     if (!format.ContainKey("frame_rate")) {
         AVCODEC_LOGD("The frame_rate of the format are not specified");
@@ -101,8 +101,8 @@ bool CodecListCore::CheckVideoFrameRate(const Format &format, const CapabilityDa
         case FORMAT_TYPE_DOUBLE: {
             double targetFrameRateDouble;
             (void)format.GetDoubleValue("frame_rate", targetFrameRateDouble);
-            double minValDouble {data.frameRate.minVal};
-            double maxValDouble {data.frameRate.maxVal};
+            double minValDouble { data.frameRate.minVal };
+            double maxValDouble { data.frameRate.maxVal };
             if ((minValDouble > targetFrameRateDouble && fabs(minValDouble - targetFrameRateDouble) >= EPSINON) ||
                 (maxValDouble < targetFrameRateDouble && fabs(maxValDouble - targetFrameRateDouble) >= EPSINON)) {
                 return false;
@@ -115,7 +115,7 @@ bool CodecListCore::CheckVideoFrameRate(const Format &format, const CapabilityDa
     return true;
 }
 
-bool CodecListCore::CheckAudioChannel(const Format &format, const CapabilityData &data)
+bool CodecListCore::CheckAudioChannel(const Format& format, const CapabilityData& data)
 {
     int32_t targetChannel;
     if (!format.ContainKey("channel_count")) {
@@ -129,7 +129,7 @@ bool CodecListCore::CheckAudioChannel(const Format &format, const CapabilityData
     return true;
 }
 
-bool CodecListCore::CheckAudioSampleRate(const Format &format, const CapabilityData &data)
+bool CodecListCore::CheckAudioSampleRate(const Format& format, const CapabilityData& data)
 {
     int32_t targetSampleRate;
     if (!format.ContainKey("samplerate")) {
@@ -143,19 +143,19 @@ bool CodecListCore::CheckAudioSampleRate(const Format &format, const CapabilityD
     return true;
 }
 
-bool CodecListCore::IsVideoCapSupport(const Format &format, const CapabilityData &data)
+bool CodecListCore::IsVideoCapSupport(const Format& format, const CapabilityData& data)
 {
     return CheckVideoResolution(format, data) && CheckVideoPixelFormat(format, data) &&
            CheckVideoFrameRate(format, data) && CheckBitrate(format, data);
 }
 
-bool CodecListCore::IsAudioCapSupport(const Format &format, const CapabilityData &data)
+bool CodecListCore::IsAudioCapSupport(const Format& format, const CapabilityData& data)
 {
     return CheckAudioChannel(format, data) && CheckAudioSampleRate(format, data) && CheckBitrate(format, data);
 }
 
 // mime是必要参数
-std::string CodecListCore::FindCodec(const Format &format, bool isEncoder)
+std::string CodecListCore::FindCodec(const Format& format, bool isEncoder)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!format.ContainKey("codec_mime")) {
@@ -204,12 +204,12 @@ std::string CodecListCore::FindCodec(const Format &format, bool isEncoder)
     return "";
 }
 
-std::string CodecListCore::FindEncoder(const Format &format)
+std::string CodecListCore::FindEncoder(const Format& format)
 {
     return FindCodec(format, true);
 }
 
-std::string CodecListCore::FindDecoder(const Format &format)
+std::string CodecListCore::FindDecoder(const Format& format)
 {
     return FindCodec(format, false);
 }
@@ -228,8 +228,8 @@ CodecType CodecListCore::FindCodecType(std::string codecName)
     return CodecType::AVCODEC_INVALID;
 }
 
-int32_t CodecListCore::GetCapability(CapabilityData &capData, const std::string &mime, const bool isEncoder,
-                                     const AVCodecCategory &category)
+int32_t CodecListCore::GetCapability(
+    CapabilityData& capData, const std::string& mime, const bool isEncoder, const AVCodecCategory& category)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (mime.empty()) {
@@ -263,17 +263,17 @@ int32_t CodecListCore::GetCapability(CapabilityData &capData, const std::string 
     return AVCS_ERR_OK;
 }
 
-std::vector<std::string> CodecListCore::FindCodecNameArray(const std::string &mime, bool isEncoder)
+std::vector<std::string> CodecListCore::FindCodecNameArray(const std::string& mime, bool isEncoder)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    auto &codecAbility = CodecAbilitySingleton::GetInstance();
+    auto& codecAbility = CodecAbilitySingleton::GetInstance();
 
     std::unordered_map<std::string, std::vector<size_t>> mimeCapIdxMap = codecAbility.GetMimeCapIdxMap();
     std::vector<CapabilityData> capabilityArray = codecAbility.GetCapabilityArray();
     std::vector<std::string> nameArray;
     auto iter = mimeCapIdxMap.find(mime);
-    CHECK_AND_RETURN_RET_LOG(iter != mimeCapIdxMap.end(), nameArray, "Can not find input mime type, %{public}s.",
-                             mime.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        iter != mimeCapIdxMap.end(), nameArray, "Can not find input mime type, %{public}s.", mime.c_str());
     AVCodecType codecType = AVCODEC_TYPE_NONE;
     bool isVideo = mime.find("video") != std::string::npos;
     if (isVideo) {

@@ -31,7 +31,7 @@ void VideoDecCallbackExtMock::OnError(AVCodecErrorType errorType, int32_t errorC
     }
 }
 
-void VideoDecCallbackExtMock::OnOutputFormatChanged(const Format &format)
+void VideoDecCallbackExtMock::OnOutputFormatChanged(const Format& format)
 {
     if (mockCb_ != nullptr) {
         auto formatMock = std::make_shared<AVFormatInnerMock>(format);
@@ -67,7 +67,7 @@ void VideoDecCallbackMock::OnError(AVCodecErrorType errorType, int32_t errorCode
     }
 }
 
-void VideoDecCallbackMock::OnOutputFormatChanged(const Format &format)
+void VideoDecCallbackMock::OnOutputFormatChanged(const Format& format)
 {
     if (mockCb_ != nullptr) {
         auto formatMock = std::make_shared<AVFormatInnerMock>(format);
@@ -84,8 +84,8 @@ void VideoDecCallbackMock::OnInputBufferAvailable(uint32_t index, std::shared_pt
     }
 }
 
-void VideoDecCallbackMock::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                                   std::shared_ptr<AVSharedMemory> buffer)
+void VideoDecCallbackMock::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     if (mockCb_ != nullptr) {
         struct OH_AVCodecBufferAttr bufferInfo;
@@ -207,7 +207,7 @@ int32_t VideoDecInnerMock::SetParameter(std::shared_ptr<FormatMock> format)
     return AV_ERR_UNKNOWN;
 }
 
-int32_t VideoDecInnerMock::PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr)
+int32_t VideoDecInnerMock::PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr)
 {
     if (videoDec_ != nullptr) {
         AVCodecBufferInfo info;

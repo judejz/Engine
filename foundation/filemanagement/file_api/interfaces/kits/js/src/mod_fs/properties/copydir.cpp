@@ -32,10 +32,10 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static int RecurCopyDir(const string &srcPath, const string &destPath, const int mode,
-    vector<struct ConflictFiles> &errfiles);
+static int RecurCopyDir(
+    const string& srcPath, const string& destPath, const int mode, vector<struct ConflictFiles>& errfiles);
 
-static bool AllowToCopy(const string &src, const string &dest)
+static bool AllowToCopy(const string& src, const string& dest)
 {
     if (dest.find(src) == 0 || filesystem::path(src).parent_path() == dest) {
         HILOGE("Failed to copy file");
@@ -44,8 +44,8 @@ static bool AllowToCopy(const string &src, const string &dest)
     return true;
 }
 
-static tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>, int> ParseAndCheckJsOperand(napi_env env,
-    const NFuncArg &funcArg)
+static tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>, int> ParseAndCheckJsOperand(
+    napi_env env, const NFuncArg& funcArg)
 {
     auto [resGetFirstArg, src, ignore] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
     if (!resGetFirstArg || !filesystem::is_directory(filesystem::status(src.get()))) {
@@ -72,7 +72,7 @@ static tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>, int> ParseAndCheckJsO
     return { true, move(src), move(dest), mode };
 }
 
-static int MakeDir(const string &path)
+static int MakeDir(const string& path)
 {
     filesystem::path destDir(path);
     std::error_code errCode;
@@ -99,7 +99,7 @@ static int RemoveFile(const string& destPath)
     return ERRNO_NOERR;
 }
 
-static void Deleter(struct NameList *arg)
+static void Deleter(struct NameList* arg)
 {
     for (int i = 0; i < arg->direntNum; i++) {
         free((arg->namelist)[i]);
@@ -108,7 +108,7 @@ static void Deleter(struct NameList *arg)
     free(arg->namelist);
 }
 
-static int CopyFile(const string &src, const string &dest, const int mode)
+static int CopyFile(const string& src, const string& dest, const int mode)
 {
     filesystem::path dstPath(dest);
     std::error_code errCode;
@@ -131,8 +131,8 @@ static int CopyFile(const string &src, const string &dest, const int mode)
     return ERRNO_NOERR;
 }
 
-static int CopySubDir(const string &srcPath, const string &destPath, const int mode,
-    vector<struct ConflictFiles> &errfiles)
+static int CopySubDir(
+    const string& srcPath, const string& destPath, const int mode, vector<struct ConflictFiles>& errfiles)
 {
     std::error_code errCode;
     if (!filesystem::exists(destPath, errCode) && errCode.value() == ERRNO_NOERR) {
@@ -148,7 +148,7 @@ static int CopySubDir(const string &srcPath, const string &destPath, const int m
     return RecurCopyDir(srcPath, destPath, mode, errfiles);
 }
 
-static int FilterFunc(const struct dirent *filename)
+static int FilterFunc(const struct dirent* filename)
 {
     if (string_view(filename->d_name) == "." || string_view(filename->d_name) == "..") {
         return DISMATCH;
@@ -156,10 +156,10 @@ static int FilterFunc(const struct dirent *filename)
     return MATCH;
 }
 
-static int RecurCopyDir(const string &srcPath, const string &destPath, const int mode,
-    vector<struct ConflictFiles> &errfiles)
+static int RecurCopyDir(
+    const string& srcPath, const string& destPath, const int mode, vector<struct ConflictFiles>& errfiles)
 {
-    unique_ptr<struct NameList, decltype(Deleter)*> pNameList = {new (nothrow) struct NameList, Deleter};
+    unique_ptr<struct NameList, decltype(Deleter)*> pNameList = { new (nothrow) struct NameList, Deleter };
     if (pNameList == nullptr) {
         HILOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -194,7 +194,7 @@ static int RecurCopyDir(const string &srcPath, const string &destPath, const int
     return ERRNO_NOERR;
 }
 
-static int CopyDirFunc(const string &src, const string &dest, const int mode, vector<struct ConflictFiles> &errfiles)
+static int CopyDirFunc(const string& src, const string& dest, const int mode, vector<struct ConflictFiles>& errfiles)
 {
     size_t found = string(src).rfind('/');
     if (found == std::string::npos) {
@@ -220,7 +220,7 @@ static int CopyDirFunc(const string &src, const string &dest, const int mode, ve
     return res;
 }
 
-static napi_value PushErrFilesInData(napi_env env, vector<struct ConflictFiles> &errfiles)
+static napi_value PushErrFilesInData(napi_env env, vector<struct ConflictFiles>& errfiles)
 {
     napi_value res = nullptr;
     napi_status status = napi_create_array(env, &res);
@@ -303,8 +303,8 @@ napi_value CopyDir::Async(napi_env env, napi_callback_info info)
     auto cbComplCallback = [arg, mode = mode](napi_env env, NError err) -> NVal {
         if (arg->errNo == EEXIST && mode == DIRMODE_FILE_COPY_THROW_ERR) {
             napi_value data = err.GetNapiErr(env);
-            napi_status status = napi_set_named_property(env, data, FILEIO_TAG_ERR_DATA.c_str(),
-                PushErrFilesInData(env, arg->errfiles));
+            napi_status status =
+                napi_set_named_property(env, data, FILEIO_TAG_ERR_DATA.c_str(), PushErrFilesInData(env, arg->errfiles));
             if (status != napi_ok) {
                 HILOGE("Failed to set data property on Error");
             }
@@ -316,8 +316,8 @@ napi_value CopyDir::Async(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-            !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_COPYDIR_NAME, cbExec, cbComplCallback).val_;
     } else {
         int cbIdex = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH);
@@ -326,6 +326,6 @@ napi_value CopyDir::Async(napi_env env, napi_callback_info info)
     }
 }
 
-} // ModuleFileIO
-} // FileManagement
-} // OHOS
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS

@@ -36,8 +36,7 @@ struct OverlayOptions {
 
     bool operator==(const OverlayOptions& value) const
     {
-        return (content.compare(value.content) == 0) && (align == value.align) &&
-               (x == value.x) && (y == value.y);
+        return (content.compare(value.content) == 0) && (align == value.align) && (x == value.x) && (y == value.y);
     }
 
     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const

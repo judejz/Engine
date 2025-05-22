@@ -46,13 +46,9 @@
 
 namespace OHOS {
 namespace Rosen {
-RSBaseRenderEngine::RSBaseRenderEngine()
-{
-}
+RSBaseRenderEngine::RSBaseRenderEngine() {}
 
-RSBaseRenderEngine::~RSBaseRenderEngine() noexcept
-{
-}
+RSBaseRenderEngine::~RSBaseRenderEngine() noexcept {}
 
 void RSBaseRenderEngine::Init(bool independentContext)
 {
@@ -63,7 +59,7 @@ void RSBaseRenderEngine::Init(bool independentContext)
     if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::OPENGL) {
         renderType = RenderType::GLES;
     } else if (OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::VULKAN ||
-        OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
+               OHOS::Rosen::RSSystemProperties::GetGpuApiType() == OHOS::Rosen::GpuApiType::DDGR) {
         renderType = RenderType::VULKAN;
     }
 #endif
@@ -178,7 +174,7 @@ void RSBaseRenderEngine::ResetCurrentContext()
 bool RSBaseRenderEngine::NeedForceCPU(const std::vector<LayerInfoPtr>& layers)
 {
     bool forceCPU = false;
-    for (const auto& layer: layers) {
+    for (const auto& layer : layers) {
         if (layer == nullptr) {
             continue;
         }
@@ -214,7 +210,8 @@ std::shared_ptr<Drawing::Image> RSBaseRenderEngine::CreateEglImageFromBuffer(RSP
 #endif // RS_ENABLE_GL
 #if defined(RS_ENABLE_VK)
     if ((RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) && renderContext_->GetDrGPUContext() == nullptr) {
+            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) &&
+        renderContext_->GetDrGPUContext() == nullptr) {
         RS_LOGE("RSBaseRenderEngine::CreateEglImageFromBuffer GrContext is null!");
         return nullptr;
     }
@@ -253,12 +250,12 @@ std::shared_ptr<Drawing::Image> RSBaseRenderEngine::CreateEglImageFromBuffer(RSP
         if (pixelFmt == GRAPHIC_PIXEL_FMT_BGRA_8888) {
             glType = GR_GL_BGRA8;
         } else if (pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_P010 || pixelFmt == GRAPHIC_PIXEL_FMT_YCRCB_P010 ||
-            pixelFmt == GRAPHIC_PIXEL_FMT_RGBA_1010102) {
+                   pixelFmt == GRAPHIC_PIXEL_FMT_RGBA_1010102) {
             glType = GR_GL_RGB10_A2;
         }
         externalTextureInfo.SetFormat(glType);
-        if (!image->BuildFromTexture(*canvas.GetGPUContext(), externalTextureInfo,
-            surfaceOrigin, bitmapFormat, drawingColorSpace)) {
+        if (!image->BuildFromTexture(
+                *canvas.GetGPUContext(), externalTextureInfo, surfaceOrigin, bitmapFormat, drawingColorSpace)) {
             RS_LOGE("RSBaseRenderEngine::CreateEglImageFromBuffer image BuildFromTexture failed");
             return nullptr;
         }
@@ -267,9 +264,9 @@ std::shared_ptr<Drawing::Image> RSBaseRenderEngine::CreateEglImageFromBuffer(RSP
 
 #if defined(RS_ENABLE_VK)
     if ((RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) &&
-        !image->BuildFromTexture(*renderContext_->GetDrGPUContext(), externalTextureInfo,
-        surfaceOrigin, bitmapFormat, drawingColorSpace)) {
+            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) &&
+        !image->BuildFromTexture(
+            *renderContext_->GetDrGPUContext(), externalTextureInfo, surfaceOrigin, bitmapFormat, drawingColorSpace)) {
         RS_LOGE("RSBaseRenderEngine::CreateEglImageFromBuffer image BuildFromTexture failed");
         return nullptr;
     }
@@ -281,22 +278,17 @@ std::shared_ptr<Drawing::Image> RSBaseRenderEngine::CreateEglImageFromBuffer(RSP
 }
 
 #ifdef NEW_RENDER_CONTEXT
-std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(
-    const std::shared_ptr<RSRenderSurfaceOhos>& rsSurface,
-    const BufferRequestConfig& config, bool forceCPU, bool useAFBC,
-    const FrameContextConfig& frameContextConfig)
+std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(const std::shared_ptr<RSRenderSurfaceOhos>& rsSurface,
+    const BufferRequestConfig& config, bool forceCPU, bool useAFBC, const FrameContextConfig& frameContextConfig)
 #else
-std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(
-    const std::shared_ptr<RSSurfaceOhos>& rsSurface,
-    const BufferRequestConfig& config, bool forceCPU, bool useAFBC,
-    const FrameContextConfig& frameContextConfig)
+std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(const std::shared_ptr<RSSurfaceOhos>& rsSurface,
+    const BufferRequestConfig& config, bool forceCPU, bool useAFBC, const FrameContextConfig& frameContextConfig)
 #endif
 {
 #ifdef RS_ENABLE_VK
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
         RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        skContext_ = RsVulkanContext::GetSingleton().CreateDrawingContext(
-            frameContextConfig.independentContext);
+        skContext_ = RsVulkanContext::GetSingleton().CreateDrawingContext(frameContextConfig.independentContext);
         if (renderContext_ == nullptr) {
             return nullptr;
         }
@@ -334,8 +326,8 @@ std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(
 #if defined(NEW_RENDER_CONTEXT)
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
     if (forceCPU) {
-        std::shared_ptr<RenderContextBase> renderContextRaster = RenderContextBaseFactory::CreateRenderContext(
-            RenderType::RASTER);
+        std::shared_ptr<RenderContextBase> renderContextRaster =
+            RenderContextBaseFactory::CreateRenderContext(RenderType::RASTER);
         renderContextRaster->Init();
         std::shared_ptr<DrawingContext> drawingContextRaster = std::make_shared<DrawingContext>(RenderType::RASTER);
         rsSurface->SetRenderContext(renderContextRaster);
@@ -352,20 +344,20 @@ std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(
 #endif
 #else
 #ifdef RS_ENABLE_GL
-    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL &&
-        renderContext_ != nullptr) {
+    if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL && renderContext_ != nullptr) {
         rsSurface->SetRenderContext(renderContext_.get());
     }
 #endif
 #ifdef RS_ENABLE_VK
     if ((RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-        RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) && skContext_ != nullptr) {
+            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) &&
+        skContext_ != nullptr) {
         std::static_pointer_cast<RSSurfaceOhosVulkan>(rsSurface)->SetSkContext(skContext_);
     }
 #endif
 #endif
-    auto surfaceFrame = rsSurface->RequestFrame(config.width, config.height, 0, useAFBC,
-        frameContextConfig.isProtected);
+    auto surfaceFrame =
+        rsSurface->RequestFrame(config.width, config.height, 0, useAFBC, frameContextConfig.isProtected);
     RS_OPTIONAL_TRACE_END();
     if (surfaceFrame == nullptr) {
         RS_LOGE("RSBaseRenderEngine::RequestFrame: request SurfaceFrame failed!");
@@ -379,8 +371,7 @@ std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(
 }
 
 std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(const sptr<Surface>& targetSurface,
-    const BufferRequestConfig& config, bool forceCPU, bool useAFBC,
-    const FrameContextConfig& frameContextConfig)
+    const BufferRequestConfig& config, bool forceCPU, bool useAFBC, const FrameContextConfig& frameContextConfig)
 {
     RS_OPTIONAL_TRACE_BEGIN("RSBaseRenderEngine::RequestFrame(targetSurface)");
     if (targetSurface == nullptr) {
@@ -391,8 +382,8 @@ std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(const sptr<Surfa
 
 #if defined(NEW_RENDER_CONTEXT)
     std::shared_ptr<RSRenderSurfaceOhos> rsSurface = nullptr;
-    std::shared_ptr<RSRenderSurface> renderSurface = RSSurfaceFactory::CreateRSSurface(PlatformName::OHOS,
-        targetSurface);
+    std::shared_ptr<RSRenderSurface> renderSurface =
+        RSSurfaceFactory::CreateRSSurface(PlatformName::OHOS, targetSurface);
     rsSurface = std::static_pointer_cast<RSRenderSurfaceOhos>(renderSurface);
 #else
     std::shared_ptr<RSSurfaceOhos> rsSurface = nullptr;
@@ -420,8 +411,8 @@ std::unique_ptr<RSRenderFrame> RSBaseRenderEngine::RequestFrame(const sptr<Surfa
 }
 
 #ifdef NEW_RENDER_CONTEXT
-std::shared_ptr<RSRenderSurfaceOhos> RSBaseRenderEngine::MakeRSSurface(const sptr<Surface>& targetSurface,
-    bool forceCPU)
+std::shared_ptr<RSRenderSurfaceOhos> RSBaseRenderEngine::MakeRSSurface(
+    const sptr<Surface>& targetSurface, bool forceCPU)
 #else
 std::shared_ptr<RSSurfaceOhos> RSBaseRenderEngine::MakeRSSurface(const sptr<Surface>& targetSurface, bool forceCPU)
 #endif
@@ -435,8 +426,8 @@ std::shared_ptr<RSSurfaceOhos> RSBaseRenderEngine::MakeRSSurface(const sptr<Surf
 
 #if defined(NEW_RENDER_CONTEXT)
     std::shared_ptr<RSRenderSurfaceOhos> rsSurface = nullptr;
-    std::shared_ptr<RSRenderSurface> renderSurface = RSSurfaceFactory::CreateRSSurface(PlatformName::OHOS,
-        targetSurface);
+    std::shared_ptr<RSRenderSurface> renderSurface =
+        RSSurfaceFactory::CreateRSSurface(PlatformName::OHOS, targetSurface);
     rsSurface = std::static_pointer_cast<RSRenderSurfaceOhos>(renderSurface);
 #else
     std::shared_ptr<RSSurfaceOhos> rsSurface = nullptr;
@@ -463,11 +454,11 @@ std::shared_ptr<RSSurfaceOhos> RSBaseRenderEngine::MakeRSSurface(const sptr<Surf
 }
 
 #ifdef NEW_RENDER_CONTEXT
-void RSBaseRenderEngine::SetUiTimeStamp(const std::unique_ptr<RSRenderFrame>& renderFrame,
-    std::shared_ptr<RSRenderSurfaceOhos> surfaceOhos)
+void RSBaseRenderEngine::SetUiTimeStamp(
+    const std::unique_ptr<RSRenderFrame>& renderFrame, std::shared_ptr<RSRenderSurfaceOhos> surfaceOhos)
 #else
-void RSBaseRenderEngine::SetUiTimeStamp(const std::unique_ptr<RSRenderFrame>& renderFrame,
-    std::shared_ptr<RSSurfaceOhos> surfaceOhos)
+void RSBaseRenderEngine::SetUiTimeStamp(
+    const std::unique_ptr<RSRenderFrame>& renderFrame, std::shared_ptr<RSSurfaceOhos> surfaceOhos)
 #endif
 {
     if (surfaceOhos == nullptr) {
@@ -488,8 +479,8 @@ void RSBaseRenderEngine::SetUiTimeStamp(const std::unique_ptr<RSRenderFrame>& re
 #endif
 }
 
-void RSBaseRenderEngine::DrawDisplayNodeWithParams(RSPaintFilterCanvas& canvas, RSDisplayRenderNode& node,
-    BufferDrawParam& params)
+void RSBaseRenderEngine::DrawDisplayNodeWithParams(
+    RSPaintFilterCanvas& canvas, RSDisplayRenderNode& node, BufferDrawParam& params)
 {
     if (params.useCPU) {
         DrawBuffer(canvas, params);
@@ -504,8 +495,8 @@ void RSBaseRenderEngine::DrawDisplayNodeWithParams(RSPaintFilterCanvas& canvas, 
     }
 }
 
-void RSBaseRenderEngine::DrawDisplayNodeWithParams(RSPaintFilterCanvas& canvas, RSSurfaceHandler& surfaceHandler,
-    BufferDrawParam& drawParam)
+void RSBaseRenderEngine::DrawDisplayNodeWithParams(
+    RSPaintFilterCanvas& canvas, RSSurfaceHandler& surfaceHandler, BufferDrawParam& drawParam)
 {
     if (drawParam.useCPU) {
         DrawBuffer(canvas, drawParam);
@@ -559,10 +550,10 @@ void RSBaseRenderEngine::SetColorFilterMode(ColorFilterMode mode)
 
         // INVERT_DALTONIZATION_PROTANOMALY_MODE, INVERT_DALTONIZATION_DEUTERANOMALY_MODE
         // INVERT_DALTONIZATION_TRITANOMALY_MODE and COLOR_FILTER_END can not be set directly
-        case ColorFilterMode::INVERT_DALTONIZATION_PROTANOMALY_MODE: // fall-through
+        case ColorFilterMode::INVERT_DALTONIZATION_PROTANOMALY_MODE:   // fall-through
         case ColorFilterMode::INVERT_DALTONIZATION_DEUTERANOMALY_MODE: // fall-through
-        case ColorFilterMode::INVERT_DALTONIZATION_TRITANOMALY_MODE: // fall-through
-        case ColorFilterMode::COLOR_FILTER_END: // fall-through
+        case ColorFilterMode::INVERT_DALTONIZATION_TRITANOMALY_MODE:   // fall-through
+        case ColorFilterMode::COLOR_FILTER_END:                        // fall-through
         default: {
             colorFilterMode_ = ColorFilterMode::COLOR_FILTER_END;
             break;
@@ -581,8 +572,8 @@ void RSBaseRenderEngine::DrawBuffer(RSPaintFilterCanvas& canvas, BufferDrawParam
     RS_TRACE_NAME("RSBaseRenderEngine::DrawBuffer(CPU)");
     Drawing::Bitmap bitmap;
     std::vector<uint8_t> newBuffer;
-    if (!RSBaseRenderUtil::ConvertBufferToBitmap(params.buffer, newBuffer, params.targetColorGamut, bitmap,
-        params.metaDatas)) {
+    if (!RSBaseRenderUtil::ConvertBufferToBitmap(
+            params.buffer, newBuffer, params.targetColorGamut, bitmap, params.metaDatas)) {
         RS_LOGE("RSDividedRenderUtil::DrawBuffer: create bitmap failed.");
         return;
     }
@@ -593,20 +584,20 @@ void RSBaseRenderEngine::DrawBuffer(RSPaintFilterCanvas& canvas, BufferDrawParam
 }
 
 #ifdef USE_VIDEO_PROCESSING_ENGINE
-bool RSBaseRenderEngine::ConvertColorGamutToSpaceInfo(const GraphicColorGamut& colorGamut,
-    HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceInfo& colorSpaceInfo)
+bool RSBaseRenderEngine::ConvertColorGamutToSpaceInfo(
+    const GraphicColorGamut& colorGamut, HDI::Display::Graphic::Common::V1_0::CM_ColorSpaceInfo& colorSpaceInfo)
 {
     using namespace HDI::Display::Graphic::Common::V1_0;
     static const std::map<GraphicColorGamut, CM_ColorSpaceType> RS_TO_COMMON_COLOR_SPACE_TYPE_MAP {
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL},
-        {GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL},
-        {GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB},
-        {GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL},
-        {GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL},
-        {GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB},
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT601, CM_BT601_EBU_FULL },
+        { GRAPHIC_COLOR_GAMUT_STANDARD_BT709, CM_BT709_FULL },
+        { GRAPHIC_COLOR_GAMUT_SRGB, CM_SRGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_ADOBE_RGB, CM_ADOBERGB_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_P3, CM_P3_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2020, CM_DISPLAY_BT2020_SRGB },
+        { GRAPHIC_COLOR_GAMUT_BT2100_PQ, CM_BT2020_PQ_FULL },
+        { GRAPHIC_COLOR_GAMUT_BT2100_HLG, CM_BT2020_HLG_FULL },
+        { GRAPHIC_COLOR_GAMUT_DISPLAY_BT2020, CM_DISPLAY_BT2020_SRGB },
     };
 
     CM_ColorSpaceType colorSpaceType = CM_COLORSPACE_NONE;
@@ -617,7 +608,8 @@ bool RSBaseRenderEngine::ConvertColorGamutToSpaceInfo(const GraphicColorGamut& c
     GSError ret = MetadataHelper::ConvertColorSpaceTypeToInfo(colorSpaceType, colorSpaceInfo);
     if (ret != GSERROR_OK) {
         RS_LOGE("RSBaseRenderEngine::ConvertColorGamutToSpaceInfo ConvertColorSpaceTypeToInfo failed with \
-            %{public}u.", ret);
+            %{public}u.",
+            ret);
         return false;
     }
 
@@ -660,25 +652,29 @@ bool RSBaseRenderEngine::SetColorSpaceConverterDisplayParameter(
     RS_LOGD("RSBaseRenderEngine::ColorSpaceConvertor parameter inputColorSpace.colorSpaceInfo.primaries = %{public}u, \
             inputColorSpace.metadataType = %{public}u, outputColorSpace.colorSpaceInfo.primaries = %{public}u, \
             outputColorSpace.metadataType = %{public}u, tmoNits = %{public}f, currentDisplayNits = %{public}f",
-            parameter.inputColorSpace.colorSpaceInfo.primaries, parameter.inputColorSpace.metadataType,
-            parameter.outputColorSpace.colorSpaceInfo.primaries, parameter.outputColorSpace.metadataType,
-            parameter.tmoNits, parameter.currentDisplayNits);
+        parameter.inputColorSpace.colorSpaceInfo.primaries, parameter.inputColorSpace.metadataType,
+        parameter.outputColorSpace.colorSpaceInfo.primaries, parameter.outputColorSpace.metadataType, parameter.tmoNits,
+        parameter.currentDisplayNits);
 
     return true;
 }
 
-std::shared_ptr<Drawing::ColorSpace> RSBaseRenderEngine::ConvertColorGamutToDrawingColorSpace(GraphicColorGamut colorGamut)
+std::shared_ptr<Drawing::ColorSpace> RSBaseRenderEngine::ConvertColorGamutToDrawingColorSpace(
+    GraphicColorGamut colorGamut)
 {
-    std::shared_ptr<Drawing::ColorSpace>  colorSpace = nullptr;
+    std::shared_ptr<Drawing::ColorSpace> colorSpace = nullptr;
     switch (colorGamut) {
         case GRAPHIC_COLOR_GAMUT_DISPLAY_P3:
-            colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
+            colorSpace =
+                Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::DCIP3);
             break;
         case GRAPHIC_COLOR_GAMUT_ADOBE_RGB:
-            colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::ADOBE_RGB);
+            colorSpace =
+                Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::ADOBE_RGB);
             break;
         case GRAPHIC_COLOR_GAMUT_BT2020:
-            colorSpace = Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::REC2020);
+            colorSpace =
+                Drawing::ColorSpace::CreateRGB(Drawing::CMSTransferFuncType::SRGB, Drawing::CMSMatrixType::REC2020);
             break;
         default:
             break;
@@ -687,17 +683,17 @@ std::shared_ptr<Drawing::ColorSpace> RSBaseRenderEngine::ConvertColorGamutToDraw
     return colorSpace;
 }
 
-void RSBaseRenderEngine::ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEffect> &inputShader,
+void RSBaseRenderEngine::ColorSpaceConvertor(std::shared_ptr<Drawing::ShaderEffect>& inputShader,
     BufferDrawParam& params, Media::VideoProcessingEngine::ColorSpaceConverterDisplayParameter& parameter)
 {
     RS_OPTIONAL_TRACE_BEGIN("RSBaseRenderEngine::ColorSpaceConvertor");
-    
+
     if (!SetColorSpaceConverterDisplayParameter(params, parameter)) {
         RS_OPTIONAL_TRACE_END();
         return;
     }
 
-    if(!inputShader) {
+    if (!inputShader) {
         RS_LOGE("RSBaseRenderEngine::ColorSpaceConvertor inputShader is null");
         RS_OPTIONAL_TRACE_END();
         return;
@@ -741,8 +737,8 @@ void RSBaseRenderEngine::DrawImage(RSPaintFilterCanvas& canvas, BufferDrawParam&
 #ifdef RS_ENABLE_VK
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
         RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-        auto imageCache = vkImageManager_->MapVkImageFromSurfaceBuffer(params.buffer,
-            params.acquireFence, params.threadIndex);
+        auto imageCache =
+            vkImageManager_->MapVkImageFromSurfaceBuffer(params.buffer, params.acquireFence, params.threadIndex);
         std::shared_ptr<Drawing::ColorSpace> drawingColorSpace = Drawing::ColorSpace::CreateSRGB();
 #ifdef USE_VIDEO_PROCESSING_ENGINE
         drawingColorSpace = ConvertColorGamutToDrawingColorSpace(params.targetColorGamut);
@@ -762,9 +758,8 @@ void RSBaseRenderEngine::DrawImage(RSPaintFilterCanvas& canvas, BufferDrawParam&
             return;
         }
         auto& backendTexture = imageCache->GetBackendTexture();
-        if (!image->BuildFromTexture(*contextDrawingVk, backendTexture.GetTextureInfo(),
-            surfaceOrigin, bitmapFormat, drawingColorSpace,
-            NativeBufferUtils::DeleteVkImage, imageCache->RefCleanupHelper())) {
+        if (!image->BuildFromTexture(*contextDrawingVk, backendTexture.GetTextureInfo(), surfaceOrigin, bitmapFormat,
+                drawingColorSpace, NativeBufferUtils::DeleteVkImage, imageCache->RefCleanupHelper())) {
             ROSEN_LOGE("RSBaseRenderEngine::DrawImage: backendTexture is not valid!!!");
             return;
         }
@@ -794,9 +789,8 @@ void RSBaseRenderEngine::DrawImage(RSPaintFilterCanvas& canvas, BufferDrawParam&
             samplingOptions = Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NEAREST);
         } else {
             samplingOptions = !params.useBilinearInterpolation
-                                ? Drawing::SamplingOptions()
-                                : Drawing::SamplingOptions(Drawing::FilterMode::LINEAR,
-                                    Drawing::MipmapMode::LINEAR);
+                                  ? Drawing::SamplingOptions()
+                                  : Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::LINEAR);
         }
     }
 
@@ -807,48 +801,48 @@ void RSBaseRenderEngine::DrawImage(RSPaintFilterCanvas& canvas, BufferDrawParam&
         canvas.DetachBrush();
     } else {
 #ifdef USE_VIDEO_PROCESSING_ENGINE
-    if (ret != GSERROR_OK) {
-        RS_LOGD("RSBaseRenderEngine::DrawImage GetColorSpaceInfo failed with %{public}u.", ret);
-        DrawImageRect(canvas, image, params, samplingOptions);
-        return;
-    }
-    
-    if (!ConvertColorGamutToSpaceInfo(params.targetColorGamut, parameter.outputColorSpace.colorSpaceInfo)) {
-        RS_LOGD("RSBaseRenderEngine::DrawImage ConvertColorGamutToSpaceInfo failed");
-        DrawImageRect(canvas, image, params, samplingOptions);
-        return;
-    }
- 
-    if (parameter.inputColorSpace.colorSpaceInfo.primaries == parameter.outputColorSpace.colorSpaceInfo.primaries
-        && parameter.inputColorSpace.colorSpaceInfo.transfunc == parameter.outputColorSpace.colorSpaceInfo.transfunc) {
-        RS_LOGD("RSBaseRenderEngine::DrawImage primaries and transfunc equal.");
-        DrawImageRect(canvas, image, params, samplingOptions);
-        return;
-    }
-    Drawing::Matrix matrix;
-    auto srcWidth = params.srcRect.GetWidth();
-    auto srcHeight = params.srcRect.GetHeight();
-    auto sx = params.dstRect.GetWidth() / srcWidth;
-    auto sy = params.dstRect.GetHeight() / srcHeight;
-    auto tx = params.dstRect.GetLeft() - params.srcRect.GetLeft() * sx;
-    auto ty = params.dstRect.GetTop() - params.srcRect.GetTop() * sy;
-    if (ROSEN_EQ(srcWidth, 0.0f) || ROSEN_EQ(srcHeight, 0.0f)) {
-        RS_LOGE("RSBaseRenderEngine::DrawImage image srcRect params invalid.");
-    }
-    matrix.SetScaleTranslate(sx, sy, tx, ty);
-    auto imageShader = Drawing::ShaderEffect::CreateImageShader(
-        *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, samplingOptions, matrix);
-    if (imageShader == nullptr) {
-        RS_LOGW("RSBaseRenderEngine::DrawImage imageShader is nullptr.");
-    } else {
-        params.paint.SetShaderEffect(imageShader);
-        ColorSpaceConvertor(imageShader, params, parameter);
-    }
-    canvas.AttachBrush(params.paint);
-    canvas.DrawRect(params.dstRect);
-    canvas.DetachBrush();
+        if (ret != GSERROR_OK) {
+            RS_LOGD("RSBaseRenderEngine::DrawImage GetColorSpaceInfo failed with %{public}u.", ret);
+            DrawImageRect(canvas, image, params, samplingOptions);
+            return;
+        }
+
+        if (!ConvertColorGamutToSpaceInfo(params.targetColorGamut, parameter.outputColorSpace.colorSpaceInfo)) {
+            RS_LOGD("RSBaseRenderEngine::DrawImage ConvertColorGamutToSpaceInfo failed");
+            DrawImageRect(canvas, image, params, samplingOptions);
+            return;
+        }
+
+        if (parameter.inputColorSpace.colorSpaceInfo.primaries == parameter.outputColorSpace.colorSpaceInfo.primaries &&
+            parameter.inputColorSpace.colorSpaceInfo.transfunc == parameter.outputColorSpace.colorSpaceInfo.transfunc) {
+            RS_LOGD("RSBaseRenderEngine::DrawImage primaries and transfunc equal.");
+            DrawImageRect(canvas, image, params, samplingOptions);
+            return;
+        }
+        Drawing::Matrix matrix;
+        auto srcWidth = params.srcRect.GetWidth();
+        auto srcHeight = params.srcRect.GetHeight();
+        auto sx = params.dstRect.GetWidth() / srcWidth;
+        auto sy = params.dstRect.GetHeight() / srcHeight;
+        auto tx = params.dstRect.GetLeft() - params.srcRect.GetLeft() * sx;
+        auto ty = params.dstRect.GetTop() - params.srcRect.GetTop() * sy;
+        if (ROSEN_EQ(srcWidth, 0.0f) || ROSEN_EQ(srcHeight, 0.0f)) {
+            RS_LOGE("RSBaseRenderEngine::DrawImage image srcRect params invalid.");
+        }
+        matrix.SetScaleTranslate(sx, sy, tx, ty);
+        auto imageShader = Drawing::ShaderEffect::CreateImageShader(
+            *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, samplingOptions, matrix);
+        if (imageShader == nullptr) {
+            RS_LOGW("RSBaseRenderEngine::DrawImage imageShader is nullptr.");
+        } else {
+            params.paint.SetShaderEffect(imageShader);
+            ColorSpaceConvertor(imageShader, params, parameter);
+        }
+        canvas.AttachBrush(params.paint);
+        canvas.DrawRect(params.dstRect);
+        canvas.DetachBrush();
 #else
-    DrawImageRect(canvas, image, params, samplingOptions);
+        DrawImageRect(canvas, image, params, samplingOptions);
 #endif // USE_VIDEO_PROCESSING_ENGINE
     }
 }
@@ -857,8 +851,8 @@ void RSBaseRenderEngine::DrawImageRect(RSPaintFilterCanvas& canvas, std::shared_
     BufferDrawParam& params, Drawing::SamplingOptions& samplingOptions)
 {
     canvas.AttachBrush(params.paint);
-    canvas.DrawImageRect(*image, params.srcRect, params.dstRect, samplingOptions,
-        Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+    canvas.DrawImageRect(
+        *image, params.srcRect, params.dstRect, samplingOptions, Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
     canvas.DetachBrush();
 }
 
@@ -911,9 +905,8 @@ void RSBaseRenderEngine::RegisterDeleteBufferListener(RSSurfaceHandler& handler)
 #endif // #ifdef RS_ENABLE_VK
 
 #ifdef RS_ENABLE_EGLIMAGE
-    auto regUnMapEglImageFunc = [this](int32_t bufferId) {
-        eglImageManager_->UnMapEglImageFromSurfaceBuffer(bufferId);
-    };
+    auto regUnMapEglImageFunc = [this](
+                                    int32_t bufferId) { eglImageManager_->UnMapEglImageFromSurfaceBuffer(bufferId); };
     handler.RegisterDeleteBufferListener(regUnMapEglImageFunc);
 #endif // #ifdef RS_ENABLE_EGLIMAGE
 }

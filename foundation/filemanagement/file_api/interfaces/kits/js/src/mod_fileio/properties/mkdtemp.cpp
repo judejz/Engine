@@ -37,7 +37,7 @@ napi_value Mkdtemp::Sync(napi_env env, napi_callback_info info)
     }
 
     string path = tmp.get();
-    if (mkdtemp(const_cast<char *>(path.c_str())) == nullptr) {
+    if (mkdtemp(const_cast<char*>(path.c_str())) == nullptr) {
         UniError(errno).ThrowErr(env);
         return nullptr;
     }
@@ -62,7 +62,7 @@ napi_value Mkdtemp::Async(napi_env env, napi_callback_info info)
     string path = tmp.get();
     auto arg = make_shared<string>();
     auto cbExec = [path, arg](napi_env env) -> UniError {
-        if (mkdtemp(const_cast<char *>(path.c_str())) == nullptr) {
+        if (mkdtemp(const_cast<char*>(path.c_str())) == nullptr) {
             return UniError(errno);
         } else {
             *arg = path;

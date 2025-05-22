@@ -26,14 +26,13 @@
 namespace OHOS {
 namespace Media {
 
-RenderContext::RenderContext()
-{}
+RenderContext::RenderContext() {}
 
 RenderContext::~RenderContext() noexcept
 {
     Clear();
 }
-    
+
 bool RenderContext::Init()
 {
     if (!InitEGLContext()) {
@@ -96,12 +95,10 @@ bool RenderContext::InitEGLContext()
 bool RenderContext::CreatePbufferSurface()
 {
     if (pbufferSurface_ == EGL_NO_SURFACE) {
-        EGLint attribs[] = {EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE};
+        EGLint attribs[] = { EGL_WIDTH, 1, EGL_HEIGHT, 1, EGL_NONE };
         pbufferSurface_ = eglCreatePbufferSurface(eglDisplay_, config_, attribs);
         if (pbufferSurface_ == EGL_NO_SURFACE) {
-            IMAGE_LOGE(
-                "RenderContext::CreatePbufferSurface failed, error is %{public}x",
-                eglGetError());
+            IMAGE_LOGE("RenderContext::CreatePbufferSurface failed, error is %{public}x", eglGetError());
             return false;
         }
     }
@@ -118,9 +115,7 @@ void RenderContext::MakeCurrent(EGLSurface surface) const
     if (eglMakeCurrent(eglDisplay_, currSurface, currSurface, eglContext_) != EGL_TRUE) {
         EGLint surfaceId = -1;
         eglQuerySurface(eglDisplay_, surface, EGL_CONFIG_ID, &surfaceId);
-        IMAGE_LOGE(
-            "RenderContext::MakeCurrent failed for eglSurface %{public}d, error is %{public}x",
-            surfaceId,
+        IMAGE_LOGE("RenderContext::MakeCurrent failed for eglSurface %{public}d, error is %{public}x", surfaceId,
             eglGetError());
     }
 }

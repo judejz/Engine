@@ -55,7 +55,7 @@ constexpr uint32_t SLEEP_TIME = 1;
 uint32_t g_outFrameCount = 0;
 } // namespace
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
@@ -63,7 +63,7 @@ static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
     cout << "Error received, errorCode:" << errorCode << endl;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -71,10 +71,10 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)codec;
-    VDecSignal *signal_ = static_cast<VDecSignal *>(userData);
+    VDecSignal* signal_ = static_cast<VDecSignal*>(userData);
     cout << "OnInputBufferAvailable received, index:" << index << endl;
     unique_lock<mutex> lock(signal_->inMutex_);
     signal_->inQueue_.push(index);
@@ -82,11 +82,11 @@ static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemor
     signal_->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                                    void *userData)
+static void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     (void)codec;
-    VDecSignal *signal_ = static_cast<VDecSignal *>(userData);
+    VDecSignal* signal_ = static_cast<VDecSignal*>(userData);
     if (attr) {
         cout << "OnOutputBufferAvailable received, index:" << index << ", attr->size:" << attr->size << endl;
         unique_lock<mutex> lock(signal_->outMutex_);
@@ -100,21 +100,21 @@ static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemo
     }
 }
 
-void VDecDemo::RunCase(std::string &mode)
+void VDecDemo::RunCase(std::string& mode)
 {
     mode_ = mode;
     DEMO_CHECK_AND_RETURN_LOG(CreateDec() == AVCS_ERR_OK, "Fatal: CreateDec fail");
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_WIDTH.data(), DEFAULT_WIDTH);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_HEIGHT.data(), DEFAULT_HEIGHT);
-    OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_PIXEL_FORMAT.data(),
-                            static_cast<int32_t>(VideoPixelFormat::NV12));
+    OH_AVFormat_SetIntValue(
+        format, MediaDescriptionKey::MD_KEY_PIXEL_FORMAT.data(), static_cast<int32_t>(VideoPixelFormat::NV12));
     DEMO_CHECK_AND_RETURN_LOG(Configure(format) == AVCS_ERR_OK, "Fatal: Configure fail");
 
     if (mode_ != "0") {
         sptr<Surface> ps = GetSurface(mode_);
-        OHNativeWindow *nativeWindow = CreateNativeWindowFromSurface(&ps);
+        OHNativeWindow* nativeWindow = CreateNativeWindowFromSurface(&ps);
         DEMO_CHECK_AND_RETURN_LOG(SetSurface(nativeWindow) == AVCS_ERR_OK, "Fatal: SetSurface fail");
     }
 
@@ -131,30 +131,30 @@ void VDecDemo::RunCase(std::string &mode)
 
 void VDecDemo::RunDrmCase()
 {
-    std::cout << "VDecDemo::RunDrmCase" <<std::endl;
+    std::cout << "VDecDemo::RunDrmCase" << std::endl;
 #ifdef SUPPORT_DRM
     DEMO_CHECK_AND_RETURN_LOG(CreateDec() == AVCS_ERR_OK, "Fatal: CreateDec fail");
     if (videoDec_ == nullptr) {
-        std::cout << "VDecDemo::RunDrmCase Failed videoDec_ nullptr" <<std::endl;
+        std::cout << "VDecDemo::RunDrmCase Failed videoDec_ nullptr" << std::endl;
         return;
     }
     // test 1:create mediakeysystem
-    std::cout <<"Test OH_MediaKeySystem_Create"<<std::endl;
-    MediaKeySystem *system = NULL;
+    std::cout << "Test OH_MediaKeySystem_Create" << std::endl;
+    MediaKeySystem* system = NULL;
     uint32_t errNo = OH_MediaKeySystem_Create("com.clearplay.drm", &system);
-    std::cout <<"Test OH_MediaKeySystem_Create result"<<system<<"and ret"<<errNo<<std::endl;
+    std::cout << "Test OH_MediaKeySystem_Create result" << system << "and ret" << errNo << std::endl;
 
     // test 2:create mediakeysystem
-    std::cout <<"Test OH_MediaKeySystem_CreateMediaKeySession"<<std::endl;
+    std::cout << "Test OH_MediaKeySystem_CreateMediaKeySession" << std::endl;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
-    MediaKeySession *session = NULL;
+    MediaKeySession* session = NULL;
     errNo = OH_MediaKeySystem_CreateMediaKeySession(system, &contentProtectionLevel, &session);
-    std::cout <<"Test OH_MediaKeySystem_CreateMediaKeySession result"<<session<<"and ret"<<errNo<<std::endl;
+    std::cout << "Test OH_MediaKeySystem_CreateMediaKeySession result" << session << "and ret" << errNo << std::endl;
 
     // test 3:SetDecryptConfigTest
-    std::cout <<"Test OH_VideoDecoder_SetDecryptionConfig"<<std::endl;
+    std::cout << "Test OH_VideoDecoder_SetDecryptionConfig" << std::endl;
     errNo = OH_VideoDecoder_SetDecryptionConfig(videoDec_, session, false);
-    std::cout <<"Test OH_VideoDecoder_SetDecryptionConfig result"<<session<<"and ret"<<errNo<<std::endl;
+    std::cout << "Test OH_VideoDecoder_SetDecryptionConfig result" << session << "and ret" << errNo << std::endl;
 #endif
 }
 
@@ -212,7 +212,7 @@ VDecDemo::~VDecDemo()
     }
 }
 
-sptr<Surface> VDecDemo::GetSurface(std::string &mode)
+sptr<Surface> VDecDemo::GetSurface(std::string& mode)
 {
     sptr<Surface> ps = nullptr;
     if (mode == "1" || (mode == "3" && !isRunning_.load())) {
@@ -224,12 +224,12 @@ sptr<Surface> VDecDemo::GetSurface(std::string &mode)
     } else if (mode == "2" || (mode == "3" && isRunning_.load())) {
         sptr<Rosen::Window> window = nullptr;
         sptr<Rosen::WindowOption> option = new Rosen::WindowOption();
-        option->SetWindowRect({0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT});
+        option->SetWindowRect({ 0, 0, DEFAULT_WIDTH, DEFAULT_HEIGHT });
         option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_FLOAT);
         option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
         window = Rosen::Window::Create("avcodec_unittest", option);
-        DEMO_CHECK_AND_RETURN_RET_LOG(window != nullptr && window->GetSurfaceNode() != nullptr, nullptr,
-                                      "Fatal: Create window fail");
+        DEMO_CHECK_AND_RETURN_RET_LOG(
+            window != nullptr && window->GetSurfaceNode() != nullptr, nullptr, "Fatal: Create window fail");
         window->Show();
         ps = window->GetSurfaceNode()->GetSurface();
     }
@@ -245,19 +245,19 @@ int32_t VDecDemo::CreateDec()
     signal_ = new VDecSignal();
     DEMO_CHECK_AND_RETURN_RET_LOG(signal_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
 
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_VideoDecoder_SetCallback(videoDec_, cb_, signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t VDecDemo::Configure(OH_AVFormat *format)
+int32_t VDecDemo::Configure(OH_AVFormat* format)
 {
     return OH_VideoDecoder_Configure(videoDec_, format);
 }
 
-int32_t VDecDemo::SetSurface(OHNativeWindow *window)
+int32_t VDecDemo::SetSurface(OHNativeWindow* window)
 {
     return OH_VideoDecoder_SetSurface(videoDec_, window);
 }
@@ -327,14 +327,14 @@ int32_t VDecDemo::ExtractPacket()
 
     if (data_ == nullptr) {
         data_ = inbuf_;
-        (void)inputFile_->read(reinterpret_cast<char *>(inbuf_), VIDEO_INBUF_SIZE);
+        (void)inputFile_->read(reinterpret_cast<char*>(inbuf_), VIDEO_INBUF_SIZE);
         data_size_ = inputFile_->gcount();
     }
 
     if ((data_size_ < VIDEO_REFILL_THRESH) && !file_end_) {
         memmove_s(inbuf_, data_size_, data_, data_size_);
         data_ = inbuf_;
-        (void)inputFile_->read(reinterpret_cast<char *>(data_ + data_size_), VIDEO_INBUF_SIZE - data_size_);
+        (void)inputFile_->read(reinterpret_cast<char*>(data_ + data_size_), VIDEO_INBUF_SIZE - data_size_);
         len = inputFile_->gcount();
         if (len > 0) {
             data_size_ += len;
@@ -345,8 +345,8 @@ int32_t VDecDemo::ExtractPacket()
     }
 
     if (data_size_ > 0) {
-        ret = av_parser_parse2(parser_, codec_ctx_, &pkt_->data, &pkt_->size, data_, data_size_, AV_NOPTS_VALUE,
-                               AV_NOPTS_VALUE, 0);
+        ret = av_parser_parse2(
+            parser_, codec_ctx_, &pkt_->data, &pkt_->size, data_, data_size_, AV_NOPTS_VALUE, AV_NOPTS_VALUE, 0);
         if (ret < 0) {
             cout << "av_parser_parser2 Error!" << endl;
         }
@@ -430,11 +430,11 @@ void VDecDemo::OutputFunc()
 
         uint32_t index = signal_->outQueue_.front();
         OH_AVCodecBufferAttr attr = signal_->attrQueue_.front();
-        OH_AVMemory *data = signal_->outBufferQueue_.front();
+        OH_AVMemory* data = signal_->outBufferQueue_.front();
         lock.unlock();
         if (outFile_ != nullptr && attr.size != 0 && data != nullptr && OH_AVMemory_GetAddr(data) != nullptr) {
             cout << "OutputFunc write file,buffer index" << index << ", data size = :" << attr.size << endl;
-            outFile_->write(reinterpret_cast<char *>(OH_AVMemory_GetAddr(data)), attr.size);
+            outFile_->write(reinterpret_cast<char*>(OH_AVMemory_GetAddr(data)), attr.size);
         }
 
         if (attr.flags == AVCODEC_BUFFER_FLAGS_EOS) {
@@ -449,7 +449,7 @@ void VDecDemo::OutputFunc()
 
         if (mode_ == "3" && g_outFrameCount == SWITCH_CNT) {
             sptr<Surface> ps = GetSurface(mode_);
-            OHNativeWindow *nativeWindow = CreateNativeWindowFromSurface(&ps);
+            OHNativeWindow* nativeWindow = CreateNativeWindowFromSurface(&ps);
             DEMO_CHECK_AND_RETURN_LOG(SetSurface(nativeWindow) == AVCS_ERR_OK, "Fatal: SetSurface fail");
         }
 

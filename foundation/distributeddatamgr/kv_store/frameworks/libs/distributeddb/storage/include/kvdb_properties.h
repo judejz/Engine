@@ -33,13 +33,13 @@ public:
     static std::string GetStoreSubDirectory(int type);
 
     // Get the password
-    void GetPassword(CipherType &type, CipherPassword &password) const;
+    void GetPassword(CipherType& type, CipherPassword& password) const;
 
     // Set the password
-    void SetPassword(CipherType type, const CipherPassword &password);
+    void SetPassword(CipherType type, const CipherPassword& password);
 
     // set schema
-    void SetSchema(const SchemaObject &schema);
+    void SetSchema(const SchemaObject& schema);
 
     // get schema
     SchemaObject GetSchema() const;
@@ -51,7 +51,7 @@ public:
 
     // Get schema const reference if you can guarantee the lifecycle of this KvDBProperties
     // The upper code will not change the schema if it is already set
-    const SchemaObject &GetSchemaConstRef() const;
+    const SchemaObject& GetSchemaConstRef() const;
 
     static const std::string FILE_NAME;
     static const std::string SYNC_MODE;

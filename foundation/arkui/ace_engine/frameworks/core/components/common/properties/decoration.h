@@ -91,7 +91,6 @@ enum class SpreadMethod {
     REPEAT,
 };
 
-
 enum class ThemeColorMode {
     SYSTEM = 0,
     LIGHT,
@@ -164,8 +163,6 @@ struct MenuPreviewAnimationOptions {
     float scaleTo { -1.0f };
 };
 
-
-
 struct BrightnessOption {
     double rate { 1.0f };
     double lightUpDegree { 0.0f };
@@ -195,16 +192,16 @@ struct BrightnessOption {
         jsonBrightnessOption->Put("quadCoeff", quadCoeff);
         auto posRGBstr = "[0.0,0.0,0.0]";
         if (posRGB.size() > 1) {
-            posRGBstr =
-                ("[" + std::to_string(posRGB[0]) + "," + std::to_string(posRGB[1]) + "," +
-                std::to_string(posRGB[2]) + "]").c_str();
+            posRGBstr = ("[" + std::to_string(posRGB[0]) + "," + std::to_string(posRGB[1]) + "," +
+                         std::to_string(posRGB[2]) + "]")
+                            .c_str();
         }
         jsonBrightnessOption->Put("posRGB", posRGBstr);
         auto negRGBstr = "[0.0,0.0,0.0]";
         if (negRGB.size() > 1) {
-            negRGBstr =
-                ("[" + std::to_string(negRGB[0]) + "," + std::to_string(negRGB[1]) + "," +
-                std::to_string(negRGB[2]) + "]").c_str();
+            negRGBstr = ("[" + std::to_string(negRGB[0]) + "," + std::to_string(negRGB[1]) + "," +
+                         std::to_string(negRGB[2]) + "]")
+                            .c_str();
         }
         jsonBrightnessOption->Put("negRGB", negRGBstr);
         jsonBrightnessOption->Put("fraction", fraction);

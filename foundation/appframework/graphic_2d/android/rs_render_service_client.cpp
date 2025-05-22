@@ -22,9 +22,7 @@
 
 namespace OHOS {
 namespace Rosen {
-void RSRenderServiceClient::ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask>& task)
-{
-}
+void RSRenderServiceClient::ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask>& task) {}
 
 std::shared_ptr<RSIRenderClient> RSIRenderClient::CreateRenderServiceClient()
 {
@@ -32,9 +30,7 @@ std::shared_ptr<RSIRenderClient> RSIRenderClient::CreateRenderServiceClient()
     return client;
 }
 
-void RSRenderServiceClient::CommitTransaction(std::unique_ptr<RSTransactionData>& transactionData)
-{
-}
+void RSRenderServiceClient::CommitTransaction(std::unique_ptr<RSTransactionData>& transactionData) {}
 
 bool RSRenderServiceClient::GetUniRenderEnabled()
 {
@@ -46,13 +42,9 @@ bool RSRenderServiceClient::CreateNode(const RSSurfaceRenderNodeConfig& config)
     return {};
 }
 
-void RSRenderServiceClient::SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate)
-{
-}
+void RSRenderServiceClient::SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate) {}
 
-void RSRenderServiceClient::SetRefreshRateMode(int32_t refreshRateMode)
-{
-}
+void RSRenderServiceClient::SetRefreshRateMode(int32_t refreshRateMode) {}
 
 uint32_t RSRenderServiceClient::GetScreenCurrentRefreshRate(ScreenId id)
 {
@@ -112,11 +104,8 @@ private:
     std::shared_ptr<OHOS::AppExecFwk::EventHandler> handler_ = nullptr;
 };
 
-std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(
-    const std::string& name,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper,
-    uint64_t id,
-    NodeId windowNodeId)
+std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(const std::string& name,
+    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, uint64_t id, NodeId windowNodeId)
 {
     return std::make_shared<VSyncReceiverAndroid>(looper);
 }
@@ -128,7 +117,7 @@ bool RSRenderServiceClient::TakeSurfaceCapture(
 }
 
 int32_t RSRenderServiceClient::SetFocusAppInfo(
-    int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName, uint64_t focusNodeId)
+    int32_t pid, int32_t uid, const std::string& bundleName, const std::string& abilityName, uint64_t focusNodeId)
 {
     return false;
 }
@@ -140,14 +129,12 @@ ScreenId RSRenderServiceClient::GetDefaultScreenId()
 
 std::vector<ScreenId> RSRenderServiceClient::GetAllScreenIds()
 {
-    return {0};
+    return { 0 };
 }
 
-void RSRenderServiceClient::RemoveVirtualScreen(ScreenId id)
-{
-}
+void RSRenderServiceClient::RemoveVirtualScreen(ScreenId id) {}
 
-int32_t RSRenderServiceClient::SetScreenChangeCallback(const ScreenChangeCallback &callback)
+int32_t RSRenderServiceClient::SetScreenChangeCallback(const ScreenChangeCallback& callback)
 {
     return 0;
 }
@@ -157,18 +144,15 @@ int32_t RSRenderServiceClient::GetScreenBacklight(ScreenId id)
     return {};
 }
 
-void RSRenderServiceClient::SetScreenBacklight(ScreenId id, uint32_t level)
-{
-}
+void RSRenderServiceClient::SetScreenBacklight(ScreenId id, uint32_t level) {}
 
 bool RSRenderServiceClient::RegisterBufferAvailableListener(
-    NodeId id, const BufferAvailableCallback &callback, bool isFromRenderThread)
+    NodeId id, const BufferAvailableCallback& callback, bool isFromRenderThread)
 {
     return {};
 }
 
-bool RSRenderServiceClient::RegisterBufferClearListener(
-    NodeId id, const BufferClearCallback &callback)
+bool RSRenderServiceClient::RegisterBufferClearListener(NodeId id, const BufferClearCallback& callback)
 {
     return {};
 }
@@ -228,11 +212,11 @@ bool RSRenderServiceClient::GetBitmap(NodeId id, Drawing::Bitmap& bitmap)
 }
 
 #ifndef USE_ROSEN_DRAWING
-bool RSRenderServiceClient::GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap,
-    const SkRect* rect, std::shared_ptr<DrawCmdList> drawCmdList)
+bool RSRenderServiceClient::GetPixelmap(
+    NodeId id, std::shared_ptr<Media::PixelMap> pixelmap, const SkRect* rect, std::shared_ptr<DrawCmdList> drawCmdList)
 #else
-bool RSRenderServiceClient::GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap,
-    const Drawing::Rect* rect, std::shared_ptr<Drawing::DrawCmdList> drawCmdList)
+bool RSRenderServiceClient::GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap, const Drawing::Rect* rect,
+    std::shared_ptr<Drawing::DrawCmdList> drawCmdList)
 #endif
 {
     return {};
@@ -269,45 +253,27 @@ int32_t RSRenderServiceClient::RegisterHgmRefreshRateModeChangeCallback(
     return {};
 }
 
-void RSRenderServiceClient::SetAppWindowNum(uint32_t num)
-{
-}
+void RSRenderServiceClient::SetAppWindowNum(uint32_t num) {}
 
-void RSRenderServiceClient::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow)
-{
-}
+void RSRenderServiceClient::ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow) {}
 
-void RSRenderServiceClient::ReportJankStats()
-{
-}
+void RSRenderServiceClient::ReportJankStats() {}
 
-void RSRenderServiceClient::ReportEventResponse(DataBaseRs info)
-{
-}
+void RSRenderServiceClient::ReportEventResponse(DataBaseRs info) {}
 
-void RSRenderServiceClient::ReportEventComplete(DataBaseRs info)
-{
-}
+void RSRenderServiceClient::ReportEventComplete(DataBaseRs info) {}
 
-void RSRenderServiceClient::ReportEventJankFrame(DataBaseRs info)
-{
-}
+void RSRenderServiceClient::ReportEventJankFrame(DataBaseRs info) {}
 
 std::vector<int32_t> RSRenderServiceClient::GetScreenSupportedRefreshRates(ScreenId id)
 {
     return {};
 }
 
-void RSRenderServiceClient::SetHardwareEnabled(NodeId id, bool isEnabled, SelfDrawingNodeType selfDrawingType)
-{
-}
+void RSRenderServiceClient::SetHardwareEnabled(NodeId id, bool isEnabled, SelfDrawingNodeType selfDrawingType) {}
 
-void RSRenderServiceClient::SetCacheEnabledForRotation(bool isEnabled)
-{
-}
+void RSRenderServiceClient::SetCacheEnabledForRotation(bool isEnabled) {}
 
-int32_t RSRenderServiceClient::GetCurrentRefreshRateMode()
-{
-}
+int32_t RSRenderServiceClient::GetCurrentRefreshRateMode() {}
 } // namespace Rosen
 } // namespace OHOS

@@ -52,7 +52,7 @@ AsyncContext::~AsyncContext()
     }
 }
 
-bool getResult(sptr<AsyncContext> asyncContext, napi_value *results, int32_t size)
+bool getResult(sptr<AsyncContext> asyncContext, napi_value* results, int32_t size)
 {
     CALL_DEBUG_ENTER;
     int32_t length = 2;
@@ -75,8 +75,7 @@ bool getResult(sptr<AsyncContext> asyncContext, napi_value *results, int32_t siz
         napi_value errMsg = nullptr;
         napi_value businessError = nullptr;
         CHKRF(napi_create_int32(env, asyncContext->errorCode, &errCode), CREATE_INT32);
-        CHKRF(napi_create_string_utf8(env, codeMsg.msg.c_str(),
-            NAPI_AUTO_LENGTH, &errMsg), CREATE_STRING_UTF8);
+        CHKRF(napi_create_string_utf8(env, codeMsg.msg.c_str(), NAPI_AUTO_LENGTH, &errMsg), CREATE_STRING_UTF8);
         CHKRF(napi_create_error(env, nullptr, errMsg, &businessError), CREATE_ERROR);
         CHKRF(napi_set_named_property(env, businessError, ERR_CODE.c_str(), errCode), SET_NAMED_PROPERTY);
         results[0] = businessError;
@@ -109,9 +108,10 @@ void AsyncCallbackWork(sptr<AsyncContext> asyncContext)
     napi_value resource = nullptr;
     CHKRV(napi_create_string_utf8(env, "AsyncCallbackWork", NAPI_AUTO_LENGTH, &resource), CREATE_STRING_UTF8);
     asyncContext->IncStrongRef(nullptr);
-    napi_status status = napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
+    napi_status status = napi_create_async_work(
+        env, nullptr, resource, [](napi_env env, void* data) {},
         [](napi_env env, napi_status status, void* data) {
-            sptr<AsyncContext> asyncContext(static_cast<AsyncContext *>(data));
+            sptr<AsyncContext> asyncContext(static_cast<AsyncContext*>(data));
             /**
              * After the asynchronous task is created, the asyncCallbackInfo reference count is reduced
              * to 0 destruction, so you need to add 1 to the asyncCallbackInfo reference count when the
@@ -140,7 +140,8 @@ void AsyncCallbackWork(sptr<AsyncContext> asyncContext)
             }
         },
         asyncContext.GetRefPtr(), &asyncContext->work);
-    if (status != napi_ok || napi_queue_async_work_with_qos(env, asyncContext->work, napi_qos_t::napi_qos_user_initiated) != napi_ok) {
+    if (status != napi_ok ||
+        napi_queue_async_work_with_qos(env, asyncContext->work, napi_qos_t::napi_qos_user_initiated) != napi_ok) {
         MMI_HILOGE("Create async work failed");
         asyncContext->DecStrongRef(nullptr);
     }

@@ -25,7 +25,6 @@
 #include "key_option.h"
 
 namespace OHOS {
-namespace MMI {
-} // namespace MMI
+namespace MMI {} // namespace MMI
 } // namespace OHOS
 #endif // JS_INFRARED_MANAGER_H

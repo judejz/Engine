@@ -124,16 +124,16 @@ private:
     void NotifyOutputBufferDone(const std::shared_ptr<Buffer>& output);
 
     std::shared_ptr<const AVCodec> avCodec_;
-    std::shared_ptr<struct SwsContext> swsCtx_ {nullptr};
+    std::shared_ptr<struct SwsContext> swsCtx_ { nullptr };
     std::map<Tag, ValueType> videoDecParams_ {};
     std::vector<uint8_t> paddedBuffer_;
-    size_t paddedBufferSize_ {0};
-    std::shared_ptr<AVFrame> cachedFrame_ {nullptr};
+    size_t paddedBufferSize_ { 0 };
+    std::shared_ptr<AVFrame> cachedFrame_ { nullptr };
     std::shared_ptr<AVPacket> avPacket_ {};
     uint8_t* scaleData_[AV_NUM_DATA_POINTERS];
     int32_t scaleLineSize_[AV_NUM_DATA_POINTERS];
-    bool isAllocScaleData_ {false};
-    std::shared_ptr<Ffmpeg::Scale> scale_ {nullptr};
+    bool isAllocScaleData_ { false };
+    std::shared_ptr<Ffmpeg::Scale> scale_ { nullptr };
 
     DataCallback* dataCb_ {};
     uint32_t width_;
@@ -141,14 +141,14 @@ private:
     VideoPixelFormat pixelFormat_;
 
     mutable OSAL::Mutex avMutex_ {};
-    State state_ {State::CREATED};
+    State state_ { State::CREATED };
     std::shared_ptr<AVCodecContext> avCodecContext_ {};
     OHOS::Media::BlockingQueue<std::shared_ptr<Buffer>> outBufferQ_;
     std::shared_ptr<OHOS::Media::OSAL::Task> decodeTask_;
 };
-}
-}
-}
-}
+} // namespace Ffmpeg
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_VIDEO_FFMPEG_DECODER_PLUGIN_H

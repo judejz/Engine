@@ -25,17 +25,17 @@ NAsyncWorkPromise::NAsyncWorkPromise(napi_env env, NVal thisPtr) : NAsyncWorkFac
     ctx_ = new NAsyncContextPromise(thisPtr);
 }
 
-static void PromiseOnExec(napi_env env, void *data)
+static void PromiseOnExec(napi_env env, void* data)
 {
-    auto ctx = static_cast<NAsyncContextPromise *>(data);
+    auto ctx = static_cast<NAsyncContextPromise*>(data);
     if (ctx != nullptr && ctx->cbExec_ != nullptr) {
         ctx->err_ = ctx->cbExec_(env);
     }
 }
 
-static void PromiseOnComplete(napi_env env, napi_status status, void *data)
+static void PromiseOnComplete(napi_env env, napi_status status, void* data)
 {
-    auto ctx = static_cast<NAsyncContextPromise *>(data);
+    auto ctx = static_cast<NAsyncContextPromise*>(data);
     if (ctx == nullptr) {
         return;
     }

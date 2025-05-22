@@ -111,7 +111,7 @@ HWTEST_F(RSDropFrameProcessorTest, TestDropFrame001, TestSize.Level1)
         ASSERT_EQ(ret, OHOS::GSERROR_OK);
         usleep(40000); // every frame wait 40 microseconds
     }
-    
+
     // create RSHardwareProcessor
     RSBaseRenderUtil::DropFrameProcess(*rsNode->GetRSSurfaceHandler());
     ASSERT_EQ(2, rsNode->GetRSSurfaceHandler()->GetAvailableBufferCount());

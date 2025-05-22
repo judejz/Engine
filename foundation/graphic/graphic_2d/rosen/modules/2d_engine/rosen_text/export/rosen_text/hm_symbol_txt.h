@@ -25,11 +25,7 @@
 namespace OHOS {
 namespace Rosen {
 
-enum VisualMode {
-    VISUAL_MEDIUM = 0,
-    VISUAL_SMALL = 1,
-    VISUAL_LARGER = 2
-};
+enum VisualMode { VISUAL_MEDIUM = 0, VISUAL_SMALL = 1, VISUAL_LARGER = 2 };
 
 class RS_EXPORT HMSymbolTxt {
 public:
@@ -90,6 +86,6 @@ private:
     std::map<std::string, int> visualMap_;
     Drawing::DrawingCommonSubType commonSubType_ = Drawing::DrawingCommonSubType::DOWN;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

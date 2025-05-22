@@ -38,7 +38,7 @@ napi_value JsJoystickEvent::EnumClassConstructor(napi_env env, napi_callback_inf
     size_t argc = 0;
     napi_value args[1] = { 0 };
     napi_value ret = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
     return ret;
 }
@@ -78,7 +78,8 @@ napi_value JsJoystickEvent::HandleButtonPropertyArr(napi_env env, napi_value exp
     };
     napi_value button = nullptr;
     CHKRP(napi_define_class(env, "Button", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(buttonArr) / sizeof(*buttonArr), buttonArr, &button), DEFINE_CLASS);
+              sizeof(buttonArr) / sizeof(*buttonArr), buttonArr, &button),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "Button", button), SET_NAMED_PROPERTY);
     return button;
 }
@@ -97,11 +98,12 @@ napi_value JsJoystickEvent::Export(napi_env env, napi_value exports)
     };
     napi_value action = nullptr;
     CHKRP(napi_define_class(env, "Action", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(actionArr) / sizeof(*actionArr), actionArr, &action), DEFINE_CLASS);
+              sizeof(actionArr) / sizeof(*actionArr), actionArr, &action),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "Action", action), SET_NAMED_PROPERTY);
 
     HandleButtonPropertyArr(env, exports);
-    
+
     napi_property_descriptor axisArr[] = {
         DECLARE_NAPI_STATIC_PROPERTY("ABS_X", GetNapiInt32(env, static_cast<int32_t>(Axis::ABS_X))),
         DECLARE_NAPI_STATIC_PROPERTY("ABS_Y", GetNapiInt32(env, static_cast<int32_t>(Axis::ABS_Y))),
@@ -115,7 +117,8 @@ napi_value JsJoystickEvent::Export(napi_env env, napi_value exports)
     };
     napi_value axis = nullptr;
     CHKRP(napi_define_class(env, "Axis", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(axisArr) / sizeof(*axisArr), axisArr, &axis), DEFINE_CLASS);
+              sizeof(axisArr) / sizeof(*axisArr), axisArr, &axis),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "Axis", axis), SET_NAMED_PROPERTY);
 
     return exports;

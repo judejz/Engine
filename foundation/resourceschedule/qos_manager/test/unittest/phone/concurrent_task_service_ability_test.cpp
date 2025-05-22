@@ -24,7 +24,6 @@ using namespace testing;
 using namespace testing::ext;
 using namespace OHOS::ConcurrentTask;
 
-
 class ConcurrentTaskServiceAbilityTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -33,21 +32,13 @@ public:
     void TearDown();
 };
 
-void ConcurrentTaskServiceAbilityTest::SetUpTestCase()
-{
-}
+void ConcurrentTaskServiceAbilityTest::SetUpTestCase() {}
 
-void ConcurrentTaskServiceAbilityTest::TearDownTestCase()
-{
-}
+void ConcurrentTaskServiceAbilityTest::TearDownTestCase() {}
 
-void ConcurrentTaskServiceAbilityTest::SetUp()
-{
-}
+void ConcurrentTaskServiceAbilityTest::SetUp() {}
 
-void ConcurrentTaskServiceAbilityTest::TearDown()
-{
-}
+void ConcurrentTaskServiceAbilityTest::TearDown() {}
 
 /**
  * @tc.name: PushTaskTest
@@ -81,5 +72,5 @@ HWTEST_F(ConcurrentTaskServiceAbilityTest, OnAddSystemAbilityTest, TestSize.Leve
     concurrenttaskserviceability.OnRemoveSystemAbility(systemAbilityId, deviceId);
     concurrenttaskserviceability.OnStop();
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

@@ -62,32 +62,28 @@ struct CpuOccupy {
 #elif defined RUNNING_ON_WIN
 #endif
 
-enum SeqNo {
-    FIRST = 1,
-    SECOND
-};
+enum SeqNo { FIRST = 1, SECOND };
 
 // this class get system info, such as system or cpu storage and power at the moment
 class DistributedTestSysInfo final {
 public:
-
     DistributedTestSysInfo();
     ~DistributedTestSysInfo() {}
 
     // Delete the copy and assign constructors
-    DistributedTestSysInfo(const DistributedTestSysInfo &distributeTestSysInfo) = delete;
-    DistributedTestSysInfo& operator=(const DistributedTestSysInfo &distributeTestSysInfo) = delete;
-    DistributedTestSysInfo(DistributedTestSysInfo &&distributeTestSysInfo) = delete;
-    DistributedTestSysInfo& operator=(DistributedTestSysInfo &&distributeTestSysInfo) = delete;
+    DistributedTestSysInfo(const DistributedTestSysInfo& distributeTestSysInfo) = delete;
+    DistributedTestSysInfo& operator=(const DistributedTestSysInfo& distributeTestSysInfo) = delete;
+    DistributedTestSysInfo(DistributedTestSysInfo&& distributeTestSysInfo) = delete;
+    DistributedTestSysInfo& operator=(DistributedTestSysInfo&& distributeTestSysInfo) = delete;
 
     // read memory information from system file
     void GetSysMemOccpy(SeqNo seqNo);
     // read cpu information from system file sleep microSeconds between first and second read.
     void GetSysCpuUsage(SeqNo seqNo, uint64_t microSeconds);
     // read value from specific file
-    float ReadSysValFromFile(const std::string &filePath);
+    float ReadSysValFromFile(const std::string& filePath);
     // read value from specific file and take the average within totalCount
-    float GetSysMeanCurrentVal(const std::string &filePath, int totalCount, uint64_t microSeconds);
+    float GetSysMeanCurrentVal(const std::string& filePath, int totalCount, uint64_t microSeconds);
     // read power from specific file
     void GetSysCurrentPower(SeqNo seqNo, int totalCount, uint64_t microSeconds);
 

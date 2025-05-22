@@ -107,4 +107,4 @@ HWTEST_F(TouchScreenTest, SetFeatureConfig_003, TestSize.Level1)
     ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
 }
 
-}
+} // namespace OHOS::Rosen

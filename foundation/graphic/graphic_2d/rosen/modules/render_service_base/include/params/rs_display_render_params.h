@@ -130,7 +130,7 @@ public:
     void SetHDRPresent(bool hasHdrPresent);
     bool GetHDRPresent() const;
 
-    void SetBrightnessRatio (bool brightnessRatio);
+    void SetBrightnessRatio(bool brightnessRatio);
     float GetBrightnessRatio() const;
 
     void SetNewColorSpace(const GraphicColorGamut& newColorSpace);
@@ -153,6 +153,7 @@ public:
     std::string ToString() const override;
 
     DrawableV2::RSRenderNodeDrawableAdapter::WeakPtr GetMirrorSourceDrawable() override;
+
 private:
     std::map<ScreenId, bool> displayHasSecSurface_;
     std::map<ScreenId, bool> displayHasSkipSurface_;
@@ -183,7 +184,7 @@ private:
     float zOrder_ = 0.0f;
     friend class RSUniRenderVisitor;
     friend class RSDisplayRenderNode;
-    
+
     std::vector<std::shared_ptr<RSSurfaceRenderNode>> hardwareEnabledNodes_;
     std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr> hardwareEnabledDrawables_;
     // vector of hardwareEnabled nodes above displayNodeSurface like pointer window

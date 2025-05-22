@@ -79,19 +79,18 @@ public:
     void DrawShadowStyle(const Path& path, const Point3& planeParams, const Point3& devLightPos, scalar lightRadius,
         Color ambientColor, Color spotColor, ShadowFlags flag, bool isLimitElevation) override;
     void DrawRegion(const Region& region) override;
-    void DrawPatch(const Point cubics[12], const ColorQuad colors[4],
-        const Point texCoords[4], BlendMode mode) override;
+    void DrawPatch(
+        const Point cubics[12], const ColorQuad colors[4], const Point texCoords[4], BlendMode mode) override;
     void DrawVertices(const Vertices& vertices, BlendMode mode) override;
 
-    void DrawImageNine(const Image* image, const RectI& center, const Rect& dst,
-        FilterMode filterMode, const Brush* brush = nullptr) override;
-    void DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst,
-        FilterMode filterMode) override;
+    void DrawImageNine(const Image* image, const RectI& center, const Rect& dst, FilterMode filterMode,
+        const Brush* brush = nullptr) override;
+    void DrawImageLattice(const Image* image, const Lattice& lattice, const Rect& dst, FilterMode filterMode) override;
 
     void DrawColor(ColorQuad color, BlendMode mode = BlendMode::SRC_OVER) override;
 
-    void DrawAtlas(const Image* atlas, const RSXform xform[], const Rect tex[], const ColorQuad colors[],
-        int count, BlendMode mode, const SamplingOptions& sampling, const Rect* cullRect) override;
+    void DrawAtlas(const Image* atlas, const RSXform xform[], const Rect tex[], const ColorQuad colors[], int count,
+        BlendMode mode, const SamplingOptions& sampling, const Rect* cullRect) override;
     void DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar py) override;
     void DrawImage(const Image& image, const scalar px, const scalar py, const SamplingOptions& sampling) override;
     void DrawImageRect(const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling,
@@ -133,6 +132,7 @@ public:
     bool IsCustomTypeface() const;
 
     using DrawFunc = std::function<void(Drawing::Canvas* canvas, const Drawing::Rect* rect)>;
+
 protected:
     bool addDrawOpImmediate_ = true;
     std::shared_ptr<DrawCmdList> cmdList_ = nullptr;

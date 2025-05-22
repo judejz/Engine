@@ -38,8 +38,10 @@ namespace Detail {
 #define RS_ASSERT(exp) assert((exp))
 #endif
 
-#define RS_EGL_ERR_CASE_STR(value) case value: return #value
-const char *EGLErrorString(GLint error)
+#define RS_EGL_ERR_CASE_STR(value) \
+    case value:                    \
+        return #value
+const char* EGLErrorString(GLint error)
 {
     switch (error) {
         RS_EGL_ERR_CASE_STR(EGL_SUCCESS);
@@ -57,7 +59,8 @@ const char *EGLErrorString(GLint error)
         RS_EGL_ERR_CASE_STR(EGL_BAD_PARAMETER);
         RS_EGL_ERR_CASE_STR(EGL_BAD_SURFACE);
         RS_EGL_ERR_CASE_STR(EGL_CONTEXT_LOST);
-        default: return "Unknown";
+        default:
+            return "Unknown";
     }
 }
 
@@ -75,8 +78,8 @@ static PFNEGLDESTROYIMAGEKHRPROC GetEGLDestroyImageKHRFunc()
 
 static PFNGLEGLIMAGETARGETTEXTURE2DOESPROC GetGLEGLImageTargetTexture2DOESFunc()
 {
-    static auto func = reinterpret_cast<PFNGLEGLIMAGETARGETTEXTURE2DOESPROC>(
-        eglGetProcAddress("glEGLImageTargetTexture2DOES"));
+    static auto func =
+        reinterpret_cast<PFNGLEGLIMAGETARGETTEXTURE2DOESPROC>(eglGetProcAddress("glEGLImageTargetTexture2DOES"));
     return func;
 }
 
@@ -85,12 +88,8 @@ class NativeWindowBufferObject {
 public:
     explicit NativeWindowBufferObject(sptr<OHOS::SurfaceBuffer> buffer)
         : handle_(CreateNativeWindowBufferFromSurfaceBuffer(&buffer))
-    {
-    }
-    explicit NativeWindowBufferObject(NativeWindowBuffer* nativeBuffer)
-        : handle_(nativeBuffer)
-    {
-    }
+    {}
+    explicit NativeWindowBufferObject(NativeWindowBuffer* nativeBuffer) : handle_(nativeBuffer) {}
 
     ~NativeWindowBufferObject() noexcept
     {
@@ -113,7 +112,7 @@ public:
 
     // not explicit so you can use it to do the implicit-cast.
     // you should not delete or call DestroyNativeWindowBuffer for this pointer.
-    operator NativeWindowBuffer* () const
+    operator NativeWindowBuffer*() const
     {
         return Get();
     }
@@ -149,10 +148,7 @@ NativeWindowBuffer* CastFromEGLClientBuffer(EGLClientBuffer eglClientBuffer)
     return static_cast<NativeWindowBuffer*>(eglClientBuffer);
 }
 
-EGLImageKHR CreateEGLImage(
-    EGLDisplay eglDisplay,
-    EGLContext eglContext,
-    const NativeWindowBufferObject& nativeBuffer)
+EGLImageKHR CreateEGLImage(EGLDisplay eglDisplay, EGLContext eglContext, const NativeWindowBufferObject& nativeBuffer)
 {
     EGLint attrs[] = {
         EGL_IMAGE_PRESERVED_KHR,
@@ -165,13 +161,9 @@ EGLImageKHR CreateEGLImage(
 }
 } // namespace Detail
 
-ImageCacheSeq::ImageCacheSeq(
-    EGLDisplay eglDisplay, EGLImageKHR eglImage, EGLClientBuffer eglClientBuffer)
-    : eglDisplay_(eglDisplay),
-      eglImage_(eglImage),
-      eglClientBuffer_(eglClientBuffer)
-{
-}
+ImageCacheSeq::ImageCacheSeq(EGLDisplay eglDisplay, EGLImageKHR eglImage, EGLClientBuffer eglClientBuffer)
+    : eglDisplay_(eglDisplay), eglImage_(eglImage), eglClientBuffer_(eglClientBuffer)
+{}
 
 ImageCacheSeq::~ImageCacheSeq() noexcept
 {
@@ -186,8 +178,7 @@ ImageCacheSeq::~ImageCacheSeq() noexcept
     }
 
     // auto dec ref.
-    Detail::NativeWindowBufferObject nBufferDecRef(
-        Detail::CastFromEGLClientBuffer(eglClientBuffer_));
+    Detail::NativeWindowBufferObject nBufferDecRef(Detail::CastFromEGLClientBuffer(eglClientBuffer_));
 }
 
 bool ImageCacheSeq::BindToTexture()
@@ -211,9 +202,7 @@ bool ImageCacheSeq::BindToTexture()
 }
 
 std::unique_ptr<ImageCacheSeq> ImageCacheSeq::Create(
-    EGLDisplay eglDisplay,
-    EGLContext eglContext,
-    const sptr<OHOS::SurfaceBuffer>& buffer)
+    EGLDisplay eglDisplay, EGLContext eglContext, const sptr<OHOS::SurfaceBuffer>& buffer)
 {
     auto nativeBuffer = Detail::CreateNativeWindowBuffer(buffer);
     if (nativeBuffer == nullptr) {
@@ -227,17 +216,15 @@ std::unique_ptr<ImageCacheSeq> ImageCacheSeq::Create(
         return nullptr;
     }
 
-    auto imageCache = std::make_unique<ImageCacheSeq>(
-        eglDisplay, img, Detail::CastToEGLClientBuffer(nativeBuffer.Release()));
+    auto imageCache =
+        std::make_unique<ImageCacheSeq>(eglDisplay, img, Detail::CastToEGLClientBuffer(nativeBuffer.Release()));
     if (!imageCache->BindToTexture()) {
         return nullptr;
     }
     return imageCache;
 }
 
-RSEglImageManager::RSEglImageManager(EGLDisplay display) : eglDisplay_(display)
-{
-}
+RSEglImageManager::RSEglImageManager(EGLDisplay display) : eglDisplay_(display) {}
 
 void RSEglImageManager::WaitAcquireFence(const sptr<SyncFence>& acquireFence)
 {
@@ -247,8 +234,7 @@ void RSEglImageManager::WaitAcquireFence(const sptr<SyncFence>& acquireFence)
     acquireFence->Wait(3000); // 3000ms
 }
 
-GLuint RSEglImageManager::CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-    const pid_t threadIndex)
+GLuint RSEglImageManager::CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer, const pid_t threadIndex)
 {
     auto bufferId = buffer->GetSeqNum();
     auto imageCache = ImageCacheSeq::Create(eglDisplay_, EGL_NO_CONTEXT, buffer);
@@ -267,8 +253,8 @@ GLuint RSEglImageManager::CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuf
     return textureId;
 }
 
-std::unique_ptr<ImageCacheSeq> RSEglImageManager::CreateImageCacheFromBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-    const sptr<SyncFence>& acquireFence)
+std::unique_ptr<ImageCacheSeq> RSEglImageManager::CreateImageCacheFromBuffer(
+    const sptr<OHOS::SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence)
 {
     WaitAcquireFence(acquireFence);
     auto bufferId = buffer->GetSeqNum();
@@ -281,8 +267,8 @@ std::unique_ptr<ImageCacheSeq> RSEglImageManager::CreateImageCacheFromBuffer(con
     return imageCache;
 }
 
-GLuint RSEglImageManager::MapEglImageFromSurfaceBuffer(const sptr<OHOS::SurfaceBuffer>& buffer,
-    const sptr<SyncFence>& acquireFence, pid_t threadIndex)
+GLuint RSEglImageManager::MapEglImageFromSurfaceBuffer(
+    const sptr<OHOS::SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence, pid_t threadIndex)
 {
     WaitAcquireFence(acquireFence);
     auto bufferId = buffer->GetSeqNum();

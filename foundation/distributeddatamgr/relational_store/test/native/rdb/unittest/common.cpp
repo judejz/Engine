@@ -20,7 +20,7 @@
 namespace OHOS {
 namespace NativeRdb {
 
-ValuesBucket UTUtils::SetRowData(const RowData &rowData)
+ValuesBucket UTUtils::SetRowData(const RowData& rowData)
 {
     ValuesBucket value;
     value.PutInt("id", rowData.id);
@@ -31,13 +31,11 @@ ValuesBucket UTUtils::SetRowData(const RowData &rowData)
     return value;
 }
 
-const RowData UTUtils::g_rowData[3] = {
-    {1, "zhangsan", 18, 100.5, std::vector<uint8_t>{ 1, 2, 3 }},
-    {2, "lisi", 19, 200.5, std::vector<uint8_t>{ 4, 5, 6 }},
-    {3, "wangyjing", 20, 300.5, std::vector<uint8_t>{ 7, 8, 9 }}
-};
+const RowData UTUtils::g_rowData[3] = { { 1, "zhangsan", 18, 100.5, std::vector<uint8_t> { 1, 2, 3 } },
+    { 2, "lisi", 19, 200.5, std::vector<uint8_t> { 4, 5, 6 } },
+    { 3, "wangyjing", 20, 300.5, std::vector<uint8_t> { 7, 8, 9 } } };
 
-ValuesBucket UTUtils::SetRowDatas(const RowDatas &rowDatas)
+ValuesBucket UTUtils::SetRowDatas(const RowDatas& rowDatas)
 {
     ValuesBucket value;
     ValueObjectType typeMgr = rowDatas.mgr.GetType();
@@ -75,8 +73,8 @@ ValuesBucket UTUtils::SetRowDatas(const RowDatas &rowDatas)
     return value;
 }
 
-const RowDatas UTUtils::gRowDatas[14] = {
-    { 1001, "SunWuKong", 4, ValueObject(1004), "2000-12-17", 8000.00, ValueObject(), 20 },
+const RowDatas UTUtils::gRowDatas[14] = { { 1001, "SunWuKong", 4, ValueObject(1004), "2000-12-17", 8000.00,
+                                              ValueObject(), 20 },
     { 1002, "LuJunYi", 3, ValueObject(1006), "2001-02-20", 16000.00, ValueObject(3000.00), 30 },
     { 1003, "LinChong", 3, ValueObject(1006), "2001-02-22", 12500.00, ValueObject(5000.00), 30 },
     { 1004, "TangCeng", 2, ValueObject(1009), "2001-04-02", 29750.00, ValueObject(), 20 },
@@ -90,5 +88,5 @@ const RowDatas UTUtils::gRowDatas[14] = {
     { 1012, "LiKui", 4, ValueObject(1006), "2001-12-03", 9500.00, ValueObject(), 30 },
     { 1013, "XiaoBaiLong", 4, ValueObject(1004), "2001-12-03", 30000.00, ValueObject(), 20 },
     { 1014, "GuanYu", 4, ValueObject(1007), "2002-01-23", 13000.00, ValueObject(), 10 } };
-}
-}
+} // namespace NativeRdb
+} // namespace OHOS

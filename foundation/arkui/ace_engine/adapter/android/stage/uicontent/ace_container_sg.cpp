@@ -122,9 +122,7 @@ AceContainerSG::AceContainerSG(int32_t instanceId, FrontendType type,
     platformEventCallback_ = std::move(callback);
 }
 
-void AceContainerSG::Initialize()
-{
-}
+void AceContainerSG::Initialize() {}
 
 void AceContainerSG::Destroy()
 {
@@ -167,7 +165,7 @@ void AceContainerSG::Destroy()
         if (GetSettings().usePlatformAsUIThread && GetSettings().useUIAsJSThread) {
             jsTask();
             LOGI("AceContainerSG::Destroy frontend end");
-	} else {
+        } else {
             taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGDestroyFrontend");
         }
     }
@@ -1016,8 +1014,8 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
         taskExecutor->PostSyncTask([] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI,
             "ArkUI-XAceContainerSGDestroyContainerWaitUI");
     }
-    taskExecutor->PostSyncTask([] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS,
-            "ArkUI-XAceContainerSGDestroyContainerWaitJS");
+    taskExecutor->PostSyncTask(
+        [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGDestroyContainerWaitJS");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
         LOGI("Remove on Platform thread...");

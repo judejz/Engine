@@ -54,11 +54,12 @@ public:
 protected:
     class SurfaceConsumerListener : public IBufferConsumerListener {
     public:
-        explicit SurfaceConsumerListener(VideoCapturePlugin &owner) : owner_(owner) {}
+        explicit SurfaceConsumerListener(VideoCapturePlugin& owner) : owner_(owner) {}
         ~SurfaceConsumerListener() = default;
         void OnBufferAvailable() override;
+
     private:
-        VideoCapturePlugin &owner_;
+        VideoCapturePlugin& owner_;
     };
 
 private:
@@ -69,25 +70,25 @@ private:
 
     OSAL::Mutex mutex_ {};
     OSAL::ConditionVariable readCond_;
-    sptr<Surface> surfaceConsumer_ {nullptr};
-    sptr<Surface> surfaceProducer_ {nullptr};
-    std::atomic<bool> isStop_ {false};
-    uint32_t width_ {0};
-    uint32_t height_ {0};
-    double captureRate_ {0.0};
+    sptr<Surface> surfaceConsumer_ { nullptr };
+    sptr<Surface> surfaceProducer_ { nullptr };
+    std::atomic<bool> isStop_ { false };
+    uint32_t width_ { 0 };
+    uint32_t height_ { 0 };
+    double captureRate_ { 0.0 };
     VideoPixelFormat pixelFormat_;
 
-    uint32_t bufferCnt_ {0};
-    uint64_t curTimestampNs_ {0};
-    uint64_t stopTimestampNs_ {0};
-    uint64_t totalPauseTimeNs_ {0};
+    uint32_t bufferCnt_ { 0 };
+    uint64_t curTimestampNs_ { 0 };
+    uint64_t stopTimestampNs_ { 0 };
+    uint64_t totalPauseTimeNs_ { 0 };
 
-    sptr<SurfaceBuffer> surfaceBuffer_ {nullptr};
-    int32_t fence_ {-1};
-    int64_t timestamp_ {0};
-    int32_t bufferSize_ {0};
+    sptr<SurfaceBuffer> surfaceBuffer_ { nullptr };
+    int32_t fence_ { -1 };
+    int64_t timestamp_ { 0 };
+    int32_t bufferSize_ { 0 };
     Rect damage_;
-    int32_t isKeyFrame_ {0};
+    int32_t isKeyFrame_ { 0 };
 };
 } // namespace VideoCapture
 } // namespace Plugin
@@ -95,4 +96,3 @@ private:
 } // namespace OHOS
 #endif
 #endif // HISTREAMER_VIDEO_CAPTURE_PLUGIN_H
-

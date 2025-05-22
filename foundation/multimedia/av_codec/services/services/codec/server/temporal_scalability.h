@@ -36,7 +36,7 @@ public:
     explicit TemporalScalability(std::string name);
     virtual ~TemporalScalability();
     bool svcLTR_ = false; // true: LTR
-    void ValidateTemporalGopParam(Format &format);
+    void ValidateTemporalGopParam(Format& format);
     uint32_t GetFirstBufferIndex();
     void StoreAVBuffer(uint32_t index, std::shared_ptr<Media::AVBuffer> buffer);
     void ConfigureLTR(uint32_t index);

@@ -51,6 +51,7 @@ public:
     bool CheckUniqueIdIsEmpty();
     void CollectUniqueId(uint64_t uniqueId);
     void ReleaseUniqueIdList();
+
 private:
     RSImageCache(const RSImageCache&) = delete;
     RSImageCache(const RSImageCache&&) = delete;

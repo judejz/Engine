@@ -19,8 +19,7 @@
 #include "result_set_bridge.h"
 #include "logger.h"
 
-#define NAPI_CALL_RETURN_ERR(call, ret)  \
-    ASSERT_RETURN((call) == napi_ok, ret)
+#define NAPI_CALL_RETURN_ERR(call, ret) ASSERT_RETURN((call) == napi_ok, ret)
 
 #define ASSERT_RETURN(call, ret) \
     do {                         \
@@ -34,7 +33,7 @@ namespace JSUtils {
 using namespace OHOS::Rdb;
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, ExtraData &output)
+int32_t Convert2Value(napi_env env, napi_value input, ExtraData& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, input, &type);
@@ -49,7 +48,7 @@ int32_t Convert2Value(napi_env env, napi_value input, ExtraData &output)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, Participant &output)
+int32_t Convert2Value(napi_env env, napi_value input, Participant& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, input, &type);
@@ -63,8 +62,7 @@ int32_t Convert2Value(napi_env env, napi_value input, Participant &output)
         return napi_invalid_arg;
     }
     NAPI_CALL_RETURN_ERR(GetNamedProperty(env, input, "state", output.state, true), napi_invalid_arg);
-    if (output.state < CloudData::Confirmation::CFM_NIL ||
-        output.state >= CloudData::Confirmation::CFM_BUTT) {
+    if (output.state < CloudData::Confirmation::CFM_NIL || output.state >= CloudData::Confirmation::CFM_BUTT) {
         return napi_invalid_arg;
     }
     NAPI_CALL_RETURN_ERR(GetNamedProperty(env, input, "privilege", output.privilege, true), napi_invalid_arg);
@@ -73,7 +71,7 @@ int32_t Convert2Value(napi_env env, napi_value input, Participant &output)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, Privilege &output)
+int32_t Convert2Value(napi_env env, napi_value input, Privilege& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, input, &type);
@@ -90,7 +88,7 @@ int32_t Convert2Value(napi_env env, napi_value input, Privilege &output)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, Asset &output)
+int32_t Convert2Value(napi_env env, napi_value jsValue, Asset& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -116,7 +114,7 @@ int32_t Convert2Value(napi_env env, napi_value jsValue, Asset &output)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, std::shared_ptr<RdbPredicates> &output)
+int32_t Convert2Value(napi_env env, napi_value input, std::shared_ptr<RdbPredicates>& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, input, &type);
@@ -124,15 +122,15 @@ int32_t Convert2Value(napi_env env, napi_value input, std::shared_ptr<RdbPredica
         LOG_DEBUG("napi_typeof failed status = %{public}d type = %{public}d", status, type);
         return napi_invalid_arg;
     }
-    JSProxy::JSProxy<NativeRdb::RdbPredicates> *jsProxy = nullptr;
-    status = napi_unwrap(env, input, reinterpret_cast<void **>(&jsProxy));
+    JSProxy::JSProxy<NativeRdb::RdbPredicates>* jsProxy = nullptr;
+    status = napi_unwrap(env, input, reinterpret_cast<void**>(&jsProxy));
     ASSERT_RETURN(status == napi_ok && jsProxy != nullptr && jsProxy->GetInstance() != nullptr, napi_invalid_arg);
     output = jsProxy->GetInstance();
     return napi_ok;
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Participant &value)
+napi_value Convert2JSValue(napi_env env, const Participant& value)
 {
     napi_value jsValue = nullptr;
     napi_status status = napi_create_object(env, &jsValue);
@@ -166,7 +164,7 @@ napi_value Convert2JSValue(napi_env env, const Participant &value)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Privilege &value)
+napi_value Convert2JSValue(napi_env env, const Privilege& value)
 {
     napi_value jsValue = nullptr;
     napi_status status = napi_create_object(env, &jsValue);
@@ -183,7 +181,7 @@ napi_value Convert2JSValue(napi_env env, const Privilege &value)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const std::shared_ptr<ResultSet> &value)
+napi_value Convert2JSValue(napi_env env, const std::shared_ptr<ResultSet>& value)
 {
     auto constructor = JSUtils::GetClass(env, "ohos.data.relationalStore", "ResultSet");
     if (constructor == nullptr) {
@@ -196,8 +194,8 @@ napi_value Convert2JSValue(napi_env env, const std::shared_ptr<ResultSet> &value
         LOG_ERROR("NewInstance ResultSet failed! status:%{public}d!", status);
         return nullptr;
     }
-    JSProxy::JSEntity<NativeRdb::ResultSet, DataShare::ResultSetBridge> *proxy = nullptr;
-    status = napi_unwrap(env, instance, reinterpret_cast<void **>(&proxy));
+    JSProxy::JSEntity<NativeRdb::ResultSet, DataShare::ResultSetBridge>* proxy = nullptr;
+    status = napi_unwrap(env, instance, reinterpret_cast<void**>(&proxy));
     if (status != napi_ok || proxy == nullptr) {
         LOG_ERROR("napi_unwrap failed! status:%{public}d!", status);
         return nullptr;
@@ -207,7 +205,7 @@ napi_value Convert2JSValue(napi_env env, const std::shared_ptr<ResultSet> &value
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const std::pair<int32_t, std::string> &value)
+napi_value Convert2JSValue(napi_env env, const std::pair<int32_t, std::string>& value)
 {
     napi_value jsValue;
     napi_status status = napi_create_object(env, &jsValue);
@@ -225,7 +223,7 @@ napi_value Convert2JSValue(napi_env env, const std::pair<int32_t, std::string> &
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const StatisticInfo &value)
+napi_value Convert2JSValue(napi_env env, const StatisticInfo& value)
 {
     napi_value jsValue = nullptr;
     napi_status status = napi_create_object(env, &jsValue);
@@ -244,7 +242,7 @@ napi_value Convert2JSValue(napi_env env, const StatisticInfo &value)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const CloudSyncInfo &value)
+napi_value Convert2JSValue(napi_env env, const CloudSyncInfo& value)
 {
     napi_value jsValue = nullptr;
     napi_status status = napi_create_object(env, &jsValue);

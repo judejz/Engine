@@ -73,11 +73,11 @@ class VDecNdkInnerSample : public NoCopyable {
 public:
     VDecNdkInnerSample() = default;
     ~VDecNdkInnerSample();
-    
+
     int64_t GetSystemTimeUs();
-    int32_t CreateByMime(const std::string &mime);
-    int32_t CreateByName(const std::string &name);
-    int32_t CreateVideoDecoder(const std::string &name);
+    int32_t CreateByMime(const std::string& mime);
+    int32_t CreateByName(const std::string& name);
+    int32_t CreateVideoDecoder(const std::string& name);
     int32_t Configure();
     int32_t Prepare();
     int32_t Start();
@@ -86,17 +86,17 @@ public:
     int32_t Reset();
     int32_t Release();
     int32_t QueueInputBuffer(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag);
-    int32_t GetOutputFormat(Format &format);
+    int32_t GetOutputFormat(Format& format);
     int32_t ReleaseOutputBuffer(uint32_t index);
-    int32_t SetParameter(const Format &format);
+    int32_t SetParameter(const Format& format);
     int32_t SetCallback();
 
     int32_t StartVideoDecoder();
-    int32_t RunVideoDecoder(const std::string &codeName);
+    int32_t RunVideoDecoder(const std::string& codeName);
     int32_t ReadData(std::shared_ptr<AVSharedMemory> buffer, uint32_t index);
     int32_t SendData(uint32_t bufferSize, uint32_t index, std::shared_ptr<AVSharedMemory> buffer);
     int32_t StateEOS();
-    void CopyStartCode(uint8_t *frameBuffer, uint32_t bufferSize, AVCodecBufferInfo &info, AVCodecBufferFlag &flag);
+    void CopyStartCode(uint8_t* frameBuffer, uint32_t bufferSize, AVCodecBufferInfo& info, AVCodecBufferFlag& flag);
     void RepeatStartBeforeEOS();
     void SetEOS(uint32_t index);
     void WaitForEOS();
@@ -104,15 +104,15 @@ public:
     void InputFunc();
     void OutputFunc();
     void ReleaseProcess();
-    void ProcessOutputData(uint32_t index, AVCodecBufferInfo info, std::shared_ptr<AVSharedMemory> buffer, FILE *file);
+    void ProcessOutputData(uint32_t index, AVCodecBufferInfo info, std::shared_ptr<AVSharedMemory> buffer, FILE* file);
     void FlushBuffer();
     void StopInloop();
     void StopOutloop();
     void ReleaseInFile();
-    bool MdCompare(unsigned char *buffer, int len, const char *source[]);
+    bool MdCompare(unsigned char* buffer, int len, const char* source[]);
 
-    const char *INP_DIR = "/data/test/media/1920_1080_10_30Mb.h264";
-    const char *OUT_DIR = "/data/test/media/VDecTest.yuv";
+    const char* INP_DIR = "/data/test/media/1920_1080_10_30Mb.h264";
+    const char* OUT_DIR = "/data/test/media/VDecTest.yuv";
     uint32_t DEFAULT_WIDTH = 1920;
     uint32_t DEFAULT_HEIGHT = 1080;
     uint32_t DEFAULT_FRAME_RATE = 30;
@@ -121,21 +121,20 @@ public:
     uint32_t REPEAT_START_STOP_BEFORE_EOS = 0;  // 1200 测试用例
     uint32_t REPEAT_START_FLUSH_BEFORE_EOS = 0; // 1300 测试用例
     bool SF_OUTPUT = false;
-    bool BEFORE_EOS_INPUT = false;              // 0800 测试用例
-    bool BEFORE_EOS_INPUT_INPUT = false;        // 0900 测试用例
-    bool AFTER_EOS_DESTORY_CODEC = true;        // 1000 测试用例 结束不销毁codec
-    
+    bool BEFORE_EOS_INPUT = false;       // 0800 测试用例
+    bool BEFORE_EOS_INPUT_INPUT = false; // 0900 测试用例
+    bool AFTER_EOS_DESTORY_CODEC = true; // 1000 测试用例 结束不销毁codec
+
     uint32_t errCount = 0;
     uint32_t outCount = 0;
     uint32_t frameCount = 0;
     bool sleepOnFPS = false;
     bool repeatRun = false;
-    const char *fileSourcesha256[64] = {"27", "6D", "A2", "D4", "18", "21", "A5", "CD", "50", "F6", "DD", "CA", "46",
-                                        "32", "C3", "FE", "58", "FC", "BC", "51", "FD", "70", "C7", "D4", "E7", "4D",
-                                        "5C", "76", "E7", "71", "8A", "B3", "C0", "51", "84", "0A", "FA", "AF", "FA",
-                                        "DC", "7B", "C5", "26", "D1", "9A", "CA", "00", "DE", "FC", "C8", "4E", "34",
-                                        "C5", "9A", "43", "59", "85", "DC", "AC", "97", "A3", "FB", "23", "51"};
-    
+    const char* fileSourcesha256[64] = { "27", "6D", "A2", "D4", "18", "21", "A5", "CD", "50", "F6", "DD", "CA", "46",
+        "32", "C3", "FE", "58", "FC", "BC", "51", "FD", "70", "C7", "D4", "E7", "4D", "5C", "76", "E7", "71", "8A",
+        "B3", "C0", "51", "84", "0A", "FA", "AF", "FA", "DC", "7B", "C5", "26", "D1", "9A", "CA", "00", "DE", "FC",
+        "C8", "4E", "34", "C5", "9A", "43", "59", "85", "DC", "AC", "97", "A3", "FB", "23", "51" };
+
 private:
     std::atomic<bool> isRunning_ { false };
     std::unique_ptr<std::ifstream> inFile_;
@@ -145,7 +144,7 @@ private:
     std::shared_ptr<VDecInnerSignal> signal_;
     std::shared_ptr<VDecInnerCallback> cb_;
 };
-} // namespace Media
+} // namespace MediaAVCodec
 } // namespace OHOS
 
 #endif // VIDEODEC_INNER_SAMPLE_H

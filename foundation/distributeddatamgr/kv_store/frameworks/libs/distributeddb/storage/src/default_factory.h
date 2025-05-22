@@ -26,30 +26,30 @@ public:
     ~DefaultFactory() override {}
 
     DISABLE_COPY_ASSIGN_MOVE(DefaultFactory);
-    IKvDB *CreateKvDb(KvDBType kvDbType, int &errCode) override;
+    IKvDB* CreateKvDb(KvDBType kvDbType, int& errCode) override;
 
 #ifndef OMIT_MULTI_VER
     // Create a key-value database for commit storage module.
-    IKvDB *CreateCommitStorageDB(int &errCode) override;
+    IKvDB* CreateCommitStorageDB(int& errCode) override;
 
     // Create the multi version storage for multi version natural store
-    IKvDBMultiVerDataStorage *CreateMultiVerStorage(int &errCode) override;
+    IKvDBMultiVerDataStorage* CreateMultiVerStorage(int& errCode) override;
 
     // Create the commit storage. The object can be deleted directly when it is not needed.
-    IKvDBCommitStorage *CreateMultiVerCommitStorage(int &errCode) override;
+    IKvDBCommitStorage* CreateMultiVerCommitStorage(int& errCode) override;
 #endif
 private:
     // Create a local kv db
-    IKvDB *CreateLocalKvDB(int &errCode);
+    IKvDB* CreateLocalKvDB(int& errCode);
 
 #ifndef OMIT_MULTI_VER
     // Create the a natural store, it contains a commit version and commit storage kvdb.
-    IKvDB *CreateMultiVerNaturalStore(int &errCode);
+    IKvDB* CreateMultiVerNaturalStore(int& errCode);
 #endif
 
-    IKvDB *CreateSingleVerNaturalStore(int &errCode);
+    IKvDB* CreateSingleVerNaturalStore(int& errCode);
 
-    IKvDB *CreateRdSingleVerNaturalStore(int &errCode);
+    IKvDB* CreateRdSingleVerNaturalStore(int& errCode);
 };
 } // namespace DistributedDB
 #endif // DEFAULT_FACTORY_H

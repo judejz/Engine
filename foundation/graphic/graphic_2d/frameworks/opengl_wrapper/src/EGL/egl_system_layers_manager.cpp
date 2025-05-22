@@ -43,9 +43,9 @@ const std::string DEFAULT_JSON_CONFIG = R"__(
 
 } // end of anonymous namespace
 
-bool EglSystemLayersManager::GetProcessName(pid_t pid, char *pname, int len)
+bool EglSystemLayersManager::GetProcessName(pid_t pid, char* pname, int len)
 {
-    std::string const fileName = std::string{"/proc/"} + std::to_string(pid) + std::string("/cmdline");
+    std::string const fileName = std::string { "/proc/" } + std::to_string(pid) + std::string("/cmdline");
     char realFileName[PATH_MAX] = { '\0' };
 
     if (realpath(fileName.c_str(), realFileName) == nullptr) {
@@ -53,7 +53,7 @@ bool EglSystemLayersManager::GetProcessName(pid_t pid, char *pname, int len)
         return false;
     }
 
-    FILE *f = fopen(realFileName, "r");
+    FILE* f = fopen(realFileName, "r");
     if (f == nullptr) {
         WLOGE("fopen %{private}s cmdline file failed", realFileName);
         *pname = 0;
@@ -83,10 +83,10 @@ bool EglSystemLayersManager::GetProcessName(pid_t pid, char *pname, int len)
     return true;
 }
 
-bool EglSystemLayersManager::GetJsonConfig(Json::Value &configData)
+bool EglSystemLayersManager::GetJsonConfig(Json::Value& configData)
 {
     Json::CharReaderBuilder builder;
-    Json::CharReader *charReader = builder.newCharReader();
+    Json::CharReader* charReader = builder.newCharReader();
     if (!charReader) {
         WLOGE("Failed to create new Json::CharReader");
         return false;
@@ -105,11 +105,11 @@ bool EglSystemLayersManager::GetJsonConfig(Json::Value &configData)
     return true;
 }
 
-std::vector<std::string> EglSystemLayersManager::GetStringVectorFromJson(const Json::Value &jsonVector)
+std::vector<std::string> EglSystemLayersManager::GetStringVectorFromJson(const Json::Value& jsonVector)
 {
-    std::vector<std::string> stringVector{};
+    std::vector<std::string> stringVector {};
 
-    for (const auto &i : jsonVector) {
+    for (const auto& i : jsonVector) {
         if (i.isString()) {
             stringVector.push_back(i.asString());
         } else {
@@ -120,35 +120,35 @@ std::vector<std::string> EglSystemLayersManager::GetStringVectorFromJson(const J
     return stringVector;
 }
 
-std::vector<std::string> EglSystemLayersManager::GetSystemLayersFromConfig(Json::Value &appModeSection,
-    const std::string &processName)
+std::vector<std::string> EglSystemLayersManager::GetSystemLayersFromConfig(
+    Json::Value& appModeSection, const std::string& processName)
 {
     if (!appModeSection.isMember(processName)) {
         std::string enableDefaultAppModeName("enableDefaultAppMode");
         if (!appModeSection.isMember(enableDefaultAppModeName)) {
             WLOGE("Failed to find %{private}s section", enableDefaultAppModeName.c_str());
-            return std::vector<std::string>{};
+            return std::vector<std::string> {};
         }
 
         if (!appModeSection[enableDefaultAppModeName].isBool()) {
             WLOGE("Failed to get value of %{private}s section, not a boolean", enableDefaultAppModeName.c_str());
-            return std::vector<std::string>{};
+            return std::vector<std::string> {};
         }
 
         if (!appModeSection[enableDefaultAppModeName].asBool()) {
-            return std::vector<std::string>{};
+            return std::vector<std::string> {};
         }
 
         std::string defaultName("default");
         if (!appModeSection.isMember(defaultName)) {
             WLOGE("Failed to find default app mode");
-            return std::vector<std::string>{};
+            return std::vector<std::string> {};
         }
 
         const Json::Value defaultArray = appModeSection[defaultName];
         if (!defaultArray.isArray()) {
             WLOGE("%{private}s value is not array", defaultName.c_str());
-            return std::vector<std::string>{};
+            return std::vector<std::string> {};
         }
 
         return GetStringVectorFromJson(defaultArray);
@@ -157,7 +157,7 @@ std::vector<std::string> EglSystemLayersManager::GetSystemLayersFromConfig(Json:
     const Json::Value layersArray = appModeSection[processName];
     if (!layersArray.isArray()) {
         WLOGE("%{private}s value is not array", processName.c_str());
-        return std::vector<std::string>{};
+        return std::vector<std::string> {};
     }
 
     return GetStringVectorFromJson(layersArray);
@@ -165,39 +165,39 @@ std::vector<std::string> EglSystemLayersManager::GetSystemLayersFromConfig(Json:
 
 std::vector<std::string> EglSystemLayersManager::GetSystemLayers()
 {
-    Json::Value configData{};
+    Json::Value configData {};
     if (!GetJsonConfig(configData)) {
         WLOGE("Failed to get json config");
-        return std::vector<std::string>{};
+        return std::vector<std::string> {};
     }
 
     std::string enableAppModeName("enableAppMode");
     if (!configData.isMember(enableAppModeName)) {
         WLOGE("Failed to find %{private}s parameter in json config", enableAppModeName.c_str());
-        return std::vector<std::string>{};
+        return std::vector<std::string> {};
     }
 
     if (!configData[enableAppModeName].isBool()) {
         WLOGE("Failed to get %{private}s parameter form config, not a boolean", enableAppModeName.c_str());
-        return std::vector<std::string>{};
+        return std::vector<std::string> {};
     }
 
     if (!configData[enableAppModeName].asBool()) {
-        return std::vector<std::string>{};
+        return std::vector<std::string> {};
     }
 
     const std::string appModeSectionName("appMode");
     if (!configData.isMember(appModeSectionName)) {
         WLOGE("Failed to find %{private}s section in config", appModeSectionName.c_str());
-        return std::vector<std::string>{};
+        return std::vector<std::string> {};
     }
 
     constexpr int pnameLen = 512;
-    char pname[pnameLen + 1] = {0};
+    char pname[pnameLen + 1] = { 0 };
     bool res = GetProcessName(getpid(), pname, pnameLen);
     if (!res) {
         WLOGE("Failed to get process name");
-        return std::vector<std::string>{};
+        return std::vector<std::string> {};
     } else {
         WLOGD("GetProcessName() = %{public}s", pname);
     }
@@ -207,4 +207,4 @@ std::vector<std::string> EglSystemLayersManager::GetSystemLayers()
     return GetSystemLayersFromConfig(appModeSection, std::string(pname));
 }
 
-} //namespace OHOS
+} // namespace OHOS

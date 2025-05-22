@@ -18,7 +18,7 @@
 #include "multi_ver_sync_task_context.h"
 
 namespace DistributedDB {
-ISyncTaskContext *MultiVerSyncEngine::CreateSyncTaskContext()
+ISyncTaskContext* MultiVerSyncEngine::CreateSyncTaskContext()
 {
     return new (std::nothrow) MultiVerSyncTaskContext;
 }

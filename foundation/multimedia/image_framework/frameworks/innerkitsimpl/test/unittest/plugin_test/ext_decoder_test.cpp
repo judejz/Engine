@@ -223,7 +223,7 @@ HWTEST_F(ExtDecoderTest, CheckDecodeOptionsTest001, TestSize.Level3)
     uint32_t ret = extDecoder->CheckDecodeOptions(index, opts);
     ASSERT_EQ(ret, ERR_IMAGE_INVALID_PARAMETER);
 
-    extDecoder->dstInfo_.fDimensions = {1, 1};
+    extDecoder->dstInfo_.fDimensions = { 1, 1 };
     extDecoder->dstInfo_.fColorInfo.fColorType = SkColorType::kAlpha_8_SkColorType;
     opts.CropRect.left = -1;
     opts.CropRect.top = -1;
@@ -234,7 +234,7 @@ HWTEST_F(ExtDecoderTest, CheckDecodeOptionsTest001, TestSize.Level3)
     opts.CropRect.top = 0;
     opts.CropRect.width = 1;
     opts.CropRect.height = 1;
-    extDecoder->info_.fDimensions = {0, 0};
+    extDecoder->info_.fDimensions = { 0, 0 };
     ret = extDecoder->CheckDecodeOptions(index, opts);
     ASSERT_EQ(ret, SUCCESS);
     GTEST_LOG_(INFO) << "ExtDecoderTest: CheckDecodeOptionsTest001 end";
@@ -388,7 +388,7 @@ HWTEST_F(ExtDecoderTest, ConvertInfoToAlphaTypeTest001, TestSize.Level3)
     bool ret = extDecoder->ConvertInfoToAlphaType(alphaType, outputType);
     ASSERT_EQ(extDecoder->info_.isEmpty(), true);
     ASSERT_EQ(ret, false);
-    extDecoder->info_.fDimensions = {2, 2};
+    extDecoder->info_.fDimensions = { 2, 2 };
     ret = extDecoder->ConvertInfoToAlphaType(alphaType, outputType);
     ASSERT_EQ(extDecoder->info_.isEmpty(), false);
     ASSERT_EQ(ret, false);
@@ -413,7 +413,7 @@ HWTEST_F(ExtDecoderTest, ConvertInfoToColorTypeTest001, TestSize.Level3)
     bool ret = extDecoder->ConvertInfoToColorType(format, outputFormat);
     ASSERT_EQ(extDecoder->info_.isEmpty(), true);
     ASSERT_EQ(ret, false);
-    extDecoder->info_.fDimensions = {2, 2};
+    extDecoder->info_.fDimensions = { 2, 2 };
     ret = extDecoder->ConvertInfoToColorType(format, outputFormat);
     ASSERT_EQ(extDecoder->info_.isEmpty(), false);
     ASSERT_EQ(ret, false);
@@ -445,7 +445,7 @@ HWTEST_F(ExtDecoderTest, ConvertToAlphaTypeTest001, TestSize.Level3)
     ASSERT_EQ(outputType, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
     ASSERT_EQ(ret, SkAlphaType::kPremul_SkAlphaType);
 
-    extDecoder->info_.fDimensions = {2, 2};
+    extDecoder->info_.fDimensions = { 2, 2 };
     extDecoder->info_.fColorInfo.fAlphaType = kPremul_SkAlphaType;
     ret = extDecoder->ConvertToAlphaType(desiredType, outputType);
     ASSERT_EQ(ret, SkAlphaType::kPremul_SkAlphaType);
@@ -474,7 +474,7 @@ HWTEST_F(ExtDecoderTest, ConvertToColorTypeTest001, TestSize.Level3)
     ASSERT_EQ(outputFormat, PixelFormat::RGBA_8888);
     ASSERT_EQ(ret, kRGBA_8888_SkColorType);
 
-    extDecoder->info_.fDimensions = {2, 2};
+    extDecoder->info_.fDimensions = { 2, 2 };
     extDecoder->info_.fColorInfo.fColorType = kRGBA_8888_SkColorType;
     ret = extDecoder->ConvertToColorType(format, outputFormat);
     ASSERT_EQ(ret, kRGBA_8888_SkColorType);
@@ -537,8 +537,8 @@ HWTEST_F(ExtDecoderTest, GetMakerImagePropertyStringTest001, TestSize.Level3)
     std::string value = "propretyString";
     uint32_t ret = extDecoder->GetMakerImagePropertyString(key, value);
     ASSERT_EQ(ret, Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT);
-    extDecoder->exifInfo_.makerInfoTagValueMap.insert(pair<std::string, std::string>
-        ("getMaker", "getMakerImagePropertyString"));
+    extDecoder->exifInfo_.makerInfoTagValueMap.insert(
+        pair<std::string, std::string>("getMaker", "getMakerImagePropertyString"));
     key = "getMaker";
     ret = extDecoder->GetMakerImagePropertyString(key, value);
     ASSERT_EQ(value, "getMakerImagePropertyString");
@@ -565,7 +565,7 @@ HWTEST_F(ExtDecoderTest, ModifyImagePropertyTest001, TestSize.Level3)
     int fd = 0;
     ret = extDecoder->ModifyImageProperty(index, key, value, fd);
     ASSERT_EQ(ret, Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT);
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     uint32_t size = 0;
     ret = extDecoder->ModifyImageProperty(index, key, value, data, size);
     ASSERT_EQ(ret, Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT);
@@ -633,7 +633,7 @@ HWTEST_F(ExtDecoderTest, IsSupportHardwareDecodeTest001, TestSize.Level3)
     ASSERT_NE(extDecoder->stream_, nullptr);
     extDecoder->codec_ = SkCodec::MakeFromStream(std::make_unique<ExtStream>(extDecoder->stream_));
     ASSERT_NE(extDecoder->codec_, nullptr);
-    extDecoder->info_.fDimensions = {2, 2};
+    extDecoder->info_.fDimensions = { 2, 2 };
     ret = extDecoder->IsSupportHardwareDecode();
     ASSERT_EQ(extDecoder->info_.isEmpty(), false);
     ASSERT_EQ(ret, false);
@@ -803,7 +803,7 @@ HWTEST_F(ExtDecoderTest, readTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ExtDecoderTest: readTest001 start";
     ExtStream extStream;
-    void *buffer = nullptr;
+    void* buffer = nullptr;
     size_t size = 0;
     extStream.stream_ = nullptr;
     size_t ret = extStream.read(buffer, size);
@@ -847,7 +847,7 @@ HWTEST_F(ExtDecoderTest, GetHardwareScaledSizeTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExtDecoderTest: GetHardwareScaledSizeTest002 start";
     std::shared_ptr<ExtDecoder> extDecoder = std::make_shared<ExtDecoder>();
     EXIFInfo exifInfo_;
-    extDecoder->info_.fDimensions = {20, 20};
+    extDecoder->info_.fDimensions = { 20, 20 };
     ASSERT_EQ(extDecoder->info_.isEmpty(), false);
     float scale = ZERO;
     int dWidth = 2;
@@ -899,7 +899,7 @@ HWTEST_F(ExtDecoderTest, PreDecodeCheckTest002, TestSize.Level3)
     ret = extDecoder->PreDecodeCheck(index);
     ASSERT_EQ(ret, ERR_IMAGE_DECODE_FAILED);
 
-    extDecoder->dstInfo_.fDimensions = {1, 1};
+    extDecoder->dstInfo_.fDimensions = { 1, 1 };
     ret = extDecoder->PreDecodeCheck(index);
     ASSERT_EQ(extDecoder->dstInfo_.isEmpty(), false);
     ASSERT_EQ(ret, SUCCESS);
@@ -930,7 +930,7 @@ HWTEST_F(ExtDecoderTest, PreDecodeCheckYuvTest001, TestSize.Level3)
     ASSERT_NE(extDecoder->stream_, nullptr);
     extDecoder->codec_ = SkCodec::MakeFromStream(std::make_unique<ExtStream>(extDecoder->stream_));
     ASSERT_NE(extDecoder->codec_, nullptr);
-    extDecoder->dstInfo_.fDimensions = {1, 1};
+    extDecoder->dstInfo_.fDimensions = { 1, 1 };
     ASSERT_EQ(extDecoder->dstInfo_.isEmpty(), false);
     extDecoder->stream_ = nullptr;
     ret = extDecoder->PreDecodeCheckYuv(index, desiredFormat);
@@ -957,7 +957,7 @@ HWTEST_F(ExtDecoderTest, ReadJpegDataTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExtDecoderTest: ReadJpegDataTest001 start";
     std::shared_ptr<ExtDecoder> extDecoder = std::make_shared<ExtDecoder>();
     EXIFInfo exifInfo_;
-    uint8_t *jpegBuffer = nullptr;
+    uint8_t* jpegBuffer = nullptr;
     uint32_t jpegBufferSize = 0;
     extDecoder->stream_ = nullptr;
     uint32_t ret = extDecoder->ReadJpegData(jpegBuffer, jpegBufferSize);
@@ -1119,5 +1119,5 @@ HWTEST_F(ExtDecoderTest, EncodeSdrImageTest001, TestSize.Level3)
     ASSERT_EQ(ret, ERR_IMAGE_INVALID_PARAMETER);
     GTEST_LOG_(INFO) << "ExtDecoderTest: EncodeSdrImageTest001 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

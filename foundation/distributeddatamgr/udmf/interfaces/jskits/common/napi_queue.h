@@ -27,16 +27,16 @@
 
 namespace OHOS {
 namespace UDMF {
-using NapiCbInfoParser = std::function<void(size_t argc, napi_value *argv)>;
+using NapiCbInfoParser = std::function<void(size_t argc, napi_value* argv)>;
 using NapiAsyncExecute = std::function<void(void)>;
-using NapiAsyncComplete = std::function<void(napi_value &)>;
+using NapiAsyncComplete = std::function<void(napi_value&)>;
 static constexpr size_t ARGC_MAX = 6;
 struct ContextBase {
     virtual ~ContextBase();
     void GetCbInfo(
         napi_env env, napi_callback_info info, NapiCbInfoParser parse = NapiCbInfoParser(), bool sync = false);
 
-    inline void GetCbInfoSync(napi_env env, napi_callback_info info, const NapiCbInfoParser &parse = NapiCbInfoParser())
+    inline void GetCbInfoSync(napi_env env, napi_callback_info info, const NapiCbInfoParser& parse = NapiCbInfoParser())
     {
         /* sync = true, means no callback, not AsyncWork. */
         GetCbInfo(env, info, parse, true);
@@ -50,7 +50,7 @@ struct ContextBase {
     bool isThrowError = false;
 
     napi_value self = nullptr;
-    void *native = nullptr;
+    void* native = nullptr;
 
 private:
     napi_deferred deferred = nullptr;
@@ -157,19 +157,19 @@ private:
         }                                    \
     } while (0)
 
-#define ASSERT_WITH_ERRCODE(ctxt, condition, errcode, message)                                     \
-    do {                                                                                           \
-        if (!(condition)) {                                                                        \
-            (ctxt)->status = napi_generic_failure;                                                 \
-            GenerateNapiError(errcode, (ctxt)->jsCode, (ctxt)->error);                             \
-            LOG_ERROR(UDMF_KITS_NAPI, "test (" #condition ") failed: " message);                   \
-            return;                                                                                \
-        }                                                                                          \
+#define ASSERT_WITH_ERRCODE(ctxt, condition, errcode, message)                   \
+    do {                                                                         \
+        if (!(condition)) {                                                      \
+            (ctxt)->status = napi_generic_failure;                               \
+            GenerateNapiError(errcode, (ctxt)->jsCode, (ctxt)->error);           \
+            LOG_ERROR(UDMF_KITS_NAPI, "test (" #condition ") failed: " message); \
+            return;                                                              \
+        }                                                                        \
     } while (0)
 
 class NapiQueue {
 public:
-    static napi_value AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string &name,
+    static napi_value AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string& name,
         NapiAsyncExecute execute = NapiAsyncExecute(), NapiAsyncComplete complete = NapiAsyncComplete());
 
 private:
@@ -180,7 +180,7 @@ private:
         RESULT_ALL = 2
     };
 
-    static void GenerateOutput(ContextBase *ctxt);
+    static void GenerateOutput(ContextBase* ctxt);
 };
 } // namespace UDMF
 } // namespace OHOS

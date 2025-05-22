@@ -25,9 +25,9 @@
 namespace OHOS::NetStack::TlsSocket {
 static constexpr std::string_view PARSE_ERROR = "address is not type of Socket::NetAddress";
 
-TLSBindContext::TLSBindContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSBindContext::TLSBindContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TLSBindContext::ParseParams(napi_value *params, size_t paramsCount)
+void TLSBindContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
@@ -68,7 +68,7 @@ int TLSBindContext::GetSocketFd() const
     return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
 }
 
-bool TLSBindContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TLSBindContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_object) {

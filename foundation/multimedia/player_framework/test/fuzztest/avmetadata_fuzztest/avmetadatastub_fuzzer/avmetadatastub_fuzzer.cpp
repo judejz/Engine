@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace Media {
-bool FuzzAVMetadataStub(uint8_t *data, size_t size)
+bool FuzzAVMetadataStub(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int64_t)) {
         return true;
@@ -41,16 +41,15 @@ bool FuzzAVMetadataStub(uint8_t *data, size_t size)
 
 const int32_t SYSTEM_ABILITY_ID = 3002;
 const bool RUN_ON_CREATE = false;
-bool FuzzAVMetadataStubLocal(uint8_t *data, size_t size)
+bool FuzzAVMetadataStubLocal(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int64_t)) {
         return true;
     }
-    std::shared_ptr<MediaServer> mediaServer =
-        std::make_shared<MediaServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    sptr<IRemoteObject> listener = new(std::nothrow) MediaListenerStubFuzzer();
-    sptr<IRemoteObject> avmetadata = mediaServer->GetSubSystemAbility(
-        IStandardMediaService::MediaSystemAbility::MEDIA_AVMETADATAHELPER, listener);
+    std::shared_ptr<MediaServer> mediaServer = std::make_shared<MediaServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
+    sptr<IRemoteObject> listener = new (std::nothrow) MediaListenerStubFuzzer();
+    sptr<IRemoteObject> avmetadata =
+        mediaServer->GetSubSystemAbility(IStandardMediaService::MediaSystemAbility::MEDIA_AVMETADATAHELPER, listener);
     if (avmetadata == nullptr) {
         return false;
     }
@@ -61,7 +60,7 @@ bool FuzzAVMetadataStubLocal(uint8_t *data, size_t size)
         return false;
     }
 
-    bool isWirteToken = size >0 && data[0] % 9 != 0;
+    bool isWirteToken = size > 0 && data[0] % 9 != 0;
     for (uint32_t code = 0; code <= AVMetadataServiceProxyFuzzer::MAX_IPC_ID; code++) {
         MessageParcel msg;
         if (isWirteToken) {
@@ -76,11 +75,11 @@ bool FuzzAVMetadataStubLocal(uint8_t *data, size_t size)
 
     return true;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::Media::FuzzAVMetadataStub(data, size);

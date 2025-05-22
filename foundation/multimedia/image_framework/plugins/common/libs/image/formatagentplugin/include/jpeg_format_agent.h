@@ -27,7 +27,7 @@ class JpegFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugi
 public:
     std::string GetFormatType() override;
     uint32_t GetHeaderSize() override;
-    bool CheckFormat(const void *headerData, uint32_t dataSize) override;
+    bool CheckFormat(const void* headerData, uint32_t dataSize) override;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

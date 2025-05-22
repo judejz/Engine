@@ -87,19 +87,19 @@ static napi_value ParseJSONParams(napi_env env, const std::string& paramsStr)
     napi_get_named_property(env, globalValue, "JSON", &jsonValue);
     napi_value parseValue;
     napi_get_named_property(env, jsonValue, "parse", &parseValue);
-    
+
     napi_value paramsNApi;
     napi_create_string_utf8(env, paramsStr.c_str(), NAPI_AUTO_LENGTH, &paramsNApi);
     napi_value funcArgv[1] = { paramsNApi };
     napi_value result;
     napi_call_function(env, jsonValue, parseValue, 1, funcArgv, &result);
-    
+
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, result, &valueType);
     if (valueType != napi_object) {
         return nullptr;
     }
-    
+
     return result;
 }
 
@@ -310,8 +310,7 @@ static napi_value CommonRouterWithCallbackProcess(
     void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     if (argc < requireArgc) {
-        NapiThrow(
-            env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
+        NapiThrow(env, "The number of parameters must be greater than or equal to 1.", ERROR_CODE_PARAM_INVALID);
         return result;
     } else if (argc > ARGC_WITH_MODE_AND_CALLBACK) {
         NapiThrow(env, "The largest number of parameters is 3.", ERROR_CODE_PARAM_INVALID);
@@ -367,8 +366,8 @@ static napi_value JSRouterReplaceWithCallback(napi_env env, napi_callback_info i
         if (delegate) {
             delegate->ReplaceWithCallback(context->uriString, context->paramsString, errorCallback, context->mode);
         } else {
-            defaultDelegate->ReplaceWithCallback(context->uriString, context->paramsString,
-                errorCallback, context->mode);
+            defaultDelegate->ReplaceWithCallback(
+                context->uriString, context->paramsString, errorCallback, context->mode);
         }
     };
     return CommonRouterWithCallbackProcess(env, info, callback, "url");
@@ -407,7 +406,7 @@ static napi_value JsBackToIndex(napi_env env, napi_callback_info info)
     napi_value thisVar = nullptr;
     void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
- 
+
     auto delegate = EngineHelper::GetCurrentDelegateSafely();
     if (!delegate) {
         NapiThrow(env, "UI execution context not found.", ERROR_CODE_INTERNAL_ERROR);
@@ -566,7 +565,7 @@ static napi_value JSGetStateByIndex(napi_env env, napi_callback_info info)
     napi_create_int32(env, routeIndex, &resultArray[RESULT_ARRAY_INDEX_INDEX]);
     napi_create_string_utf8(env, routeName.c_str(), routeNameLen, &resultArray[RESULT_ARRAY_NAME_INDEX]);
     napi_create_string_utf8(env, routePath.c_str(), routePathLen, &resultArray[RESULT_ARRAY_PATH_INDEX]);
-    
+
     napi_value parsedParams = nullptr;
     if (!routeParams.empty()) {
         parsedParams = ParseJSONParams(env, routeParams);
@@ -813,12 +812,12 @@ static napi_value JSRouterGetParams(napi_env env, napi_callback_info info)
         NapiThrow(env, "UI execution context not found.", ERROR_CODE_INTERNAL_ERROR);
         return nullptr;
     }
-    
+
     std::string paramsStr = delegate->GetParams();
     if (paramsStr.empty()) {
         return nullptr;
     }
-    
+
     napi_value result = ParseJSONParams(env, paramsStr);
     return result;
 }

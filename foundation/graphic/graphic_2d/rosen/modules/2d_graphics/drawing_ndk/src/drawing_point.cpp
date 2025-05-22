@@ -75,4 +75,3 @@ OH_Drawing_ErrorCode OH_Drawing_PointSet(OH_Drawing_Point* cPoint, float x, floa
     point->Set(x, y);
     return OH_DRAWING_SUCCESS;
 }
-

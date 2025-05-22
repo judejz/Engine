@@ -29,7 +29,7 @@ public:
     explicit NapiAudioCapturerDeviceChangeCallback(napi_env env);
     virtual ~NapiAudioCapturerDeviceChangeCallback();
     void SaveCallbackReference(napi_value args);
-    void OnStateChange(const DeviceInfo &deviceInfo) override;
+    void OnStateChange(const DeviceInfo& deviceInfo) override;
     bool ContainSameJsCallback(napi_value args);
 
 private:
@@ -40,12 +40,12 @@ private:
     };
 
     static void WorkCallbackCompleted(uv_work_t* work, int status);
-    void OnJsCallbackCapturerDeviceInfo(napi_ref method, const DeviceInfo &deviceInfo);
+    void OnJsCallbackCapturerDeviceInfo(napi_ref method, const DeviceInfo& deviceInfo);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
     napi_ref callback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_CAPTURER_DEVICE_CHANGE_CALLBACK_H */

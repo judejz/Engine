@@ -27,14 +27,15 @@ class PackageFile {
 public:
     PackageFile() {}
     ~PackageFile() {}
-    static int PackageFiles(const std::string &sourcePath, const std::string &targetFile, const FileInfo &fileInfo);
-    static int UnpackFile(const std::string &sourceFile, const std::string &targetPath, FileInfo &fileInfo);
-    static int GetPackageVersion(const std::string &sourceFile, uint32_t &version);
+    static int PackageFiles(const std::string& sourcePath, const std::string& targetFile, const FileInfo& fileInfo);
+    static int UnpackFile(const std::string& sourceFile, const std::string& targetPath, FileInfo& fileInfo);
+    static int GetPackageVersion(const std::string& sourceFile, uint32_t& version);
+
 private:
-    static int ExePackage(const std::string &sourcePath, const std::string &targetFile, const FileInfo &fileInfo);
-    static int CopyFilePermissionsIfNeed(bool targetExists, const std::string &sourcePath, const std::string &fileName,
-        const std::string &targetFile, std::ofstream &targetHandle);
+    static int ExePackage(const std::string& sourcePath, const std::string& targetFile, const FileInfo& fileInfo);
+    static int CopyFilePermissionsIfNeed(bool targetExists, const std::string& sourcePath, const std::string& fileName,
+        const std::string& targetFile, std::ofstream& targetHandle);
 };
-}
+} // namespace DistributedDB
 
 #endif // PACKAGE_FILE_H

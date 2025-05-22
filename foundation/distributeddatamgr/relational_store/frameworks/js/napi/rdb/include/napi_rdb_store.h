@@ -34,7 +34,7 @@ public:
     static void Init(napi_env env, napi_value exports);
     static napi_value NewInstance(
         napi_env env, std::shared_ptr<OHOS::NativeRdb::RdbStore> value, int version = AppDataMgrJsKit::APIVERSION_8);
-    static RdbStoreProxy *GetNativeInstance(napi_env env, napi_value self);
+    static RdbStoreProxy* GetNativeInstance(napi_env env, napi_value self);
     RdbStoreProxy();
     ~RdbStoreProxy();
     int apiversion = AppDataMgrJsKit::APIVERSION_8;
@@ -75,8 +75,8 @@ private:
     static constexpr int MIN_ON_EVENT_ARG_NUM = 2;
     static constexpr int MAX_ON_EVENT_ARG_NUM = 5;
 
-    void OnDataChangeEvent(napi_env env, size_t argc, napi_value *argv);
-    void OffDataChangeEvent(napi_env env, size_t argc, napi_value *argv);
+    void OnDataChangeEvent(napi_env env, size_t argc, napi_value* argv);
+    void OffDataChangeEvent(napi_env env, size_t argc, napi_value* argv);
 
     std::mutex mutex_;
     std::shared_ptr<OHOS::NativeRdb::RdbStore> rdbStore_;

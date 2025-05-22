@@ -45,8 +45,10 @@ bool BlurDrawLooperFuzzTest(const uint8_t* data, size_t size)
     blurDrawLooper->GetYOffset();
     blurDrawLooper->GetColor();
     blurDrawLooper->GetMaskFilter();
-    if (blurDrawLooperTwo == blurDrawLooperThree) {}
-    if (blurDrawLooperTwo != blurDrawLooperThree) {}
+    if (blurDrawLooperTwo == blurDrawLooperThree) {
+    }
+    if (blurDrawLooperTwo != blurDrawLooperThree) {
+    }
     return true;
 }
 } // namespace Drawing

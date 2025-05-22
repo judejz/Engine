@@ -23,9 +23,7 @@ FilterFactory& FilterFactory::Instance()
     return instance;
 }
 
-void FilterFactory::Init()
-{
-}
+void FilterFactory::Init() {}
 
 void FilterFactory::RegisterGenerator(const std::string& name, const InstanceGenerator& generator)
 {
@@ -35,8 +33,8 @@ void FilterFactory::RegisterGenerator(const std::string& name, const InstanceGen
     }
 }
 
-std::shared_ptr<Pipeline::Filter> FilterFactory::CreateFilter(const std::string& filterName,
-    const std::string& aliasName)
+std::shared_ptr<Pipeline::Filter> FilterFactory::CreateFilter(
+    const std::string& filterName, const std::string& aliasName)
 {
     auto it = generators.find(filterName);
     if (it != generators.end()) {

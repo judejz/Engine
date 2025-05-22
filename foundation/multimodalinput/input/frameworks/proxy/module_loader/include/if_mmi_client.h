@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef IF_MMI_CLIENT_H
 #define IF_MMI_CLIENT_H
 
@@ -35,7 +35,7 @@ public:
     virtual bool SendMessage(const NetPacket& pkt) const = 0;
     virtual void RegisterConnectedFunction(ConnectCallback fun) = 0;
     virtual void RegisterDisconnectedFunction(ConnectCallback fun) = 0;
-    virtual void OnRecvMsg(const char *buf, size_t size) = 0;
+    virtual void OnRecvMsg(const char* buf, size_t size) = 0;
     virtual int32_t Reconnect() = 0;
     virtual void OnDisconnect() = 0;
     virtual void SetEventHandler(EventHandlerPtr eventHandler) = 0;

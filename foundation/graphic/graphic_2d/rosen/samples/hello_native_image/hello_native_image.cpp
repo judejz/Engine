@@ -68,9 +68,8 @@ static EGLDisplay GetPlatformEglDisplay(EGLenum platform, void* nativeDisplay, c
 
     if (!eglGetPlatformDisplayExt) {
         const char* extensions = eglQueryString(EGL_NO_DISPLAY, EGL_EXTENSIONS);
-        if (extensions &&
-            (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
-                CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
+        if (extensions && (CheckEglExtension(extensions, EGL_EXT_PLATFORM_WAYLAND) ||
+                              CheckEglExtension(extensions, EGL_KHR_PLATFORM_WAYLAND))) {
             eglGetPlatformDisplayExt =
                 static_cast<GetPlatformDisplayExt>(eglGetProcAddress(EGL_GET_PLATFORM_DISPLAY_EXT));
         }
@@ -118,8 +117,8 @@ void AddBuffer(OHNativeWindow* nativeWindow)
         std::cout << "NativeWindowHandleOpt SET_FORMAT failed" << std::endl;
     }
 
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->x = 0x100;
     rect->y = 0x100;
     rect->w = 0x100;
@@ -218,9 +217,9 @@ void Deinit()
     g_eglContext = EGL_NO_CONTEXT;
 }
 
-}
+} // namespace
 
-int32_t main(int32_t argc, const char *argv[])
+int32_t main(int32_t argc, const char* argv[])
 {
     std::cout << "sample start" << std::endl;
     InitEglContext();

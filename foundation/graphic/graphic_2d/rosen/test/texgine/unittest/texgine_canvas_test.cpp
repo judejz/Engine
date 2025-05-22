@@ -31,40 +31,29 @@ struct MockVars {
         std::make_shared<OHOS::Rosen::TextEngine::TexgineTextBlob>();
 } g_tcMockvars;
 
-void InitTcMockVars(struct MockVars &&vars)
+void InitTcMockVars(struct MockVars&& vars)
 {
     g_tcMockvars = std::move(vars);
 }
 
-void SkCanvas::drawLine(SkScalar x0, SkScalar y0, SkScalar x1, SkScalar y1, const SkPaint &paint)
-{
-}
-void SkCanvas::drawRect(const SkRect &r, const SkPaint &paint)
-{
-}
+void SkCanvas::drawLine(SkScalar x0, SkScalar y0, SkScalar x1, SkScalar y1, const SkPaint& paint) {}
+void SkCanvas::drawRect(const SkRect& r, const SkPaint& paint) {}
 
-void SkCanvas::drawTextBlob(const SkTextBlob *blob, SkScalar x, SkScalar y, const SkPaint &paint)
-{
-}
+void SkCanvas::drawTextBlob(const SkTextBlob* blob, SkScalar x, SkScalar y, const SkPaint& paint) {}
 
 int SkCanvas::save()
 {
     return 0;
 }
 
-void SkCanvas::translate(SkScalar dx, SkScalar dy)
-{
-}
+void SkCanvas::translate(SkScalar dx, SkScalar dy) {}
 
-void SkCanvas::restore()
-{
-}
+void SkCanvas::restore() {}
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineCanvasTest : public testing::Test {
-};
+class TexgineCanvasTest : public testing::Test {};
 
 /**
  * @tc.name:DrawLine

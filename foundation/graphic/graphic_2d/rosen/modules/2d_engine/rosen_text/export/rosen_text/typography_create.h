@@ -45,8 +45,8 @@ struct PlaceholderSpan {
 
 class RS_EXPORT TypographyCreate {
 public:
-    static std::unique_ptr<TypographyCreate> Create(const TypographyStyle& style,
-        std::shared_ptr<FontCollection> collection);
+    static std::unique_ptr<TypographyCreate> Create(
+        const TypographyStyle& style, std::shared_ptr<FontCollection> collection);
     virtual ~TypographyCreate() = default;
     virtual void PushStyle(const TextStyle& style) = 0;
     virtual void PopStyle() = 0;

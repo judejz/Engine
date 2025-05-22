@@ -45,13 +45,9 @@ private:
     bool preTapSwitch_ { true };
 };
 
-void MouseTransformProcessorTest::SetUpTestCase(void)
-{
-}
+void MouseTransformProcessorTest::SetUpTestCase(void) {}
 
-void MouseTransformProcessorTest::TearDownTestCase(void)
-{
-}
+void MouseTransformProcessorTest::TearDownTestCase(void) {}
 
 void MouseTransformProcessorTest::SetUp()
 {
@@ -922,5 +918,5 @@ HWTEST_F(MouseTransformProcessorTest, MouseTransformProcessorTest_TransTouchpadR
     uint32_t button = MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE;
     ASSERT_NO_FATAL_FAILURE(processor.HandleTouchpadTwoFingerButton(data, eventType, button));
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

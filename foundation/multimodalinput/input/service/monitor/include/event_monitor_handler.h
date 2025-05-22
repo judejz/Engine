@@ -54,7 +54,7 @@ public:
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
     bool OnHandleEvent(std::shared_ptr<PointerEvent> PointerEvent);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
-    void Dump(int32_t fd, const std::vector<std::string> &args);
+    void Dump(int32_t fd, const std::vector<std::string>& args);
 
 private:
     void InitSessionLostCallback();
@@ -64,8 +64,8 @@ private:
     class SessionHandler {
     public:
         SessionHandler(InputHandlerType handlerType, HandleEventType eventType, SessionPtr session)
-            : handlerType_(handlerType), eventType_(eventType & HANDLE_EVENT_TYPE_ALL),
-              session_(session) {}
+            : handlerType_(handlerType), eventType_(eventType & HANDLE_EVENT_TYPE_ALL), session_(session)
+        {}
         void SendToClient(std::shared_ptr<KeyEvent> keyEvent) const;
         void SendToClient(std::shared_ptr<PointerEvent> pointerEvent) const;
         bool operator<(const SessionHandler& other) const
@@ -97,13 +97,13 @@ private:
         void Monitor(std::shared_ptr<PointerEvent> pointerEvent);
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
         void OnSessionLost(SessionPtr session);
-        void Dump(int32_t fd, const std::vector<std::string> &args);
+        void Dump(int32_t fd, const std::vector<std::string>& args);
 
-    struct ConsumptionState {
-        std::set<int32_t> eventIds_;
-        bool isMonitorConsumed_ { false };
-        std::shared_ptr<PointerEvent> lastPointerEvent_ { nullptr };
-    };
+        struct ConsumptionState {
+            std::set<int32_t> eventIds_;
+            bool isMonitorConsumed_ { false };
+            std::shared_ptr<PointerEvent> lastPointerEvent_ { nullptr };
+        };
 
     private:
         std::set<SessionHandler> monitors_;

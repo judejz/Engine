@@ -33,42 +33,42 @@ public:
 
     DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreCommitStorage);
 
-    int CheckVersion(const Property &property, bool &isDbExist) const override;
+    int CheckVersion(const Property& property, bool& isDbExist) const override;
 
-    int Open(const IKvDBCommitStorage::Property &property) override;
+    int Open(const IKvDBCommitStorage::Property& property) override;
 
     void Close() override;
 
-    int Remove(const IKvDBCommitStorage::Property &property) override;
+    int Remove(const IKvDBCommitStorage::Property& property) override;
 
-    IKvDBCommit *AllocCommit(int &errCode) const override;
+    IKvDBCommit* AllocCommit(int& errCode) const override;
 
-    IKvDBCommit *GetCommit(const CommitID &commitId, int &errCode) const override;
+    IKvDBCommit* GetCommit(const CommitID& commitId, int& errCode) const override;
 
-    int AddCommit(const IKvDBCommit &commitEntry, bool isHeader) override;
-    int RemoveCommit(const CommitID &commitId) override;
+    int AddCommit(const IKvDBCommit& commitEntry, bool isHeader) override;
+    int RemoveCommit(const CommitID& commitId) override;
 
-    void ReleaseCommit(const IKvDBCommit *commit) const override;
+    void ReleaseCommit(const IKvDBCommit* commit) const override;
 
-    int SetHeader(const CommitID &commitId) override;
-    CommitID GetHeader(int &errCode) const override;
+    int SetHeader(const CommitID& commitId) override;
+    CommitID GetHeader(int& errCode) const override;
 
-    bool CommitExist(const CommitID &commitId, int &errCode) const override;
+    bool CommitExist(const CommitID& commitId, int& errCode) const override;
 
-    int GetLatestCommits(std::map<DeviceID, IKvDBCommit *> &latestCommits) const override;
+    int GetLatestCommits(std::map<DeviceID, IKvDBCommit*>& latestCommits) const override;
 
-    Version GetMaxCommitVersion(int &errCode) const override;
+    Version GetMaxCommitVersion(int& errCode) const override;
 
-    int GetCommitTree(const std::map<DeviceID, CommitID> &latestCommits,
-        std::list<IKvDBCommit *> &commits) const override;
+    int GetCommitTree(
+        const std::map<DeviceID, CommitID>& latestCommits, std::list<IKvDBCommit*>& commits) const override;
 
-    int RunRekeyLogic(CipherType type, const CipherPassword &passwd);
+    int RunRekeyLogic(CipherType type, const CipherPassword& passwd);
 
-    int RunExportLogic(CipherType type, const CipherPassword &passwd, const std::string &dbDir);
+    int RunExportLogic(CipherType type, const CipherPassword& passwd, const std::string& dbDir);
 
-    int BackupCurrentDatabase(const Property &property, const std::string &dir) override;
+    int BackupCurrentDatabase(const Property& property, const std::string& dir) override;
 
-    int ImportDatabase(const Property &property, const std::string &dir, const CipherPassword &passwd) override;
+    int ImportDatabase(const Property& property, const std::string& dir, const CipherPassword& passwd) override;
 
     int StartVacuum() override;
 
@@ -76,50 +76,50 @@ public:
 
     int FinishVacuum() override;
 
-    int GetAllCommitsInTree(std::list<MultiVerCommitNode> &commits) const override;
+    int GetAllCommitsInTree(std::list<MultiVerCommitNode>& commits) const override;
 
 private:
-    static void TransferCommitIDToKey(const CommitID &commitID, Key &key);
+    static void TransferCommitIDToKey(const CommitID& commitID, Key& key);
 
-    static int TransferCommitToValue(const IKvDBCommit &commit, Value &value);
-    static int TransferValueToCommit(const Value &value, IKvDBCommit &commit);
+    static int TransferCommitToValue(const IKvDBCommit& commit, Value& value);
+    static int TransferValueToCommit(const Value& value, IKvDBCommit& commit);
 
-    static void TransferStringToKey(const std::string &str, Key &key);
+    static void TransferStringToKey(const std::string& str, Key& key);
 
-    static void TransferCommitIDToValue(const CommitID &commitID, Value &value);
-    static void TransferValueToCommitID(const Value &value, CommitID &commitID);
+    static void TransferCommitIDToValue(const CommitID& commitID, Value& value);
+    static void TransferValueToCommitID(const Value& value, CommitID& commitID);
 
-    static bool CompareCommit(const IKvDBCommit *first, const IKvDBCommit *second);
+    static bool CompareCommit(const IKvDBCommit* first, const IKvDBCommit* second);
 
-    static void GetLocalVersionThredForLatestCommits(const std::map<CommitID, IKvDBCommit *> &allCommits,
-        const std::map<DeviceID, CommitID> &latestCommits, std::map<DeviceID, Version> &latestCommitVersions);
+    static void GetLocalVersionThredForLatestCommits(const std::map<CommitID, IKvDBCommit*>& allCommits,
+        const std::map<DeviceID, CommitID>& latestCommits, std::map<DeviceID, Version>& latestCommitVersions);
 
-    static void AddParentsToStack(const IKvDBCommit *commit,
-        const std::map<CommitID, IKvDBCommit *> &allCommits, std::stack<CommitID> &commitStack);
+    static void AddParentsToStack(const IKvDBCommit* commit, const std::map<CommitID, IKvDBCommit*>& allCommits,
+        std::stack<CommitID>& commitStack);
 
-    static void RefreshCommitTree(std::list<IKvDBCommit *> &commits);
+    static void RefreshCommitTree(std::list<IKvDBCommit*>& commits);
 
-    int GetAllCommits(std::map<CommitID, IKvDBCommit *> &commits, CommitID &headerId) const;
+    int GetAllCommits(std::map<CommitID, IKvDBCommit*>& commits, CommitID& headerId) const;
 
-    int SetHeaderInner(const CommitID &commitId);
+    int SetHeaderInner(const CommitID& commitId);
 
-    int CheckAddedCommit(const IKvDBCommit &commitEntry) const;
+    int CheckAddedCommit(const IKvDBCommit& commitEntry) const;
 
     // Release the latest commits for exception.
-    void ReleaseLatestCommits(std::map<DeviceID, IKvDBCommit *> &latestCommits) const;
+    void ReleaseLatestCommits(std::map<DeviceID, IKvDBCommit*>& latestCommits) const;
 
     // Release the untraveled commits
-    void ReleaseUnusedCommits(std::map<CommitID, IKvDBCommit *> &commits) const;
+    void ReleaseUnusedCommits(std::map<CommitID, IKvDBCommit*>& commits) const;
 
-    void ReleaseCommitList(std::list<IKvDBCommit *> &commits) const;
+    void ReleaseCommitList(std::list<IKvDBCommit*>& commits) const;
 
-    static int GetVersion(const IKvDBCommitStorage::Property &property, int &version, bool &isDbExisted);
+    static int GetVersion(const IKvDBCommitStorage::Property& property, int& version, bool& isDbExisted);
 
 private:
     static const std::string HEADER_KEY;
     std::string branchTag_;
-    IKvDB *commitStorageDatabase_;
-    IKvDBConnection *commitStorageDBConnection_;
+    IKvDB* commitStorageDatabase_;
+    IKvDBConnection* commitStorageDBConnection_;
 };
 } // namespace DistributedDB
 

@@ -25,8 +25,7 @@ using namespace std;
 
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioCapturerDeviceChangeCallback::NapiAudioCapturerDeviceChangeCallback(napi_env env)
-    : env_(env)
+NapiAudioCapturerDeviceChangeCallback::NapiAudioCapturerDeviceChangeCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("Instance create");
 }
@@ -43,8 +42,7 @@ void NapiAudioCapturerDeviceChangeCallback::SaveCallbackReference(napi_value arg
     const int32_t refCount = 1;
 
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "Creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr, "Creating reference for callback fail");
 
     callback_ = callback;
 }
@@ -57,18 +55,18 @@ bool NapiAudioCapturerDeviceChangeCallback::ContainSameJsCallback(napi_value arg
     napi_get_reference_value(env_, callback_, &copyValue);
     CHECK_AND_RETURN_RET_LOG(args != nullptr, false, "args is nullptr");
 
-    CHECK_AND_RETURN_RET_LOG(napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok, false,
-        "Get napi_strict_equals failed");
+    CHECK_AND_RETURN_RET_LOG(
+        napi_strict_equals(env_, copyValue, args, &isEquals) == napi_ok, false, "Get napi_strict_equals failed");
 
     return isEquals;
 }
 
-void NapiAudioCapturerDeviceChangeCallback::OnStateChange(const DeviceInfo &deviceInfo)
+void NapiAudioCapturerDeviceChangeCallback::OnStateChange(const DeviceInfo& deviceInfo)
 {
     OnJsCallbackCapturerDeviceInfo(callback_, deviceInfo);
 }
 
-void NapiAudioCapturerDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *work, int status)
+void NapiAudioCapturerDeviceChangeCallback::WorkCallbackCompleted(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<AudioCapturerDeviceChangeJsCallback> context(
@@ -76,11 +74,11 @@ void NapiAudioCapturerDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *wor
         [work](AudioCapturerDeviceChangeJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
 
-    AudioCapturerDeviceChangeJsCallback *event = reinterpret_cast<AudioCapturerDeviceChangeJsCallback*>(work->data);
-    CHECK_AND_RETURN_LOG((event != nullptr) && (event->callback_) != nullptr,
-        "OnJsCallbackCapturerDeviceInfo: no memory");
+    AudioCapturerDeviceChangeJsCallback* event = reinterpret_cast<AudioCapturerDeviceChangeJsCallback*>(work->data);
+    CHECK_AND_RETURN_LOG(
+        (event != nullptr) && (event->callback_) != nullptr, "OnJsCallbackCapturerDeviceInfo: no memory");
 
     napi_env env = event->env_;
     napi_ref callback = event->callback_;
@@ -95,8 +93,7 @@ void NapiAudioCapturerDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *wor
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
         NapiParamUtils::SetValueDeviceInfo(env, event->deviceInfo_, args[0]);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr,
-            " Fail to convert to jsobj");
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[PARAM0] != nullptr, " Fail to convert to jsobj");
         const size_t argCount = ARGS_ONE;
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
@@ -105,25 +102,26 @@ void NapiAudioCapturerDeviceChangeCallback::WorkCallbackCompleted(uv_work_t *wor
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioCapturerDeviceChangeCallback::OnJsCallbackCapturerDeviceInfo(napi_ref method,
-    const DeviceInfo &deviceInfo)
+void NapiAudioCapturerDeviceChangeCallback::OnJsCallbackCapturerDeviceInfo(
+    napi_ref method, const DeviceInfo& deviceInfo)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "Loop is nullptr");
     CHECK_AND_RETURN_LOG(method != nullptr, "method is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackCapturerDeviceInfo: no memory");
 
-    work->data = new AudioCapturerDeviceChangeJsCallback {method, env_, deviceInfo};
+    work->data = new AudioCapturerDeviceChangeJsCallback { method, env_, deviceInfo };
     if (work->data == nullptr) {
         AUDIO_ERR_LOG("work data malloc failed: No memory");
         delete work;
         return;
     }
 
-    int ret = uv_queue_work(loop, work, [] (uv_work_t *work) {}, WorkCallbackCompleted);
+    int ret = uv_queue_work(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackCompleted);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         if (work != nullptr) {
@@ -134,5 +132,5 @@ void NapiAudioCapturerDeviceChangeCallback::OnJsCallbackCapturerDeviceInfo(napi_
         }
     }
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

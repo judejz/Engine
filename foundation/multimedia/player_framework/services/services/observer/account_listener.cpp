@@ -19,20 +19,19 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "AccountListener"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "AccountListener" };
 }
-
 
 namespace OHOS {
 namespace Media {
 
-AccountListener::AccountListener(const AccountSA::OsAccountSubscribeInfo &subscribeInfo)
+AccountListener::AccountListener(const AccountSA::OsAccountSubscribeInfo& subscribeInfo)
     : AccountSA::OsAccountSubscriber(subscribeInfo)
 {}
 
 AccountListener::~AccountListener() {}
 
-void AccountListener::OnAccountsSwitch(const int &newId, const int &oldId)
+void AccountListener::OnAccountsSwitch(const int& newId, const int& oldId)
 {
     MEDIA_LOGI("accounts switch");
     AccountObserver::GetInstance().OnAccountsSwitch();

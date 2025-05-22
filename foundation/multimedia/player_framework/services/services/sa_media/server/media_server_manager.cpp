@@ -44,19 +44,19 @@
 #include "player_xcollie.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServerManager"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServerManager" };
 }
 
 namespace OHOS {
 namespace Media {
 constexpr uint32_t SERVER_MAX_NUMBER = 16;
-MediaServerManager &MediaServerManager::GetInstance()
+MediaServerManager& MediaServerManager::GetInstance()
 {
     static MediaServerManager instance;
     return instance;
 }
 
-int32_t WriteInfo(int32_t fd, std::string &dumpString, std::vector<Dumper> dumpers, bool needDetail)
+int32_t WriteInfo(int32_t fd, std::string& dumpString, std::vector<Dumper> dumpers, bool needDetail)
 {
     int32_t i = 0;
     for (auto iter : dumpers) {
@@ -85,7 +85,7 @@ int32_t WriteInfo(int32_t fd, std::string &dumpString, std::vector<Dumper> dumpe
     return OHOS::NO_ERROR;
 }
 
-int32_t MediaServerManager::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t MediaServerManager::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     std::string dumpString;
     std::unordered_set<std::u16string> argSets;
@@ -94,46 +94,34 @@ int32_t MediaServerManager::Dump(int32_t fd, const std::vector<std::u16string> &
     }
 
     dumpString += "------------------PlayerServer------------------\n";
-    auto ret = WriteInfo(fd, dumpString, dumperTbl_[StubType::PLAYER],
-        argSets.find(u"player") != argSets.end());
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write PlayerServer information");
+    auto ret = WriteInfo(fd, dumpString, dumperTbl_[StubType::PLAYER], argSets.find(u"player") != argSets.end());
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write PlayerServer information");
 
     dumpString += "------------------RecorderServer------------------\n";
-    ret =  WriteInfo(fd, dumpString, dumperTbl_[StubType::RECORDER],
-        argSets.find(u"recorder") != argSets.end());
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write RecorderServer information");
+    ret = WriteInfo(fd, dumpString, dumperTbl_[StubType::RECORDER], argSets.find(u"recorder") != argSets.end());
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write RecorderServer information");
 
     dumpString += "------------------CodecServer------------------\n";
-    ret = WriteInfo(fd, dumpString, dumperTbl_[StubType::AVCODEC],
-        argSets.find(u"codec") != argSets.end());
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write CodecServer information");
+    ret = WriteInfo(fd, dumpString, dumperTbl_[StubType::AVCODEC], argSets.find(u"codec") != argSets.end());
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write CodecServer information");
 
     dumpString += "------------------AVMetaServer------------------\n";
     ret = WriteInfo(fd, dumpString, dumperTbl_[StubType::AVMETADATAHELPER], false);
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write AVMetaServer information");
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write AVMetaServer information");
 
     dumpString += "------------------ScreenCaptureServer------------------\n";
-    ret = WriteInfo(fd, dumpString, dumperTbl_[StubType::SCREEN_CAPTURE],
-        argSets.find(u"screencapture") != argSets.end());
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write ScreenCapture information");
+    ret = WriteInfo(
+        fd, dumpString, dumperTbl_[StubType::SCREEN_CAPTURE], argSets.find(u"screencapture") != argSets.end());
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write ScreenCapture information");
 
     ret = ServiceDumpManager::GetInstance().Dump(fd, argSets);
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write dfx dump information");
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write dfx dump information");
 
     ret = PlayerXCollie::GetInstance().Dump(fd);
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write xcollie dump information");
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write xcollie dump information");
 
-    ret = MonitorServiceStub::GetInstance()->DumpInfo(fd,
-        argSets.find(u"monitor") != argSets.end());
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to write monitor dump information");
+    ret = MonitorServiceStub::GetInstance()->DumpInfo(fd, argSets.find(u"monitor") != argSets.end());
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to write monitor dump information");
     return OHOS::NO_ERROR;
 }
 
@@ -217,15 +205,12 @@ sptr<IRemoteObject> MediaServerManager::CreatePlayerStubObject()
     playerStubMap_[object] = pid;
 
     Dumper dumper;
-    dumper.entry_ = [player = playerStub](int32_t fd) -> int32_t {
-        return player->DumpInfo(fd);
-    };
+    dumper.entry_ = [player = playerStub](int32_t fd) -> int32_t { return player->DumpInfo(fd); };
     dumper.pid_ = pid;
     dumper.uid_ = IPCSkeleton::GetCallingUid();
     dumper.remoteObject_ = object;
     dumperTbl_[StubType::PLAYER].emplace_back(dumper);
-    MEDIA_LOGD("The number of player services(%{public}zu) pid(%{public}d).",
-        playerStubMap_.size(), pid);
+    MEDIA_LOGD("The number of player services(%{public}zu) pid(%{public}d).", playerStubMap_.size(), pid);
     MediaTrace::CounterTrace("The number of player", playerStubMap_.size());
     (void)Dump(-1, std::vector<std::u16string>());
     return object;
@@ -245,28 +230,25 @@ sptr<IRemoteObject> MediaServerManager::CreateRecorderStubObject()
     recorderStubMap_[object] = pid;
 
     Dumper dumper;
-    dumper.entry_ = [recorder = recorderStub](int32_t fd) -> int32_t {
-        return recorder->DumpInfo(fd);
-    };
+    dumper.entry_ = [recorder = recorderStub](int32_t fd) -> int32_t { return recorder->DumpInfo(fd); };
     dumper.pid_ = pid;
     dumper.uid_ = IPCSkeleton::GetCallingUid();
     dumper.remoteObject_ = object;
     dumperTbl_[StubType::RECORDER].emplace_back(dumper);
-    MEDIA_LOGD("The number of recorder services(%{public}zu) pid(%{public}d).",
-        recorderStubMap_.size(), pid);
+    MEDIA_LOGD("The number of recorder services(%{public}zu) pid(%{public}d).", recorderStubMap_.size(), pid);
     (void)Dump(-1, std::vector<std::u16string>());
     return object;
 }
 
 sptr<IRemoteObject> MediaServerManager::CreateRecorderProfilesStubObject()
 {
-    CHECK_AND_RETURN_RET_LOG(recorderProfilesStubMap_.size() < SERVER_MAX_NUMBER,
-        nullptr, "The number of recorder_profiles services(%{public}zu) has reached the upper limit."
-        "Please release the applied resources.", recorderProfilesStubMap_.size());
+    CHECK_AND_RETURN_RET_LOG(recorderProfilesStubMap_.size() < SERVER_MAX_NUMBER, nullptr,
+        "The number of recorder_profiles services(%{public}zu) has reached the upper limit."
+        "Please release the applied resources.",
+        recorderProfilesStubMap_.size());
 
     sptr<RecorderProfilesServiceStub> recorderProfilesStub = RecorderProfilesServiceStub::Create();
-    CHECK_AND_RETURN_RET_LOG(recorderProfilesStub != nullptr, nullptr,
-        "failed to create recorderProfilesStub");
+    CHECK_AND_RETURN_RET_LOG(recorderProfilesStub != nullptr, nullptr, "failed to create recorderProfilesStub");
 
     sptr<IRemoteObject> object = recorderProfilesStub->AsObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to create recorderProfilesStub");
@@ -283,23 +265,20 @@ sptr<IRemoteObject> MediaServerManager::CreateTransCoderStubObject()
 {
     sptr<TransCoderServiceStub> transCoderStub = TransCoderServiceStub::Create();
     CHECK_AND_RETURN_RET_LOG(transCoderStub != nullptr, nullptr, "failed to create TransCoderServiceStub");
- 
+
     sptr<IRemoteObject> object = transCoderStub->AsObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to create TransCoderServiceStub");
- 
+
     pid_t pid = IPCSkeleton::GetCallingPid();
     transCoderStubMap_[object] = pid;
- 
+
     Dumper dumper;
-    dumper.entry_ = [transCoder = transCoderStub](int32_t fd) -> int32_t {
-        return transCoder->DumpInfo(fd);
-    };
+    dumper.entry_ = [transCoder = transCoderStub](int32_t fd) -> int32_t { return transCoder->DumpInfo(fd); };
     dumper.pid_ = pid;
     dumper.uid_ = IPCSkeleton::GetCallingUid();
     dumper.remoteObject_ = object;
     dumperTbl_[StubType::TRANSCODER].emplace_back(dumper);
-    MEDIA_LOGD("The number of transCoder services(%{public}zu) pid(%{public}d).",
-        transCoderStubMap_.size(), pid);
+    MEDIA_LOGD("The number of transCoder services(%{public}zu) pid(%{public}d).", transCoderStubMap_.size(), pid);
     (void)Dump(-1, std::vector<std::u16string>());
     return object;
 }
@@ -309,12 +288,10 @@ sptr<IRemoteObject> MediaServerManager::CreateTransCoderStubObject()
 sptr<IRemoteObject> MediaServerManager::CreateAVMetadataHelperStubObject()
 {
     sptr<AVMetadataHelperServiceStub> avMetadataHelperStub = AVMetadataHelperServiceStub::Create();
-    CHECK_AND_RETURN_RET_LOG(avMetadataHelperStub != nullptr, nullptr,
-        "failed to create AVMetadataHelperServiceStub");
+    CHECK_AND_RETURN_RET_LOG(avMetadataHelperStub != nullptr, nullptr, "failed to create AVMetadataHelperServiceStub");
 
     sptr<IRemoteObject> object = avMetadataHelperStub->AsObject();
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr,
-        "failed to create AVMetadataHelperServiceStub");
+    CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to create AVMetadataHelperServiceStub");
 
     pid_t pid = IPCSkeleton::GetCallingPid();
     avMetadataHelperStubMap_[object] = pid;
@@ -325,8 +302,8 @@ sptr<IRemoteObject> MediaServerManager::CreateAVMetadataHelperStubObject()
     dumper.remoteObject_ = object;
     dumperTbl_[StubType::AVMETADATAHELPER].emplace_back(dumper);
 
-    MEDIA_LOGD("The number of avmetadatahelper services(%{public}zu) pid(%{public}d).",
-        avMetadataHelperStubMap_.size(), pid);
+    MEDIA_LOGD(
+        "The number of avmetadatahelper services(%{public}zu) pid(%{public}d).", avMetadataHelperStubMap_.size(), pid);
     (void)Dump(-1, std::vector<std::u16string>());
     return object;
 }
@@ -335,13 +312,13 @@ sptr<IRemoteObject> MediaServerManager::CreateAVMetadataHelperStubObject()
 #ifdef SUPPORT_SCREEN_CAPTURE
 sptr<IRemoteObject> MediaServerManager::CreateScreenCaptureStubObject()
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureStubMap_.size() < SERVER_MAX_NUMBER,
-        nullptr, "The number of screen capture services(%{public}zu) has reached the upper limit."
-            "Please release the applied resources.", screenCaptureStubMap_.size());
+    CHECK_AND_RETURN_RET_LOG(screenCaptureStubMap_.size() < SERVER_MAX_NUMBER, nullptr,
+        "The number of screen capture services(%{public}zu) has reached the upper limit."
+        "Please release the applied resources.",
+        screenCaptureStubMap_.size());
 
     sptr<ScreenCaptureServiceStub> screenCaptureStub = ScreenCaptureServiceStub::Create();
-    CHECK_AND_RETURN_RET_LOG(screenCaptureStub != nullptr, nullptr,
-        "failed to create ScreenCaptureServiceStub");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureStub != nullptr, nullptr, "failed to create ScreenCaptureServiceStub");
 
     sptr<IRemoteObject> object = screenCaptureStub->AsObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to create ScreenCaptureServiceStub");
@@ -361,13 +338,14 @@ sptr<IRemoteObject> MediaServerManager::CreateScreenCaptureStubObject()
 
 sptr<IRemoteObject> MediaServerManager::CreateScreenCaptureMonitorStubObject()
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitorStubMap_.size() < SERVER_MAX_NUMBER,
-        nullptr, "The number of screen capture monitor services(%{public}zu) has reached the upper limit."
-            "Please release the applied resources.", screenCaptureMonitorStubMap_.size());
+    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitorStubMap_.size() < SERVER_MAX_NUMBER, nullptr,
+        "The number of screen capture monitor services(%{public}zu) has reached the upper limit."
+        "Please release the applied resources.",
+        screenCaptureMonitorStubMap_.size());
 
     sptr<ScreenCaptureMonitorServiceStub> screenCaptureMonitorStub = ScreenCaptureMonitorServiceStub::Create();
-    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitorStub != nullptr, nullptr,
-        "failed to create ScreenCaptureMonitorServiceStub");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureMonitorStub != nullptr, nullptr, "failed to create ScreenCaptureMonitorServiceStub");
 
     sptr<IRemoteObject> object = screenCaptureMonitorStub->AsObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to create ScreenCaptureMonitorServiceStub");
@@ -388,13 +366,14 @@ sptr<IRemoteObject> MediaServerManager::CreateScreenCaptureMonitorStubObject()
 sptr<IRemoteObject> MediaServerManager::CreateScreenCaptureControllerStubObject()
 {
     MEDIA_LOGI("MediaServerManager::CreateScreenCaptureControllerStubObject() start");
-    CHECK_AND_RETURN_RET_LOG(screenCaptureControllerStubMap_.size() < SERVER_MAX_NUMBER,
-        nullptr, "The number of screen capture controller services(%{public}zu) has reached the upper limit."
-            "Please release the applied resources.", screenCaptureControllerStubMap_.size());
+    CHECK_AND_RETURN_RET_LOG(screenCaptureControllerStubMap_.size() < SERVER_MAX_NUMBER, nullptr,
+        "The number of screen capture controller services(%{public}zu) has reached the upper limit."
+        "Please release the applied resources.",
+        screenCaptureControllerStubMap_.size());
 
     sptr<ScreenCaptureControllerStub> screenCaptureControllerStub = ScreenCaptureControllerStub::Create();
-    CHECK_AND_RETURN_RET_LOG(screenCaptureControllerStub != nullptr, nullptr,
-        "failed to create ScreenCaptureControllerStub");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureControllerStub != nullptr, nullptr, "failed to create ScreenCaptureControllerStub");
 
     sptr<IRemoteObject> object = screenCaptureControllerStub->AsObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to create screenCaptureControllerStub");
@@ -421,8 +400,8 @@ void MediaServerManager::DestroyAVCodecStub(StubType type, sptr<IRemoteObject> o
         case AVCODEC: {
             for (auto it = avCodecStubMap_.begin(); it != avCodecStubMap_.end(); it++) {
                 if (it->first == object) {
-                    MEDIA_LOGD("destroy avcodec stub services(%{public}zu) pid(%{public}d).",
-                        avCodecStubMap_.size(), pid);
+                    MEDIA_LOGD(
+                        "destroy avcodec stub services(%{public}zu) pid(%{public}d).", avCodecStubMap_.size(), pid);
                     (void)avCodecStubMap_.erase(it);
                     return;
                 }
@@ -453,8 +432,8 @@ void MediaServerManager::DestroyAVPlayerStub(StubType type, sptr<IRemoteObject> 
         case PLAYER: {
             for (auto it = playerStubMap_.begin(); it != playerStubMap_.end(); it++) {
                 if (it->first == object) {
-                    MEDIA_LOGD("destroy player stub services(%{public}zu) pid(%{public}d).",
-                        playerStubMap_.size(), pid);
+                    MEDIA_LOGD(
+                        "destroy player stub services(%{public}zu) pid(%{public}d).", playerStubMap_.size(), pid);
                     (void)playerStubMap_.erase(it);
                     MediaTrace::CounterTrace("The number of player", playerStubMap_.size());
                     return;
@@ -506,8 +485,8 @@ void MediaServerManager::DestroyAVRecorderStub(StubType type, sptr<IRemoteObject
         case RECORDER: {
             for (auto it = recorderStubMap_.begin(); it != recorderStubMap_.end(); it++) {
                 if (it->first == object) {
-                    MEDIA_LOGD("destroy recorder stub services(%{public}zu) pid(%{public}d).",
-                        recorderStubMap_.size(), pid);
+                    MEDIA_LOGD(
+                        "destroy recorder stub services(%{public}zu) pid(%{public}d).", recorderStubMap_.size(), pid);
                     (void)recorderStubMap_.erase(it);
                     return;
                 }
@@ -560,8 +539,7 @@ void MediaServerManager::DestroyAVScreenCaptureStub(StubType type, sptr<IRemoteO
             break;
         }
         case SCREEN_CAPTURE_CONTROLLER: {
-            for (auto it = screenCaptureControllerStubMap_.begin();
-                it != screenCaptureControllerStubMap_.end(); it++) {
+            for (auto it = screenCaptureControllerStubMap_.begin(); it != screenCaptureControllerStubMap_.end(); it++) {
                 if (it->first == object) {
                     MEDIA_LOGD("destroy screen capture controller stub services(%{public}zu) pid(%{public}d).",
                         screenCaptureControllerStubMap_.size(), pid);
@@ -736,7 +714,7 @@ void MediaServerManager::DestroyDumper(StubType type, sptr<IRemoteObject> object
 
 void MediaServerManager::DestroyDumperForPid(pid_t pid)
 {
-    for (auto &dumpers : dumperTbl_) {
+    for (auto& dumpers : dumperTbl_) {
         for (auto it = dumpers.second.begin(); it != dumpers.second.end();) {
             if (it->pid_ == pid) {
                 it = dumpers.second.erase(it);

@@ -42,7 +42,7 @@ public:
     // TearDown: Called after each test cases
     void TearDown(void);
     // Init Capturer Options
-    static void InitializeFastCapturerOptions(AudioCapturerOptions &capturerOptions);
+    static void InitializeFastCapturerOptions(AudioCapturerOptions& capturerOptions);
 };
 
 void AudioFastCapturerUnitTest::SetUpTestCase(void)
@@ -59,7 +59,7 @@ void AudioFastCapturerUnitTest::TearDownTestCase(void) {}
 void AudioFastCapturerUnitTest::SetUp(void) {}
 void AudioFastCapturerUnitTest::TearDown(void) {}
 
-void AudioFastCapturerUnitTest::InitializeFastCapturerOptions(AudioCapturerOptions &capturerOptions)
+void AudioFastCapturerUnitTest::InitializeFastCapturerOptions(AudioCapturerOptions& capturerOptions)
 {
     capturerOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_48000;
     capturerOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -98,24 +98,24 @@ HWTEST_F(AudioFastCapturerUnitTest, Audio_Fast_Capturer_GetOverflowCount_001, Te
     std::condition_variable cv;
     int32_t count = 0;
     cb->Install([&count, &audioCapturer, &mutex, &cv](size_t length) {
-                std::lock_guard lock(mutex);
-                cv.notify_one();
-                // only execute twice
-                if (count > 1) {
-                    return;
-                }
-                // sleep time trigger underflow
-                if (count == 1) {
-                    std::this_thread::sleep_for(20ms);
-                }
-                count++;
-                BufferDesc bufDesc {};
-                bufDesc.buffer = nullptr;
-                auto ret = audioCapturer->GetBufferDesc(bufDesc);
-                EXPECT_EQ(SUCCESS, ret);
-                EXPECT_NE(nullptr, bufDesc.buffer);
-                audioCapturer->Enqueue(bufDesc);
-                });
+        std::lock_guard lock(mutex);
+        cv.notify_one();
+        // only execute twice
+        if (count > 1) {
+            return;
+        }
+        // sleep time trigger underflow
+        if (count == 1) {
+            std::this_thread::sleep_for(20ms);
+        }
+        count++;
+        BufferDesc bufDesc {};
+        bufDesc.buffer = nullptr;
+        auto ret = audioCapturer->GetBufferDesc(bufDesc);
+        EXPECT_EQ(SUCCESS, ret);
+        EXPECT_NE(nullptr, bufDesc.buffer);
+        audioCapturer->Enqueue(bufDesc);
+    });
 
     bool isStarted = audioCapturer->Start();
     EXPECT_EQ(true, isStarted);

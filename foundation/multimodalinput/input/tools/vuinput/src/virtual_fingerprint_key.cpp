@@ -23,13 +23,9 @@ namespace MMI {
 #define EVENT_FINGERPRINT_CLICK 123
 VirtualFingerprintKey::VirtualFingerprintKey() : VirtualDevice("FingerprintKey", BUS_USB, 0x12d1, 0x10a5)
 {
-    eventTypes_ = {EV_KEY, EV_MSC};
+    eventTypes_ = { EV_KEY, EV_MSC };
     miscellaneous_ = { MSC_SCAN };
-    keys_ = {
-        EVENT_FINGERPRINT_DOWN,
-        EVENT_FINGERPRINT_UP,
-        EVENT_FINGERPRINT_CLICK
-    };
+    keys_ = { EVENT_FINGERPRINT_DOWN, EVENT_FINGERPRINT_UP, EVENT_FINGERPRINT_CLICK };
 }
 } // namespace MMI
 } // namespace OHOS

@@ -25,39 +25,40 @@ namespace HttpPlugin {
 class DashAdptSetManager {
 public:
     DashAdptSetManager() = default;
-    explicit DashAdptSetManager(DashAdptSetInfo *adptSet);
+    explicit DashAdptSetManager(DashAdptSetInfo* adptSet);
     ~DashAdptSetManager();
 
     void Reset();
-    void SetAdptSetInfo(DashAdptSetInfo *adptSet);
-    void GetBaseUrlList(std::list<std::string> &baseUrlList);
-    void GetBandwidths(DashVector<uint32_t> &bandwidths);
-    DashUrlType *GetInitSegment(int32_t &flag);
-    DashAdptSetInfo *GetAdptSetInfo();
-    DashAdptSetInfo *GetPreviousAdptSetInfo();
-    DashRepresentationInfo *GetRepresentationByBandwidth(uint32_t bandwidth);
-    DashRepresentationInfo *GetHighRepresentation();
-    DashRepresentationInfo *GetLowRepresentation();
+    void SetAdptSetInfo(DashAdptSetInfo* adptSet);
+    void GetBaseUrlList(std::list<std::string>& baseUrlList);
+    void GetBandwidths(DashVector<uint32_t>& bandwidths);
+    DashUrlType* GetInitSegment(int32_t& flag);
+    DashAdptSetInfo* GetAdptSetInfo();
+    DashAdptSetInfo* GetPreviousAdptSetInfo();
+    DashRepresentationInfo* GetRepresentationByBandwidth(uint32_t bandwidth);
+    DashRepresentationInfo* GetHighRepresentation();
+    DashRepresentationInfo* GetLowRepresentation();
     std::string GetMime() const;
     bool IsOnDemand();
     bool IsHdr();
+
 private:
     void Init();
     void Clear();
     void ParseInitSegment();
     void ParseInitSegmentBySegTmplt();
-    DashAdptSetManager(const DashAdptSetManager &adptSetManager);
-    DashAdptSetManager &operator=(const DashAdptSetManager &adptSetManager);
+    DashAdptSetManager(const DashAdptSetManager& adptSetManager);
+    DashAdptSetManager& operator=(const DashAdptSetManager& adptSetManager);
 
 private:
-    int32_t segTmpltFlag_{0}; // indicate the initialization segment is get from SegmentTemplate@Initialization
-    DashList<DashRepresentationInfo *> representationList_;
-    DashUrlType *initSegment_{nullptr};
-    DashAdptSetInfo *previousAdptSetInfo_{nullptr};
-    DashAdptSetInfo *adptSetInfo_{nullptr};
+    int32_t segTmpltFlag_ { 0 }; // indicate the initialization segment is get from SegmentTemplate@Initialization
+    DashList<DashRepresentationInfo*> representationList_;
+    DashUrlType* initSegment_ { nullptr };
+    DashAdptSetInfo* previousAdptSetInfo_ { nullptr };
+    DashAdptSetInfo* adptSetInfo_ { nullptr };
 };
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 #endif // DASH_ADAPTATION_SET_MANAGER_H

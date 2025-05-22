@@ -27,15 +27,15 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT CustomUtdStore {
 public:
-    static CustomUtdStore &GetInstance();
-    std::vector<TypeDescriptorCfg> GetTypeCfgs(const std::string &cfgFilePath);
-    int32_t SaveTypeCfgs(const std::vector<TypeDescriptorCfg> &customUtdTypes, const std::string &cfgFilePath);
+    static CustomUtdStore& GetInstance();
+    std::vector<TypeDescriptorCfg> GetTypeCfgs(const std::string& cfgFilePath);
+    int32_t SaveTypeCfgs(const std::vector<TypeDescriptorCfg>& customUtdTypes, const std::string& cfgFilePath);
 
 private:
     CustomUtdStore();
     ~CustomUtdStore();
-    int32_t SavaCfgFile(const std::string &jsonData, const std::string &cfgFilePath);
-    bool CreateDirectory(const std::string &path) const;
+    int32_t SavaCfgFile(const std::string& jsonData, const std::string& cfgFilePath);
+    bool CreateDirectory(const std::string& path) const;
 
     CustomUtdJsonParser utdJsonParser_;
 };

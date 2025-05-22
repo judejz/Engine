@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace NativePreferences {
-PreferencesValue::PreferencesValue(const PreferencesValue &preferencesValue)
+PreferencesValue::PreferencesValue(const PreferencesValue& preferencesValue)
 {
     if (this == &preferencesValue) {
         return;
@@ -25,7 +25,7 @@ PreferencesValue::PreferencesValue(const PreferencesValue &preferencesValue)
     value_ = preferencesValue.value_;
 }
 
-PreferencesValue::PreferencesValue(PreferencesValue &&preferencesValue) noexcept
+PreferencesValue::PreferencesValue(PreferencesValue&& preferencesValue) noexcept
 {
     if (this == &preferencesValue) {
         return;
@@ -58,7 +58,7 @@ PreferencesValue::PreferencesValue(bool value)
     value_ = value;
 }
 
-PreferencesValue::PreferencesValue(const char *value)
+PreferencesValue::PreferencesValue(const char* value)
 {
     value_ = std::string(value);
 }
@@ -98,7 +98,7 @@ PreferencesValue::PreferencesValue(BigInt value)
     value_ = value;
 }
 
-PreferencesValue &PreferencesValue::operator=(PreferencesValue &&preferencesValue) noexcept
+PreferencesValue& PreferencesValue::operator=(PreferencesValue&& preferencesValue) noexcept
 {
     if (this == &preferencesValue) {
         return *this;
@@ -107,7 +107,7 @@ PreferencesValue &PreferencesValue::operator=(PreferencesValue &&preferencesValu
     return *this;
 }
 
-PreferencesValue &PreferencesValue::operator=(const PreferencesValue &preferencesValue)
+PreferencesValue& PreferencesValue::operator=(const PreferencesValue& preferencesValue)
 {
     if (this == &preferencesValue) {
         return *this;
@@ -236,7 +236,7 @@ PreferencesValue::operator BigInt() const
     return std::get<BigInt>(value_);
 }
 
-bool PreferencesValue::operator==(const PreferencesValue &value)
+bool PreferencesValue::operator==(const PreferencesValue& value)
 {
     return (this->value_ == value.value_);
 }

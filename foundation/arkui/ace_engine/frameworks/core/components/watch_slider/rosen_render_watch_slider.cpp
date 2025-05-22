@@ -63,8 +63,7 @@ void RosenRenderWatchSlider::Paint(RenderContext& context, const Offset& offset)
 #else
     RSRect bottomClipRect(topX, topY, topX + NormalizeToPx(THICKNESS),
         topY + GetLayoutSize().Height() - 2.0 * NormalizeToPx(DEFAULT_PADDING));
-    RSRoundRect bottomClipLayer(
-        bottomClipRect, NormalizeToPx(THICKNESS) / 2.0, NormalizeToPx(THICKNESS) / 2.0);
+    RSRoundRect bottomClipLayer(bottomClipRect, NormalizeToPx(THICKNESS) / 2.0, NormalizeToPx(THICKNESS) / 2.0);
     canvas->ClipRoundRect(bottomClipLayer, RSClipOp::INTERSECT, true);
     RSPen pen;
     pen.SetColor(backgroundColor_.GetValue());
@@ -106,12 +105,12 @@ void RosenRenderWatchSlider::Paint(RenderContext& context, const Offset& offset)
         pen.SetColor(Color::BLACK.GetValue());
         // equally divided track into three pieces. each block takes 1/4
         canvas->AttachPen(pen);
-        canvas->DrawRect(RSRect(
-            topX, topY + trackLength * 0.25, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.25 + 2.0));
-        canvas->DrawRect(RSRect(
-            topX, topY + trackLength * 0.5, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.5 + 2.0));
-        canvas->DrawRect(RSRect(
-            topX, topY + trackLength * 0.75, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.75 + 2.0));
+        canvas->DrawRect(
+            RSRect(topX, topY + trackLength * 0.25, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.25 + 2.0));
+        canvas->DrawRect(
+            RSRect(topX, topY + trackLength * 0.5, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.5 + 2.0));
+        canvas->DrawRect(
+            RSRect(topX, topY + trackLength * 0.75, topX + NormalizeToPx(THICKNESS), topY + trackLength * 0.75 + 2.0));
         canvas->DetachPen();
 #endif
     }

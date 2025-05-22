@@ -22,8 +22,8 @@ namespace OHOS {
 namespace Media {
 class ImageTrace {
 public:
-    explicit ImageTrace(const std::string &title);
-    explicit ImageTrace(const char *fmt, ...);
+    explicit ImageTrace(const std::string& title);
+    explicit ImageTrace(const char* fmt, ...);
     ~ImageTrace();
 
 private:

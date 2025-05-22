@@ -39,20 +39,20 @@ public:
     virtual ~PixelAstc();
 
     NATIVEEXPORT uint32_t SetAlpha(const float percent) override;
-    NATIVEEXPORT bool SetAlphaType(const AlphaType &alphaType) override;
+    NATIVEEXPORT bool SetAlphaType(const AlphaType& alphaType) override;
     NATIVEEXPORT void SetTransformered(bool isTransformered) override;
     NATIVEEXPORT void SetRowStride(uint32_t stride) override;
 
-    NATIVEEXPORT const uint8_t *GetPixel8(int32_t x, int32_t y) override;
-    NATIVEEXPORT const uint16_t *GetPixel16(int32_t x, int32_t y) override;
-    NATIVEEXPORT const uint32_t *GetPixel32(int32_t x, int32_t y) override;
-    NATIVEEXPORT bool GetARGB32Color(int32_t x, int32_t y, uint32_t &color) override;
+    NATIVEEXPORT const uint8_t* GetPixel8(int32_t x, int32_t y) override;
+    NATIVEEXPORT const uint16_t* GetPixel16(int32_t x, int32_t y) override;
+    NATIVEEXPORT const uint32_t* GetPixel32(int32_t x, int32_t y) override;
+    NATIVEEXPORT bool GetARGB32Color(int32_t x, int32_t y, uint32_t& color) override;
     NATIVEEXPORT uint8_t GetARGB32ColorA(uint32_t color) override;
     NATIVEEXPORT uint8_t GetARGB32ColorR(uint32_t color) override;
     NATIVEEXPORT uint8_t GetARGB32ColorG(uint32_t color) override;
     NATIVEEXPORT uint8_t GetARGB32ColorB(uint32_t color) override;
     NATIVEEXPORT int32_t GetRowStride() override;
-    NATIVEEXPORT void *GetWritablePixels() const override;
+    NATIVEEXPORT void* GetWritablePixels() const override;
     NATIVEEXPORT uint32_t GetUniqueId() const override
     {
         return astcId_;
@@ -63,24 +63,24 @@ public:
     NATIVEEXPORT void translate(float xAxis, float yAxis) override;
     NATIVEEXPORT void rotate(float degrees) override;
     NATIVEEXPORT void flip(bool xAxis, bool yAxis) override;
-    NATIVEEXPORT uint32_t crop(const Rect &rect) override;
+    NATIVEEXPORT uint32_t crop(const Rect& rect) override;
 
     // Config the pixel map parameter
-    NATIVEEXPORT bool IsSameImage(const PixelMap &other) override;
+    NATIVEEXPORT bool IsSameImage(const PixelMap& other) override;
     NATIVEEXPORT bool IsTransformered() override;
     // judgement whether create pixelmap use source as result
     NATIVEEXPORT bool IsSourceAsResponse() override;
 
-    NATIVEEXPORT uint32_t ReadPixels(const uint64_t &bufferSize, const uint32_t &offset, const uint32_t &stride,
-                                     const Rect &region, uint8_t *dst) override;
-    NATIVEEXPORT uint32_t ReadPixels(const uint64_t &bufferSize, uint8_t *dst) override;
-    NATIVEEXPORT uint32_t ReadPixel(const Position &pos, uint32_t &dst) override;
-    NATIVEEXPORT uint32_t ResetConfig(const Size &size, const PixelFormat &format) override;
-    NATIVEEXPORT uint32_t WritePixel(const Position &pos, const uint32_t &color) override;
-    NATIVEEXPORT uint32_t WritePixels(const uint8_t *source, const uint64_t &bufferSize, const uint32_t &offset,
-                         const uint32_t &stride, const Rect &region) override;
-    NATIVEEXPORT uint32_t WritePixels(const uint8_t *source, const uint64_t &bufferSize) override;
-    NATIVEEXPORT bool WritePixels(const uint32_t &color) override;
+    NATIVEEXPORT uint32_t ReadPixels(const uint64_t& bufferSize, const uint32_t& offset, const uint32_t& stride,
+        const Rect& region, uint8_t* dst) override;
+    NATIVEEXPORT uint32_t ReadPixels(const uint64_t& bufferSize, uint8_t* dst) override;
+    NATIVEEXPORT uint32_t ReadPixel(const Position& pos, uint32_t& dst) override;
+    NATIVEEXPORT uint32_t ResetConfig(const Size& size, const PixelFormat& format) override;
+    NATIVEEXPORT uint32_t WritePixel(const Position& pos, const uint32_t& color) override;
+    NATIVEEXPORT uint32_t WritePixels(const uint8_t* source, const uint64_t& bufferSize, const uint32_t& offset,
+        const uint32_t& stride, const Rect& region) override;
+    NATIVEEXPORT uint32_t WritePixels(const uint8_t* source, const uint64_t& bufferSize) override;
+    NATIVEEXPORT bool WritePixels(const uint32_t& color) override;
 
 private:
     uint32_t astcId_ = 0;

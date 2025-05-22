@@ -73,7 +73,7 @@ class DRAWING_API Path {
 public:
     Path() noexcept;
     Path(const Path& p) noexcept;
-    Path &operator=(const Path& p) noexcept;
+    Path& operator=(const Path& p) noexcept;
     virtual ~Path();
 
     virtual DrawingType GetDrawingType() const

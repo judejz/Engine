@@ -52,7 +52,7 @@ typedef enum OH_AVCodecBufferFlags {
 } OH_AVCodecBufferFlags;
 } // namespace
 
-static int32_t GetFileSize(const std::string &filePath)
+static int32_t GetFileSize(const std::string& filePath)
 {
     std::ifstream file(filePath, std::ios::binary | std::ios::ate);
     if (!file) {
@@ -66,7 +66,7 @@ static int32_t GetFileSize(const std::string &filePath)
     return (int32_t)fileSize;
 }
 
-AudioCodecConsumerListener::AudioCodecConsumerListener(AudioDecInnerAvBufferDemo *demo)
+AudioCodecConsumerListener::AudioCodecConsumerListener(AudioDecInnerAvBufferDemo* demo)
 {
     demo_ = demo;
 }
@@ -78,7 +78,7 @@ void AudioCodecConsumerListener::OnBufferAvailable()
 
 void AudioDecInnerAvBufferDemo::RunCase()
 {
-    innerBufferQueue_ = Media::AVBufferQueue::Create(4, Media::MemoryType::SHARED_MEMORY, "InnerDemo");  // 4
+    innerBufferQueue_ = Media::AVBufferQueue::Create(4, Media::MemoryType::SHARED_MEMORY, "InnerDemo"); // 4
 
     audiocodec_ = AudioCodecFactory::CreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
     if (audiocodec_ == nullptr) {
@@ -86,11 +86,11 @@ void AudioDecInnerAvBufferDemo::RunCase()
         return;
     }
     auto meta = std::make_shared<Media::Meta>();
-    meta->Set<Tag::AUDIO_CHANNEL_COUNT>(2);    // CHANNEL_COUNT is 2
+    meta->Set<Tag::AUDIO_CHANNEL_COUNT>(2); // CHANNEL_COUNT is 2
     meta->Set<Tag::AUDIO_CHANNEL_LAYOUT>(Media::Plugins::AudioChannelLayout::STEREO);
     meta->Set<Tag::AUDIO_SAMPLE_FORMAT>(Media::Plugins::AudioSampleFormat::SAMPLE_S16LE);
-    meta->Set<Tag::AUDIO_SAMPLE_RATE>(44100);    // SAMPLE_RATE is 44100
-    meta->Set<Tag::MEDIA_BITRATE>(60000);    // BITRATE is 60000
+    meta->Set<Tag::AUDIO_SAMPLE_RATE>(44100); // SAMPLE_RATE is 44100
+    meta->Set<Tag::MEDIA_BITRATE>(60000);     // BITRATE is 60000
     audiocodec_->Configure(meta);
 
     audiocodec_->SetOutputBufferQueue(innerBufferQueue_->GetProducer());
@@ -121,8 +121,8 @@ int32_t AudioDecInnerAvBufferDemo::GetInputBufferSize()
     DEMO_CHECK_AND_RETURN_RET_LOG(bufferConfig != nullptr, capacity, "bufferConfig is nullptr");
     int32_t ret = audiocodec_->GetOutputFormat(bufferConfig);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCodecServiceErrCode::AVCS_ERR_OK, capacity, "GetOutputFormat fail");
-    DEMO_CHECK_AND_RETURN_RET_LOG(bufferConfig->Get<Media::Tag::AUDIO_MAX_INPUT_SIZE>(capacity),
-        capacity, "get max input buffer size fail");
+    DEMO_CHECK_AND_RETURN_RET_LOG(
+        bufferConfig->Get<Media::Tag::AUDIO_MAX_INPUT_SIZE>(capacity), capacity, "get max input buffer size fail");
     return capacity;
 }
 
@@ -144,7 +144,7 @@ void AudioDecInnerAvBufferDemo::InputFunc()
             break;
         }
         DEMO_CHECK_AND_BREAK_LOG(inputBuffer != nullptr, "buffer is nullptr");
-        inputFile_->read(reinterpret_cast<char *>(&size), sizeof(size));
+        inputFile_->read(reinterpret_cast<char*>(&size), sizeof(size));
         if (inputFile_->eof() || inputFile_->gcount() == 0 || size == 0) {
             inputBuffer->memory_->SetSize(1);
             inputBuffer->flag_ = AVCODEC_BUFFER_FLAGS_EOS;
@@ -153,16 +153,16 @@ void AudioDecInnerAvBufferDemo::InputFunc()
             sumReadSize += inputFile_->gcount();
             std::cout << "InputFunc, INPUT_FRAME_BYTES:" << INPUT_FRAME_BYTES << " flag:" << inputBuffer->flag_
                       << " sumReadSize:" << sumReadSize << " fileSize_:" << fileSize_
-                      << " process:" << 100 * sumReadSize / fileSize_ << "%" << std::endl;    // 100
+                      << " process:" << 100 * sumReadSize / fileSize_ << "%" << std::endl; // 100
             std::cout << "end buffer\n";
             break;
         }
         DEMO_CHECK_AND_BREAK_LOG(inputFile_->gcount() == sizeof(size), "Fatal: read size fail");
         sumReadSize += inputFile_->gcount();
-        inputFile_->read(reinterpret_cast<char *>(&pts), sizeof(pts));
+        inputFile_->read(reinterpret_cast<char*>(&pts), sizeof(pts));
         DEMO_CHECK_AND_BREAK_LOG(inputFile_->gcount() == sizeof(pts), "Fatal: read pts fail");
         sumReadSize += inputFile_->gcount();
-        inputFile_->read(reinterpret_cast<char *>(inputBuffer->memory_->GetAddr()), size);
+        inputFile_->read(reinterpret_cast<char*>(inputBuffer->memory_->GetAddr()), size);
         DEMO_CHECK_AND_BREAK_LOG(inputFile_->gcount() == size, "Fatal: read buffer fail");
         inputBuffer->memory_->SetSize(size);
         inputBuffer->flag_ = AVCODEC_BUFFER_FLAGS_NONE;
@@ -170,7 +170,7 @@ void AudioDecInnerAvBufferDemo::InputFunc()
         mediaCodecProducer_->PushBuffer(inputBuffer, true);
         std::cout << "InputFunc, INPUT_FRAME_BYTES:" << INPUT_FRAME_BYTES << " flag:" << inputBuffer->flag_
                   << " sumReadSize:" << sumReadSize << " fileSize_:" << fileSize_
-                  << " process:" << 100 * sumReadSize / fileSize_ << "%" << std::endl;   // 100
+                  << " process:" << 100 * sumReadSize / fileSize_ << "%" << std::endl; // 100
     }
 }
 
@@ -190,8 +190,7 @@ void AudioDecInnerAvBufferDemo::OutputFunc()
             std::cout << "OutputFunc OH_AVBuffer is nullptr" << std::endl;
             continue;
         }
-        outputFile_->write(reinterpret_cast<char *>(outputBuffer->memory_->GetAddr()),
-                           outputBuffer->memory_->GetSize());
+        outputFile_->write(reinterpret_cast<char*>(outputBuffer->memory_->GetAddr()), outputBuffer->memory_->GetSize());
         if (outputBuffer->flag_ == AVCODEC_BUFFER_FLAGS_EOS || outputBuffer->memory_->GetSize() == 0) {
             std::cout << "out eos" << std::endl;
             isRunning_.store(false);

@@ -42,18 +42,13 @@ struct PreferencesAysncContext : public BaseContext {
     bool hasKey = false;
     std::vector<std::weak_ptr<PreferencesObserver>> preferencesObservers;
 
-    PreferencesAysncContext()
-    {
-    }
-    virtual ~PreferencesAysncContext(){};
+    PreferencesAysncContext() {}
+    virtual ~PreferencesAysncContext() {};
 };
 
 static __thread napi_ref constructor_;
 
-PreferencesProxy::PreferencesProxy()
-    : env_(nullptr), uvQueue_(nullptr)
-{
-}
+PreferencesProxy::PreferencesProxy() : env_(nullptr), uvQueue_(nullptr) {}
 
 PreferencesProxy::~PreferencesProxy()
 {
@@ -63,9 +58,9 @@ PreferencesProxy::~PreferencesProxy()
     SetInstance(nullptr);
 }
 
-void PreferencesProxy::Destructor(napi_env env, void *nativeObject, void *finalize_hint)
+void PreferencesProxy::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
-    PreferencesProxy *obj = static_cast<PreferencesProxy *>(nativeObject);
+    PreferencesProxy* obj = static_cast<PreferencesProxy*>(nativeObject);
     delete obj;
 }
 
@@ -98,7 +93,7 @@ void PreferencesProxy::Init(napi_env env, napi_value exports)
 }
 
 napi_status PreferencesProxy::NewInstance(
-    napi_env env, std::shared_ptr<OHOS::NativePreferences::Preferences> value, napi_value *instance)
+    napi_env env, std::shared_ptr<OHOS::NativePreferences::Preferences> value, napi_value* instance)
 {
     if (value == nullptr) {
         LOG_ERROR("PreferencesProxy::NewInstance get native preferences is null");
@@ -115,7 +110,7 @@ napi_status PreferencesProxy::NewInstance(
         return status;
     }
 
-    PreferencesProxy *obj = new (std::nothrow) PreferencesProxy();
+    PreferencesProxy* obj = new (std::nothrow) PreferencesProxy();
     if (obj == nullptr) {
         LOG_ERROR("PreferencesProxy::New new failed, obj is nullptr");
         return napi_invalid_arg;
@@ -163,22 +158,22 @@ int ParseDefValue(const napi_env env, const napi_value jsVal, std::shared_ptr<Pr
     return OK;
 }
 
-int GetAllExecute(napi_env env, std::shared_ptr<PreferencesAysncContext> context, napi_value &result)
+int GetAllExecute(napi_env env, std::shared_ptr<PreferencesAysncContext> context, napi_value& result)
 {
     napi_create_object(env, &result);
-    for (const auto &[key, value] : context->allElements) {
+    for (const auto& [key, value] : context->allElements) {
         napi_set_named_property(env, result, key.c_str(), JSUtils::Convert2JSValue(env, value.value_));
     }
     return OK;
 }
 
-std::pair<PreferencesProxy *, std::weak_ptr<Preferences>> PreferencesProxy::GetSelfInstance(
+std::pair<PreferencesProxy*, std::weak_ptr<Preferences>> PreferencesProxy::GetSelfInstance(
     napi_env env, napi_value self)
 {
-    void *boundObj = nullptr;
+    void* boundObj = nullptr;
     napi_unwrap(env, self, &boundObj);
     if (boundObj != nullptr) {
-        PreferencesProxy *obj = reinterpret_cast<PreferencesProxy *>(boundObj);
+        PreferencesProxy* obj = reinterpret_cast<PreferencesProxy*>(boundObj);
         return { obj, obj->GetInstance() };
     }
     return { nullptr, std::weak_ptr<Preferences>() };
@@ -188,7 +183,7 @@ napi_value PreferencesProxy::GetAll(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("GetAll start");
     auto context = std::make_shared<PreferencesAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 0, std::make_shared<ParamNumError>("0 or 1"));
         std::tie(context->boundObj, context->instance_) = GetSelfInstance(env, self);
         PRE_CHECK_RETURN_VOID_SET(context->boundObj != nullptr && context->instance_.lock() != nullptr,
@@ -203,11 +198,9 @@ napi_value PreferencesProxy::GetAll(napi_env env, napi_callback_info info)
         context->allElements = instance->GetAll();
         return OK;
     };
-    auto output = [context](napi_env env, napi_value &result) {
-        GetAllExecute(env, context, result);
-    };
+    auto output = [context](napi_env env, napi_value& result) { GetAllExecute(env, context, result); };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "GetAll");
 }
@@ -216,7 +209,7 @@ napi_value PreferencesProxy::GetValue(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("GetValue start");
     auto context = std::make_shared<PreferencesAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         napi_create_reference(env, argv[1], 1, &context->inputValueRef);
@@ -233,7 +226,7 @@ napi_value PreferencesProxy::GetValue(napi_env env, napi_callback_info info)
         context->defValue = instance->Get(context->key, context->defValue);
         return OK;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         if (context->defValue.IsLong()) {
             LOG_DEBUG("GetValue get default value.");
             napi_get_reference_value(env, context->inputValueRef, &result);
@@ -241,11 +234,11 @@ napi_value PreferencesProxy::GetValue(napi_env env, napi_callback_info info)
             result = JSUtils::Convert2JSValue(env, context->defValue.value_);
         }
         napi_delete_reference(env, context->inputValueRef);
-        PRE_CHECK_RETURN_VOID_SET(result != nullptr,
-            std::make_shared<InnerError>("Failed to delete reference when getting value."));
+        PRE_CHECK_RETURN_VOID_SET(
+            result != nullptr, std::make_shared<InnerError>("Failed to delete reference when getting value."));
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "GetValue");
 }
@@ -254,7 +247,7 @@ napi_value PreferencesProxy::SetValue(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("SetValue start");
     auto context = std::make_shared<PreferencesAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         PRE_CHECK_RETURN_VOID(ParseDefValue(env, argv[1], context) == OK);
@@ -270,14 +263,14 @@ napi_value PreferencesProxy::SetValue(napi_env env, napi_callback_info info)
         }
         return instance->Put(context->key, context->defValue);
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when setting value."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when setting value."));
         LOG_DEBUG("SetValue end.");
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "SetValue");
 }
@@ -286,7 +279,7 @@ napi_value PreferencesProxy::Delete(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("Delete start");
     auto context = std::make_shared<PreferencesAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 1, std::make_shared<ParamNumError>("1 or 2"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         std::tie(context->boundObj, context->instance_) = GetSelfInstance(env, self);
@@ -301,14 +294,14 @@ napi_value PreferencesProxy::Delete(napi_env env, napi_callback_info info)
         }
         return instance->Delete(context->key);
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when deleting value."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when deleting value."));
         LOG_DEBUG("Delete end.");
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "Delete");
 }
@@ -317,7 +310,7 @@ napi_value PreferencesProxy::HasKey(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("HasKey start");
     auto context = std::make_shared<PreferencesAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 1, std::make_shared<ParamNumError>("1 or 2"));
         PRE_CHECK_RETURN_VOID(ParseKey(env, argv[0], context) == OK);
         std::tie(context->boundObj, context->instance_) = GetSelfInstance(env, self);
@@ -333,14 +326,14 @@ napi_value PreferencesProxy::HasKey(napi_env env, napi_callback_info info)
         context->hasKey = instance->HasKey(context->key);
         return OK;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_boolean(env, context->hasKey, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get boolean when having key."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get boolean when having key."));
         LOG_DEBUG("HasKey end.");
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "HasKey");
 }
@@ -349,7 +342,7 @@ napi_value PreferencesProxy::Flush(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("Flush start");
     auto context = std::make_shared<PreferencesAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 0, std::make_shared<ParamNumError>("0 or 1"));
         std::tie(context->boundObj, context->instance_) = GetSelfInstance(env, self);
         PRE_CHECK_RETURN_VOID_SET(context->boundObj != nullptr && context->instance_.lock() != nullptr,
@@ -363,10 +356,10 @@ napi_value PreferencesProxy::Flush(napi_env env, napi_callback_info info)
         }
         return instance->FlushSync();
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when flushing."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when flushing."));
         LOG_DEBUG("Flush end.");
     };
     context->SetAction(env, info, input, exec, output);
@@ -379,7 +372,7 @@ napi_value PreferencesProxy::Clear(napi_env env, napi_callback_info info)
 {
     LOG_DEBUG("Clear start");
     auto context = std::make_shared<PreferencesAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 0, std::make_shared<ParamNumError>("0 or 1"));
         std::tie(context->boundObj, context->instance_) = GetSelfInstance(env, self);
         PRE_CHECK_RETURN_VOID_SET(context->boundObj != nullptr && context->instance_.lock() != nullptr,
@@ -393,14 +386,14 @@ napi_value PreferencesProxy::Clear(napi_env env, napi_callback_info info)
         }
         return instance->Clear();
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when clearing."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when clearing."));
         LOG_DEBUG("Clear end.");
     };
     context->SetAction(env, info, input, exec, output);
-    
+
     PRE_CHECK_RETURN_NULL(context->error == nullptr || context->error->GetCode() == OK);
     return AsyncCall::Call(env, context, "Clear");
 }
@@ -408,7 +401,7 @@ napi_value PreferencesProxy::Clear(napi_env env, napi_callback_info info)
 napi_value PreferencesProxy::RegisterObserver(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    size_t argc = 3; // 3 is specifies the length of the provided argc array
+    size_t argc = 3;            // 3 is specifies the length of the provided argc array
     napi_value args[3] = { 0 }; // 3 is the max args length
 
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, &thiz, nullptr));
@@ -416,13 +409,12 @@ napi_value PreferencesProxy::RegisterObserver(napi_env env, napi_callback_info i
     PRE_NAPI_ASSERT(env, argc == 2 || argc == 3, std::make_shared<ParamNumError>("2 or 3"));
     napi_valuetype type;
     NAPI_CALL(env, napi_typeof(env, args[0], &type));
-    PRE_NAPI_ASSERT(env, type == napi_string,
-        std::make_shared<ParamTypeError>("The registerMode must be string."));
+    PRE_NAPI_ASSERT(env, type == napi_string, std::make_shared<ParamTypeError>("The registerMode must be string."));
     std::string registerMode;
     JSUtils::Convert2NativeValue(env, args[0], registerMode);
-    PRE_NAPI_ASSERT(env, registerMode == STR_CHANGE || registerMode == STR_MULTI_PRECESS_CHANGE
-        || registerMode == STR_DATA_CHANGE, std::make_shared<ParamTypeError>(
-        "The registerMode must be 'change' or 'multiProcessChange' or 'dataChange'."));
+    PRE_NAPI_ASSERT(env,
+        registerMode == STR_CHANGE || registerMode == STR_MULTI_PRECESS_CHANGE || registerMode == STR_DATA_CHANGE,
+        std::make_shared<ParamTypeError>("The registerMode must be 'change' or 'multiProcessChange' or 'dataChange'."));
 
     if (registerMode == STR_DATA_CHANGE) {
         return RegisterDataObserver(env, argc, args, thiz);
@@ -445,7 +437,7 @@ napi_value PreferencesProxy::RegisterObserver(napi_env env, napi_callback_info i
 napi_value PreferencesProxy::UnRegisterObserver(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
-    size_t argc = 3; // 3 is specifies the length of the provided argc array
+    size_t argc = 3;            // 3 is specifies the length of the provided argc array
     napi_value args[3] = { 0 }; // 3 is the max args length
 
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, args, &thiz, nullptr));
@@ -453,14 +445,14 @@ napi_value PreferencesProxy::UnRegisterObserver(napi_env env, napi_callback_info
 
     napi_valuetype type;
     NAPI_CALL(env, napi_typeof(env, args[0], &type));
-    PRE_NAPI_ASSERT(env, type == napi_string,
-        std::make_shared<ParamTypeError>("The registerMode must be string."));
+    PRE_NAPI_ASSERT(env, type == napi_string, std::make_shared<ParamTypeError>("The registerMode must be string."));
 
     std::string registerMode;
     JSUtils::Convert2NativeValue(env, args[0], registerMode);
-    PRE_NAPI_ASSERT(env, registerMode == STR_CHANGE || registerMode == STR_MULTI_PRECESS_CHANGE
-        || registerMode == STR_DATA_CHANGE, std::make_shared<ParamTypeError>(
-        "The unRegisterMode must be 'change' or 'multiProcessChange' or 'dataChange'."));
+    PRE_NAPI_ASSERT(env,
+        registerMode == STR_CHANGE || registerMode == STR_MULTI_PRECESS_CHANGE || registerMode == STR_DATA_CHANGE,
+        std::make_shared<ParamTypeError>(
+            "The unRegisterMode must be 'change' or 'multiProcessChange' or 'dataChange'."));
 
     if (registerMode == STR_DATA_CHANGE) {
         return UnRegisterDataObserver(env, argc, args, thiz);
@@ -490,9 +482,10 @@ napi_value PreferencesProxy::UnRegisterObserver(napi_env env, napi_callback_info
 
 bool PreferencesProxy::HasRegisteredObserver(napi_value callback, RegisterMode mode)
 {
-    auto &observers = (mode == RegisterMode::LOCAL_CHANGE) ? localObservers_ :
-        (mode == RegisterMode::MULTI_PRECESS_CHANGE) ? multiProcessObservers_ : dataObservers_;
-    for (auto &it : observers) {
+    auto& observers = (mode == RegisterMode::LOCAL_CHANGE)           ? localObservers_
+                      : (mode == RegisterMode::MULTI_PRECESS_CHANGE) ? multiProcessObservers_
+                                                                     : dataObservers_;
+    for (auto& it : observers) {
         if (JSUtils::Equals(env_, callback, it->GetCallback())) {
             LOG_DEBUG("The observer has already subscribed.");
             return true;
@@ -501,7 +494,7 @@ bool PreferencesProxy::HasRegisteredObserver(napi_value callback, RegisterMode m
     return false;
 }
 
-RegisterMode PreferencesProxy::ConvertToRegisterMode(const std::string &mode)
+RegisterMode PreferencesProxy::ConvertToRegisterMode(const std::string& mode)
 {
     if (mode == STR_CHANGE) {
         return RegisterMode::LOCAL_CHANGE;
@@ -515,7 +508,7 @@ RegisterMode PreferencesProxy::ConvertToRegisterMode(const std::string &mode)
 int PreferencesProxy::RegisteredObserver(napi_value callback, RegisterMode mode)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
-    auto &observers = (mode == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
+    auto& observers = (mode == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
     if (!HasRegisteredObserver(callback, mode)) {
         auto observer = std::make_shared<JSPreferencesObserver>(uvQueue_, callback);
         auto instance = GetInstance();
@@ -536,7 +529,7 @@ int PreferencesProxy::RegisteredObserver(napi_value callback, RegisterMode mode)
 int PreferencesProxy::UnRegisteredObserver(napi_value callback, RegisterMode mode)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
-    auto &observers = (mode == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
+    auto& observers = (mode == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
     auto instance = GetInstance();
     if (instance == nullptr) {
         LOG_ERROR("The observer unsubscribed failed.");
@@ -559,13 +552,13 @@ int PreferencesProxy::UnRegisteredObserver(napi_value callback, RegisterMode mod
     return E_OK;
 }
 
-int PreferencesProxy::UnRegisteredAllObservers(RegisterMode mode, const std::vector<std::string> &keys)
+int PreferencesProxy::UnRegisteredAllObservers(RegisterMode mode, const std::vector<std::string>& keys)
 {
     if (mode == RegisterMode::DATA_CHANGE) {
         return UnRegisteredDataObserver(keys, nullptr);
     }
     std::lock_guard<std::mutex> lck(listMutex_);
-    auto &observers = (mode == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
+    auto& observers = (mode == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
     bool hasFailed = false;
     int errCode = E_OK;
     auto instance = GetInstance();
@@ -573,7 +566,7 @@ int PreferencesProxy::UnRegisteredAllObservers(RegisterMode mode, const std::vec
         LOG_ERROR("All observer unsubscribed failed.");
         return E_INNER_ERROR;
     }
-    for (auto &observer : observers) {
+    for (auto& observer : observers) {
         errCode = instance->UnRegisterObserver(observer, mode);
         if (errCode != E_OK) {
             hasFailed = true;
@@ -586,20 +579,19 @@ int PreferencesProxy::UnRegisteredAllObservers(RegisterMode mode, const std::vec
     return hasFailed ? E_ERROR : E_OK;
 }
 
-napi_value PreferencesProxy::RegisterDataObserver(napi_env env, size_t argc, napi_value *argv, napi_value self)
+napi_value PreferencesProxy::RegisterDataObserver(napi_env env, size_t argc, napi_value* argv, napi_value self)
 {
     const size_t funcIndex = 2; // 2 is the index of the callback function
     // This interface must have 3 parameters.
     PRE_NAPI_ASSERT(env, argc == 3, std::make_shared<ParamNumError>("3"));
     bool isArray = false;
     NAPI_CALL(env, napi_is_array(env, argv[1], &isArray));
-    PRE_NAPI_ASSERT(env, isArray == true,
-        std::make_shared<ParamTypeError>("The keys must be Array."));
+    PRE_NAPI_ASSERT(env, isArray == true, std::make_shared<ParamTypeError>("The keys must be Array."));
 
     std::vector<std::string> keys;
     int errCode = JSUtils::Convert2NativeValue(env, argv[1], keys);
-    PRE_NAPI_ASSERT(env, errCode == napi_ok && !keys.empty(),
-        std::make_shared<ParamTypeError>("The keys must be Array<string>."));
+    PRE_NAPI_ASSERT(
+        env, errCode == napi_ok && !keys.empty(), std::make_shared<ParamTypeError>("The keys must be Array<string>."));
 
     napi_valuetype type;
     NAPI_CALL(env, napi_typeof(env, argv[funcIndex], &type));
@@ -613,10 +605,10 @@ napi_value PreferencesProxy::RegisterDataObserver(napi_env env, size_t argc, nap
     return nullptr;
 }
 
-int PreferencesProxy::RegisteredDataObserver(const std::vector<std::string> &keys, napi_value callback)
+int PreferencesProxy::RegisteredDataObserver(const std::vector<std::string>& keys, napi_value callback)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
-    auto &observers = dataObservers_;
+    auto& observers = dataObservers_;
     auto instance = GetInstance();
     if (instance == nullptr) {
         LOG_ERROR("The dataChange observer subscribed failed.");
@@ -635,7 +627,7 @@ int PreferencesProxy::RegisteredDataObserver(const std::vector<std::string> &key
     return E_OK;
 }
 
-napi_value PreferencesProxy::UnRegisterDataObserver(napi_env env, size_t argc, napi_value *argv, napi_value self)
+napi_value PreferencesProxy::UnRegisterDataObserver(napi_env env, size_t argc, napi_value* argv, napi_value self)
 {
     const size_t funcIndex = 2; // 2 is the index of the callback function
     // This interface should have 2 or 3 parameters.
@@ -643,8 +635,7 @@ napi_value PreferencesProxy::UnRegisterDataObserver(napi_env env, size_t argc, n
 
     std::vector<std::string> keys;
     int errCode = JSUtils::Convert2NativeValue(env, argv[1], keys);
-    PRE_NAPI_ASSERT(env, errCode == napi_ok,
-        std::make_shared<ParamTypeError>("The keys must be Array<string>."));
+    PRE_NAPI_ASSERT(env, errCode == napi_ok, std::make_shared<ParamTypeError>("The keys must be Array<string>."));
 
     napi_valuetype type = napi_undefined;
     // when there are 3 parameters, function needs to be parsed.
@@ -665,10 +656,10 @@ napi_value PreferencesProxy::UnRegisterDataObserver(napi_env env, size_t argc, n
     return nullptr;
 }
 
-int PreferencesProxy::UnRegisteredDataObserver(const std::vector<std::string> &keys, napi_value callback)
+int PreferencesProxy::UnRegisteredDataObserver(const std::vector<std::string>& keys, napi_value callback)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
-    auto &observers = dataObservers_;
+    auto& observers = dataObservers_;
     bool isUnRegisterAll = (callback == nullptr);
     auto instance = GetInstance();
     if (instance == nullptr) {

@@ -31,17 +31,13 @@ class ValueObjectTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
-void ValueObjectTest::SetUpTestCase(void)
-{
-}
+void ValueObjectTest::SetUpTestCase(void) {}
 
-void ValueObjectTest::TearDownTestCase(void)
-{
-}
+void ValueObjectTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: ValueObject_Test_001
@@ -60,7 +56,7 @@ HWTEST_F(ValueObjectTest, ValueObject_Test_001, TestSize.Level1)
 {
     int32_t intValue = 1234;
     ValueObject obj(intValue);
-    ValueObject &ref = obj;
+    ValueObject& ref = obj;
     ref = std::move(obj);
     int outValue;
     ref.GetInt(outValue);
@@ -84,7 +80,7 @@ HWTEST_F(ValueObjectTest, ValueObject_Test_002, TestSize.Level1)
 {
     int32_t intValue = 1234;
     ValueObject obj(intValue);
-    ValueObject &ref = obj;
+    ValueObject& ref = obj;
     EXPECT_EQ(&ref, &(ref = obj));
 }
 

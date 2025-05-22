@@ -35,9 +35,7 @@ void SvgFilter::OnDrawTraversed(RSCanvas& canvas, const Size& viewPort, const st
     OnAsPaint();
 }
 
-void SvgFilter::OnDrawTraversedBefore(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color)
-{
-}
+void SvgFilter::OnDrawTraversedBefore(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color) {}
 
 void SvgFilter::OnDrawTraversedAfter(RSCanvas& canvas, const Size& viewPort, const std::optional<Color>& color)
 {
@@ -63,12 +61,10 @@ void SvgFilter::OnAsPaint()
     std::unordered_map<std::string, std::shared_ptr<RSImageFilter>> resultHash;
 
     Rect filterEffectsRegion = GetEffectFilterArea();
-    Rect effectFilterArea = {
-        filterEffectsRegion.Left() + filterEffectsRegion.Width() * filterAttr_.x.Value(),
+    Rect effectFilterArea = { filterEffectsRegion.Left() + filterEffectsRegion.Width() * filterAttr_.x.Value(),
         filterEffectsRegion.Top() + filterEffectsRegion.Height() * filterAttr_.y.Value(),
         filterEffectsRegion.Width() * filterAttr_.width.Value(),
-        filterEffectsRegion.Height() * filterAttr_.height.Value()
-    };
+        filterEffectsRegion.Height() * filterAttr_.height.Value() };
 
     if (filterAttr_.x.Unit() != DimensionUnit::PERCENT) {
         effectFilterArea.SetLeft(filterAttr_.x.Value());
@@ -104,22 +100,14 @@ void SvgFilter::OnAsPaint()
 bool SvgFilter::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgFilterAttribute&)> attrs[] = {
-        { DOM_SVG_HEIGHT,
-            [](const std::string& val, SvgFilterAttribute& attr) {
-                attr.height = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_WIDTH,
-            [](const std::string& val, SvgFilterAttribute& attr) {
-                attr.width = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgFilterAttribute& attr) {
-                attr.x = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgFilterAttribute& attr) {
-                attr.y = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_HEIGHT, [](const std::string& val,
+                              SvgFilterAttribute& attr) { attr.height = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_WIDTH, [](const std::string& val,
+                             SvgFilterAttribute& attr) { attr.width = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgFilterAttribute& attr) { attr.x = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgFilterAttribute& attr) { attr.y = SvgAttributesParser::ParseDimension(val); } },
     };
     std::string key = name;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);

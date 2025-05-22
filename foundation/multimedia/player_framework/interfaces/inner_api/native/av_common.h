@@ -59,20 +59,20 @@ enum VideoPixelFormat {
  */
 enum VideoRotation : uint32_t {
     /**
-    * Video without rotation
-    */
+     * Video without rotation
+     */
     VIDEO_ROTATION_0 = 0,
     /**
-    * Video rotated 90 degrees
-    */
+     * Video rotated 90 degrees
+     */
     VIDEO_ROTATION_90 = 90,
     /**
-    * Video rotated 180 degrees
-    */
+     * Video rotated 180 degrees
+     */
     VIDEO_ROTATION_180 = 180,
     /**
-    * Video rotated 270 degrees
-    */
+     * Video rotated 270 degrees
+     */
     VIDEO_ROTATION_270 = 270,
 };
 

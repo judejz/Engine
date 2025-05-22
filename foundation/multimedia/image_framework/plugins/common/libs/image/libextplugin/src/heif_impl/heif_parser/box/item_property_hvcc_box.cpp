@@ -117,9 +117,9 @@ heif_error HeifHvccBox::Write(HeifStreamWriter& writer) const
 
     const HvccConfig& config = config_;
     writer.Write8(config.version);
-    writer.Write8((uint8_t) (((config.generalProfileSpace & 0x03) << GENGERAL_PROFILE_SPACE_SHIFT) |
-                             ((config.generalTierFlag & 0x01) << GENERAL_TIER_FLAG_SHIFT) |
-                             (config.generalProfileIdc & 0x1F)));
+    writer.Write8(
+        (uint8_t)(((config.generalProfileSpace & 0x03) << GENGERAL_PROFILE_SPACE_SHIFT) |
+                  ((config.generalTierFlag & 0x01) << GENERAL_TIER_FLAG_SHIFT) | (config.generalProfileIdc & 0x1F)));
     writer.Write32(config.generalProfileCompatibilityFlags);
     writer.Write32((config.generalConstraintIndicatorFlags >> TWO_BYTES_SHIFT) & 0xFFFFFFFF);
     writer.Write16((config.generalConstraintIndicatorFlags) & 0xFFFF);
@@ -130,20 +130,20 @@ heif_error HeifHvccBox::Write(HeifStreamWriter& writer) const
     writer.Write8(((config.bitDepthLuma - BIT_DEPTH_DIFF) & 0x07) | 0xF8);
     writer.Write8(((config.bitDepthChroma - BIT_DEPTH_DIFF) & 0x07) | 0xF8);
     writer.Write16(config.avgFrameRate);
-    writer.Write8((uint8_t) (((config.constFrameRate & 0x03) << CONST_FRMAE_RATE_SHIFT) |
-                             ((config.numTemporalLayers & 0x07) << NUM_TEMPORAL_LAYERS_SHIFT) |
-                             ((config.temporalIdNested & 0x01) << TEMPORAL_ID_NESTED_SHIFT) |
-                             ((nalUnitLengthSize_ - NAL_UNIT_LENGTH_SIZE_DIFF) & 0x03)));
+    writer.Write8((uint8_t)(((config.constFrameRate & 0x03) << CONST_FRMAE_RATE_SHIFT) |
+                            ((config.numTemporalLayers & 0x07) << NUM_TEMPORAL_LAYERS_SHIFT) |
+                            ((config.temporalIdNested & 0x01) << TEMPORAL_ID_NESTED_SHIFT) |
+                            ((nalUnitLengthSize_ - NAL_UNIT_LENGTH_SIZE_DIFF) & 0x03)));
 
     size_t nArrays = nalArrays_.size();
-    writer.Write8((uint8_t) nArrays);
+    writer.Write8((uint8_t)nArrays);
     for (const HvccNalArray& array : nalArrays_) {
-        writer.Write8((uint8_t) (((array.arrayCompleteness & 0x01) << ARRAY_COMPLETENESS_SHIFT) |
-                                 (array.nalUnitType & 0x3F)));
+        writer.Write8(
+            (uint8_t)(((array.arrayCompleteness & 0x01) << ARRAY_COMPLETENESS_SHIFT) | (array.nalUnitType & 0x3F)));
         size_t nUnits = array.nalUnits.size();
-        writer.Write16((uint16_t) nUnits);
+        writer.Write16((uint16_t)nUnits);
         for (const std::vector<uint8_t>& nalUnit : array.nalUnits) {
-            writer.Write16((uint16_t) nalUnit.size());
+            writer.Write16((uint16_t)nalUnit.size());
             writer.Write(nalUnit);
         }
     }

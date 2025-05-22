@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #define LOG_TAG "JSConfig"
 #include "js_config.h"
 
@@ -30,13 +30,9 @@
 using namespace OHOS::Rdb;
 using namespace OHOS::CloudData;
 using namespace OHOS::AppDataMgrJsKit;
-JsConfig::JsConfig()
-{
-}
+JsConfig::JsConfig() {}
 
-JsConfig::~JsConfig()
-{
-}
+JsConfig::~JsConfig() {}
 
 /*
  * [JS API Prototype]
@@ -53,7 +49,7 @@ napi_value JsConfig::EnableCloud(napi_env env, napi_callback_info info)
         std::map<std::string, int32_t> switches;
     };
     auto ctxt = std::make_shared<EnableCloudContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <accountId> <switches>
         ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         // 0 is the index of argument accountId, 1 is the index of argument switches
@@ -64,8 +60,8 @@ napi_value JsConfig::EnableCloud(napi_env env, napi_callback_info info)
         ASSERT_BUSINESS_ERR(ctxt, status == JSUtils::OK, Status::INVALID_ARGUMENT,
             "The type of switches must be {[bundleName: string]: boolean}.");
         for (auto item : ctxt->tempSwitches) {
-            ctxt->switches[item.first] = item.second ? CloudService::Switch::SWITCH_ON
-                                                     : CloudService::Switch::SWITCH_OFF;
+            ctxt->switches[item.first] =
+                item.second ? CloudService::Switch::SWITCH_ON : CloudService::Switch::SWITCH_OFF;
         }
     });
 
@@ -84,9 +80,8 @@ napi_value JsConfig::EnableCloud(napi_env env, napi_callback_info info)
         }
         int32_t cStatus = proxy->EnableCloud(ctxt->accountId, ctxt->switches);
         LOG_DEBUG("EnableCloud return %{public}d", cStatus);
-        ctxt->status = (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-                           ? napi_ok
-                           : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
     };
     return NapiQueue::AsyncWork(env, ctxt, std::string(__FUNCTION__), execute);
 }
@@ -104,7 +99,7 @@ napi_value JsConfig::DisableCloud(napi_env env, napi_callback_info info)
         std::string accountId;
     };
     auto ctxt = std::make_shared<DisableCloudContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // required 1 arguments :: <accountId>
         ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         // 0 is the index of argument accountId
@@ -128,9 +123,8 @@ napi_value JsConfig::DisableCloud(napi_env env, napi_callback_info info)
         }
         int32_t cStatus = proxy->DisableCloud(ctxt->accountId);
         LOG_DEBUG("DisableCloud return %{public}d", cStatus);
-        ctxt->status = (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-                           ? napi_ok
-                           : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
     };
     return NapiQueue::AsyncWork(env, ctxt, std::string(__FUNCTION__), execute);
 }
@@ -152,7 +146,7 @@ napi_value JsConfig::ChangeAppCloudSwitch(napi_env env, napi_callback_info info)
         CloudService::Switch state;
     };
     auto ctxt = std::make_shared<ChangeAppSwitchContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // required 3 arguments :: <accountId> <bundleName> <state>
         ASSERT_BUSINESS_ERR(ctxt, argc >= 3, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         // 0 is the index of argument accountId
@@ -186,9 +180,8 @@ napi_value JsConfig::ChangeAppCloudSwitch(napi_env env, napi_callback_info info)
         }
         int32_t cStatus = proxy->ChangeAppSwitch(ctxt->accountId, ctxt->bundleName, ctxt->state);
         LOG_DEBUG("ChangeAppCloudSwitch return %{public}d", cStatus);
-        ctxt->status = (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-                           ? napi_ok
-                           : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
     };
     return NapiQueue::AsyncWork(env, ctxt, std::string(__FUNCTION__), execute);
 }
@@ -207,7 +200,7 @@ napi_value JsConfig::Clean(napi_env env, napi_callback_info info)
         std::map<std::string, int32_t> appActions;
     };
     auto ctxt = std::make_shared<CleanContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <accountId> <appActions>
         ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         // 0 is the index of argument accountId, 1 is the index of argument
@@ -238,9 +231,8 @@ napi_value JsConfig::Clean(napi_env env, napi_callback_info info)
         }
         int32_t cStatus = proxy->Clean(ctxt->accountId, ctxt->appActions);
         LOG_DEBUG("Clean return %{public}d", cStatus);
-        ctxt->status = (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-                           ? napi_ok
-                           : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(cStatus, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
     };
     return NapiQueue::AsyncWork(env, ctxt, std::string(__FUNCTION__), execute);
 }
@@ -265,7 +257,7 @@ struct ChangeAppSwitchContext : public ContextBase {
 napi_value JsConfig::NotifyDataChange(napi_env env, napi_callback_info info)
 {
     auto ctxt = std::make_shared<ChangeAppSwitchContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // required 2 arguments :: <accountId> <bundleName>
         ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         napi_valuetype type = napi_undefined;
@@ -283,8 +275,8 @@ napi_value JsConfig::NotifyDataChange(napi_env env, napi_callback_info info)
                 "The type of extInfo must be Extradata and not empty.");
             if (argc > 1) {
                 status = JSUtils::Convert2ValueExt(env, argv[1], ctxt->userId);
-                ASSERT_BUSINESS_ERR(ctxt, status == JSUtils::OK, Status::INVALID_ARGUMENT,
-                    "The type of user must be number.");
+                ASSERT_BUSINESS_ERR(
+                    ctxt, status == JSUtils::OK, Status::INVALID_ARGUMENT, "The type of user must be number.");
             }
             ctxt->notifyStatus = true;
         }
@@ -299,18 +291,19 @@ napi_value JsConfig::NotifyDataChange(napi_env env, napi_callback_info info)
                 state = CloudService::NOT_SUPPORT;
             }
             ctxt->status = (GenerateNapiError(state, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-                ? napi_ok : napi_generic_failure;
+                               ? napi_ok
+                               : napi_generic_failure;
             return;
         }
-        int32_t status ;
+        int32_t status;
         if (ctxt->notifyStatus == true) {
             status = proxy->NotifyDataChange(ctxt->extInfo.eventId, ctxt->extInfo.extraData, ctxt->userId);
         } else {
             status = proxy->NotifyDataChange(ctxt->accountId, ctxt->bundleName);
         }
         LOG_DEBUG("NotifyDataChange return %{public}d", status);
-        ctxt->status = (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-            ? napi_ok : napi_generic_failure;
+        ctxt->status =
+            (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
         if (status == Status::INVALID_ARGUMENT) {
             ctxt->error += "The parameter required is a valid value.";
         }
@@ -348,8 +341,8 @@ napi_value JsConfig::QueryStatistics(napi_env env, napi_callback_info info)
         if (argc > 2 && !JSUtils::IsNull(ctxt->env, argv[2])) {
             // 2 is the index of argument storeId
             status = JSUtils::Convert2Value(env, argv[2], ctxt->storeId);
-            ASSERT_BUSINESS_ERR(ctxt, status == JSUtils::OK, Status::INVALID_ARGUMENT,
-                "The type of storeId must be string.");
+            ASSERT_BUSINESS_ERR(
+                ctxt, status == JSUtils::OK, Status::INVALID_ARGUMENT, "The type of storeId must be string.");
         }
     });
 
@@ -373,7 +366,7 @@ napi_value JsConfig::QueryStatistics(napi_env env, napi_callback_info info)
     };
     auto output = [env, ctxt](napi_value& result) {
         result = JSUtils::Convert2JSValue(env, ctxt->result);
-        ASSERT_VALUE(ctxt,  result != nullptr, napi_generic_failure, "output failed");
+        ASSERT_VALUE(ctxt, result != nullptr, napi_generic_failure, "output failed");
     };
     return NapiQueue::AsyncWork(env, ctxt, std::string(__FUNCTION__), execute, output);
 }
@@ -381,14 +374,14 @@ napi_value JsConfig::QueryStatistics(napi_env env, napi_callback_info info)
 napi_value JsConfig::SetGlobalCloudStrategy(napi_env env, napi_callback_info info)
 {
     auto ctxt = std::make_shared<CloudStrategyContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // strategy 1 required parameter, param 1 Optional parameter
         ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         int32_t strategy = -1;
         int status = JSUtils::Convert2ValueExt(env, argv[0], strategy);
-        ASSERT_BUSINESS_ERR(ctxt, status == JSUtils::OK && strategy >= 0 &&
-            strategy < static_cast<int32_t>(Strategy::STRATEGY_BUTT), Status::INVALID_ARGUMENT,
-            "The type of strategy must be StrategyType.");
+        ASSERT_BUSINESS_ERR(ctxt,
+            status == JSUtils::OK && strategy >= 0 && strategy < static_cast<int32_t>(Strategy::STRATEGY_BUTT),
+            Status::INVALID_ARGUMENT, "The type of strategy must be StrategyType.");
         ctxt->strategy = static_cast<Strategy>(strategy);
         // 'argv[1]' represents a vector<CommonType::Value> param or null
         if (argc == 1 || JSUtils::IsNull(env, argv[1])) {
@@ -410,7 +403,8 @@ napi_value JsConfig::SetGlobalCloudStrategy(napi_env env, napi_callback_info inf
                 status = CloudService::NOT_SUPPORT;
             }
             ctxt->status = (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS)
-                               ? napi_ok: napi_generic_failure;
+                               ? napi_ok
+                               : napi_generic_failure;
             return;
         }
         LOG_DEBUG("SetGlobalCloudStrategy execute.");
@@ -433,13 +427,13 @@ napi_value JsConfig::New(napi_env env, napi_callback_info info)
         return self;
     }
 
-    auto finalize = [](napi_env env, void *data, void *hint) {
+    auto finalize = [](napi_env env, void* data, void* hint) {
         LOG_DEBUG("cloudConfig finalize.");
-        auto *config = reinterpret_cast<JsConfig *>(data);
+        auto* config = reinterpret_cast<JsConfig*>(data);
         ASSERT_VOID(config != nullptr, "finalize null!");
         delete config;
     };
-    JsConfig *cloudConfig = new (std::nothrow) JsConfig();
+    JsConfig* cloudConfig = new (std::nothrow) JsConfig();
     ASSERT_ERR(env, cloudConfig != nullptr, Status::INVALID_ARGUMENT, "no memory for cloudConfig.");
     napi_status status = napi_wrap(env, self, cloudConfig, finalize, nullptr, nullptr);
     if (status != napi_ok) {
@@ -459,7 +453,7 @@ napi_value JsConfig::QueryLastSyncInfo(napi_env env, napi_callback_info info)
         QueryLastResults results;
     };
     auto ctxt = std::make_shared<QueryLastSyncInfoContext>();
-    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value *argv) {
+    ctxt->GetCbInfo(env, info, [env, ctxt](size_t argc, napi_value* argv) {
         // less required 2 arguments :: <accountId> <bundleName> , <storeId> is optional
         ASSERT_BUSINESS_ERR(ctxt, argc >= 2, Status::INVALID_ARGUMENT, "The number of parameters is incorrect.");
         // 0 is the index of argument accountId
@@ -503,7 +497,7 @@ napi_value JsConfig::QueryLastSyncInfo(napi_env env, napi_callback_info info)
             (GenerateNapiError(status, ctxt->jsCode, ctxt->error) == Status::SUCCESS) ? napi_ok : napi_generic_failure;
         ctxt->results = std::move(results);
     };
-    auto output = [env, ctxt](napi_value &result) {
+    auto output = [env, ctxt](napi_value& result) {
         result = JSUtils::Convert2JSValue(env, ctxt->results);
         ASSERT_VALUE(ctxt, result != nullptr, napi_generic_failure, "output failed");
     };

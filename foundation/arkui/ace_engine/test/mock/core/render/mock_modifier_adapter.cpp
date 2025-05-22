@@ -17,20 +17,15 @@
 #include "core/components_ng/base/modifier.h"
 
 namespace OHOS::Ace::NG {
-void ModifierAdapter::RemoveModifier(int32_t modifierId)
-{
-}
+void ModifierAdapter::RemoveModifier(int32_t modifierId) {}
 template<>
 void NodeAnimatableProperty<float, AnimatablePropertyFloat>::AnimateWithVelocity(
-    const AnimationOption &option, float value, float velocity, const FinishCallback &finishCallback)
-{
-}
+    const AnimationOption& option, float value, float velocity, const FinishCallback& finishCallback)
+{}
 template<>
 void NodeAnimatableProperty<float, AnimatablePropertyFloat>::SetThresholdType(ThresholdType type)
-{
-}
+{}
 template<>
 void NodeAnimatableProperty<float, AnimatablePropertyFloat>::SetPropertyUnit(PropertyUnit unit)
-{
-}
+{}
 } // namespace OHOS::Ace::NG

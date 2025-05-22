@@ -30,7 +30,7 @@ struct AudioSessionStrategy {
 
 enum class AudioSessionDeactiveReason {
     LOW_PRIORITY = 0, // All audio streams have been interrupted.
-    TIMEOUT = 1, // The audio session remains empty for one minute.
+    TIMEOUT = 1,      // The audio session remains empty for one minute.
 };
 
 struct AudioSessionDeactiveEvent {

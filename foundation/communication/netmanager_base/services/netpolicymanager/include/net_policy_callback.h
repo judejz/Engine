@@ -38,14 +38,14 @@ public:
      * @param callback Interface type pointer.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t RegisterNetPolicyCallbackAsync(const sptr<INetPolicyCallback> &callback);
+    int32_t RegisterNetPolicyCallbackAsync(const sptr<INetPolicyCallback>& callback);
 
     /**
      * Unregister net policy callback.
      * @param callback Interface type pointer.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t UnregisterNetPolicyCallbackAsync(const sptr<INetPolicyCallback> &callback);
+    int32_t UnregisterNetPolicyCallbackAsync(const sptr<INetPolicyCallback>& callback);
 
     /**
      * Notify this uid's policy is changed.
@@ -68,14 +68,14 @@ public:
      * @param quotaPolicies The struct vector of quotaPolicies.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t NotifyNetQuotaPolicyChangeAsync(const std::vector<NetQuotaPolicy> &quotaPolicies);
+    int32_t NotifyNetQuotaPolicyChangeAsync(const std::vector<NetQuotaPolicy>& quotaPolicies);
 
     /**
      * Notify when metered ifaces is changed.
      * @param ifaces The string vector of ifaces.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t NotifyNetMeteredIfacesChangeAsync(std::vector<std::string> &ifaces);
+    int32_t NotifyNetMeteredIfacesChangeAsync(std::vector<std::string>& ifaces);
 
     /**
      * Notify when background policy is changed.
@@ -86,12 +86,12 @@ public:
     int32_t NotifyNetBackgroundPolicyChangeAsync(bool isAllowed);
 
 private:
-    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback);
-    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback);
+    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback);
+    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback);
     int32_t NotifyNetUidPolicyChange(uint32_t uid, uint32_t policy);
     int32_t NotifyNetUidRuleChange(uint32_t uid, uint32_t rule);
-    int32_t NotifyNetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies);
-    int32_t NotifyNetMeteredIfacesChange(std::vector<std::string> &ifaces);
+    int32_t NotifyNetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies);
+    int32_t NotifyNetMeteredIfacesChange(std::vector<std::string>& ifaces);
     int32_t NotifyNetBackgroundPolicyChange(bool isAllowed);
 
 private:

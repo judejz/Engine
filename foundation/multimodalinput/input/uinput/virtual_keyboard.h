@@ -28,10 +28,11 @@ public:
     VirtualKeyboard();
     DISALLOW_COPY_AND_MOVE(VirtualKeyboard);
     ~VirtualKeyboard() = default;
-protected:
-    const std::vector<uint32_t> &GetEventTypes() const override;
 
-    const std::vector<uint32_t> &GetKeys() const override;
+protected:
+    const std::vector<uint32_t>& GetEventTypes() const override;
+
+    const std::vector<uint32_t>& GetKeys() const override;
 };
 } // namespace MMI
 } // namespace OHOS

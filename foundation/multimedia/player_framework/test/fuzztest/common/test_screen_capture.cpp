@@ -36,13 +36,9 @@ void TestScreenCaptureCallbackTest::OnVideoBufferAvailable(bool isReady)
     cout << "OnVideoBufferAvailable received: " << isReady << endl;
 }
 
-TestScreenCapture::TestScreenCapture()
-{
-}
+TestScreenCapture::TestScreenCapture() {}
 
-TestScreenCapture::~TestScreenCapture()
-{
-}
+TestScreenCapture::~TestScreenCapture() {}
 
 bool TestScreenCapture::CreateScreenCapture()
 {
@@ -111,7 +107,7 @@ int32_t TestScreenCapture::SetCanvasRotation(bool canvasRotation)
     return screenCapture->SetCanvasRotation(canvasRotation);
 }
 
-int32_t TestScreenCapture::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type)
+int32_t TestScreenCapture::AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type)
 {
     if (screenCapture == nullptr) {
         return MSERR_INVALID_OPERATION;
@@ -119,7 +115,7 @@ int32_t TestScreenCapture::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audi
     return screenCapture->AcquireAudioBuffer(audioBuffer, type);
 }
 
-sptr<OHOS::SurfaceBuffer> TestScreenCapture::AcquireVideoBuffer(int32_t &fence, int64_t &timestamp, Rect &damage)
+sptr<OHOS::SurfaceBuffer> TestScreenCapture::AcquireVideoBuffer(int32_t& fence, int64_t& timestamp, Rect& damage)
 {
     if (screenCapture == nullptr) {
         cout << "error! screenCapture == nullptr!" << endl;

@@ -25,15 +25,14 @@ using namespace OHOS::Media::Test;
 // @fixture(tags=stdstream)
 FIXTURE(TestStdStreamPlayerFast)
 {
-    DATA_PROVIDER(musicUrls, 1,
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP3/mp3_stream")));
+    DATA_PROVIDER(musicUrls, 1, DATA_GROUP(std::string(RESOURCE_DIR "/MP3/mp3_stream")));
 
     // @test(data="musicUrls")
     PTEST((std::string url), Test single player play std stream seekable, and finished automatically)
     {
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
-        auto testsrc = TestSource::CreateTestSource(url, TestSourceType::STREAM,
-                                                    OHOS::Media::Plugin::Seekable::SEEKABLE);
+        auto testsrc =
+            TestSource::CreateTestSource(url, TestSourceType::STREAM, OHOS::Media::Plugin::Seekable::SEEKABLE);
         ASSERT_EQ(0, player->SetSource(testsrc));
         ASSERT_EQ(0, player->Prepare());
         ASSERT_EQ(0, player->Play());
@@ -46,8 +45,8 @@ FIXTURE(TestStdStreamPlayerFast)
     PTEST((std::string url), Test single player play std stream unseekable, and finished automatically)
     {
         std::unique_ptr<TestPlayer> player = TestPlayer::Create();
-        auto testsrc = TestSource::CreateTestSource(url, TestSourceType::STREAM,
-                                                    OHOS::Media::Plugin::Seekable::UNSEEKABLE);
+        auto testsrc =
+            TestSource::CreateTestSource(url, TestSourceType::STREAM, OHOS::Media::Plugin::Seekable::UNSEEKABLE);
         ASSERT_EQ(0, player->SetSource(testsrc));
         ASSERT_EQ(0, player->Prepare());
         ASSERT_EQ(0, player->Play());

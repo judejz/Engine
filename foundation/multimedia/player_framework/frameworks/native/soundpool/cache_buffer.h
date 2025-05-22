@@ -29,7 +29,7 @@ namespace Media {
 using namespace MediaAVCodec;
 
 struct AudioBufferEntry {
-    AudioBufferEntry(uint8_t *buf, int32_t length) : buffer(std::move(buf)), size(length) {}
+    AudioBufferEntry(uint8_t* buf, int32_t length) : buffer(std::move(buf)), size(length) {}
     ~AudioBufferEntry()
     {
         if (buffer != nullptr) {
@@ -37,24 +37,21 @@ struct AudioBufferEntry {
             buffer = nullptr;
         }
     }
-    uint8_t *buffer;
+    uint8_t* buffer;
     int32_t size;
 };
 
-class CacheBuffer :
-    public AudioStandard::AudioRendererWriteCallback,
-    public AudioStandard::AudioRendererFirstFrameWritingCallback,
-    public std::enable_shared_from_this<CacheBuffer> {
+class CacheBuffer : public AudioStandard::AudioRendererWriteCallback,
+                    public AudioStandard::AudioRendererFirstFrameWritingCallback,
+                    public std::enable_shared_from_this<CacheBuffer> {
 public:
-    CacheBuffer(const Format &trackFormat,
-        const std::deque<std::shared_ptr<AudioBufferEntry>> &cacheData,
-        const size_t &cacheDataTotalSize,
-        const int32_t &soundID, const int32_t &streamID);
+    CacheBuffer(const Format& trackFormat, const std::deque<std::shared_ptr<AudioBufferEntry>>& cacheData,
+        const size_t& cacheDataTotalSize, const int32_t& soundID, const int32_t& streamID);
     ~CacheBuffer();
     void OnWriteData(size_t length) override;
     void OnFirstFrameWriting(uint64_t latency) override;
-    int32_t PreparePlay(const int32_t streamID, const AudioStandard::AudioRendererInfo audioRendererInfo,
-        const PlayParams playParams);
+    int32_t PreparePlay(
+        const int32_t streamID, const AudioStandard::AudioRendererInfo audioRendererInfo, const PlayParams playParams);
     int32_t DoPlay(const int32_t streamID);
     int32_t Release();
     int32_t Stop(const int32_t streamID);
@@ -63,9 +60,9 @@ public:
     int32_t SetPriority(const int32_t streamID, const int32_t priority);
     int32_t SetLoop(const int32_t streamID, const int32_t loop);
     int32_t SetParallelPlayFlag(const int32_t streamID, const bool parallelPlayFlag);
-    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback);
-    int32_t SetCacheBufferCallback(const std::shared_ptr<ISoundPoolCallback> &callback);
-    int32_t SetFrameWriteCallback(const std::shared_ptr<ISoundPoolFrameWriteCallback> &callback);
+    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback);
+    int32_t SetCacheBufferCallback(const std::shared_ptr<ISoundPoolCallback>& callback);
+    int32_t SetFrameWriteCallback(const std::shared_ptr<ISoundPoolFrameWriteCallback>& callback);
 
     bool IsRunning() const
     {
@@ -88,8 +85,8 @@ private:
     static constexpr int32_t NORMAL_PLAY_RENDERER_FLAGS = 0;
     static constexpr int32_t LOW_LATENCY_PLAY_RENDERER_FLAGS = 1;
 
-    std::unique_ptr<AudioStandard::AudioRenderer> CreateAudioRenderer(const int32_t streamID,
-        const AudioStandard::AudioRendererInfo audioRendererInfo, const PlayParams playParams);
+    std::unique_ptr<AudioStandard::AudioRenderer> CreateAudioRenderer(
+        const int32_t streamID, const AudioStandard::AudioRendererInfo audioRendererInfo, const PlayParams playParams);
     int32_t ReCombineCacheData();
     int32_t DealPlayParamsBeforePlay(const int32_t streamID, const PlayParams playParams);
     static AudioStandard::AudioRendererRate CheckAndAlignRendererRate(const int32_t rate);

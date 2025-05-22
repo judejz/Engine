@@ -21,12 +21,12 @@
 
 namespace DistributedDB {
 
-int GetPathSecurityOption(const std::string &filePath, SecurityOption &secOpt)
+int GetPathSecurityOption(const std::string& filePath, SecurityOption& secOpt)
 {
     return RuntimeContext::GetInstance()->GetSecurityOption(filePath, secOpt);
 }
 
-std::string GetDbDir(const std::string &subDir, DbType type)
+std::string GetDbDir(const std::string& subDir, DbType type)
 {
     switch (type) {
         case DbType::MAIN:
@@ -41,20 +41,20 @@ std::string GetDbDir(const std::string &subDir, DbType type)
     return "";
 }
 
-std::string GetDatabasePath(const KvDBProperties &kvDBProp)
+std::string GetDatabasePath(const KvDBProperties& kvDBProp)
 {
     return GetSubDirPath(kvDBProp) + "/" + DBConstant::MAINDB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-        DBConstant::DB_EXTENSION;
+           DBConstant::DB_EXTENSION;
 }
 
-std::string GetSubDirPath(const KvDBProperties &kvDBProp)
+std::string GetSubDirPath(const KvDBProperties& kvDBProp)
 {
     std::string dataDir = kvDBProp.GetStringProp(KvDBProperties::DATA_DIR, "");
     std::string identifierDir = kvDBProp.GetStringProp(KvDBProperties::IDENTIFIER_DIR, "");
     return dataDir + "/" + identifierDir + "/" + DBConstant::SINGLE_SUB_DIR;
 }
 
-int ClearIncompleteDatabase(const KvDBProperties &kvDBPro)
+int ClearIncompleteDatabase(const KvDBProperties& kvDBPro)
 {
     std::string dbSubDir = GetSubDirPath(kvDBPro);
     if (OS::CheckPathExistence(dbSubDir + DBConstant::PATH_POSTFIX_DB_INCOMPLETE)) {
@@ -67,10 +67,10 @@ int ClearIncompleteDatabase(const KvDBProperties &kvDBPro)
     return E_OK;
 }
 
-int CreateNewDirsAndSetSecOption(const OpenDbProperties &option)
+int CreateNewDirsAndSetSecOption(const OpenDbProperties& option)
 {
     std::vector<std::string> dbDir { DBConstant::MAINDB_DIR, DBConstant::METADB_DIR, DBConstant::CACHEDB_DIR };
-    for (const auto &item : dbDir) {
+    for (const auto& item : dbDir) {
         if (OS::CheckPathExistence(option.subdir + "/" + item)) {
             continue;
         }
@@ -78,8 +78,8 @@ int CreateNewDirsAndSetSecOption(const OpenDbProperties &option)
         // Dir and old db file not existed, it means that the database is newly created
         // need create flag of database not incomplete
         if (!OS::CheckPathExistence(option.subdir + DBConstant::PATH_POSTFIX_DB_INCOMPLETE) &&
-            !OS::CheckPathExistence(option.subdir + "/" + DBConstant::SINGLE_VER_DATA_STORE +
-            DBConstant::DB_EXTENSION) &&
+            !OS::CheckPathExistence(
+                option.subdir + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION) &&
             OS::CreateFileByFileName(option.subdir + DBConstant::PATH_POSTFIX_DB_INCOMPLETE) != E_OK) {
             LOGE("Fail to create the token of database incompleted! errCode = [E_SYSTEM_API_FAIL]");
             return -E_SYSTEM_API_FAIL;
@@ -96,8 +96,9 @@ int CreateNewDirsAndSetSecOption(const OpenDbProperties &option)
 
         SecurityOption secOption = option.securityOpt;
         if (item == DBConstant::METADB_DIR) {
-            secOption.securityLabel = ((option.securityOpt.securityLabel >= SecurityLabel::S2) ?
-                SecurityLabel::S2 : option.securityOpt.securityLabel);
+            secOption.securityLabel =
+                ((option.securityOpt.securityLabel >= SecurityLabel::S2) ? SecurityLabel::S2
+                                                                         : option.securityOpt.securityLabel);
             secOption.securityFlag = SecurityFlag::ECE;
         }
 
@@ -110,7 +111,7 @@ int CreateNewDirsAndSetSecOption(const OpenDbProperties &option)
     return E_OK;
 }
 
-int GetExistedSecOpt(const OpenDbProperties &opt, SecurityOption &secOption)
+int GetExistedSecOpt(const OpenDbProperties& opt, SecurityOption& secOption)
 {
     // Check the existence of the database, include the origin database and the database in the 'main' directory.
     auto mainDbDir = GetDbDir(opt.subdir, DbType::MAIN);
@@ -139,8 +140,8 @@ int GetExistedSecOpt(const OpenDbProperties &opt, SecurityOption &secOption)
     return errCode;
 }
 
-void InitCommitNotifyDataKeyStatus(SingleVerNaturalStoreCommitNotifyData *committedData, const Key &hashKey,
-    const DataOperStatus &dataStatus)
+void InitCommitNotifyDataKeyStatus(
+    SingleVerNaturalStoreCommitNotifyData* committedData, const Key& hashKey, const DataOperStatus& dataStatus)
 {
     if (committedData == nullptr) {
         return;

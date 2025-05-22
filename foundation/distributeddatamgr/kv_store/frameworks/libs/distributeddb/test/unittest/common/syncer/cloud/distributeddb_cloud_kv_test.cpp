@@ -45,19 +45,20 @@ public:
     void SetUp();
     void TearDown();
     void InsertRecord(int num);
-    void SetDeviceId(const Key &key, const std::string &deviceId);
-    void SetFlag(const Key &key, LogInfoFlag flag);
-    int CheckFlag(const Key &key, LogInfoFlag flag);
-    int CheckLogTable(const std::string &deviceId);
-    int CheckWaterMark(const std::string &key);
-    int ChangeUserId(const std::string &deviceId, const std::string &wantUserId);
-    int ChangeHashKey(const std::string &deviceId);
+    void SetDeviceId(const Key& key, const std::string& deviceId);
+    void SetFlag(const Key& key, LogInfoFlag flag);
+    int CheckFlag(const Key& key, LogInfoFlag flag);
+    int CheckLogTable(const std::string& deviceId);
+    int CheckWaterMark(const std::string& key);
+    int ChangeUserId(const std::string& deviceId, const std::string& wantUserId);
+    int ChangeHashKey(const std::string& deviceId);
+
 protected:
-    DBStatus GetKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId, KvStoreNbDelegate::Option option,
+    DBStatus GetKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId, KvStoreNbDelegate::Option option,
         bool invalidSchema = false);
-    void CloseKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId);
-    void BlockSync(KvStoreNbDelegate *delegate, DBStatus expectDBStatus, CloudSyncOption option,
-        int expectSyncResult = OK);
+    void CloseKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId);
+    void BlockSync(
+        KvStoreNbDelegate* delegate, DBStatus expectDBStatus, CloudSyncOption option, int expectSyncResult = OK);
     static DataBaseSchema GetDataBaseSchema(bool invalidSchema);
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_ = nullptr;
     std::shared_ptr<VirtualCloudDb> virtualCloudDb2_ = nullptr;
@@ -65,8 +66,8 @@ protected:
     KvStoreNbDelegate* kvDelegatePtrS1_ = nullptr;
     KvStoreNbDelegate* kvDelegatePtrS2_ = nullptr;
     SyncProcess lastProcess_;
-    VirtualCommunicatorAggregator *communicatorAggregator_ = nullptr;
-    KvVirtualDevice *deviceB_ = nullptr;
+    VirtualCommunicatorAggregator* communicatorAggregator_ = nullptr;
+    KvVirtualDevice* deviceB_ = nullptr;
 };
 
 void DistributedDBCloudKvTest::SetUpTestCase()
@@ -141,8 +142,8 @@ void DistributedDBCloudKvTest::TearDown()
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(nullptr);
 }
 
-void DistributedDBCloudKvTest::BlockSync(KvStoreNbDelegate *delegate, DBStatus expectDBStatus, CloudSyncOption option,
-    int expectSyncResult)
+void DistributedDBCloudKvTest::BlockSync(
+    KvStoreNbDelegate* delegate, DBStatus expectDBStatus, CloudSyncOption option, int expectSyncResult)
 {
     if (delegate == nullptr) {
         return;
@@ -151,10 +152,10 @@ void DistributedDBCloudKvTest::BlockSync(KvStoreNbDelegate *delegate, DBStatus e
     std::condition_variable cv;
     bool finish = false;
     SyncProcess last;
-    auto callback = [expectDBStatus, &last, &cv, &dataMutex, &finish, &option](const std::map<std::string,
-        SyncProcess> &process) {
+    auto callback = [expectDBStatus, &last, &cv, &dataMutex, &finish, &option](
+                        const std::map<std::string, SyncProcess>& process) {
         size_t notifyCnt = 0;
-        for (const auto &item: process) {
+        for (const auto& item : process) {
             LOGD("user = %s, status = %d", item.first.c_str(), item.second.process);
             if (item.second.process != DistributedDB::FINISHED) {
                 continue;
@@ -175,9 +176,7 @@ void DistributedDBCloudKvTest::BlockSync(KvStoreNbDelegate *delegate, DBStatus e
     EXPECT_EQ(actualRet, expectSyncResult);
     if (actualRet == OK) {
         std::unique_lock<std::mutex> uniqueLock(dataMutex);
-        cv.wait(uniqueLock, [&finish]() {
-            return finish;
-        });
+        cv.wait(uniqueLock, [&finish]() { return finish; });
     }
     lastProcess_ = last;
 }
@@ -206,11 +205,11 @@ DataBaseSchema DistributedDBCloudKvTest::GetDataBaseSchema(bool invalidSchema)
     return schema;
 }
 
-DBStatus DistributedDBCloudKvTest::GetKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId,
-    KvStoreNbDelegate::Option option, bool invalidSchema)
+DBStatus DistributedDBCloudKvTest::GetKvStore(
+    KvStoreNbDelegate*& delegate, const std::string& storeId, KvStoreNbDelegate::Option option, bool invalidSchema)
 {
     DBStatus openRet = OK;
-    g_mgr.GetKvStore(storeId, option, [&openRet, &delegate](DBStatus status, KvStoreNbDelegate *openDelegate) {
+    g_mgr.GetKvStore(storeId, option, [&openRet, &delegate](DBStatus status, KvStoreNbDelegate* openDelegate) {
         openRet = status;
         delegate = openDelegate;
     });
@@ -227,7 +226,7 @@ DBStatus DistributedDBCloudKvTest::GetKvStore(KvStoreNbDelegate *&delegate, cons
     return delegate->SetCloudDbSchema(schemas);
 }
 
-void DistributedDBCloudKvTest::CloseKvStore(KvStoreNbDelegate *&delegate, const std::string &storeId)
+void DistributedDBCloudKvTest::CloseKvStore(KvStoreNbDelegate*& delegate, const std::string& storeId)
 {
     if (delegate != nullptr) {
         ASSERT_EQ(g_mgr.CloseKvStore(delegate), OK);
@@ -247,21 +246,21 @@ void DistributedDBCloudKvTest::CloseKvStore(KvStoreNbDelegate *&delegate, const 
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync001, TestSize.Level0)
 {
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
-    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string &origin) {
+    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string& origin) {
         LOGW("origin is %s", origin.c_str());
         return origin + "1";
     });
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 1u);
         EXPECT_EQ(table.second.upLoadInfo.insertCount, 1u);
     }
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
-        EXPECT_EQ(table.second.downLoadInfo.total, 2u); // download 2 records
+    for (const auto& table : lastProcess_.tableProcess) {
+        EXPECT_EQ(table.second.downLoadInfo.total, 2u);       // download 2 records
         EXPECT_EQ(table.second.downLoadInfo.insertCount, 2u); // download 2 records
     }
     Value actualValue;
@@ -270,7 +269,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync001, TestSize.Level0)
     kvDelegatePtrS1_->SetGenCloudVersionCallback(nullptr);
     auto result = kvDelegatePtrS2_->GetCloudVersion("");
     EXPECT_EQ(result.first, OK);
-    for (const auto &item : result.second) {
+    for (const auto& item : result.second) {
         EXPECT_EQ(item.second, "1");
     }
 }
@@ -289,10 +288,10 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync002, TestSize.Level0)
      * @tc.expected: step1. both put ok
      */
     communicatorAggregator_->SetLocalDeviceId("DEVICES_A");
-    Key key1 = {'k', '1'};
-    Value expectValue1 = {'v', '1'};
-    Key key2 = {'k', '2'};
-    Value expectValue2 = {'v', '2'};
+    Key key1 = { 'k', '1' };
+    Value expectValue1 = { 'v', '1' };
+    Key key2 = { 'k', '2' };
+    Value expectValue2 = { 'v', '2' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key1, expectValue1), OK);
     ASSERT_EQ(kvDelegatePtrS2_->Put(key2, expectValue2), OK);
     /**
@@ -335,11 +334,11 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync003, TestSize.Level0)
      * @tc.steps: step1. store1 put (k1,v1) store2 put (k1,v2)
      * @tc.expected: step1. both put ok
      */
-    Key key = {'k', '1'};
-    Value expectValue1 = {'v', '1'};
+    Key key = { 'k', '1' };
+    Value expectValue1 = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue1), OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep for 100ms
-    Value expectValue2 = {'v', '2'};
+    Value expectValue2 = { 'v', '2' };
     ASSERT_EQ(kvDelegatePtrS2_->Put(key, expectValue2), OK);
     /**
      * @tc.steps: step2. both store1 and store2 sync
@@ -372,8 +371,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync004, TestSize.Level0)
      * @tc.steps: step1. store1 put (k1,v1) and both sync
      * @tc.expected: step1. put ok and both sync ok
      */
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
@@ -402,18 +401,18 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync004, TestSize.Level0)
 HWTEST_F(DistributedDBCloudKvTest, NormalSync005, TestSize.Level1)
 {
     for (int i = 0; i < 60; ++i) { // sync 60 records
-        Key key = {'k'};
-        Value expectValue = {'v'};
+        Key key = { 'k' };
+        Value expectValue = { 'v' };
         key.push_back(static_cast<uint8_t>(i));
         expectValue.push_back(static_cast<uint8_t>(i));
         ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
     }
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
-    for (const auto &process : lastProcess_.tableProcess) {
+    for (const auto& process : lastProcess_.tableProcess) {
         EXPECT_EQ(process.second.upLoadInfo.insertCount, 60u); // sync 60 records
     }
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
-    for (const auto &process : lastProcess_.tableProcess) {
+    for (const auto& process : lastProcess_.tableProcess) {
         EXPECT_EQ(process.second.downLoadInfo.insertCount, 60u); // sync 60 records
     }
 }
@@ -427,11 +426,11 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync005, TestSize.Level1)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync006, TestSize.Level0)
 {
-    Key k1 = {'k', '1'};
-    Key k2 = {'k', '2'};
-    Value v1 = {'v', '1'};
-    Value v2 = {'v', '2'};
-    Value v3 = {'v', '3'};
+    Key k1 = { 'k', '1' };
+    Key k2 = { 'k', '2' };
+    Value v1 = { 'v', '1' };
+    Value v2 = { 'v', '2' };
+    Value v3 = { 'v', '3' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(k1, v1), OK);
     ASSERT_EQ(kvDelegatePtrS1_->Put(k2, v2), OK);
     ASSERT_EQ(kvDelegatePtrS1_->Put(k2, v3), OK);
@@ -453,13 +452,13 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync006, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync007, TestSize.Level0)
 {
-    Key k1 = {'k', '1'};
-    Key k2 = {'k', '2'};
-    Key k3 = {'k', '3'};
-    Key k4 = {'k', '4'};
-    Value v1 = {'v', '1'};
-    Value v2 = {'v', '2'};
-    Value v3 = {'v', '3'};
+    Key k1 = { 'k', '1' };
+    Key k2 = { 'k', '2' };
+    Key k3 = { 'k', '3' };
+    Key k4 = { 'k', '4' };
+    Value v1 = { 'v', '1' };
+    Value v2 = { 'v', '2' };
+    Value v3 = { 'v', '3' };
     ASSERT_EQ(kvDelegatePtrS2_->Put(k1, v1), OK);
     ASSERT_EQ(kvDelegatePtrS2_->Put(k2, v1), OK);
     ASSERT_EQ(kvDelegatePtrS2_->Put(k3, v1), OK);
@@ -483,8 +482,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync007, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync008, TestSize.Level0)
 {
-    Key k1 = {'k', '1'};
-    Value v1 = {'v', '1'};
+    Key k1 = { 'k', '1' };
+    Value v1 = { 'v', '1' };
     deviceB_->PutData(k1, v1, 1u, 0); // 1 is current timestamp
     deviceB_->Sync(SyncMode::SYNC_MODE_PUSH_ONLY, true);
     Value actualValue;
@@ -508,12 +507,12 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync008, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync009, TestSize.Level0)
 {
-    Key k1 = {'k', '1'};
-    Key k2 = {'k', '2'};
-    Key k3 = {'k', '3'};
-    Value v1 = {'v', '1'};
-    Value v2 = {'v', '2'};
-    Value v3 = {'v', '3'};
+    Key k1 = { 'k', '1' };
+    Key k2 = { 'k', '2' };
+    Key k3 = { 'k', '3' };
+    Value v1 = { 'v', '1' };
+    Value v2 = { 'v', '2' };
+    Value v3 = { 'v', '3' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(k1, v1), OK);
     ASSERT_EQ(kvDelegatePtrS1_->Put(k2, v1), OK);
     ASSERT_EQ(kvDelegatePtrS1_->Delete(k1), OK);
@@ -536,25 +535,25 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync009, TestSize.Level0)
 HWTEST_F(DistributedDBCloudKvTest, NormalSync010, TestSize.Level0)
 {
     // add <k1, v1>, sync to cloud with user1
-    Key key1 = {'k', '1'};
-    Value expectValue1 = {'v', '1'};
+    Key key1 = { 'k', '1' };
+    Value expectValue1 = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key1, expectValue1), OK);
     CloudSyncOption option;
     option.users.push_back(USER_ID);
     option.devices.push_back("cloud");
     BlockSync(kvDelegatePtrS1_, OK, option);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 1u);
     }
 
     // add <k2, v2>, sync to cloud with user2
-    Key key2 = {'k', '2'};
-    Value expectValue2 = {'v', '2'};
+    Key key2 = { 'k', '2' };
+    Value expectValue2 = { 'v', '2' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key2, expectValue2), OK);
     option.users.clear();
     option.users.push_back(USER_ID_2);
     BlockSync(kvDelegatePtrS1_, OK, option);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 2u);
     }
 
@@ -562,7 +561,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync010, TestSize.Level0)
     option.users.push_back(USER_ID);
     option.users.push_back(USER_ID_2);
     BlockSync(kvDelegatePtrS2_, OK, option);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.downLoadInfo.total, 2u);
     }
     Value actualValue;
@@ -604,18 +603,18 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync011, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync012, TestSize.Level0)
 {
-    KvStoreNbDelegate *memoryDB1 = nullptr;
+    KvStoreNbDelegate* memoryDB1 = nullptr;
     KvStoreNbDelegate::Option option1;
     option1.isMemoryDb = true;
     GetKvStore(memoryDB1, STORE_ID_3, option1);
     ASSERT_NE(memoryDB1, nullptr);
-    KvStoreNbDelegate *memoryDB2 = nullptr;
+    KvStoreNbDelegate* memoryDB2 = nullptr;
     KvStoreNbDelegate::Option option2;
     option2.isMemoryDb = true;
     GetKvStore(memoryDB2, STORE_ID_4, option2);
     EXPECT_NE(memoryDB2, nullptr);
-    Key key1 = {'k', '1'};
-    Value expectValue1 = {'v', '1'};
+    Key key1 = { 'k', '1' };
+    Value expectValue1 = { 'v', '1' };
     EXPECT_EQ(memoryDB1->Put(key1, expectValue1), OK);
     BlockSync(memoryDB1, OK, g_CloudSyncoption);
     BlockSync(memoryDB2, OK, g_CloudSyncoption);
@@ -647,26 +646,22 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync013, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync014, TestSize.Level1)
 {
-    g_mgr.SetSyncActivationCheckCallback([] (const std::string &userId, const std::string &appId,
-        const std::string &storeId)-> bool {
-        return true;
-    });
+    g_mgr.SetSyncActivationCheckCallback(
+        [](const std::string& userId, const std::string& appId, const std::string& storeId) -> bool { return true; });
 
     KvStoreNbDelegate* kvDelegatePtrS3_ = nullptr;
     KvStoreNbDelegate::Option option;
     option.syncDualTupleMode = true;
     GetKvStore(kvDelegatePtrS3_, STORE_ID_3, option);
-    Key key = {'k', '1'};
-    Value value = {'v', '1'};
+    Key key = { 'k', '1' };
+    Value value = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS3_->Put(key, value), OK);
 
     virtualCloudDb_->SetBlockTime(2000); // 2000ms
     std::thread thread([&]() {
         std::this_thread::sleep_for(std::chrono::milliseconds(1000)); // sleep for 1000ms
-        g_mgr.SetSyncActivationCheckCallback([] (const std::string &userId, const std::string &appId,
-            const std::string &storeId)-> bool {
-            return false;
-        });
+        g_mgr.SetSyncActivationCheckCallback([](const std::string& userId, const std::string& appId,
+                                                 const std::string& storeId) -> bool { return false; });
         RuntimeContext::GetInstance()->NotifyUserChanged();
     });
     BlockSync(kvDelegatePtrS3_, USER_CHANGED, g_CloudSyncoption);
@@ -683,15 +678,15 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync014, TestSize.Level1)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync015, TestSize.Level0)
 {
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
     auto option = g_CloudSyncoption;
-    auto action = static_cast<uint32_t>(LockAction::INSERT) | static_cast<uint32_t>(LockAction::UPDATE)
-        | static_cast<uint32_t>(LockAction::DELETE) | static_cast<uint32_t>(LockAction::DOWNLOAD);
+    auto action = static_cast<uint32_t>(LockAction::INSERT) | static_cast<uint32_t>(LockAction::UPDATE) |
+                  static_cast<uint32_t>(LockAction::DELETE) | static_cast<uint32_t>(LockAction::DOWNLOAD);
     option.lockAction = static_cast<LockAction>(action);
     BlockSync(kvDelegatePtrS1_, OK, option);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 1u);
     }
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
@@ -712,18 +707,18 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync015, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync016, TestSize.Level0)
 {
-    Key key = {'k', '1'};
-    Value value1 = {'v', '1'};
+    Key key = { 'k', '1' };
+    Value value1 = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value1), OK);
-    Value value2 = {'v', '2'};
+    Value value2 = { 'v', '2' };
     ASSERT_EQ(kvDelegatePtrS2_->Put(key, value2), OK);
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
 
-    Value value3 = {'v', '3'};
+    Value value3 = { 'v', '3' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value3), OK);
-    virtualCloudDb_->SetInsertHook([](VBucket &record) {
-        for (auto &recordData : record) {
+    virtualCloudDb_->SetInsertHook([](VBucket& record) {
+        for (auto& recordData : record) {
             std::string insertKey = "key";
             Type insertValue = "k1";
             EXPECT_FALSE(recordData.first == insertKey && recordData.second == insertValue);
@@ -742,8 +737,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync016, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync017, TestSize.Level0)
 {
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
     ASSERT_EQ(kvDelegatePtrS1_->Delete(key), OK);
@@ -765,12 +760,12 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync018, TestSize.Level0)
      * @tc.steps:step1. Get two Memory DB.
      * @tc.expected: step1 OK.
      */
-    KvStoreNbDelegate *memoryDB1 = nullptr;
+    KvStoreNbDelegate* memoryDB1 = nullptr;
     KvStoreNbDelegate::Option option1;
     option1.isMemoryDb = true;
     GetKvStore(memoryDB1, STORE_ID_3, option1);
     ASSERT_NE(memoryDB1, nullptr);
-    KvStoreNbDelegate *memoryDB2 = nullptr;
+    KvStoreNbDelegate* memoryDB2 = nullptr;
     KvStoreNbDelegate::Option option2;
     option2.isMemoryDb = true;
     GetKvStore(memoryDB2, STORE_ID_4, option2);
@@ -787,7 +782,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync018, TestSize.Level0)
         std::string valueStr = "v_" + std::to_string(i);
         Key key(keyStr.begin(), keyStr.end());
         Value value(valueStr.begin(), valueStr.end());
-        entries.push_back({key, value});
+        entries.push_back({ key, value });
     }
     EXPECT_EQ(memoryDB1->PutBatch(entries), OK);
     BlockSync(memoryDB1, OK, g_CloudSyncoption);
@@ -819,8 +814,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync018, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync019, TestSize.Level0)
 {
-    Key k1 = {'k', '1'};
-    Value v1 = {'v', '1'};
+    Key k1 = { 'k', '1' };
+    Value v1 = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS2_->Put(k1, v1), OK);
     deviceB_->Sync(SyncMode::SYNC_MODE_PULL_ONLY, true);
 
@@ -842,8 +837,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync020, TestSize.Level0)
      * @tc.steps:step1. Inserts a piece of data.
      * @tc.expected: step1 OK.
      */
-    Key k1 = {'k', '1'};
-    Value v1 = {'v', '1'};
+    Key k1 = { 'k', '1' };
+    Value v1 = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(k1, v1), OK);
     /**
      * @tc.steps:step2. sync with two users.
@@ -859,7 +854,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync020, TestSize.Level0)
      * @tc.steps:step3. Check upLoadInfo.batchIndex of two users.
      * @tc.expected: Both users have a upLoadInfo.batchIndex of 1.
      */
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.batchIndex, 1u);
     }
 }
@@ -877,15 +872,15 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync021, TestSize.Level0)
      * @tc.steps:step1. store2 GetCloudVersion.
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
-    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string &origin) {
+    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string& origin) {
         LOGW("origin is %s", origin.c_str());
         return origin + "1";
     });
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 1u);
     }
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
@@ -906,7 +901,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync021, TestSize.Level0)
     Value actualValueB;
     std::string deviceB = DBCommon::TransferStringToHex(DBCommon::TransferHashString("DEVICE_B"));
     std::string versionDeviceBStr = "naturalbase_cloud_version_" + deviceB;
-    const char *buffer = versionDeviceBStr.c_str();
+    const char* buffer = versionDeviceBStr.c_str();
     for (uint32_t i = 0; i < versionDeviceBStr.size(); i++) {
         keyB.emplace_back(buffer[i]);
     }
@@ -926,11 +921,11 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync022, TestSize.Level0)
      * @tc.steps:step1. Get Memory DB.
      * @tc.expected: step1 OK.
      */
-    KvStoreNbDelegate *memoryDB1 = nullptr;
+    KvStoreNbDelegate* memoryDB1 = nullptr;
     KvStoreNbDelegate::Option option;
     option.isMemoryDb = true;
     DBStatus openRet = OK;
-    g_mgr.GetKvStore(STORE_ID_4, option, [&openRet, &memoryDB1](DBStatus status, KvStoreNbDelegate *openDelegate) {
+    g_mgr.GetKvStore(STORE_ID_4, option, [&openRet, &memoryDB1](DBStatus status, KvStoreNbDelegate* openDelegate) {
         openRet = status;
         memoryDB1 = openDelegate;
     });
@@ -958,8 +953,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync022, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSync023, TestSize.Level0)
 {
-    Key k1 = {'k', '1'};
-    Value v1 = {'v', '1'};
+    Key k1 = { 'k', '1' };
+    Value v1 = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(k1, v1), OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(100)); // sleep 100ms
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
@@ -984,8 +979,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync024, TestSize.Level0)
      * @tc.steps:step1. Device A inserts data and synchronizes, then Device B synchronizes.
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
@@ -1001,9 +996,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync024, TestSize.Level0)
      * @tc.expected: step3 OK.
      */
     int insertNum = 0;
-    virtualCloudDb_->SetInsertHook([&insertNum](VBucket &record) {
-        insertNum++;
-    });
+    virtualCloudDb_->SetInsertHook([&insertNum](VBucket& record) { insertNum++; });
     ASSERT_EQ(kvDelegatePtrS2_->Put(key, value), OK);
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
     EXPECT_TRUE(insertNum > 0);
@@ -1031,8 +1024,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync026, TestSize.Level0)
      * @tc.steps:step2. put 1 record and sync.
      * @tc.expected: step2 OK.
      */
-    Key key = {'k'};
-    Value expectValue1 = {'v', '1'};
+    Key key = { 'k' };
+    Value expectValue1 = { 'v', '1' };
     ASSERT_EQ(kvDelegatePtrS3_->Put(key, expectValue1), OK);
     BlockSync(kvDelegatePtrS3_, OK, g_CloudSyncoption);
     /**
@@ -1066,15 +1059,15 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync028, TestSize.Level0)
      * @tc.steps:step1. put 1 record and sync.
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     auto option = g_CloudSyncoption;
-    option.users = {USER_ID, USER_ID_2};
+    option.users = { USER_ID, USER_ID_2 };
     BlockSync(kvDelegatePtrS1_, OK, option);
-    option.users = {USER_ID_2};
+    option.users = { USER_ID_2 };
     BlockSync(kvDelegatePtrS2_, OK, option);
-    option.users = {USER_ID, USER_ID_2};
+    option.users = { USER_ID, USER_ID_2 };
     BlockSync(kvDelegatePtrS2_, OK, option);
     EXPECT_EQ(lastProcess_.tableProcess[USER_ID_2].downLoadInfo.total, 0u);
 }
@@ -1099,7 +1092,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync032, TestSize.Level0)
         std::string valueStr = "v_" + std::to_string(i);
         Key key(keyStr.begin(), keyStr.end());
         Value value(valueStr.begin(), valueStr.end());
-        entries.push_back({key, value});
+        entries.push_back({ key, value });
     }
     EXPECT_EQ(kvDelegatePtrS1_->PutBatch(entries), OK);
     /**
@@ -1107,8 +1100,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync032, TestSize.Level0)
      * @tc.expected: step2 sync fail and upLoadInfo.failCount is 1.
      */
     int uploadFailId = 0;
-    virtualCloudDb_->ForkInsertConflict([&uploadFailId](const std::string &tableName, VBucket &extend, VBucket &record,
-        std::vector<VirtualCloudDb::CloudData> &cloudDataVec) {
+    virtualCloudDb_->ForkInsertConflict([&uploadFailId](const std::string& tableName, VBucket& extend, VBucket& record,
+                                            std::vector<VirtualCloudDb::CloudData>& cloudDataVec) {
         uploadFailId++;
         if (uploadFailId == 10) { // 10 is the last record
             extend[CloudDbConstant::ERROR_FIELD] = static_cast<int64_t>(DBStatus::CLOUD_ERROR);
@@ -1117,7 +1110,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync032, TestSize.Level0)
         return OK;
     });
     BlockSync(kvDelegatePtrS1_, CLOUD_ERROR, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 10u);
         EXPECT_EQ(table.second.upLoadInfo.successCount, 9u);
         EXPECT_EQ(table.second.upLoadInfo.insertCount, 9u);
@@ -1139,19 +1132,19 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync033, TestSize.Level0)
      * @tc.steps:step1. put local records {k1, v1} {k2, v2} and sync to cloud.
      * @tc.expected: step1 ok.
      */
-    Key key1 = {'k', '1'};
-    Value value1 = {'v', '1'};
+    Key key1 = { 'k', '1' };
+    Value value1 = { 'v', '1' };
     kvDelegatePtrS1_->Put(key1, value1);
-    Key key2 = {'k', '2'};
-    Value value2 = {'v', '2'};
+    Key key2 = { 'k', '2' };
+    Value value2 = { 'v', '2' };
     kvDelegatePtrS1_->Put(key2, value2);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
     /**
      * @tc.steps:step2. put {k3, v3}, delete {k1, v1}, and put {k2, v3}
      * @tc.expected: step2 ok.
      */
-    Key key3 = {'k', '3'};
-    Value value3 = {'v', '3'};
+    Key key3 = { 'k', '3' };
+    Value value3 = { 'v', '3' };
     kvDelegatePtrS1_->Put(key3, value3);
     kvDelegatePtrS1_->Delete(key1);
     kvDelegatePtrS1_->Put(key2, value3);
@@ -1160,7 +1153,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync033, TestSize.Level0)
      * @tc.expected: step3 ok.
      */
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 3u);
         EXPECT_EQ(table.second.upLoadInfo.batchIndex, 3u);
         EXPECT_EQ(table.second.upLoadInfo.successCount, 3u);
@@ -1188,8 +1181,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync036, TestSize.Level0)
     int maxUploadCount = 40;
     config.maxUploadCount = maxUploadCount;
     kvDelegatePtrS1_->SetCloudSyncConfig(config);
-    Key key = {'k', '1'};
-    Value value = {'v', '1'};
+    Key key = { 'k', '1' };
+    Value value = { 'v', '1' };
     kvDelegatePtrS1_->Put(key, value);
     /**
      * @tc.steps:step2. sync.
@@ -1218,7 +1211,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync045, TestSize.Level0)
         std::string valueStr = "v_" + std::to_string(i);
         Key key(keyStr.begin(), keyStr.end());
         Value value(valueStr.begin(), valueStr.end());
-        entries.push_back({key, value});
+        entries.push_back({ key, value });
     }
     EXPECT_EQ(kvDelegatePtrS1_->PutBatch(entries), OK);
     /**
@@ -1228,7 +1221,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSync045, TestSize.Level0)
     std::atomic<int> missCount = -1;
     virtualCloudDb_->SetClearExtend(missCount);
     BlockSync(kvDelegatePtrS1_, CLOUD_ERROR, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 10u);
         EXPECT_EQ(table.second.upLoadInfo.successCount, 0u);
         EXPECT_EQ(table.second.upLoadInfo.insertCount, 0u);
@@ -1250,8 +1243,8 @@ HWTEST_F(DistributedDBCloudKvTest, SyncOptionCheck001, TestSize.Level0)
      * @tc.steps:step1. Device 1 inserts a piece of data.
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     /**
      * @tc.steps:step2. Set option without user, and attempt to sync
@@ -1283,8 +1276,8 @@ HWTEST_F(DistributedDBCloudKvTest, SyncOptionCheck002, TestSize.Level0)
      * @tc.steps:step1. Device 1 inserts a piece of data.
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     /**
      * @tc.steps:step2. Set invalid waitTime of sync option and sync.
@@ -1318,8 +1311,8 @@ HWTEST_F(DistributedDBCloudKvTest, SyncOptionCheck003, TestSize.Level0)
      * @tc.steps:step1. Device 1 inserts a piece of data.
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     /**
      * @tc.steps:step2. Set user1 and user3 to option and sync.
@@ -1353,8 +1346,8 @@ HWTEST_F(DistributedDBCloudKvTest, SyncOptionCheck004, TestSize.Level0)
      * @tc.steps:step1. Device 1 inserts a piece of data.
      * @tc.expected: step1 OK.
      */
-    Key key = {'k'};
-    Value value = {'v'};
+    Key key = { 'k' };
+    Value value = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, value), OK);
     /**
      * @tc.steps:step2. Set user1 to option and user2 to schema and sync.
@@ -1383,9 +1376,9 @@ HWTEST_F(DistributedDBCloudKvTest, SyncOptionCheck005, TestSize.Level0)
      * @tc.steps:step1. Register MAX_OBSERVER_COUNT observers.
      * @tc.expected: step1 OK.
      */
-    std::vector<KvStoreObserverUnitTest *> observerList;
+    std::vector<KvStoreObserverUnitTest*> observerList;
     for (int i = 0; i < DBConstant::MAX_OBSERVER_COUNT; i++) {
-        auto *observer = new (std::nothrow) KvStoreObserverUnitTest;
+        auto* observer = new (std::nothrow) KvStoreObserverUnitTest;
         observerList.push_back(observer);
         EXPECT_EQ(kvDelegatePtrS1_->RegisterObserver({}, OBSERVER_CHANGES_CLOUD, observer), OK);
     }
@@ -1393,7 +1386,7 @@ HWTEST_F(DistributedDBCloudKvTest, SyncOptionCheck005, TestSize.Level0)
      * @tc.steps:step2. Register one more observer.
      * @tc.expected: step2 Registration failed, return OVER_MAX_LIMITS.
      */
-    auto *overMaxObserver = new (std::nothrow) KvStoreObserverUnitTest;
+    auto* overMaxObserver = new (std::nothrow) KvStoreObserverUnitTest;
     EXPECT_EQ(kvDelegatePtrS1_->RegisterObserver({}, OBSERVER_CHANGES_CLOUD, overMaxObserver), OVER_MAX_LIMITS);
     /**
      * @tc.steps:step3. UnRegister all observers.
@@ -1402,23 +1395,25 @@ HWTEST_F(DistributedDBCloudKvTest, SyncOptionCheck005, TestSize.Level0)
     EXPECT_EQ(kvDelegatePtrS1_->UnRegisterObserver(overMaxObserver), NOT_FOUND);
     delete overMaxObserver;
     overMaxObserver = nullptr;
-    for (auto &observer : observerList) {
+    for (auto& observer : observerList) {
         EXPECT_EQ(kvDelegatePtrS1_->UnRegisterObserver(observer), OK);
         delete observer;
         observer = nullptr;
     }
 }
 
-void DistributedDBCloudKvTest::SetFlag(const Key &key, LogInfoFlag flag)
+void DistributedDBCloudKvTest::SetFlag(const Key& key, LogInfoFlag flag)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t openFlag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     ASSERT_TRUE(sqlite3_open_v2(fileUrl.c_str(), &db_, openFlag, nullptr) == SQLITE_OK);
     int errCode = E_OK;
     std::string sql = "UPDATE sync_data SET flag=? WHERE Key=?";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db_, sql, statement);
     if (errCode != E_OK) {
         SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -1437,18 +1432,20 @@ void DistributedDBCloudKvTest::SetFlag(const Key &key, LogInfoFlag flag)
     sqlite3_close_v2(db_);
 }
 
-int DistributedDBCloudKvTest::CheckFlag(const Key &key, LogInfoFlag flag)
+int DistributedDBCloudKvTest::CheckFlag(const Key& key, LogInfoFlag flag)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t openFlag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     int errCode = sqlite3_open_v2(fileUrl.c_str(), &db_, openFlag, nullptr);
     if (errCode != E_OK) {
         return NOT_FOUND;
     }
     std::string sql = "SELECT * FROM sync_data WHERE Key =? AND (flag=?)";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db_, sql, statement);
     if (errCode != E_OK) {
         SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -1482,11 +1479,13 @@ int DistributedDBCloudKvTest::CheckFlag(const Key &key, LogInfoFlag flag)
     return NOT_FOUND;
 }
 
-int DistributedDBCloudKvTest::CheckWaterMark(const std::string &user)
+int DistributedDBCloudKvTest::CheckWaterMark(const std::string& user)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     int errCode = sqlite3_open_v2(fileUrl.c_str(), &db_, flag, nullptr);
     if (errCode != E_OK) {
@@ -1498,7 +1497,7 @@ int DistributedDBCloudKvTest::CheckWaterMark(const std::string &user)
     } else {
         sql = "SELECT * FROM meta_data WHERE KEY =?;";
     }
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db_, sql, statement);
     if (errCode != E_OK) {
         SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -1530,16 +1529,18 @@ int DistributedDBCloudKvTest::CheckWaterMark(const std::string &user)
     return NOT_FOUND;
 }
 
-void DistributedDBCloudKvTest::SetDeviceId(const Key &key, const std::string &deviceId)
+void DistributedDBCloudKvTest::SetDeviceId(const Key& key, const std::string& deviceId)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     ASSERT_TRUE(sqlite3_open_v2(fileUrl.c_str(), &db_, flag, nullptr) == SQLITE_OK);
     int errCode = E_OK;
     std::string sql = "UPDATE sync_data SET device=? WHERE Key=?";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db_, sql, statement);
     if (errCode != E_OK) {
         SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -1564,19 +1565,21 @@ void DistributedDBCloudKvTest::SetDeviceId(const Key &key, const std::string &de
     sqlite3_close_v2(db_);
 }
 
-int DistributedDBCloudKvTest::CheckLogTable(const std::string &deviceId)
+int DistributedDBCloudKvTest::CheckLogTable(const std::string& deviceId)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     int errCode = sqlite3_open_v2(fileUrl.c_str(), &db_, flag, nullptr);
     if (errCode != E_OK) {
         return NOT_FOUND;
     }
-    std::string sql = "SELECT * FROM naturalbase_kv_aux_sync_data_log WHERE hash_key IN" \
-        "(SELECT hash_key FROM sync_data WHERE device =?);";
-    sqlite3_stmt *statement = nullptr;
+    std::string sql = "SELECT * FROM naturalbase_kv_aux_sync_data_log WHERE hash_key IN"
+                      "(SELECT hash_key FROM sync_data WHERE device =?);";
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db_, sql, statement);
     if (errCode != E_OK) {
         SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -1606,19 +1609,21 @@ int DistributedDBCloudKvTest::CheckLogTable(const std::string &deviceId)
     return NOT_FOUND;
 }
 
-int DistributedDBCloudKvTest::ChangeUserId(const std::string &deviceId, const std::string &wantUserId)
+int DistributedDBCloudKvTest::ChangeUserId(const std::string& deviceId, const std::string& wantUserId)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     int errCode = sqlite3_open_v2(fileUrl.c_str(), &db_, flag, nullptr);
     if (errCode != E_OK) {
         return INVALID_ARGS;
     }
-    std::string sql = "UPDATE naturalbase_kv_aux_sync_data_log SET userid =? WHERE hash_key IN" \
-        "(SELECT hash_key FROM sync_data WHERE device =? AND (flag=0x100));";
-    sqlite3_stmt *statement = nullptr;
+    std::string sql = "UPDATE naturalbase_kv_aux_sync_data_log SET userid =? WHERE hash_key IN"
+                      "(SELECT hash_key FROM sync_data WHERE device =? AND (flag=0x100));";
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db_, sql, statement);
     if (errCode != E_OK) {
         SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -1645,18 +1650,20 @@ int DistributedDBCloudKvTest::ChangeUserId(const std::string &deviceId, const st
     return INVALID_ARGS;
 }
 
-int DistributedDBCloudKvTest::ChangeHashKey(const std::string &deviceId)
+int DistributedDBCloudKvTest::ChangeHashKey(const std::string& deviceId)
 {
-    sqlite3 *db_;
+    sqlite3* db_;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE;
-    std::string fileUrl = g_testDir + "/" \
+    std::string fileUrl =
+        g_testDir +
+        "/"
         "2d23c8a0ffadafcaa03507a4ec2290c83babddcab07c0e2945fbba93efc7eec0/single_ver/main/gen_natural_store.db";
     int errCode = sqlite3_open_v2(fileUrl.c_str(), &db_, flag, nullptr);
     if (errCode != E_OK) {
         return INVALID_ARGS;
     }
     std::string updataLogTableSql = "UPDATE naturalbase_kv_aux_sync_data_log SET hash_Key ='99';";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db_, updataLogTableSql, statement);
     if (errCode != E_OK) {
         SQLiteUtils::ResetStatement(statement, true, errCode);
@@ -1717,7 +1724,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest001, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user0),
      * (Key:k2, device:2, userId:0)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     InsertRecord(recordNum);
     for (int i = 0; i < recordNum; i++) {
@@ -1731,7 +1738,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest001, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -1746,7 +1753,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest001, TestSize.Level0)
     /**
      * @tc.steps: step3. remove log data with empty deviceId.
      * * @tc.expected: step3. remove OK, there are not user record exist in log table.
-    */
+     */
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData("", ClearMode::FLAG_ONLY), OK);
     for (int i = 0; i < recordNum; i++) {
         Key key;
@@ -1774,7 +1781,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest002, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user0),
      * (Key:k2, device:2, userId:0)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     InsertRecord(recordNum);
     for (int i = 0; i < recordNum; i++) {
@@ -1788,7 +1795,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest002, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -1802,7 +1809,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest002, TestSize.Level0)
     /**
      * @tc.steps: step3. remove log data with empty deviceId.
      * * @tc.expected: step3. remove OK, there are not user record exist in log table.
-    */
+     */
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData("", ClearMode::FLAG_AND_DATA), OK);
     for (int i = 0; i < recordNum; i++) {
         Key key;
@@ -1829,7 +1836,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest003, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user0),
      * (Key:k2, device:2, userId:0)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     InsertRecord(recordNum);
     for (int i = 0; i < recordNum; i++) {
@@ -1843,7 +1850,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest003, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -1858,16 +1865,16 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest003, TestSize.Level0)
     /**
      * @tc.steps: step3. remove "2" deviceId log data with FLAG_AND_DATA, remove "1" with FLAG_ONLY.
      * * @tc.expected: step3. remove OK
-    */
+     */
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData("1", ClearMode::FLAG_ONLY), OK);
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData("2", ClearMode::FLAG_AND_DATA), OK);
-    Key key1({'k', '1'});
+    Key key1({ 'k', '1' });
     std::string deviceId1 = "1";
     Value actualValue;
     EXPECT_EQ(kvDelegatePtrS1_->Get(key1, actualValue), OK);
     EXPECT_EQ(CheckLogTable(deviceId1), NOT_FOUND);
     EXPECT_EQ(CheckFlag(key1, LogInfoFlag::FLAG_LOCAL), OK); // flag become 0x2;
-    Key key2({'k', '2'});
+    Key key2({ 'k', '2' });
     std::string deviceId2 = "2";
     EXPECT_EQ(kvDelegatePtrS1_->Get(key2, actualValue), NOT_FOUND);
     EXPECT_EQ(CheckLogTable(deviceId2), NOT_FOUND);
@@ -1887,7 +1894,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest004, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user1),
      * (Key:k2, device:2, userId:2)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     std::string userHead = "user";
     InsertRecord(recordNum);
@@ -1905,7 +1912,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest004, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -1918,17 +1925,17 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest004, TestSize.Level0)
     /**
      * @tc.steps: step3. remove "user1" userid log data with FLAG_AND_DATA, remove "user2" userid with FLAG_ONLY.
      * * @tc.expected: step3. remove OK
-    */
+     */
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData("", "user0", ClearMode::FLAG_ONLY), OK);
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData("", "user2", ClearMode::FLAG_AND_DATA), OK);
-    Key key0({'k', '0'});
+    Key key0({ 'k', '0' });
     std::string deviceId1 = "0";
     Value actualValue;
     EXPECT_EQ(kvDelegatePtrS1_->Get(key0, actualValue), OK);
     EXPECT_EQ(CheckLogTable(deviceId1), NOT_FOUND);
     EXPECT_EQ(CheckFlag(key0, LogInfoFlag::FLAG_LOCAL), OK); // flag become 0x2;
     EXPECT_EQ(CheckWaterMark(userHead + "0"), NOT_FOUND);
-    Key key2({'k', '2'});
+    Key key2({ 'k', '2' });
     std::string deviceId2 = "2";
     EXPECT_EQ(kvDelegatePtrS1_->Get(key2, actualValue), NOT_FOUND);
     EXPECT_EQ(CheckLogTable(deviceId2), NOT_FOUND);
@@ -1947,7 +1954,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest005, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user1),
      * (Key:k2, device:2, userId:2)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     InsertRecord(recordNum);
     std::string userHead = "user";
@@ -1964,7 +1971,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest005, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -1979,7 +1986,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest005, TestSize.Level0)
      * @tc.steps: step3. remove "user1" userid log data with FLAG_AND_DATA, remove "user0" userid with FLAG_ONLY.
      * remove "user2" userid log data with dismatch deviceId, it cant not remove the data.
      * * @tc.expected: step3. remove OK
-    */
+     */
     std::string deviceId0 = "0";
     std::string deviceId1 = "1";
     std::string deviceId2 = "2";
@@ -1987,16 +1994,17 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest005, TestSize.Level0)
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId1, "user1", ClearMode::FLAG_AND_DATA), OK);
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId0, "user2", ClearMode::FLAG_AND_DATA), OK);
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId0, "user2", ClearMode::FLAG_ONLY), OK);
-    Key key0({'k', '0'});
+    Key key0({ 'k', '0' });
     Value actualValue;
     EXPECT_EQ(kvDelegatePtrS1_->Get(key0, actualValue), OK);
     EXPECT_EQ(CheckLogTable(deviceId0), NOT_FOUND);
     EXPECT_EQ(CheckFlag(key0, LogInfoFlag::FLAG_LOCAL), OK); // flag become 0x2;
     EXPECT_EQ(CheckWaterMark(userHead + "0"), NOT_FOUND);
-    Key key1({'k', '1'});
+    Key key1({ 'k', '1' });
     EXPECT_EQ(kvDelegatePtrS1_->Get(key1, actualValue), NOT_FOUND);
     EXPECT_EQ(CheckLogTable(deviceId1), NOT_FOUND);
-    Key key2({'k', '2'});;
+    Key key2({ 'k', '2' });
+    ;
     EXPECT_EQ(kvDelegatePtrS1_->Get(key2, actualValue), OK);
     EXPECT_EQ(CheckLogTable(deviceId2), OK);
 }
@@ -2014,7 +2022,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest006, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user1),
      * (Key:k2, device:2, userId:2)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     InsertRecord(recordNum);
     std::string userHead = "user";
@@ -2030,7 +2038,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest006, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -2044,13 +2052,13 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest006, TestSize.Level0)
      * @tc.steps: step3. Make log table all users's hashKey become same hashKey '99', and the hashKey in syncTable
      *  where device is deviceId1 also become '99',remove data with FLAG_AND_DATA flag.
      * * @tc.expected: step3. remove OK
-    */
+     */
     std::string deviceId1 = "1";
     std::string deviceId2 = "2";
     std::string deviceId0 = "0";
     DistributedDBCloudKvTest::ChangeHashKey(deviceId1);
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId1, "user1", ClearMode::FLAG_AND_DATA), OK);
-    Key key1({'k', '1'});
+    Key key1({ 'k', '1' });
     Value actualValue;
     // there are other users with same hash_key connect with this data in sync_data table, cant not remove the data.
     EXPECT_EQ(kvDelegatePtrS1_->Get(key1, actualValue), OK);
@@ -2078,7 +2086,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest007, TestSize.Level0)
     /**
      * @tc.steps: step1. Test removeDeviceData with invalid length deviceId.
      * * @tc.expected:
-    */
+     */
     std::string deviceId = std::string(128, 'a');
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId, ClearMode::FLAG_AND_DATA), OK);
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId, "user1", ClearMode::FLAG_AND_DATA), OK);
@@ -2090,7 +2098,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest007, TestSize.Level0)
     /**
      * @tc.steps: step2. Test removeDeviceData with invalid mode.
      * * @tc.expected:
-    */
+     */
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId, ClearMode::CLEAR_SHARED_TABLE), NOT_SUPPORT);
     EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(deviceId, "user1", ClearMode::CLEAR_SHARED_TABLE), NOT_SUPPORT);
 }
@@ -2108,7 +2116,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest008, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user1),
      * (Key:k2, device:2, userId:2)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     InsertRecord(recordNum);
     for (int i = 0; i < recordNum; i++) {
@@ -2123,7 +2131,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest008, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -2134,7 +2142,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest008, TestSize.Level0)
     /**
      * @tc.steps: step3. Remove data without mode.
      * * @tc.expected: step3. remove OK, there are not user record exist in log table.
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(std::to_string(i)), OK);
     }
@@ -2160,7 +2168,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest009, TestSize.Level0)
      * @tc.steps: step1. Insert three record (Key:k0, device:0, userId:user0), (Key:k1, device:1, userId:user1),
      * (Key:k2, device:2, userId:2)
      * * @tc.expected: step1. insert successfully
-    */
+     */
     int recordNum = 3;
     InsertRecord(recordNum);
     for (int i = 0; i < recordNum; i++) {
@@ -2175,7 +2183,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest009, TestSize.Level0)
     /**
      * @tc.steps: step2. Check three Log record whether exist or not;
      * * @tc.expected: step2. record exist
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         Key key;
         key.push_back('k');
@@ -2188,7 +2196,7 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest009, TestSize.Level0)
     /**
      * @tc.steps: step3. Remove data without mode FLAG_AND_DATA.
      * * @tc.expected: step3. remove OK, there are not user record exist in log table.
-    */
+     */
     for (int i = 0; i < recordNum; i++) {
         EXPECT_EQ(kvDelegatePtrS1_->RemoveDeviceData(std::to_string(i), ClearMode::FLAG_AND_DATA), OK);
     }
@@ -2230,11 +2238,11 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest010, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest011, TestSize.Level0)
 {
-    const KvStoreNbDelegate::Option option = {true, true};
-    KvStoreNbDelegate *kvDelegateInvalidPtrS1_ = nullptr;
+    const KvStoreNbDelegate::Option option = { true, true };
+    KvStoreNbDelegate* kvDelegateInvalidPtrS1_ = nullptr;
     ASSERT_EQ(GetKvStore(kvDelegateInvalidPtrS1_, "RemoveDeviceTest011", option), OK);
     ASSERT_NE(kvDelegateInvalidPtrS1_, nullptr);
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(kvDelegateInvalidPtrS1_);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(kvDelegateInvalidPtrS1_);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     EXPECT_EQ(kvDelegateInvalidPtrS1_->RemoveDeviceData("", ClearMode::FLAG_ONLY), DB_ERROR);
     EXPECT_EQ(kvDelegateInvalidPtrS1_->RemoveDeviceData("", "", ClearMode::FLAG_ONLY), DB_ERROR);
@@ -2250,10 +2258,10 @@ HWTEST_F(DistributedDBCloudKvTest, RemoveDeviceTest011, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid001, TestSize.Level0)
 {
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
-    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string &origin) {
+    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string& origin) {
         LOGW("origin is %s", origin.c_str());
         return origin + "1";
     });
@@ -2274,21 +2282,21 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid001, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid002, TestSize.Level0)
 {
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
-    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string &origin) {
+    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string& origin) {
         LOGW("origin is %s", origin.c_str());
         return origin + "1";
     });
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 1u);
         EXPECT_EQ(table.second.upLoadInfo.insertCount, 1u);
     }
     BlockSync(kvDelegatePtrS2_, OK, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
-        EXPECT_EQ(table.second.downLoadInfo.total, 2u); // download 2 records
+    for (const auto& table : lastProcess_.tableProcess) {
+        EXPECT_EQ(table.second.downLoadInfo.total, 2u);       // download 2 records
         EXPECT_EQ(table.second.downLoadInfo.insertCount, 2u); // download 2 records
     }
     Value actualValue;
@@ -2309,26 +2317,26 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid002, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid003, TestSize.Level0)
 {
-    const KvStoreNbDelegate::Option option = {true, true};
-    KvStoreNbDelegate *kvDelegateInvalidPtrS1_ = nullptr;
+    const KvStoreNbDelegate::Option option = { true, true };
+    KvStoreNbDelegate* kvDelegateInvalidPtrS1_ = nullptr;
     ASSERT_EQ(GetKvStore(kvDelegateInvalidPtrS1_, "NormalSyncInvalid003", option), OK);
     ASSERT_NE(kvDelegateInvalidPtrS1_, nullptr);
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegateInvalidPtrS1_->Put(key, expectValue), OK);
-    kvDelegateInvalidPtrS1_->SetGenCloudVersionCallback([](const std::string &origin) {
+    kvDelegateInvalidPtrS1_->SetGenCloudVersionCallback([](const std::string& origin) {
         LOGW("origin is %s", origin.c_str());
         return origin + "1";
     });
     BlockSync(kvDelegateInvalidPtrS1_, OK, g_CloudSyncoption);
-    for (const auto &table : lastProcess_.tableProcess) {
+    for (const auto& table : lastProcess_.tableProcess) {
         EXPECT_EQ(table.second.upLoadInfo.total, 1u);
         EXPECT_EQ(table.second.upLoadInfo.insertCount, 1u);
     }
     Value actualValue;
     EXPECT_EQ(kvDelegateInvalidPtrS1_->Get(key, actualValue), OK);
     EXPECT_EQ(actualValue, expectValue);
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(kvDelegateInvalidPtrS1_);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(kvDelegateInvalidPtrS1_);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     kvDelegateInvalidPtrS1_->SetGenCloudVersionCallback(nullptr);
     auto result = kvDelegateInvalidPtrS1_->GetCloudVersion("");
@@ -2345,8 +2353,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid003, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid004, TestSize.Level0)
 {
-    const KvStoreNbDelegate::Option option = {true, true};
-    KvStoreNbDelegate *kvDelegateInvalidPtrS2_ = nullptr;
+    const KvStoreNbDelegate::Option option = { true, true };
+    KvStoreNbDelegate* kvDelegateInvalidPtrS2_ = nullptr;
     ASSERT_EQ(GetKvStore(kvDelegateInvalidPtrS2_, "NormalSyncInvalid004", option), OK);
     ASSERT_NE(kvDelegateInvalidPtrS2_, nullptr);
     /**
@@ -2354,18 +2362,18 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid004, TestSize.Level0)
      * @tc.expected: step1. both put ok
      */
     communicatorAggregator_->SetLocalDeviceId("DEVICES_A");
-    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string &origin) {
+    kvDelegatePtrS1_->SetGenCloudVersionCallback([](const std::string& origin) {
         LOGW("origin is %s", origin.c_str());
         return origin + "1";
     });
-    kvDelegateInvalidPtrS2_->SetGenCloudVersionCallback([](const std::string &origin) {
+    kvDelegateInvalidPtrS2_->SetGenCloudVersionCallback([](const std::string& origin) {
         LOGW("origin is %s", origin.c_str());
         return origin + "1";
     });
-    Key key1 = {'k', '1'};
-    Value expectValue1 = {'v', '1'};
-    Key key2 = {'k', '2'};
-    Value expectValue2 = {'v', '2'};
+    Key key1 = { 'k', '1' };
+    Value expectValue1 = { 'v', '1' };
+    Key key2 = { 'k', '2' };
+    Value expectValue2 = { 'v', '2' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key1, expectValue1), OK);
     ASSERT_EQ(kvDelegateInvalidPtrS2_->Put(key2, expectValue2), OK);
     /**
@@ -2384,7 +2392,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid004, TestSize.Level0)
      * @tc.steps: step3. use GetDeviceEntries while conn is nullptr
      * @tc.expected: step3. DB_ERROR
      */
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(kvDelegateInvalidPtrS2_);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(kvDelegateInvalidPtrS2_);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     std::vector<Entry> entries;
     EXPECT_EQ(kvDelegateInvalidPtrS2_->GetDeviceEntries(std::string("DEVICES_A"), entries), DB_ERROR);
@@ -2407,8 +2415,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid004, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid005, TestSize.Level0)
 {
-    Key key = {'k'};
-    Value expectValue = {'v'};
+    Key key = { 'k' };
+    Value expectValue = { 'v' };
     ASSERT_EQ(kvDelegatePtrS1_->Put(key, expectValue), OK);
     auto devices = g_CloudSyncoption.devices;
     EXPECT_EQ(kvDelegatePtrS1_->Sync(devices, SyncMode::SYNC_MODE_CLOUD_MERGE, nullptr), NOT_SUPPORT);
@@ -2416,7 +2424,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid005, TestSize.Level0)
     EXPECT_EQ(kvDelegatePtrS1_->Sync(devices, SyncMode::SYNC_MODE_CLOUD_MERGE, nullptr, query, true), NOT_SUPPORT);
     auto mode = g_CloudSyncoption.mode;
     EXPECT_EQ(kvDelegatePtrS1_->Sync(devices, mode, nullptr, query, true), NOT_SUPPORT);
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(kvDelegatePtrS1_);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(kvDelegatePtrS1_);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     BlockSync(kvDelegatePtrS1_, OK, g_CloudSyncoption, DB_ERROR);
     EXPECT_EQ(kvDelegatePtrS1_->Sync(devices, mode, nullptr), DB_ERROR);
@@ -2442,7 +2450,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid006, TestSize.Level0)
      * @tc.steps: step2. set cloudDB while conn is nullptr
      * @tc.expected: step2. DB_ERROR
      */
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(kvDelegatePtrS1_);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(kvDelegatePtrS1_);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     cloudDbs[USER_ID] = virtualCloudDb_;
     EXPECT_EQ(kvDelegatePtrS1_->SetCloudDB(cloudDbs), DB_ERROR);
@@ -2461,7 +2469,7 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid007, TestSize.Level0)
      * @tc.steps: step1. set cloudDB schema while conn is nullptr
      * @tc.expected: step1. DB_ERROR
      */
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(kvDelegatePtrS1_);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(kvDelegatePtrS1_);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     std::map<std::string, DataBaseSchema> schemas;
     schemas[USER_ID] = GetDataBaseSchema(true);
@@ -2521,8 +2529,8 @@ HWTEST_F(DistributedDBCloudKvTest, NormalSyncInvalid008, TestSize.Level0)
      * @tc.steps: step4. SetCloudSyncConfig while conn is nullptr
      * @tc.expected: step4. DB_ERROR
      */
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(kvDelegatePtrS1_);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(kvDelegatePtrS1_);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     EXPECT_EQ(kvDelegatePtrS1_->SetCloudSyncConfig(config), DB_ERROR);
 }
-}
+} // namespace

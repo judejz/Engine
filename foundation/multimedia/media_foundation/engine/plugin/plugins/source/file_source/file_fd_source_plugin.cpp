@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2021-2021 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2021-2021 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #define HST_LOG_TAG "FileFdSourcePlugin"
 
@@ -44,7 +44,7 @@ uint64_t GetFileSize(int32_t fd)
     }
     return fileSize;
 }
-}
+} // namespace
 Status FileFdSourceRegister(const std::shared_ptr<Register>& reg)
 {
     SourcePluginDef definition;
@@ -60,10 +60,7 @@ Status FileFdSourceRegister(const std::shared_ptr<Register>& reg)
 
 PLUGIN_DEFINITION(FileFdSource, LicenseType::APACHE_V2, FileFdSourceRegister, [] {});
 
-FileFdSourcePlugin::FileFdSourcePlugin(std::string name)
-    : SourcePlugin(std::move(name))
-{
-}
+FileFdSourcePlugin::FileFdSourcePlugin(std::string name) : SourcePlugin(std::move(name)) {}
 
 Status FileFdSourcePlugin::SetCallback(Callback* cb)
 {
@@ -119,8 +116,8 @@ Seekable FileFdSourcePlugin::GetSeekable()
 
 Status FileFdSourcePlugin::SeekToPos(int64_t offset)
 {
-    FALSE_RETURN_V_MSG_E(fd_ != -1 && seekable_ == Seekable::SEEKABLE,
-                         Status::ERROR_WRONG_STATE, "no valid fd or no seekable.");
+    FALSE_RETURN_V_MSG_E(
+        fd_ != -1 && seekable_ == Seekable::SEEKABLE, Status::ERROR_WRONG_STATE, "no valid fd or no seekable.");
     int32_t ret = lseek(fd_, offset + static_cast<uint64_t>(offset_), SEEK_SET);
     if (ret == -1) {
         MEDIA_LOG_E("seek to " PUBLIC_LOG_U64 " failed due to " PUBLIC_LOG_S, offset, strerror(errno));
@@ -141,13 +138,13 @@ Status FileFdSourcePlugin::ParseUriInfo(const std::string& uri)
     MEDIA_LOG_D("uri: " PUBLIC_LOG_S, uri.c_str());
     std::smatch fdUriMatch;
     FALSE_RETURN_V_MSG_E(std::regex_match(uri, fdUriMatch, std::regex("^fd://(.*)?offset=(.*)&size=(.*)")) ||
-        std::regex_match(uri, fdUriMatch, std::regex("^fd://(.*)")),
+                             std::regex_match(uri, fdUriMatch, std::regex("^fd://(.*)")),
         Status::ERROR_INVALID_PARAMETER, "Invalid fd uri format: " PUBLIC_LOG_S, uri.c_str());
     fd_ = std::stoi(fdUriMatch[1].str()); // 1: sub match fd subscript
-    FALSE_RETURN_V_MSG_E(fd_ != -1 && OSAL::FileSystem::IsRegularFile(fd_),
-        Status::ERROR_INVALID_PARAMETER, "Invalid fd: " PUBLIC_LOG_D32, fd_);
+    FALSE_RETURN_V_MSG_E(fd_ != -1 && OSAL::FileSystem::IsRegularFile(fd_), Status::ERROR_INVALID_PARAMETER,
+        "Invalid fd: " PUBLIC_LOG_D32, fd_);
     fileSize_ = GetFileSize(fd_);
-    if (fdUriMatch.size() == 4) { // 4：4 sub match
+    if (fdUriMatch.size() == 4) {                  // 4：4 sub match
         offset_ = std::stoll(fdUriMatch[2].str()); // 2: sub match offset subscript
         if (static_cast<uint64_t>(offset_) > fileSize_) {
             offset_ = fileSize_;
@@ -155,7 +152,7 @@ Status FileFdSourcePlugin::ParseUriInfo(const std::string& uri)
         size_ = static_cast<uint64_t>(std::stoll(fdUriMatch[3].str())); // 3: sub match size subscript
         uint64_t remainingSize = fileSize_ - offset_;
         if (size_ > remainingSize) {
-            size_ = remainingSize; 
+            size_ = remainingSize;
         }
     } else {
         size_ = fileSize_;
@@ -173,4 +170,3 @@ Status FileFdSourcePlugin::ParseUriInfo(const std::string& uri)
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS
-

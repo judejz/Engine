@@ -32,8 +32,10 @@ namespace OHOS::Ace::NG {
 // we have two transitions but these two transitions fit together perfectly, so the appearance looks like a
 // single view move from its old position to its new position, thus visual focus guidance is completed.
 GeometryTransition::GeometryTransition(
-    const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition) : id_(id),
-    followWithoutTransition_(followWithoutTransition), doRegisterSharedTransition_(doRegisterSharedTransition) {}
+    const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition)
+    : id_(id), followWithoutTransition_(followWithoutTransition),
+      doRegisterSharedTransition_(doRegisterSharedTransition)
+{}
 
 bool GeometryTransition::IsInAndOutEmpty() const
 {
@@ -125,9 +127,10 @@ void GeometryTransition::Build(const WeakPtr<FrameNode>& frameNode, bool isNodeI
     }
     auto node = frameNode.Upgrade();
     CHECK_NULL_VOID(node && node->GetRenderContext() && !id_.empty());
-    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "build node: %{public}d, direction: %{public}d, onTree: %{public}d, "
-        "removing: %{public}d, compid: %{public}s .", node->GetId(), isNodeIn, node->IsOnMainTree(),
-        node->IsRemoving(), node->GetInspectorId().value_or("").c_str());
+    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION,
+        "build node: %{public}d, direction: %{public}d, onTree: %{public}d, "
+        "removing: %{public}d, compid: %{public}s .",
+        node->GetId(), isNodeIn, node->IsOnMainTree(), node->IsRemoving(), node->GetInspectorId().value_or("").c_str());
     if (!isNodeIn && (frameNode == inNode_ || frameNode == outNode_)) {
         SwapInAndOut(frameNode == inNode_);
         RecordOutNodeFrame();
@@ -176,9 +179,11 @@ void GeometryTransition::Build(const WeakPtr<FrameNode>& frameNode, bool isNodeI
         }
     }
 
-    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "inAnim: %{public}d, outAnim: %{public}d, follow: %{public}d, "
-        "inNode: %{public}d, %{public}s, outNode: %{public}d, %{public}s", hasInAnim_, hasOutAnim_, follow,
-        inNode->GetId(), inNode->GetTag().c_str(), outNode->GetId(), outNode->GetTag().c_str());
+    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION,
+        "inAnim: %{public}d, outAnim: %{public}d, follow: %{public}d, "
+        "inNode: %{public}d, %{public}s, outNode: %{public}d, %{public}s",
+        hasInAnim_, hasOutAnim_, follow, inNode->GetId(), inNode->GetTag().c_str(), outNode->GetId(),
+        outNode->GetTag().c_str());
 }
 
 // Update should be called during node update phase when node exists
@@ -285,13 +290,13 @@ void GeometryTransition::ModifyLayoutConstraint(const RefPtr<LayoutWrapper>& lay
     } else {
         staticNodeAbsRect_ =
             !staticNodeAbsRect_ ? std::nullopt : std::optional<RectF>(target->GetTransformRectRelativeToWindow());
-        size = staticNodeAbsRect_ ? staticNodeAbsRect_->GetSize() :
-            (inNodeAbsRect_ ? inNodeAbsRect_->GetSize() : targetGeometryNode->GetFrameSize());
+        size = staticNodeAbsRect_ ? staticNodeAbsRect_->GetSize()
+                                  : (inNodeAbsRect_ ? inNodeAbsRect_->GetSize() : targetGeometryNode->GetFrameSize());
     }
     auto targetSize = CalcSize(NG::CalcLength(size.Width()), NG::CalcLength(size.Height()));
     layoutProperty->UpdateUserDefinedIdealSize(targetSize);
-    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "node: %{public}d modify size to: %{public}s",
-        self->GetId(), targetSize.ToString().c_str());
+    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "node: %{public}d modify size to: %{public}s", self->GetId(),
+        targetSize.ToString().c_str());
     // if node has aspect ratio we'll ignore it in active state
     auto& magicItemProperty = layoutProperty->GetMagicItemProperty();
     if (magicItemProperty.HasAspectRatio()) {
@@ -312,13 +317,14 @@ void GeometryTransition::SyncGeometry(bool isNodeIn)
     // get own parent's global position, parent's transform is not taken into account other than translate
     auto parentPos = self->IsRemoving() ? outNodeParentPos_ : self->GetPaintRectGlobalOffsetWithTranslate(true).first;
     // get target's global position, target own transform is taken into account
-    auto targetRect = target->IsRemoving() ? RectF(outNodePos_, outNodeSize_) :
-        staticNodeAbsRect_.value_or(inNodeAbsRect_.value_or(GetNodeAbsFrameRect(target)));
+    auto targetRect = target->IsRemoving()
+                          ? RectF(outNodePos_, outNodeSize_)
+                          : staticNodeAbsRect_.value_or(inNodeAbsRect_.value_or(GetNodeAbsFrameRect(target)));
     auto targetPos = targetRect.GetOffset();
     // adjust self's position to match with target's position, here we only need to adjust node self,
     // its children's positions are still determined by layout process.
-    auto activeFrameRect = isNodeIn ? RectF(targetPos - parentPos, inNodeActiveFrameSize_) :
-                                      RectF(targetPos - parentPos, geometryNode->GetFrameSize());
+    auto activeFrameRect = isNodeIn ? RectF(targetPos - parentPos, inNodeActiveFrameSize_)
+                                    : RectF(targetPos - parentPos, geometryNode->GetFrameSize());
     auto activeCornerRadius = targetRenderContext->GetBorderRadius().value_or(BorderRadiusProperty());
     auto cornerRadius = renderContext->GetBorderRadius().value_or(BorderRadiusProperty());
     if (isNodeIn) {
@@ -344,7 +350,8 @@ void GeometryTransition::SyncGeometry(bool isNodeIn)
                     auto geometryTransition = weakGT.Upgrade();
                     CHECK_NULL_VOID(geometryTransition);
                     geometryTransition->isSynced_ = true;
-                }, TaskExecutor::TaskType::UI, "ArkUIAnimationGeometryTransitionSynced");
+                },
+                TaskExecutor::TaskType::UI, "ArkUIAnimationGeometryTransitionSynced");
         }
     }
     auto propertyCallback = [&]() {
@@ -380,7 +387,8 @@ void GeometryTransition::SyncGeometry(bool isNodeIn)
         AnimationUtils::AnimateWithCurrentOptions(propertyCallback, finishCallback, false);
     }
 
-    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "node: %{public}d, parent: %{public}s, target: %{public}s, "
+    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION,
+        "node: %{public}d, parent: %{public}s, target: %{public}s, "
         "active frame: %{public}s, identity frame: %{public}s, option: %{public}d",
         self->GetId(), parentPos.ToString().c_str(), targetPos.ToString().c_str(), activeFrameRect.ToString().c_str(),
         isNodeIn ? geometryNode->GetFrameRect().ToString().c_str() : "no log",
@@ -492,26 +500,29 @@ void GeometryTransition::AnimateWithSandBox(const OffsetF& inNodeParentPos, bool
     CHECK_NULL_VOID(inNode);
     auto inRenderContext = inNode->GetRenderContext();
     CHECK_NULL_VOID(inRenderContext);
-    AnimationUtils::Animate(option, [&]() {
-        if (inRenderContext->HasSandBox()) {
-            auto parent = inNode->GetAncestorNodeOfFrame();
-            if (inNodeParentHasScales && parent) {
-                inRenderContext->SetSandBox(parent->GetTransformRectRelativeToWindow().GetOffset());
-            } else {
-                inRenderContext->SetSandBox(inNodeParentPos);
+    AnimationUtils::Animate(
+        option,
+        [&]() {
+            if (inRenderContext->HasSandBox()) {
+                auto parent = inNode->GetAncestorNodeOfFrame();
+                if (inNodeParentHasScales && parent) {
+                    inRenderContext->SetSandBox(parent->GetTransformRectRelativeToWindow().GetOffset());
+                } else {
+                    inRenderContext->SetSandBox(inNodeParentPos);
+                }
             }
-        }
-        propertyCallback();
-    }, [nodeWeak = WeakClaim(RawPtr(inNode))]() {
-        auto node = nodeWeak.Upgrade();
-        CHECK_NULL_VOID(node);
-        auto renderContext = node->GetRenderContext();
-        CHECK_NULL_VOID(renderContext);
-        if (renderContext->HasSandBox()) {
-            renderContext->SetSandBox(std::nullopt);
-        }
-        TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "node %{public}d resync animation completed", node->GetId());
-    });
+            propertyCallback();
+        },
+        [nodeWeak = WeakClaim(RawPtr(inNode))]() {
+            auto node = nodeWeak.Upgrade();
+            CHECK_NULL_VOID(node);
+            auto renderContext = node->GetRenderContext();
+            CHECK_NULL_VOID(renderContext);
+            if (renderContext->HasSandBox()) {
+                renderContext->SetSandBox(std::nullopt);
+            }
+            TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "node %{public}d resync animation completed", node->GetId());
+        });
 }
 
 // during outNode animation is running target inNode's frame is changed, outNode needs to change as well to
@@ -521,7 +532,7 @@ void GeometryTransition::OnReSync(const WeakPtr<FrameNode>& trigger, const Anima
     auto inNode = inNode_.Upgrade();
     auto outNode = outNode_.Upgrade();
     CHECK_NULL_VOID(isSynced_ && outNode && outNode->IsRemoving() && outNodeTargetAbsRect_ &&
-        outNodeTargetAbsRect_->IsValid() && inNode && inNode->IsOnMainTree());
+                    outNodeTargetAbsRect_->IsValid() && inNode && inNode->IsOnMainTree());
     auto inRenderContext = inNode->GetRenderContext();
     auto outRenderContext = outNode->GetRenderContext();
     CHECK_NULL_VOID(inRenderContext && outRenderContext);
@@ -536,13 +547,13 @@ void GeometryTransition::OnReSync(const WeakPtr<FrameNode>& trigger, const Anima
         inNodeParentPos = val;
         inNodeParentHasScales = err;
     }
-    auto inNodeAbsRect = staticNodeAbsRect_ || inNodeParentHasScales ?
-        inNode->GetTransformRectRelativeToWindow() : GetNodeAbsFrameRect(inNode, inNodeParentPos);
+    auto inNodeAbsRect = staticNodeAbsRect_ || inNodeParentHasScales ? inNode->GetTransformRectRelativeToWindow()
+                                                                     : GetNodeAbsFrameRect(inNode, inNodeParentPos);
     auto inNodeAbsRectOld = outNodeTargetAbsRect_.value();
     bool sizeChanged = GreatNotEqual(std::fabs(inNodeAbsRect.Width() - inNodeAbsRectOld.Width()), 1.0f) ||
-        GreatNotEqual(std::fabs(inNodeAbsRect.Height() - inNodeAbsRectOld.Height()), 1.0f);
+                       GreatNotEqual(std::fabs(inNodeAbsRect.Height() - inNodeAbsRectOld.Height()), 1.0f);
     bool posChanged = GreatNotEqual(std::fabs(inNodeAbsRect.GetX() - inNodeAbsRectOld.GetX()), 1.0f) ||
-        GreatNotEqual(std::fabs(inNodeAbsRect.GetY() - inNodeAbsRectOld.GetY()), 1.0f);
+                      GreatNotEqual(std::fabs(inNodeAbsRect.GetY() - inNodeAbsRectOld.GetY()), 1.0f);
     CHECK_NULL_VOID(sizeChanged || posChanged);
     auto animOption = animationOption_.IsValid() ? animationOption_ : AnimationOption(Curves::LINEAR, RESYNC_DURATION);
     auto propertyCallback = [&]() {
@@ -560,9 +571,11 @@ void GeometryTransition::OnReSync(const WeakPtr<FrameNode>& trigger, const Anima
         }
     };
     AnimateWithSandBox(inNodeParentPos, inNodeParentHasScales, propertyCallback, animOption);
-    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION, "outNode: %{public}d %{public}s resyncs to inNode: %{public}d "
-        "%{public}s, option: %{public}d, hasScales: %{public}d", outNode->GetId(), inNodeAbsRectOld.ToString().c_str(),
-        inNode->GetId(), inNodeAbsRect.ToString().c_str(), animOption.GetDuration(), inNodeParentHasScales);
+    TAG_LOGD(AceLogTag::ACE_GEOMETRY_TRANSITION,
+        "outNode: %{public}d %{public}s resyncs to inNode: %{public}d "
+        "%{public}s, option: %{public}d, hasScales: %{public}d",
+        outNode->GetId(), inNodeAbsRectOld.ToString().c_str(), inNode->GetId(), inNodeAbsRect.ToString().c_str(),
+        animOption.GetDuration(), inNodeParentHasScales);
 }
 
 // if nodes with geometry transitions are added during layout, we need to execute additional layout in current frame
@@ -588,6 +601,6 @@ bool GeometryTransition::OnAdditionalLayout(const WeakPtr<FrameNode>& frameNode)
 std::string GeometryTransition::ToString() const
 {
     return std::string("in: ") + (inNode_.Upgrade() ? std::to_string(inNode_.Upgrade()->GetId()) : "null") +
-        std::string(", out: ") + (outNode_.Upgrade() ? std::to_string(outNode_.Upgrade()->GetId()) : "null");
+           std::string(", out: ") + (outNode_.Upgrade() ? std::to_string(outNode_.Upgrade()->GetId()) : "null");
 }
 } // namespace OHOS::Ace::NG

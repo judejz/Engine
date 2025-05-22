@@ -81,8 +81,10 @@ bool ColorFuzzTest002(const uint8_t* data, size_t size)
     Color colorThree = Color(red, green, blue, alpha);
     ColorQuad rgba = GetObject<ColorQuad>();
     Color colorFour = Color(rgba);
-    if (colorOne == colorTwo) {}
-    if (colorOne != colorTwo) {}
+    if (colorOne == colorTwo) {
+    }
+    if (colorOne != colorTwo) {
+    }
     return true;
 }
 

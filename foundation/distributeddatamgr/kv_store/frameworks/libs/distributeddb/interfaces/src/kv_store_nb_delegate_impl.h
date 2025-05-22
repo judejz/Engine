@@ -30,78 +30,77 @@
 namespace DistributedDB {
 class KvStoreNbDelegateImpl final : public KvStoreNbDelegate {
 public:
-    KvStoreNbDelegateImpl(IKvDBConnection *conn, const std::string &storeId);
+    KvStoreNbDelegateImpl(IKvDBConnection* conn, const std::string& storeId);
     ~KvStoreNbDelegateImpl() override;
 
     DISABLE_COPY_ASSIGN_MOVE(KvStoreNbDelegateImpl);
 
     // Public zone interfaces
-    DBStatus Get(const Key &key, Value &value) const override;
+    DBStatus Get(const Key& key, Value& value) const override;
 
-    DBStatus GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const override;
+    DBStatus GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const override;
 
-    DBStatus GetEntries(const Key &keyPrefix, KvStoreResultSet *&resultSet) const override;
+    DBStatus GetEntries(const Key& keyPrefix, KvStoreResultSet*& resultSet) const override;
 
-    DBStatus GetEntries(const Query &query, std::vector<Entry> &entries) const override;
+    DBStatus GetEntries(const Query& query, std::vector<Entry>& entries) const override;
 
-    DBStatus GetEntries(const Query &query, KvStoreResultSet *&resultSet) const override;
+    DBStatus GetEntries(const Query& query, KvStoreResultSet*& resultSet) const override;
 
-    DBStatus GetCount(const Query &query, int &count) const override;
+    DBStatus GetCount(const Query& query, int& count) const override;
 
-    DBStatus CloseResultSet(KvStoreResultSet *&resultSet) override;
+    DBStatus CloseResultSet(KvStoreResultSet*& resultSet) override;
 
-    DBStatus Put(const Key &key, const Value &value) override;
+    DBStatus Put(const Key& key, const Value& value) override;
 
-    DBStatus PutBatch(const std::vector<Entry> &entries) override;
+    DBStatus PutBatch(const std::vector<Entry>& entries) override;
 
-    DBStatus DeleteBatch(const std::vector<Key> &keys) override;
+    DBStatus DeleteBatch(const std::vector<Key>& keys) override;
 
-    DBStatus Delete(const Key &key) override;
+    DBStatus Delete(const Key& key) override;
 
     // Local zone interfaces
-    DBStatus GetLocal(const Key &key, Value &value) const override;
+    DBStatus GetLocal(const Key& key, Value& value) const override;
 
-    DBStatus GetLocalEntries(const Key &keyPrefix, std::vector<Entry> &entries) const override;
+    DBStatus GetLocalEntries(const Key& keyPrefix, std::vector<Entry>& entries) const override;
 
-    DBStatus PutLocal(const Key &key, const Value &value) override;
+    DBStatus PutLocal(const Key& key, const Value& value) override;
 
-    DBStatus DeleteLocal(const Key &key) override;
+    DBStatus DeleteLocal(const Key& key) override;
 
-    DBStatus PublishLocal(const Key &key, bool deleteLocal, bool updateTimestamp,
-        const KvStoreNbPublishOnConflict &onConflict) override;
+    DBStatus PublishLocal(
+        const Key& key, bool deleteLocal, bool updateTimestamp, const KvStoreNbPublishOnConflict& onConflict) override;
 
-    DBStatus UnpublishToLocal(const Key &key, bool deletePublic, bool updateTimestamp) override;
+    DBStatus UnpublishToLocal(const Key& key, bool deletePublic, bool updateTimestamp) override;
 
     // Observer interfaces
-    DBStatus RegisterObserver(const Key &key, unsigned int mode, KvStoreObserver *observer) override;
+    DBStatus RegisterObserver(const Key& key, unsigned int mode, KvStoreObserver* observer) override;
 
-    DBStatus UnRegisterObserver(const KvStoreObserver *observer) override;
+    DBStatus UnRegisterObserver(const KvStoreObserver* observer) override;
 
-    DBStatus RemoveDeviceData(const std::string &device) override;
+    DBStatus RemoveDeviceData(const std::string& device) override;
 
     // Other interfaces
     std::string GetStoreId() const override;
 
     // Sync function interface, if wait set true, this function will be blocked until sync finished
-    DBStatus Sync(const std::vector<std::string> &devices, SyncMode mode,
-        const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-        bool wait) override;
+    DBStatus Sync(const std::vector<std::string>& devices, SyncMode mode,
+        const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, bool wait) override;
 
     // Special pragma interface, see PragmaCmd and PragmaData,
-    DBStatus Pragma(PragmaCmd cmd, PragmaData &paramData) override;
+    DBStatus Pragma(PragmaCmd cmd, PragmaData& paramData) override;
 
     // Set the conflict notifier for getting the specified type conflict data.
-    DBStatus SetConflictNotifier(int conflictType, const KvStoreNbConflictNotifier &notifier) override;
+    DBStatus SetConflictNotifier(int conflictType, const KvStoreNbConflictNotifier& notifier) override;
 
     // Rekey the database.
-    DBStatus Rekey(const CipherPassword &password) override;
+    DBStatus Rekey(const CipherPassword& password) override;
 
     // Empty passwords represent non-encrypted files.
     // Export existing database files to a specified database file in the specified directory.
-    DBStatus Export(const std::string &filePath, const CipherPassword &passwd, bool force) override;
+    DBStatus Export(const std::string& filePath, const CipherPassword& passwd, bool force) override;
 
     // Import the existing database files to the specified database file in the specified directory.
-    DBStatus Import(const std::string &filePath, const CipherPassword &passwd) override;
+    DBStatus Import(const std::string& filePath, const CipherPassword& passwd) override;
 
     // Start a transaction
     DBStatus StartTransaction() override;
@@ -112,14 +111,14 @@ public:
     // Rollback a transaction
     DBStatus Rollback() override;
 
-    DBStatus PutLocalBatch(const std::vector<Entry> &entries) override;
+    DBStatus PutLocalBatch(const std::vector<Entry>& entries) override;
 
-    DBStatus DeleteLocalBatch(const std::vector<Key> &keys) override;
+    DBStatus DeleteLocalBatch(const std::vector<Key>& keys) override;
 
     // Get the SecurityOption of this kvStore.
-    DBStatus GetSecurityOption(SecurityOption &option) const override;
+    DBStatus GetSecurityOption(SecurityOption& option) const override;
 
-    DBStatus SetRemotePushFinishedNotify(const RemotePushFinishedNotifier &notifier) override;
+    DBStatus SetRemotePushFinishedNotify(const RemotePushFinishedNotifier& notifier) override;
 
     void SetReleaseFlag(bool flag);
 
@@ -128,83 +127,84 @@ public:
     // Sync function interface, if wait set true, this function will be blocked until sync finished.
     // Param query used to filter the records to be synchronized.
     // Now just support push mode and query by prefixKey.
-    DBStatus Sync(const std::vector<std::string> &devices, SyncMode mode,
-        const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-        const Query &query, bool wait) override;
+    DBStatus Sync(const std::vector<std::string>& devices, SyncMode mode,
+        const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, const Query& query,
+        bool wait) override;
 
     DBStatus CheckIntegrity() const override;
 
     // Set an equal identifier for this database, After this called, send msg to the target will use this identifier
-    DBStatus SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets) override;
+    DBStatus SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets) override;
 
-    DBStatus SetPushDataInterceptor(const PushDataInterceptor &interceptor) override;
+    DBStatus SetPushDataInterceptor(const PushDataInterceptor& interceptor) override;
 
     // Register a subscriber query on peer devices. The data in the peer device meets the subscriber query condition
     // will automatically push to the local device when it's changed.
-    DBStatus SubscribeRemoteQuery(const std::vector<std::string> &devices,
-        const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-        const Query &query, bool wait) override;
+    DBStatus SubscribeRemoteQuery(const std::vector<std::string>& devices,
+        const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, const Query& query,
+        bool wait) override;
 
     // Unregister a subscriber query on peer devices.
-    DBStatus UnSubscribeRemoteQuery(const std::vector<std::string> &devices,
-        const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-        const Query &query, bool wait) override;
+    DBStatus UnSubscribeRemoteQuery(const std::vector<std::string>& devices,
+        const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, const Query& query,
+        bool wait) override;
 
     DBStatus RemoveDeviceData() override;
 
-    DBStatus GetKeys(const Key &keyPrefix, std::vector<Key> &keys) const override;
+    DBStatus GetKeys(const Key& keyPrefix, std::vector<Key>& keys) const override;
 
-    size_t GetSyncDataSize(const std::string &device) const override;
+    size_t GetSyncDataSize(const std::string& device) const override;
 
     // update all key in sync_data which is not deleted data
-    DBStatus UpdateKey(const UpdateKeyCallback &callback) override;
+    DBStatus UpdateKey(const UpdateKeyCallback& callback) override;
 
-    std::pair<DBStatus, WatermarkInfo> GetWatermarkInfo(const std::string &device) override;
+    std::pair<DBStatus, WatermarkInfo> GetWatermarkInfo(const std::string& device) override;
 
-    DBStatus Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess) override;
+    DBStatus Sync(const CloudSyncOption& option, const SyncProcessCallback& onProcess) override;
 
-    DBStatus SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs) override;
+    DBStatus SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>>& cloudDBs) override;
 
-    DBStatus SetCloudDbSchema(const std::map<std::string, DataBaseSchema> &schema) override;
+    DBStatus SetCloudDbSchema(const std::map<std::string, DataBaseSchema>& schema) override;
 
-    DBStatus RemoveDeviceData(const std::string &device, ClearMode mode) override;
+    DBStatus RemoveDeviceData(const std::string& device, ClearMode mode) override;
 
-    DBStatus RemoveDeviceData(const std::string &device, const std::string &user, ClearMode mode) override;
+    DBStatus RemoveDeviceData(const std::string& device, const std::string& user, ClearMode mode) override;
 
     int32_t GetTaskCount() override;
 
-    void SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback) override;
+    void SetGenCloudVersionCallback(const GenerateCloudVersionCallback& callback) override;
 
-    std::pair<DBStatus, std::map<std::string, std::string>> GetCloudVersion(const std::string &device) override;
+    std::pair<DBStatus, std::map<std::string, std::string>> GetCloudVersion(const std::string& device) override;
 
-    DBStatus SetReceiveDataInterceptor(const DataInterceptor &interceptor) override;
+    DBStatus SetReceiveDataInterceptor(const DataInterceptor& interceptor) override;
 
-    DBStatus SetCloudSyncConfig(const CloudSyncConfig &config) override;
+    DBStatus SetCloudSyncConfig(const CloudSyncConfig& config) override;
 
-    DBStatus GetDeviceEntries(const std::string &device, std::vector<Entry> &entries) const override;
+    DBStatus GetDeviceEntries(const std::string& device, std::vector<Entry>& entries) const override;
+
 private:
-    DBStatus GetInner(const IOption &option, const Key &key, Value &value) const;
-    DBStatus PutInner(const IOption &option, const Key &key, const Value &value);
-    DBStatus DeleteInner(const IOption &option, const Key &key);
-    DBStatus GetEntriesInner(const IOption &option, const Key &keyPrefix, std::vector<Entry> &entries) const;
+    DBStatus GetInner(const IOption& option, const Key& key, Value& value) const;
+    DBStatus PutInner(const IOption& option, const Key& key, const Value& value);
+    DBStatus DeleteInner(const IOption& option, const Key& key);
+    DBStatus GetEntriesInner(const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const;
 
-    void OnSyncComplete(const std::map<std::string, int> &statuses,
-        const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete) const;
+    void OnSyncComplete(const std::map<std::string, int>& statuses,
+        const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete) const;
 
-    DBStatus RegisterDeviceObserver(const Key &key, unsigned int mode, KvStoreObserver *observer);
+    DBStatus RegisterDeviceObserver(const Key& key, unsigned int mode, KvStoreObserver* observer);
 
-    DBStatus RegisterCloudObserver(const Key &key, unsigned int mode, KvStoreObserver *observer);
+    DBStatus RegisterCloudObserver(const Key& key, unsigned int mode, KvStoreObserver* observer);
 
-    DBStatus UnRegisterDeviceObserver(const KvStoreObserver *observer);
+    DBStatus UnRegisterDeviceObserver(const KvStoreObserver* observer);
 
-    DBStatus UnRegisterCloudObserver(const KvStoreObserver *observer);
+    DBStatus UnRegisterCloudObserver(const KvStoreObserver* observer);
 
-    IKvDBConnection *conn_;
+    IKvDBConnection* conn_;
     std::string storeId_;
     bool releaseFlag_;
     std::mutex observerMapLock_;
-    std::map<const KvStoreObserver *, const KvDBObserverHandle *> observerMap_;
-    std::map<const KvStoreObserver *, unsigned int> cloudObserverMap_;
+    std::map<const KvStoreObserver*, const KvDBObserverHandle*> observerMap_;
+    std::map<const KvStoreObserver*, unsigned int> cloudObserverMap_;
 };
 } // namespace DistributedDB
 

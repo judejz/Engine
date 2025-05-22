@@ -27,21 +27,21 @@ public:
 
     void SetCode(int32_t codePara);
 
-    void SetErrString(const std::string &err);
+    void SetErrString(const std::string& err);
 
-    void ParseHeaders(const std::string &headersStr);
+    void ParseHeaders(const std::string& headersStr);
 
-    void AppendData(const char *dataPara, size_t size);
+    void AppendData(const char* dataPara, size_t size);
 
     [[nodiscard]] int32_t GetCode() const;
 
-    [[nodiscard]] const std::string &GetErrString() const;
+    [[nodiscard]] const std::string& GetErrString() const;
 
-    [[nodiscard]] const std::string &GetData() const;
+    [[nodiscard]] const std::string& GetData() const;
 
-    [[nodiscard]] const std::string &GetStatusLine() const;
+    [[nodiscard]] const std::string& GetStatusLine() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeaders() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeaders() const;
 
 private:
     int32_t code;

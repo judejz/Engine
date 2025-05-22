@@ -33,8 +33,7 @@ struct RdbParameters {
     std::string userId;
     RdbParameters(str::string pathStr, std::string storeIdStr, std::string appIdStr, std::string userIdStr)
         : pathStr(pathStr), storeId(storeIdStr), appId(appIdStr), userId(userIdStr)
-    {
-    }
+    {}
 };
 
 const static std::string TAG = "DistributedRdbTools";
@@ -49,7 +48,7 @@ const static std::string ILLEGAL_STOREID = "rdb_$%#@~%";
 const static std::string MODE_STOREID = "rdb_mode";
 const static std::string FULL_STOREID = "rdb_full";
 const static std::string SUPER_STOREID = "rdb_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" +
-    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+                                         "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 
 const static std::string NON_EXISTENT_TABLE = "non_table";
 const static std::string KEYWORD_START_TABLE = "naturalbase_rdb_a";
@@ -63,14 +62,14 @@ const static RdbParameters g_rdbParameter1(NORMAL_PATH, DistributedDBDataGenerat
 const static RdbParameters g_rdbParameter2(NORMAL_PATH, DistributedDBDataGenerator::STORE_ID,
     DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
 
-const static RdbParameters g_rdbParameter3(NORMAL_PATH, ILLEGAL_STOREID,
-    DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
+const static RdbParameters g_rdbParameter3(
+    NORMAL_PATH, ILLEGAL_STOREID, DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
 
-const static RdbParameters g_rdbParameter4(NORMAL_PATH, MODE_STOREID,
-    DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
+const static RdbParameters g_rdbParameter4(
+    NORMAL_PATH, MODE_STOREID, DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
 
-const static RdbParameters g_rdbParameter5(NORMAL_PATH, SUPER_STOREID,
-    DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
+const static RdbParameters g_rdbParameter5(
+    NORMAL_PATH, SUPER_STOREID, DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
 
 const static RdbParameters g_rdbParameter6(NON_EXISTENT_PATH, DistributedDBDataGenerator::STORE_ID_1,
     DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
@@ -81,24 +80,24 @@ const static RdbParameters g_rdbParameter7(UNREADABLE_PATH, DistributedDBDataGen
 const static RdbParameters g_rdbParameter8(UNWRITABLE_PATH, DistributedDBDataGenerator::STORE_ID_1,
     DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
 
-const static RdbParameters g_rdbParameter9(NORMAL_PATH, FULL_STOREID,
-    DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
+const static RdbParameters g_rdbParameter9(
+    NORMAL_PATH, FULL_STOREID, DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
 
 class DistributedRdbTools final {
 public:
     DistributedRdbTools() {}
     ~DistributedRdbTools() {}
     // Relational Database OpenStore And CreateDistributeTable
-    static DistributedDB::DBStatus GetOpenStoreStatus(const RelatetionalStoreManager *&manager,
-        RelatetionalStoreDelegate *&delegate, const RdbParameters &param);
-    static DistributedDB::DBStatus GetCreateDistributedTableStatus(const RelatetionalStoreDelegate *&delegate,
-        const std::string &tableName);
-    static bool CloseStore(const DistributedDB::RelatetionalStoreDelegate *&delegate);
+    static DistributedDB::DBStatus GetOpenStoreStatus(
+        const RelatetionalStoreManager*& manager, RelatetionalStoreDelegate*& delegate, const RdbParameters& param);
+    static DistributedDB::DBStatus GetCreateDistributedTableStatus(
+        const RelatetionalStoreDelegate*& delegate, const std::string& tableName);
+    static bool CloseStore(const DistributedDB::RelatetionalStoreDelegate*& delegate);
 
-    static bool InitSqlite3Store(sqlite3 *&db, const RdbParameters &param);
-    static bool InitTableDataAndTrigger(const sqlite3 *&db) ;
-    static bool AlterTableAttributes(const sqlite3 *&db);
-    static bool Sqlite3ExecOpration(const sqlite3 *&db, cont char *&sql_name);
-    static void CloseSqlite3Store(sqlite3 *&db);
+    static bool InitSqlite3Store(sqlite3*& db, const RdbParameters& param);
+    static bool InitTableDataAndTrigger(const sqlite3*& db);
+    static bool AlterTableAttributes(const sqlite3*& db);
+    static bool Sqlite3ExecOpration(const sqlite3*& db, cont char*& sql_name);
+    static void CloseSqlite3Store(sqlite3*& db);
 }
 #endif // DISTRIBUTED_RDB_MODULE_TEST_TOOLS_H

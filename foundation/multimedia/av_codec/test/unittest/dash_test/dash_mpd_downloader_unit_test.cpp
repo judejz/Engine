@@ -34,7 +34,7 @@ static const std::string URL_TEMPLATE_TIMELINE = "http://127.0.0.1:47777/test_da
 static const std::string URL_SEGMENT_BASE_IN_PERIOD = "http://127.0.0.1:47777/test_dash/segment_base/index_period.mpd";
 constexpr unsigned int INIT_WIDTH = 1280;
 constexpr unsigned int INIT_HEIGHT = 720;
-}
+} // namespace
 
 using namespace testing::ext;
 
@@ -48,7 +48,7 @@ void DashMpdDownloaderUnitTest::SetUpTestCase(void)
     std::cout << "start" << std::endl;
 
     g_mpdDownloader = std::make_shared<DashMpdDownloader>();
-    auto statusCallback = [] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+    auto statusCallback = [](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
                               std::shared_ptr<DownloadRequest>& request) {};
     g_mpdDownloader->SetStatusCallback(statusCallback);
     g_mpdDownloader->SetInitResolution(INIT_WIDTH, INIT_HEIGHT);
@@ -121,7 +121,7 @@ HWTEST_F(DashMpdDownloaderUnitTest, TEST_IS_BITRATE_SAME, TestSize.Level1)
 {
     int usingStreamId = g_mpdDownloader->GetInUseVideoStreamId();
     std::shared_ptr<DashStreamDescription> stream = g_mpdDownloader->GetStreamByStreamId(usingStreamId);
-    
+
     EXPECT_NE(stream, nullptr);
     EXPECT_TRUE(g_mpdDownloader->IsBitrateSame(stream->bandwidth_));
 }
@@ -136,7 +136,7 @@ HWTEST_F(DashMpdDownloaderUnitTest, TEST_GET_BREAK_POINT_SEGMENT, TestSize.Level
     std::shared_ptr<DashSegment> segError = nullptr;
     int64_t breakPointError = 300000;
     g_mpdDownloader->GetBreakPointSegment(usingStreamId, breakPointError, segError);
-    
+
     EXPECT_NE(getRet, DASH_MPD_GET_ERROR);
     EXPECT_EQ(segError, nullptr);
 }
@@ -203,8 +203,8 @@ HWTEST_F(DashMpdDownloaderUnitTest, TEST_GET_NEXT_VIDEO_STREAM, TestSize.Level1)
 
 HWTEST_F(DashMpdDownloaderUnitTest, TEST_GET_NEXT_TRACK_STREAM, TestSize.Level1)
 {
-    std::shared_ptr<DashStreamDescription> audioStream = g_mpdDownloader->GetUsingStreamByType(
-        MediaAVCodec::MediaType::MEDIA_TYPE_AUD);
+    std::shared_ptr<DashStreamDescription> audioStream =
+        g_mpdDownloader->GetUsingStreamByType(MediaAVCodec::MediaType::MEDIA_TYPE_AUD);
     EXPECT_NE(audioStream, nullptr);
 
     DashMpdTrackParam trackParam;
@@ -275,7 +275,7 @@ HWTEST_F(DashMpdDownloaderUnitTest, TEST_OPEN_PERIOD_MPD, TestSize.Level1)
     downloader.Close(true);
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

@@ -36,7 +36,7 @@ public:
     };
 
     virtual int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                        const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject) = 0;
+        const sptr<IRemoteObject>& listener, sptr<IRemoteObject>& stubObject) = 0;
 
     DECLARE_INTERFACE_DESCRIPTOR(u"IStandardAVCodecServiceInterface");
 };
@@ -49,20 +49,20 @@ public:
     MOCK_METHOD(void, AVCodecServiceStubCtor, ());
     MOCK_METHOD(void, AVCodecServiceStubDtor, ());
     MOCK_METHOD(int32_t, GetSubSystemAbility,
-                (IStandardAVCodecService::AVCodecSystemAbility subSystemId, const sptr<IRemoteObject> &listener,
-                 sptr<IRemoteObject> &stubObject));
-    MOCK_METHOD(int32_t, SetDeathListener, (const sptr<IRemoteObject> &object));
+        (IStandardAVCodecService::AVCodecSystemAbility subSystemId, const sptr<IRemoteObject>& listener,
+            sptr<IRemoteObject>& stubObject));
+    MOCK_METHOD(int32_t, SetDeathListener, (const sptr<IRemoteObject>& object));
 };
 
 class AVCodecServiceStub : public IRemoteStub<IStandardAVCodecService>, public NoCopyable {
 public:
-    static void RegisterMock(std::shared_ptr<AVCodecServiceStubMock> &mock);
+    static void RegisterMock(std::shared_ptr<AVCodecServiceStubMock>& mock);
 
     AVCodecServiceStub();
     ~AVCodecServiceStub();
     int32_t GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject) override;
-    int32_t SetDeathListener(const sptr<IRemoteObject> &object);
+        const sptr<IRemoteObject>& listener, sptr<IRemoteObject>& stubObject) override;
+    int32_t SetDeathListener(const sptr<IRemoteObject>& object);
 };
 
 class IStandardAVCodecListener : public IRemoteBroker {

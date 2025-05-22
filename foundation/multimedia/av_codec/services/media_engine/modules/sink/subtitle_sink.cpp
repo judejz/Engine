@@ -49,7 +49,7 @@ SubtitleSink::~SubtitleSink()
     }
 
     if (inputBufferQueueProducer_ != nullptr) {
-        for (auto &buffer : inputBufferVector_) {
+        for (auto& buffer : inputBufferVector_) {
             inputBufferQueueProducer_->DetachBuffer(buffer);
         }
         inputBufferVector_.clear();
@@ -84,7 +84,7 @@ void SubtitleSink::GetTargetSubtitleIndex(int64_t currentTime)
     currentInfoIndex_ = left;
 }
 
-Status SubtitleSink::Init(std::shared_ptr<Meta> &meta, const std::shared_ptr<Pipeline::EventReceiver> &receiver)
+Status SubtitleSink::Init(std::shared_ptr<Meta>& meta, const std::shared_ptr<Pipeline::EventReceiver>& receiver)
 {
     state_ = Pipeline::FilterState::INITIALIZED;
     if (meta != nullptr) {
@@ -110,12 +110,12 @@ sptr<AVBufferQueueConsumer> SubtitleSink::GetBufferQueueConsumer()
     return inputBufferQueueConsumer_;
 }
 
-Status SubtitleSink::SetParameter(const std::shared_ptr<Meta> &meta)
+Status SubtitleSink::SetParameter(const std::shared_ptr<Meta>& meta)
 {
     return Status::OK;
 }
 
-Status SubtitleSink::GetParameter(std::shared_ptr<Meta> &meta)
+Status SubtitleSink::GetParameter(std::shared_ptr<Meta>& meta)
 {
     return Status::OK;
 }
@@ -222,13 +222,12 @@ Status SubtitleSink::PrepareInputBufferQueue()
         avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
 #endif
         std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, capacity);
-        FALSE_RETURN_V_MSG_E(inputBuffer != nullptr, Status::ERROR_UNKNOWN,
-                             "inputBuffer is nullptr");
-        FALSE_RETURN_V_MSG_E(inputBufferQueueProducer_ != nullptr, Status::ERROR_UNKNOWN,
-                             "inputBufferQueueProducer_ is nullptr");
+        FALSE_RETURN_V_MSG_E(inputBuffer != nullptr, Status::ERROR_UNKNOWN, "inputBuffer is nullptr");
+        FALSE_RETURN_V_MSG_E(
+            inputBufferQueueProducer_ != nullptr, Status::ERROR_UNKNOWN, "inputBufferQueueProducer_ is nullptr");
         inputBufferQueueProducer_->AttachBuffer(inputBuffer, false);
-        MEDIA_LOG_I("Attach intput buffer. index: %{public}d, bufferId: %{public}" PRIu64,
-            i, inputBuffer->GetUniqueId());
+        MEDIA_LOG_I(
+            "Attach intput buffer. index: %{public}d, bufferId: %{public}" PRIu64, i, inputBuffer->GetUniqueId());
         inputBufferVector_.push_back(inputBuffer);
     }
     return Status::OK;
@@ -246,9 +245,9 @@ void SubtitleSink::DrainOutputBuffer(bool flushed)
     if (ret != Status::OK || filledOutputBuffer_ == nullptr || filledOutputBuffer_->memory_ == nullptr) {
         return;
     }
-    std::string subtitleText(reinterpret_cast<const char *>(filledOutputBuffer_->memory_->GetAddr()),
-                             filledOutputBuffer_->memory_->GetSize());
-    SubtitleInfo subtitleInfo{ subtitleText, filledOutputBuffer_->pts_, filledOutputBuffer_->duration_ };
+    std::string subtitleText(reinterpret_cast<const char*>(filledOutputBuffer_->memory_->GetAddr()),
+        filledOutputBuffer_->memory_->GetSize());
+    SubtitleInfo subtitleInfo { subtitleText, filledOutputBuffer_->pts_, filledOutputBuffer_->duration_ };
     {
         std::unique_lock<std::mutex> lock(mutex_);
         subtitleInfoVec_.push_back(subtitleInfo);
@@ -261,8 +260,7 @@ void SubtitleSink::RenderLoop()
     while (SUBTITME_LOOP_RUNNING) {
         std::unique_lock<std::mutex> lock(mutex_);
         updateCond_.wait(lock, [this] {
-            return isThreadExit_.load() ||
-                   (subtitleInfoVec_.size() > 0 && state_ == Pipeline::FilterState::RUNNING);
+            return isThreadExit_.load() || (subtitleInfoVec_.size() > 0 && state_ == Pipeline::FilterState::RUNNING);
         });
         if (isFlush_) {
             MEDIA_LOG_I("SubtitleSink RenderLoop flush");
@@ -272,10 +270,10 @@ void SubtitleSink::RenderLoop()
         FALSE_RETURN(!isThreadExit_.load());
         // wait timeout, seek or stop
         SubtitleInfo tempSubtitleInfo = subtitleInfoVec_.back();
-        SubtitleInfo subtitleInfo{ tempSubtitleInfo.text_, tempSubtitleInfo.pts_, tempSubtitleInfo.duration_ };
+        SubtitleInfo subtitleInfo { tempSubtitleInfo.text_, tempSubtitleInfo.pts_, tempSubtitleInfo.duration_ };
         int64_t waitTime = CalcWaitTime(subtitleInfo);
-        updateCond_.wait_for(lock, std::chrono::microseconds(waitTime),
-                             [this] { return isThreadExit_.load() || shouldUpdate_; });
+        updateCond_.wait_for(
+            lock, std::chrono::microseconds(waitTime), [this] { return isThreadExit_.load() || shouldUpdate_; });
         MEDIA_LOG_I("SubtitleSink NotifyRender buffer. pts = " PUBLIC_LOG_D64 " waitTime: " PUBLIC_LOG_D64,
             subtitleInfo.pts_, waitTime);
         if (isFlush_) {
@@ -291,7 +289,8 @@ void SubtitleSink::RenderLoop()
             continue;
         } else if (actionToDo == SubtitleBufferState::WAIT) {
             continue;
-        } else {}
+        } else {
+        }
         NotifyRender(subtitleInfo);
         inputBufferQueueConsumer_->ReleaseBuffer(filledOutputBuffer_);
         subtitleInfoVec_.clear();
@@ -307,7 +306,7 @@ void SubtitleSink::ResetSyncInfo()
     lastReportedClockTime_ = HST_TIME_NONE;
 }
 
-uint64_t SubtitleSink::CalcWaitTime(SubtitleInfo &subtitleInfo)
+uint64_t SubtitleSink::CalcWaitTime(SubtitleInfo& subtitleInfo)
 {
     int64_t curTime;
     if (shouldUpdate_.load()) {
@@ -320,7 +319,7 @@ uint64_t SubtitleSink::CalcWaitTime(SubtitleInfo &subtitleInfo)
     return (subtitleInfo.pts_ - curTime) / speed_;
 }
 
-uint32_t SubtitleSink::ActionToDo(SubtitleInfo &subtitleInfo)
+uint32_t SubtitleSink::ActionToDo(SubtitleInfo& subtitleInfo)
 {
     auto curTime = GetMediaTime();
     if (shouldUpdate_ || subtitleInfo.pts_ + subtitleInfo.duration_ < curTime) {
@@ -333,24 +332,24 @@ uint32_t SubtitleSink::ActionToDo(SubtitleInfo &subtitleInfo)
     return SubtitleBufferState::SHOW;
 }
 
-int64_t SubtitleSink::DoSyncWrite(const std::shared_ptr<OHOS::Media::AVBuffer> &buffer)
+int64_t SubtitleSink::DoSyncWrite(const std::shared_ptr<OHOS::Media::AVBuffer>& buffer)
 {
     (void)buffer;
     return 0;
 }
 
-void SubtitleSink::NotifyRender(SubtitleInfo &subtitleInfo)
+void SubtitleSink::NotifyRender(SubtitleInfo& subtitleInfo)
 {
     Format format;
     (void)format.PutStringValue(Tag::SUBTITLE_TEXT, subtitleInfo.text_);
     (void)format.PutIntValue(Tag::SUBTITLE_PTS, Plugins::Us2Ms(subtitleInfo.pts_));
     (void)format.PutIntValue(Tag::SUBTITLE_DURATION, Plugins::Us2Ms(subtitleInfo.duration_));
-    Event event{ .srcFilter = "SubtitleSink", .type = EventType::EVENT_SUBTITLE_TEXT_UPDATE, .param = format };
+    Event event { .srcFilter = "SubtitleSink", .type = EventType::EVENT_SUBTITLE_TEXT_UPDATE, .param = format };
     FALSE_RETURN(playerEventReceiver_ != nullptr);
     playerEventReceiver_->OnEvent(event);
 }
 
-void SubtitleSink::SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver> &receiver)
+void SubtitleSink::SetEventReceiver(const std::shared_ptr<Pipeline::EventReceiver>& receiver)
 {
     FALSE_RETURN(receiver != nullptr);
     playerEventReceiver_ = receiver;
@@ -382,5 +381,5 @@ int64_t SubtitleSink::GetMediaTime()
     }
     return syncCenter->GetMediaTimeNow();
 }
-}  // namespace MEDIA
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

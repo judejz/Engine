@@ -70,10 +70,10 @@ public:
     virtual ~VDecDemoCallback() = default;
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override;
+        std::shared_ptr<AVSharedMemory> buffer) override;
 
 private:
     std::shared_ptr<VDecSignal> signal_;
@@ -83,13 +83,13 @@ class VDecInnerDemo : public NoCopyable {
 public:
     VDecInnerDemo();
     virtual ~VDecInnerDemo();
-    void RunCase(std::string &mode);
+    void RunCase(std::string& mode);
 
 private:
     int32_t CreateDec();
-    int32_t Configure(const Format &format);
+    int32_t Configure(const Format& format);
     int32_t SetOutputSurface(sptr<Surface> surface);
-    sptr<Surface> GetSurface(std::string &mode);
+    sptr<Surface> GetSurface(std::string& mode);
     int32_t Start();
     int32_t Stop();
     int32_t Flush();
@@ -97,8 +97,8 @@ private:
     int32_t Release();
     void InputFunc();
     void OutputFunc();
-    void HandleInputEOS(const uint32_t &index);
-    int32_t HandleNormalInput(const uint32_t &index, const int64_t &pts, const size_t &size);
+    void HandleInputEOS(const uint32_t& index);
+    int32_t HandleNormalInput(const uint32_t& index, const int64_t& pts, const size_t& size);
     int32_t ExtractPacket();
 
     std::atomic<bool> isRunning_ = false;
@@ -113,13 +113,13 @@ private:
     // Extract packet
     static constexpr int32_t VIDEO_INBUF_SIZE = 10240;
     static constexpr int32_t VIDEO_REFILL_THRESH = 4096;
-    const AVCodec *codec_ = nullptr;
-    AVCodecParserContext *parser_ = nullptr;
-    AVCodecContext *codec_ctx_ = nullptr;
-    AVPacket *pkt_ = nullptr;
+    const AVCodec* codec_ = nullptr;
+    AVCodecParserContext* parser_ = nullptr;
+    AVCodecContext* codec_ctx_ = nullptr;
+    AVPacket* pkt_ = nullptr;
     size_t data_size_ = 0;
-    uint8_t *data_ = nullptr;
-    uint8_t inbuf_[VIDEO_INBUF_SIZE + AV_INPUT_BUFFER_PADDING_SIZE] = {0};
+    uint8_t* data_ = nullptr;
+    uint8_t inbuf_[VIDEO_INBUF_SIZE + AV_INPUT_BUFFER_PADDING_SIZE] = { 0 };
     bool file_end_ = false;
 
     std::string mode_ = "0";

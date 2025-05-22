@@ -95,8 +95,7 @@ void SwiperControllerTestNg::CreateLazyForEachSwiper(int32_t itemNumber)
     ViewAbstract::SetHeight(CalcLength(SWIPER_HEIGHT));
     auto swiperNode = ViewStackProcessor::GetInstance()->GetMainElementNode();
     auto weakSwiper = AceType::WeakClaim(AceType::RawPtr(swiperNode));
-    const RefPtr<LazyForEachActuator> lazyForEachActuator =
-        AceType::MakeRefPtr<Framework::MockLazyForEachBuilder>();
+    const RefPtr<LazyForEachActuator> lazyForEachActuator = AceType::MakeRefPtr<Framework::MockLazyForEachBuilder>();
     LazyForEachModelNG lazyForEachModelNG;
     lazyForEachModelNG.Create(lazyForEachActuator);
     auto node = ViewStackProcessor::GetInstance()->GetMainElementNode();
@@ -144,9 +143,7 @@ HWTEST_F(SwiperControllerTestNg, ShowNextShowPreviousChangeIndex002, TestSize.Le
      * @tc.steps: step1. Set DisplayCount(5) > totalItems(4)
      * @tc.expected: Can not swipe
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDisplayCount(ITEM_NUMBER + 1);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDisplayCount(ITEM_NUMBER + 1); });
     EXPECT_TRUE(VerifyShowNext(0));
     EXPECT_TRUE(VerifyShowPrevious(0));
     EXPECT_TRUE(VerifyChangeIndex(1, false, 0));
@@ -235,7 +232,7 @@ HWTEST_F(SwiperControllerTestNg, ShowNextShowPreviousChangeIndex004, TestSize.Le
     EXPECT_TRUE(VerifyChangeIndex(0, false, 0)); // same index
     EXPECT_TRUE(VerifyChangeIndex(1, false, 1));
     EXPECT_TRUE(VerifyChangeIndex(3, false, 3));
-    EXPECT_TRUE(VerifyChangeIndex(-1, false, 3)); // invalid index
+    EXPECT_TRUE(VerifyChangeIndex(-1, false, 3));  // invalid index
     EXPECT_TRUE(VerifyChangeIndex(100, false, 3)); // invalid index
     // with animation
     EXPECT_TRUE(VerifyChangeIndex(1, true, 1));
@@ -253,9 +250,7 @@ HWTEST_F(SwiperControllerTestNg, ShowNextShowPreviousChangeIndex005, TestSize.Le
     /**
      * @tc.steps: step1. Set loop:false
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetLoop(false);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetLoop(false); });
 
     /**
      * @tc.steps: step2. Call ShowNext
@@ -298,9 +293,7 @@ HWTEST_F(SwiperControllerTestNg, ShowNextShowPreviousChangeIndex006, TestSize.Le
      * @tc.steps: step1. Set DisplayCount:3
      * @tc.expected: Has 3 items in 1 page
      */
-    CreateWithItem([](SwiperModelNG model) {
-        model.SetDisplayCount(3);
-    });
+    CreateWithItem([](SwiperModelNG model) { model.SetDisplayCount(3); });
 
     /**
      * @tc.steps: step2. Set item(index:1,2) visibility:false
@@ -633,7 +626,7 @@ HWTEST_F(SwiperControllerTestNg, FinishAnimation001, TestSize.Level1)
 HWTEST_F(SwiperControllerTestNg, PreloadItems001, TestSize.Level1)
 {
     CreateForEachSwiper();
-    const std::set<int32_t>& indexSet = {1, 2};
+    const std::set<int32_t>& indexSet = { 1, 2 };
     controller_->PreloadItems(indexSet);
     frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
     FlushLayoutTask(frameNode_);
@@ -649,7 +642,7 @@ HWTEST_F(SwiperControllerTestNg, PreloadItems001, TestSize.Level1)
 HWTEST_F(SwiperControllerTestNg, PreloadItems002, TestSize.Level1)
 {
     CreateLazyForEachSwiper();
-    const std::set<int32_t>& indexSet = {1, 2};
+    const std::set<int32_t>& indexSet = { 1, 2 };
     controller_->PreloadItems(indexSet);
     frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
     FlushLayoutTask(frameNode_);

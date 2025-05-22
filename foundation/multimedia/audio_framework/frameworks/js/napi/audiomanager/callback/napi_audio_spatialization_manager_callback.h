@@ -29,19 +29,18 @@ const std::string SPATIALIZATION_ENABLED_CHANGE_CALLBACK_NAME = "spatializationE
 const std::string SPATIALIZATION_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME =
     "spatializationEnabledChangeForAnyDevice";
 const std::string HEAD_TRACKING_ENABLED_CHANGE_CALLBACK_NAME = "headTrackingEnabledChange";
-const std::string HEAD_TRACKING_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME =
-    "headTrackingEnabledChangeForAnyDevice";
+const std::string HEAD_TRACKING_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME = "headTrackingEnabledChangeForAnyDevice";
 class NapiAudioSpatializationEnabledChangeCallback : public AudioSpatializationEnabledChangeCallback {
 public:
     explicit NapiAudioSpatializationEnabledChangeCallback(napi_env env);
     virtual ~NapiAudioSpatializationEnabledChangeCallback();
-    void SaveSpatializationEnabledChangeCallbackReference(napi_value args, const std::string &cbName);
-    void RemoveSpatializationEnabledChangeCallbackReference(napi_env env, napi_value args, const std::string &cbName);
-    void RemoveAllSpatializationEnabledChangeCallbackReference(const std::string &cbName);
-    int32_t GetSpatializationEnabledChangeCbListSize(const std::string &cbName);
-    void OnSpatializationEnabledChange(const bool &enabled) override;
-    void OnSpatializationEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) override;
+    void SaveSpatializationEnabledChangeCallbackReference(napi_value args, const std::string& cbName);
+    void RemoveSpatializationEnabledChangeCallbackReference(napi_env env, napi_value args, const std::string& cbName);
+    void RemoveAllSpatializationEnabledChangeCallbackReference(const std::string& cbName);
+    int32_t GetSpatializationEnabledChangeCbListSize(const std::string& cbName);
+    void OnSpatializationEnabledChange(const bool& enabled) override;
+    void OnSpatializationEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) override;
 
 private:
     struct AudioSpatializationEnabledJsCallback {
@@ -50,8 +49,8 @@ private:
         bool enabled;
     };
 
-    void OnJsCallbackSpatializationEnabled(std::unique_ptr<AudioSpatializationEnabledJsCallback> &jsCb);
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+    void OnJsCallbackSpatializationEnabled(std::unique_ptr<AudioSpatializationEnabledJsCallback>& jsCb);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
@@ -64,13 +63,13 @@ class NapiAudioHeadTrackingEnabledChangeCallback : public AudioHeadTrackingEnabl
 public:
     explicit NapiAudioHeadTrackingEnabledChangeCallback(napi_env env);
     virtual ~NapiAudioHeadTrackingEnabledChangeCallback();
-    void SaveHeadTrackingEnabledChangeCallbackReference(napi_value args, const std::string &cbName);
-    void RemoveHeadTrackingEnabledChangeCallbackReference(napi_env env, napi_value args, const std::string &cbName);
-    void RemoveAllHeadTrackingEnabledChangeCallbackReference(const std::string &cbName);
-    int32_t GetHeadTrackingEnabledChangeCbListSize(const std::string &cbName);
-    void OnHeadTrackingEnabledChange(const bool &enabled) override;
-    void OnHeadTrackingEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) override;
+    void SaveHeadTrackingEnabledChangeCallbackReference(napi_value args, const std::string& cbName);
+    void RemoveHeadTrackingEnabledChangeCallbackReference(napi_env env, napi_value args, const std::string& cbName);
+    void RemoveAllHeadTrackingEnabledChangeCallbackReference(const std::string& cbName);
+    int32_t GetHeadTrackingEnabledChangeCbListSize(const std::string& cbName);
+    void OnHeadTrackingEnabledChange(const bool& enabled) override;
+    void OnHeadTrackingEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) override;
 
 private:
     struct AudioHeadTrackingEnabledJsCallback {
@@ -79,8 +78,8 @@ private:
         bool enabled;
     };
 
-    void OnJsCallbackHeadTrackingEnabled(std::unique_ptr<AudioHeadTrackingEnabledJsCallback> &jsCb);
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+    void OnJsCallbackHeadTrackingEnabled(std::unique_ptr<AudioHeadTrackingEnabledJsCallback>& jsCb);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;

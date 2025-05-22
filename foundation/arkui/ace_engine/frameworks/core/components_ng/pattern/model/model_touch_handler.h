@@ -56,8 +56,8 @@ public:
     }
 
 private:
-    Render3D::PointerEvent CreateSceneTouchEvent(const TouchEvent& event, uint32_t viewWidth,
-        uint32_t viewHeight) const;
+    Render3D::PointerEvent CreateSceneTouchEvent(
+        const TouchEvent& event, uint32_t viewWidth, uint32_t viewHeight) const;
     TouchEvent CreateTouchEvent(const TouchEventInfo& info) const;
     ModelEventCallback cameraEventCallback_;
     ModelEventCallback clickEventCallback_;

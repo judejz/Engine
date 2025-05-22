@@ -30,8 +30,8 @@ class NapiAudioRountingAvailableDeviceChangeCallback : public AudioManagerAvaila
 public:
     explicit NapiAudioRountingAvailableDeviceChangeCallback(napi_env env);
     virtual ~NapiAudioRountingAvailableDeviceChangeCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value callback);
-    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction &deviceChangeAction) override;
+    void SaveCallbackReference(const std::string& callbackName, napi_value callback);
+    void OnAvailableDeviceChange(const AudioDeviceUsage usage, const DeviceChangeAction& deviceChangeAction) override;
 
     void SaveRoutingAvailbleDeviceChangeCbRef(AudioDeviceUsage usage, napi_value callback);
     void RemoveRoutingAvailbleDeviceChangeCbRef(napi_env env, napi_value callback);
@@ -45,8 +45,8 @@ private:
         DeviceChangeAction deviceChangeAction;
     };
 
-    void OnJsCallbackAvailbleDeviceChange(std::unique_ptr<AudioRountingJsCallback> &jsCb);
-    static void WorkAvailbleDeviceChangeDone(uv_work_t *work, int status);
+    void OnJsCallbackAvailbleDeviceChange(std::unique_ptr<AudioRountingJsCallback>& jsCb);
+    static void WorkAvailbleDeviceChangeDone(uv_work_t* work, int status);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;

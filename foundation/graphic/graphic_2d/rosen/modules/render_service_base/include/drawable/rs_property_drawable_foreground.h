@@ -156,7 +156,7 @@ private:
 
 class RSPointLightDrawable : public RSDrawable {
 public:
-    RSPointLightDrawable(const RSProperties &properties) : properties_(properties) {}
+    RSPointLightDrawable(const RSProperties& properties) : properties_(properties) {}
     ~RSPointLightDrawable() override = default;
     void OnSync() override;
     static RSDrawable::Ptr OnGenerate(const RSRenderNode& node);
@@ -164,9 +164,9 @@ public:
     Drawing::RecordingCanvas::DrawFunc CreateDrawFunc() const override;
 
 private:
-    const RSProperties &properties_;
+    const RSProperties& properties_;
     std::vector<std::pair<std::shared_ptr<RSLightSource>, Vector4f>> lightSourcesAndPosVec_;
-    RectI rect_  = {};
+    RectI rect_ = {};
     IlluminatedType illuminatedType_ = IlluminatedType::INVALID;
     Drawing::RoundRect borderRRect_ = {};
     Drawing::RoundRect contentRRect_ = {};

@@ -60,15 +60,15 @@ public:
     /**
      * @brief constructor.
      */
-    DataShareValueObject(const Type &object) noexcept : value(object) { };
+    DataShareValueObject(const Type& object) noexcept : value(object) {};
     /**
      * @brief Move Constructor.
      */
-    DataShareValueObject(DataShareValueObject &&object) noexcept : value(std::move(object.value)) { };
+    DataShareValueObject(DataShareValueObject&& object) noexcept : value(std::move(object.value)) {};
     /**
      * @brief constructor.
      */
-    DataShareValueObject(const DataShareValueObject &object) : value(object.value) {};
+    DataShareValueObject(const DataShareValueObject& object) : value(object.value) {};
     /**
      * @brief constructor.
      *
@@ -104,7 +104,7 @@ public:
      *
      * @param char Specifies the parameter of the type.
      */
-    DataShareValueObject(const char *val) : DataShareValueObject(std::string(val)) {};
+    DataShareValueObject(const char* val) : DataShareValueObject(std::string(val)) {};
     /**
      * @brief constructor.
      *
@@ -116,7 +116,7 @@ public:
      *
      * @param int Specifies the parameter of the type.
      */
-    DataShareValueObject &operator=(DataShareValueObject &&object) noexcept
+    DataShareValueObject& operator=(DataShareValueObject&& object) noexcept
     {
         if (this == &object) {
             return *this;
@@ -124,7 +124,7 @@ public:
         value = std::move(object.value);
         return *this;
     };
-    DataShareValueObject &operator=(const DataShareValueObject &object)
+    DataShareValueObject& operator=(const DataShareValueObject& object)
     {
         if (this == &object) {
             return *this;
@@ -133,7 +133,7 @@ public:
         return *this;
     }
 
-    operator int () const
+    operator int() const
     {
         if (std::get_if<int64_t>(&value) != nullptr) {
             return static_cast<int>(std::get<int64_t>(value));
@@ -141,7 +141,7 @@ public:
             return {};
         }
     }
-    operator int64_t () const
+    operator int64_t() const
     {
         if (std::get_if<int64_t>(&value) != nullptr) {
             return std::get<int64_t>(value);
@@ -149,7 +149,7 @@ public:
             return {};
         }
     }
-    operator double () const
+    operator double() const
     {
         if (std::get_if<double>(&value) != nullptr) {
             return std::get<double>(value);
@@ -157,7 +157,7 @@ public:
             return {};
         }
     }
-    operator bool () const
+    operator bool() const
     {
         if (std::get_if<bool>(&value) != nullptr) {
             return std::get<bool>(value);
@@ -165,7 +165,7 @@ public:
             return {};
         }
     }
-    operator std::string () const
+    operator std::string() const
     {
         if (std::get_if<std::string>(&value) != nullptr) {
             return std::get<std::string>(value);
@@ -173,7 +173,7 @@ public:
             return {};
         }
     }
-    operator std::vector<uint8_t> () const
+    operator std::vector<uint8_t>() const
     {
         if (std::get_if<std::vector<uint8_t>>(&value) != nullptr) {
             return std::get<std::vector<uint8_t>>(value);

@@ -28,7 +28,7 @@
 // this file shows how to easily write the plugin_export.cpp file using the code elements provided by plugin_utils.h.
 // but sometimes you may need to write this file directly, see plugin_example1.
 namespace {
-    const std::string PACKAGE_NAME = ("plugin_example2");
+const std::string PACKAGE_NAME = ("plugin_example2");
 }
 
 // register implement classes of this plugin.
@@ -42,15 +42,15 @@ using std::string;
 // define the external interface of this plugin
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_START()
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP()
-OHOS::MultimediaPlugin::PluginClassBase *PluginExternalCreate(const string &className)
+OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
-    IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.",
-        PACKAGE_NAME.c_str(), className.c_str());
+    IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
+        className.c_str());
 
     auto iter = implClassMap.find(className);
     if (iter == implClassMap.end()) {
-        IMAGE_LOGE("PluginExternalCreate: failed to find class: %{public}s, in package: %{public}s.",
-            className.c_str(), PACKAGE_NAME.c_str());
+        IMAGE_LOGE("PluginExternalCreate: failed to find class: %{public}s, in package: %{public}s.", className.c_str(),
+            PACKAGE_NAME.c_str());
         return nullptr;
     }
 
@@ -63,4 +63,3 @@ OHOS::MultimediaPlugin::PluginClassBase *PluginExternalCreate(const string &clas
 
     return creator();
 }
-

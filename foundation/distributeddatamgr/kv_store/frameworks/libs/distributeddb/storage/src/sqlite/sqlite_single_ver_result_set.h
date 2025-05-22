@@ -39,8 +39,8 @@ public:
         int cacheMaxSize = DEFAULT_RESULT_SET_CACHE_MAX_SIZE;
     };
 
-    SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB, const Key &keyPrefix, const Option& option);
-    SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore *kvDB, const QueryObject &queryObj, const Option& option);
+    SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore* kvDB, const Key& keyPrefix, const Option& option);
+    SQLiteSingleVerResultSet(SQLiteSingleVerNaturalStore* kvDB, const QueryObject& queryObj, const Option& option);
     ~SQLiteSingleVerResultSet() override;
 
     // Delete the copy and assign constructors
@@ -75,10 +75,11 @@ public:
     bool IsAfterLast() const override;
 
     // Get the entry of current position.
-    int GetEntry(Entry &entry) const override;
+    int GetEntry(Entry& entry) const override;
 
     // Finalize logic
     int Close() override;
+
 private:
     int OpenForCacheFullEntryMode(bool isMemDb);
     int OpenForCacheEntryIdMode();
@@ -102,14 +103,14 @@ private:
     Key keyPrefix_;
     mutable QueryObject queryObj_; // Some QueryObject member function need to call is not a const function(BAD...)
     // Common Pointer For Use, Not Own it, Not Responsible To Release It.
-    SQLiteSingleVerNaturalStore *kvDB_ = nullptr;
+    SQLiteSingleVerNaturalStore* kvDB_ = nullptr;
 
     // Cache Full Entry Mode Using ResultEntriesWindow and IKvDBRawCursor, Own It, Responsible To Release It.
-    ResultEntriesWindow *window_ = nullptr;
-    IKvDBRawCursor *rawCursor_ = nullptr;
+    ResultEntriesWindow* window_ = nullptr;
+    IKvDBRawCursor* rawCursor_ = nullptr;
 
     // Cache EntryId Mode Using StorageExecutor, Own It, Responsible To Release It.
-    SQLiteSingleVerStorageExecutor *handle_ = nullptr;
+    SQLiteSingleVerStorageExecutor* handle_ = nullptr;
     mutable std::vector<int64_t> cachedRowIds_;
     mutable int cacheStartPosition_ = INIT_POSITION; // The offset of the first cached rowid in all result rowids
 };

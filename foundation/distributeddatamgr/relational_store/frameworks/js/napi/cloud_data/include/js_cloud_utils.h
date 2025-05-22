@@ -34,37 +34,37 @@ using Asset = OHOS::CommonType::AssetValue;
 using CloudSyncInfo = OHOS::CloudData::CloudSyncInfo;
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, ExtraData &output);
+int32_t Convert2Value(napi_env env, napi_value input, ExtraData& output);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, Participant &output);
+int32_t Convert2Value(napi_env env, napi_value input, Participant& output);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, Privilege &output);
+int32_t Convert2Value(napi_env env, napi_value input, Privilege& output);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, std::shared_ptr<RdbPredicates> &output);
+int32_t Convert2Value(napi_env env, napi_value input, std::shared_ptr<RdbPredicates>& output);
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, Asset &output);
+int32_t Convert2Value(napi_env env, napi_value input, Asset& output);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Participant &value);
+napi_value Convert2JSValue(napi_env env, const Participant& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Privilege &value);
+napi_value Convert2JSValue(napi_env env, const Privilege& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const std::shared_ptr<ResultSet> &value);
+napi_value Convert2JSValue(napi_env env, const std::shared_ptr<ResultSet>& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const std::pair<int32_t, std::string> &value);
+napi_value Convert2JSValue(napi_env env, const std::pair<int32_t, std::string>& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const StatisticInfo &value);
+napi_value Convert2JSValue(napi_env env, const StatisticInfo& value);
 
 template<>
-napi_value Convert2JSValue(napi_env env, const CloudSyncInfo &value);
+napi_value Convert2JSValue(napi_env env, const CloudSyncInfo& value);
 }; // namespace JSUtils
 } // namespace OHOS::AppDataMgrJsKit
 #endif // CLOUD_DATA_JS_CLOUD_UTILS_H

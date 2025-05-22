@@ -178,13 +178,13 @@ void TesterCommon::AfterGotOutput(const OH_AVCodecBufferAttr& attr)
 
     int64_t fromFirstOutToNow = now - firstOutTime_;
     if (fromFirstOutToNow == 0) {
-        TLOGI("%s output: flags=0x%x, pts=%" PRId64 ", size=%d, cost %.2f ms, average %.2f ms",
-               codecStr, attr.flags, attr.pts, attr.size, oneFrameCostMs, averageCostMs);
+        TLOGI("%s output: flags=0x%x, pts=%" PRId64 ", size=%d, cost %.2f ms, average %.2f ms", codecStr, attr.flags,
+            attr.pts, attr.size, oneFrameCostMs, averageCostMs);
     } else {
         double outFps = outTotalCnt_ * US_TO_S / fromFirstOutToNow;
         TLOGI("%s output: flags=0x%x, pts=%" PRId64 ", size=%d, cost %.2f ms, average %.2f ms, "
-               "in fps %.2f, out fps %.2f",
-               codecStr, attr.flags, attr.pts, attr.size, oneFrameCostMs, averageCostMs, inFps_, outFps);
+              "in fps %.2f, out fps %.2f",
+            codecStr, attr.flags, attr.pts, attr.size, oneFrameCostMs, averageCostMs, inFps_, outFps);
     }
 }
 
@@ -291,7 +291,7 @@ void TesterCommon::EncoderInputLoop()
             }
         }
         if (!opt_.setParameterParamsMap.empty() && opt_.setParameterParamsMap.begin()->first == currInputCnt_) {
-            const SetParameterParams &param = opt_.setParameterParamsMap.begin()->second;
+            const SetParameterParams& param = opt_.setParameterParamsMap.begin()->second;
             if (param.requestIdr.has_value()) {
                 RequestIDR();
             }
@@ -329,7 +329,7 @@ bool TesterCommon::SurfaceBufferToBufferInfo(BufInfo& buf, sptr<SurfaceBuffer> s
         TLOGE("null surfaceBuffer");
         return false;
     }
-    buf.va = static_cast<uint8_t *>(surfaceBuffer->GetVirAddr());
+    buf.va = static_cast<uint8_t*>(surfaceBuffer->GetVirAddr());
     buf.capacity = surfaceBuffer->GetSize();
 
     buf.dispW = surfaceBuffer->GetWidth();
@@ -356,8 +356,14 @@ bool TesterCommon::NativeBufferToBufferInfo(BufInfo& buf, OH_NativeBuffer* nativ
 
 bool TesterCommon::WaitForInputSurfaceBuffer(BufInfo& buf)
 {
-    BufferRequestConfig cfg = {opt_.dispW, opt_.dispH, 32, displayFmt_,
-                               BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA, 0, };
+    BufferRequestConfig cfg = {
+        opt_.dispW,
+        opt_.dispH,
+        32,
+        displayFmt_,
+        BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
+        0,
+    };
     sptr<SurfaceBuffer> surfaceBuffer;
     int32_t fence;
     GSError err = producerSurface_->RequestBuffer(surfaceBuffer, fence, cfg);
@@ -385,12 +391,12 @@ bool TesterCommon::ReturnInputSurfaceBuffer(BufInfo& buf)
     return true;
 }
 
-#define RETURN_ZERO_IF_EOS(expectedSize) \
-    do { \
+#define RETURN_ZERO_IF_EOS(expectedSize)       \
+    do {                                       \
         if (ifs_.gcount() != (expectedSize)) { \
-            TLOGI("no more data"); \
-            return 0; \
-        } \
+            TLOGI("no more data");             \
+            return 0;                          \
+        }                                      \
     } while (0)
 
 uint32_t TesterCommon::ReadOneFrameYUV420P(ImgBuf& dstImg)
@@ -728,8 +734,8 @@ int TesterCommon::GetNextSample(const Span& dstSpan, size_t& sampleIdx, bool& is
         TLOGE("sampleSize %u > dst capacity %zu", sampleSize, dstSpan.capacity);
         return 0;
     }
-    TLOGI("sample %zu: size = %u, isCsd = %d, isIDR = %d, %s",
-          sample->idx, sampleSize, sample->isCsd, sample->isIdr, sample->s.c_str());
+    TLOGI("sample %zu: size = %u, isCsd = %d, isIDR = %d, %s", sample->idx, sampleSize, sample->isCsd, sample->isIdr,
+        sample->s.c_str());
     sampleIdx = sample->idx;
     isCsd = sample->isCsd;
     ifs_.seekg(sample->startPos);

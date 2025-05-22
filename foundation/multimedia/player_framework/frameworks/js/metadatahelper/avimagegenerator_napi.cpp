@@ -31,16 +31,16 @@
 using namespace OHOS::AudioStandard;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA, "AVImageGeneratorNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "AVImageGeneratorNapi" };
 }
 
 namespace OHOS {
 namespace Media {
 static const std::map<HelperStates, std::string> stateMap = {
-    {HELPER_IDLE, AVMetadataHelperState::STATE_IDLE},
-    {HELPER_PREPARED, AVMetadataHelperState::STATE_PREPARED},
-    {HELPER_RELEASED, AVMetadataHelperState::STATE_RELEASED},
-    {HELPER_CALL_DONE, AVMetadataHelperState::STATE_CALL_DONE},
+    { HELPER_IDLE, AVMetadataHelperState::STATE_IDLE },
+    { HELPER_PREPARED, AVMetadataHelperState::STATE_PREPARED },
+    { HELPER_RELEASED, AVMetadataHelperState::STATE_RELEASED },
+    { HELPER_CALL_DONE, AVMetadataHelperState::STATE_CALL_DONE },
 };
 
 thread_local napi_ref AVImageGeneratorNapi::constructor_ = nullptr;
@@ -100,7 +100,7 @@ napi_value AVImageGeneratorNapi::Constructor(napi_env env, napi_callback_info in
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "failed to napi_get_cb_info");
 
-    AVImageGeneratorNapi *generator = new(std::nothrow) AVImageGeneratorNapi();
+    AVImageGeneratorNapi* generator = new (std::nothrow) AVImageGeneratorNapi();
     CHECK_AND_RETURN_RET_LOG(generator != nullptr, result, "failed to new AVImageGeneratorNapi");
 
     generator->env_ = env;
@@ -113,8 +113,8 @@ napi_value AVImageGeneratorNapi::Constructor(napi_env env, napi_callback_info in
     generator->generatorCb_ = std::make_shared<AVMetadataHelperCallback>(env, generator);
     (void)generator->helper_->SetHelperCallback(generator->generatorCb_);
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(generator),
-        AVImageGeneratorNapi::Destructor, nullptr, nullptr);
+    status =
+        napi_wrap(env, jsThis, reinterpret_cast<void*>(generator), AVImageGeneratorNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete generator;
         MEDIA_LOGE("Failed to wrap native instance");
@@ -125,11 +125,11 @@ napi_value AVImageGeneratorNapi::Constructor(napi_env env, napi_callback_info in
     return jsThis;
 }
 
-void AVImageGeneratorNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void AVImageGeneratorNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        AVImageGeneratorNapi *generator = reinterpret_cast<AVImageGeneratorNapi *>(nativeObject);
+        AVImageGeneratorNapi* generator = reinterpret_cast<AVImageGeneratorNapi*>(nativeObject);
         std::thread([generator]() -> void {
             auto task = generator->ReleaseTask();
             if (task != nullptr) {
@@ -167,8 +167,9 @@ napi_value AVImageGeneratorNapi::JsCreateAVImageGenerator(napi_env env, napi_cal
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsCreateAVImageGenerator", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void *data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     MEDIA_LOGI("JsCreateAVImageGenerator Out");
@@ -176,45 +177,44 @@ napi_value AVImageGeneratorNapi::JsCreateAVImageGenerator(napi_env env, napi_cal
 }
 
 std::shared_ptr<TaskHandler<TaskRet>> AVImageGeneratorNapi::FetchFrameAtTimeTask(
-    std::unique_ptr<AVImageGeneratorAsyncContext> &promiseCtx)
+    std::unique_ptr<AVImageGeneratorAsyncContext>& promiseCtx)
 {
     auto task = std::make_shared<TaskHandler<TaskRet>>(
         [this, &napi = promiseCtx->napi, &pixelMap = promiseCtx->pixel_, timeUs = promiseCtx->napi->timeUs_]() {
-        MEDIA_LOGI("FetchFrameAtTime Task In");
-        std::unique_lock<std::mutex> lock(taskMutex_);
-        auto state = GetCurrentState();
-        if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
-            auto map = helper_->FetchFrameYuv(timeUs, napi->option_, napi->param_);
-            if (map == nullptr) {
-                MEDIA_LOGE("FetchFrameAtTime Task pixelMap is nullptr");
-                return TaskRet(MSERR_EXT_API9_UNSUPPORT_FORMAT,
-                    "failed to FetchFrameAtTime, pixelMap is nullptr!");
-            }
-            MEDIA_LOGI("FetchFrameAtTime Task end size: %{public}d", map->GetByteCount());
-            pixelMap = map;
+            MEDIA_LOGI("FetchFrameAtTime Task In");
+            std::unique_lock<std::mutex> lock(taskMutex_);
+            auto state = GetCurrentState();
+            if (state == AVMetadataHelperState::STATE_PREPARED || state == AVMetadataHelperState::STATE_CALL_DONE) {
+                auto map = helper_->FetchFrameYuv(timeUs, napi->option_, napi->param_);
+                if (map == nullptr) {
+                    MEDIA_LOGE("FetchFrameAtTime Task pixelMap is nullptr");
+                    return TaskRet(MSERR_EXT_API9_UNSUPPORT_FORMAT, "failed to FetchFrameAtTime, pixelMap is nullptr!");
+                }
+                MEDIA_LOGI("FetchFrameAtTime Task end size: %{public}d", map->GetByteCount());
+                pixelMap = map;
 
-            stopWait_ = false;
-            stateChangeCond_.wait(lock, [this]() { return stopWait_.load(); });
+                stopWait_ = false;
+                stateChangeCond_.wait(lock, [this]() { return stopWait_.load(); });
 
-            if (GetCurrentState() == AVMetadataHelperState::STATE_ERROR) {
+                if (GetCurrentState() == AVMetadataHelperState::STATE_ERROR) {
+                    return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
+                        "failed to FetchFrameAtTime, metadata helper enter error status!");
+                }
+            } else {
                 return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                    "failed to FetchFrameAtTime, metadata helper enter error status!");
+                    "current state is not initialized, unsupport FetchFrameAtTime operation");
             }
-        } else {
-            return TaskRet(MSERR_EXT_API9_OPERATE_NOT_PERMIT,
-                "current state is not initialized, unsupport FetchFrameAtTime operation");
-        }
 
-        MEDIA_LOGI("FetchFrameAtTime Task Out");
-        return TaskRet(MSERR_EXT_API9_OK, "Success");
-    });
+            MEDIA_LOGI("FetchFrameAtTime Task Out");
+            return TaskRet(MSERR_EXT_API9_OK, "Success");
+        });
 
     (void)taskQue_->EnqueueTask(task);
     return task;
 }
 
-int32_t AVImageGeneratorNapi::GetFetchFrameArgs(std::unique_ptr<AVImageGeneratorAsyncContext> &asyncCtx,
-    napi_env env, napi_value timeUs, napi_value option, napi_value params)
+int32_t AVImageGeneratorNapi::GetFetchFrameArgs(std::unique_ptr<AVImageGeneratorAsyncContext>& asyncCtx, napi_env env,
+    napi_value timeUs, napi_value option, napi_value params)
 {
     napi_status ret = napi_get_value_int64(env, timeUs, &asyncCtx->napi->timeUs_);
     if (ret != napi_ok) {
@@ -243,9 +243,9 @@ int32_t AVImageGeneratorNapi::GetFetchFrameArgs(std::unique_ptr<AVImageGenerator
     if (!CommonNapi::GetPropertyInt32(env, params, "colorFormat", formatVal)) {
         MEDIA_LOGW("failed to get colorFormat");
     }
-    if (formatVal != static_cast<int32_t>(PixelFormat::RGB_565)
-        && formatVal != static_cast<int32_t>(PixelFormat::RGBA_8888)
-        && formatVal != static_cast<int32_t>(PixelFormat::RGB_888)) {
+    if (formatVal != static_cast<int32_t>(PixelFormat::RGB_565) &&
+        formatVal != static_cast<int32_t>(PixelFormat::RGBA_8888) &&
+        formatVal != static_cast<int32_t>(PixelFormat::RGB_888)) {
         asyncCtx->SignError(MSERR_INVALID_VAL, "formatVal is invalid");
         return MSERR_INVALID_VAL;
     }
@@ -274,7 +274,7 @@ bool AVImageGeneratorNapi::CheckSystemApp(napi_env env)
 napi_value AVImageGeneratorNapi::JsFetchFrameAtTime(napi_env env, napi_callback_info info)
 {
     MEDIA_LOGI("JsFetchFrameAtTime  in");
-    const int32_t maxParam = 4; // config + callbackRef
+    const int32_t maxParam = 4;      // config + callbackRef
     const int32_t callbackParam = 3; // callback
     size_t argCount = maxParam;
     napi_value args[maxParam] = { nullptr };
@@ -292,8 +292,8 @@ napi_value AVImageGeneratorNapi::JsFetchFrameAtTime(napi_env env, napi_callback_
         || valueType != napi_object) {
         asyncCtx->SignError(MSERR_EXT_API9_INVALID_PARAMETER, "JsFetchFrameAtTime");
     } else {
-        if (asyncCtx->napi->GetFetchFrameArgs(
-            asyncCtx, env, args[0], args[1], args[2]) == MSERR_OK) { // 2 is the second arg.
+        if (asyncCtx->napi->GetFetchFrameArgs(asyncCtx, env, args[0], args[1], args[2]) ==
+            MSERR_OK) { // 2 is the second arg.
             asyncCtx->task_ = asyncCtx->napi->FetchFrameAtTimeTask(asyncCtx);
         } else {
             asyncCtx->SignError(MSERR_INVALID_VAL, "failed to get args");
@@ -301,25 +301,29 @@ napi_value AVImageGeneratorNapi::JsFetchFrameAtTime(napi_env env, napi_callback_
     }
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsFetchFrameAtTime", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        AVImageGeneratorAsyncContext* asyncCtx = reinterpret_cast<AVImageGeneratorAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
-        if (asyncCtx->task_) {
-            auto result = asyncCtx->task_->GetResult();
-            MEDIA_LOGI("FetchFrameAtTime get result end");
-            if (result.Value().first != MSERR_EXT_API9_OK) {
-                asyncCtx->SignError(result.Value().first, result.Value().second);
-            }
-        }
-        MEDIA_LOGI("The js thread of fetch frame at time finishes execution and returns");
-    }, CreatePixelMapComplete, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           AVImageGeneratorAsyncContext* asyncCtx =
+                               reinterpret_cast<AVImageGeneratorAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(asyncCtx != nullptr, "asyncCtx is nullptr!");
+                           if (asyncCtx->task_) {
+                               auto result = asyncCtx->task_->GetResult();
+                               MEDIA_LOGI("FetchFrameAtTime get result end");
+                               if (result.Value().first != MSERR_EXT_API9_OK) {
+                                   asyncCtx->SignError(result.Value().first, result.Value().second);
+                               }
+                           }
+                           MEDIA_LOGI("The js thread of fetch frame at time finishes execution and returns");
+                       },
+                       CreatePixelMapComplete, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     MEDIA_LOGI("JsFetchFrameAtTime Out");
     return result;
 }
 
-void AVImageGeneratorNapi::CreatePixelMapComplete(napi_env env, napi_status status, void *data)
+void AVImageGeneratorNapi::CreatePixelMapComplete(napi_env env, napi_status status, void* data)
 {
     napi_value result = nullptr;
 
@@ -339,10 +343,10 @@ void AVImageGeneratorNapi::CreatePixelMapComplete(napi_env env, napi_status stat
     CommonCallbackRoutine(env, context, result);
 }
 
-void AVImageGeneratorNapi::CommonCallbackRoutine(napi_env env, AVImageGeneratorAsyncContext* &asyncContext,
-    const napi_value &valueParam)
+void AVImageGeneratorNapi::CommonCallbackRoutine(
+    napi_env env, AVImageGeneratorAsyncContext*& asyncContext, const napi_value& valueParam)
 {
-    napi_value result[2] = {0};
+    napi_value result[2] = { 0 };
     napi_value retVal;
     napi_value callback = nullptr;
 
@@ -441,7 +445,7 @@ napi_value AVImageGeneratorNapi::JsRelease(napi_env env, napi_callback_info info
     auto promiseCtx = std::make_unique<AVImageGeneratorAsyncContext>(env);
     napi_value args[1] = { nullptr };
     size_t argCount = 1;
-    AVImageGeneratorNapi *generator = AVImageGeneratorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVImageGeneratorNapi* generator = AVImageGeneratorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(generator != nullptr, result, "failed to GetJsInstance");
     promiseCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     promiseCtx->deferred = CommonNapi::CreatePromise(env, promiseCtx->callbackRef, result);
@@ -450,24 +454,25 @@ napi_value AVImageGeneratorNapi::JsRelease(napi_env env, napi_callback_info info
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "JsRelease", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource,
-        [](napi_env env, void *data) {
-            auto promiseCtx = reinterpret_cast<AVImageGeneratorAsyncContext *>(data);
-            CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
-            if (promiseCtx->task_ == nullptr) {
-                promiseCtx->SignError(MSERR_INVALID_VAL, "Async release task is invalid.");
-                return;
-            }
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto promiseCtx = reinterpret_cast<AVImageGeneratorAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(promiseCtx != nullptr, "promiseCtx is nullptr!");
+                           if (promiseCtx->task_ == nullptr) {
+                               promiseCtx->SignError(MSERR_INVALID_VAL, "Async release task is invalid.");
+                               return;
+                           }
 
-            auto result = promiseCtx->task_->GetResult();
-            MEDIA_LOGD("Release task GetResult end.");
-            if (result.HasResult() && result.Value().first != MSERR_EXT_API9_OK) {
-                promiseCtx->SignError(result.Value().first, result.Value().second);
-                return;
-            }
-            MEDIA_LOGI("Release task completed.");
-        },
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(promiseCtx.get()), &promiseCtx->work));
+                           auto result = promiseCtx->task_->GetResult();
+                           MEDIA_LOGD("Release task GetResult end.");
+                           if (result.HasResult() && result.Value().first != MSERR_EXT_API9_OK) {
+                               promiseCtx->SignError(result.Value().first, result.Value().second);
+                               return;
+                           }
+                           MEDIA_LOGI("Release task completed.");
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(promiseCtx.get()), &promiseCtx->work));
     napi_queue_async_work_with_qos(env, promiseCtx->work, napi_qos_user_initiated);
     promiseCtx.release();
     MEDIA_LOGI("JsRelease Out");
@@ -535,7 +540,7 @@ napi_value AVImageGeneratorNapi::JsSetUrl(napi_env env, napi_callback_info info)
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // url: string
-    AVImageGeneratorNapi *generator = AVImageGeneratorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVImageGeneratorNapi* generator = AVImageGeneratorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(generator != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (generator->GetCurrentState() != AVMetadataHelperState::STATE_IDLE) {
@@ -564,7 +569,7 @@ napi_value AVImageGeneratorNapi::JsGetUrl(napi_env env, napi_callback_info info)
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetUrl In");
 
-    AVImageGeneratorNapi *generator = AVImageGeneratorNapi::GetJsInstance(env, info);
+    AVImageGeneratorNapi* generator = AVImageGeneratorNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(generator != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -574,8 +579,8 @@ napi_value AVImageGeneratorNapi::JsGetUrl(napi_env env, napi_callback_info info)
     return value;
 }
 
-void AVImageGeneratorNapi::SetAVFileDescriptorTask(std::shared_ptr<AVMetadataHelper>& avHelper,
-    AVFileDescriptor& fileDescriptor)
+void AVImageGeneratorNapi::SetAVFileDescriptorTask(
+    std::shared_ptr<AVMetadataHelper>& avHelper, AVFileDescriptor& fileDescriptor)
 {
     auto task = std::make_shared<TaskHandler<void>>([this, &helper_ = avHelper, &fileDescriptor_ = fileDescriptor]() {
         MEDIA_LOGI("SetAVFileDescriptor Task");
@@ -588,7 +593,7 @@ void AVImageGeneratorNapi::SetAVFileDescriptorTask(std::shared_ptr<AVMetadataHel
 
         if (helper_ != nullptr) {
             if (helper_->SetSource(fileDescriptor_.fd, fileDescriptor_.offset, fileDescriptor_.length,
-                AVMetadataUsage::AV_META_USAGE_PIXEL_MAP) != MSERR_OK) {
+                    AVMetadataUsage::AV_META_USAGE_PIXEL_MAP) != MSERR_OK) {
                 state_ = HelperStates::HELPER_STATE_ERROR;
             } else {
                 state_ = HelperStates::HELPER_PREPARED;
@@ -608,7 +613,7 @@ napi_value AVImageGeneratorNapi::JsSetAVFileDescriptor(napi_env env, napi_callba
 
     napi_value args[1] = { nullptr };
     size_t argCount = 1; // url: string
-    AVImageGeneratorNapi *generator = AVImageGeneratorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
+    AVImageGeneratorNapi* generator = AVImageGeneratorNapi::GetJsInstanceWithParameter(env, info, argCount, args);
     CHECK_AND_RETURN_RET_LOG(generator != nullptr, result, "failed to GetJsInstanceWithParameter");
 
     if (generator->GetCurrentState() != AVMetadataHelperState::STATE_IDLE) {
@@ -625,8 +630,8 @@ napi_value AVImageGeneratorNapi::JsSetAVFileDescriptor(napi_env env, napi_callba
 
     if (!CommonNapi::GetFdArgument(env, args[0], generator->fileDescriptor_)) {
         MEDIA_LOGE("get fileDescriptor argument failed!");
-        generator->OnErrorCb(MSERR_EXT_API9_INVALID_PARAMETER,
-            "invalid parameters, please check the input parameters(fileDescriptor)");
+        generator->OnErrorCb(
+            MSERR_EXT_API9_INVALID_PARAMETER, "invalid parameters, please check the input parameters(fileDescriptor)");
         return result;
     }
     generator->SetAVFileDescriptorTask(generator->helper_, generator->fileDescriptor_);
@@ -641,7 +646,7 @@ napi_value AVImageGeneratorNapi::JsGetAVFileDescriptor(napi_env env, napi_callba
     napi_get_undefined(env, &result);
     MEDIA_LOGI("JsGetAVFileDescriptor In");
 
-    AVImageGeneratorNapi *generator = AVImageGeneratorNapi::GetJsInstance(env, info);
+    AVImageGeneratorNapi* generator = AVImageGeneratorNapi::GetJsInstance(env, info);
     CHECK_AND_RETURN_RET_LOG(generator != nullptr, result, "failed to GetJsInstance");
 
     napi_value value = nullptr;
@@ -668,7 +673,7 @@ std::string AVImageGeneratorNapi::GetCurrentState()
     }
 }
 
-void AVImageGeneratorNapi::SaveCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void AVImageGeneratorNapi::SaveCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     refMap_[callbackName] = ref;
@@ -686,7 +691,7 @@ void AVImageGeneratorNapi::ClearCallbackReference()
     refMap_.clear();
 }
 
-void AVImageGeneratorNapi::ClearCallbackReference(const std::string &callbackName)
+void AVImageGeneratorNapi::ClearCallbackReference(const std::string& callbackName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (generatorCb_ != nullptr) {
@@ -729,7 +734,7 @@ void AVImageGeneratorNapi::PauseListenCurrentResource()
     }
 }
 
-void AVImageGeneratorNapi::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg)
+void AVImageGeneratorNapi::OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (generatorCb_ != nullptr) {
@@ -744,22 +749,22 @@ AVImageGeneratorNapi* AVImageGeneratorNapi::GetJsInstance(napi_env env, napi_cal
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
 
-    AVImageGeneratorNapi *generator = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&generator));
+    AVImageGeneratorNapi* generator = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&generator));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && generator != nullptr, nullptr, "failed to napi_unwrap");
 
     return generator;
 }
 
-AVImageGeneratorNapi* AVImageGeneratorNapi::GetJsInstanceWithParameter(napi_env env, napi_callback_info info,
-    size_t &argc, napi_value *argv)
+AVImageGeneratorNapi* AVImageGeneratorNapi::GetJsInstanceWithParameter(
+    napi_env env, napi_callback_info info, size_t& argc, napi_value* argv)
 {
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr, "failed to napi_get_cb_info");
 
-    AVImageGeneratorNapi *generator = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&generator));
+    AVImageGeneratorNapi* generator = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&generator));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && generator != nullptr, nullptr, "failed to napi_unwrap");
 
     return generator;

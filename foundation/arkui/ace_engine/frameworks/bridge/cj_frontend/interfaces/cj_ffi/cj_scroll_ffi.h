@@ -29,8 +29,7 @@ class ACE_EXPORT NativeNGScroller : public OHOS::FFI::FFIData {
 public:
     NativeNGScroller();
 
-    void ScrollTo(
-        const Dimension& xOffset, const Dimension& yOffset, double duration, const RefPtr<Curve>& curve);
+    void ScrollTo(const Dimension& xOffset, const Dimension& yOffset, double duration, const RefPtr<Curve>& curve);
     void ScrollEdge(ScrollEdgeType edge);
     void ScrollPage(bool next);
     void ScrollBy(const Dimension& xOffset, const Dimension& yOffset);

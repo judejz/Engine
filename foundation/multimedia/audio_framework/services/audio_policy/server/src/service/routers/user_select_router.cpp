@@ -74,8 +74,8 @@ unique_ptr<AudioDeviceDescriptor> UserSelectRouter::GetCallCaptureDevice(SourceT
     }
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> UserSelectRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
+vector<std::unique_ptr<AudioDeviceDescriptor>> UserSelectRouter::GetRingRenderDevices(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
     return descs;

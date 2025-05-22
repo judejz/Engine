@@ -30,7 +30,7 @@ using OHOS::NativeRdb::ConflictResolution;
 using OHOS::DistributedRdb::ProgressCode;
 using OHOS::DistributedRdb::DistributedTableType;
 
-#define SET_NAPI_PROPERTY(object, prop, value)                         \
+#define SET_NAPI_PROPERTY(object, prop, value) \
     napi_set_named_property((env), (object), (prop), AppDataMgrJsKit::JSUtils::Convert2JSValue((env), (value)))
 
 namespace OHOS::RelationalStoreJsKit {

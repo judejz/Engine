@@ -29,6 +29,7 @@ public:
 
     void SetScreenVBlankIdle(ScreenId id);
     void ProcessScreenConstraint(uint64_t timestamp, uint64_t constraintRelativeTime);
+
 private:
     int32_t idleFrameCount_ = 0;
     ScreenId currIdleScreenId_ = 0;

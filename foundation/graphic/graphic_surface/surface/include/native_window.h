@@ -45,5 +45,4 @@ struct NativeWindowBuffer : public NativeWindowMagic {
     int64_t uiTimestamp = 0;
 };
 
-
 #endif

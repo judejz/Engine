@@ -52,42 +52,44 @@ public:
     Status SetIsTransitent(bool isTransitent);
     void NotifySeek();
     Status SetSpeed(float speed);
+
 protected:
     std::atomic<OHOS::Media::Pipeline::FilterState> state_;
+
 private:
     struct SubtitleInfo {
         std::string text_;
         int64_t pts_;
         int64_t duration_;
     };
-    void NotifyRender(SubtitleInfo &subtitleInfo);
+    void NotifyRender(SubtitleInfo& subtitleInfo);
     void RenderLoop();
-    uint64_t CalcWaitTime(SubtitleInfo &subtitleInfo);
-    uint32_t ActionToDo(SubtitleInfo &subtitleInfo);
+    uint64_t CalcWaitTime(SubtitleInfo& subtitleInfo);
+    uint32_t ActionToDo(SubtitleInfo& subtitleInfo);
     void GetTargetSubtitleIndex(int64_t currentTime);
     Status PrepareInputBufferQueue();
     int64_t getDurationUsPlayedAtSampleRate(uint32_t numFrames);
     int64_t GetMediaTime();
     std::shared_ptr<Pipeline::EventReceiver> playerEventReceiver_;
-    int32_t appUid_{0};
-    int32_t appPid_{0};
-    int64_t numFramesWritten_ {0};
-    int64_t lastReportedClockTime_ {HST_TIME_NONE};
-    int64_t latestBufferPts_ {HST_TIME_NONE};
-    int64_t latestBufferDuration_ {0};
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
+    int64_t numFramesWritten_ { 0 };
+    int64_t lastReportedClockTime_ { HST_TIME_NONE };
+    int64_t latestBufferPts_ { HST_TIME_NONE };
+    int64_t latestBufferDuration_ { 0 };
     const std::string INPUT_BUFFER_QUEUE_NAME = "SubtitleSinkInputBufferQueue";
     std::shared_ptr<AVBufferQueue> inputBufferQueue_;
     sptr<AVBufferQueueProducer> inputBufferQueueProducer_;
     sptr<AVBufferQueueConsumer> inputBufferQueueConsumer_;
-    bool isTransitent_ {false};
-    std::atomic<bool> isEos_{false};
+    bool isTransitent_ { false };
+    std::atomic<bool> isEos_ { false };
     std::unique_ptr<std::thread> readThread_ = nullptr;
     std::mutex mutex_;
     std::condition_variable updateCond_;
     std::shared_ptr<AVBuffer> filledOutputBuffer_;
-    std::atomic<bool> isPaused_{false};
-    std::atomic<bool> isThreadExit_{false};
-    std::atomic<bool> shouldUpdate_{false};
+    std::atomic<bool> isPaused_ { false };
+    std::atomic<bool> isThreadExit_ { false };
+    std::atomic<bool> shouldUpdate_ { false };
     float speed_ = 1.0;
     enum SubtitleBufferState : uint32_t {
         WAIT,
@@ -99,7 +101,7 @@ private:
     std::atomic<bool> isFlush_ = false;
     std::vector<std::shared_ptr<AVBuffer>> inputBufferVector_;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_AUDIO_SINK_H

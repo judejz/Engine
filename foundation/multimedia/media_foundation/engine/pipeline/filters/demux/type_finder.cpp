@@ -27,7 +27,7 @@ namespace Pipeline {
 namespace {
 std::string GetUriSuffix(const std::string& uri)
 {
-    std::string suffix {""};
+    std::string suffix { "" };
     auto const pos = uri.find_last_of('.');
     if (pos != std::string::npos) {
         suffix = uri.substr(pos + 1);
@@ -61,16 +61,8 @@ void ToLower(std::string& str)
 } // namespace
 
 TypeFinder::TypeFinder()
-    : sniffNeeded_(true),
-      uri_(),
-      mediaDataSize_(0),
-      pluginName_(),
-      plugins_(),
-      pluginRegistryChanged_(true),
-      task_(nullptr),
-      checkRange_(),
-      peekRange_(),
-      typeFound_()
+    : sniffNeeded_(true), uri_(), mediaDataSize_(0), pluginName_(), plugins_(), pluginRegistryChanged_(true),
+      task_(nullptr), checkRange_(), peekRange_(), typeFound_()
 {
     MEDIA_LOG_D("TypeFinder ctor called...");
 }
@@ -94,7 +86,7 @@ bool TypeFinder::IsSniffNeeded(std::string uri)
 }
 
 void TypeFinder::Init(std::string uri, uint64_t mediaDataSize, std::function<bool(uint64_t, size_t)> checkRange,
-                      std::function<bool(uint64_t, size_t, AVBufferPtr&)> peekRange)
+    std::function<bool(uint64_t, size_t, AVBufferPtr&)> peekRange)
 {
     mediaDataSize_ = mediaDataSize;
     checkRange_ = std::move(checkRange);
@@ -142,8 +134,9 @@ void TypeFinder::FindMediaTypeAsync(std::function<void(std::string)> typeFound)
 Plugin::Status TypeFinder::ReadAt(int64_t offset, std::shared_ptr<Plugin::Buffer>& buffer, size_t expectedLen)
 {
     if (!buffer || expectedLen == 0 || !IsOffsetValid(offset)) {
-        MEDIA_LOG_E("ReadAt failed, buffer empty: " PUBLIC_LOG_D32 ", expectedLen: " PUBLIC_LOG_ZU ", offset: "
-                    PUBLIC_LOG_D64, !buffer, expectedLen, offset);
+        MEDIA_LOG_E("ReadAt failed, buffer empty: " PUBLIC_LOG_D32 ", expectedLen: " PUBLIC_LOG_ZU
+                    ", offset: " PUBLIC_LOG_D64,
+            !buffer, expectedLen, offset);
         return Plugin::Status::ERROR_INVALID_PARAMETER;
     }
     const int maxTryTimes = 3;
@@ -230,8 +223,8 @@ bool TypeFinder::IsOffsetValid(int64_t offset) const
 
 bool TypeFinder::GetPlugins()
 {
-    MEDIA_LOG_I("TypeFinder::GetPlugins : " PUBLIC_LOG_D32 ", empty: " PUBLIC_LOG_D32,
-                (pluginRegistryChanged_ == true), plugins_.empty());
+    MEDIA_LOG_I("TypeFinder::GetPlugins : " PUBLIC_LOG_D32 ", empty: " PUBLIC_LOG_D32, (pluginRegistryChanged_ == true),
+        plugins_.empty());
     if (pluginRegistryChanged_) {
         pluginRegistryChanged_ = false;
         auto pluginNames = Plugin::PluginManager::Instance().ListPlugins(Plugin::PluginType::DEMUXER);
@@ -252,8 +245,7 @@ void TypeFinder::SortPlugins(const std::string& uriSuffix)
     if (uriSuffix.empty()) {
         return;
     }
-    std::stable_sort(
-        plugins_.begin(), plugins_.end(),
+    std::stable_sort(plugins_.begin(), plugins_.end(),
         [&uriSuffix](const std::shared_ptr<Plugin::PluginInfo>& lhs, const std::shared_ptr<Plugin::PluginInfo>& rhs) {
             if (IsPluginSupportedExtension(*lhs, uriSuffix)) {
                 return (lhs->rank >= rhs->rank) || !IsPluginSupportedExtension(*rhs, uriSuffix);

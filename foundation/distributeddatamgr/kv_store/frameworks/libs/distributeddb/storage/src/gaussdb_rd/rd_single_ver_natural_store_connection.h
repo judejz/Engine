@@ -30,30 +30,30 @@ class SQLiteSingleVerNaturalStore;
 
 class RdSingleVerNaturalStoreConnection : public SingleVerNaturalStoreConnection {
 public:
-    explicit RdSingleVerNaturalStoreConnection(RdSingleVerNaturalStore *kvDB);
+    explicit RdSingleVerNaturalStoreConnection(RdSingleVerNaturalStore* kvDB);
     ~RdSingleVerNaturalStoreConnection() override;
 
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(RdSingleVerNaturalStoreConnection);
 
     // Get the value from the database
-    int Get(const IOption &option, const Key &key, Value &value) const override;
+    int Get(const IOption& option, const Key& key, Value& value) const override;
 
     // Clear all the data from the database
-    int Clear(const IOption &option) override;
+    int Clear(const IOption& option) override;
 
     // Get all the data from the database
-    int GetEntries(const IOption &option, const Key &keyPrefix, std::vector<Entry> &entries) const override;
+    int GetEntries(const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const override;
 
-    int GetEntries(const IOption &option, const Query &query, std::vector<Entry> &entries) const override;
+    int GetEntries(const IOption& option, const Query& query, std::vector<Entry>& entries) const override;
 
-    int GetCount(const IOption &option, const Query &query, int &count) const override;
+    int GetCount(const IOption& option, const Query& query, int& count) const override;
 
     // Get the snapshot
-    int GetSnapshot(IKvDBSnapshot *&snapshot) const override;
+    int GetSnapshot(IKvDBSnapshot*& snapshot) const override;
 
     // Release the created snapshot
-    void ReleaseSnapshot(IKvDBSnapshot *&snapshot) override;
+    void ReleaseSnapshot(IKvDBSnapshot*& snapshot) override;
 
     // Start the transaction
     int StartTransaction() override;
@@ -68,71 +68,70 @@ public:
     bool IsTransactionStarted() const override;
 
     // Pragma interface.
-    int Pragma(int cmd, void *parameter) override;
+    int Pragma(int cmd, void* parameter) override;
 
     // Parse event types(from observer mode).
-    int TranslateObserverModeToEventTypes(unsigned mode, std::list<int> &eventTypes) const override;
+    int TranslateObserverModeToEventTypes(unsigned mode, std::list<int>& eventTypes) const override;
 
-    int Rekey(const CipherPassword &passwd) override;
+    int Rekey(const CipherPassword& passwd) override;
 
-    int Export(const std::string &filePath, const CipherPassword &passwd) override;
+    int Export(const std::string& filePath, const CipherPassword& passwd) override;
 
-    int Import(const std::string &filePath, const CipherPassword &passwd) override;
+    int Import(const std::string& filePath, const CipherPassword& passwd) override;
 
     // Get the result set
-    int GetResultSet(const IOption &option, const Key &keyPrefix, IKvDBResultSet *&resultSet) const override;
+    int GetResultSet(const IOption& option, const Key& keyPrefix, IKvDBResultSet*& resultSet) const override;
 
-    int GetResultSet(const IOption &option, const Query &query, IKvDBResultSet *&resultSet) const override;
+    int GetResultSet(const IOption& option, const Query& query, IKvDBResultSet*& resultSet) const override;
 
     // Release the result set
-    void ReleaseResultSet(IKvDBResultSet *&resultSet) override;
+    void ReleaseResultSet(IKvDBResultSet*& resultSet) override;
 
-    int RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier) override;
+    int RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier) override;
 
     // Called when Close and delete the connection.
     int PreClose() override;
 
     int CheckIntegrity() const override;
 
-    int GetKeys(const IOption &option, const Key &keyPrefix, std::vector<Key> &keys) const override;
+    int GetKeys(const IOption& option, const Key& keyPrefix, std::vector<Key>& keys) const override;
 
-    int UpdateKey(const UpdateKeyCallback &callback) override;
+    int UpdateKey(const UpdateKeyCallback& callback) override;
 
-    int GetSyncDataSize(const std::string &device, size_t &size) const override;
+    int GetSyncDataSize(const std::string& device, size_t& size) const override;
 
 private:
-    int GetEntriesInner(bool isGetValue, const IOption &option,
-        const Key &keyPrefix, std::vector<Entry> &entries) const;
+    int GetEntriesInner(
+        bool isGetValue, const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const;
 
-    int GetEntriesInner(const IOption &option, const Query &query,
-        std::vector<Entry> &entries) const;
+    int GetEntriesInner(const IOption& option, const Query& query, std::vector<Entry>& entries) const;
 
-    static int CheckOption(const IOption &option, SingleVerDataType &type);
+    static int CheckOption(const IOption& option, SingleVerDataType& type);
     int ForceCheckPoint() const;
     mutable std::mutex kvDbResultSetsMutex_;
-    mutable std::set<IKvDBResultSet *> kvDbResultSets_;
+    mutable std::set<IKvDBResultSet*> kvDbResultSets_;
 
     // ResultSet Related Info
     static constexpr std::size_t MAX_RESULTSET_SIZE = 8; // Max 8 ResultSet At The Same Time
 
-    int CheckSyncEntriesValid(const std::vector<Entry> &entries) const override;
+    int CheckSyncEntriesValid(const std::vector<Entry>& entries) const override;
 
-    int PutBatchInner(const IOption &option, const std::vector<Entry> &entries) override;
+    int PutBatchInner(const IOption& option, const std::vector<Entry>& entries) override;
 
-    int SaveSyncEntries(const std::vector<Entry> &entries, bool isDelete);
+    int SaveSyncEntries(const std::vector<Entry>& entries, bool isDelete);
 
     // This func currently only be called in local procedure to change sync_data table, do not use in sync procedure.
     // It will check and amend value when need if it is a schema database. return error if some value disagree with the
     // schema. But in sync procedure, we just neglect the value that disagree with schema.
-    int SaveEntry(const Entry &entry, bool isDelete, Timestamp timestamp = 0);
+    int SaveEntry(const Entry& entry, bool isDelete, Timestamp timestamp = 0);
 
-    int SaveEntryNormally(const Entry &entry, bool isDelete);
+    int SaveEntryNormally(const Entry& entry, bool isDelete);
 
-    RdSingleVerStorageExecutor *GetExecutor(bool isWrite, int &errCode) const;
+    RdSingleVerStorageExecutor* GetExecutor(bool isWrite, int& errCode) const;
 
-    void ReleaseExecutor(RdSingleVerStorageExecutor *&executor) const;
+    void ReleaseExecutor(RdSingleVerStorageExecutor*& executor) const;
 
-    void ReleaseCommitData(SingleVerNaturalStoreCommitNotifyData *&committedData);
+    void ReleaseCommitData(SingleVerNaturalStoreCommitNotifyData*& committedData);
 
     int StartTransactionInner(TransactType transType = TransactType::DEFERRED);
 
@@ -142,26 +141,26 @@ private:
 
     int RollbackInner();
 
-    void CommitAndReleaseNotifyData(SingleVerNaturalStoreCommitNotifyData *&committedData,
-        bool isNeedCommit, int eventType);
+    void CommitAndReleaseNotifyData(
+        SingleVerNaturalStoreCommitNotifyData*& committedData, bool isNeedCommit, int eventType);
 
     int CheckReadDataControlled() const;
 
-    int CheckSyncKeysValid(const std::vector<Key> &keys) const override;
+    int CheckSyncKeysValid(const std::vector<Key>& keys) const override;
 
-    int DeleteBatchInner(const IOption &option, const std::vector<Key> &keys) override;
+    int DeleteBatchInner(const IOption& option, const std::vector<Key>& keys) override;
 
-    int DeleteSyncEntries(const std::vector<Key> &keys);
+    int DeleteSyncEntries(const std::vector<Key>& keys);
 
-    bool IsSinglePutOrDelete(const std::vector<Entry> &entries)
+    bool IsSinglePutOrDelete(const std::vector<Entry>& entries)
     {
         return entries.size() == 1;
     }
 
-    SingleVerNaturalStoreCommitNotifyData *committedData_; // used for transaction
+    SingleVerNaturalStoreCommitNotifyData* committedData_; // used for transaction
 
     mutable std::mutex transactionMutex_;
-    RdSingleVerStorageExecutor *writeHandle_; // only existed while in transaction.
+    RdSingleVerStorageExecutor* writeHandle_; // only existed while in transaction.
 };
-}
+} // namespace DistributedDB
 #endif

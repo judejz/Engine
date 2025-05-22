@@ -28,11 +28,11 @@
 #endif
 #define REGISTER_SYSTEM_ABILITY_BY_ID(a, b, c)
 
-#define DECLARE_SYSTEM_ABILITY(className)                                                                              \
-public:                                                                                                                \
-    virtual std::string GetClassName()                                                                                 \
-    {                                                                                                                  \
-        return #className;                                                                                             \
+#define DECLARE_SYSTEM_ABILITY(className) \
+public:                                   \
+    virtual std::string GetClassName()    \
+    {                                     \
+        return #className;                \
     }
 namespace OHOS {
 class SystemAbility;
@@ -52,17 +52,17 @@ public:
 // SystemAbility: foundation/systemabilitymgr/safwk/interfaces/innerkits/safwk/system_ability.h
 class SystemAbility {
 public:
-    static void RegisterMock(std::shared_ptr<SystemAbilityMock> &mock);
+    static void RegisterMock(std::shared_ptr<SystemAbilityMock>& mock);
 
 protected:
     explicit SystemAbility(bool runOnCreate = false);
     SystemAbility(const int32_t serviceId, bool runOnCreate = false);
     virtual ~SystemAbility();
-    virtual bool Publish(SystemAbility *systemAbility);
+    virtual bool Publish(SystemAbility* systemAbility);
     virtual void OnDump();
     virtual void OnStart();
     virtual void OnStop();
-    virtual void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId);
+    virtual void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId);
     bool AddSystemAbilityListener(int32_t systemAbilityId);
 };
 } // namespace OHOS

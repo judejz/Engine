@@ -27,8 +27,8 @@
 
 namespace OHOS {
 namespace AppDataMgrJsKit {
-using InputAction = std::function<int(napi_env, size_t, napi_value *, napi_value)>;
-using OutputAction = std::function<int(napi_env, napi_value &)>;
+using InputAction = std::function<int(napi_env, size_t, napi_value*, napi_value)>;
+using OutputAction = std::function<int(napi_env, napi_value&)>;
 using ExecuteAction = std::function<int()>;
 
 class BaseContext {
@@ -39,7 +39,7 @@ public:
 
     int apiversion = APIVERSION_8;
     napi_env env_ = nullptr;
-    void *boundObj = nullptr;
+    void* boundObj = nullptr;
     int execStatus = ERR;
     std::shared_ptr<Error> error;
 
@@ -59,9 +59,9 @@ public:
 
 private:
     enum { ARG_ERROR, ARG_DATA, ARG_BUTT };
-    static void OnExecute(napi_env env, void *data);
-    static void OnComplete(napi_env env, napi_status status, void *data);
-    static void SetBusinessError(napi_env env, napi_value *businessError, std::shared_ptr<Error> error, int apiversion);
+    static void OnExecute(napi_env env, void* data);
+    static void OnComplete(napi_env env, napi_status status, void* data);
+    static void SetBusinessError(napi_env env, napi_value* businessError, std::shared_ptr<Error> error, int apiversion);
 };
 } // namespace AppDataMgrJsKit
 } // namespace OHOS

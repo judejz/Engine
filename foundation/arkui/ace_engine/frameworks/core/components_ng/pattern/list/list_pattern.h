@@ -175,7 +175,7 @@ public:
     {
         return positionController_;
     }
-    
+
     void TriggerModifyDone();
 
     float GetTotalHeight() const override;
@@ -184,8 +184,8 @@ public:
     void ScrollTo(float position) override;
     void ScrollToIndex(int32_t index, bool smooth = false, ScrollAlign align = ScrollAlign::START,
         std::optional<float> extraOffset = std::nullopt) override;
-    void ScrollToItemInGroup(int32_t index, int32_t indexInGroup, bool smooth = false,
-        ScrollAlign align = ScrollAlign::START);
+    void ScrollToItemInGroup(
+        int32_t index, int32_t indexInGroup, bool smooth = false, ScrollAlign align = ScrollAlign::START);
     bool CheckTargetValid(int32_t index, int32_t indexInGroup);
     bool ScrollPage(bool reverse, AccessibilityScrollType scrollType = AccessibilityScrollType::SCROLL_FULL);
     void ScrollBy(float offset);
@@ -321,17 +321,17 @@ public:
     }
     bool CanOverScroll(int32_t source) override
     {
-        auto canOverScroll = (IsScrollableSpringEffect() && source != SCROLL_FROM_AXIS && source != SCROLL_FROM_BAR &&
-            IsScrollable() && (!ScrollableIdle() || animateOverScroll_ || animateCanOverScroll_) &&
-            (IsAtBottom() || IsAtTop()));
+        auto canOverScroll =
+            (IsScrollableSpringEffect() && source != SCROLL_FROM_AXIS && source != SCROLL_FROM_BAR && IsScrollable() &&
+                (!ScrollableIdle() || animateOverScroll_ || animateCanOverScroll_) && (IsAtBottom() || IsAtTop()));
         if (canOverScroll != lastCanOverScroll_) {
             lastCanOverScroll_ = canOverScroll;
             AddScrollableFrameInfo(source);
         }
         return canOverScroll;
     }
-private:
 
+private:
     bool IsNeedInitClickEventRecorder() const override
     {
         return true;
@@ -372,10 +372,10 @@ private:
     bool NeedScrollSnapAlignEffect() const;
     ScrollAlign GetScrollAlignByScrollSnapAlign() const;
     bool GetListItemAnimatePos(float startPos, float endPos, ScrollAlign align, float& targetPos);
-    bool GetListItemGroupAnimatePosWithoutIndexInGroup(int32_t index, float startPos, float endPos,
-        ScrollAlign align, float& targetPos);
-    bool GetListItemGroupAnimatePosWithIndexInGroup(int32_t index, int32_t indexInGroup, float startPos,
-        ScrollAlign align, float& targetPos);
+    bool GetListItemGroupAnimatePosWithoutIndexInGroup(
+        int32_t index, float startPos, float endPos, ScrollAlign align, float& targetPos);
+    bool GetListItemGroupAnimatePosWithIndexInGroup(
+        int32_t index, int32_t indexInGroup, float startPos, ScrollAlign align, float& targetPos);
 
     // multiSelectable
     void ClearMultiSelect() override;
@@ -463,8 +463,8 @@ private:
 
     bool endIndexChanged_ = false;
 
-    ListItemIndex startInfo_ = {-1, -1, -1};
-    ListItemIndex endInfo_ = {-1, -1, -1};
+    ListItemIndex startInfo_ = { -1, -1, -1 };
+    ListItemIndex endInfo_ = { -1, -1, -1 };
 };
 } // namespace OHOS::Ace::NG
 

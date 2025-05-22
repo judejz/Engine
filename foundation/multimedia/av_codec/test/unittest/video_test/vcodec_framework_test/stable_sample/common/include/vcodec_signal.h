@@ -28,7 +28,7 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-template <typename T>
+template<typename T>
 class VCodecSignal {
 public:
     explicit VCodecSignal(std::shared_ptr<T> codec) : codec_(codec) {}
@@ -49,15 +49,15 @@ public:
     std::mutex inMutex_;
     std::condition_variable inCond_;
     std::queue<uint32_t> inQueue_;
-    std::queue<OH_AVMemory *> inMemoryQueue_;
-    std::queue<OH_AVBuffer *> inBufferQueue_;
+    std::queue<OH_AVMemory*> inMemoryQueue_;
+    std::queue<OH_AVBuffer*> inBufferQueue_;
 
     std::mutex outMutex_;
     std::condition_variable outCond_;
     std::queue<uint32_t> outQueue_;
     std::queue<OH_AVCodecBufferAttr> outAttrQueue_;
-    std::queue<OH_AVMemory *> outMemoryQueue_;
-    std::queue<OH_AVBuffer *> outBufferQueue_;
+    std::queue<OH_AVMemory*> outMemoryQueue_;
+    std::queue<OH_AVBuffer*> outBufferQueue_;
 
     std::vector<int32_t> errors_;
     std::atomic<int32_t> controlNum_ = 0;
@@ -98,7 +98,7 @@ public:
     }
 };
 
-template <typename T>
+template<typename T>
 class FlushGuard {
 public:
     explicit FlushGuard(std::shared_ptr<T> signal)
@@ -132,9 +132,9 @@ private:
     {
         std::queue<uint32_t> tempIndex;
         swap(tempIndex, signal_->inQueue_);
-        std::queue<OH_AVMemory *> tempInMemory;
+        std::queue<OH_AVMemory*> tempInMemory;
         swap(tempInMemory, signal_->inMemoryQueue_);
-        std::queue<OH_AVBuffer *> tempInBuffer;
+        std::queue<OH_AVBuffer*> tempInBuffer;
         swap(tempInBuffer, signal_->inBufferQueue_);
     }
 
@@ -144,9 +144,9 @@ private:
         swap(tempIndex, signal_->outQueue_);
         std::queue<OH_AVCodecBufferAttr> tempOutAttr;
         swap(tempOutAttr, signal_->outAttrQueue_);
-        std::queue<OH_AVMemory *> tempOutMemory;
+        std::queue<OH_AVMemory*> tempOutMemory;
         swap(tempOutMemory, signal_->outMemoryQueue_);
-        std::queue<OH_AVBuffer *> tempOutBuffer;
+        std::queue<OH_AVBuffer*> tempOutBuffer;
         swap(tempOutBuffer, signal_->outBufferQueue_);
     }
     std::shared_ptr<T> signal_ = nullptr;

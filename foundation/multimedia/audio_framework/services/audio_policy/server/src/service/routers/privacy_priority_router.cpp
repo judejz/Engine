@@ -23,41 +23,39 @@ using namespace std;
 namespace OHOS {
 namespace AudioStandard {
 
-unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetMediaRenderDevice(StreamUsage streamUsage,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetMediaRenderDevice(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs =
         AudioDeviceManager::GetAudioDeviceManager().GetMediaRenderPrivacyDevices();
     unique_ptr<AudioDeviceDescriptor> desc = GetLatestConnectDeivce(descs);
-    AUDIO_DEBUG_LOG("streamUsage %{public}d clientUID %{public}d fetch device %{public}d", streamUsage,
-        clientUID, desc->deviceType_);
+    AUDIO_DEBUG_LOG("streamUsage %{public}d clientUID %{public}d fetch device %{public}d", streamUsage, clientUID,
+        desc->deviceType_);
     return desc;
 }
 
-unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetCallRenderDevice(StreamUsage streamUsage,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs =
         AudioDeviceManager::GetAudioDeviceManager().GetCommRenderPrivacyDevices();
     unique_ptr<AudioDeviceDescriptor> desc = GetLatestConnectDeivce(descs);
-    AUDIO_DEBUG_LOG("streamUsage %{public}d clientUID %{public}d fetch device %{public}d", streamUsage,
-        clientUID, desc->deviceType_);
+    AUDIO_DEBUG_LOG("streamUsage %{public}d clientUID %{public}d fetch device %{public}d", streamUsage, clientUID,
+        desc->deviceType_);
     return desc;
 }
 
-unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetCallCaptureDevice(SourceType sourceType,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetCallCaptureDevice(SourceType sourceType, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs =
         AudioDeviceManager::GetAudioDeviceManager().GetCommCapturePrivacyDevices();
     unique_ptr<AudioDeviceDescriptor> desc = GetLatestConnectDeivce(descs);
-    AUDIO_DEBUG_LOG("sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType,
-        clientUID, desc->deviceType_);
+    AUDIO_DEBUG_LOG(
+        "sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType, clientUID, desc->deviceType_);
     return desc;
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> PrivacyPriorityRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
+vector<std::unique_ptr<AudioDeviceDescriptor>> PrivacyPriorityRouter::GetRingRenderDevices(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     AudioRingerMode curRingerMode = audioPolicyManager_.GetRingerMode();
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
@@ -110,8 +108,8 @@ vector<std::unique_ptr<AudioDeviceDescriptor>> PrivacyPriorityRouter::GetRingRen
     return descs;
 }
 
-unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetRecordCaptureDevice(SourceType sourceType,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetRecordCaptureDevice(
+    SourceType sourceType, int32_t clientUID)
 {
     if (sourceType == SOURCE_TYPE_VOICE_RECOGNITION) {
         vector<unique_ptr<AudioDeviceDescriptor>> descs =
@@ -124,13 +122,12 @@ unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetRecordCaptureDevice(
     vector<unique_ptr<AudioDeviceDescriptor>> descs =
         AudioDeviceManager::GetAudioDeviceManager().GetMediaCapturePrivacyDevices();
     unique_ptr<AudioDeviceDescriptor> desc = GetLatestConnectDeivce(descs);
-    AUDIO_DEBUG_LOG("sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType,
-        clientUID, desc->deviceType_);
+    AUDIO_DEBUG_LOG(
+        "sourceType %{public}d clientUID %{public}d fetch device %{public}d", sourceType, clientUID, desc->deviceType_);
     return desc;
 }
 
-unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetToneRenderDevice(StreamUsage streamUsage,
-    int32_t clientUID)
+unique_ptr<AudioDeviceDescriptor> PrivacyPriorityRouter::GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID)
 {
     return make_unique<AudioDeviceDescriptor>();
 }

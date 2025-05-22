@@ -33,11 +33,11 @@ class ScreenCaptureAudioBitrateFileNdkFuzzer : public TestNdkScreenCapture {
 public:
     ScreenCaptureAudioBitrateFileNdkFuzzer();
     ~ScreenCaptureAudioBitrateFileNdkFuzzer();
-    bool FuzzScreenCaptureAudioBitrateFileNdk(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureAudioBitrateFileNdk(uint8_t* data, size_t size);
     OH_AVScreenCapture* screenCapture = nullptr;
     std::shared_ptr<TestScreenCaptureNdkCallback> screenCaptureCb = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureAudioBitrateFileNdk(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureAudioBitrateFileNdk(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

@@ -26,7 +26,7 @@
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT CJDataChangeListener : public OHOS::FFI::FFIData {
-DECL_TYPE(CJDataChangeListener, OHOS::FFI::FFIData)
+    DECL_TYPE(CJDataChangeListener, OHOS::FFI::FFIData)
 public:
     CJDataChangeListener();
     void AddListener(const WeakPtr<V2::DataChangeListener>& listener);

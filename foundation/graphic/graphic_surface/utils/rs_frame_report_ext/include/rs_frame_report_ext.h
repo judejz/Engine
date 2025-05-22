@@ -21,7 +21,7 @@
 namespace OHOS {
 using FrameGetEnableFunc = int (*)();
 using InitFunc = void (*)();
-using HandleSwapBufferFunc = void(*)();
+using HandleSwapBufferFunc = void (*)();
 
 class RsFrameReportExt {
 public:
@@ -35,8 +35,8 @@ private:
     ~RsFrameReportExt();
     bool LoadLibrary();
     void CloseLibrary();
-    void *LoadSymbol(const char *symName);
-    void *frameSchedHandle_ = nullptr;
+    void* LoadSymbol(const char* symName);
+    void* frameSchedHandle_ = nullptr;
     bool frameSchedSoLoaded_ = false;
 
     FrameGetEnableFunc frameGetEnableFunc_ = nullptr;

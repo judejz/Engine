@@ -31,9 +31,9 @@ enum HASH_ALGORITHM_TYPE {
 };
 
 const std::map<std::string, HASH_ALGORITHM_TYPE> algorithmMaps = {
-    {"md5", HASH_ALGORITHM_TYPE_MD5},
-    {"sha1", HASH_ALGORITHM_TYPE_SHA1},
-    {"sha256", HASH_ALGORITHM_TYPE_SHA256},
+    { "md5", HASH_ALGORITHM_TYPE_MD5 },
+    { "sha1", HASH_ALGORITHM_TYPE_SHA1 },
+    { "sha256", HASH_ALGORITHM_TYPE_SHA256 },
 };
 
 class Hash final {

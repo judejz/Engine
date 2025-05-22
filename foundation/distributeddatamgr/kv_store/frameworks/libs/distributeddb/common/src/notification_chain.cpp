@@ -23,8 +23,8 @@
 #include "macro_utils.h"
 
 namespace DistributedDB {
-NotificationChain::Listener *NotificationChain::RegisterListener(
-    EventType type, const Listener::OnEvent &onEvent, const Listener::OnFinalize &onFinalize, int &errCode)
+NotificationChain::Listener* NotificationChain::RegisterListener(
+    EventType type, const Listener::OnEvent& onEvent, const Listener::OnFinalize& onFinalize, int& errCode)
 {
     errCode = E_OK;
     if (!onEvent) {
@@ -33,15 +33,14 @@ NotificationChain::Listener *NotificationChain::RegisterListener(
         return nullptr;
     }
 
-    NotificationChain::ListenerChain *listenerChain = FindAndGetListenerChainLocked(type);
+    NotificationChain::ListenerChain* listenerChain = FindAndGetListenerChainLocked(type);
     if (listenerChain == nullptr) {
         LOGE("[NotificationChain] Register listener failed, no event type %u found!", type);
         errCode = -E_NOT_REGISTER;
         return nullptr;
     }
 
-    NotificationChain::Listener *listener = new (std::nothrow)
-        NotificationChain::Listener(onEvent, onFinalize);
+    NotificationChain::Listener* listener = new (std::nothrow) NotificationChain::Listener(onEvent, onFinalize);
     if (listener == nullptr) {
         listenerChain->DecObjRef(listenerChain);
         listenerChain = nullptr;
@@ -72,7 +71,7 @@ int NotificationChain::RegisterEventType(EventType type)
         return -E_STALE;
     }
 
-    ListenerChain *listenerChain = FindListenerChain(type);
+    ListenerChain* listenerChain = FindListenerChain(type);
     if (listenerChain != nullptr) {
         LOGE("[NotificationChain] Register event failed, event type %u has been registered!", type);
         return -E_ALREADY_REGISTER;
@@ -84,17 +83,15 @@ int NotificationChain::RegisterEventType(EventType type)
         return -E_OUT_OF_MEMORY;
     }
 
-    listenerChain->OnKill([listenerChain] {
-        listenerChain->ClearListeners();
-    });
-    eventChains_.insert(std::pair<EventType, ListenerChain *>(type, listenerChain));
+    listenerChain->OnKill([listenerChain] { listenerChain->ClearListeners(); });
+    eventChains_.insert(std::pair<EventType, ListenerChain*>(type, listenerChain));
     IncObjRef(this);
     return E_OK;
 }
 
 int NotificationChain::UnRegisterEventType(EventType type)
 {
-    NotificationChain::ListenerChain *listenerChain = nullptr;
+    NotificationChain::ListenerChain* listenerChain = nullptr;
     {
         AutoLock lockGuard(this);
         listenerChain = FindListenerChain(type);
@@ -111,9 +108,9 @@ int NotificationChain::UnRegisterEventType(EventType type)
     return E_OK;
 }
 
-void NotificationChain::NotifyEvent(EventType type, void *arg)
+void NotificationChain::NotifyEvent(EventType type, void* arg)
 {
-    NotificationChain::ListenerChain *listenerChain = FindAndGetListenerChainLocked(type);
+    NotificationChain::ListenerChain* listenerChain = FindAndGetListenerChainLocked(type);
     if (listenerChain == nullptr) {
         return;
     }
@@ -124,7 +121,7 @@ void NotificationChain::NotifyEvent(EventType type, void *arg)
 
 bool NotificationChain::EmptyListener(EventType type) const
 {
-    NotificationChain::ListenerChain *listenerChain = FindAndGetListenerChainLocked(type);
+    NotificationChain::ListenerChain* listenerChain = FindAndGetListenerChainLocked(type);
     if (listenerChain == nullptr) {
         return true;
     }
@@ -137,10 +134,10 @@ NotificationChain::ListenerChain::ListenerChain() {}
 
 NotificationChain::ListenerChain::~ListenerChain() {}
 
-NotificationChain::ListenerChain *NotificationChain::FindAndGetListenerChainLocked(EventType type) const
+NotificationChain::ListenerChain* NotificationChain::FindAndGetListenerChainLocked(EventType type) const
 {
     AutoLock lockGuard(this);
-    ListenerChain *listenerChain = FindListenerChain(type);
+    ListenerChain* listenerChain = FindListenerChain(type);
     if (listenerChain == nullptr) {
         return nullptr;
     }
@@ -148,7 +145,7 @@ NotificationChain::ListenerChain *NotificationChain::FindAndGetListenerChainLock
     return listenerChain;
 }
 
-NotificationChain::ListenerChain *NotificationChain::FindListenerChain(EventType type) const
+NotificationChain::ListenerChain* NotificationChain::FindListenerChain(EventType type) const
 {
     auto iter = eventChains_.find(type);
     if (iter != eventChains_.end()) {
@@ -157,7 +154,7 @@ NotificationChain::ListenerChain *NotificationChain::FindListenerChain(EventType
     return nullptr;
 }
 
-int NotificationChain::ListenerChain::RegisterListener(Listener *listener)
+int NotificationChain::ListenerChain::RegisterListener(Listener* listener)
 {
     AutoLock lockGuard(this);
     if (IsKilled()) {
@@ -171,7 +168,7 @@ int NotificationChain::ListenerChain::RegisterListener(Listener *listener)
     return E_OK;
 }
 
-int NotificationChain::ListenerChain::UnRegisterListener(Listener *listener, bool wait)
+int NotificationChain::ListenerChain::UnRegisterListener(Listener* listener, bool wait)
 {
     if (listener == nullptr) {
         return -E_INVALID_ARGS;
@@ -182,9 +179,7 @@ int NotificationChain::ListenerChain::UnRegisterListener(Listener *listener, boo
         auto result = listenerSet_.find(listener);
         if (result != listenerSet_.end()) {
             if (wait) {
-                listener->OnKill([listener]() {
-                    listener->KillWait();
-                });
+                listener->OnKill([listener]() { listener->KillWait(); });
             }
             listenerSet_.erase(result);
         }
@@ -195,7 +190,7 @@ int NotificationChain::ListenerChain::UnRegisterListener(Listener *listener, boo
     return E_OK;
 }
 
-void NotificationChain::ListenerChain::BackupListenerSet(std::set<Listener *> &backupSet) const
+void NotificationChain::ListenerChain::BackupListenerSet(std::set<Listener*>& backupSet) const
 {
     for (auto listener : listenerSet_) {
         RefObject::IncObjRef(listener);
@@ -203,9 +198,9 @@ void NotificationChain::ListenerChain::BackupListenerSet(std::set<Listener *> &b
     }
 }
 
-void NotificationChain::ListenerChain::NotifyListeners(void *arg)
+void NotificationChain::ListenerChain::NotifyListeners(void* arg)
 {
-    std::set<Listener *> tmpSet;
+    std::set<Listener*> tmpSet;
     {
         AutoLock lockGuard(this);
         if (IsKilled()) {
@@ -225,7 +220,7 @@ void NotificationChain::ListenerChain::NotifyListeners(void *arg)
 
 void NotificationChain::ListenerChain::ClearListeners()
 {
-    std::set<Listener *> tmpSet;
+    std::set<Listener*> tmpSet;
     BackupListenerSet(tmpSet);
     listenerSet_.clear();
     // Enter this function with lock held(OnKill() is invoked with object lock held), so drop it.
@@ -248,7 +243,7 @@ bool NotificationChain::ListenerChain::Empty() const
     return listenerSet_.empty();
 }
 
-void NotificationChain::Listener::NotifyListener(void *arg)
+void NotificationChain::Listener::NotifyListener(void* arg)
 {
     if (onEvent_ && !IsKilled()) {
         if (EnterEventAction()) {
@@ -286,18 +281,20 @@ void NotificationChain::Listener::LeaveEventAction()
 void NotificationChain::Listener::KillWait()
 {
     // We entered with object lock held.
-    if ((eventRunningThread_ == std::thread::id()) ||
-        (eventRunningThread_ == std::this_thread::get_id())) {
+    if ((eventRunningThread_ == std::thread::id()) || (eventRunningThread_ == std::this_thread::get_id())) {
         return;
     }
 
     LOGW("[NotificationChain] Try to kill an active event listener, now wait.");
-    bool noDeadLock = WaitLockedUntil(safeKill_, [this]() {
+    bool noDeadLock = WaitLockedUntil(
+        safeKill_,
+        [this]() {
             if (eventRunningThread_ == std::thread::id()) {
                 return true;
             }
             return false;
-        }, KILL_WAIT_SECONDS);
+        },
+        KILL_WAIT_SECONDS);
     if (!noDeadLock) {
         LOGE("[NotificationChain] Dead lock maybe happen, we stop waiting the listener.");
     } else {
@@ -305,7 +302,7 @@ void NotificationChain::Listener::KillWait()
     }
 }
 
-void NotificationChain::Listener::SetOwner(ListenerChain *listenerChain)
+void NotificationChain::Listener::SetOwner(ListenerChain* listenerChain)
 {
     if (listenerChain_ != nullptr) {
         listenerChain_->DecObjRef(listenerChain_);
@@ -325,14 +322,10 @@ int NotificationChain::Listener::Drop(bool wait)
     return listenerChain_->UnRegisterListener(this, wait);
 }
 
-NotificationChain::Listener::Listener(const OnEvent &onEvent, const OnFinalize &onFinalize)
-    : onEvent_(onEvent),
-      onFinalize_(onFinalize),
-      listenerChain_(nullptr)
+NotificationChain::Listener::Listener(const OnEvent& onEvent, const OnFinalize& onFinalize)
+    : onEvent_(onEvent), onFinalize_(onFinalize), listenerChain_(nullptr)
 {
-    OnLastRef([this]() {
-        this->Finalize();
-    });
+    OnLastRef([this]() { this->Finalize(); });
 }
 
 NotificationChain::Listener::~Listener()
@@ -342,7 +335,7 @@ NotificationChain::Listener::~Listener()
 
 NotificationChain::~NotificationChain()
 {
-    for (auto &iter : eventChains_) {
+    for (auto& iter : eventChains_) {
         iter.second->KillAndDecObjRef(iter.second);
         iter.second = nullptr;
     }

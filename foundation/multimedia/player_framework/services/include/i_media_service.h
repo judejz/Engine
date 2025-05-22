@@ -239,7 +239,8 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    static IMediaService &GetInstance();
+    static IMediaService& GetInstance();
+
 private:
     MediaServiceFactory() = delete;
     ~MediaServiceFactory() = delete;

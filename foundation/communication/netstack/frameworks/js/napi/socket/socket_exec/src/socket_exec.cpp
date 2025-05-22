@@ -67,35 +67,35 @@ static constexpr const int ERRNO_BAD_FD = 9;
 
 static constexpr const int UNIT_CONVERSION_1000 = 1000;
 
-static constexpr const char *TCP_SOCKET_CONNECTION = "TCPSocketConnection";
+static constexpr const char* TCP_SOCKET_CONNECTION = "TCPSocketConnection";
 
-static constexpr const char *TCP_SERVER_ACCEPT_RECV_DATA = "OS_NET_SockRD";
+static constexpr const char* TCP_SERVER_ACCEPT_RECV_DATA = "OS_NET_SockRD";
 
-static constexpr const char *TCP_SERVER_HANDLE_CLIENT = "OS_NET_SockAcc";
+static constexpr const char* TCP_SERVER_HANDLE_CLIENT = "OS_NET_SockAcc";
 
-static constexpr const char *SOCKET_EXEC_UDP_BIND = "OS_NET_SockUPRD";
+static constexpr const char* SOCKET_EXEC_UDP_BIND = "OS_NET_SockUPRD";
 
-static constexpr const char *SOCKET_EXEC_CONNECT = "OS_NET_SockTPRD";
+static constexpr const char* SOCKET_EXEC_CONNECT = "OS_NET_SockTPRD";
 
-static constexpr const char *SOCKET_RECV_FROM_MULTI_CAST = "OS_NET_SockMPRD";
+static constexpr const char* SOCKET_RECV_FROM_MULTI_CAST = "OS_NET_SockMPRD";
 
 namespace OHOS::NetStack::Socket::SocketExec {
-#define ERROR_RETURN(context, ...) \
-    do { \
-        NETSTACK_LOGE(__VA_ARGS__); \
+#define ERROR_RETURN(context, ...)    \
+    do {                              \
+        NETSTACK_LOGE(__VA_ARGS__);   \
         context->SetErrorCode(errno); \
-        context->SetExecOK(false); \
-        return false; \
+        context->SetExecOK(false);    \
+        return false;                 \
     } while (0)
 
 std::map<int32_t, int32_t> g_clientFDs;
-std::map<int32_t, EventManager *> g_clientEventManagers;
+std::map<int32_t, EventManager*> g_clientEventManagers;
 std::condition_variable g_cv;
 std::mutex g_mutex;
 std::atomic_int g_userCounter = 0;
 
-static void SetIsBound(sa_family_t family, GetStateContext *context, const sockaddr_in *addr4,
-                       const sockaddr_in6 *addr6)
+static void SetIsBound(
+    sa_family_t family, GetStateContext* context, const sockaddr_in* addr4, const sockaddr_in6* addr6)
 {
     if (family == AF_INET) {
         context->state_.SetIsBound(ntohs(addr4->sin_port) != 0);
@@ -104,8 +104,8 @@ static void SetIsBound(sa_family_t family, GetStateContext *context, const socka
     }
 }
 
-static void SetIsConnected(sa_family_t family, GetStateContext *context, const sockaddr_in *addr4,
-                           const sockaddr_in6 *addr6)
+static void SetIsConnected(
+    sa_family_t family, GetStateContext* context, const sockaddr_in* addr4, const sockaddr_in6* addr6)
 {
     if (family == AF_INET) {
         context->state_.SetIsConnected(ntohs(addr4->sin_port) != 0);
@@ -114,10 +114,10 @@ static void SetIsConnected(sa_family_t family, GetStateContext *context, const s
     }
 }
 
-static napi_value MakeError(napi_env env, void *errCode)
+static napi_value MakeError(napi_env env, void* errCode)
 {
-    auto code = reinterpret_cast<int32_t *>(errCode);
-    auto deleter = [](const int32_t *p) { delete p; };
+    auto code = reinterpret_cast<int32_t*>(errCode);
+    auto deleter = [](const int32_t* p) { delete p; };
     std::unique_ptr<int32_t, decltype(deleter)> handler(code, deleter);
 
     napi_value err = NapiUtils::CreateObject(env);
@@ -128,7 +128,7 @@ static napi_value MakeError(napi_env env, void *errCode)
     return err;
 }
 
-static napi_value MakeClose(napi_env env, void *data)
+static napi_value MakeClose(napi_env env, void* data)
 {
     (void)data;
     NETSTACK_LOGI("go to MakeClose");
@@ -140,10 +140,10 @@ static napi_value MakeClose(napi_env env, void *data)
     return obj;
 }
 
-void TcpServerConnectionFinalize(napi_env, void *data, void *)
+void TcpServerConnectionFinalize(napi_env, void* data, void*)
 {
     NETSTACK_LOGI("socket handle is finalized");
-    auto manager = static_cast<EventManager *>(data);
+    auto manager = static_cast<EventManager*>(data);
     if (manager != nullptr) {
         NETSTACK_LOGI("manager != nullpt");
         int clientIndex = -1;
@@ -178,16 +178,16 @@ napi_value NewInstanceWithConstructor(napi_env env, napi_callback_info info, nap
     napi_value result = nullptr;
     NAPI_CALL(env, napi_new_instance(env, jsConstructor, 0, nullptr, &result));
 
-    EventManager *manager = new EventManager();
+    EventManager* manager = new EventManager();
     {
         std::lock_guard<std::mutex> lock(g_mutex);
-        g_clientEventManagers.insert(std::pair<int32_t, EventManager *>(counter, manager));
+        g_clientEventManagers.insert(std::pair<int32_t, EventManager*>(counter, manager));
         g_cv.notify_one();
     }
 
-    manager->SetData(reinterpret_cast<void *>(counter));
+    manager->SetData(reinterpret_cast<void*>(counter));
     EventManager::SetValid(manager);
-    napi_wrap(env, result, reinterpret_cast<void *>(manager), TcpServerConnectionFinalize, nullptr, nullptr);
+    napi_wrap(env, result, reinterpret_cast<void*>(manager), TcpServerConnectionFinalize, nullptr, nullptr);
     return result;
 } // namespace OHOS::NetStack::Socket::SocketExec
 
@@ -195,17 +195,17 @@ napi_value ConstructTCPSocketConnection(napi_env env, napi_callback_info info, i
 {
     napi_value jsConstructor = nullptr;
     std::initializer_list<napi_property_descriptor> properties = {
-        DECLARE_NAPI_FUNCTION(SocketModuleExports::TCPConnection::FUNCTION_SEND,
-                              SocketModuleExports::TCPConnection::Send),
-        DECLARE_NAPI_FUNCTION(SocketModuleExports::TCPConnection::FUNCTION_CLOSE,
-                              SocketModuleExports::TCPConnection::Close),
+        DECLARE_NAPI_FUNCTION(
+            SocketModuleExports::TCPConnection::FUNCTION_SEND, SocketModuleExports::TCPConnection::Send),
+        DECLARE_NAPI_FUNCTION(
+            SocketModuleExports::TCPConnection::FUNCTION_CLOSE, SocketModuleExports::TCPConnection::Close),
         DECLARE_NAPI_FUNCTION(SocketModuleExports::TCPConnection::FUNCTION_GET_REMOTE_ADDRESS,
-                              SocketModuleExports::TCPConnection::GetRemoteAddress),
+            SocketModuleExports::TCPConnection::GetRemoteAddress),
         DECLARE_NAPI_FUNCTION(SocketModuleExports::TCPConnection::FUNCTION_GET_LOCAL_ADDRESS,
-                              SocketModuleExports::TCPConnection::GetLocalAddress),
+            SocketModuleExports::TCPConnection::GetLocalAddress),
         DECLARE_NAPI_FUNCTION(SocketModuleExports::TCPConnection::FUNCTION_ON, SocketModuleExports::TCPConnection::On),
-        DECLARE_NAPI_FUNCTION(SocketModuleExports::TCPConnection::FUNCTION_OFF,
-                              SocketModuleExports::TCPConnection::Off),
+        DECLARE_NAPI_FUNCTION(
+            SocketModuleExports::TCPConnection::FUNCTION_OFF, SocketModuleExports::TCPConnection::Off),
     };
 
     auto constructor = [](napi_env env, napi_callback_info info) -> napi_value {
@@ -219,9 +219,9 @@ napi_value ConstructTCPSocketConnection(napi_env env, napi_callback_info info, i
     std::copy(properties.begin(), properties.end(), descriptors);
 
     NAPI_CALL_BASE(env,
-                   napi_define_class(env, TCP_SOCKET_CONNECTION, NAPI_AUTO_LENGTH, constructor, nullptr,
-                                     properties.size(), descriptors, &jsConstructor),
-                   NapiUtils::GetUndefined(env));
+        napi_define_class(env, TCP_SOCKET_CONNECTION, NAPI_AUTO_LENGTH, constructor, nullptr, properties.size(),
+            descriptors, &jsConstructor),
+        NapiUtils::GetUndefined(env));
 
     if (jsConstructor != nullptr) {
         napi_value result = NewInstanceWithConstructor(env, info, jsConstructor, counter);
@@ -231,28 +231,28 @@ napi_value ConstructTCPSocketConnection(napi_env env, napi_callback_info info, i
     return NapiUtils::GetUndefined(env);
 }
 
-static napi_value MakeTcpConnectionMessage(napi_env env, void *para)
+static napi_value MakeTcpConnectionMessage(napi_env env, void* para)
 {
-    auto netConnection = reinterpret_cast<TcpConnection *>(para);
-    auto deleter = [](const TcpConnection *p) { delete p; };
+    auto netConnection = reinterpret_cast<TcpConnection*>(para);
+    auto deleter = [](const TcpConnection* p) { delete p; };
     std::unique_ptr<TcpConnection, decltype(deleter)> handler(netConnection, deleter);
 
     napi_callback_info info = nullptr;
     return ConstructTCPSocketConnection(env, info, netConnection->clientId);
 }
 
-static std::string MakeAddressString(sockaddr *addr)
+static std::string MakeAddressString(sockaddr* addr)
 {
     if (addr->sa_family == AF_INET) {
-        auto *addr4 = reinterpret_cast<sockaddr_in *>(addr);
-        const char *str = inet_ntoa(addr4->sin_addr);
+        auto* addr4 = reinterpret_cast<sockaddr_in*>(addr);
+        const char* str = inet_ntoa(addr4->sin_addr);
         if (str == nullptr || strlen(str) == 0) {
             return {};
         }
         return str;
     } else if (addr->sa_family == AF_INET6) {
-        auto *addr6 = reinterpret_cast<sockaddr_in6 *>(addr);
-        char str[INET6_ADDRSTRLEN] = {0};
+        auto* addr6 = reinterpret_cast<sockaddr_in6*>(addr);
+        char str[INET6_ADDRSTRLEN] = { 0 };
         if (inet_ntop(AF_INET6, &addr6->sin6_addr, str, INET6_ADDRSTRLEN) == nullptr || strlen(str) == 0) {
             return {};
         }
@@ -261,7 +261,7 @@ static std::string MakeAddressString(sockaddr *addr)
     return {};
 }
 
-static napi_value MakeJsMessageParam(napi_env env, napi_value msgBuffer, SocketRemoteInfo *remoteInfo)
+static napi_value MakeJsMessageParam(napi_env env, napi_value msgBuffer, SocketRemoteInfo* remoteInfo)
 {
     napi_value obj = NapiUtils::CreateObject(env);
     if (NapiUtils::GetValueType(env, obj) != napi_object) {
@@ -283,11 +283,11 @@ static napi_value MakeJsMessageParam(napi_env env, napi_value msgBuffer, SocketR
     return obj;
 }
 
-static napi_value MakeMessage(napi_env env, void *para)
+static napi_value MakeMessage(napi_env env, void* para)
 {
-    auto manager = reinterpret_cast<EventManager *>(para);
-    auto messageData = reinterpret_cast<MessageData *>(manager->GetQueueData());
-    auto deleter = [](const MessageData *p) { delete p; };
+    auto manager = reinterpret_cast<EventManager*>(para);
+    auto messageData = reinterpret_cast<MessageData*>(manager->GetQueueData());
+    auto deleter = [](const MessageData* p) { delete p; };
     std::unique_ptr<MessageData, decltype(deleter)> handler(messageData, deleter);
 
     if (messageData == nullptr) {
@@ -299,7 +299,7 @@ static napi_value MakeMessage(napi_env env, void *para)
         return MakeJsMessageParam(env, NapiUtils::GetUndefined(env), &messageData->remoteInfo);
     }
 
-    void *dataHandle = nullptr;
+    void* dataHandle = nullptr;
     napi_value msgBuffer = NapiUtils::CreateArrayBuffer(env, messageData->len, &dataHandle);
     if (dataHandle == nullptr || !NapiUtils::ValueIsArrayBuffer(env, msgBuffer)) {
         return MakeJsMessageParam(env, NapiUtils::GetUndefined(env), &messageData->remoteInfo);
@@ -314,7 +314,7 @@ static napi_value MakeMessage(napi_env env, void *para)
     return MakeJsMessageParam(env, msgBuffer, &messageData->remoteInfo);
 }
 
-static bool OnRecvMessage(EventManager *manager, void *data, size_t len, sockaddr *addr)
+static bool OnRecvMessage(EventManager* manager, void* data, size_t len, sockaddr* addr)
 {
     if (data == nullptr || len == 0) {
         return false;
@@ -329,24 +329,24 @@ static bool OnRecvMessage(EventManager *manager, void *data, size_t len, sockadd
     remoteInfo.SetAddress(address);
     remoteInfo.SetFamily(addr->sa_family);
     if (addr->sa_family == AF_INET) {
-        auto *addr4 = reinterpret_cast<sockaddr_in *>(addr);
+        auto* addr4 = reinterpret_cast<sockaddr_in*>(addr);
         remoteInfo.SetPort(ntohs(addr4->sin_port));
     } else if (addr->sa_family == AF_INET6) {
-        auto *addr6 = reinterpret_cast<sockaddr_in6 *>(addr);
+        auto* addr6 = reinterpret_cast<sockaddr_in6*>(addr);
         remoteInfo.SetPort(ntohs(addr6->sin6_port));
     }
     remoteInfo.SetSize(len);
 
-    auto *messageStruct = new MessageData(data, len, remoteInfo);
+    auto* messageStruct = new MessageData(data, len, remoteInfo);
     if (EventManager::IsManagerValid(manager)) {
-        manager->SetQueueData(reinterpret_cast<void *>(messageStruct));
+        manager->SetQueueData(reinterpret_cast<void*>(messageStruct));
         manager->EmitByUv(EVENT_MESSAGE, manager, CallbackTemplate<MakeMessage>);
         return true;
     }
     return false;
 }
 
-EventManager *MessageCallback::GetEventManager() const
+EventManager* MessageCallback::GetEventManager() const
 {
     return manager_;
 }
@@ -357,7 +357,7 @@ public:
 
     ~TcpMessageCallback() override = default;
 
-    explicit TcpMessageCallback(EventManager *manager) : MessageCallback(manager) {}
+    explicit TcpMessageCallback(EventManager* manager) : MessageCallback(manager) {}
 
     void OnError(int err) const override
     {
@@ -368,12 +368,12 @@ public:
         NETSTACK_LOGI("tcp socket handle has been finalized, manager is invalid");
     }
 
-    void OnCloseMessage(EventManager *manager) const override
+    void OnCloseMessage(EventManager* manager) const override
     {
         manager->EmitByUv(EVENT_CLOSE, nullptr, CallbackTemplate<MakeClose>);
     }
 
-    bool OnMessage(void *data, size_t dataLen, sockaddr *addr) const override
+    bool OnMessage(void* data, size_t dataLen, sockaddr* addr) const override
     {
         (void)addr;
         if (!EventManager::IsManagerValid(manager_)) {
@@ -384,7 +384,7 @@ public:
         if (sock == 0) {
             return false;
         }
-        sockaddr sockAddr = {0};
+        sockaddr sockAddr = { 0 };
         socklen_t len = sizeof(sockaddr);
         int ret = getsockname(sock, &sockAddr, &len);
         if (ret < 0) {
@@ -392,34 +392,34 @@ public:
         }
 
         if (sockAddr.sa_family == AF_INET) {
-            sockaddr_in addr4 = {0};
+            sockaddr_in addr4 = { 0 };
             socklen_t len4 = sizeof(sockaddr_in);
 
-            ret = getpeername(sock, reinterpret_cast<sockaddr *>(&addr4), &len4);
+            ret = getpeername(sock, reinterpret_cast<sockaddr*>(&addr4), &len4);
             if (ret < 0) {
                 return false;
             }
-            return OnRecvMessage(manager_, data, dataLen, reinterpret_cast<sockaddr *>(&addr4));
+            return OnRecvMessage(manager_, data, dataLen, reinterpret_cast<sockaddr*>(&addr4));
         } else if (sockAddr.sa_family == AF_INET6) {
-            sockaddr_in6 addr6 = {0};
+            sockaddr_in6 addr6 = { 0 };
             socklen_t len6 = sizeof(sockaddr_in6);
 
-            ret = getpeername(sock, reinterpret_cast<sockaddr *>(&addr6), &len6);
+            ret = getpeername(sock, reinterpret_cast<sockaddr*>(&addr6), &len6);
             if (ret < 0) {
                 return false;
             }
-            return OnRecvMessage(manager_, data, dataLen, reinterpret_cast<sockaddr *>(&addr6));
+            return OnRecvMessage(manager_, data, dataLen, reinterpret_cast<sockaddr*>(&addr6));
         }
         return false;
     }
 
-    bool OnMessage(int sock, void *data, size_t dataLen, sockaddr *addr, EventManager *manager) const override
+    bool OnMessage(int sock, void* data, size_t dataLen, sockaddr* addr, EventManager* manager) const override
     {
         (void)addr;
         if (static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) == 0) {
             return false;
         }
-        sockaddr sockAddr = {0};
+        sockaddr sockAddr = { 0 };
         socklen_t len = sizeof(sockaddr);
         int ret = getsockname(sock, &sockAddr, &len);
         if (ret < 0) {
@@ -427,23 +427,23 @@ public:
         }
 
         if (sockAddr.sa_family == AF_INET) {
-            sockaddr_in addr4 = {0};
+            sockaddr_in addr4 = { 0 };
             socklen_t len4 = sizeof(sockaddr_in);
 
-            ret = getpeername(sock, reinterpret_cast<sockaddr *>(&addr4), &len4);
+            ret = getpeername(sock, reinterpret_cast<sockaddr*>(&addr4), &len4);
             if (ret < 0) {
                 return false;
             }
-            return OnRecvMessage(manager, data, dataLen, reinterpret_cast<sockaddr *>(&addr4));
+            return OnRecvMessage(manager, data, dataLen, reinterpret_cast<sockaddr*>(&addr4));
         } else if (sockAddr.sa_family == AF_INET6) {
-            sockaddr_in6 addr6 = {0};
+            sockaddr_in6 addr6 = { 0 };
             socklen_t len6 = sizeof(sockaddr_in6);
 
-            ret = getpeername(sock, reinterpret_cast<sockaddr *>(&addr6), &len6);
+            ret = getpeername(sock, reinterpret_cast<sockaddr*>(&addr6), &len6);
             if (ret < 0) {
                 return false;
             }
-            return OnRecvMessage(manager, data, dataLen, reinterpret_cast<sockaddr *>(&addr6));
+            return OnRecvMessage(manager, data, dataLen, reinterpret_cast<sockaddr*>(&addr6));
         }
         return false;
     }
@@ -460,7 +460,7 @@ public:
 
     ~UdpMessageCallback() override = default;
 
-    explicit UdpMessageCallback(EventManager *manager) : MessageCallback(manager) {}
+    explicit UdpMessageCallback(EventManager* manager) : MessageCallback(manager) {}
 
     void OnError(int err) const override
     {
@@ -471,9 +471,9 @@ public:
         NETSTACK_LOGI("udp socket handle has been finalized, manager is invalid");
     }
 
-    void OnCloseMessage(EventManager *manager) const override {}
+    void OnCloseMessage(EventManager* manager) const override {}
 
-    bool OnMessage(void *data, size_t dataLen, sockaddr *addr) const override
+    bool OnMessage(void* data, size_t dataLen, sockaddr* addr) const override
     {
         int sock = static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData()));
         if (sock == 0) {
@@ -482,7 +482,7 @@ public:
         return OnRecvMessage(manager_, data, dataLen, addr);
     }
 
-    bool OnMessage(int sock, void *data, size_t dataLen, sockaddr *addr, EventManager *manager) const override
+    bool OnMessage(int sock, void* data, size_t dataLen, sockaddr* addr, EventManager* manager) const override
     {
         if (static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) == 0) {
             return false;
@@ -493,25 +493,25 @@ public:
     void OnTcpConnectionMessage(int32_t id) const override {}
 };
 
-static void GetAddr(NetAddress *address, sockaddr_in *addr4, sockaddr_in6 *addr6, sockaddr **addr, socklen_t *len)
+static void GetAddr(NetAddress* address, sockaddr_in* addr4, sockaddr_in6* addr6, sockaddr** addr, socklen_t* len)
 {
     sa_family_t family = address->GetSaFamily();
     if (family == AF_INET) {
         addr4->sin_family = AF_INET;
         addr4->sin_port = htons(address->GetPort());
         addr4->sin_addr.s_addr = inet_addr(address->GetAddress().c_str());
-        *addr = reinterpret_cast<sockaddr *>(addr4);
+        *addr = reinterpret_cast<sockaddr*>(addr4);
         *len = sizeof(sockaddr_in);
     } else if (family == AF_INET6) {
         addr6->sin6_family = AF_INET6;
         addr6->sin6_port = htons(address->GetPort());
         inet_pton(AF_INET6, address->GetAddress().c_str(), &addr6->sin6_addr);
-        *addr = reinterpret_cast<sockaddr *>(addr6);
+        *addr = reinterpret_cast<sockaddr*>(addr6);
         *len = sizeof(sockaddr_in6);
     }
 }
 
-static bool PollFd(pollfd *fds, nfds_t num, int timeout)
+static bool PollFd(pollfd* fds, nfds_t num, int timeout)
 {
     int ret = poll(fds, num, timeout);
     if (ret == -1) {
@@ -529,7 +529,7 @@ static int ConfirmSocketTimeoutMs(int sock, int type, int defaultValue)
 {
     timeval timeout;
     socklen_t optlen = sizeof(timeout);
-    if (getsockopt(sock, SOL_SOCKET, type, reinterpret_cast<void *>(&timeout), &optlen) < 0) {
+    if (getsockopt(sock, SOL_SOCKET, type, reinterpret_cast<void*>(&timeout), &optlen) < 0) {
         NETSTACK_LOGE("get timeout failed, type: %{public}d, sock: %{public}d, errno: %{public}d", type, sock, errno);
         return defaultValue;
     }
@@ -537,18 +537,18 @@ static int ConfirmSocketTimeoutMs(int sock, int type, int defaultValue)
     return socketTimeoutMs == 0 ? defaultValue : socketTimeoutMs;
 }
 
-static bool PollSendData(int sock, const char *data, size_t size, sockaddr *addr, socklen_t addrLen)
+static bool PollSendData(int sock, const char* data, size_t size, sockaddr* addr, socklen_t addrLen)
 {
     NETSTACK_LOGD("js send RawSize: %{public}zu", size);
     int bufferSize = DEFAULT_BUFFER_SIZE;
     int opt = 0;
     socklen_t optLen = sizeof(opt);
-    if (getsockopt(sock, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<void *>(&opt), &optLen) >= 0 && opt > 0) {
+    if (getsockopt(sock, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<void*>(&opt), &optLen) >= 0 && opt > 0) {
         bufferSize = opt;
     }
     int sockType = 0;
     optLen = sizeof(sockType);
-    if (getsockopt(sock, SOL_SOCKET, SO_TYPE, reinterpret_cast<void *>(&sockType), &optLen) < 0) {
+    if (getsockopt(sock, SOL_SOCKET, SO_TYPE, reinterpret_cast<void*>(&sockType), &optLen) < 0) {
         NETSTACK_LOGI("get sock opt sock type failed, socket is %{public}d, errno is %{public}d", sock, errno);
         return false;
     }
@@ -556,7 +556,7 @@ static bool PollSendData(int sock, const char *data, size_t size, sockaddr *addr
     auto curPos = data;
     auto leftSize = size;
     nfds_t num = 1;
-    pollfd fds[1] = {{0}};
+    pollfd fds[1] = { { 0 } };
     fds[0].fd = sock;
     fds[0].events = 0;
     fds[0].events |= POLLOUT;
@@ -591,53 +591,53 @@ static bool PollSendData(int sock, const char *data, size_t size, sockaddr *addr
     return true;
 }
 
-static bool TcpSendEvent(TcpSendContext *context)
+static bool TcpSendEvent(TcpSendContext* context)
 {
     std::string encoding = context->options.GetEncoding();
     (void)encoding;
     /* no use for now */
 
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     socklen_t len = sizeof(sockaddr);
     if (getsockname(context->GetSocketFd(), &sockAddr, &len) < 0) {
         ERROR_RETURN(context, "getsockname failed, sock:%{public}d, errno:%{public}d", context->GetSocketFd(), errno);
     }
     bool connected = false;
     if (sockAddr.sa_family == AF_INET) {
-        sockaddr_in addr4 = {0};
+        sockaddr_in addr4 = { 0 };
         socklen_t len4 = sizeof(addr4);
-        int ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr *>(&addr4), &len4);
+        int ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr*>(&addr4), &len4);
         if (ret >= 0 && addr4.sin_port != 0) {
             connected = true;
         }
     } else if (sockAddr.sa_family == AF_INET6) {
-        sockaddr_in6 addr6 = {0};
+        sockaddr_in6 addr6 = { 0 };
         socklen_t len6 = sizeof(addr6);
-        int ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr *>(&addr6), &len6);
+        int ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr*>(&addr6), &len6);
         if (ret >= 0 && addr6.sin6_port != 0) {
             connected = true;
         }
     }
 
     if (!connected) {
-        NETSTACK_LOGE("sock is not connect to remote, socket is %{public}d, errno is %{public}d",
-                      context->GetSocketFd(), errno);
+        NETSTACK_LOGE(
+            "sock is not connect to remote, socket is %{public}d, errno is %{public}d", context->GetSocketFd(), errno);
         context->SetErrorCode(errno);
         return false;
     }
 
     if (!PollSendData(context->GetSocketFd(), context->options.GetData().c_str(), context->options.GetData().size(),
-                      nullptr, 0)) {
+            nullptr, 0)) {
         ERROR_RETURN(context, "send failed, socket is %{public}d, errno is %{public}d", context->GetSocketFd(), errno);
     }
     return true;
 }
 
-static bool UdpSendEvent(UdpSendContext *context)
+static bool UdpSendEvent(UdpSendContext* context)
 {
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t len;
     context->options.address.SetRawAddress(
         ConvertAddressToIp(context->options.address.GetAddress(), context->options.address.GetSaFamily()));
@@ -649,8 +649,8 @@ static bool UdpSendEvent(UdpSendContext *context)
         return false;
     }
 
-    if (!PollSendData(context->GetSocketFd(), context->options.GetData().c_str(), context->options.GetData().size(),
-                      addr, len)) {
+    if (!PollSendData(
+            context->GetSocketFd(), context->options.GetData().c_str(), context->options.GetData().size(), addr, len)) {
         ERROR_RETURN(context, "send failed, socket is %{public}d, errno is %{public}d", context->GetSocketFd(), errno);
     }
     return true;
@@ -661,7 +661,7 @@ static int ConfirmBufferSize(int sock)
     int bufferSize = DEFAULT_BUFFER_SIZE;
     int opt = 0;
     socklen_t optLen = sizeof(opt);
-    if (getsockopt(sock, SOL_SOCKET, SO_RCVBUF, reinterpret_cast<void *>(&opt), &optLen) >= 0 && opt > 0) {
+    if (getsockopt(sock, SOL_SOCKET, SO_RCVBUF, reinterpret_cast<void*>(&opt), &optLen) >= 0 && opt > 0) {
         bufferSize = opt;
     }
     return bufferSize;
@@ -678,7 +678,7 @@ static bool IsTCPSocket(int sockfd)
     return optval == IPPROTO_TCP;
 }
 
-static int UpdateRecvBuffer(int sock, int &bufferSize, std::unique_ptr<char[]> &buf, const MessageCallback &callback)
+static int UpdateRecvBuffer(int sock, int& bufferSize, std::unique_ptr<char[]>& buf, const MessageCallback& callback)
 {
     if (int currentRecvBufferSize = ConfirmBufferSize(sock); currentRecvBufferSize != bufferSize) {
         bufferSize = currentRecvBufferSize;
@@ -696,7 +696,7 @@ static int UpdateRecvBuffer(int sock, int &bufferSize, std::unique_ptr<char[]> &
     return 0;
 }
 
-static int ExitOrAbnormal(int sock, ssize_t recvLen, const MessageCallback &callback)
+static int ExitOrAbnormal(int sock, ssize_t recvLen, const MessageCallback& callback)
 {
     if (errno == EAGAIN || errno == EINTR) {
         return 0;
@@ -709,8 +709,8 @@ static int ExitOrAbnormal(int sock, ssize_t recvLen, const MessageCallback &call
         NETSTACK_LOGI("closed by peer, socket:%{public}d, recvLen:%{public}zd", sock, recvLen);
         callback.OnCloseMessage(callback.GetEventManager());
     } else {
-        if (EventManager::IsManagerValid(callback.GetEventManager()) && static_cast<int>(
-            reinterpret_cast<uint64_t>(callback.GetEventManager()->GetData())) > 0) {
+        if (EventManager::IsManagerValid(callback.GetEventManager()) &&
+            static_cast<int>(reinterpret_cast<uint64_t>(callback.GetEventManager()->GetData())) > 0) {
             NETSTACK_LOGE("recv fail, socket:%{public}d, recvLen:%{public}zd, errno:%{public}d", sock, recvLen, errno);
             callback.OnError(errno);
         }
@@ -718,7 +718,7 @@ static int ExitOrAbnormal(int sock, ssize_t recvLen, const MessageCallback &call
     return -1;
 }
 
-static bool IsValidSock(int &currentFd, const MessageCallback &callback)
+static bool IsValidSock(int& currentFd, const MessageCallback& callback)
 {
     auto manager = callback.GetEventManager();
     if (EventManager::IsManagerValid(manager)) {
@@ -734,7 +734,7 @@ static bool IsValidSock(int &currentFd, const MessageCallback &callback)
     return true;
 }
 
-static inline void PollRecvFinish(const MessageCallback &callback)
+static inline void PollRecvFinish(const MessageCallback& callback)
 {
     auto manager = callback.GetEventManager();
     if (EventManager::IsManagerValid(manager)) {
@@ -744,7 +744,7 @@ static inline void PollRecvFinish(const MessageCallback &callback)
     }
 }
 
-static void PollRecvData(int sock, sockaddr *addr, socklen_t addrLen, const MessageCallback &callback)
+static void PollRecvData(int sock, sockaddr* addr, socklen_t addrLen, const MessageCallback& callback)
 {
     int bufferSize = ConfirmBufferSize(sock);
     auto buf = std::make_unique<char[]>(bufferSize);
@@ -754,7 +754,7 @@ static void PollRecvData(int sock, sockaddr *addr, socklen_t addrLen, const Mess
         return;
     }
 
-    auto addrDeleter = [](sockaddr *a) { free(reinterpret_cast<void *>(a)); };
+    auto addrDeleter = [](sockaddr* a) { free(reinterpret_cast<void*>(a)); };
     std::unique_ptr<sockaddr, decltype(addrDeleter)> pAddr(addr, addrDeleter);
 
     int recvTimeoutMs = ConfirmSocketTimeoutMs(sock, SO_RCVTIMEO, DEFAULT_POLL_TIMEOUT);
@@ -764,11 +764,11 @@ static void PollRecvData(int sock, sockaddr *addr, socklen_t addrLen, const Mess
             break;
         }
 
-        pollfd fds[1] = {{currentFd, POLLIN, 0}};
+        pollfd fds[1] = { { currentFd, POLLIN, 0 } };
         int ret = poll(fds, 1, recvTimeoutMs);
         if (ret < 0) {
-            if (EventManager::IsManagerValid(callback.GetEventManager()) && static_cast<int>(
-                reinterpret_cast<uint64_t>(callback.GetEventManager()->GetData())) > 0) {
+            if (EventManager::IsManagerValid(callback.GetEventManager()) &&
+                static_cast<int>(reinterpret_cast<uint64_t>(callback.GetEventManager()->GetData())) > 0) {
                 NETSTACK_LOGE("poll to recv failed, socket is %{public}d, errno is %{public}d", currentFd, errno);
                 callback.OnError(errno);
             }
@@ -788,7 +788,7 @@ static void PollRecvData(int sock, sockaddr *addr, socklen_t addrLen, const Mess
             continue;
         }
 
-        void *data = malloc(recvLen);
+        void* data = malloc(recvLen);
         if (data == nullptr) {
             callback.OnError(NO_MEMORY);
             break;
@@ -801,7 +801,7 @@ static void PollRecvData(int sock, sockaddr *addr, socklen_t addrLen, const Mess
     PollRecvFinish(callback);
 }
 
-static bool NonBlockConnect(int sock, sockaddr *addr, socklen_t addrLen, uint32_t timeoutMSec)
+static bool NonBlockConnect(int sock, sockaddr* addr, socklen_t addrLen, uint32_t timeoutMSec)
 {
     int ret = connect(sock, addr, addrLen);
     if (ret >= 0) {
@@ -810,7 +810,7 @@ static bool NonBlockConnect(int sock, sockaddr *addr, socklen_t addrLen, uint32_
     if (errno != EINPROGRESS) {
         return false;
     }
-    struct pollfd fds[1] = {{.fd = sock, .events = POLLOUT}};
+    struct pollfd fds[1] = { { .fd = sock, .events = POLLOUT } };
     int timeoutMs = (timeoutMSec == 0) ? DEFAULT_CONNECT_TIMEOUT : timeoutMSec;
     while (true) {
         auto startTime = std::chrono::steady_clock::now();
@@ -838,7 +838,7 @@ static bool NonBlockConnect(int sock, sockaddr *addr, socklen_t addrLen, uint32_
 
     int err = 0;
     socklen_t optLen = sizeof(err);
-    ret = getsockopt(sock, SOL_SOCKET, SO_ERROR, reinterpret_cast<void *>(&err), &optLen);
+    ret = getsockopt(sock, SOL_SOCKET, SO_ERROR, reinterpret_cast<void*>(&err), &optLen);
     if (ret < 0) {
         return false;
     }
@@ -849,11 +849,11 @@ static bool NonBlockConnect(int sock, sockaddr *addr, socklen_t addrLen, uint32_
     return true;
 }
 
-static bool SetBaseOptions(int sock, ExtraOptionsBase *option)
+static bool SetBaseOptions(int sock, ExtraOptionsBase* option)
 {
     if (option->AlreadySetRecvBufSize()) {
         int size = static_cast<int>(option->GetReceiveBufferSize());
-        if (setsockopt(sock, SOL_SOCKET, SO_RCVBUF, reinterpret_cast<void *>(&size), sizeof(size)) < 0) {
+        if (setsockopt(sock, SOL_SOCKET, SO_RCVBUF, reinterpret_cast<void*>(&size), sizeof(size)) < 0) {
             NETSTACK_LOGE("set SO_RCVBUF failed, fd: %{public}d", sock);
             return false;
         }
@@ -861,7 +861,7 @@ static bool SetBaseOptions(int sock, ExtraOptionsBase *option)
 
     if (option->AlreadySetSendBufSize()) {
         int size = static_cast<int>(option->GetSendBufferSize());
-        if (setsockopt(sock, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<void *>(&size), sizeof(size)) < 0) {
+        if (setsockopt(sock, SOL_SOCKET, SO_SNDBUF, reinterpret_cast<void*>(&size), sizeof(size)) < 0) {
             NETSTACK_LOGE("set SO_SNDBUF failed, fd: %{public}d", sock);
             return false;
         }
@@ -869,7 +869,7 @@ static bool SetBaseOptions(int sock, ExtraOptionsBase *option)
 
     if (option->AlreadySetReuseAddr()) {
         int reuse = static_cast<int>(option->IsReuseAddress());
-        if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<void *>(&reuse), sizeof(reuse)) < 0) {
+        if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<void*>(&reuse), sizeof(reuse)) < 0) {
             NETSTACK_LOGE("set SO_REUSEADDR failed, fd: %{public}d", sock);
             return false;
         }
@@ -877,12 +877,12 @@ static bool SetBaseOptions(int sock, ExtraOptionsBase *option)
 
     if (option->AlreadySetTimeout()) {
         int value = static_cast<int>(option->GetSocketTimeout());
-        timeval timeout = {value / UNIT_CONVERSION_1000, (value % UNIT_CONVERSION_1000) * UNIT_CONVERSION_1000};
-        if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<void *>(&timeout), sizeof(timeout)) < 0) {
+        timeval timeout = { value / UNIT_CONVERSION_1000, (value % UNIT_CONVERSION_1000) * UNIT_CONVERSION_1000 };
+        if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, reinterpret_cast<void*>(&timeout), sizeof(timeout)) < 0) {
             NETSTACK_LOGE("set SO_RCVTIMEO failed, fd: %{public}d", sock);
             return false;
         }
-        if (setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<void *>(&timeout), sizeof(timeout)) < 0) {
+        if (setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<void*>(&timeout), sizeof(timeout)) < 0) {
             NETSTACK_LOGE("set SO_SNDTIMEO failed, fd: %{public}d", sock);
             return false;
         }
@@ -891,11 +891,11 @@ static bool SetBaseOptions(int sock, ExtraOptionsBase *option)
     return true;
 }
 
-bool ExecBind(BindContext *context)
+bool ExecBind(BindContext* context)
 {
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t len;
     GetAddr(&context->address_, &addr4, &addr6, &addr, &len);
     if (addr == nullptr) {
@@ -908,8 +908,8 @@ bool ExecBind(BindContext *context)
     auto manager = context->GetManager();
     if (manager != nullptr) {
         reuse = manager->GetReuseAddr();
-        if (setsockopt(context->GetSocketFd(), SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<void *>(&reuse),
-                       sizeof(reuse)) < 0) {
+        if (setsockopt(
+                context->GetSocketFd(), SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<void*>(&reuse), sizeof(reuse)) < 0) {
             NETSTACK_LOGE("set SO_REUSEADDR failed, fd: %{public}d", context->GetSocketFd());
             context->SetErrorCode(errno);
             return false;
@@ -937,15 +937,15 @@ bool ExecBind(BindContext *context)
     return true;
 }
 
-bool ExecUdpBind(BindContext *context)
+bool ExecUdpBind(BindContext* context)
 {
     if (!ExecBind(context)) {
         return false;
     }
 
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t len;
     GetAddr(&context->address_, &addr4, &addr6, &addr, &len);
     if (addr == nullptr) {
@@ -955,15 +955,15 @@ bool ExecUdpBind(BindContext *context)
     }
 
     if (addr->sa_family == AF_INET) {
-        void *pTmpAddr = malloc(sizeof(addr4));
-        auto pAddr4 = reinterpret_cast<sockaddr *>(pTmpAddr);
+        void* pTmpAddr = malloc(sizeof(addr4));
+        auto pAddr4 = reinterpret_cast<sockaddr*>(pTmpAddr);
         if (pAddr4 == nullptr) {
             NETSTACK_LOGE("no memory!");
             return false;
         }
         NETSTACK_LOGI("copy ret = %{public}d", memcpy_s(pAddr4, sizeof(addr4), &addr4, sizeof(addr4)));
-        std::thread serviceThread(PollRecvData, context->GetSocketFd(), pAddr4, sizeof(addr4),
-                                  UdpMessageCallback(context->GetManager()));
+        std::thread serviceThread(
+            PollRecvData, context->GetSocketFd(), pAddr4, sizeof(addr4), UdpMessageCallback(context->GetManager()));
 #if defined(MAC_PLATFORM) || defined(IOS_PLATFORM)
         pthread_setname_np(SOCKET_EXEC_UDP_BIND);
 #else
@@ -971,15 +971,15 @@ bool ExecUdpBind(BindContext *context)
 #endif
         serviceThread.detach();
     } else if (addr->sa_family == AF_INET6) {
-        void *pTmpAddr = malloc(len);
-        auto pAddr6 = reinterpret_cast<sockaddr *>(pTmpAddr);
+        void* pTmpAddr = malloc(len);
+        auto pAddr6 = reinterpret_cast<sockaddr*>(pTmpAddr);
         if (pAddr6 == nullptr) {
             NETSTACK_LOGE("no memory!");
             return false;
         }
         NETSTACK_LOGI("copy ret = %{public}d", memcpy_s(pAddr6, sizeof(addr6), &addr6, sizeof(addr6)));
-        std::thread serviceThread(PollRecvData, context->GetSocketFd(), pAddr6, sizeof(addr6),
-                                  UdpMessageCallback(context->GetManager()));
+        std::thread serviceThread(
+            PollRecvData, context->GetSocketFd(), pAddr6, sizeof(addr6), UdpMessageCallback(context->GetManager()));
 #if defined(MAC_PLATFORM) || defined(IOS_PLATFORM)
         pthread_setname_np(SOCKET_EXEC_UDP_BIND);
 #else
@@ -991,7 +991,7 @@ bool ExecUdpBind(BindContext *context)
     return true;
 }
 
-bool ExecUdpSend(UdpSendContext *context)
+bool ExecUdpSend(UdpSendContext* context)
 {
 #ifdef FUZZ_TEST
     return true;
@@ -1010,21 +1010,21 @@ bool ExecUdpSend(UdpSendContext *context)
     return result;
 }
 
-bool ExecTcpBind(BindContext *context)
+bool ExecTcpBind(BindContext* context)
 {
     return ExecBind(context);
 }
 
-bool ExecConnect(ConnectContext *context)
+bool ExecConnect(ConnectContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
         return false;
     }
 
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t len;
     context->options.address.SetRawAddress(
         ConvertAddressToIp(context->options.address.GetAddress(), context->options.address.GetSaFamily()));
@@ -1040,8 +1040,8 @@ bool ExecConnect(ConnectContext *context)
     }
 
     NETSTACK_LOGI("connect success, sock:%{public}d", context->GetSocketFd());
-    std::thread serviceThread(PollRecvData, context->GetSocketFd(), nullptr, 0,
-                              TcpMessageCallback(context->GetManager()));
+    std::thread serviceThread(
+        PollRecvData, context->GetSocketFd(), nullptr, 0, TcpMessageCallback(context->GetManager()));
 #if defined(MAC_PLATFORM) || defined(IOS_PLATFORM)
     pthread_setname_np(SOCKET_EXEC_CONNECT);
 #else
@@ -1051,7 +1051,7 @@ bool ExecConnect(ConnectContext *context)
     return true;
 }
 
-bool ExecTcpSend(TcpSendContext *context)
+bool ExecTcpSend(TcpSendContext* context)
 {
 #ifdef FUZZ_TEST
     return true;
@@ -1070,7 +1070,7 @@ bool ExecTcpSend(TcpSendContext *context)
     return result;
 }
 
-bool ExecClose(CloseContext *context)
+bool ExecClose(CloseContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1091,7 +1091,7 @@ bool ExecClose(CloseContext *context)
     return true;
 }
 
-static bool CheckClosed(GetStateContext *context, int &opt)
+static bool CheckClosed(GetStateContext* context, int& opt)
 {
     socklen_t optLen = sizeof(int);
     int r = getsockopt(context->GetSocketFd(), SOL_SOCKET, SO_TYPE, &opt, &optLen);
@@ -1102,7 +1102,7 @@ static bool CheckClosed(GetStateContext *context, int &opt)
     return false;
 }
 
-static bool CheckSocketFd(GetStateContext *context, sockaddr &sockAddr)
+static bool CheckSocketFd(GetStateContext* context, sockaddr& sockAddr)
 {
     socklen_t len = sizeof(sockaddr);
     int ret = getsockname(context->GetSocketFd(), &sockAddr, &len);
@@ -1113,27 +1113,27 @@ static bool CheckSocketFd(GetStateContext *context, sockaddr &sockAddr)
     return true;
 }
 
-static bool GetSocketState(GetStateContext *context)
+static bool GetSocketState(GetStateContext* context)
 {
     int opt;
     if (CheckClosed(context, opt)) {
         return true;
     }
 
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     if (!CheckSocketFd(context, sockAddr)) {
         return false;
     }
 
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t addrLen;
     if (sockAddr.sa_family == AF_INET) {
-        addr = reinterpret_cast<sockaddr *>(&addr4);
+        addr = reinterpret_cast<sockaddr*>(&addr4);
         addrLen = sizeof(addr4);
     } else if (sockAddr.sa_family == AF_INET6) {
-        addr = reinterpret_cast<sockaddr *>(&addr6);
+        addr = reinterpret_cast<sockaddr*>(&addr6);
         addrLen = sizeof(addr6);
     }
 
@@ -1164,7 +1164,7 @@ static bool GetSocketState(GetStateContext *context)
     return true;
 }
 
-bool ExecGetState(GetStateContext *context)
+bool ExecGetState(GetStateContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1182,7 +1182,7 @@ bool ExecGetState(GetStateContext *context)
     return GetSocketState(context);
 }
 
-bool IsAddressAndRetValid(const int &ret, const std::string &address, GetRemoteAddressContext *context)
+bool IsAddressAndRetValid(const int& ret, const std::string& address, GetRemoteAddressContext* context)
 {
     if (ret < 0) {
         context->SetErrorCode(errno);
@@ -1196,14 +1196,14 @@ bool IsAddressAndRetValid(const int &ret, const std::string &address, GetRemoteA
     return true;
 }
 
-bool ExecGetRemoteAddress(GetRemoteAddressContext *context)
+bool ExecGetRemoteAddress(GetRemoteAddressContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
         return false;
     }
 
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     socklen_t len = sizeof(sockaddr);
     int ret = getsockname(context->GetSocketFd(), &sockAddr, &len);
     if (ret < 0) {
@@ -1212,11 +1212,11 @@ bool ExecGetRemoteAddress(GetRemoteAddressContext *context)
     }
 
     if (sockAddr.sa_family == AF_INET) {
-        sockaddr_in addr4 = {0};
+        sockaddr_in addr4 = { 0 };
         socklen_t len4 = sizeof(sockaddr_in);
 
-        ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr *>(&addr4), &len4);
-        std::string address = MakeAddressString(reinterpret_cast<sockaddr *>(&addr4));
+        ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr*>(&addr4), &len4);
+        std::string address = MakeAddressString(reinterpret_cast<sockaddr*>(&addr4));
         if (!IsAddressAndRetValid(ret, address, context)) {
             return false;
         }
@@ -1225,11 +1225,11 @@ bool ExecGetRemoteAddress(GetRemoteAddressContext *context)
         context->address_.SetPort(ntohs(addr4.sin_port));
         return true;
     } else if (sockAddr.sa_family == AF_INET6) {
-        sockaddr_in6 addr6 = {0};
+        sockaddr_in6 addr6 = { 0 };
         socklen_t len6 = sizeof(sockaddr_in6);
 
-        ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr *>(&addr6), &len6);
-        std::string address = MakeAddressString(reinterpret_cast<sockaddr *>(&addr6));
+        ret = getpeername(context->GetSocketFd(), reinterpret_cast<sockaddr*>(&addr6), &len6);
+        std::string address = MakeAddressString(reinterpret_cast<sockaddr*>(&addr6));
         if (!IsAddressAndRetValid(ret, address, context)) {
             return false;
         }
@@ -1272,8 +1272,8 @@ static bool SocketSetTcpExtraOptions(int sockfd, TCPExtraOptions& option)
     }
 
     if (option.AlreadySetLinger()) {
-        linger soLinger = {.l_onoff = option.socketLinger.IsOn(),
-                           .l_linger = static_cast<int>(option.socketLinger.GetLinger())};
+        linger soLinger = { .l_onoff = option.socketLinger.IsOn(),
+            .l_linger = static_cast<int>(option.socketLinger.GetLinger()) };
         if (setsockopt(sockfd, SOL_SOCKET, SO_LINGER, &soLinger, sizeof(soLinger)) < 0) {
             NETSTACK_LOGE("set SO_LINGER failed, fd: %{public}d", sockfd);
             return false;
@@ -1282,7 +1282,7 @@ static bool SocketSetTcpExtraOptions(int sockfd, TCPExtraOptions& option)
     return true;
 }
 
-bool ExecTcpSetExtraOptions(TcpSetExtraOptionsContext *context)
+bool ExecTcpSetExtraOptions(TcpSetExtraOptionsContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1301,7 +1301,7 @@ bool ExecTcpSetExtraOptions(TcpSetExtraOptionsContext *context)
     return true;
 }
 
-bool ExecUdpSetExtraOptions(UdpSetExtraOptionsContext *context)
+bool ExecUdpSetExtraOptions(UdpSetExtraOptionsContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1338,11 +1338,11 @@ void RecvfromMulticastSetThreadName(pthread_t threadhandle)
 #endif
 }
 
-bool RecvfromMulticast(MulticastMembershipContext *context)
+bool RecvfromMulticast(MulticastMembershipContext* context)
 {
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t len = 0;
     GetAddr(&context->address_, &addr4, &addr6, &addr, &len);
     if (addr == nullptr) {
@@ -1352,35 +1352,35 @@ bool RecvfromMulticast(MulticastMembershipContext *context)
     }
 
     if (addr->sa_family == AF_INET) {
-        void *pTmpAddr = malloc(sizeof(addr4));
-        auto pAddr4 = reinterpret_cast<sockaddr *>(pTmpAddr);
+        void* pTmpAddr = malloc(sizeof(addr4));
+        auto pAddr4 = reinterpret_cast<sockaddr*>(pTmpAddr);
         if (pAddr4 == nullptr) {
             NETSTACK_LOGE("no memory!");
             return false;
         }
         addr4.sin_addr.s_addr = htonl(INADDR_ANY);
-        if (bind(context->GetSocketFd(), reinterpret_cast<struct sockaddr *>(&addr4), sizeof(addr4)) < 0) {
+        if (bind(context->GetSocketFd(), reinterpret_cast<struct sockaddr*>(&addr4), sizeof(addr4)) < 0) {
             ERROR_RETURN(context, "v4bind err, port:%{public}d, errno:%{public}d", context->address_.GetPort(), errno);
         }
         NETSTACK_LOGI("copy ret = %{public}d", memcpy_s(pAddr4, sizeof(addr4), &addr4, sizeof(addr4)));
-        std::thread serviceThread(PollRecvData, context->GetSocketFd(), pAddr4, sizeof(addr4),
-                                  UdpMessageCallback(context->GetManager()));
+        std::thread serviceThread(
+            PollRecvData, context->GetSocketFd(), pAddr4, sizeof(addr4), UdpMessageCallback(context->GetManager()));
         RecvfromMulticastSetThreadName(serviceThread.native_handle());
         serviceThread.detach();
     } else if (addr->sa_family == AF_INET6) {
-        void *pTmpAddr = malloc(sizeof(addr6));
-        auto pAddr6 = reinterpret_cast<sockaddr *>(pTmpAddr);
+        void* pTmpAddr = malloc(sizeof(addr6));
+        auto pAddr6 = reinterpret_cast<sockaddr*>(pTmpAddr);
         if (pAddr6 == nullptr) {
             NETSTACK_LOGE("no memory!");
             return false;
         }
         addr6.sin6_addr = in6addr_any;
-        if (bind(context->GetSocketFd(), reinterpret_cast<struct sockaddr *>(&addr6), sizeof(addr6)) < 0) {
+        if (bind(context->GetSocketFd(), reinterpret_cast<struct sockaddr*>(&addr6), sizeof(addr6)) < 0) {
             ERROR_RETURN(context, "v6bind err, port:%{public}d, errno:%{public}d", context->address_.GetPort(), errno);
         }
         NETSTACK_LOGI("copy ret = %{public}d", memcpy_s(pAddr6, sizeof(addr6), &addr6, sizeof(addr6)));
-        std::thread serviceThread(PollRecvData, context->GetSocketFd(), pAddr6, sizeof(addr6),
-                                  UdpMessageCallback(context->GetManager()));
+        std::thread serviceThread(
+            PollRecvData, context->GetSocketFd(), pAddr6, sizeof(addr6), UdpMessageCallback(context->GetManager()));
         RecvfromMulticastSetThreadName(serviceThread.native_handle());
         serviceThread.detach();
     }
@@ -1389,12 +1389,12 @@ bool RecvfromMulticast(MulticastMembershipContext *context)
 
 static inline int GetSockFamily(int fd)
 {
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     socklen_t len = sizeof(sockaddr);
     return (getsockname(fd, &sockAddr, &len) < 0) ? -1 : sockAddr.sa_family;
 }
 
-bool ExecUdpAddMembership(MulticastMembershipContext *context)
+bool ExecUdpAddMembership(MulticastMembershipContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1405,8 +1405,8 @@ bool ExecUdpAddMembership(MulticastMembershipContext *context)
         ip_mreq mreq = {};
         mreq.imr_multiaddr.s_addr = inet_addr(context->address_.GetAddress().c_str());
         mreq.imr_interface.s_addr = INADDR_ANY;
-        if (setsockopt(context->GetSocketFd(), IPPROTO_IP, IP_ADD_MEMBERSHIP, reinterpret_cast<void *>(&mreq),
-                       sizeof(mreq)) == -1) {
+        if (setsockopt(context->GetSocketFd(), IPPROTO_IP, IP_ADD_MEMBERSHIP, reinterpret_cast<void*>(&mreq),
+                sizeof(mreq)) == -1) {
             NETSTACK_LOGE("ipv4 addmembership err: %{public}d", errno);
             context->SetErrorCode(errno);
             return false;
@@ -1415,8 +1415,8 @@ bool ExecUdpAddMembership(MulticastMembershipContext *context)
         ipv6_mreq mreq = {};
         inet_pton(AF_INET6, context->address_.GetAddress().c_str(), &mreq.ipv6mr_multiaddr);
         mreq.ipv6mr_interface = 0;
-        if (setsockopt(context->GetSocketFd(), IPPROTO_IPV6, IPV6_JOIN_GROUP, reinterpret_cast<void *>(&mreq),
-                       sizeof(mreq)) == -1) {
+        if (setsockopt(context->GetSocketFd(), IPPROTO_IPV6, IPV6_JOIN_GROUP, reinterpret_cast<void*>(&mreq),
+                sizeof(mreq)) == -1) {
             NETSTACK_LOGE("ipv6 addmembership err: %{public}d", errno);
             context->SetErrorCode(errno);
             return false;
@@ -1426,7 +1426,7 @@ bool ExecUdpAddMembership(MulticastMembershipContext *context)
     return RecvfromMulticast(context);
 }
 
-bool ExecUdpDropMembership(MulticastMembershipContext *context)
+bool ExecUdpDropMembership(MulticastMembershipContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1436,8 +1436,8 @@ bool ExecUdpDropMembership(MulticastMembershipContext *context)
         ip_mreq mreq = {};
         mreq.imr_multiaddr.s_addr = inet_addr(context->address_.GetAddress().c_str());
         mreq.imr_interface.s_addr = INADDR_ANY;
-        if (setsockopt(context->GetSocketFd(), IPPROTO_IP, IP_DROP_MEMBERSHIP, reinterpret_cast<void *>(&mreq),
-                       sizeof(mreq)) == -1) {
+        if (setsockopt(context->GetSocketFd(), IPPROTO_IP, IP_DROP_MEMBERSHIP, reinterpret_cast<void*>(&mreq),
+                sizeof(mreq)) == -1) {
             NETSTACK_LOGE("ipv4 dropmembership err: %{public}d", errno);
             context->SetErrorCode(errno);
             return false;
@@ -1446,8 +1446,8 @@ bool ExecUdpDropMembership(MulticastMembershipContext *context)
         ipv6_mreq mreq = {};
         inet_pton(AF_INET6, context->address_.GetAddress().c_str(), &mreq.ipv6mr_multiaddr);
         mreq.ipv6mr_interface = 0;
-        if (setsockopt(context->GetSocketFd(), IPPROTO_IPV6, IPV6_LEAVE_GROUP, reinterpret_cast<void *>(&mreq),
-                       sizeof(mreq)) == -1) {
+        if (setsockopt(context->GetSocketFd(), IPPROTO_IPV6, IPV6_LEAVE_GROUP, reinterpret_cast<void*>(&mreq),
+                sizeof(mreq)) == -1) {
             NETSTACK_LOGE("ipv6 dropmembership err: %{public}d", errno);
             context->SetErrorCode(errno);
             return false;
@@ -1464,7 +1464,7 @@ bool ExecUdpDropMembership(MulticastMembershipContext *context)
     return true;
 }
 
-bool ExecSetMulticastTTL(MulticastSetTTLContext *context)
+bool ExecSetMulticastTTL(MulticastSetTTLContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1472,14 +1472,15 @@ bool ExecSetMulticastTTL(MulticastSetTTLContext *context)
     }
     int ttl = context->GetMulticastTTL();
     int family = GetSockFamily(context->GetSocketFd());
-    if (setsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6, (family == AF_INET) ?
-        IP_MULTICAST_TTL : IPV6_MULTICAST_HOPS, reinterpret_cast<void *>(&ttl), sizeof(ttl)) == -1) {
+    if (setsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6,
+            (family == AF_INET) ? IP_MULTICAST_TTL : IPV6_MULTICAST_HOPS, reinterpret_cast<void*>(&ttl),
+            sizeof(ttl)) == -1) {
         ERROR_RETURN(context, "set ttl err, ttl:%{public}d, family:%{public}d, errno:%{public}d", ttl, family, errno);
     }
     return true;
 }
 
-bool ExecGetMulticastTTL(MulticastGetTTLContext *context)
+bool ExecGetMulticastTTL(MulticastGetTTLContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1488,15 +1489,16 @@ bool ExecGetMulticastTTL(MulticastGetTTLContext *context)
     int ttl = 0;
     socklen_t ttlLen = sizeof(ttl);
     int family = GetSockFamily(context->GetSocketFd());
-    if (getsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6, (family == AF_INET) ?
-        IP_MULTICAST_TTL : IPV6_MULTICAST_HOPS, reinterpret_cast<void *>(&ttl), &ttlLen) == -1) {
+    if (getsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6,
+            (family == AF_INET) ? IP_MULTICAST_TTL : IPV6_MULTICAST_HOPS, reinterpret_cast<void*>(&ttl),
+            &ttlLen) == -1) {
         ERROR_RETURN(context, "get ttl err, family:%{public}d, errno:%{public}d", family, errno);
     }
     context->SetMulticastTTL(ttl);
     return true;
 }
 
-bool ExecSetLoopbackMode(MulticastSetLoopbackContext *context)
+bool ExecSetLoopbackMode(MulticastSetLoopbackContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1504,14 +1506,15 @@ bool ExecSetLoopbackMode(MulticastSetLoopbackContext *context)
     }
     int mode = static_cast<int>(context->GetLoopbackMode());
     int family = GetSockFamily(context->GetSocketFd());
-    if (setsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6, (family == AF_INET) ?
-        IP_MULTICAST_LOOP : IPV6_MULTICAST_LOOP, reinterpret_cast<void *>(&mode), sizeof(mode)) == -1) {
+    if (setsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6,
+            (family == AF_INET) ? IP_MULTICAST_LOOP : IPV6_MULTICAST_LOOP, reinterpret_cast<void*>(&mode),
+            sizeof(mode)) == -1) {
         ERROR_RETURN(context, "setloopback err, mode:%{public}d, fa:%{public}d, err:%{public}d", mode, family, errno);
     }
     return true;
 }
 
-bool ExecGetLoopbackMode(MulticastGetLoopbackContext *context)
+bool ExecGetLoopbackMode(MulticastGetLoopbackContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1520,36 +1523,37 @@ bool ExecGetLoopbackMode(MulticastGetLoopbackContext *context)
     int mode = 0;
     socklen_t len = sizeof(mode);
     int family = GetSockFamily(context->GetSocketFd());
-    if (getsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6, (family == AF_INET) ?
-        IP_MULTICAST_LOOP : IPV6_MULTICAST_LOOP, reinterpret_cast<void *>(&mode), &len) == -1) {
+    if (getsockopt(context->GetSocketFd(), (family == AF_INET) ? IPPROTO_IP : IPPROTO_IPV6,
+            (family == AF_INET) ? IP_MULTICAST_LOOP : IPV6_MULTICAST_LOOP, reinterpret_cast<void*>(&mode),
+            &len) == -1) {
         ERROR_RETURN(context, "getloopback err, family:%{public}d, errno:%{public}d", family, errno);
     }
     context->SetLoopbackMode(static_cast<bool>(mode));
     return true;
 }
 
-bool ExecTcpGetSocketFd(GetSocketFdContext *context)
+bool ExecTcpGetSocketFd(GetSocketFdContext* context)
 {
     return true;
 }
 
-bool ExecUdpGetSocketFd(GetSocketFdContext *context)
+bool ExecUdpGetSocketFd(GetSocketFdContext* context)
 {
     return true;
 }
 
-static bool GetIPv4Address(TcpServerGetRemoteAddressContext *context, int32_t fd, sockaddr sockAddr)
+static bool GetIPv4Address(TcpServerGetRemoteAddressContext* context, int32_t fd, sockaddr sockAddr)
 {
-    sockaddr_in addr4 = {0};
+    sockaddr_in addr4 = { 0 };
     socklen_t len4 = sizeof(sockaddr_in);
 
-    int ret = getpeername(fd, reinterpret_cast<sockaddr *>(&addr4), &len4);
+    int ret = getpeername(fd, reinterpret_cast<sockaddr*>(&addr4), &len4);
     if (ret < 0) {
         context->SetErrorCode(errno);
         return false;
     }
 
-    std::string address = MakeAddressString(reinterpret_cast<sockaddr *>(&addr4));
+    std::string address = MakeAddressString(reinterpret_cast<sockaddr*>(&addr4));
     if (address.empty()) {
         NETSTACK_LOGE("addr family error, address invalid");
         context->SetErrorCode(ADDRESS_INVALID);
@@ -1561,18 +1565,18 @@ static bool GetIPv4Address(TcpServerGetRemoteAddressContext *context, int32_t fd
     return true;
 }
 
-static bool GetIPv6Address(TcpServerGetRemoteAddressContext *context, int32_t fd, sockaddr sockAddr)
+static bool GetIPv6Address(TcpServerGetRemoteAddressContext* context, int32_t fd, sockaddr sockAddr)
 {
-    sockaddr_in6 addr6 = {0};
+    sockaddr_in6 addr6 = { 0 };
     socklen_t len6 = sizeof(sockaddr_in6);
 
-    int ret = getpeername(fd, reinterpret_cast<sockaddr *>(&addr6), &len6);
+    int ret = getpeername(fd, reinterpret_cast<sockaddr*>(&addr6), &len6);
     if (ret < 0) {
         context->SetErrorCode(errno);
         return false;
     }
 
-    std::string address = MakeAddressString(reinterpret_cast<sockaddr *>(&addr6));
+    std::string address = MakeAddressString(reinterpret_cast<sockaddr*>(&addr6));
     if (address.empty()) {
         NETSTACK_LOGE("addr family error, address invalid");
         context->SetErrorCode(ADDRESS_INVALID);
@@ -1584,7 +1588,7 @@ static bool GetIPv6Address(TcpServerGetRemoteAddressContext *context, int32_t fd
     return true;
 }
 
-bool ExecTcpConnectionGetRemoteAddress(TcpServerGetRemoteAddressContext *context)
+bool ExecTcpConnectionGetRemoteAddress(TcpServerGetRemoteAddressContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1611,7 +1615,7 @@ bool ExecTcpConnectionGetRemoteAddress(TcpServerGetRemoteAddressContext *context
         return false;
     }
 
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     socklen_t len = sizeof(sockaddr);
     int ret = getsockname(clientFd, &sockAddr, &len);
     if (ret < 0) {
@@ -1628,7 +1632,7 @@ bool ExecTcpConnectionGetRemoteAddress(TcpServerGetRemoteAddressContext *context
     return false;
 }
 
-bool ExecTcpConnectionGetLocalAddress(TcpConnectionGetLocalAddressContext *context)
+bool ExecTcpConnectionGetLocalAddress(TcpConnectionGetLocalAddressContext* context)
 {
     if (context == nullptr) {
         NETSTACK_LOGE("context is nullptr");
@@ -1644,25 +1648,25 @@ bool ExecTcpConnectionGetLocalAddress(TcpConnectionGetLocalAddressContext *conte
             NETSTACK_LOGE("not find clientId");
         }
     }
-    struct sockaddr_storage addr{};
+    struct sockaddr_storage addr {};
     socklen_t addrLen = sizeof(addr);
-    if (getsockname(clientFd, reinterpret_cast<struct sockaddr *>(&addr), &addrLen) < 0) {
+    if (getsockname(clientFd, reinterpret_cast<struct sockaddr*>(&addr), &addrLen) < 0) {
         context->SetNeedThrowException(true);
         context->SetErrorCode(errno);
         return false;
     }
 
-    char ipStr[INET6_ADDRSTRLEN] = {0};
+    char ipStr[INET6_ADDRSTRLEN] = { 0 };
     Socket::NetAddress localAddress;
     if (addr.ss_family == AF_INET) {
-        auto *addrIn = reinterpret_cast<struct sockaddr_in *>(&addr);
+        auto* addrIn = reinterpret_cast<struct sockaddr_in*>(&addr);
         inet_ntop(AF_INET, &addrIn->sin_addr, ipStr, sizeof(ipStr));
         localAddress.SetFamilyBySaFamily(AF_INET);
         localAddress.SetRawAddress(ipStr);
         localAddress.SetPort(ntohs(addrIn->sin_port));
         context->localAddress_ = localAddress;
     } else if (addr.ss_family == AF_INET6) {
-        auto *addrIn6 = reinterpret_cast<struct sockaddr_in6 *>(&addr);
+        auto* addrIn6 = reinterpret_cast<struct sockaddr_in6*>(&addr);
         inet_ntop(AF_INET6, &addrIn6->sin6_addr, ipStr, sizeof(ipStr));
         localAddress.SetFamilyBySaFamily(AF_INET6);
         localAddress.SetRawAddress(ipStr);
@@ -1672,9 +1676,9 @@ bool ExecTcpConnectionGetLocalAddress(TcpConnectionGetLocalAddressContext *conte
     return true;
 }
 
-static bool IsRemoteConnect(TcpServerSendContext *context, int32_t clientFd)
+static bool IsRemoteConnect(TcpServerSendContext* context, int32_t clientFd)
 {
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     socklen_t len = sizeof(sockaddr);
     if (getsockname(clientFd, &sockAddr, &len) < 0) {
         NETSTACK_LOGE("get sock name failed, address invalid");
@@ -1683,16 +1687,16 @@ static bool IsRemoteConnect(TcpServerSendContext *context, int32_t clientFd)
     }
     bool connected = false;
     if (sockAddr.sa_family == AF_INET) {
-        sockaddr_in addr4 = {0};
+        sockaddr_in addr4 = { 0 };
         socklen_t len4 = sizeof(addr4);
-        int ret = getpeername(clientFd, reinterpret_cast<sockaddr *>(&addr4), &len4);
+        int ret = getpeername(clientFd, reinterpret_cast<sockaddr*>(&addr4), &len4);
         if (ret >= 0 && addr4.sin_port != 0) {
             connected = true;
         }
     } else if (sockAddr.sa_family == AF_INET6) {
-        sockaddr_in6 addr6 = {0};
+        sockaddr_in6 addr6 = { 0 };
         socklen_t len6 = sizeof(addr6);
-        int ret = getpeername(clientFd, reinterpret_cast<sockaddr *>(&addr6), &len6);
+        int ret = getpeername(clientFd, reinterpret_cast<sockaddr*>(&addr6), &len6);
         if (ret >= 0 && addr6.sin6_port != 0) {
             connected = true;
         }
@@ -1704,7 +1708,7 @@ static bool IsRemoteConnect(TcpServerSendContext *context, int32_t clientFd)
     return true;
 }
 
-bool ExecTcpConnectionSend(TcpServerSendContext *context)
+bool ExecTcpConnectionSend(TcpServerSendContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1747,7 +1751,7 @@ bool ExecTcpConnectionSend(TcpServerSendContext *context)
     return true;
 }
 
-bool ExecTcpConnectionClose(TcpServerCloseContext *context)
+bool ExecTcpConnectionClose(TcpServerCloseContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -1774,11 +1778,11 @@ bool ExecTcpConnectionClose(TcpServerCloseContext *context)
     return true;
 }
 
-static bool ServerBind(TcpServerListenContext *context)
+static bool ServerBind(TcpServerListenContext* context)
 {
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t len;
     GetAddr(&context->address_, &addr4, &addr6, &addr, &len);
     if (addr == nullptr) {
@@ -1822,8 +1826,8 @@ static void RemoveClientConnection(int32_t clientId)
     std::lock_guard<std::mutex> lock(g_mutex);
     for (auto it = g_clientFDs.begin(); it != g_clientFDs.end(); ++it) {
         if (it->first == clientId) {
-            NETSTACK_LOGI("remove clientfd and eventmanager clientid: %{public}d clientFd:%{public}d", it->second,
-                          it->first);
+            NETSTACK_LOGI(
+                "remove clientfd and eventmanager clientid: %{public}d clientFd:%{public}d", it->second, it->first);
             if (!IsClientFdClosed(it->second)) {
                 NETSTACK_LOGI("connectFD not close should close");
                 shutdown(it->second, SHUT_RDWR);
@@ -1836,9 +1840,9 @@ static void RemoveClientConnection(int32_t clientId)
     }
 }
 
-static EventManager *WaitForManagerReady(int32_t clientId, int &connectFd)
+static EventManager* WaitForManagerReady(int32_t clientId, int& connectFd)
 {
-    EventManager *manager = nullptr;
+    EventManager* manager = nullptr;
     std::unique_lock<std::mutex> lock(g_mutex);
     g_cv.wait(lock, [&manager, &clientId]() {
         auto iter = g_clientEventManagers.find(clientId);
@@ -1857,23 +1861,23 @@ static EventManager *WaitForManagerReady(int32_t clientId, int &connectFd)
     return manager;
 }
 
-static inline void RecvInErrorCondition(int reason, int clientId, int connectFD, const TcpMessageCallback &callback)
+static inline void RecvInErrorCondition(int reason, int clientId, int connectFD, const TcpMessageCallback& callback)
 {
     RemoveClientConnection(clientId);
     SingletonSocketConfig::GetInstance().RemoveAcceptSocket(connectFD);
     callback.OnError(reason);
 }
 
-static inline void CloseClientHandler(int clientId, int connectFD,
-                                      EventManager *manager, const TcpMessageCallback &callback)
+static inline void CloseClientHandler(
+    int clientId, int connectFD, EventManager* manager, const TcpMessageCallback& callback)
 {
     callback.OnCloseMessage(manager);
     RemoveClientConnection(clientId);
     SingletonSocketConfig::GetInstance().RemoveAcceptSocket(connectFD);
 }
 
-static void ClientPollRecv(int clientId, int connectFD, uint32_t recvBufferSize, EventManager *manager,
-                           const TcpMessageCallback &callback)
+static void ClientPollRecv(
+    int clientId, int connectFD, uint32_t recvBufferSize, EventManager* manager, const TcpMessageCallback& callback)
 {
     auto buffer = std::make_unique<char[]>(recvBufferSize);
     if (buffer == nullptr) {
@@ -1886,7 +1890,7 @@ static void ClientPollRecv(int clientId, int connectFD, uint32_t recvBufferSize,
             RecvInErrorCondition(UNKNOW_ERROR, clientId, connectFD, callback);
             break;
         }
-        pollfd fds[1] = {{connectFD, POLLIN, 0}};
+        pollfd fds[1] = { { connectFD, POLLIN, 0 } };
         int ret = poll(fds, 1, DEFAULT_POLL_TIMEOUT);
         if (ret < 0) {
             NETSTACK_LOGE("Client poll to recv failed, socket is %{public}d, errno is %{public}d", connectFD, errno);
@@ -1907,13 +1911,13 @@ static void ClientPollRecv(int clientId, int connectFD, uint32_t recvBufferSize,
 
         if (recvSize <= 0) {
             NETSTACK_LOGI("ClientRecv: fd:%{public}d, size:%{public}d, errno:%{public}d, is non blocking:%{public}s",
-                          connectFD, recvSize, errno, static_cast<uint32_t>(flags) & O_NONBLOCK ? "true" : "false");
+                connectFD, recvSize, errno, static_cast<uint32_t>(flags) & O_NONBLOCK ? "true" : "false");
             if ((recvSize == 0) || (recvSize < 0 && errno != EAGAIN && errno != EINTR)) {
                 CloseClientHandler(clientId, connectFD, manager, callback);
                 break;
             }
         } else {
-            void *data = malloc(recvSize);
+            void* data = malloc(recvSize);
             if (data == nullptr) {
                 RecvInErrorCondition(NO_MEMORY, clientId, connectFD, callback);
                 break;
@@ -1927,10 +1931,10 @@ static void ClientPollRecv(int clientId, int connectFD, uint32_t recvBufferSize,
     }
 }
 
-static void ClientHandler(int32_t sock, int32_t clientId, const TcpMessageCallback &callback)
+static void ClientHandler(int32_t sock, int32_t clientId, const TcpMessageCallback& callback)
 {
     int32_t connectFD = 0;
-    EventManager *manager = WaitForManagerReady(clientId, connectFD);
+    EventManager* manager = WaitForManagerReady(clientId, connectFD);
 
     uint32_t recvBufferSize = DEFAULT_BUFFER_SIZE;
     TCPExtraOptions option;
@@ -1942,12 +1946,12 @@ static void ClientHandler(int32_t sock, int32_t clientId, const TcpMessageCallba
     ClientPollRecv(clientId, connectFD, recvBufferSize, manager, callback);
 }
 
-static void AcceptRecvData(int sock, sockaddr *addr, socklen_t addrLen, const TcpMessageCallback &callback)
+static void AcceptRecvData(int sock, sockaddr* addr, socklen_t addrLen, const TcpMessageCallback& callback)
 {
     while (true) {
         sockaddr_in clientAddress;
         socklen_t clientAddrLength = sizeof(clientAddress);
-        int32_t connectFD = accept(sock, reinterpret_cast<sockaddr *>(&clientAddress), &clientAddrLength);
+        int32_t connectFD = accept(sock, reinterpret_cast<sockaddr*>(&clientAddress), &clientAddrLength);
         if (connectFD < 0) {
             continue;
         }
@@ -1979,7 +1983,7 @@ static void AcceptRecvData(int sock, sockaddr *addr, socklen_t addrLen, const Tc
     }
 }
 
-bool ExecTcpServerListen(TcpServerListenContext *context)
+bool ExecTcpServerListen(TcpServerListenContext* context)
 {
     int ret = 0;
     if (!ServerBind(context)) {
@@ -1993,8 +1997,8 @@ bool ExecTcpServerListen(TcpServerListenContext *context)
     }
     SingletonSocketConfig::GetInstance().AddNewListenSocket(context->GetSocketFd());
     NETSTACK_LOGI("listen success");
-    std::thread serviceThread(AcceptRecvData, context->GetSocketFd(), nullptr, 0,
-                              TcpMessageCallback(context->GetManager()));
+    std::thread serviceThread(
+        AcceptRecvData, context->GetSocketFd(), nullptr, 0, TcpMessageCallback(context->GetManager()));
 #if defined(MAC_PLATFORM) || defined(IOS_PLATFORM)
     pthread_setname_np(TCP_SERVER_ACCEPT_RECV_DATA);
 #else
@@ -2004,7 +2008,7 @@ bool ExecTcpServerListen(TcpServerListenContext *context)
     return true;
 }
 
-bool ExecTcpServerSetExtraOptions(TcpServerSetExtraOptionsContext *context)
+bool ExecTcpServerSetExtraOptions(TcpServerSetExtraOptionsContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -2015,9 +2019,8 @@ bool ExecTcpServerSetExtraOptions(TcpServerSetExtraOptionsContext *context)
         return false;
     }
     auto clients = SingletonSocketConfig::GetInstance().GetClients(context->GetSocketFd());
-    if (std::any_of(clients.begin(), clients.end(), [&context](int32_t fd) {
-            return !SocketSetTcpExtraOptions(fd, context->options_);
-        })) {
+    if (std::any_of(clients.begin(), clients.end(),
+            [&context](int32_t fd) { return !SocketSetTcpExtraOptions(fd, context->options_); })) {
         context->SetError(errno, strerror(errno));
         return false;
     }
@@ -2026,7 +2029,7 @@ bool ExecTcpServerSetExtraOptions(TcpServerSetExtraOptionsContext *context)
     return true;
 }
 
-static void SetIsConnected(TcpServerGetStateContext *context)
+static void SetIsConnected(TcpServerGetStateContext* context)
 {
     std::lock_guard<std::mutex> lock(g_mutex);
     if (g_clientFDs.empty()) {
@@ -2036,8 +2039,8 @@ static void SetIsConnected(TcpServerGetStateContext *context)
     }
 }
 
-static void SetIsBound(sa_family_t family, TcpServerGetStateContext *context, const sockaddr_in *addr4,
-                       const sockaddr_in6 *addr6)
+static void SetIsBound(
+    sa_family_t family, TcpServerGetStateContext* context, const sockaddr_in* addr4, const sockaddr_in6* addr6)
 {
     if (family == AF_INET) {
         context->state_.SetIsBound(ntohs(addr4->sin_port) != 0);
@@ -2046,7 +2049,7 @@ static void SetIsBound(sa_family_t family, TcpServerGetStateContext *context, co
     }
 }
 
-static bool GetTcpServerState(TcpServerGetStateContext *context)
+static bool GetTcpServerState(TcpServerGetStateContext* context)
 {
     int opt;
     socklen_t optLen = sizeof(int);
@@ -2055,22 +2058,22 @@ static bool GetTcpServerState(TcpServerGetStateContext *context)
         return true;
     }
 
-    sockaddr sockAddr = {0};
+    sockaddr sockAddr = { 0 };
     socklen_t len = sizeof(sockaddr);
     if (getsockname(context->GetSocketFd(), &sockAddr, &len) < 0) {
         context->SetError(errno, strerror(errno));
         return false;
     }
 
-    sockaddr_in addr4 = {0};
-    sockaddr_in6 addr6 = {0};
-    sockaddr *addr = nullptr;
+    sockaddr_in addr4 = { 0 };
+    sockaddr_in6 addr6 = { 0 };
+    sockaddr* addr = nullptr;
     socklen_t addrLen;
     if (sockAddr.sa_family == AF_INET) {
-        addr = reinterpret_cast<sockaddr *>(&addr4);
+        addr = reinterpret_cast<sockaddr*>(&addr4);
         addrLen = sizeof(addr4);
     } else if (sockAddr.sa_family == AF_INET6) {
-        addr = reinterpret_cast<sockaddr *>(&addr6);
+        addr = reinterpret_cast<sockaddr*>(&addr6);
         addrLen = sizeof(addr6);
     }
 
@@ -2099,7 +2102,7 @@ static bool GetTcpServerState(TcpServerGetStateContext *context)
     return true;
 }
 
-bool ExecTcpServerGetState(TcpServerGetStateContext *context)
+bool ExecTcpServerGetState(TcpServerGetStateContext* context)
 {
     if (!CommonUtils::HasInternetPermission()) {
         context->SetPermissionDenied(true);
@@ -2117,70 +2120,70 @@ bool ExecTcpServerGetState(TcpServerGetStateContext *context)
     return GetTcpServerState(context);
 }
 
-napi_value BindCallback(BindContext *context)
+napi_value BindCallback(BindContext* context)
 {
-    context->Emit(EVENT_LISTENING, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()),
-                                                  NapiUtils::GetUndefined(context->GetEnv())));
+    context->Emit(EVENT_LISTENING,
+        std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), NapiUtils::GetUndefined(context->GetEnv())));
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value UdpSendCallback(UdpSendContext *context)
-{
-    return NapiUtils::GetUndefined(context->GetEnv());
-}
-
-napi_value UdpAddMembershipCallback(MulticastMembershipContext *context)
+napi_value UdpSendCallback(UdpSendContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value UdpDropMembershipCallback(MulticastMembershipContext *context)
-{
-    context->Emit(EVENT_CLOSE, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()),
-                                              NapiUtils::GetUndefined(context->GetEnv())));
-    return NapiUtils::GetUndefined(context->GetEnv());
-}
-
-napi_value UdpSetMulticastTTLCallback(MulticastSetTTLContext *context)
+napi_value UdpAddMembershipCallback(MulticastMembershipContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value UdpGetMulticastTTLCallback(MulticastGetTTLContext *context)
+napi_value UdpDropMembershipCallback(MulticastMembershipContext* context)
+{
+    context->Emit(EVENT_CLOSE,
+        std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), NapiUtils::GetUndefined(context->GetEnv())));
+    return NapiUtils::GetUndefined(context->GetEnv());
+}
+
+napi_value UdpSetMulticastTTLCallback(MulticastSetTTLContext* context)
+{
+    return NapiUtils::GetUndefined(context->GetEnv());
+}
+
+napi_value UdpGetMulticastTTLCallback(MulticastGetTTLContext* context)
 {
     return NapiUtils::CreateInt32(context->GetEnv(), context->GetMulticastTTL());
 }
 
-napi_value UdpSetLoopbackModeCallback(MulticastSetLoopbackContext *context)
+napi_value UdpSetLoopbackModeCallback(MulticastSetLoopbackContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value UdpGetLoopbackModeCallback(MulticastGetLoopbackContext *context)
+napi_value UdpGetLoopbackModeCallback(MulticastGetLoopbackContext* context)
 {
     return NapiUtils::GetBoolean(context->GetEnv(), context->GetLoopbackMode());
 }
 
-napi_value ConnectCallback(ConnectContext *context)
+napi_value ConnectCallback(ConnectContext* context)
 {
-    context->Emit(EVENT_CONNECT, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()),
-                                                NapiUtils::GetUndefined(context->GetEnv())));
+    context->Emit(EVENT_CONNECT,
+        std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), NapiUtils::GetUndefined(context->GetEnv())));
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TcpSendCallback(TcpSendContext *context)
+napi_value TcpSendCallback(TcpSendContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value CloseCallback(CloseContext *context)
+napi_value CloseCallback(CloseContext* context)
 {
-    context->Emit(EVENT_CLOSE, std::make_pair(NapiUtils::GetUndefined(context->GetEnv()),
-                                              NapiUtils::GetUndefined(context->GetEnv())));
+    context->Emit(EVENT_CLOSE,
+        std::make_pair(NapiUtils::GetUndefined(context->GetEnv()), NapiUtils::GetUndefined(context->GetEnv())));
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value GetStateCallback(GetStateContext *context)
+napi_value GetStateCallback(GetStateContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -2194,7 +2197,7 @@ napi_value GetStateCallback(GetStateContext *context)
     return obj;
 }
 
-napi_value GetRemoteAddressCallback(GetRemoteAddressContext *context)
+napi_value GetRemoteAddressCallback(GetRemoteAddressContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -2208,17 +2211,17 @@ napi_value GetRemoteAddressCallback(GetRemoteAddressContext *context)
     return obj;
 }
 
-napi_value TcpSetExtraOptionsCallback(TcpSetExtraOptionsContext *context)
+napi_value TcpSetExtraOptionsCallback(TcpSetExtraOptionsContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value UdpSetExtraOptionsCallback(UdpSetExtraOptionsContext *context)
+napi_value UdpSetExtraOptionsCallback(UdpSetExtraOptionsContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TcpGetSocketFdCallback(GetSocketFdContext *context)
+napi_value TcpGetSocketFdCallback(GetSocketFdContext* context)
 {
     int sockFd = context->GetSocketFd();
     if (sockFd == -1) {
@@ -2227,7 +2230,7 @@ napi_value TcpGetSocketFdCallback(GetSocketFdContext *context)
     return NapiUtils::CreateUint32(context->GetEnv(), sockFd);
 }
 
-napi_value UdpGetSocketFdCallback(GetSocketFdContext *context)
+napi_value UdpGetSocketFdCallback(GetSocketFdContext* context)
 {
     int sockFd = context->GetSocketFd();
     if (sockFd == -1) {
@@ -2236,19 +2239,19 @@ napi_value UdpGetSocketFdCallback(GetSocketFdContext *context)
     return NapiUtils::CreateUint32(context->GetEnv(), sockFd);
 }
 
-napi_value TcpConnectionSendCallback(TcpServerSendContext *context)
+napi_value TcpConnectionSendCallback(TcpServerSendContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TcpConnectionCloseCallback(TcpServerCloseContext *context)
+napi_value TcpConnectionCloseCallback(TcpServerCloseContext* context)
 {
     NETSTACK_LOGI("Close tcp socket, clientId:%{public}d", context->clientId_);
     RemoveClientConnection(context->clientId_);
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TcpConnectionGetRemoteAddressCallback(TcpServerGetRemoteAddressContext *context)
+napi_value TcpConnectionGetRemoteAddressCallback(TcpServerGetRemoteAddressContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -2262,17 +2265,17 @@ napi_value TcpConnectionGetRemoteAddressCallback(TcpServerGetRemoteAddressContex
     return obj;
 }
 
-napi_value ListenCallback(TcpServerListenContext *context)
+napi_value ListenCallback(TcpServerListenContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TcpServerSetExtraOptionsCallback(TcpServerSetExtraOptionsContext *context)
+napi_value TcpServerSetExtraOptionsCallback(TcpServerSetExtraOptionsContext* context)
 {
     return NapiUtils::GetUndefined(context->GetEnv());
 }
 
-napi_value TcpServerGetStateCallback(TcpServerGetStateContext *context)
+napi_value TcpServerGetStateCallback(TcpServerGetStateContext* context)
 {
     napi_value obj = NapiUtils::CreateObject(context->GetEnv());
     if (NapiUtils::GetValueType(context->GetEnv(), obj) != napi_object) {
@@ -2287,27 +2290,27 @@ napi_value TcpServerGetStateCallback(TcpServerGetStateContext *context)
 }
 } // namespace OHOS::NetStack::Socket::SocketExec
 
-std::string ConvertAddressToIp(const std::string &address, sa_family_t family)
+std::string ConvertAddressToIp(const std::string& address, sa_family_t family)
 {
     if (address.empty()) {
         return {};
     }
-    addrinfo hints{};
+    addrinfo hints {};
     hints.ai_family = family;
-    char ipStr[INET6_ADDRSTRLEN] = {0};
-    addrinfo *res = nullptr;
+    char ipStr[INET6_ADDRSTRLEN] = { 0 };
+    addrinfo* res = nullptr;
     auto status = getaddrinfo(address.c_str(), nullptr, &hints, &res);
     if (status != 0 || res == nullptr) {
         return {};
     }
     std::string ip;
     if (res->ai_family == AF_INET) {
-        auto *ipv4 = reinterpret_cast<struct sockaddr_in *>(res->ai_addr);
+        auto* ipv4 = reinterpret_cast<struct sockaddr_in*>(res->ai_addr);
         auto addr = &(ipv4->sin_addr);
         inet_ntop(res->ai_family, addr, ipStr, sizeof(ipStr));
         ip = ipStr;
     } else {
-        auto *ipv6 = reinterpret_cast<struct sockaddr_in6 *>(res->ai_addr);
+        auto* ipv6 = reinterpret_cast<struct sockaddr_in6*>(res->ai_addr);
         auto addr = &(ipv6->sin6_addr);
         inet_ntop(res->ai_family, addr, ipStr, sizeof(ipStr));
         ip = ipStr;
@@ -2316,15 +2319,15 @@ std::string ConvertAddressToIp(const std::string &address, sa_family_t family)
     return ip;
 }
 
-bool IpMatchFamily(const std::string &address, sa_family_t family)
+bool IpMatchFamily(const std::string& address, sa_family_t family)
 {
     if (family == AF_INET6) {
-        in_addr ipv4{};
+        in_addr ipv4 {};
         if (inet_pton(AF_INET, address.c_str(), &(ipv4.s_addr)) > 0) {
             return false;
         }
     } else if (family == AF_INET) {
-        in6_addr ipv6{};
+        in6_addr ipv6 {};
         if (inet_pton(AF_INET6, address.c_str(), &ipv6) > 0) {
             return false;
         }

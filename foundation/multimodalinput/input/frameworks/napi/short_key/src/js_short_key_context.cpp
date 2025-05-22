@@ -23,8 +23,8 @@ namespace MMI {
 namespace {
 constexpr int32_t MAX_DELAY = 4000;
 constexpr int32_t MIN_DELAY = 0;
-constexpr const char *SHORT_KEY_CLASS = "multimodalinput_short_key_class";
-constexpr const char *SHORT_KEY_INSTANCE = "multimodalinput_short_key";
+constexpr const char* SHORT_KEY_CLASS = "multimodalinput_short_key_class";
+constexpr const char* SHORT_KEY_INSTANCE = "multimodalinput_short_key";
 } // namespace
 
 JsShortKeyContext::JsShortKeyContext() : mgr_(std::make_shared<JsShortKeyManager>()) {}
@@ -39,7 +39,7 @@ napi_value JsShortKeyContext::CreateInstance(napi_env env)
     napi_value jsClass = nullptr;
     napi_property_descriptor desc[] = {};
     napi_status status = napi_define_class(env, className, sizeof(className), JsShortKeyContext::CreateJsObject,
-                                           nullptr, sizeof(desc) / sizeof(desc[0]), nullptr, &jsClass);
+        nullptr, sizeof(desc) / sizeof(desc[0]), nullptr, &jsClass);
     CHKRP(status, DEFINE_CLASS);
 
     status = napi_set_named_property(env, global, SHORT_KEY_CLASS, jsClass);
@@ -49,7 +49,7 @@ napi_value JsShortKeyContext::CreateInstance(napi_env env)
     CHKRP(napi_new_instance(env, jsClass, 0, nullptr, &jsInstance), NEW_INSTANCE);
     CHKRP(napi_set_named_property(env, global, SHORT_KEY_INSTANCE, jsInstance), SET_NAMED_PROPERTY);
 
-    JsShortKeyContext *jsContext = nullptr;
+    JsShortKeyContext* jsContext = nullptr;
     CHKRP(napi_unwrap(env, jsInstance, (void**)&jsContext), UNWRAP);
     CHKPP(jsContext);
     CHKRP(napi_create_reference(env, jsInstance, 1, &(jsContext->contextRef_)), CREATE_REFERENCE);
@@ -66,16 +66,19 @@ napi_value JsShortKeyContext::CreateJsObject(napi_env env, napi_callback_info in
 {
     CALL_DEBUG_ENTER;
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, &data), GET_CB_INFO);
 
-    JsShortKeyContext *jsContext = new (std::nothrow) JsShortKeyContext();
+    JsShortKeyContext* jsContext = new (std::nothrow) JsShortKeyContext();
     CHKPP(jsContext);
-    napi_status status = napi_wrap(env, thisVar, jsContext, [](napi_env env, void* data, void* hin) {
-        MMI_HILOGI("Jsvm ends");
-        JsShortKeyContext *context = static_cast<JsShortKeyContext*>(data);
-        delete context;
-    }, nullptr, nullptr);
+    napi_status status = napi_wrap(
+        env, thisVar, jsContext,
+        [](napi_env env, void* data, void* hin) {
+            MMI_HILOGI("Jsvm ends");
+            JsShortKeyContext* context = static_cast<JsShortKeyContext*>(data);
+            delete context;
+        },
+        nullptr, nullptr);
     if (status != napi_ok) {
         delete jsContext;
         THROWERR(env, "Failed to wrap native instance");
@@ -104,7 +107,7 @@ JsShortKeyContext* JsShortKeyContext::GetInstance(napi_env env)
         return nullptr;
     }
 
-    JsShortKeyContext *instance = nullptr;
+    JsShortKeyContext* instance = nullptr;
     CHKRP(napi_unwrap(env, object, (void**)&instance), UNWRAP);
     if (instance == nullptr) {
         THROWERR(env, "instance is nullptr");
@@ -157,7 +160,7 @@ napi_value JsShortKeyContext::SetKeyDownDuration(napi_env env, napi_callback_inf
         THROWERR_API9(env, COMMON_PARAMETER_ERROR, "delay", "number");
         return nullptr;
     }
-    JsShortKeyContext *jsShortKey = JsShortKeyContext::GetInstance(env);
+    JsShortKeyContext* jsShortKey = JsShortKeyContext::GetInstance(env);
     CHKPP(jsShortKey);
     auto jsShortKeyMgr = jsShortKey->GetJsShortKeyMgr();
     if (argc == paramsNum) {

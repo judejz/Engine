@@ -433,9 +433,10 @@ void SlidingPanelPattern::InitPanEvent(const RefPtr<GestureEventHub>& gestureHub
     panDirection.type = PanDirection::VERTICAL;
     auto layoutProperty = GetLayoutProperty<SlidingPanelLayoutProperty>();
     auto type = layoutProperty->GetPanelType().value_or(PanelType::FOLDABLE_BAR);
-    panEvent_ = type == PanelType::CUSTOM ? MakeRefPtr<PanEvent>(nullptr, nullptr, nullptr,
-     std::move(actionCancelTask)) : MakeRefPtr<PanEvent>(std::move(actionStartTask),
-     std::move(actionUpdateTask), std::move(actionEndTask), std::move(actionCancelTask));
+    panEvent_ = type == PanelType::CUSTOM
+                    ? MakeRefPtr<PanEvent>(nullptr, nullptr, nullptr, std::move(actionCancelTask))
+                    : MakeRefPtr<PanEvent>(std::move(actionStartTask), std::move(actionUpdateTask),
+                          std::move(actionEndTask), std::move(actionCancelTask));
     gestureHub->AddPanEvent(panEvent_, panDirection, 1, DEFAULT_PAN_DISTANCE);
 }
 
@@ -647,7 +648,7 @@ void SlidingPanelPattern::AnimateTo(float targetLocation, PanelMode mode)
         CHECK_NULL_VOID(host);
         AceAsyncTraceEnd(
             0, (TRAILING_ANIMATION + std::to_string(host->GetAccessibilityId()) + std::string(" ") + host->GetTag())
-                .c_str());
+                   .c_str());
         panel->OnAnimationStop();
         panel->preAnimateFlag_ = false;
     });
@@ -664,37 +665,37 @@ void SlidingPanelPattern::AppendBlankHeightAnimation(float targetLocation, Panel
 {
     auto springProperty = AceType::MakeRefPtr<SpringProperty>(1.0f, 100.0f, 20.0f);
     auto heightAnimation = AceType::MakeRefPtr<SpringAnimation>(springProperty);
-    heightAnimation->AddListener(
-        [weak = AceType::WeakClaim(this), start = currentOffset_, end = targetLocation, mode](float value) {
-            auto panel = weak.Upgrade();
-            if (!panel) {
-                return;
+    heightAnimation->AddListener([weak = AceType::WeakClaim(this), start = currentOffset_, end = targetLocation, mode](
+                                     float value) {
+        auto panel = weak.Upgrade();
+        if (!panel) {
+            return;
+        }
+        if (value > 1.0) {
+            auto layoutProperty = panel->GetLayoutProperty<SlidingPanelLayoutProperty>();
+            CHECK_NULL_VOID(layoutProperty);
+            if (layoutProperty->GetHasDragBarValue(true)) {
+                auto dragBar = panel->GetDragBarNode();
+                CHECK_NULL_VOID(dragBar);
+                auto dragBarPattern = dragBar->GetPattern<DragBarPattern>();
+                CHECK_NULL_VOID(dragBarPattern);
+                dragBarPattern->ShowInPanelMode(mode);
             }
-            if (value > 1.0) {
-                auto layoutProperty = panel->GetLayoutProperty<SlidingPanelLayoutProperty>();
-                CHECK_NULL_VOID(layoutProperty);
-                if (layoutProperty->GetHasDragBarValue(true)) {
-                    auto dragBar = panel->GetDragBarNode();
-                    CHECK_NULL_VOID(dragBar);
-                    auto dragBarPattern = dragBar->GetPattern<DragBarPattern>();
-                    CHECK_NULL_VOID(dragBarPattern);
-                    dragBarPattern->ShowInPanelMode(mode);
-                }
-            }
-            auto currentOffset = (end - start) * value + start;
-            auto lastOffset = panel->GetLastOffset();
-            auto host = panel->GetHost();
-            CHECK_NULL_VOID(host);
-            if (NearEqual(currentOffset, lastOffset, 1.0)) {
-                AceAsyncTraceBegin(0, (TRAILING_ANIMATION + std::to_string(host->GetAccessibilityId()) +
-                                          std::string(" ") + host->GetTag())
-                                          .c_str());
-            }
-            panel->SetLastOffset(currentOffset);
-            panel->UpdateCurrentOffsetOnAnimate(currentOffset);
-            panel->FireHeightChangeEvent();
-            panel->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        });
+        }
+        auto currentOffset = (end - start) * value + start;
+        auto lastOffset = panel->GetLastOffset();
+        auto host = panel->GetHost();
+        CHECK_NULL_VOID(host);
+        if (NearEqual(currentOffset, lastOffset, 1.0)) {
+            AceAsyncTraceBegin(
+                0, (TRAILING_ANIMATION + std::to_string(host->GetAccessibilityId()) + std::string(" ") + host->GetTag())
+                       .c_str());
+        }
+        panel->SetLastOffset(currentOffset);
+        panel->UpdateCurrentOffsetOnAnimate(currentOffset);
+        panel->FireHeightChangeEvent();
+        panel->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    });
     animator_->AddInterpolator(heightAnimation);
 }
 
@@ -880,7 +881,7 @@ void SlidingPanelPattern::MarkDirtyNode(PropertyChangeFlag extraFlag)
 void SlidingPanelPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     Pattern::ToJsonValue(json, filter);
-     /* no fixed attr below, just return */
+    /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
         return;
     }
@@ -890,22 +891,18 @@ void SlidingPanelPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const In
     json->PutExtAttr("type",
         PANEL_TYPE[static_cast<int32_t>(layoutProperty->GetPanelType().value_or(PanelType::FOLDABLE_BAR))], filter);
     static const char* PANEL_MODE[] = { "PanelMode.Mini", "PanelMode.Half", "PanelMode.Full" };
-    json->PutExtAttr("mode",
-        PANEL_MODE[static_cast<int32_t>(layoutProperty->GetPanelMode().value_or(PanelMode::HALF))], filter);
+    json->PutExtAttr(
+        "mode", PANEL_MODE[static_cast<int32_t>(layoutProperty->GetPanelMode().value_or(PanelMode::HALF))], filter);
     json->PutExtAttr("dragBar", layoutProperty->GetHasDragBar().value_or(true) ? "true" : "false", filter);
     json->PutExtAttr("show", layoutProperty->GetIsShow().value_or(true) ? "true" : "false", filter);
-    json->PutExtAttr("miniHeight",
-        layoutProperty->GetMiniHeight().value_or(miniHeight_).ToString().c_str(), filter);
-    json->PutExtAttr("halfHeight",
-        layoutProperty->GetHalfHeight().value_or(halfHeight_).ToString().c_str(), filter);
-    json->PutExtAttr("fullHeight",
-        layoutProperty->GetFullHeight().value_or(fullHeight_).ToString().c_str(), filter);
-    json->PutExtAttr("customHeight",
-        layoutProperty->GetFullHeight().value_or(customHeight_).ToString().c_str(), filter);
+    json->PutExtAttr("miniHeight", layoutProperty->GetMiniHeight().value_or(miniHeight_).ToString().c_str(), filter);
+    json->PutExtAttr("halfHeight", layoutProperty->GetHalfHeight().value_or(halfHeight_).ToString().c_str(), filter);
+    json->PutExtAttr("fullHeight", layoutProperty->GetFullHeight().value_or(fullHeight_).ToString().c_str(), filter);
+    json->PutExtAttr(
+        "customHeight", layoutProperty->GetFullHeight().value_or(customHeight_).ToString().c_str(), filter);
     json->PutExtAttr("backgroundMask",
         layoutProperty->GetBackgroundColor().value_or(Color::TRANSPARENT).ColorToString().c_str(), filter);
-    json->PutExtAttr("showCloseIcon",
-        layoutProperty->GetShowCloseIcon().value_or(false) ? "true" : "false", filter);
+    json->PutExtAttr("showCloseIcon", layoutProperty->GetShowCloseIcon().value_or(false) ? "true" : "false", filter);
 }
 
 RefPtr<UINode> SlidingPanelPattern::GetChildNodeByTag(const std::string& tagName) const

@@ -22,8 +22,8 @@ namespace txt {
 std::string FontAssetProvider::CanonicalFamilyName(std::string familyName)
 {
     std::string result(familyName.length(), 0);
-    std::transform(familyName.begin(), familyName.end(), result.begin(),
-        [](char c) { return (c & 0x80) ? c : ::tolower(c); });
+    std::transform(
+        familyName.begin(), familyName.end(), result.begin(), [](char c) { return (c & 0x80) ? c : ::tolower(c); });
     return result;
 }
 } // namespace txt

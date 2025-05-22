@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #define LOG_TAG "UniformTypeDescriptorNapi"
 #include "uniform_type_descriptor_napi.h"
 #include "napi_data_utils.h"
@@ -47,8 +47,8 @@ napi_value UniformTypeDescriptorNapi::CreateUniformDataType(napi_env env)
     return uniformDataType;
 }
 
-napi_status UniformTypeDescriptorNapi::SetNamedProperty(napi_env env, napi_value &obj, const std::string &name,
-    const std::string &value)
+napi_status UniformTypeDescriptorNapi::SetNamedProperty(
+    napi_env env, napi_value& obj, const std::string& name, const std::string& value)
 {
     napi_value property = nullptr;
     napi_status status = NapiDataUtils::SetValue(env, value, property);
@@ -66,11 +66,11 @@ napi_value UniformTypeDescriptorNapi::GetTypeDescriptor(napi_env env, napi_callb
     auto input = [env, ctxt, &typeId](size_t argc, napi_value* argv) {
         LOG_DEBUG(UDMF_KITS_NAPI, "GetTypeDescriptor, argc = %{public}zu !", argc);
         // required 1 arguments : typeId
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], typeId);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS,
-            "Parameter error: parameter type type must be string");
+        ASSERT_BUSINESS_ERR(
+            ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS, "Parameter error: parameter type type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "GetTypeDescriptor Exit");
@@ -93,8 +93,8 @@ napi_value UniformTypeDescriptorNapi::GetUniformDataTypeByFilenameExtension(napi
     auto input = [env, ctxt, &filenameExtension, &belongsTo](size_t argc, napi_value* argv) {
         LOG_DEBUG(UDMF_KITS_NAPI, "get utd type by fileExtention, argc = %{public}zu !", argc);
         // required 1 arguments : typeId
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], filenameExtension);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS,
             "Parameter error: parameter filenameExtension type must be string");
@@ -131,8 +131,8 @@ napi_value UniformTypeDescriptorNapi::GetUniformDataTypeByMIMEType(napi_env env,
     auto input = [env, ctxt, &mimeType, &belongsTo](size_t argc, napi_value* argv) {
         LOG_DEBUG(UDMF_KITS_NAPI, "get utd type by MIMEType, argc = %{public}zu !", argc);
         // required 1 arguments : typeId
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], mimeType);
         ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, E_INVALID_PARAMETERS,
             "Parameter error: parameter mimeType type must be string");

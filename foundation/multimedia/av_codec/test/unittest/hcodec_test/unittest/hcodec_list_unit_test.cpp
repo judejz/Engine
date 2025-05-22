@@ -27,33 +27,27 @@ using namespace testing::ext;
 /*========================================================*/
 /*               HCodecListUnitTest                */
 /*========================================================*/
-void HCodecListUnitTest::SetUpTestCase(void)
-{
-}
+void HCodecListUnitTest::SetUpTestCase(void) {}
 
-void HCodecListUnitTest::TearDownTestCase(void)
-{
-}
+void HCodecListUnitTest::TearDownTestCase(void) {}
 
 void HCodecListUnitTest::SetUp(void)
 {
     TLOGI("----- %s -----", ::testing::UnitTest::GetInstance()->current_test_info()->name());
 }
 
-void HCodecListUnitTest::TearDown(void)
-{
-}
+void HCodecListUnitTest::TearDown(void) {}
 
 string HCodecListUnitTest::GetPrintInfo(const Range& obj)
 {
-    char info[64] = {0};
+    char info[64] = { 0 };
     (void)sprintf_s(info, sizeof(info), "[%d,%d]", obj.minVal, obj.maxVal);
     return string(info);
 }
 
 string HCodecListUnitTest::GetPrintInfo(const ImgSize& obj)
 {
-    char info[64] = {0};
+    char info[64] = { 0 };
     (void)sprintf_s(info, sizeof(info), "[w:%d,h:%d]", obj.width, obj.height);
     return string(info);
 }
@@ -62,7 +56,7 @@ string HCodecListUnitTest::GetPrintInfo(const vector<int32_t>& obj)
 {
     string info = "";
     for (const int32_t& one : obj) {
-        char tmp[16] = {0};
+        char tmp[16] = { 0 };
         (void)sprintf_s(tmp, sizeof(tmp), "%d,", one);
         info += string(tmp);
     }
@@ -73,7 +67,7 @@ string HCodecListUnitTest::GetPrintInfo(const map<int32_t, vector<int32_t>>& obj
 {
     string info = "";
     for (auto iter = obj.begin(); iter != obj.end(); ++iter) {
-        char tmp[16] = {0};
+        char tmp[16] = { 0 };
         (void)sprintf_s(tmp, sizeof(tmp), "%d", iter->first);
         info += "(K=" + string(tmp) + " V=" + GetPrintInfo(iter->second) + "),";
     }
@@ -109,24 +103,22 @@ HWTEST_F(HCodecListUnitTest, get_hcodec_capability_ok, TestSize.Level1)
     ASSERT_EQ(AVCS_ERR_OK, ret);
     ASSERT_NE(0, capData.size());
     for (const CapabilityData& one : capData) {
-        TLOGI("codecName=%s; codecType=%d; mimeType=%s; isVendor=%d; " \
-            "maxInstance=%d; bitrate=%s; channels=%s; complexity=%s; " \
-            "alignment=%s; width=%s; height=%s; frameRate=%s; " \
-            "encodeQuality=%s; blockPerFrame=%s; blockPerSecond=%s; blockSize=%s; " \
-            "sampleRate=%s; pixFormat=%s; bitDepth=%s; profiles=%s; " \
-            "bitrateMode=%s; profileLevelsMap=%s; measuredFrameRate=%s; " \
-            "supportSwapWidthHeight=%d",
+        TLOGI("codecName=%s; codecType=%d; mimeType=%s; isVendor=%d; "
+              "maxInstance=%d; bitrate=%s; channels=%s; complexity=%s; "
+              "alignment=%s; width=%s; height=%s; frameRate=%s; "
+              "encodeQuality=%s; blockPerFrame=%s; blockPerSecond=%s; blockSize=%s; "
+              "sampleRate=%s; pixFormat=%s; bitDepth=%s; profiles=%s; "
+              "bitrateMode=%s; profileLevelsMap=%s; measuredFrameRate=%s; "
+              "supportSwapWidthHeight=%d",
             one.codecName.c_str(), one.codecType, one.mimeType.c_str(), one.isVendor, one.maxInstance,
-            GetPrintInfo(one.bitrate).c_str(), GetPrintInfo(one.channels).c_str(),
-            GetPrintInfo(one.complexity).c_str(), GetPrintInfo(one.alignment).c_str(),
-            GetPrintInfo(one.width).c_str(), GetPrintInfo(one.height).c_str(),
+            GetPrintInfo(one.bitrate).c_str(), GetPrintInfo(one.channels).c_str(), GetPrintInfo(one.complexity).c_str(),
+            GetPrintInfo(one.alignment).c_str(), GetPrintInfo(one.width).c_str(), GetPrintInfo(one.height).c_str(),
             GetPrintInfo(one.frameRate).c_str(), GetPrintInfo(one.encodeQuality).c_str(),
             GetPrintInfo(one.blockPerFrame).c_str(), GetPrintInfo(one.blockPerSecond).c_str(),
             GetPrintInfo(one.blockSize).c_str(), GetPrintInfo(one.sampleRate).c_str(),
-            GetPrintInfo(one.pixFormat).c_str(), GetPrintInfo(one.bitDepth).c_str(),
-            GetPrintInfo(one.profiles).c_str(), GetPrintInfo(one.bitrateMode).c_str(),
-            GetPrintInfo(one.profileLevelsMap).c_str(), GetPrintInfo(one.measuredFrameRate).c_str(),
-            one.supportSwapWidthHeight);
+            GetPrintInfo(one.pixFormat).c_str(), GetPrintInfo(one.bitDepth).c_str(), GetPrintInfo(one.profiles).c_str(),
+            GetPrintInfo(one.bitrateMode).c_str(), GetPrintInfo(one.profileLevelsMap).c_str(),
+            GetPrintInfo(one.measuredFrameRate).c_str(), one.supportSwapWidthHeight);
     }
 }
 
@@ -152,4 +144,4 @@ HWTEST_F(HCodecListUnitTest, check_param, TestSize.Level1)
         }
     }
 }
-}
+} // namespace OHOS::MediaAVCodec

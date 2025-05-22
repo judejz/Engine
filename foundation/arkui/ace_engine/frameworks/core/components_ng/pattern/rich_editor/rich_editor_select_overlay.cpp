@@ -15,7 +15,6 @@
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_select_overlay.h"
 
-
 #include <algorithm>
 #include <optional>
 
@@ -30,7 +29,7 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr float BOX_EPSILON = 0.5f;
 constexpr float DOUBLE = 2.0f;
-}
+} // namespace
 
 bool RichEditorSelectOverlay::PreProcessOverlay(const OverlayRequest& request)
 {
@@ -207,8 +206,8 @@ void RichEditorSelectOverlay::OnHandleMoveDone(const RectF& handleRect, bool isF
     isHandleMoving_ = false;
     auto pattern = GetPattern<RichEditorPattern>();
     CHECK_NULL_VOID(pattern);
-    TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "handleRect=%{public}s, isFirstHandle=%{public}d",
-        handleRect.ToString().c_str(), isFirstHandle);
+    TAG_LOGD(AceLogTag::ACE_RICH_TEXT, "handleRect=%{public}s, isFirstHandle=%{public}d", handleRect.ToString().c_str(),
+        isFirstHandle);
     auto host = pattern->GetHost();
     CHECK_NULL_VOID(host);
     auto& textSelector = pattern->textSelector_;
@@ -235,7 +234,7 @@ void RichEditorSelectOverlay::OnHandleMoveDone(const RectF& handleRect, bool isF
         SwitchCaretState();
     }
     overlayManager->MarkInfoChange((isFirstHandle ? DIRTY_FIRST_HANDLE : DIRTY_SECOND_HANDLE) | DIRTY_SELECT_AREA |
-                            DIRTY_SELECT_TEXT | DIRTY_COPY_ALL_ITEM);
+                                   DIRTY_SELECT_TEXT | DIRTY_COPY_ALL_ITEM);
     ProcessOverlay({ .animation = true });
     host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
 }
@@ -307,8 +306,8 @@ void RichEditorSelectOverlay::OnUpdateSelectOverlayInfo(SelectOverlayInfo& selec
     selectInfo.callerFrameNode = pattern->GetHost();
     selectInfo.isNewAvoid = true;
     selectInfo.selectArea = GetSelectArea();
-    selectInfo.checkIsTouchInHostArea =
-    [weak = AceType::WeakClaim(AceType::RawPtr(pattern))](const PointF& touchPoint) -> bool {
+    selectInfo.checkIsTouchInHostArea = [weak = AceType::WeakClaim(AceType::RawPtr(pattern))](
+                                            const PointF& touchPoint) -> bool {
         auto pattern = weak.Upgrade();
         CHECK_NULL_RETURN(pattern, false);
         return pattern->IsTouchInFrameArea(touchPoint);
@@ -318,14 +317,12 @@ void RichEditorSelectOverlay::OnUpdateSelectOverlayInfo(SelectOverlayInfo& selec
     CheckMenuParamChange(selectInfo, pattern->GetEditorType(), responseType);
     pattern->CopySelectionMenuParams(selectInfo, responseType);
     if (hasTransform_) {
-        selectInfo.callerNodeInfo = {
-            .paintFrameRect = GetPaintRectWithTransform(),
-            .paintOffset = GetPaintRectOffsetWithTransform()
-        };
+        selectInfo.callerNodeInfo = { .paintFrameRect = GetPaintRectWithTransform(),
+            .paintOffset = GetPaintRectOffsetWithTransform() };
     }
 }
-void RichEditorSelectOverlay::CheckMenuParamChange(SelectOverlayInfo& selectInfo,
-    TextSpanType selectType, TextResponseType responseType)
+void RichEditorSelectOverlay::CheckMenuParamChange(
+    SelectOverlayInfo& selectInfo, TextSpanType selectType, TextResponseType responseType)
 {
     auto manager = SelectContentOverlayManager::GetOverlayManager();
     CHECK_NULL_VOID(manager);

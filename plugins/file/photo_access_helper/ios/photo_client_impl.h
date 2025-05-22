@@ -25,15 +25,14 @@ namespace OHOS {
 namespace Media {
 class PhotoClientImpl : public PhotoClient {
 public:
-    std::shared_ptr<ResultSet> QueryAlbum(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode) override;
-    std::shared_ptr<ResultSet> Query(DataShare::DataSharePredicates &predicates,
-        std::vector<std::string> &columns, int &errCode) override;
-    int Update(std::string &uri, const std::string &predicates,
-        const std::string &value) override;
-    void startPhotoPicker(std::string &type) override;
+    std::shared_ptr<ResultSet> QueryAlbum(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode) override;
+    std::shared_ptr<ResultSet> Query(
+        DataShare::DataSharePredicates& predicates, std::vector<std::string>& columns, int& errCode) override;
+    int Update(std::string& uri, const std::string& predicates, const std::string& value) override;
+    void startPhotoPicker(std::string& type) override;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // PLUGINS_PHOTO_ACCESS_HELPER_PHOTO_CLIENT_IMPL_IOS_H

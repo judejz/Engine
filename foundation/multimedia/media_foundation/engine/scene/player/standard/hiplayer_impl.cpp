@@ -44,9 +44,7 @@ constexpr double SPEED_1_75_X = 1.75;
 constexpr double SPEED_2_00_X = 2.00;
 
 HiPlayerImpl::HiPlayerImpl(int32_t appUid, int32_t appPid)
-    : appUid_(appUid),
-      appPid_(appPid),
-      volume_(-1.0f), // default negative, if app not set, will not set it.
+    : appUid_(appUid), appPid_(appPid), volume_(-1.0f), // default negative, if app not set, will not set it.
       mediaStats_()
 {
     SYNC_TRACER();
@@ -58,8 +56,8 @@ HiPlayerImpl::HiPlayerImpl(int32_t appUid, int32_t appPid)
         FilterFactory::Instance().CreateFilterWithType<MediaSourceFilter>("builtin.player.mediasource", "mediaSource");
 #ifdef UNIT_TEST
     demuxer_ = FilterFactory::Instance().CreateFilterWithType<DemuxerFilter>("builtin.player.demuxer", "demuxer");
-    audioDecoder_ = FilterFactory::Instance().CreateFilterWithType<AudioDecoderFilter>("builtin.player.audiodecoder",
-                                                                                       "audiodecoder");
+    audioDecoder_ = FilterFactory::Instance().CreateFilterWithType<AudioDecoderFilter>(
+        "builtin.player.audiodecoder", "audiodecoder");
     audioSink_ =
         FilterFactory::Instance().CreateFilterWithType<AudioSinkFilter>("builtin.player.audiosink", "audiosink");
 #else
@@ -116,8 +114,8 @@ void HiPlayerImpl::UpdateStateNoLock(PlayerStates newState, bool notifyUpward)
                 MEDIA_LOG_I("sending pending state change: " PUBLIC_LOG_S, StringnessPlayerState(pendingState).c_str());
                 callbackLooper_.OnInfo(INFO_TYPE_STATE_CHANGE, pendingState, format);
             }
-            MEDIA_LOG_I("sending newest state change: " PUBLIC_LOG_S,
-                        StringnessPlayerState(pipelineStates_.load()).c_str());
+            MEDIA_LOG_I(
+                "sending newest state change: " PUBLIC_LOG_S, StringnessPlayerState(pipelineStates_.load()).c_str());
             callbackLooper_.OnInfo(INFO_TYPE_STATE_CHANGE, pipelineStates_, format);
         } else {
             pendingStates_.push(newState);
@@ -133,9 +131,9 @@ ErrorCode HiPlayerImpl::Init()
         return ErrorCode::SUCCESS;
     }
     pipeline_->Init(this, this);
-    ErrorCode ret = pipeline_->AddFilters({audioSource_.get(), demuxer_.get()});
+    ErrorCode ret = pipeline_->AddFilters({ audioSource_.get(), demuxer_.get() });
     if (ret == ErrorCode::SUCCESS) {
-        ret = pipeline_->LinkFilters({audioSource_.get(), demuxer_.get()});
+        ret = pipeline_->LinkFilters({ audioSource_.get(), demuxer_.get() });
     }
     if (ret == ErrorCode::SUCCESS) {
         initialized_ = true;
@@ -193,8 +191,8 @@ int32_t HiPlayerImpl::Prepare()
     }
     SYNC_TRACER();
     NotifyBufferingUpdate(PlayerKeys::PLAYER_BUFFERING_START, 0);
-    MEDIA_LOG_I("Prepare entered, current pipeline state: " PUBLIC_LOG_S ".",
-        StringnessPlayerState(pipelineStates_).c_str());
+    MEDIA_LOG_I(
+        "Prepare entered, current pipeline state: " PUBLIC_LOG_S ".", StringnessPlayerState(pipelineStates_).c_str());
     PROFILE_BEGIN();
     auto ret = PrepareFilters();
     if (ret != ErrorCode::SUCCESS) {
@@ -207,10 +205,10 @@ int32_t HiPlayerImpl::Prepare()
     if (pipelineStates_ == PlayerStates::PLAYER_PREPARING) { // Wait state change to ready
         cond_.Wait(lock, [this] { return pipelineStates_ != PlayerStates::PLAYER_PREPARING; });
     }
-    MEDIA_LOG_D("Prepare finished, current pipeline state: " PUBLIC_LOG "s.",
-        StringnessPlayerState(pipelineStates_).c_str());
-    PROFILE_END("Prepare finished, current pipeline state: " PUBLIC_LOG "s.",
-        StringnessPlayerState(pipelineStates_).c_str());
+    MEDIA_LOG_D(
+        "Prepare finished, current pipeline state: " PUBLIC_LOG "s.", StringnessPlayerState(pipelineStates_).c_str());
+    PROFILE_END(
+        "Prepare finished, current pipeline state: " PUBLIC_LOG "s.", StringnessPlayerState(pipelineStates_).c_str());
     if (pipelineStates_ == PlayerStates::PLAYER_PREPARED) {
         NotifyBufferingUpdate(PlayerKeys::PLAYER_BUFFERING_END, 0);
         Format format;
@@ -232,8 +230,8 @@ int HiPlayerImpl::PrepareAsync()
     }
     ASYNC_TRACER();
     NotifyBufferingUpdate(PlayerKeys::PLAYER_BUFFERING_START, 0);
-    MEDIA_LOG_I("Prepare async entered, current pipeline state: " PUBLIC_LOG_S,
-        StringnessPlayerState(pipelineStates_).c_str());
+    MEDIA_LOG_I(
+        "Prepare async entered, current pipeline state: " PUBLIC_LOG_S, StringnessPlayerState(pipelineStates_).c_str());
     PROFILE_BEGIN();
     auto ret = PrepareFilters();
     if (ret != ErrorCode::SUCCESS) {
@@ -252,7 +250,7 @@ int32_t HiPlayerImpl::Play()
     SYNC_TRACER();
     MEDIA_LOG_I("Play entered.");
     PROFILE_BEGIN();
-    auto ret {ErrorCode::SUCCESS};
+    auto ret { ErrorCode::SUCCESS };
     callbackLooper_.StartReportMediaProgress(100); // 100 MS
     if (pipelineStates_ == PlayerStates::PLAYER_PLAYBACK_COMPLETE) {
         ret = DoSeek(0, Plugin::SeekMode::SEEK_PREVIOUS_SYNC);
@@ -311,8 +309,8 @@ ErrorCode HiPlayerImpl::StopAsync()
 int32_t HiPlayerImpl::Seek(int32_t mSeconds, PlayerSeekMode mode)
 {
     SYNC_TRACER();
-    MEDIA_LOG_I("Seek entered. mSeconds : " PUBLIC_LOG_D32 ", seekMode : " PUBLIC_LOG_D32,
-                mSeconds, static_cast<int32_t>(mode));
+    MEDIA_LOG_I("Seek entered. mSeconds : " PUBLIC_LOG_D32 ", seekMode : " PUBLIC_LOG_D32, mSeconds,
+        static_cast<int32_t>(mode));
     int64_t hstTime = 0;
     int32_t durationMs = 0;
     NZERO_RETURN(GetDuration(durationMs));
@@ -341,14 +339,14 @@ int32_t HiPlayerImpl::SetVolume(float leftVolume, float rightVolume)
         return TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE);
     }
     float volume = 0.0f;
-    if (leftVolume < 1e-6 && rightVolume >= 1e-6) {  // 1e-6
+    if (leftVolume < 1e-6 && rightVolume >= 1e-6) { // 1e-6
         volume = rightVolume;
-    } else if (rightVolume < 1e-6 && leftVolume >= 1e-6) {  // 1e-6
+    } else if (rightVolume < 1e-6 && leftVolume >= 1e-6) { // 1e-6
         volume = leftVolume;
     } else {
-        volume = (leftVolume + rightVolume) / 2;  // 2
+        volume = (leftVolume + rightVolume) / 2; // 2
     }
-    volume /= MAX_MEDIA_VOLUME;  // normalize to 0~1
+    volume /= MAX_MEDIA_VOLUME; // normalize to 0~1
     volume_ = volume;
     if (pipelineStates_ == PlayerStates::PLAYER_IDLE || pipelineStates_ == PlayerStates::PLAYER_INITIALIZED ||
         pipelineStates_ == PlayerStates::PLAYER_PREPARING || pipelineStates_ == PlayerStates::PLAYER_STOPPED ||
@@ -364,7 +362,7 @@ int32_t HiPlayerImpl::SetVideoSurface(sptr<Surface> surface)
     MEDIA_LOG_D("SetVideoSurface entered.");
 #ifdef VIDEO_SUPPORT
     FALSE_RETURN_V_MSG_E(surface != nullptr, TransErrorCode(ErrorCode::ERROR_INVALID_PARAMETER_VALUE),
-                         "Set video surface failed, surface == nullptr");
+        "Set video surface failed, surface == nullptr");
     return TransErrorCode(videoSink_->SetVideoSurface(surface));
 #else
     return TransErrorCode(ErrorCode::SUCCESS);
@@ -511,9 +509,9 @@ void HiPlayerImpl::HandlePluginErrorEvent(const Event& event)
     Plugin::PluginEvent pluginEvent = Plugin::AnyCast<Plugin::PluginEvent>(event.param);
     MEDIA_LOG_I("Receive PLUGIN_ERROR, type:  " PUBLIC_LOG_D32, CppExt::to_underlying(pluginEvent.type));
     if (pluginEvent.type == Plugin::PluginEventType::CLIENT_ERROR &&
-            Plugin::Any::IsSameTypeWith<Plugin::NetworkClientErrorCode>(pluginEvent.param)) {
+        Plugin::Any::IsSameTypeWith<Plugin::NetworkClientErrorCode>(pluginEvent.param)) {
         auto netClientErrorCode = Plugin::AnyCast<Plugin::NetworkClientErrorCode>(pluginEvent.param);
-        auto errorType {PlayerErrorType::PLAYER_ERROR_UNKNOWN};
+        auto errorType { PlayerErrorType::PLAYER_ERROR_UNKNOWN };
         auto serviceErrCode { MSERR_UNKNOWN };
         if (netClientErrorCode == Plugin::NetworkClientErrorCode::ERROR_TIME_OUT) {
             errorType = PlayerErrorType::PLAYER_ERROR;
@@ -711,13 +709,13 @@ ErrorCode HiPlayerImpl::DoOnReady()
     }
     std::vector<uint32_t> vBitRates;
     auto ret = audioSource_->GetBitRates(vBitRates);
-    if ((ret == ErrorCode::SUCCESS) && (vBitRates.size() > 0)) {   
+    if ((ret == ErrorCode::SUCCESS) && (vBitRates.size() > 0)) {
         int msize = vBitRates.size();
         const int size_ = msize;
         uint32_t* bitrates = vBitRates.data();
         Format bitRateFormat;
         (void)bitRateFormat.PutBuffer(std::string(PlayerKeys::PLAYER_BITRATE),
-        static_cast<uint8_t *>(static_cast<void *>(bitrates)), size_ * sizeof(uint32_t));
+            static_cast<uint8_t*>(static_cast<void*>(bitrates)), size_ * sizeof(uint32_t));
         callbackLooper_.OnInfo(INFO_TYPE_BITRATE_COLLECT, 0, bitRateFormat);
     }
     return ErrorCode::SUCCESS;
@@ -838,7 +836,7 @@ int32_t HiPlayerImpl::GetDuration(int32_t& durationMs)
     if (pipelineStates_ == PlayerStates::PLAYER_IDLE || pipelineStates_ == PlayerStates::PLAYER_PREPARING ||
         audioSource_ == nullptr) {
         MEDIA_LOG_E("GetDuration, invalid state or audioSource_ is null. state: " PUBLIC_LOG_S,
-                    StringnessPlayerState(pipelineStates_).c_str());
+            StringnessPlayerState(pipelineStates_).c_str());
         return MSERR_INVALID_STATE;
     }
     if (duration_ < 0) {
@@ -928,16 +926,16 @@ ErrorCode HiPlayerImpl::NewAudioPortFound(Filter* filter, const Plugin::Any& par
             MEDIA_LOG_I("port name " PUBLIC_LOG_S, portDesc.name.c_str());
             auto fromPort = filter->GetOutPort(portDesc.name);
             if (portDesc.isPcm) {
-                pipeline_->AddFilters({audioSink_.get()});
+                pipeline_->AddFilters({ audioSink_.get() });
                 FAIL_LOG(pipeline_->LinkPorts(fromPort, audioSink_->GetInPort(PORT_NAME_DEFAULT)));
-                ActiveFilters({audioSink_.get()});
+                ActiveFilters({ audioSink_.get() });
             } else {
                 auto newAudioDecoder = CreateAudioDecoder(portDesc.name);
-                pipeline_->AddFilters({newAudioDecoder.get(), audioSink_.get()});
+                pipeline_->AddFilters({ newAudioDecoder.get(), audioSink_.get() });
                 FAIL_LOG(pipeline_->LinkPorts(fromPort, newAudioDecoder->GetInPort(PORT_NAME_DEFAULT)));
-                FAIL_LOG(pipeline_->LinkPorts(newAudioDecoder->GetOutPort(PORT_NAME_DEFAULT),
-                                              audioSink_->GetInPort(PORT_NAME_DEFAULT)));
-                ActiveFilters({newAudioDecoder.get(), audioSink_.get()});
+                FAIL_LOG(pipeline_->LinkPorts(
+                    newAudioDecoder->GetOutPort(PORT_NAME_DEFAULT), audioSink_->GetInPort(PORT_NAME_DEFAULT)));
+                ActiveFilters({ newAudioDecoder.get(), audioSink_.get() });
             }
             mediaStats_.Append(audioSink_->GetName());
             rtv = ErrorCode::SUCCESS;
@@ -963,18 +961,18 @@ ErrorCode HiPlayerImpl::NewVideoPortFound(Filter* filter, const Plugin::Any& par
             MEDIA_LOG_I("port name " PUBLIC_LOG_S, portDesc.name.c_str());
             videoDecoder_ = FilterFactory::Instance().CreateFilterWithType<VideoDecoderFilter>(
                 "builtin.player.videodecoder", "videodecoder-" + portDesc.name);
-            if (pipeline_->AddFilters({videoDecoder_.get()}) == ErrorCode::SUCCESS) {
+            if (pipeline_->AddFilters({ videoDecoder_.get() }) == ErrorCode::SUCCESS) {
                 // link demuxer and video decoder
                 auto fromPort = filter->GetOutPort(portDesc.name);
                 auto toPort = videoDecoder_->GetInPort(PORT_NAME_DEFAULT);
-                FAIL_LOG(pipeline_->LinkPorts(fromPort, toPort));  // link ports
+                FAIL_LOG(pipeline_->LinkPorts(fromPort, toPort)); // link ports
                 newFilters.emplace_back(videoDecoder_.get());
 
                 // link video decoder and video sink
-                if (pipeline_->AddFilters({videoSink_.get()}) == ErrorCode::SUCCESS) {
+                if (pipeline_->AddFilters({ videoSink_.get() }) == ErrorCode::SUCCESS) {
                     fromPort = videoDecoder_->GetOutPort(PORT_NAME_DEFAULT);
                     toPort = videoSink_->GetInPort(PORT_NAME_DEFAULT);
-                    FAIL_LOG(pipeline_->LinkPorts(fromPort, toPort));  // link ports
+                    FAIL_LOG(pipeline_->LinkPorts(fromPort, toPort)); // link ports
                     newFilters.push_back(videoSink_.get());
                     mediaStats_.Append(videoSink_->GetName());
                 }
@@ -1068,11 +1066,11 @@ int32_t HiPlayerImpl::SetVideoScaleType(VideoScaleType videoScaleType)
 #endif
 }
 
-int32_t HiPlayerImpl::SetAudioRendererInfo(const int32_t contentType, const int32_t streamUsage,
-                                           const int32_t rendererFlag)
+int32_t HiPlayerImpl::SetAudioRendererInfo(
+    const int32_t contentType, const int32_t streamUsage, const int32_t rendererFlag)
 {
     MEDIA_LOG_I("SetAudioRendererInfo entered.");
-    Plugin::AudioRenderInfo audioRenderInfo {contentType, streamUsage, rendererFlag};
+    Plugin::AudioRenderInfo audioRenderInfo { contentType, streamUsage, rendererFlag };
     auto ret = audioSink_->SetParameter(static_cast<int32_t>(Tag::AUDIO_RENDER_INFO), audioRenderInfo);
     return TransErrorCode(ret);
 }
@@ -1107,8 +1105,8 @@ void HiPlayerImpl::HandleResolutionChangeEvent(const Event& event)
     (void)format.PutIntValue(PlayerKeys::PLAYER_WIDTH, resolution.first);
     (void)format.PutIntValue(PlayerKeys::PLAYER_HEIGHT, resolution.second);
     callbackLooper_.OnInfo(INFO_TYPE_RESOLUTION_CHANGE, 0, format);
-    MEDIA_LOG_I("Receive plugin RESOLUTION_CHANGE, video_width: " PUBLIC_LOG_U32
-                ", video_height: " PUBLIC_LOG_U32, resolution.first, resolution.second);
+    MEDIA_LOG_I("Receive plugin RESOLUTION_CHANGE, video_width: " PUBLIC_LOG_U32 ", video_height: " PUBLIC_LOG_U32,
+        resolution.first, resolution.second);
     videoWidth_ = resolution.first;
     videoHeight_ = resolution.second;
 }
@@ -1119,8 +1117,8 @@ void HiPlayerImpl::HandlePluginEvent(const Event& event)
     switch (pluginEvent.type) {
         case Plugin::PluginEventType::AUDIO_INTERRUPT: {
             auto interruptEvent = Plugin::AnyCast<AudioStandard::InterruptEvent>(pluginEvent.param);
-            MEDIA_LOG_I("Receive Audio AUDIO_INTERRUPT EVENT, eventType: " PUBLIC_LOG_U32
-                ", forceType: " PUBLIC_LOG_U32 ", hintType: " PUBLIC_LOG_U32,
+            MEDIA_LOG_I("Receive Audio AUDIO_INTERRUPT EVENT, eventType: " PUBLIC_LOG_U32 ", forceType: " PUBLIC_LOG_U32
+                        ", hintType: " PUBLIC_LOG_U32,
                 interruptEvent.eventType, interruptEvent.forceType, interruptEvent.hintType);
             Format format;
             (void)format.PutIntValue(PlayerKeys::AUDIO_INTERRUPT_TYPE, interruptEvent.eventType);
@@ -1131,8 +1129,8 @@ void HiPlayerImpl::HandlePluginEvent(const Event& event)
         }
         case Plugin::PluginEventType::AUDIO_STATE_CHANGE: {
             auto renderState = Plugin::AnyCast<AudioStandard::RendererState>(pluginEvent.param);
-            MEDIA_LOG_I("Receive Audio STATE_CHANGE EVENT, renderState: " PUBLIC_LOG_U32,
-                static_cast<uint32_t>(renderState));
+            MEDIA_LOG_I(
+                "Receive Audio STATE_CHANGE EVENT, renderState: " PUBLIC_LOG_U32, static_cast<uint32_t>(renderState));
             if (renderState == AudioStandard::RendererState::RENDERER_PAUSED) {
                 Format format;
                 callbackLooper_.OnInfo(INFO_TYPE_STATE_CHANGE_BY_AUDIO, PlayerStates::PLAYER_PAUSED, format);
@@ -1142,10 +1140,9 @@ void HiPlayerImpl::HandlePluginEvent(const Event& event)
         case Plugin::PluginEventType::BELOW_LOW_WATERLINE:
         case Plugin::PluginEventType::ABOVE_LOW_WATERLINE:
         default:
-            MEDIA_LOG_I("Receive PLUGIN_EVENT, type:  " PUBLIC_LOG_D32,
-                        CppExt::to_underlying(pluginEvent.type));
+            MEDIA_LOG_I("Receive PLUGIN_EVENT, type:  " PUBLIC_LOG_D32, CppExt::to_underlying(pluginEvent.type));
             break;
     }
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

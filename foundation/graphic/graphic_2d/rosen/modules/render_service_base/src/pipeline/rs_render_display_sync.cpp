@@ -27,13 +27,14 @@ namespace {
 constexpr int32_t MAX_DIVISOR_NUM = 15;
 constexpr int32_t MIN_DIVISOR_FRAME_RATE = 10;
 constexpr int32_t FRAME_RATE_THRESHOLD = 5;
-const std::vector<int32_t> SOURCE_FRAME_RATES = {30, 60, 72, 90, 120}; // sorted
-}
+const std::vector<int32_t> SOURCE_FRAME_RATES = { 30, 60, 72, 90, 120 }; // sorted
+} // namespace
 
 RSRenderDisplaySync::RSRenderDisplaySync(NodeId id) : id_(id) {}
 
 RSRenderDisplaySync::RSRenderDisplaySync(std::weak_ptr<RSRenderAnimation> renderAnimation)
-    : renderAnimation_(renderAnimation) {}
+    : renderAnimation_(renderAnimation)
+{}
 
 uint64_t RSRenderDisplaySync::GetId() const
 {
@@ -108,8 +109,7 @@ bool RSRenderDisplaySync::OnFrameSkip(uint64_t timestamp, int64_t period, bool i
     if (referenceCount_ % skipRateCount_ != 0) {
         isFrameSkip = true;
     }
-    RS_OPTIONAL_TRACE_NAME_FMT(
-        "RSRenderDisplaySync::OnFrameSkip preferred: [%d] currentPeroid: [%d] isFrameSkip:[%d]",
+    RS_OPTIONAL_TRACE_NAME_FMT("RSRenderDisplaySync::OnFrameSkip preferred: [%d] currentPeroid: [%d] isFrameSkip:[%d]",
         expectedFrameRateRange_.preferred_, currentPeriod_, isFrameSkip);
     return isFrameSkip;
 }

@@ -54,9 +54,9 @@ constexpr int32_t ONE_URL_DETECT_NUM = 2;
 constexpr int32_t ALL_DETECT_THREAD_NUM = 4;
 constexpr const char NEW_LINE_STR = '\n';
 constexpr const char* URL_CFG_FILE = "/system/etc/netdetectionurl.conf";
-constexpr const char *SETTINGS_DATASHARE_URI =
-        "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true";
-constexpr const char *SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
+constexpr const char* SETTINGS_DATASHARE_URI =
+    "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true";
+constexpr const char* SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
 constexpr const char* DETECT_CFG_FILE = "/system/etc/detectionconfig.conf";
 const std::string HTTP_URL_HEADER = "HttpProbeUrl:";
 const std::string HTTPS_URL_HEADER = "HttpsProbeUrl:";
@@ -65,7 +65,7 @@ const std::string FALLBACK_HTTPS_URL_HEADER = "FallbackHttpsProbeUrl:";
 const std::string ADD_RANDOM_CFG_PREFIX = "AddSuffix:";
 const std::string ADD_RANDOM_CFG_VALUE = "true";
 } // namespace
-static void NetDetectThread(const std::shared_ptr<NetMonitor> &netMonitor)
+static void NetDetectThread(const std::shared_ptr<NetMonitor>& netMonitor)
 {
     if (netMonitor == nullptr) {
         NETMGR_LOG_E("netMonitor is nullptr");
@@ -76,8 +76,8 @@ static void NetDetectThread(const std::shared_ptr<NetMonitor> &netMonitor)
     }
 }
 
-NetMonitor::NetMonitor(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo,
-                       const std::weak_ptr<INetMonitorCallback> &callback)
+NetMonitor::NetMonitor(uint32_t netId, NetBearType bearType, const NetLinkInfo& netLinkInfo,
+    const std::weak_ptr<INetMonitorCallback>& callback)
     : netId_(netId), netLinkInfo_(netLinkInfo), netMonitorCallback_(callback)
 {
     netBearType_ = bearType;
@@ -144,7 +144,7 @@ void NetMonitor::ProcessDetection(NetHttpProbeResult& probeResult, NetDetectionS
     if (monitorCallback) {
         monitorCallback->OnHandleNetMonitorResult(result, probeResult.GetRedirectUrl());
     }
-    struct EventInfo eventInfo = {.monitorStatus = static_cast<int32_t>(result)};
+    struct EventInfo eventInfo = { .monitorStatus = static_cast<int32_t>(result) };
     EventReport::SendMonitorBehaviorEvent(eventInfo);
     if (isDetecting_) {
         std::unique_lock<std::mutex> locker(detectionMtx_);
@@ -191,10 +191,10 @@ NetHttpProbeResult NetMonitor::SendProbe()
         return httpsProbeResult;
     }
     NETMGR_LOG_I("backup url detection start");
-    std::shared_ptr<ProbeThread> fallbackHttpThread = std::make_shared<ProbeThread>(netId_,
-        netBearType_, netLinkInfo_, latch, latchAll, ProbeType::PROBE_HTTP, fallbackHttpUrl_, fallbackHttpsUrl_);
-    std::shared_ptr<ProbeThread> fallbackHttpsThread = std::make_shared<ProbeThread>(netId_,
-        netBearType_, netLinkInfo_, latch, latchAll, ProbeType::PROBE_HTTPS, fallbackHttpUrl_, fallbackHttpsUrl_);
+    std::shared_ptr<ProbeThread> fallbackHttpThread = std::make_shared<ProbeThread>(netId_, netBearType_, netLinkInfo_,
+        latch, latchAll, ProbeType::PROBE_HTTP, fallbackHttpUrl_, fallbackHttpsUrl_);
+    std::shared_ptr<ProbeThread> fallbackHttpsThread = std::make_shared<ProbeThread>(netId_, netBearType_, netLinkInfo_,
+        latch, latchAll, ProbeType::PROBE_HTTPS, fallbackHttpUrl_, fallbackHttpsUrl_);
     fallbackHttpThread->ProbeWithoutGlobalHttpProxy();
     fallbackHttpsThread->ProbeWithoutGlobalHttpProxy();
     fallbackHttpThread->Start();
@@ -204,8 +204,8 @@ NetHttpProbeResult NetMonitor::SendProbe()
     httpsProbeResult = GetThreadDetectResult(primaryHttpsThread, ProbeType::PROBE_HTTPS);
     NetHttpProbeResult fallbackHttpProbeResult = GetThreadDetectResult(fallbackHttpThread, ProbeType::PROBE_HTTP);
     NetHttpProbeResult fallbackHttpsProbeResult = GetThreadDetectResult(fallbackHttpsThread, ProbeType::PROBE_HTTPS);
-    return ProcessThreadDetectResult(httpProbeResult, httpsProbeResult, fallbackHttpProbeResult,
-        fallbackHttpsProbeResult);
+    return ProcessThreadDetectResult(
+        httpProbeResult, httpsProbeResult, fallbackHttpProbeResult, fallbackHttpsProbeResult);
 }
 
 NetHttpProbeResult NetMonitor::GetThreadDetectResult(std::shared_ptr<ProbeThread>& probeThread, ProbeType probeType)
@@ -258,7 +258,7 @@ void NetMonitor::LoadGlobalHttpProxy()
     httpProxyTracker.ReadFromSettingsData(globalHttpProxy_);
 }
 
-void NetMonitor::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
+void NetMonitor::UpdateGlobalHttpProxy(const HttpProxy& httpProxy)
 {
     std::unique_lock<std::mutex> proxyLocker(proxyMtx_);
     globalHttpProxy_ = httpProxy;
@@ -308,8 +308,8 @@ void NetMonitor::GetHttpProbeUrlFromConfig()
         fallbackHttpsUrl_ = content.substr(pos, content.find(NEW_LINE_STR, pos) - pos);
     }
     NETMGR_LOG_D("Get net detection http url:[%{public}s], https url:[%{public}s], fallback http url:[%{public}s],"
-        " fallback https url:[%{public}s]", httpUrl_.c_str(), httpsUrl_.c_str(), fallbackHttpUrl_.c_str(),
-        fallbackHttpsUrl_.c_str());
+                 " fallback https url:[%{public}s]",
+        httpUrl_.c_str(), httpsUrl_.c_str(), fallbackHttpUrl_.c_str(), fallbackHttpsUrl_.c_str());
 }
 
 bool NetMonitor::CheckIfSettingsDataReady()
@@ -333,7 +333,7 @@ bool NetMonitor::CheckIfSettingsDataReady()
         return false;
     }
     std::pair<int, std::shared_ptr<DataShare::DataShareHelper>> ret =
-            DataShare::DataShareHelper::Create(remoteObj, SETTINGS_DATASHARE_URI, SETTINGS_DATA_EXT_URI);
+        DataShare::DataShareHelper::Create(remoteObj, SETTINGS_DATASHARE_URI, SETTINGS_DATA_EXT_URI);
     NETMGR_LOG_I("create data_share helper, ret=%{public}d", ret.first);
     if (ret.first == DataShare::E_OK) {
         NETMGR_LOG_I("create data_share helper success");

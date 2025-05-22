@@ -67,8 +67,8 @@ JSRef<JSVal> HoverStatusChangeEventToJSValue(const NG::FolderEventInfo& eventInf
     obj->SetProperty("foldStatus", static_cast<int32_t>(eventInfo.GetFolderState()));
     obj->SetProperty("isHoverMode", static_cast<int32_t>(eventInfo.IsHoverMode()));
     obj->SetProperty("appRotation", static_cast<int32_t>(eventInfo.GetRotation()));
-    obj->SetProperty("windowStatusType",
-        static_cast<int32_t>(JSFolderStack::NotifyWindowStatusChange(eventInfo.GetWindowMode())));
+    obj->SetProperty(
+        "windowStatusType", static_cast<int32_t>(JSFolderStack::NotifyWindowStatusChange(eventInfo.GetWindowMode())));
     return JSRef<JSVal>::Cast(obj);
 }
 

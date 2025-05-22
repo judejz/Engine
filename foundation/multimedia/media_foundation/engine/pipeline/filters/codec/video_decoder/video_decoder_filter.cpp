@@ -34,7 +34,7 @@ const uint32_t DEFAULT_IN_BUFFER_POOL_SIZE = 8;
 const uint32_t DEFAULT_OUT_BUFFER_POOL_SIZE = 8;
 const float VIDEO_PIX_DEPTH = 1.5;
 const uint32_t VIDEO_ALIGN_SIZE = 16;
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -69,8 +69,8 @@ VideoDecoderFilter::~VideoDecoderFilter()
 ErrorCode VideoDecoderFilter::Prepare()
 {
     MEDIA_LOG_I("video decoder prepare called.");
-    codecMode_->SetBufferPoolSize(static_cast<uint32_t>(DEFAULT_IN_BUFFER_POOL_SIZE),
-                                  static_cast<uint32_t>(DEFAULT_OUT_BUFFER_POOL_SIZE));
+    codecMode_->SetBufferPoolSize(
+        static_cast<uint32_t>(DEFAULT_IN_BUFFER_POOL_SIZE), static_cast<uint32_t>(DEFAULT_OUT_BUFFER_POOL_SIZE));
     (void)codecMode_->Prepare();
     return CodecFilterBase::Prepare();
 }
@@ -103,7 +103,7 @@ void VideoDecoderFilter::FlushEnd()
 }
 
 bool VideoDecoderFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("video decoder configure begin");
     FALSE_RETURN_V(CodecFilterBase::Configure(inPort, upstreamMeta, upstreamParams, downstreamParams), false);
@@ -112,13 +112,11 @@ bool VideoDecoderFilter::Configure(const std::string& inPort, const std::shared_
 }
 
 bool VideoDecoderFilter::Negotiate(const std::string& inPort,
-                                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                   Plugin::Capability& negotiatedCap,
-                                   const Plugin::Meta& upstreamParams,
-                                   Plugin::Meta& downstreamParams)
+    const std::shared_ptr<const Plugin::Capability>& upstreamCap, Plugin::Capability& negotiatedCap,
+    const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
-    FALSE_RETURN_V(CodecFilterBase::Negotiate(inPort, upstreamCap, negotiatedCap, upstreamParams, downstreamParams),
-                   false);
+    FALSE_RETURN_V(
+        CodecFilterBase::Negotiate(inPort, upstreamCap, negotiatedCap, upstreamParams, downstreamParams), false);
     MEDIA_LOG_D("video decoder negotiate end");
     return true;
 }
@@ -141,18 +139,15 @@ uint32_t VideoDecoderFilter::CalculateBufferSize(const std::shared_ptr<const Plu
 
     // YUV420: size = stride * height * 1.5
     uint32_t stride = Plugin::AlignUp(vdecWidth, VIDEO_ALIGN_SIZE);
-    if (vdecFormat == Plugin::VideoPixelFormat::YUV420P ||
-        vdecFormat == Plugin::VideoPixelFormat::NV21 ||
+    if (vdecFormat == Plugin::VideoPixelFormat::YUV420P || vdecFormat == Plugin::VideoPixelFormat::NV21 ||
         vdecFormat == Plugin::VideoPixelFormat::NV12) {
         bufferSize = static_cast<uint32_t>(Plugin::AlignUp(stride, VIDEO_ALIGN_SIZE) *
                                            Plugin::AlignUp(vdecHeight, VIDEO_ALIGN_SIZE) * VIDEO_PIX_DEPTH);
         MEDIA_LOG_D("YUV output buffer size: " PUBLIC_LOG_U32, bufferSize);
-    } else if (vdecFormat == Plugin::VideoPixelFormat::RGBA ||
-               vdecFormat == Plugin::VideoPixelFormat::ARGB ||
-               vdecFormat == Plugin::VideoPixelFormat::ABGR ||
-               vdecFormat == Plugin::VideoPixelFormat::BGRA) {
-        bufferSize = static_cast<uint32_t>(Plugin::AlignUp(stride, VIDEO_ALIGN_SIZE) *
-                                            Plugin::AlignUp(vdecHeight, VIDEO_ALIGN_SIZE) * 4); // 4: 32bit
+    } else if (vdecFormat == Plugin::VideoPixelFormat::RGBA || vdecFormat == Plugin::VideoPixelFormat::ARGB ||
+               vdecFormat == Plugin::VideoPixelFormat::ABGR || vdecFormat == Plugin::VideoPixelFormat::BGRA) {
+        bufferSize = static_cast<uint32_t>(
+            Plugin::AlignUp(stride, VIDEO_ALIGN_SIZE) * Plugin::AlignUp(vdecHeight, VIDEO_ALIGN_SIZE) * 4); // 4: 32bit
         MEDIA_LOG_D("RGBA output buffer size: " PUBLIC_LOG_U32, bufferSize);
     } else {
         // need to check video sink support and calc buffer size
@@ -185,8 +180,8 @@ std::shared_ptr<Allocator> VideoDecoderFilter::GetAllocator()
     return plugin_->GetAllocator();
 }
 
-void VideoDecoderFilter::UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta,
-                                      std::shared_ptr<Plugin::Meta>& meta)
+void VideoDecoderFilter::UpdateParams(
+    const std::shared_ptr<const Plugin::Meta>& upMeta, std::shared_ptr<Plugin::Meta>& meta)
 {
     MEDIA_LOG_D("UpdateParams begin");
 }

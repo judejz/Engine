@@ -122,7 +122,7 @@ int32_t AbilityContextAdapter::StartAbility(const std::string& instanceName, con
     return ERR_OK;
 }
 
-int32_t AbilityContextAdapter::DoAbilityForeground(const std::string &fullName)
+int32_t AbilityContextAdapter::DoAbilityForeground(const std::string& fullName)
 {
     LOGI("Do ability foreground, caller full name: %{public}s", fullName.c_str());
     auto finder = jobjects_.find(fullName);
@@ -162,7 +162,7 @@ int32_t AbilityContextAdapter::DoAbilityForeground(const std::string &fullName)
     return ERR_OK;
 }
 
-int32_t AbilityContextAdapter::DoAbilityBackground(const std::string &fullName)
+int32_t AbilityContextAdapter::DoAbilityBackground(const std::string& fullName)
 {
     LOGI("Do ability background, caller full name: %{public}s", fullName.c_str());
     std::string instanceName = ApplicationContextAdapter::GetInstance()->GetTopAbility();

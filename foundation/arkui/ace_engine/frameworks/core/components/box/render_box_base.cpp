@@ -373,9 +373,8 @@ void RenderBoxBase::CalculateGridLayoutSize()
             auto headRenderNode = GetHeadRenderNode();
             if (headRenderNode) {
                 auto context = headRenderNode->GetContext().Upgrade();
-                headRenderNode->SetPositionType(
-                    (context && context->GetIsDeclarative()) ? PositionType::PTSEMI_RELATIVE :
-                        PositionType::PTABSOLUTE);
+                headRenderNode->SetPositionType((context && context->GetIsDeclarative()) ? PositionType::PTSEMI_RELATIVE
+                                                                                         : PositionType::PTABSOLUTE);
                 headRenderNode->GetTextDirection() == TextDirection::RTL ? headRenderNode->SetRight(offset)
                                                                          : headRenderNode->SetLeft(offset);
             }

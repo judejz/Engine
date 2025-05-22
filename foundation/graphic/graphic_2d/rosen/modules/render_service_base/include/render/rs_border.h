@@ -33,12 +33,7 @@
 
 namespace OHOS {
 namespace Rosen {
-enum class BorderStyle : uint32_t {
-    SOLID = 0,
-    DASHED,
-    DOTTED,
-    NONE
-};
+enum class BorderStyle : uint32_t { SOLID = 0, DASHED, DOTTED, NONE };
 
 // also used for Outline
 class RSBorder final {

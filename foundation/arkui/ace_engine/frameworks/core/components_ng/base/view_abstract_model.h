@@ -117,10 +117,12 @@ public:
         const std::optional<BorderStyle>& styleBottom) = 0;
     virtual void SetDashGap(const Dimension& value) {}
     virtual void SetDashGap(const std::optional<Dimension>& left, const std::optional<Dimension>& right,
-        const std::optional<Dimension>& top, const std::optional<Dimension>& bottom) {}
+        const std::optional<Dimension>& top, const std::optional<Dimension>& bottom)
+    {}
     virtual void SetDashWidth(const Dimension& value) {}
     virtual void SetDashWidth(const std::optional<Dimension>& left, const std::optional<Dimension>& right,
-        const std::optional<Dimension>& top, const std::optional<Dimension>& bottom) {}
+        const std::optional<Dimension>& top, const std::optional<Dimension>& bottom)
+    {}
     virtual void SetBorderImage(const RefPtr<BorderImage>& borderImage, uint8_t bitset) = 0;
     virtual void SetBorderImageGradient(const NG::Gradient& gradient) = 0;
 
@@ -192,8 +194,8 @@ public:
     virtual void SetVisibility(VisibleType visible, std::function<void(int32_t)>&& changeEventFunc) = 0;
     virtual void SetSharedTransition(
         const std::string& shareId, const std::shared_ptr<SharedTransitionOption>& option) = 0;
-    virtual void SetGeometryTransition(const std::string& id,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true) = 0;
+    virtual void SetGeometryTransition(
+        const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true) = 0;
     virtual void SetMotionPath(const MotionPathOption& option) = 0;
     virtual void SetRenderGroup(bool isRenderGroup) = 0;
     virtual void SetRenderFit(RenderFit renderFit) = 0;
@@ -356,10 +358,8 @@ public:
         std::function<void()>&& onAppear, std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
         std::function<void(const int32_t info)>&& onWillDismiss, std::function<void()>&& onWillAppear,
         std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
-        std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
-        std::function<void()>&& sheetSpringBack) = 0;
+        std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+        std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack) = 0;
     virtual void DismissContentCover() = 0;
     virtual void DismissSheet() = 0;
     virtual void SheetSpringBack() = 0;

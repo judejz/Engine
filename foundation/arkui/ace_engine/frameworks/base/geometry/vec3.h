@@ -26,13 +26,15 @@ class ACE_EXPORT Vec3 {
 public:
     Vec3() = default;
     ~Vec3() = default;
-    Vec3(float x, float y, float z, const AnimationOption& option = AnimationOption()) {
+    Vec3(float x, float y, float z, const AnimationOption& option = AnimationOption())
+    {
         x_ = AnimatableFloat(x, option);
         y_ = AnimatableFloat(y, option);
         z_ = AnimatableFloat(z, option);
         animationOption_ = option;
     }
-    Vec3(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z) {
+    Vec3(AnimatableFloat x, AnimatableFloat y, AnimatableFloat z)
+    {
         x_ = x;
         y_ = y;
         z_ = z;
@@ -41,9 +43,7 @@ public:
 
     using RenderNodeAnimationCallback = std::function<void()>;
 
-    void SetContextAndCallbacks(
-      const WeakPtr<PipelineBase>& context,
-      RenderNodeAnimationCallback&& callback)
+    void SetContextAndCallbacks(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
     {
         x_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
         y_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
@@ -87,9 +87,8 @@ public:
 
     bool operator==(const Vec3& vec) const
     {
-        return NearEqual(x_.GetValue(), vec.x_.GetValue())
-          && NearEqual(y_.GetValue(), vec.y_.GetValue())
-          && NearEqual(z_.GetValue(), vec.z_.GetValue());
+        return NearEqual(x_.GetValue(), vec.x_.GetValue()) && NearEqual(y_.GetValue(), vec.y_.GetValue()) &&
+               NearEqual(z_.GetValue(), vec.z_.GetValue());
     }
 
     bool operator!=(const Vec3& vec) const

@@ -47,8 +47,8 @@ public:
     std::condition_variable outCond_;
     std::queue<uint32_t> inIdxQueue_;
     std::queue<uint32_t> outIdxQueue_;
-    std::queue<OH_AVBuffer *> inBufferQueue_;
-    std::queue<OH_AVBuffer *> outBufferQueue_;
+    std::queue<OH_AVBuffer*> inBufferQueue_;
+    std::queue<OH_AVBuffer*> outBufferQueue_;
 };
 
 typedef struct LtrTestParameter {
@@ -59,14 +59,14 @@ typedef struct LtrTestParameter {
     uint32_t useLtrIndex = 0;
     bool markAndUseSelf = false;
     int32_t ltrCount = 0;
-}LtrTestParameter;
+} LtrTestParameter;
 
 class VEncAPI11Sample : public NoCopyable {
 public:
     VEncAPI11Sample() = default;
     ~VEncAPI11Sample();
-    const char *INP_DIR = "/data/test/media/1280_720_nv.yuv";
-    const char *OUT_DIR = "/data/test/media/VEncTest.h264";
+    const char* INP_DIR = "/data/test/media/1280_720_nv.yuv";
+    const char* OUT_DIR = "/data/test/media/VEncTest.h264";
     uint32_t DEFAULT_WIDTH = 1280;
     uint32_t DEFAULT_HEIGHT = 720;
     uint32_t DEFAULT_BITRATE = 5000000;
@@ -85,16 +85,16 @@ public:
     uint32_t DEFAULT_TRANSFER_CHARACTERISTICS = TRANSFER_CHARACTERISTIC_BT709;
     uint32_t DEFAULT_MATRIX_COEFFICIENTS = MATRIX_COEFFICIENT_BT709;
     uint32_t repeat_time = 0;
-    int32_t CreateVideoEncoder(const char *codecName);
+    int32_t CreateVideoEncoder(const char* codecName);
     int32_t ConfigureVideoEncoder();
     int32_t ConfigureVideoEncoder_Temporal(int32_t temporal_gop_size);
     int32_t ConfigureVideoEncoder_fuzz(int32_t data);
     int32_t SetVideoEncoderCallback();
     int32_t CreateSurface();
     int32_t StartVideoEncoder();
-    int32_t SetParameter(OH_AVFormat *format);
-    void SetBufferParameter(OH_AVBuffer *buffer);
-    void SetLTRParameter(OH_AVBuffer *buffer);
+    int32_t SetParameter(OH_AVFormat* format);
+    void SetBufferParameter(OH_AVBuffer* buffer);
+    void SetLTRParameter(OH_AVBuffer* buffer);
     void SetForceIDR();
     void GetStride();
     void testApi();
@@ -111,26 +111,26 @@ public:
     void AutoSwitchParam();
     void RepeatStartBeforeEOS();
     bool RandomEOS(uint32_t index);
-    void SetEOS(uint32_t index, OH_AVBuffer *buffer);
-    int32_t PushData(OH_AVBuffer *buffer, uint32_t index, int32_t &result);
+    void SetEOS(uint32_t index, OH_AVBuffer* buffer);
+    int32_t PushData(OH_AVBuffer* buffer, uint32_t index, int32_t& result);
     int32_t CheckResult(bool isRandomEosSuccess, int32_t pushResult);
     void InputFunc();
     int32_t state_EOS();
     void InputFuncSurface();
-    uint32_t ReadOneFrameYUV420SP(uint8_t *dst);
-    void ReadOneFrameRGBA8888(uint8_t *dst);
+    uint32_t ReadOneFrameYUV420SP(uint8_t* dst);
+    void ReadOneFrameRGBA8888(uint8_t* dst);
     int32_t CheckAttrFlag(OH_AVCodecBufferAttr attr);
     void OutputFuncFail();
     void OutputFunc();
-    uint32_t FlushSurf(OHNativeWindowBuffer *ohNativeWindowBuffer, OH_NativeBuffer *nativeBuffer);
+    uint32_t FlushSurf(OHNativeWindowBuffer* ohNativeWindowBuffer, OH_NativeBuffer* nativeBuffer);
     void ReleaseSignal();
     void ReleaseInFile();
     void StopInloop();
     void StopOutloop();
-    void DumpLtrInfo(OH_AVBuffer *buffer);
-    void DumpQPInfo(OH_AVBuffer *buffer);
-    void DumpInfo(OH_AVCodecBufferAttr attr, OH_AVBuffer *buffer);
-    VEncAPI11Signal *signal_;
+    void DumpLtrInfo(OH_AVBuffer* buffer);
+    void DumpQPInfo(OH_AVBuffer* buffer);
+    void DumpInfo(OH_AVCodecBufferAttr attr, OH_AVBuffer* buffer);
+    VEncAPI11Signal* signal_;
     uint32_t errCount = 0;
     bool enableForceIDR = false;
     uint32_t outCount = 0;
@@ -161,19 +161,20 @@ public:
     bool TEMPORAL_DEFAULT = false;
     bool TEMPORAL_UNIFORMLY = false;
     bool getQpMse = false;
+
 private:
     std::atomic<bool> isRunning_ { false };
     std::unique_ptr<std::ifstream> inFile_;
     std::unique_ptr<std::thread> inputLoop_;
     std::unique_ptr<std::thread> outputLoop_;
-    std::unordered_map<uint32_t, OH_AVBuffer *> inBufferMap_;
-    std::unordered_map<uint32_t, OH_AVBuffer *> outBufferMap_;
-    OH_AVCodec *venc_;
+    std::unordered_map<uint32_t, OH_AVBuffer*> inBufferMap_;
+    std::unordered_map<uint32_t, OH_AVBuffer*> outBufferMap_;
+    OH_AVCodec* venc_;
     OH_AVCodecCallback cb_;
     int64_t timeStamp_ { 0 };
     int64_t lastRenderedTimeUs_ { 0 };
     bool isFirstFrame_ = true;
-    OHNativeWindow *nativeWindow;
+    OHNativeWindow* nativeWindow;
     int stride_;
     static constexpr uint32_t SAMPLE_RATIO = 2;
 };

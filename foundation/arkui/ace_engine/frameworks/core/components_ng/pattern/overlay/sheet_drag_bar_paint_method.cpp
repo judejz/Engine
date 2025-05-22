@@ -76,8 +76,8 @@ void SheetDragBarPaintMethod::Paint(RSCanvas& canvas, PaintWrapper* paintWrapper
 
     OffsetF totalOffset = paintOffset + dragOffset;
     RSPath path;
-    path.MoveTo(barLeftPoint.GetX().ConvertToPx() + totalOffset.GetX(),
-        barLeftPoint.GetY().ConvertToPx() + totalOffset.GetY());
+    path.MoveTo(
+        barLeftPoint.GetX().ConvertToPx() + totalOffset.GetX(), barLeftPoint.GetY().ConvertToPx() + totalOffset.GetY());
 
     path.LineTo(barCenterPoint.GetX().ConvertToPx() + totalOffset.GetX(),
         barCenterPoint.GetY().ConvertToPx() + totalOffset.GetY());

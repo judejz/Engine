@@ -62,6 +62,6 @@ uint32_t SampleBufferQueue::IncFrameCount()
 {
     return ++frameCount_;
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

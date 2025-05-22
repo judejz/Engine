@@ -64,7 +64,7 @@ public:
 
     virtual void OnError(CodecErrorType errorType, int32_t errorCode) = 0;
 
-    virtual void OnOutputFormatChanged(const std::shared_ptr<Meta> &format) = 0;
+    virtual void OnOutputFormatChanged(const std::shared_ptr<Meta>& format) = 0;
 };
 
 class AudioBaseCodecCallback {
@@ -73,7 +73,7 @@ public:
 
     virtual void OnError(CodecErrorType errorType, int32_t errorCode) = 0;
 
-    virtual void OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer) = 0;
+    virtual void OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer) = 0;
 };
 
 class MediaCodec : public Plugins::DataCallback {
@@ -82,17 +82,17 @@ public:
 
     ~MediaCodec() override;
 
-    int32_t Init(const std::string &mime, bool isEncoder);
+    int32_t Init(const std::string& mime, bool isEncoder);
 
-    int32_t Init(const std::string &name);
+    int32_t Init(const std::string& name);
 
-    int32_t Configure(const std::shared_ptr<Meta> &meta);
+    int32_t Configure(const std::shared_ptr<Meta>& meta);
 
-    int32_t SetOutputBufferQueue(const sptr<AVBufferQueueProducer> &bufferQueueProducer);
+    int32_t SetOutputBufferQueue(const sptr<AVBufferQueueProducer>& bufferQueueProducer);
 
-    int32_t SetCodecCallback(const std::shared_ptr<CodecCallback> &codecCallback);
+    int32_t SetCodecCallback(const std::shared_ptr<CodecCallback>& codecCallback);
 
-    int32_t SetCodecCallback(const std::shared_ptr<AudioBaseCodecCallback> &codecCallback);
+    int32_t SetCodecCallback(const std::shared_ptr<AudioBaseCodecCallback>& codecCallback);
 
     int32_t SetOutputSurface(sptr<Surface> surface);
 
@@ -114,37 +114,35 @@ public:
 
     int32_t NotifyEos();
 
-    int32_t SetParameter(const std::shared_ptr<Meta> &parameter);
+    int32_t SetParameter(const std::shared_ptr<Meta>& parameter);
 
-    int32_t GetOutputFormat(std::shared_ptr<Meta> &parameter);
+    int32_t GetOutputFormat(std::shared_ptr<Meta>& parameter);
 
     void ProcessInputBuffer();
 
     void SetDumpInfo(bool isDump, uint64_t instanceId);
 
-    int32_t SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-        const bool svpFlag);
+    int32_t SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag);
 
-    Status ChangePlugin(const std::string &mime, bool isEncoder, const std::shared_ptr<Meta> &meta);
+    Status ChangePlugin(const std::string& mime, bool isEncoder, const std::shared_ptr<Meta>& meta);
 
     void OnDumpInfo(int32_t fd);
 
 private:
     std::shared_ptr<Plugins::CodecPlugin> CreatePlugin(Plugins::PluginType pluginType);
-    std::shared_ptr<Plugins::CodecPlugin> CreatePlugin(const std::string &mime, Plugins::PluginType pluginType);
+    std::shared_ptr<Plugins::CodecPlugin> CreatePlugin(const std::string& mime, Plugins::PluginType pluginType);
     Status AttachBufffer();
-    Status AttachDrmBufffer(std::shared_ptr<AVBuffer> &drmInbuf, std::shared_ptr<AVBuffer> &drmOutbuf,
-        uint32_t size);
-    Status DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &filledInputBuffer);
+    Status AttachDrmBufffer(std::shared_ptr<AVBuffer>& drmInbuf, std::shared_ptr<AVBuffer>& drmOutbuf, uint32_t size);
+    Status DrmAudioCencDecrypt(std::shared_ptr<AVBuffer>& filledInputBuffer);
     Status HandleOutputBuffer(uint32_t eosStatus);
 
     int32_t PrepareInputBufferQueue();
 
     int32_t PrepareOutputBufferQueue();
 
-    void OnInputBufferDone(const std::shared_ptr<AVBuffer> &inputBuffer) override;
+    void OnInputBufferDone(const std::shared_ptr<AVBuffer>& inputBuffer) override;
 
-    void OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer) override;
+    void OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer) override;
 
     void OnEvent(const std::shared_ptr<Plugins::PluginEvent> event) override;
 

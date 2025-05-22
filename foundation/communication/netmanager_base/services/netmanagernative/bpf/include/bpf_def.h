@@ -12,12 +12,12 @@
 #include <linux/bpf.h>
 
 #define GET_IP_SEGMENT(ip, seg) (((ip) >> (((seg)-1) * 8)) & 0xFF)
-#define IS_MATCHED_IP(ip, target) \
+#define IS_MATCHED_IP(ip, target)                                                   \
     GET_IP_SEGMENT(ip, 1) == (target)[0] && GET_IP_SEGMENT(ip, 2) == (target)[1] && \
-    GET_IP_SEGMENT(ip, 3) == (target)[2] && GET_IP_SEGMENT(ip, 4) == (target)[3]    \
+        GET_IP_SEGMENT(ip, 3) == (target)[2] && GET_IP_SEGMENT(ip, 4) == (target)[3]
 
-static const uint32_t WLAN_IPv4[] = {172, 17, 1, 2};
-static const uint32_t CELLULAR_IPv4[] = {172, 17, 0, 2};
+static const uint32_t WLAN_IPv4[] = { 172, 17, 1, 2 };
+static const uint32_t CELLULAR_IPv4[] = { 172, 17, 0, 2 };
 static const int32_t IFACE_TYPE_CELLULAR = 1;
 static const int32_t IFACE_TYPE_WIFI = 2;
 static const int32_t APP_STATS_MAP_SIZE = 5000;
@@ -31,7 +31,7 @@ static const uint64_t SOCK_COOKIE_ID_NULL = UINT64_MAX;
 static const int32_t SIM_UID_MAX = 20000;
 static const int32_t SIM_UID_MIN = 10000;
 static const uint64_t DEFAULT_BROKER_UID_KEY = 65536;
-static const uint32_t VLAN_HEADER_LENGTH = 8;    // vlan header length
+static const uint32_t VLAN_HEADER_LENGTH = 8;   // vlan header length
 static const uint32_t IPV4_HEADERS_LENGTH = 54; // transfer header:20, ip header:20, link header:14
 static const uint32_t IPV6_HEADERS_LENGTH = 74; // transfer header:20, ip header:40, link header:14
 enum { IFNAME_SIZE = 32 };

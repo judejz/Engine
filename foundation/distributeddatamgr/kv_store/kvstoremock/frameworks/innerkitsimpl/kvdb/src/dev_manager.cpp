@@ -41,25 +41,25 @@ void DevManager::RegisterDevCallback()
     }
 }
 
-DevManager &DevManager::GetInstance()
+DevManager& DevManager::GetInstance()
 {
     static DevManager instance;
     return instance;
 }
 
-std::string DevManager::ToUUID(const std::string &networkId) const
+std::string DevManager::ToUUID(const std::string& networkId) const
 {
     return "123456";
 }
 
-std::string DevManager::ToNetworkId(const std::string &uuid) const
+std::string DevManager::ToNetworkId(const std::string& uuid) const
 {
     DetailInfo deviceInfo;
     if (deviceInfos_.Get(uuid, deviceInfo)) {
         return deviceInfo.networkId;
     }
     auto infos = GetRemoteDevices();
-    for (auto &info : infos) {
+    for (auto& info : infos) {
         if (info.uuid == uuid) {
             deviceInfos_.Set(info.uuid, info);
             deviceInfos_.Set(info.networkId, info);
@@ -71,7 +71,7 @@ std::string DevManager::ToNetworkId(const std::string &uuid) const
     return (localInfo_.uuid == uuid) ? localInfo_.networkId : "";
 }
 
-const DevManager::DetailInfo &DevManager::GetLocalDevice()
+const DevManager::DetailInfo& DevManager::GetLocalDevice()
 {
     return localInfo_;
 }
@@ -82,12 +82,12 @@ std::vector<DevManager::DetailInfo> DevManager::GetRemoteDevices() const
     return devices;
 }
 
-void DevManager::Online(const std::string &networkId)
+void DevManager::Online(const std::string& networkId)
 {
     // do nothing
 }
 
-void DevManager::Offline(const std::string &networkId)
+void DevManager::Offline(const std::string& networkId)
 {
     DetailInfo deviceInfo;
     if (deviceInfos_.Get(networkId, deviceInfo)) {
@@ -96,7 +96,7 @@ void DevManager::Offline(const std::string &networkId)
     }
 }
 
-void DevManager::OnChanged(const std::string &networkId)
+void DevManager::OnChanged(const std::string& networkId)
 {
     // do nothing
 }

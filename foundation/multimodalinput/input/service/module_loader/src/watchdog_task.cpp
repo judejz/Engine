@@ -72,7 +72,7 @@ std::string WatchdogTask::GetProcessNameFromProcCmdline(int32_t pid)
     return procCmdlineContent;
 }
 
-bool WatchdogTask::IsNumberic(const std::string &str)
+bool WatchdogTask::IsNumberic(const std::string& str)
 {
     return !str.empty() && std::all_of(str.begin(), str.end(), ::isdigit);
 }
@@ -111,7 +111,7 @@ std::string WatchdogTask::GetSelfProcName()
         MMI_HILOGE("fin.is_open() false");
         return "";
     }
-    char readStr[READ_SIZE] = {'\0'};
+    char readStr[READ_SIZE] = { '\0' };
     fin.getline(readStr, READ_SIZE - 1);
     fin.close();
 
@@ -135,7 +135,7 @@ std::string WatchdogTask::GetSelfProcName()
     return ret;
 }
 
-void WatchdogTask::SendEvent(const std::string &msg, const std::string &eventName)
+void WatchdogTask::SendEvent(const std::string& msg, const std::string& eventName)
 {
     int32_t pid = getpid();
     if (IsProcessDebug(pid)) {
@@ -145,17 +145,10 @@ void WatchdogTask::SendEvent(const std::string &msg, const std::string &eventNam
     uint32_t gid = getgid();
     uint32_t uid = getuid();
     time_t curTime = time(nullptr);
-    std::string sendMsg = std::string((ctime(&curTime) == nullptr) ? "" : ctime(&curTime)) +
-        "\n" + msg + "\n";
+    std::string sendMsg = std::string((ctime(&curTime) == nullptr) ? "" : ctime(&curTime)) + "\n" + msg + "\n";
     HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::FRAMEWORK, eventName,
-        OHOS::HiviewDFX::HiSysEvent::EventType::FAULT,
-        "PID", pid,
-        "TGID", gid,
-        "UID", uid,
-        "MODULE_NAME", THREAD_NAME,
-        "PROCESS_NAME", GetSelfProcName(),
-        "MSG", sendMsg,
-        "STACK", OHOS::HiviewDFX::GetProcessStacktrace());
+        OHOS::HiviewDFX::HiSysEvent::EventType::FAULT, "PID", pid, "TGID", gid, "UID", uid, "MODULE_NAME", THREAD_NAME,
+        "PROCESS_NAME", GetSelfProcName(), "MSG", sendMsg, "STACK", OHOS::HiviewDFX::GetProcessStacktrace());
     MMI_HILOGI("send event [FRAMEWORK,%{public}s], msg=%{public}s", eventName.c_str(), msg.c_str());
 }
 } // namespace MMI

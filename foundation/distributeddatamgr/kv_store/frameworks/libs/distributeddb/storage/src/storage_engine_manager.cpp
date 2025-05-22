@@ -23,29 +23,28 @@
 namespace DistributedDB {
 bool StorageEngineManager::isRegLockStatusListener_ = false;
 std::mutex StorageEngineManager::instanceLock_;
-std::atomic<StorageEngineManager *> StorageEngineManager::instance_{nullptr};
+std::atomic<StorageEngineManager*> StorageEngineManager::instance_ { nullptr };
 std::mutex StorageEngineManager::storageEnginesLock_;
 
 namespace {
-    std::string GetIdentifier(const KvDBProperties &property)
-    {
-        return property.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
-    }
-
-    int GetDatabaseType(const KvDBProperties &property)
-    {
-        return property.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
-    }
-
-    int IsSingleVerType(int databaseType)
-    {
-        return databaseType == KvDBProperties::SINGLE_VER_TYPE_SQLITE ||
-            databaseType == KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL;
-    }
+std::string GetIdentifier(const KvDBProperties& property)
+{
+    return property.GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
 }
 
-StorageEngineManager::StorageEngineManager() : lockStatusListener_(nullptr)
-{}
+int GetDatabaseType(const KvDBProperties& property)
+{
+    return property.GetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::LOCAL_TYPE_SQLITE);
+}
+
+int IsSingleVerType(int databaseType)
+{
+    return databaseType == KvDBProperties::SINGLE_VER_TYPE_SQLITE ||
+           databaseType == KvDBProperties::SINGLE_VER_TYPE_RD_KERNAL;
+}
+} // namespace
+
+StorageEngineManager::StorageEngineManager() : lockStatusListener_(nullptr) {}
 
 StorageEngineManager::~StorageEngineManager()
 {
@@ -54,9 +53,9 @@ StorageEngineManager::~StorageEngineManager()
     }
 }
 
-StorageEngine *StorageEngineManager::GetStorageEngine(const KvDBProperties &property, int &errCode)
+StorageEngine* StorageEngineManager::GetStorageEngine(const KvDBProperties& property, int& errCode)
 {
-    StorageEngineManager *manager = GetInstance();
+    StorageEngineManager* manager = GetInstance();
     if (manager == nullptr) {
         LOGE("[StorageEngineManager] GetInstance failed");
         errCode = -E_OUT_OF_MEMORY;
@@ -82,7 +81,7 @@ StorageEngine *StorageEngineManager::GetStorageEngine(const KvDBProperties &prop
     return storageEngine;
 }
 
-int StorageEngineManager::ReleaseStorageEngine(StorageEngine *storageEngine)
+int StorageEngineManager::ReleaseStorageEngine(StorageEngine* storageEngine)
 {
     if (storageEngine == nullptr) {
         LOGE("[StorageEngineManager] The engine to be released is nullptr");
@@ -99,7 +98,7 @@ int StorageEngineManager::ReleaseStorageEngine(StorageEngine *storageEngine)
         return E_OK;
     }
 
-    StorageEngineManager *manager = GetInstance();
+    StorageEngineManager* manager = GetInstance();
     if (manager == nullptr) {
         LOGE("[StorageEngineManager] Release GetInstance failed");
         return -E_OUT_OF_MEMORY;
@@ -109,9 +108,9 @@ int StorageEngineManager::ReleaseStorageEngine(StorageEngine *storageEngine)
     return manager->ReleaseEngine(storageEngine);
 }
 
-int StorageEngineManager::ForceReleaseStorageEngine(const std::string &identifier)
+int StorageEngineManager::ForceReleaseStorageEngine(const std::string& identifier)
 {
-    StorageEngineManager *manager = GetInstance();
+    StorageEngineManager* manager = GetInstance();
     if (manager == nullptr) {
         LOGE("[StorageEngineManager] Force release GetInstance failed");
         return -E_OUT_OF_MEMORY;
@@ -122,7 +121,7 @@ int StorageEngineManager::ForceReleaseStorageEngine(const std::string &identifie
     return E_OK;
 }
 
-int StorageEngineManager::ExecuteMigration(StorageEngine *storageEngine)
+int StorageEngineManager::ExecuteMigration(StorageEngine* storageEngine)
 {
     if (storageEngine == nullptr) {
         LOGE("storage engine is nullptr can not execute migration!");
@@ -135,7 +134,7 @@ int StorageEngineManager::ExecuteMigration(StorageEngine *storageEngine)
     return -E_INVALID_DB;
 }
 
-StorageEngineManager *StorageEngineManager::GetInstance()
+StorageEngineManager* StorageEngineManager::GetInstance()
 {
     // For Double-Checked Locking, we need check instance_ twice
     if (instance_ == nullptr) {
@@ -163,21 +162,22 @@ int StorageEngineManager::RegisterLockStatusListener()
 {
     int errCode = E_OK;
     lockStatusListener_ = RuntimeContext::GetInstance()->RegisterLockStatusLister(
-        [this](void *lockStatus) {
+        [this](void* lockStatus) {
             if (lockStatus == nullptr) {
                 return;
             }
-            bool isLocked = *static_cast<bool *>(lockStatus);
+            bool isLocked = *static_cast<bool*>(lockStatus);
             LOGD("[StorageEngineManager] Lock status to %d", isLocked);
             if (isLocked) {
                 return;
             }
-            int taskErrCode = RuntimeContext::GetInstance()->ScheduleTask(
-                [this, isLocked] { LockStatusNotifier(isLocked); });
+            int taskErrCode =
+                RuntimeContext::GetInstance()->ScheduleTask([this, isLocked] { LockStatusNotifier(isLocked); });
             if (taskErrCode != E_OK) {
                 LOGE("[StorageEngineManager] LockStatusNotifier ScheduleTask failed : %d", taskErrCode);
             }
-        }, errCode);
+        },
+        errCode);
     return errCode;
 }
 
@@ -185,15 +185,15 @@ void StorageEngineManager::LockStatusNotifier(bool isAccessControlled)
 {
     (void)isAccessControlled;
     std::lock_guard<std::mutex> lockGuard(storageEnginesLock_);
-    StorageEngine *storageEngine = nullptr;
-    for (const auto &item : storageEngines_) {
+    StorageEngine* storageEngine = nullptr;
+    for (const auto& item : storageEngines_) {
         storageEngine = item.second;
         LOGD("Begin to migrate for lock status change");
         (void)ExecuteMigration(storageEngine);
     }
 }
 
-StorageEngine *CreateSingleVerStorageEngine(int databaseType)
+StorageEngine* CreateSingleVerStorageEngine(int databaseType)
 {
     if (databaseType == KvDBProperties::SINGLE_VER_TYPE_SQLITE) {
         return new (std::nothrow) SQLiteSingleVerStorageEngine();
@@ -202,7 +202,7 @@ StorageEngine *CreateSingleVerStorageEngine(int databaseType)
     }
     return nullptr;
 }
-StorageEngine *StorageEngineManager::CreateStorageEngine(const KvDBProperties &property, int &errCode)
+StorageEngine* StorageEngineManager::CreateStorageEngine(const KvDBProperties& property, int& errCode)
 {
     int databaseType = GetDatabaseType(property);
     if (!IsSingleVerType(databaseType)) {
@@ -221,7 +221,7 @@ StorageEngine *StorageEngineManager::CreateStorageEngine(const KvDBProperties &p
     return storageEngine;
 }
 
-StorageEngine *StorageEngineManager::FindStorageEngine(const std::string &identifier)
+StorageEngine* StorageEngineManager::FindStorageEngine(const std::string& identifier)
 {
     std::lock_guard<std::mutex> lockGuard(storageEnginesLock_);
     auto iter = storageEngines_.find(identifier);
@@ -239,21 +239,21 @@ StorageEngine *StorageEngineManager::FindStorageEngine(const std::string &identi
     return nullptr;
 }
 
-void StorageEngineManager::InsertStorageEngine(const std::string &identifier, StorageEngine *&storageEngine)
+void StorageEngineManager::InsertStorageEngine(const std::string& identifier, StorageEngine*& storageEngine)
 {
     std::lock_guard<std::mutex> lockGuard(storageEnginesLock_);
-    storageEngines_.insert(std::pair<std::string, StorageEngine *>(identifier, storageEngine));
+    storageEngines_.insert(std::pair<std::string, StorageEngine*>(identifier, storageEngine));
 }
 
-void StorageEngineManager::EraseStorageEngine(const std::string &identifier)
+void StorageEngineManager::EraseStorageEngine(const std::string& identifier)
 {
     std::lock_guard<std::mutex> lockGuard(storageEnginesLock_);
     storageEngines_.erase(identifier);
 }
 
-void StorageEngineManager::ReleaseResources(const std::string &identifier)
+void StorageEngineManager::ReleaseResources(const std::string& identifier)
 {
-    StorageEngine *storageEngine = nullptr;
+    StorageEngine* storageEngine = nullptr;
 
     {
         std::lock_guard<std::mutex> lockGuard(storageEnginesLock_);
@@ -270,10 +270,10 @@ void StorageEngineManager::ReleaseResources(const std::string &identifier)
     }
 }
 
-int StorageEngineManager::ReleaseEngine(StorageEngine *releaseEngine)
+int StorageEngineManager::ReleaseEngine(StorageEngine* releaseEngine)
 {
     const std::string identifier = releaseEngine->GetIdentifier();
-    StorageEngine *cacheEngine = nullptr;
+    StorageEngine* cacheEngine = nullptr;
 
     {
         std::lock_guard<std::mutex> lockGuard(storageEnginesLock_);
@@ -297,16 +297,14 @@ int StorageEngineManager::ReleaseEngine(StorageEngine *releaseEngine)
     return E_OK;
 }
 
-void StorageEngineManager::EnterGetEngineProcess(const std::string &identifier)
+void StorageEngineManager::EnterGetEngineProcess(const std::string& identifier)
 {
     std::unique_lock<std::mutex> lock(getEngineMutex_);
-    getEngineCondition_.wait(lock, [this, &identifier]() {
-        return this->getEngineSet_.count(identifier) == 0;
-    });
+    getEngineCondition_.wait(lock, [this, &identifier]() { return this->getEngineSet_.count(identifier) == 0; });
     (void)getEngineSet_.insert(identifier);
 }
 
-void StorageEngineManager::ExitGetEngineProcess(const std::string &identifier)
+void StorageEngineManager::ExitGetEngineProcess(const std::string& identifier)
 {
     std::unique_lock<std::mutex> lock(getEngineMutex_);
     (void)getEngineSet_.erase(identifier);

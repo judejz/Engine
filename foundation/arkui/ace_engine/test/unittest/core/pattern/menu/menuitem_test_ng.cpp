@@ -83,11 +83,11 @@ constexpr float MENU_ITEM_SIZE_WIDTH = 100.0f;
 constexpr float MENU_ITEM_SIZE_HEIGHT = 50.0f;
 
 const SizeF FULL_SCREEN_SIZE(FULL_SCREEN_WIDTH, FULL_SCREEN_HEIGHT);
-const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
-const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
-const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" },
-    { "", "" }, { "", "icon4_new" } };
+const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
+const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" }, { "", "icon3" },
+    { "", "" } };
+const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" }, { "", "" },
+    { "", "icon4_new" } };
 const V2::ItemDivider ITEM_DIVIDER = { Dimension(5.f), Dimension(10), Dimension(20), Color(0x000000) };
 } // namespace
 class MenuItemTestNg : public testing::Test {
@@ -652,8 +652,7 @@ HWTEST_F(MenuItemTestNg, MenuItemLayoutAlgorithm001, TestSize.Level1)
     algorithm->Measure(AceType::RawPtr(menuItemNode));
     algorithm->Layout(AceType::RawPtr(menuItemNode));
 
-    props->UpdateUserDefinedIdealSize(
-        CalcSize(CalcLength(MENU_ITEM_SIZE_WIDTH), CalcLength(MENU_ITEM_SIZE_HEIGHT)));
+    props->UpdateUserDefinedIdealSize(CalcSize(CalcLength(MENU_ITEM_SIZE_WIDTH), CalcLength(MENU_ITEM_SIZE_HEIGHT)));
     algorithm->Measure(AceType::RawPtr(menuItemNode));
     EXPECT_TRUE(props->calcLayoutConstraint_->selfIdealSize.has_value());
 }
@@ -813,7 +812,6 @@ HWTEST_F(MenuItemTestNg, MenuItemViewTestNgCreate004, TestSize.Level1)
     EXPECT_NE(leftRow, symbolNode);
 }
 
-
 /**
  * @tc.name: MenuItemViewTestNgSetSelectIcon001
  * @tc.desc: Verify SetSelectIcon.
@@ -902,7 +900,7 @@ HWTEST_F(MenuItemTestNg, MenuItemViewTestNg001, TestSize.Level1)
     MneuItemModelInstance.SetFontSize(Dimension());
     MneuItemModelInstance.SetSelectIconSymbol([](WeakPtr<NG::FrameNode> weakPtr) {});
     MneuItemModelInstance.SetOnChange([](bool onChange) {});
-    std::vector<std::string> families = {"cursive"};
+    std::vector<std::string> families = { "cursive" };
     MneuItemModelInstance.SetFontFamily(families);
     MneuItemModelInstance.SetLabelFontFamily(families);
 
@@ -929,7 +927,7 @@ HWTEST_F(MenuItemTestNg, MenuItemViewTestNg002, TestSize.Level1)
 
     auto itemNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(itemNode, nullptr);
-    FrameNode *frameNode = itemNode.GetRawPtr();
+    FrameNode* frameNode = itemNode.GetRawPtr();
     CHECK_NULL_VOID(frameNode);
     auto itemPattern = itemNode->GetPattern<MenuItemPattern>();
     ASSERT_NE(itemPattern, nullptr);
@@ -938,7 +936,7 @@ HWTEST_F(MenuItemTestNg, MenuItemViewTestNg002, TestSize.Level1)
 
     MneuItemModelInstance.SetSelected(frameNode, true);
     MneuItemModelInstance.SetSelectIconSymbol(frameNode, [](WeakPtr<NG::FrameNode> weakPtr) {});
-    std::vector<std::string> families = {"cursive"};
+    std::vector<std::string> families = { "cursive" };
     MneuItemModelInstance.SetFontFamily(frameNode, families);
 
     MneuItemModelInstance.SetFontColor(frameNode, Color::RED);
@@ -979,14 +977,14 @@ HWTEST_F(MenuItemTestNg, MenuItemViewTestNg003, TestSize.Level1)
 
     auto itemNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(itemNode, nullptr);
-    FrameNode *frameNode = itemNode.GetRawPtr();
+    FrameNode* frameNode = itemNode.GetRawPtr();
     CHECK_NULL_VOID(frameNode);
     auto itemPattern = itemNode->GetPattern<MenuItemPattern>();
     ASSERT_NE(itemPattern, nullptr);
     auto itemProperty = itemNode->GetLayoutProperty<MenuItemLayoutProperty>();
     ASSERT_NE(itemProperty, nullptr);
 
-    std::vector<std::string> families = {"cursive"};
+    std::vector<std::string> families = { "cursive" };
     MneuItemModelInstance.SetLabelFontFamily(frameNode, families);
 
     MneuItemModelInstance.SetLabelFontColor(frameNode, Color::RED);

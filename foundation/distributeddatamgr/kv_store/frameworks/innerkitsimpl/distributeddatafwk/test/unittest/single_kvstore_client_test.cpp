@@ -41,12 +41,12 @@ public:
 };
 
 const std::string VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_SKIPSIZE\":0,"
-        "\"SCHEMA_DEFINE\":{"
-            "\"age\":\"INTEGER, NOT NULL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.age\"]}";
+                                               "\"SCHEMA_MODE\":\"STRICT\","
+                                               "\"SCHEMA_SKIPSIZE\":0,"
+                                               "\"SCHEMA_DEFINE\":{"
+                                               "\"age\":\"INTEGER, NOT NULL\""
+                                               "},"
+                                               "\"SCHEMA_INDEXES\":[\"$.age\"]}";
 
 std::shared_ptr<SingleKvStore> SingleKvStoreClientTest::singleKvStore = nullptr;
 Status SingleKvStoreClientTest::status_ = Status::ERROR;
@@ -54,8 +54,9 @@ Status SingleKvStoreClientTest::status_ = Status::ERROR;
 void SingleKvStoreClientTest::SetUpTestCase(void)
 {
     DistributedKvDataManager manager;
-    Options options = { .createIfMissing = true, .encrypt = false, .autoSync = true,
-                        .kvStoreType = KvStoreType::SINGLE_VERSION };
+    Options options = {
+        .createIfMissing = true, .encrypt = false, .autoSync = true, .kvStoreType = KvStoreType::SINGLE_VERSION
+    };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = std::string("/data/service/el1/public/database/odmf");
@@ -73,11 +74,9 @@ void SingleKvStoreClientTest::TearDownTestCase(void)
     (void)remove("/data/service/el1/public/database/odmf");
 }
 
-void SingleKvStoreClientTest::SetUp(void)
-{}
+void SingleKvStoreClientTest::SetUp(void) {}
 
-void SingleKvStoreClientTest::TearDown(void)
-{}
+void SingleKvStoreClientTest::TearDown(void) {}
 
 class KvStoreObserverTestImpl : public KvStoreObserver {
 public:
@@ -86,15 +85,14 @@ public:
     std::vector<Entry> deleteEntries_;
     bool isClear_ = false;
     KvStoreObserverTestImpl();
-    ~KvStoreObserverTestImpl()
-    {}
+    ~KvStoreObserverTestImpl() {}
 
-    KvStoreObserverTestImpl(const KvStoreObserverTestImpl &) = delete;
-    KvStoreObserverTestImpl &operator=(const KvStoreObserverTestImpl &) = delete;
-    KvStoreObserverTestImpl(KvStoreObserverTestImpl &&) = delete;
-    KvStoreObserverTestImpl &operator=(KvStoreObserverTestImpl &&) = delete;
+    KvStoreObserverTestImpl(const KvStoreObserverTestImpl&) = delete;
+    KvStoreObserverTestImpl& operator=(const KvStoreObserverTestImpl&) = delete;
+    KvStoreObserverTestImpl(KvStoreObserverTestImpl&&) = delete;
+    KvStoreObserverTestImpl& operator=(KvStoreObserverTestImpl&&) = delete;
 
-    void OnChange(const ChangeNotification &changeNotification);
+    void OnChange(const ChangeNotification& changeNotification);
 
     // reset the callCount_ to zero.
     void ResetToZero();
@@ -105,7 +103,7 @@ private:
     uint64_t callCount_ = 0;
 };
 
-void KvStoreObserverTestImpl::OnChange(const ChangeNotification &changeNotification)
+void KvStoreObserverTestImpl::OnChange(const ChangeNotification& changeNotification)
 {
     callCount_++;
     insertEntries_ = changeNotification.GetInsertEntries();
@@ -114,9 +112,7 @@ void KvStoreObserverTestImpl::OnChange(const ChangeNotification &changeNotificat
     isClear_ = changeNotification.IsClear();
 }
 
-KvStoreObserverTestImpl::KvStoreObserverTestImpl()
-{
-}
+KvStoreObserverTestImpl::KvStoreObserverTestImpl() {}
 
 void KvStoreObserverTestImpl::ResetToZero()
 {
@@ -130,19 +126,18 @@ uint64_t KvStoreObserverTestImpl::GetCallCount() const
 
 class KvStoreSyncCallbackTestImpl : public KvStoreSyncCallback {
 public:
-    void SyncCompleted(const std::map<std::string, Status> &results);
+    void SyncCompleted(const std::map<std::string, Status>& results);
 };
 
-void KvStoreSyncCallbackTestImpl::SyncCompleted(const std::map<std::string, Status> &results)
-{}
+void KvStoreSyncCallbackTestImpl::SyncCompleted(const std::map<std::string, Status>& results) {}
 
 /**
-* @tc.name: GetStoreId001
-* @tc.desc: Get a single KvStore instance.
-* @tc.type: FUNC
-* @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
-* @tc.author: hongbo
-*/
+ * @tc.name: GetStoreId001
+ * @tc.desc: Get a single KvStore instance.
+ * @tc.type: FUNC
+ * @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
+ * @tc.author: hongbo
+ */
 HWTEST_F(SingleKvStoreClientTest, GetStoreId001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
@@ -152,18 +147,18 @@ HWTEST_F(SingleKvStoreClientTest, GetStoreId001, TestSize.Level1)
 }
 
 /**
-* @tc.name: PutGetDelete001
-* @tc.desc: put value and delete value
-* @tc.type: FUNC
-* @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
-* @tc.author: hongbo
-*/
+ * @tc.name: PutGetDelete001
+ * @tc.desc: put value and delete value
+ * @tc.type: FUNC
+ * @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
+ * @tc.author: hongbo
+ */
 HWTEST_F(SingleKvStoreClientTest, PutGetDelete001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
 
-    Key skey = {"single_001"};
-    Value sval = {"value_001"};
+    Key skey = { "single_001" };
+    Value sval = { "value_001" };
     auto status = singleKvStore->Put(skey, sval);
     EXPECT_EQ(status, Status::SUCCESS) << "putting data failed";
 
@@ -173,10 +168,10 @@ HWTEST_F(SingleKvStoreClientTest, PutGetDelete001, TestSize.Level1)
     auto notExistStatus = singleKvStore->Delete(skey);
     EXPECT_EQ(notExistStatus, Status::SUCCESS) << "deleting non-existing data failed";
 
-    auto spaceStatus = singleKvStore->Put(skey, {""});
+    auto spaceStatus = singleKvStore->Put(skey, { "" });
     EXPECT_EQ(spaceStatus, Status::SUCCESS) << "putting space failed";
 
-    auto spaceKeyStatus = singleKvStore->Put({""}, {""});
+    auto spaceKeyStatus = singleKvStore->Put({ "" }, { "" });
     EXPECT_NE(spaceKeyStatus, Status::SUCCESS) << "putting space keys failed";
 
     Status validStatus = singleKvStore->Put(skey, sval);
@@ -189,12 +184,12 @@ HWTEST_F(SingleKvStoreClientTest, PutGetDelete001, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetEntriesAndResultSet001
-* @tc.desc: Batch put values and get values.
-* @tc.type: FUNC
-* @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
-* @tc.author: hongbo
-*/
+ * @tc.name: GetEntriesAndResultSet001
+ * @tc.desc: Batch put values and get values.
+ * @tc.type: FUNC
+ * @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
+ * @tc.author: hongbo
+ */
 HWTEST_F(SingleKvStoreClientTest, GetEntriesAndResultSet001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
@@ -204,15 +199,15 @@ HWTEST_F(SingleKvStoreClientTest, GetEntriesAndResultSet001, TestSize.Level1)
     int sum1 = 10;
     std::string prefix = "prefix_";
     for (size_t i = 0; i < sum; i++) {
-        singleKvStore->Put({prefix + std::to_string(i)}, {std::to_string(i)});
+        singleKvStore->Put({ prefix + std::to_string(i) }, { std::to_string(i) });
     }
 
     std::vector<Entry> results;
-    singleKvStore->GetEntries({prefix}, results);
+    singleKvStore->GetEntries({ prefix }, results);
     EXPECT_EQ(results.size(), sum) << "entries size is not equal 10.";
 
     std::shared_ptr<KvStoreResultSet> resultSet;
-    Status status = singleKvStore->GetResultSet({prefix}, resultSet);
+    Status status = singleKvStore->GetResultSet({ prefix }, resultSet);
     EXPECT_EQ(status, Status::SUCCESS);
     EXPECT_EQ(resultSet->GetCount(), sum1) << "resultSet size is not equal 10.";
     resultSet->IsFirst();
@@ -229,7 +224,7 @@ HWTEST_F(SingleKvStoreClientTest, GetEntriesAndResultSet001, TestSize.Level1)
     resultSet->GetEntry(entry);
 
     for (size_t i = 0; i < sum; i++) {
-        singleKvStore->Delete({prefix + std::to_string(i)});
+        singleKvStore->Delete({ prefix + std::to_string(i) });
     }
 
     auto closeResultSetStatus = singleKvStore->CloseResultSet(resultSet);
@@ -237,12 +232,12 @@ HWTEST_F(SingleKvStoreClientTest, GetEntriesAndResultSet001, TestSize.Level1)
 }
 
 /**
-* @tc.name: GetEntriesByDataQuery
-* @tc.desc: Batch put values and get values.
-* @tc.type: FUNC
-* @tc.require: I5GFGR
-* @tc.author: Sven Wang
-*/
+ * @tc.name: GetEntriesByDataQuery
+ * @tc.desc: Batch put values and get values.
+ * @tc.type: FUNC
+ * @tc.require: I5GFGR
+ * @tc.author: Sven Wang
+ */
 HWTEST_F(SingleKvStoreClientTest, GetEntriesByDataQuery, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
@@ -252,7 +247,7 @@ HWTEST_F(SingleKvStoreClientTest, GetEntriesByDataQuery, TestSize.Level1)
     int sum1 = 10;
     std::string prefix = "prefix_";
     for (size_t i = 0; i < sum; i++) {
-        singleKvStore->Put({prefix + std::to_string(i)}, {std::to_string(i)});
+        singleKvStore->Put({ prefix + std::to_string(i) }, { std::to_string(i) });
     }
 
     std::vector<Entry> results;
@@ -279,21 +274,20 @@ HWTEST_F(SingleKvStoreClientTest, GetEntriesByDataQuery, TestSize.Level1)
     resultSet->GetEntry(entry);
 
     for (size_t i = 0; i < sum; i++) {
-        singleKvStore->Delete({prefix + std::to_string(i)});
+        singleKvStore->Delete({ prefix + std::to_string(i) });
     }
 
     auto closeResultSetStatus = singleKvStore->CloseResultSet(resultSet);
     EXPECT_EQ(closeResultSetStatus, Status::SUCCESS) << "close resultSet failed.";
 }
 
-
 /**
-* @tc.name: GetEmptyEntries
-* @tc.desc: Batch get empty values.
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: Sven Wang
-*/
+ * @tc.name: GetEmptyEntries
+ * @tc.desc: Batch get empty values.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: Sven Wang
+ */
 HWTEST_F(SingleKvStoreClientTest, GetEmptyEntries, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
@@ -304,12 +298,12 @@ HWTEST_F(SingleKvStoreClientTest, GetEmptyEntries, TestSize.Level1)
 }
 
 /**
-* @tc.name: Subscribe001
-* @tc.desc: Put data and get callback.
-* @tc.type: FUNC
-* @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
-* @tc.author: hongbo
-*/
+ * @tc.name: Subscribe001
+ * @tc.desc: Put data and get callback.
+ * @tc.type: FUNC
+ * @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
+ * @tc.author: hongbo
+ */
 HWTEST_F(SingleKvStoreClientTest, Subscribe001, TestSize.Level1)
 {
     auto observer = std::make_shared<KvStoreObserverTestImpl>();
@@ -324,12 +318,12 @@ HWTEST_F(SingleKvStoreClientTest, Subscribe001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncCallback001
-* @tc.desc: Register sync callback.
-* @tc.type: FUNC
-* @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
-* @tc.author: hongbo
-*/
+ * @tc.name: SyncCallback001
+ * @tc.desc: Register sync callback.
+ * @tc.type: FUNC
+ * @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
+ * @tc.author: hongbo
+ */
 HWTEST_F(SingleKvStoreClientTest, SyncCallback001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
@@ -341,29 +335,29 @@ HWTEST_F(SingleKvStoreClientTest, SyncCallback001, TestSize.Level1)
     auto unRegStatus = singleKvStore->UnRegisterSyncCallback();
     EXPECT_EQ(unRegStatus, Status::SUCCESS) << "un register sync callback failed.";
 
-    Key skey = {"single_001"};
-    Value sval = {"value_001"};
+    Key skey = { "single_001" };
+    Value sval = { "value_001" };
     singleKvStore->Put(skey, sval);
     singleKvStore->Delete(skey);
 
     std::map<std::string, Status> results;
-    results.insert({"aaa", Status::INVALID_ARGUMENT});
+    results.insert({ "aaa", Status::INVALID_ARGUMENT });
     syncCallback->SyncCompleted(results);
 }
 
 /**
-* @tc.name: RemoveDeviceData001
-* @tc.desc: Remove device data.
-* @tc.type: FUNC
-* @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
-* @tc.author: hongbo
-*/
+ * @tc.name: RemoveDeviceData001
+ * @tc.desc: Remove device data.
+ * @tc.type: FUNC
+ * @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
+ * @tc.author: hongbo
+ */
 HWTEST_F(SingleKvStoreClientTest, RemoveDeviceData001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
 
-    Key skey = {"single_001"};
-    Value sval = {"value_001"};
+    Key skey = { "single_001" };
+    Value sval = { "value_001" };
     singleKvStore->Put(skey, sval);
 
     std::string deviceId = "no_exist_device_id";
@@ -377,12 +371,12 @@ HWTEST_F(SingleKvStoreClientTest, RemoveDeviceData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncData001
-* @tc.desc: Synchronize device data.
-* @tc.type: FUNC
-* @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
-* @tc.author: hongbo
-*/
+ * @tc.name: SyncData001
+ * @tc.desc: Synchronize device data.
+ * @tc.type: FUNC
+ * @tc.require: SR000DORPS AR000DPRQ7 AR000DDPRPL
+ * @tc.author: hongbo
+ */
 HWTEST_F(SingleKvStoreClientTest, SyncData001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
@@ -393,12 +387,12 @@ HWTEST_F(SingleKvStoreClientTest, SyncData001, TestSize.Level1)
 }
 
 /**
-* @tc.name: TestSchemaStoreC001
-* @tc.desc: Test schema single store.
-* @tc.type: FUNC
-* @tc.require: AR000DPSF1
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name: TestSchemaStoreC001
+ * @tc.desc: Test schema single store.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSF1
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(SingleKvStoreClientTest, TestSchemaStoreC001, TestSize.Level1)
 {
     std::shared_ptr<SingleKvStore> schemasingleKvStore;
@@ -417,8 +411,8 @@ HWTEST_F(SingleKvStoreClientTest, TestSchemaStoreC001, TestSize.Level1)
     auto result = schemasingleKvStore->GetStoreId();
     EXPECT_EQ(result.storeId, "schema_store_id");
 
-    Key testKey = {"TestSchemaStoreC001_key"};
-    Value testValue = {"{\"age\":10}"};
+    Key testKey = { "TestSchemaStoreC001_key" };
+    Value testValue = { "{\"age\":10}" };
     auto testStatus = schemasingleKvStore->Put(testKey, testValue);
     EXPECT_EQ(testStatus, Status::SUCCESS) << "putting data failed";
     Value resultValue;
@@ -428,12 +422,12 @@ HWTEST_F(SingleKvStoreClientTest, TestSchemaStoreC001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncData001
-* @tc.desc: Synchronize device data.
-* @tc.type: FUNC
-* @tc.require: SR000DOGQE AR000DPUAN
-* @tc.author: wangtao
-*/
+ * @tc.name: SyncData001
+ * @tc.desc: Synchronize device data.
+ * @tc.type: FUNC
+ * @tc.require: SR000DOGQE AR000DPUAN
+ * @tc.author: wangtao
+ */
 HWTEST_F(SingleKvStoreClientTest, SyncData002, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
@@ -445,16 +439,16 @@ HWTEST_F(SingleKvStoreClientTest, SyncData002, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncData002
-* @tc.desc: Set sync parameters - success.
-* @tc.type: FUNC
-* @tc.require: SR000DOGQE AR000DPUAO
-* @tc.author: wangtao
-*/
+ * @tc.name: SyncData002
+ * @tc.desc: Set sync parameters - success.
+ * @tc.type: FUNC
+ * @tc.require: SR000DOGQE AR000DPUAO
+ * @tc.author: wangtao
+ */
 HWTEST_F(SingleKvStoreClientTest, SetSync001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
-    KvSyncParam syncParam{ 500 }; // 500ms
+    KvSyncParam syncParam { 500 }; // 500ms
     auto ret = singleKvStore->SetSyncParam(syncParam);
     EXPECT_EQ(ret, Status::SUCCESS) << "set sync param should return success";
 
@@ -464,16 +458,16 @@ HWTEST_F(SingleKvStoreClientTest, SetSync001, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncData002
-* @tc.desc: Set sync parameters - failed.
-* @tc.type: FUNC
-* @tc.require: SR000DOGQE AR000DPUAO
-* @tc.author: wangtao
-*/
+ * @tc.name: SyncData002
+ * @tc.desc: Set sync parameters - failed.
+ * @tc.type: FUNC
+ * @tc.require: SR000DOGQE AR000DPUAO
+ * @tc.author: wangtao
+ */
 HWTEST_F(SingleKvStoreClientTest, SetSync002, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
-    KvSyncParam syncParam2{ 50 }; // 50ms
+    KvSyncParam syncParam2 { 50 }; // 50ms
     auto ret = singleKvStore->SetSyncParam(syncParam2);
     EXPECT_NE(ret, Status::SUCCESS) << "set sync param should not return success";
 
@@ -483,12 +477,12 @@ HWTEST_F(SingleKvStoreClientTest, SetSync002, TestSize.Level1)
 }
 
 /**
-* @tc.name: SingleKvStoreDdmPutBatch001
-* @tc.desc: Batch put data.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: SingleKvStoreDdmPutBatch001
+ * @tc.desc: Batch put data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmPutBatch001, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -526,12 +520,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmPutBatch001, TestSize.Level2)
 }
 
 /**
-* @tc.name: SingleKvStoreDdmPutBatch002
-* @tc.desc: Batch update data.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: SingleKvStoreDdmPutBatch002
+ * @tc.desc: Batch update data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmPutBatch002, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -586,12 +580,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmPutBatch002, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmPutBatch003
-* @tc.desc: Batch put data that contains invalid data.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmPutBatch003
+ * @tc.desc: Batch put data that contains invalid data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmPutBatch003, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -613,12 +607,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmPutBatch003, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmPutBatch004
-* @tc.desc: Batch put data that contains invalid data.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmPutBatch004
+ * @tc.desc: Batch put data that contains invalid data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmPutBatch004, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -650,12 +644,12 @@ static std::string SingleGenerate1025KeyLen()
 }
 
 /**
-* @tc.name: DdmPutBatch005
-* @tc.desc: Batch put data that contains invalid data.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmPutBatch005
+ * @tc.desc: Batch put data that contains invalid data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmPutBatch005, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -677,12 +671,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmPutBatch005, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmPutBatch006
-* @tc.desc: Batch put large data.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmPutBatch006
+ * @tc.desc: Batch put large data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmPutBatch006, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -725,12 +719,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmPutBatch006, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmDeleteBatch001
-* @tc.desc: Batch delete data.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmDeleteBatch001
+ * @tc.desc: Batch delete data.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch001, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -765,12 +759,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch001, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmDeleteBatch002
-* @tc.desc: Batch delete data when some keys are not in KvStore.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmDeleteBatch002
+ * @tc.desc: Batch delete data when some keys are not in KvStore.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch002, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -806,12 +800,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch002, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmDeleteBatch003
-* @tc.desc: Batch delete data when some keys are invalid.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmDeleteBatch003
+ * @tc.desc: Batch delete data when some keys are invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch003, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -846,12 +840,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch003, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmDeleteBatch004
-* @tc.desc: Batch delete data when some keys are invalid.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmDeleteBatch004
+ * @tc.desc: Batch delete data when some keys are invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch004, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -891,12 +885,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch004, TestSize.Level2)
 }
 
 /**
-* @tc.name: DdmDeleteBatch005
-* @tc.desc: Batch delete data when some keys are invalid.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: DdmDeleteBatch005
+ * @tc.desc: Batch delete data when some keys are invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch005, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -937,12 +931,12 @@ HWTEST_F(SingleKvStoreClientTest, DdmDeleteBatch005, TestSize.Level2)
 }
 
 /**
-* @tc.name: Transaction001
-* @tc.desc: Batch delete data when some keys are invalid.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: Transaction001
+ * @tc.desc: Batch delete data when some keys are invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, Transaction001, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -975,7 +969,7 @@ HWTEST_F(SingleKvStoreClientTest, Transaction001, TestSize.Level2)
     status = singleKvStore->StartTransaction();
     EXPECT_EQ(Status::SUCCESS, status) << "SingleKvStore startTransaction return wrong status";
 
-    status = singleKvStore->Put(key1, value1);  // insert or update key-value
+    status = singleKvStore->Put(key1, value1); // insert or update key-value
     EXPECT_EQ(Status::SUCCESS, status) << "SingleKvStore put data return wrong status";
     status = singleKvStore->PutBatch(entries);
     EXPECT_EQ(Status::SUCCESS, status) << "SingleKvStore putbatch data return wrong status";
@@ -994,12 +988,12 @@ HWTEST_F(SingleKvStoreClientTest, Transaction001, TestSize.Level2)
 }
 
 /**
-* @tc.name: Transaction002
-* @tc.desc: Batch delete data when some keys are invalid.
-* @tc.type: FUNC
-* @tc.require: AR000DPSEA
-* @tc.author: shanshuangshuang
-*/
+ * @tc.name: Transaction002
+ * @tc.desc: Batch delete data when some keys are invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPSEA
+ * @tc.author: shanshuangshuang
+ */
 HWTEST_F(SingleKvStoreClientTest, Transaction002, TestSize.Level2)
 {
     EXPECT_NE(nullptr, singleKvStore) << "singleKvStore is nullptr";
@@ -1032,7 +1026,7 @@ HWTEST_F(SingleKvStoreClientTest, Transaction002, TestSize.Level2)
     status = singleKvStore->StartTransaction();
     EXPECT_EQ(Status::SUCCESS, status) << "SingleKvStore startTransaction return wrong status";
 
-    status = singleKvStore->Put(key1, value1);  // insert or update key-value
+    status = singleKvStore->Put(key1, value1); // insert or update key-value
     EXPECT_EQ(Status::SUCCESS, status) << "SingleKvStore put data return wrong status";
     status = singleKvStore->PutBatch(entries);
     EXPECT_EQ(Status::SUCCESS, status) << "SingleKvStore putbatch data return wrong status";
@@ -1055,12 +1049,12 @@ HWTEST_F(SingleKvStoreClientTest, Transaction002, TestSize.Level2)
 }
 
 /**
-* @tc.name: DeviceSync001
-* @tc.desc: Test sync enable.
-* @tc.type: FUNC
-* @tc.require:AR000EPAM8 AR000EPAMD
-* @tc.author: HongBo
-*/
+ * @tc.name: DeviceSync001
+ * @tc.desc: Test sync enable.
+ * @tc.type: FUNC
+ * @tc.require:AR000EPAM8 AR000EPAMD
+ * @tc.author: HongBo
+ */
 HWTEST_F(SingleKvStoreClientTest, DeviceSync001, TestSize.Level1)
 {
     std::shared_ptr<SingleKvStore> schemasingleKvStore;
@@ -1084,12 +1078,12 @@ HWTEST_F(SingleKvStoreClientTest, DeviceSync001, TestSize.Level1)
 }
 
 /**
-* @tc.name: DeviceSync002
-* @tc.desc: Test sync enable.
-* @tc.type: FUNC
-* @tc.require:SR000EPA22 AR000EPAM9
-* @tc.author: HongBo
-*/
+ * @tc.name: DeviceSync002
+ * @tc.desc: Test sync enable.
+ * @tc.type: FUNC
+ * @tc.require:SR000EPA22 AR000EPAM9
+ * @tc.author: HongBo
+ */
 HWTEST_F(SingleKvStoreClientTest, DeviceSync002, TestSize.Level1)
 {
     std::shared_ptr<SingleKvStore> schemasingleKvStore;
@@ -1107,21 +1101,20 @@ HWTEST_F(SingleKvStoreClientTest, DeviceSync002, TestSize.Level1)
     auto result = schemasingleKvStore->GetStoreId();
     EXPECT_EQ(result.storeId, "schema_store_id002");
 
-    std::vector<std::string> local = {"A", "B"};
-    std::vector<std::string> remote = {"C", "D"};
+    std::vector<std::string> local = { "A", "B" };
+    std::vector<std::string> remote = { "C", "D" };
     auto testStatus = schemasingleKvStore->SetCapabilityRange(local, remote);
     EXPECT_EQ(testStatus, Status::SUCCESS) << "set range fail";
     manager.DeleteKvStore(appId, storeId, options.baseDir);
 }
 
-
 /**
-* @tc.name: DisableCapability
-* @tc.desc: disable capability
-* @tc.type: FUNC
-* @tc.require: I605H3
-* @tc.author: WangKai
-*/
+ * @tc.name: DisableCapability
+ * @tc.desc: disable capability
+ * @tc.type: FUNC
+ * @tc.require: I605H3
+ * @tc.author: WangKai
+ */
 HWTEST_F(SingleKvStoreClientTest, DisableCapability, TestSize.Level1)
 {
     std::shared_ptr<SingleKvStore> singleKvStore;
@@ -1145,16 +1138,16 @@ HWTEST_F(SingleKvStoreClientTest, DisableCapability, TestSize.Level1)
 }
 
 /**
-* @tc.name: SyncWithCondition001
-* @tc.desc: sync device data with condition;
-* @tc.type: FUNC
-* @tc.require: AR000GH097
-* @tc.author: liuwenhui
-*/
+ * @tc.name: SyncWithCondition001
+ * @tc.desc: sync device data with condition;
+ * @tc.type: FUNC
+ * @tc.require: AR000GH097
+ * @tc.author: liuwenhui
+ */
 HWTEST_F(SingleKvStoreClientTest, SyncWithCondition001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
-    std::vector<std::string> deviceIds = {"invalid_device_id1", "invalid_device_id2"};
+    std::vector<std::string> deviceIds = { "invalid_device_id1", "invalid_device_id2" };
     DataQuery dataQuery;
     dataQuery.KeyPrefix("name");
     auto syncStatus = singleKvStore->Sync(deviceIds, SyncMode::PUSH, dataQuery, nullptr);
@@ -1171,7 +1164,7 @@ HWTEST_F(SingleKvStoreClientTest, SyncWithCondition001, TestSize.Level1)
 HWTEST_F(SingleKvStoreClientTest, SubscribeWithQuery001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
-    std::vector<std::string> deviceIds = {"invalid_device_id1", "invalid_device_id2"};
+    std::vector<std::string> deviceIds = { "invalid_device_id1", "invalid_device_id2" };
     DataQuery dataQuery;
     dataQuery.KeyPrefix("name");
     auto syncStatus = singleKvStore->SubscribeWithQuery(deviceIds, dataQuery);
@@ -1188,7 +1181,7 @@ HWTEST_F(SingleKvStoreClientTest, SubscribeWithQuery001, TestSize.Level1)
 HWTEST_F(SingleKvStoreClientTest, UnSubscribeWithQuery001, TestSize.Level1)
 {
     EXPECT_NE(singleKvStore, nullptr) << "kvStorePtr is null.";
-    std::vector<std::string> deviceIds = {"invalid_device_id1", "invalid_device_id2"};
+    std::vector<std::string> deviceIds = { "invalid_device_id1", "invalid_device_id2" };
     DataQuery dataQuery;
     dataQuery.KeyPrefix("name");
     auto unSubscribeStatus = singleKvStore->UnsubscribeWithQuery(deviceIds, dataQuery);
@@ -1205,7 +1198,7 @@ HWTEST_F(SingleKvStoreClientTest, UnSubscribeWithQuery001, TestSize.Level1)
 HWTEST_F(SingleKvStoreClientTest, CloudSync001, TestSize.Level1)
 {
     std::shared_ptr<SingleKvStore> cloudSyncKvStore = nullptr;
-    DistributedKvDataManager manager{};
+    DistributedKvDataManager manager {};
     Options options;
     options.encrypt = true;
     options.securityLevel = S1;
@@ -1214,10 +1207,7 @@ HWTEST_F(SingleKvStoreClientTest, CloudSync001, TestSize.Level1)
     options.baseDir = "/data/service/el1/public/database/odmf";
     options.schema = VALID_SCHEMA_STRICT_DEFINE;
     options.isPublic = true;
-    options.cloudConfig = {
-        .enableCloud = true,
-        .autoSync = true
-    };
+    options.cloudConfig = { .enableCloud = true, .autoSync = true };
     AppId appId = { "odmf" };
     StoreId storeId = { "cloud_store_id" };
     (void)manager.GetSingleKvStore(options, appId, storeId, cloudSyncKvStore);
@@ -1236,7 +1226,7 @@ HWTEST_F(SingleKvStoreClientTest, CloudSync001, TestSize.Level1)
 HWTEST_F(SingleKvStoreClientTest, CloudSync002, TestSize.Level1)
 {
     std::shared_ptr<SingleKvStore> cloudSyncKvStore = nullptr;
-    DistributedKvDataManager manager{};
+    DistributedKvDataManager manager {};
     Options options;
     options.encrypt = true;
     options.securityLevel = S1;

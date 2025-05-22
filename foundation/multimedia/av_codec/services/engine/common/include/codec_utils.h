@@ -46,8 +46,8 @@ struct ScalePara {
 };
 struct Scale {
 public:
-    int32_t Init(const ScalePara &scalePara, uint8_t **dstData, int32_t *dstLineSize);
-    int32_t Convert(uint8_t **srcData, const int32_t *srcLineSize, uint8_t **dstData, int32_t *dstLineSize);
+    int32_t Init(const ScalePara& scalePara, uint8_t** dstData, int32_t* dstLineSize);
+    int32_t Convert(uint8_t** srcData, const int32_t* srcLineSize, uint8_t** dstData, int32_t* dstLineSize);
 
 private:
     ScalePara scalePara_;
@@ -56,23 +56,23 @@ private:
 struct SurfaceInfo {
     uint32_t surfaceStride = 0;
     sptr<SyncFence> surfaceFence = nullptr;
-    uint8_t **scaleData = nullptr;
-    int32_t *scaleLineSize = nullptr;
+    uint8_t** scaleData = nullptr;
+    int32_t* scaleLineSize = nullptr;
 };
-GraphicPixelFormat TranslateSurfaceFormat(const VideoPixelFormat &surfaceFormat);
+GraphicPixelFormat TranslateSurfaceFormat(const VideoPixelFormat& surfaceFormat);
 VideoPixelFormat ConvertPixelFormatFromFFmpeg(int32_t ffmpegPixelFormat);
 AVPixelFormat ConvertPixelFormatToFFmpeg(VideoPixelFormat pixelFormat);
-GraphicTransformType TranslateSurfaceRotation(const VideoRotation &rotation);
-int32_t ConvertVideoFrame(std::shared_ptr<Scale> *scale, std::shared_ptr<AVFrame> frame, uint8_t **dstData,
-                          int32_t *dstLineSize, AVPixelFormat dstPixFmt);
-int32_t WriteSurfaceData(const std::shared_ptr<AVMemory> &memory, struct SurfaceInfo &surfaceInfo,
-                         const Format &format);
-int32_t WriteBufferData(const std::shared_ptr<AVMemory> &memory, uint8_t **scaleData, int32_t *scaleLineSize,
-                        const Format &format);
+GraphicTransformType TranslateSurfaceRotation(const VideoRotation& rotation);
+int32_t ConvertVideoFrame(std::shared_ptr<Scale>* scale, std::shared_ptr<AVFrame> frame, uint8_t** dstData,
+    int32_t* dstLineSize, AVPixelFormat dstPixFmt);
+int32_t WriteSurfaceData(
+    const std::shared_ptr<AVMemory>& memory, struct SurfaceInfo& surfaceInfo, const Format& format);
+int32_t WriteBufferData(
+    const std::shared_ptr<AVMemory>& memory, uint8_t** scaleData, int32_t* scaleLineSize, const Format& format);
 
 std::string AVStrError(int errnum);
-bool IsYuvFormat(VideoPixelFormat &format);
-bool IsRgbFormat(VideoPixelFormat &format);
+bool IsYuvFormat(VideoPixelFormat& format);
+bool IsRgbFormat(VideoPixelFormat& format);
 } // namespace Codec
 } // namespace MediaAVCodec
 } // namespace OHOS

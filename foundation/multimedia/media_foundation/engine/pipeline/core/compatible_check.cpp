@@ -46,75 +46,72 @@ static inline bool IsDiscreteAllowed(uint8_t flags)
 
 template<typename T>
 bool CapabilityValueCheck(CapabilityID key, std::pair<const Plugin::ValueType&, const Plugin::ValueType&> inVals,
-                          uint8_t flags, std::function<int(T,T)> cmpFunc, Plugin::ValueType& outValue);
+    uint8_t flags, std::function<int(T, T)> cmpFunc, Plugin::ValueType& outValue);
 
-template <typename T>
-bool FixInvalDiscCapValCheck(CapabilityID key, const Plugin::ValueType& val1, const Plugin::ValueType& val2,
-                             Plugin::ValueType& outValue)
+template<typename T>
+bool FixInvalDiscCapValCheck(
+    CapabilityID key, const Plugin::ValueType& val1, const Plugin::ValueType& val2, Plugin::ValueType& outValue)
 {
-    return CapabilityValueCheck<T>(key, {val1, val2}, ALLOW_FIXED | ALLOW_INTERVAL | ALLOW_DISCRETE,
-        [](T a, T b) {
-        return a - b;
-        }, outValue);
+    return CapabilityValueCheck<T>(
+        key, { val1, val2 }, ALLOW_FIXED | ALLOW_INTERVAL | ALLOW_DISCRETE, [](T a, T b) { return a - b; }, outValue);
 }
 
-template <typename T, typename U>
-bool FixDiscCapValCheck(CapabilityID key, const Plugin::ValueType& val1, const Plugin::ValueType& val2,
-                        Plugin::ValueType& outValue)
+template<typename T, typename U>
+bool FixDiscCapValCheck(
+    CapabilityID key, const Plugin::ValueType& val1, const Plugin::ValueType& val2, Plugin::ValueType& outValue)
 {
-    return CapabilityValueCheck<T>(key, {val1, val2}, ALLOW_FIXED | ALLOW_DISCRETE, [](T a, T b) {
-        return static_cast<U>(a) - static_cast<U>(b);
-    }, outValue);
+    return CapabilityValueCheck<T>(
+        key, { val1, val2 }, ALLOW_FIXED | ALLOW_DISCRETE,
+        [](T a, T b) { return static_cast<U>(a) - static_cast<U>(b); }, outValue);
 }
 
 static std::vector<CapabilityID> g_allCapabilityId = {
-    CapabilityID::AUDIO_SAMPLE_RATE, // 0
-    CapabilityID::AUDIO_CHANNELS, // 1
-    CapabilityID::AUDIO_CHANNEL_LAYOUT, // 2
-    CapabilityID::AUDIO_SAMPLE_FORMAT, // 3
-    CapabilityID::AUDIO_MPEG_VERSION, // 4
-    CapabilityID::AUDIO_MPEG_LAYER, // 5
-    CapabilityID::AUDIO_AAC_PROFILE, // 6
-    CapabilityID::AUDIO_AAC_LEVEL, // 7
+    CapabilityID::AUDIO_SAMPLE_RATE,       // 0
+    CapabilityID::AUDIO_CHANNELS,          // 1
+    CapabilityID::AUDIO_CHANNEL_LAYOUT,    // 2
+    CapabilityID::AUDIO_SAMPLE_FORMAT,     // 3
+    CapabilityID::AUDIO_MPEG_VERSION,      // 4
+    CapabilityID::AUDIO_MPEG_LAYER,        // 5
+    CapabilityID::AUDIO_AAC_PROFILE,       // 6
+    CapabilityID::AUDIO_AAC_LEVEL,         // 7
     CapabilityID::AUDIO_AAC_STREAM_FORMAT, // 8
-    CapabilityID::VIDEO_PIXEL_FORMAT, // 9
+    CapabilityID::VIDEO_PIXEL_FORMAT,      // 9
     CapabilityID::VIDEO_BIT_STREAM_FORMAT, // 10
-    CapabilityID::MEDIA_BITRATE, // 11
+    CapabilityID::MEDIA_BITRATE,           // 11
 };
 
-template <typename T>
+template<typename T>
 bool ExtractFixedCap(const Plugin::ValueType& value, Plugin::ValueType& fixedValue);
 static std::map<CapabilityID, std::function<bool(const Plugin::ValueType&, Plugin::ValueType&)>> g_capExtrMap = {
-    {g_allCapabilityId[0], ExtractFixedCap<uint32_t>}, // 0
-    {g_allCapabilityId[1], ExtractFixedCap<uint32_t>}, // 1
-    {g_allCapabilityId[2], ExtractFixedCap<Plugin::AudioChannelLayout>}, // 2
-    {g_allCapabilityId[3], ExtractFixedCap<Plugin::AudioSampleFormat>}, // 3
-    {g_allCapabilityId[4], ExtractFixedCap<uint32_t>}, // 4
-    {g_allCapabilityId[5], ExtractFixedCap<uint32_t>}, // 5
-    {g_allCapabilityId[6], ExtractFixedCap<Plugin::AudioAacProfile>}, // 6
-    {g_allCapabilityId[7], ExtractFixedCap<uint32_t>}, // 7
-    {g_allCapabilityId[8], ExtractFixedCap<Plugin::AudioAacStreamFormat>}, // 8
-    {g_allCapabilityId[9], ExtractFixedCap<Plugin::VideoPixelFormat>}, // 9
-    {g_allCapabilityId[10], ExtractFixedCap<Plugin::VideoBitStreamFormat>}, // 10
-    {g_allCapabilityId[11], ExtractFixedCap<int64_t>}, // 11
+    { g_allCapabilityId[0], ExtractFixedCap<uint32_t> },                      // 0
+    { g_allCapabilityId[1], ExtractFixedCap<uint32_t> },                      // 1
+    { g_allCapabilityId[2], ExtractFixedCap<Plugin::AudioChannelLayout> },    // 2
+    { g_allCapabilityId[3], ExtractFixedCap<Plugin::AudioSampleFormat> },     // 3
+    { g_allCapabilityId[4], ExtractFixedCap<uint32_t> },                      // 4
+    { g_allCapabilityId[5], ExtractFixedCap<uint32_t> },                      // 5
+    { g_allCapabilityId[6], ExtractFixedCap<Plugin::AudioAacProfile> },       // 6
+    { g_allCapabilityId[7], ExtractFixedCap<uint32_t> },                      // 7
+    { g_allCapabilityId[8], ExtractFixedCap<Plugin::AudioAacStreamFormat> },  // 8
+    { g_allCapabilityId[9], ExtractFixedCap<Plugin::VideoPixelFormat> },      // 9
+    { g_allCapabilityId[10], ExtractFixedCap<Plugin::VideoBitStreamFormat> }, // 10
+    { g_allCapabilityId[11], ExtractFixedCap<int64_t> },                      // 11
 };
-using CheckFunc = std::function<bool(Capability::Key key, const Plugin::ValueType& val1, const Plugin::ValueType& val2,
-        Plugin::ValueType& outValue)>;
+using CheckFunc = std::function<bool(
+    Capability::Key key, const Plugin::ValueType& val1, const Plugin::ValueType& val2, Plugin::ValueType& outValue)>;
 static std::map<CapabilityID, CheckFunc> g_capabilityValueCheckMap = {
-    {g_allCapabilityId[0], FixInvalDiscCapValCheck<uint32_t>}, // 0
-    {g_allCapabilityId[1], FixInvalDiscCapValCheck<uint32_t>}, // 1
-    {g_allCapabilityId[2], FixDiscCapValCheck<Plugin::AudioChannelLayout, uint64_t>}, // 2
-    {g_allCapabilityId[3], FixDiscCapValCheck<Plugin::AudioSampleFormat, uint8_t>}, // 3
-    {g_allCapabilityId[4], FixInvalDiscCapValCheck<uint32_t>}, // 4
-    {g_allCapabilityId[5], FixInvalDiscCapValCheck<uint32_t>}, // 5
-    {g_allCapabilityId[6], FixDiscCapValCheck<Plugin::AudioAacProfile, uint8_t>}, // 6
-    {g_allCapabilityId[7], FixInvalDiscCapValCheck<uint32_t>}, // 7
-    {g_allCapabilityId[8], FixDiscCapValCheck<Plugin::AudioAacStreamFormat, uint8_t>}, // 8
-    {g_allCapabilityId[9], FixDiscCapValCheck<Plugin::VideoPixelFormat, uint32_t>}, // 9
-    {g_allCapabilityId[10], FixDiscCapValCheck<Plugin::VideoBitStreamFormat, uint32_t>}, // 10
-    {g_allCapabilityId[11], FixInvalDiscCapValCheck<int64_t>}, // 11
+    { g_allCapabilityId[0], FixInvalDiscCapValCheck<uint32_t> },                           // 0
+    { g_allCapabilityId[1], FixInvalDiscCapValCheck<uint32_t> },                           // 1
+    { g_allCapabilityId[2], FixDiscCapValCheck<Plugin::AudioChannelLayout, uint64_t> },    // 2
+    { g_allCapabilityId[3], FixDiscCapValCheck<Plugin::AudioSampleFormat, uint8_t> },      // 3
+    { g_allCapabilityId[4], FixInvalDiscCapValCheck<uint32_t> },                           // 4
+    { g_allCapabilityId[5], FixInvalDiscCapValCheck<uint32_t> },                           // 5
+    { g_allCapabilityId[6], FixDiscCapValCheck<Plugin::AudioAacProfile, uint8_t> },        // 6
+    { g_allCapabilityId[7], FixInvalDiscCapValCheck<uint32_t> },                           // 7
+    { g_allCapabilityId[8], FixDiscCapValCheck<Plugin::AudioAacStreamFormat, uint8_t> },   // 8
+    { g_allCapabilityId[9], FixDiscCapValCheck<Plugin::VideoPixelFormat, uint32_t> },      // 9
+    { g_allCapabilityId[10], FixDiscCapValCheck<Plugin::VideoBitStreamFormat, uint32_t> }, // 10
+    { g_allCapabilityId[11], FixInvalDiscCapValCheck<int64_t> },                           // 11
 };
-
 
 static bool StringEqIgnoreCase(const std::string& s1, const std::string& s2)
 {
@@ -157,7 +154,7 @@ bool IsSubsetMime(const std::string& subset, const std::string& universe)
     return true;
 }
 
-template <typename T>
+template<typename T>
 T Max(T val1, T val2, std::function<int(T, T)> compareFunc)
 {
     if (compareFunc(val1, val2) >= 0) {
@@ -166,7 +163,7 @@ T Max(T val1, T val2, std::function<int(T, T)> compareFunc)
     return val2;
 }
 
-template <typename T>
+template<typename T>
 T Min(T val1, T val2, std::function<int(T, T)> compareFunc)
 {
     if (compareFunc(val1, val2) <= 0) {
@@ -175,9 +172,9 @@ T Min(T val1, T val2, std::function<int(T, T)> compareFunc)
     return val2;
 }
 
-template <typename T>
+template<typename T>
 bool FFCapabilityCheck(const Plugin::FixedCapability<T>& v1, const Plugin::FixedCapability<T>& v2,
-                       std::function<int(T,T)>& cmpFunc, Plugin::ValueType& outValue)
+    std::function<int(T, T)>& cmpFunc, Plugin::ValueType& outValue)
 {
     if (cmpFunc(v1, v2) == 0) {
         outValue = v1;
@@ -186,9 +183,9 @@ bool FFCapabilityCheck(const Plugin::FixedCapability<T>& v1, const Plugin::Fixed
     return false;
 }
 
-template <typename T>
+template<typename T>
 bool FICapabilityCheck(const Plugin::FixedCapability<T>& v1, const Plugin::IntervalCapability<T>& v2,
-                       const std::function<int(T,T)>& cmpFunc, Plugin::ValueType& outValue)
+    const std::function<int(T, T)>& cmpFunc, Plugin::ValueType& outValue)
 {
     T max = Max(v2.first, v2.second, cmpFunc);
     T min = Min(v2.first, v2.second, cmpFunc);
@@ -199,20 +196,20 @@ bool FICapabilityCheck(const Plugin::FixedCapability<T>& v1, const Plugin::Inter
     return false;
 }
 
-template <typename T>
+template<typename T>
 bool FDCapabilityCheck(const Plugin::FixedCapability<T>& v1, const Plugin::DiscreteCapability<T>& v2,
-                       const std::function<int(T,T)>& cmpFunc, Plugin::ValueType& outValue)
+    const std::function<int(T, T)>& cmpFunc, Plugin::ValueType& outValue)
 {
-    if (std::any_of(v2.begin(), v2.end(), [&v1, &cmpFunc](const T& tmp){return cmpFunc(tmp, v1) == 0;})) {
+    if (std::any_of(v2.begin(), v2.end(), [&v1, &cmpFunc](const T& tmp) { return cmpFunc(tmp, v1) == 0; })) {
         outValue = v1;
         return true;
     }
     return false;
 }
 
-template <typename T>
+template<typename T>
 bool IICapabilityCheck(const Plugin::IntervalCapability<T>& v1, const Plugin::IntervalCapability<T>& v2,
-                       const std::function<int(T,T)>& cmpFunc, Plugin::ValueType& outValue)
+    const std::function<int(T, T)>& cmpFunc, Plugin::ValueType& outValue)
 {
     T max1 = Max(v1.first, v1.second, cmpFunc);
     T min1 = Min(v1.first, v1.second, cmpFunc);
@@ -231,9 +228,9 @@ bool IICapabilityCheck(const Plugin::IntervalCapability<T>& v1, const Plugin::In
     return true;
 }
 
-template <typename T>
+template<typename T>
 bool IDCapabilityCheck(const Plugin::IntervalCapability<T>& v1, const Plugin::DiscreteCapability<T>& v2,
-                       const std::function<int(T,T)>& cmpFunc, Plugin::ValueType& outValue)
+    const std::function<int(T, T)>& cmpFunc, Plugin::ValueType& outValue)
 {
     Plugin::DiscreteCapability<T> tmpOut;
     for (const auto& oneValue : v2) {
@@ -252,13 +249,13 @@ bool IDCapabilityCheck(const Plugin::IntervalCapability<T>& v1, const Plugin::Di
     return true;
 }
 
-template <typename T>
+template<typename T>
 bool DDCapabilityCheck(const Plugin::DiscreteCapability<T>& v1, const Plugin::DiscreteCapability<T>& v2,
-                       const std::function<int(T,T)>& cmpFunc, Plugin::ValueType& outValue)
+    const std::function<int(T, T)>& cmpFunc, Plugin::ValueType& outValue)
 {
     Plugin::DiscreteCapability<T> tmpOut;
     for (const auto& cap1 : v1) {
-        if (std::any_of(v2.begin(), v2.end(), [&cap1, &cmpFunc](const T& tmp){return cmpFunc(cap1, tmp) == 0;})) {
+        if (std::any_of(v2.begin(), v2.end(), [&cap1, &cmpFunc](const T& tmp) { return cmpFunc(cap1, tmp) == 0; })) {
             tmpOut.emplace_back(cap1);
         }
     }
@@ -279,21 +276,19 @@ void LogOutIncorrectType(CapabilityID key, uint8_t flags)
         const auto& tuple = Plugin::g_tagInfoMap.at(static_cast<Tag>(key));
         const auto& typeName = std::get<2>(tuple); // secondary
         MEDIA_LOG_E("type of " PUBLIC_LOG_S " should be"
-        " " PUBLIC_LOG_S "(" PUBLIC_LOG_C ")"
-        " or Interval<" PUBLIC_LOG_S ">(" PUBLIC_LOG_C ")"
-        " or Discrete<" PUBLIC_LOG_S ">(" PUBLIC_LOG_C ")",
-        std::get<0>(tuple),
-        typeName, IsFixedAllowed(flags)? 'o': 'x',
-        typeName, IsFixedAllowed(flags)? 'o': 'x',
-        typeName, IsFixedAllowed(flags)? 'o': 'x');
+                    " " PUBLIC_LOG_S "(" PUBLIC_LOG_C ")"
+                    " or Interval<" PUBLIC_LOG_S ">(" PUBLIC_LOG_C ")"
+                    " or Discrete<" PUBLIC_LOG_S ">(" PUBLIC_LOG_C ")",
+            std::get<0>(tuple), typeName, IsFixedAllowed(flags) ? 'o' : 'x', typeName,
+            IsFixedAllowed(flags) ? 'o' : 'x', typeName, IsFixedAllowed(flags) ? 'o' : 'x');
     } else {
         MEDIA_LOG_E("capability " PUBLIC_LOG_D32 "is not in the map, may be update the map?", key);
     }
 }
 
-template <typename T>
-bool FixedNumericalCapabilityCheck(CapabilityID key, const T& value2, const Plugin::ValueType& value1,
-                                   uint8_t flags, std::function<int(T, T)> cmpFunc, Plugin::ValueType& outValue)
+template<typename T>
+bool FixedNumericalCapabilityCheck(CapabilityID key, const T& value2, const Plugin::ValueType& value1, uint8_t flags,
+    std::function<int(T, T)> cmpFunc, Plugin::ValueType& outValue)
 {
     if (Plugin::Any::IsSameTypeWith<T>(value1)) {
         return FFCapabilityCheck(value2, Plugin::AnyCast<T>(value1), cmpFunc, outValue);
@@ -308,7 +303,7 @@ bool FixedNumericalCapabilityCheck(CapabilityID key, const T& value2, const Plug
     return false;
 }
 
-template <typename T>
+template<typename T>
 bool IntervalNumericalCapabilityCheck(CapabilityID key, const Plugin::IntervalCapability<T>& value2,
     const Plugin::ValueType& value1, uint8_t flags, std::function<int(T, T)> cmpFunc, Plugin::ValueType& outValue)
 {
@@ -325,7 +320,7 @@ bool IntervalNumericalCapabilityCheck(CapabilityID key, const Plugin::IntervalCa
     return false;
 }
 
-template <typename T>
+template<typename T>
 bool DiscreteNumericalCapabilityCheck(CapabilityID key, const Plugin::DiscreteCapability<T>& value2,
     const Plugin::ValueType& value1, uint8_t flags, std::function<int(T, T)> cmpFunc, Plugin::ValueType& outValue)
 {
@@ -344,19 +339,19 @@ bool DiscreteNumericalCapabilityCheck(CapabilityID key, const Plugin::DiscreteCa
 
 template<typename T>
 bool CapabilityValueCheck(CapabilityID key, std::pair<const Plugin::ValueType&, const Plugin::ValueType&> inVals,
-                          uint8_t flags, std::function<int(T,T)> cmpFunc, Plugin::ValueType& outValue)
+    uint8_t flags, std::function<int(T, T)> cmpFunc, Plugin::ValueType& outValue)
 {
     if (IsFixedAllowed(flags) && Plugin::Any::IsSameTypeWith<Plugin::FixedCapability<T>>(inVals.first)) {
-        return FixedNumericalCapabilityCheck<T>(key,
-            Plugin::AnyCast<Plugin::FixedCapability<T>>(inVals.first), inVals.second, flags, cmpFunc,outValue);
+        return FixedNumericalCapabilityCheck<T>(
+            key, Plugin::AnyCast<Plugin::FixedCapability<T>>(inVals.first), inVals.second, flags, cmpFunc, outValue);
     }
     if (IsIntervalAllowed(flags) && Plugin::Any::IsSameTypeWith<Plugin::IntervalCapability<T>>(inVals.first)) {
-        return IntervalNumericalCapabilityCheck(key,
-            Plugin::AnyCast<Plugin::IntervalCapability<T>>(inVals.first), inVals.second, flags, cmpFunc, outValue);
+        return IntervalNumericalCapabilityCheck(
+            key, Plugin::AnyCast<Plugin::IntervalCapability<T>>(inVals.first), inVals.second, flags, cmpFunc, outValue);
     }
     if (IsDiscreteAllowed(flags) && Plugin::Any::IsSameTypeWith<Plugin::DiscreteCapability<T>>(inVals.first)) {
-        return DiscreteNumericalCapabilityCheck(key,
-            Plugin::AnyCast<Plugin::DiscreteCapability<T>>(inVals.first), inVals.second, flags, cmpFunc, outValue);
+        return DiscreteNumericalCapabilityCheck(
+            key, Plugin::AnyCast<Plugin::DiscreteCapability<T>>(inVals.first), inVals.second, flags, cmpFunc, outValue);
     }
     LogOutIncorrectType(key, flags);
     return false;
@@ -375,7 +370,7 @@ bool MergeCapabilityKeys(const Capability& originCap, const Capability& otherCap
         // if key is in otherCap, calculate the intersections
         if (g_capabilityValueCheckMap.count(pairKey.first) == 0) {
             MEDIA_LOG_W("capability " PUBLIC_LOG_S " cannot be applied, may be update the check map?",
-                        Plugin::Tag2String(static_cast<Plugin::Tag>(pairKey.first)));
+                Plugin::Tag2String(static_cast<Plugin::Tag>(pairKey.first)));
             continue;
         }
         Plugin::ValueType tmp;
@@ -385,7 +380,7 @@ bool MergeCapabilityKeys(const Capability& originCap, const Capability& otherCap
             //  if no intersections return false
             resCap.keys.clear();
             MEDIA_LOG_W("No intersections, originCap.mime: " PUBLIC_LOG_S ", tag: " PUBLIC_LOG_S,
-                        originCap.mime.c_str(), Plugin::Tag2String(static_cast<Plugin::Tag>(pairKey.first)));
+                originCap.mime.c_str(), Plugin::Tag2String(static_cast<Plugin::Tag>(pairKey.first)));
             return false;
         }
     }
@@ -423,7 +418,7 @@ bool ApplyCapabilitySet(const Capability& originCap, const CapabilitySet& capabi
     return false;
 }
 
-template <typename T>
+template<typename T>
 bool ExtractFixedCap(const Plugin::ValueType& value, Plugin::ValueType& fixedValue)
 {
     if (Plugin::Any::IsSameTypeWith<Plugin::FixedCapability<T>>(value)) {

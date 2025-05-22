@@ -24,18 +24,12 @@ using panda::Local;
 
 class NativeSendable {
 public:
-    static FunctionRef::SendablePropertiesInfos CreateSendablePropertiesInfos(napi_env env,
-                                                                              const NapiPropertyDescriptor* properties,
-                                                                              size_t propertiesLength);
-    static void NapiDefineSendabledProperty(napi_env env,
-                                            Local<panda::ObjectRef>& obj,
-                                            NapiPropertyDescriptor& propertyDescriptor,
-                                            Local<panda::JSValueRef>& propertyName,
-                                            bool& result);
-    static void InitSendablePropertiesInfo(napi_env env,
-                                           FunctionRef::SendablePropertiesInfo& info,
-                                           NapiPropertyDescriptor propertyDescriptor,
-                                           FunctionRef::SendableType type = FunctionRef::SendableType::NONE);
+    static FunctionRef::SendablePropertiesInfos CreateSendablePropertiesInfos(
+        napi_env env, const NapiPropertyDescriptor* properties, size_t propertiesLength);
+    static void NapiDefineSendabledProperty(napi_env env, Local<panda::ObjectRef>& obj,
+        NapiPropertyDescriptor& propertyDescriptor, Local<panda::JSValueRef>& propertyName, bool& result);
+    static void InitSendablePropertiesInfo(napi_env env, FunctionRef::SendablePropertiesInfo& info,
+        NapiPropertyDescriptor propertyDescriptor, FunctionRef::SendableType type = FunctionRef::SendableType::NONE);
 };
 
 #endif

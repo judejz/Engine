@@ -38,8 +38,9 @@ class MemController;
 class SharedMemController;
 
 class ArkIdleMonitor {
-using Clock = std::chrono::high_resolution_clock;
-using TRIGGER_IDLE_GC_TYPE = panda::JSNApi::TRIGGER_IDLE_GC_TYPE;
+    using Clock = std::chrono::high_resolution_clock;
+    using TRIGGER_IDLE_GC_TYPE = panda::JSNApi::TRIGGER_IDLE_GC_TYPE;
+
 public:
     explicit ArkIdleMonitor(EcmaVM* vm) : vm_(vm) {};
     virtual ~ArkIdleMonitor() = default;
@@ -107,7 +108,7 @@ public:
         RingBuffer() = default;
         ~RingBuffer() = default;
 
-        void Push(const T &value)
+        void Push(const T& value)
         {
             if (count_ == N) {
                 elements_[start_++] = value;
@@ -126,7 +127,7 @@ public:
         }
 
         template<typename Callback>
-        T Sum(Callback callback, const T &initial) const
+        T Sum(Callback callback, const T& initial) const
         {
             T result = initial;
             for (int i = 0; i < count_; i++) {
@@ -142,8 +143,8 @@ public:
 
     private:
         std::array<T, N> elements_;
-        int start_ {0};
-        int count_ {0};
+        int start_ { 0 };
+        int count_ { 0 };
     };
 
     bool ShouldTryTriggerGC(int64_t timestamp);
@@ -166,27 +167,27 @@ private:
     static constexpr int IDLE_CHECK_INTERVAL_LENGTH = 5;
     static constexpr int MIN_TRIGGER_FULLGC_INTERVAL = 90;
     static constexpr int LOW_IDLE_NOTIFY_THRESHOLD = 10;
-    static constexpr uint64_t IDLE_MONITORING_INTERVAL = 1 * 1000 * 1000; // us
+    static constexpr uint64_t IDLE_MONITORING_INTERVAL = 1 * 1000 * 1000;   // us
     static constexpr uint64_t SLEEP_MONITORING_INTERVAL = 90 * 1000 * 1000; // us
-    static constexpr int64_t MIN_TRIGGER_GC_IDLE_INTERVAL = 30; // ms
+    static constexpr int64_t MIN_TRIGGER_GC_IDLE_INTERVAL = 30;             // ms
     static constexpr double IDLE_RATIO = 0.985f;
     static constexpr int DOUBLE_INTERVAL_CHECK = 2;
 
-    std::atomic<bool> idleState_ {false};
-    std::atomic<bool> inBackground_ {true};
-    std::atomic<int64_t> idleNotifyCount_ {0};
-    std::atomic<int64_t> notifyTimestamp_ {0};
-    std::atomic<int64_t> totalIdleDuration_ {0};
-    int64_t startRecordTimestamp_ {0};
-    int64_t needCheckFullGCTimestamp_ {0};
-    int64_t numberOfLowIdleNotifyCycles_ {0};
-    int64_t numberOfHighIdleTimeRatio_ {0};
+    std::atomic<bool> idleState_ { false };
+    std::atomic<bool> inBackground_ { true };
+    std::atomic<int64_t> idleNotifyCount_ { 0 };
+    std::atomic<int64_t> notifyTimestamp_ { 0 };
+    std::atomic<int64_t> totalIdleDuration_ { 0 };
+    int64_t startRecordTimestamp_ { 0 };
+    int64_t needCheckFullGCTimestamp_ { 0 };
+    int64_t numberOfLowIdleNotifyCycles_ { 0 };
+    int64_t numberOfHighIdleTimeRatio_ { 0 };
     RingBuffer<int64_t, IDLE_CHECK_INTERVAL_LENGTH> recordedIdleNotifyInterval_;
 #if defined(ENABLE_EVENT_HANDLER)
     std::shared_ptr<OHOS::AppExecFwk::EventHandler> mainThreadHandler_ {};
 #endif
 };
 
-}
+} // namespace panda::ecmascript
 
 #endif /* FOUNDATION_ACE_NAPI_NATIVE_ENGINE_IMPL_ARK_ARK_NATIVE_IDLE_MONITOR_H */

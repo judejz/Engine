@@ -95,7 +95,7 @@ void JSCalendar::Create(const JSCallbackInfo& info)
     auto preDataJsVal = obj->GetProperty("preData");
     auto nextDataJsVal = obj->GetProperty("nextData");
     if (!(dataJsVal->IsObject() && currentDataJsVal->IsObject() && preDataJsVal->IsObject() &&
-        nextDataJsVal->IsObject())) {
+            nextDataJsVal->IsObject())) {
         return;
     }
     auto date = JSRef<JSObject>::Cast(dataJsVal);
@@ -494,10 +494,10 @@ void JSCalendar::SetCurrentDayStyle(const JSCallbackInfo& info)
     ConvertFromJSValue(obj->GetProperty("lunarDayYAxisOffset"), CurrentDayStyleDataImpl.lunarDayYAxisOffset);
     ConvertFromJSValue(obj->GetProperty("underscoreXAxisOffset"), CurrentDayStyleDataImpl.underscoreXAxisOffset);
     ConvertFromJSValue(obj->GetProperty("underscoreYAxisOffset"), CurrentDayStyleDataImpl.underscoreYAxisOffset);
-    ConvertFromJSValue(obj->GetProperty("scheduleMarkerXAxisOffset"),
-        CurrentDayStyleDataImpl.scheduleMarkerXAxisOffset);
-    ConvertFromJSValue(obj->GetProperty("scheduleMarkerYAxisOffset"),
-        CurrentDayStyleDataImpl.scheduleMarkerYAxisOffset);
+    ConvertFromJSValue(
+        obj->GetProperty("scheduleMarkerXAxisOffset"), CurrentDayStyleDataImpl.scheduleMarkerXAxisOffset);
+    ConvertFromJSValue(
+        obj->GetProperty("scheduleMarkerYAxisOffset"), CurrentDayStyleDataImpl.scheduleMarkerYAxisOffset);
     ConvertFromJSValue(obj->GetProperty("colSpace"), CurrentDayStyleDataImpl.colSpace);
     ConvertFromJSValue(obj->GetProperty("dailyFiveRowSpace"), CurrentDayStyleDataImpl.dailyFiveRowSpace);
     ConvertFromJSValue(obj->GetProperty("dailySixRowSpace"), CurrentDayStyleDataImpl.dailySixRowSpace);
@@ -629,8 +629,7 @@ void JSCalendar::SetWorkStateStyle(const JSCallbackInfo& info)
         workStateStyle.workStateWidth = workStateWidth;
     }
     CalcDimension workStateHorizontalMovingDistance;
-    if (ConvertFromJSValue(
-        obj->GetProperty("workStateHorizontalMovingDistance"), workStateHorizontalMovingDistance)) {
+    if (ConvertFromJSValue(obj->GetProperty("workStateHorizontalMovingDistance"), workStateHorizontalMovingDistance)) {
         workStateStyle.workStateHorizontalMovingDistance = workStateHorizontalMovingDistance;
     }
     CalcDimension workStateVerticalMovingDistance;

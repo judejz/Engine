@@ -36,12 +36,7 @@ struct ImageNapiArgs {
     struct OhosImageComponent* outComponent;
 };
 
-enum {
-    CTX_FUNC_IMAGE_CLIP_RECT,
-    CTX_FUNC_IMAGE_SIZE,
-    CTX_FUNC_IMAGE_FORMAT,
-    CTX_FUNC_IMAGE_GET_COMPONENT
-};
+enum { CTX_FUNC_IMAGE_CLIP_RECT, CTX_FUNC_IMAGE_SIZE, CTX_FUNC_IMAGE_FORMAT, CTX_FUNC_IMAGE_GET_COMPONENT };
 
 ImageNapi* ImageNapi_Unwrap(napi_env env, napi_value value);
 int32_t ImageNapiNativeCtxCall(int32_t mode, ImageNapi* native, struct ImageNapiArgs* args);

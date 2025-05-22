@@ -43,8 +43,8 @@ public:
         return 0;
     }
 
-    int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident, const std::set<NetCap> &netCaps,
-        uint32_t &supplierId) override
+    int32_t RegisterNetSupplier(NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps,
+        uint32_t& supplierId) override
     {
         return 0;
     }
@@ -54,7 +54,7 @@ public:
         return 0;
     }
 
-    int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback> &callback) override
+    int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback>& callback) override
     {
         return 0;
     }
@@ -64,64 +64,64 @@ public:
         return 0;
     }
 
-    int32_t RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> callback,
-        const uint32_t &timeoutMS) override
+    int32_t RegisterNetConnCallback(const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback> callback,
+        const uint32_t& timeoutMS) override
     {
         return 0;
     }
 
-    int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier,
-        const sptr<INetConnCallback> callback, const uint32_t timeoutMS) override
+    int32_t RequestNetConnection(
+        const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback, const uint32_t timeoutMS) override
     {
         return 0;
     }
 
-    int32_t UnregisterNetConnCallback(const sptr<INetConnCallback> &callback) override
+    int32_t UnregisterNetConnCallback(const sptr<INetConnCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t UpdateNetStateForTest(const sptr<NetSpecifier> &netSpecifier, int32_t netState) override
+    int32_t UpdateNetStateForTest(const sptr<NetSpecifier>& netSpecifier, int32_t netState) override
     {
         return 0;
     }
 
-    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) override
+    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo) override
     {
         return 0;
     }
 
-    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo) override
+    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo) override
     {
         return 0;
     }
 
-    int32_t GetDefaultNet(int32_t &netId) override
+    int32_t GetDefaultNet(int32_t& netId) override
     {
         return 0;
     }
 
-    int32_t HasDefaultNet(bool &flag) override
+    int32_t HasDefaultNet(bool& flag) override
     {
         return 0;
     }
 
-    int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames) override
+    int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string>& ifaceNames) override
     {
         return 0;
     }
 
-    int32_t GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName) override
+    int32_t GetIfaceNameByType(NetBearType bearerType, const std::string& ident, std::string& ifaceName) override
     {
         return 0;
     }
 
-    int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback) override
+    int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback) override
+    int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback) override
     {
         return 0;
     }
@@ -131,43 +131,43 @@ public:
         return 0;
     }
 
-    int32_t GetAddressesByName(const std::string &host, int32_t netId, std::vector<INetAddr> &addrList) override
+    int32_t GetAddressesByName(const std::string& host, int32_t netId, std::vector<INetAddr>& addrList) override
     {
         return 0;
     }
 
-    int32_t GetAddressByName(const std::string &host, int32_t netId, INetAddr &addr) override
+    int32_t GetAddressByName(const std::string& host, int32_t netId, INetAddr& addr) override
     {
         return 0;
     }
 
-    int32_t GetIfaceNameIdentMaps(NetBearType bearerType,
-                                  SafeMap<std::string, std::string> &ifaceNameIdentMaps) override
+    int32_t GetIfaceNameIdentMaps(
+        NetBearType bearerType, SafeMap<std::string, std::string>& ifaceNameIdentMaps) override
     {
         return 0;
     }
 
-    int32_t GetSpecificNet(NetBearType bearerType, std::list<int32_t> &netIdList) override
+    int32_t GetSpecificNet(NetBearType bearerType, std::list<int32_t>& netIdList) override
     {
         return 0;
     }
 
-    int32_t GetAllNets(std::list<int32_t> &netIdList) override
+    int32_t GetAllNets(std::list<int32_t>& netIdList) override
     {
         return 0;
     }
 
-    int32_t GetSpecificUidNet(int32_t uid, int32_t &netId) override
+    int32_t GetSpecificUidNet(int32_t uid, int32_t& netId) override
     {
         return 0;
     }
 
-    int32_t GetConnectionProperties(int32_t netId, NetLinkInfo &info) override
+    int32_t GetConnectionProperties(int32_t netId, NetLinkInfo& info) override
     {
         return 0;
     }
 
-    int32_t GetNetCapabilities(int32_t netId, NetAllCapabilities &netAllCap) override
+    int32_t GetNetCapabilities(int32_t netId, NetAllCapabilities& netAllCap) override
     {
         return 0;
     }
@@ -182,27 +182,27 @@ public:
         return 0;
     }
 
-    int32_t IsDefaultNetMetered(bool &isMetered) override
+    int32_t IsDefaultNetMetered(bool& isMetered) override
     {
         return 0;
     }
 
-    int32_t SetGlobalHttpProxy(const HttpProxy &httpProxy) override
+    int32_t SetGlobalHttpProxy(const HttpProxy& httpProxy) override
     {
         return 0;
     }
 
-    int32_t GetGlobalHttpProxy(HttpProxy &httpProxy) override
+    int32_t GetGlobalHttpProxy(HttpProxy& httpProxy) override
     {
         return 0;
     }
 
-    int32_t GetDefaultHttpProxy(int32_t bindNetId, HttpProxy &httpProxy) override
+    int32_t GetDefaultHttpProxy(int32_t bindNetId, HttpProxy& httpProxy) override
     {
         return 0;
     }
 
-    int32_t GetNetIdByIdentifier(const std::string &ident, std::list<int32_t> &netIdList) override
+    int32_t GetNetIdByIdentifier(const std::string& ident, std::list<int32_t>& netIdList) override
     {
         return 0;
     }
@@ -212,44 +212,44 @@ public:
         return 0;
     }
 
-    int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback> &callback) override
+    int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t GetNetInterfaceConfiguration(const std::string &iface, NetInterfaceConfiguration &config) override
+    int32_t GetNetInterfaceConfiguration(const std::string& iface, NetInterfaceConfiguration& config) override
     {
         return 0;
     }
 
     int32_t AddNetworkRoute(
-        int32_t netId, const std::string &ifName, const std::string &destination, const std::string &nextHop) override
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop) override
     {
         return 0;
     }
 
     int32_t RemoveNetworkRoute(
-        int32_t netId, const std::string &ifName, const std::string &destination, const std::string &nextHop) override
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop) override
     {
         return 0;
     }
 
-    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength) override
+    int32_t AddInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength) override
     {
         return 0;
     }
 
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr, int32_t prefixLength) override
+    int32_t DelInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength) override
     {
         return 0;
     }
 
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override
+    int32_t AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) override
     {
         return 0;
     }
 
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override
+    int32_t DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) override
     {
         return 0;
     }
@@ -259,7 +259,7 @@ public:
         return 0;
     }
 
-    int32_t GetSlotType(std::string &type) override
+    int32_t GetSlotType(std::string& type) override
     {
         return 0;
     }
@@ -269,12 +269,12 @@ public:
         return 0;
     }
 
-    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback) override
+    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t IsPreferCellularUrl(const std::string &url, bool &preferCellular) override
+    int32_t IsPreferCellularUrl(const std::string& url, bool& preferCellular) override
     {
         return 0;
     }
@@ -294,7 +294,7 @@ public:
         return 0;
     }
 
-    int32_t EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids) override
+    int32_t EnableVnicNetwork(const sptr<NetLinkInfo>& netLinkInfo, const std::set<int32_t>& uids) override
     {
         return 0;
     }

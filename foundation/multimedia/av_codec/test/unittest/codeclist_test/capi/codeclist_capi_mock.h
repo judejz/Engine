@@ -25,7 +25,7 @@ namespace OHOS {
 namespace MediaAVCodec {
 class CodecListCapiMock : public CodecListMock {
 public:
-    explicit CodecListCapiMock(OH_AVCapability *codeclist) : codeclist_(codeclist) {};
+    explicit CodecListCapiMock(OH_AVCapability* codeclist) : codeclist_(codeclist) {};
     ~CodecListCapiMock() = default;
     bool IsHardware() override;
     std::string GetName() override;
@@ -52,7 +52,7 @@ public:
     bool AreProfileAndLevelSupported(int32_t profile, int32_t level) override;
 
 private:
-    OH_AVCapability *codeclist_ = nullptr;
+    OH_AVCapability* codeclist_ = nullptr;
     CapabilityData capabilityData_;
 };
 } // namespace MediaAVCodec

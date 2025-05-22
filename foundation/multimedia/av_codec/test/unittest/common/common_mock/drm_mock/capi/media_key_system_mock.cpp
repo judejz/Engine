@@ -23,7 +23,7 @@ namespace MediaAVCodec {
 #define WISEPLAY_NAME "com.wiseplay.drm"
 #define UKNOWN_NAME "unknown_name"
 
-static const char *GetDrmUuid()
+static const char* GetDrmUuid()
 {
     if (OH_MediaKeySystem_IsSupported(CLEARPLAY_NAME)) {
         return CLEARPLAY_NAME;
@@ -33,8 +33,7 @@ static const char *GetDrmUuid()
     return UKNOWN_NAME;
 }
 
-MediaKeySystemCapiMock::MediaKeySystemCapiMock()
-{}
+MediaKeySystemCapiMock::MediaKeySystemCapiMock() {}
 
 MediaKeySystemCapiMock::~MediaKeySystemCapiMock()
 {
@@ -58,12 +57,12 @@ int32_t MediaKeySystemCapiMock::CreateMediaKeySession()
     return ret;
 }
 
-MediaKeySystem *MediaKeySystemCapiMock::GetMediaKeySystem()
+MediaKeySystem* MediaKeySystemCapiMock::GetMediaKeySystem()
 {
     return mediaKeySystem_;
 }
 
-MediaKeySession *MediaKeySystemCapiMock::GetMediaKeySession()
+MediaKeySession* MediaKeySystemCapiMock::GetMediaKeySession()
 {
     return mediaKeySession_;
 }

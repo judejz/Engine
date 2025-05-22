@@ -37,13 +37,11 @@ static napi_value ThrowErrorAndReturn(napi_env env, int32_t errCode)
     return nullptr;
 }
 
-NapiTonePlayer::NapiTonePlayer()
-    : tonePlayer_(nullptr), env_(nullptr) {}
+NapiTonePlayer::NapiTonePlayer() : tonePlayer_(nullptr), env_(nullptr) {}
 
 NapiTonePlayer::~NapiTonePlayer() = default;
 
-bool NapiTonePlayer::CheckTonePlayerStatus(NapiTonePlayer *napi,
-    std::shared_ptr<TonePlayerAsyncContext> context)
+bool NapiTonePlayer::CheckTonePlayerStatus(NapiTonePlayer* napi, std::shared_ptr<TonePlayerAsyncContext> context)
 {
     CHECK_AND_RETURN_RET_LOG(napi != nullptr, false, "napi object is nullptr.");
     if (napi->tonePlayer_ == nullptr) {
@@ -53,10 +51,10 @@ bool NapiTonePlayer::CheckTonePlayerStatus(NapiTonePlayer *napi,
     return true;
 }
 
-void NapiTonePlayer::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void NapiTonePlayer::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<NapiTonePlayer *>(nativeObject);
+        auto obj = static_cast<NapiTonePlayer*>(nativeObject);
         ObjectRefMap<NapiTonePlayer>::DecreaseRef(obj);
     }
 }
@@ -82,8 +80,8 @@ napi_value NapiTonePlayer::Init(napi_env env, napi_value exports)
     };
 
     status = napi_define_class(env, NAPI_TONE_PLAYER_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct, nullptr,
-        sizeof(audio_toneplayer_properties) / sizeof(audio_toneplayer_properties[PARAM0]),
-        audio_toneplayer_properties, &constructor);
+        sizeof(audio_toneplayer_properties) / sizeof(audio_toneplayer_properties[PARAM0]), audio_toneplayer_properties,
+        &constructor);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_define_class failed");
 
     status = napi_create_reference(env, constructor, refCount, &g_tonePlayerConstructor);
@@ -92,8 +90,7 @@ napi_value NapiTonePlayer::Init(napi_env env, napi_value exports)
     status = napi_set_named_property(env, exports, NAPI_TONE_PLAYER_CLASS_NAME.c_str(), constructor);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_set_named_property failed");
 
-    status = napi_define_properties(env, exports,
-        sizeof(static_prop) / sizeof(static_prop[PARAM0]), static_prop);
+    status = napi_define_properties(env, exports, sizeof(static_prop) / sizeof(static_prop[PARAM0]), static_prop);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_define_properties failed");
 
     return exports;
@@ -125,13 +122,13 @@ napi_value NapiTonePlayer::Construct(napi_env env, napi_callback_info info)
     }
     napiTonePlayer->tonePlayer_ = TonePlayer::Create(cacheDir, rendererInfo);
 
-    if (napiTonePlayer->tonePlayer_  == nullptr) {
+    if (napiTonePlayer->tonePlayer_ == nullptr) {
         AUDIO_ERR_LOG("Toneplayer Create failed");
         NapiTonePlayer::isConstructSuccess_ = NAPI_ERR_PERMISSION_DENIED;
     }
 
-    status = napi_wrap(env, thisVar, static_cast<void*>(napiTonePlayer.get()),
-        NapiTonePlayer::Destructor, nullptr, nullptr);
+    status =
+        napi_wrap(env, thisVar, static_cast<void*>(napiTonePlayer.get()), NapiTonePlayer::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         ObjectRefMap<NapiTonePlayer>::Erase(napiTonePlayer.get());
         return result;
@@ -140,7 +137,7 @@ napi_value NapiTonePlayer::Construct(napi_env env, napi_callback_info info)
     return thisVar;
 }
 
-napi_value NapiTonePlayer::CreateTonePlayerWrapper(napi_env env, unique_ptr<AudioRendererInfo> &rendererInfo)
+napi_value NapiTonePlayer::CreateTonePlayerWrapper(napi_env env, unique_ptr<AudioRendererInfo>& rendererInfo)
 {
     lock_guard<mutex> lock(createMutex_);
     napi_status status = napi_invalid_arg;
@@ -178,15 +175,15 @@ napi_value NapiTonePlayer::CreateTonePlayer(napi_env env, napi_callback_info inf
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetRendererInfo(env, &context->rendererInfo, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "GetRendererInfo failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "GetRendererInfo failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         unique_ptr<AudioRendererInfo> audioRendererInfo = make_unique<AudioRendererInfo>();
         *audioRendererInfo = context->rendererInfo;
         output = CreateTonePlayerWrapper(env, audioRendererInfo);
@@ -200,13 +197,13 @@ napi_value NapiTonePlayer::CreateTonePlayerSync(napi_env env, napi_callback_info
     size_t argc = ARGS_ONE;
     napi_value argv[ARGS_ONE] = {};
     napi_status status = NapiParamUtils::GetParam(env, info, argc, argv);
-    CHECK_AND_RETURN_RET_LOG((argc == ARGS_ONE) && (status == napi_ok),
-        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "GetParam failed");
+    CHECK_AND_RETURN_RET_LOG(
+        (argc == ARGS_ONE) && (status == napi_ok), ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "GetParam failed");
 
     napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[PARAM0], &valueType);
-    CHECK_AND_RETURN_RET_LOG(valueType == napi_object,
-        ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "valueType invaild");
+    CHECK_AND_RETURN_RET_LOG(
+        valueType == napi_object, ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID), "valueType invaild");
 
     AudioRendererInfo rendererInfo;
 
@@ -214,8 +211,8 @@ napi_value NapiTonePlayer::CreateTonePlayerSync(napi_env env, napi_callback_info
         ThrowErrorAndReturn(env, NAPI_ERR_INVALID_PARAM), "GetRendererInfo failed");
 
     unique_ptr<AudioRendererInfo> audioRendererInfo = make_unique<AudioRendererInfo>();
-    CHECK_AND_RETURN_RET_LOG(audioRendererInfo != nullptr,
-        ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "audioRendererInfo create failed,no memery.");
+    CHECK_AND_RETURN_RET_LOG(audioRendererInfo != nullptr, ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY),
+        "audioRendererInfo create failed,no memery.");
     *audioRendererInfo = rendererInfo;
 
     return NapiTonePlayer::CreateTonePlayerWrapper(env, audioRendererInfo);
@@ -230,31 +227,27 @@ napi_value NapiTonePlayer::Load(napi_env env, napi_callback_info info)
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->toneType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get toneType failed",
-            NAPI_ERR_INVALID_PARAM);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, ToneTypeCheck(env, context->toneType), "toneType invaild",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get toneType failed", NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, ToneTypeCheck(env, context->toneType), "toneType invaild", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
     auto executor = [context]() {
         auto obj = reinterpret_cast<NapiTonePlayer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiTonePlayer = objectGuard.GetPtr();
+        auto* napiTonePlayer = objectGuard.GetPtr();
         ToneType toneType = static_cast<ToneType>(context->toneType);
-        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context),
-            "context object state is error.");
+        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context), "context object state is error.");
         context->isTrue = napiTonePlayer->tonePlayer_->LoadTone(toneType);
         if (!context->isTrue) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "Load", executor, complete);
 }
 
@@ -272,17 +265,14 @@ napi_value NapiTonePlayer::Start(napi_env env, napi_callback_info info)
     auto executor = [context]() {
         auto obj = reinterpret_cast<NapiTonePlayer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiTonePlayer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context),
-            "context object state is error.");
+        auto* napiTonePlayer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context), "context object state is error.");
         context->isTrue = napiTonePlayer->tonePlayer_->StartTone();
         if (!context->isTrue) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "Start", executor, complete);
 }
 
@@ -300,17 +290,14 @@ napi_value NapiTonePlayer::Stop(napi_env env, napi_callback_info info)
     auto executor = [context]() {
         auto obj = reinterpret_cast<NapiTonePlayer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiTonePlayer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context),
-            "context object state is error.");
+        auto* napiTonePlayer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context), "context object state is error.");
         context->isTrue = napiTonePlayer->tonePlayer_->StopTone();
         if (!context->isTrue) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "Stop", executor, complete);
 }
 
@@ -328,17 +315,14 @@ napi_value NapiTonePlayer::Release(napi_env env, napi_callback_info info)
     auto executor = [context]() {
         auto obj = reinterpret_cast<NapiTonePlayer*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiTonePlayer = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context),
-            "context object state is error.");
+        auto* napiTonePlayer = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckTonePlayerStatus(napiTonePlayer, context), "context object state is error.");
         context->isTrue = napiTonePlayer->tonePlayer_->Release();
         if (!context->isTrue) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "Release", executor, complete);
 }
 

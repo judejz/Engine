@@ -45,9 +45,7 @@ public:
         isStarted = false;
     }
 
-    void TearDown() override
-    {
-    }
+    void TearDown() override {}
 
     std::shared_ptr<Task> task1;
     std::shared_ptr<Task> task2;
@@ -127,7 +125,8 @@ HWTEST_F(TestSynchronizer, test_wait_succ, TestSize.Level1)
         synchronizer.Notify(syncId, expect);
     });
     task2->Start();
-    while (!isDataRcved.load()) {}
+    while (!isDataRcved.load()) {
+    }
     EXPECT_EQ(expect, result);
 }
 } // namespace Test

@@ -53,9 +53,9 @@ constexpr auto WEBP_CHUNK_HEADER_ANMF = "ANMF";
 constexpr auto WEBP_CHUNK_HEADER_EXIF = "EXIF";
 constexpr auto WEBP_CHUNK_OPERATE_FLAG = 0xFF;
 constexpr auto WEBP_WRITE_BLOCK = 4096 * 32;
-}
+} // namespace
 
-WebpExifMetadataAccessor::WebpExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
+WebpExifMetadataAccessor::WebpExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream)
     : AbstractExifMetadataAccessor(stream)
 {}
 
@@ -69,8 +69,8 @@ uint32_t WebpExifMetadataAccessor::Read()
         return ERR_IMAGE_SOURCE_DATA;
     }
 
-    ExifData *exifData;
-    TiffParser::Decode(reinterpret_cast<const unsigned char *>(dataBuf.CData()), dataBuf.Size(), &exifData);
+    ExifData* exifData;
+    TiffParser::Decode(reinterpret_cast<const unsigned char*>(dataBuf.CData()), dataBuf.Size(), &exifData);
     if (exifData == nullptr) {
         IMAGE_LOGD("Image stream does not have exifData.");
         return ERR_IMAGE_DECODE_FAILED;
@@ -81,7 +81,7 @@ uint32_t WebpExifMetadataAccessor::Read()
     return SUCCESS;
 }
 
-bool WebpExifMetadataAccessor::ReadBlob(DataBuf &blob)
+bool WebpExifMetadataAccessor::ReadBlob(DataBuf& blob)
 {
     if (!imageStream_->IsOpen()) {
         if (!imageStream_->Open(OpenMode::ReadWrite)) {
@@ -136,7 +136,7 @@ bool WebpExifMetadataAccessor::ReadBlob(DataBuf &blob)
     return false;
 }
 
-bool WebpExifMetadataAccessor::CheckChunkVp8x(Vp8xAndExifInfo &exifFlag) const
+bool WebpExifMetadataAccessor::CheckChunkVp8x(Vp8xAndExifInfo& exifFlag) const
 {
     DataBuf chunkId(WEBP_CHUNK_ID_SIZE);
     if (static_cast<size_t>(imageStream_->Read(chunkId.Data(), chunkId.Size())) != chunkId.Size() ||
@@ -145,7 +145,7 @@ bool WebpExifMetadataAccessor::CheckChunkVp8x(Vp8xAndExifInfo &exifFlag) const
         return false;
     }
 
-    std::string strChunkId(reinterpret_cast<const char *>(chunkId.CData()), WEBP_CHUNK_ID_SIZE);
+    std::string strChunkId(reinterpret_cast<const char*>(chunkId.CData()), WEBP_CHUNK_ID_SIZE);
     if (strChunkId != WEBP_CHUNK_HEADER_VP8X) {
         exifFlag = Vp8xAndExifInfo::VP8X_NOT_EXIST;
         IMAGE_LOGD("Image stream does not find vp8x.");
@@ -184,7 +184,7 @@ bool WebpExifMetadataAccessor::CheckChunkVp8x(Vp8xAndExifInfo &exifFlag) const
 
 uint32_t WebpExifMetadataAccessor::Write()
 {
-    uint8_t *dataBlob = nullptr;
+    uint8_t* dataBlob = nullptr;
     uint32_t size = 0;
     if (!GetExifEncodeBlob(&dataBlob, size)) {
         IMAGE_LOGE("Encode Metadata failed.");
@@ -201,14 +201,14 @@ uint32_t WebpExifMetadataAccessor::Write()
     return result;
 }
 
-bool WebpExifMetadataAccessor::GetExifEncodeBlob(uint8_t **dataBlob, uint32_t &size)
+bool WebpExifMetadataAccessor::GetExifEncodeBlob(uint8_t** dataBlob, uint32_t& size)
 {
     if (this->Get() == nullptr) {
         IMAGE_LOGE("Exif blob empty.");
         return false;
     }
 
-    ExifData *exifData = this->Get()->GetExifData();
+    ExifData* exifData = this->Get()->GetExifData();
     TiffParser::Encode(dataBlob, size, exifData);
 
     if (dataBlob == nullptr || *dataBlob == nullptr) {
@@ -219,9 +219,9 @@ bool WebpExifMetadataAccessor::GetExifEncodeBlob(uint8_t **dataBlob, uint32_t &s
     return (size > 0);
 }
 
-uint32_t WebpExifMetadataAccessor::WriteBlob(DataBuf &blob)
+uint32_t WebpExifMetadataAccessor::WriteBlob(DataBuf& blob)
 {
-    byte *dataBlob = nullptr;
+    byte* dataBlob = nullptr;
     uint32_t size = 0;
     if (!GetExifBlob(blob, &dataBlob, size)) {
         IMAGE_LOGE("Blob data empty.");
@@ -231,20 +231,20 @@ uint32_t WebpExifMetadataAccessor::WriteBlob(DataBuf &blob)
     return UpdateData(dataBlob, size);
 }
 
-bool WebpExifMetadataAccessor::GetExifBlob(const DataBuf &blob, uint8_t **dataBlob, uint32_t &size)
+bool WebpExifMetadataAccessor::GetExifBlob(const DataBuf& blob, uint8_t** dataBlob, uint32_t& size)
 {
     if (blob.Empty()) {
         IMAGE_LOGE("Image exif blob data empty.");
         return false;
     }
 
-    *dataBlob = const_cast<byte *>(blob.CData());
+    *dataBlob = const_cast<byte*>(blob.CData());
     size = blob.Size();
 
     return true;
 }
 
-uint32_t WebpExifMetadataAccessor::UpdateData(uint8_t *dataBlob, uint32_t size)
+uint32_t WebpExifMetadataAccessor::UpdateData(uint8_t* dataBlob, uint32_t size)
 {
     BufferMetadataStream tmpBufStream;
     if (!tmpBufStream.Open(OpenMode::ReadWrite)) {
@@ -270,7 +270,7 @@ uint32_t WebpExifMetadataAccessor::UpdateData(uint8_t *dataBlob, uint32_t size)
     return SUCCESS;
 }
 
-bool WebpExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStream, uint8_t *dataBlob, uint32_t size)
+bool WebpExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream& bufStream, uint8_t* dataBlob, uint32_t size)
 {
     Vp8xAndExifInfo exifFlag = Vp8xAndExifInfo::UNKNOWN;
     if (!WriteHeader(bufStream, size, exifFlag)) {
@@ -313,7 +313,7 @@ bool WebpExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStrea
             return false;
         }
 
-        std::string strChunkId(reinterpret_cast<const char *>(chunkHead.CData()), WEBP_CHUNK_ID_SIZE);
+        std::string strChunkId(reinterpret_cast<const char*>(chunkHead.CData()), WEBP_CHUNK_ID_SIZE);
         if (strChunkId == WEBP_CHUNK_HEADER_EXIF) {
             UL2Data(chunkHead.Data(WEBP_FILE_SIZE_BUFF_SIZE), size, littleEndian);
             bufStream.Write(chunkHead.Data(), chunkHead.Size());
@@ -331,7 +331,7 @@ bool WebpExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStrea
     return CopyRestData(bufStream);
 }
 
-bool WebpExifMetadataAccessor::InsertExifMetadata(BufferMetadataStream &bufStream, uint8_t *dataBlob, uint32_t size)
+bool WebpExifMetadataAccessor::InsertExifMetadata(BufferMetadataStream& bufStream, uint8_t* dataBlob, uint32_t size)
 {
     if (!CopyRestData(bufStream)) {
         return false;
@@ -376,8 +376,8 @@ std::tuple<uint32_t, uint32_t> WebpExifMetadataAccessor::GetImageWidthAndHeight(
             IMAGE_LOGE("Failed to read image chunk data.");
             return std::make_tuple(0, 0);
         }
-        
-        std::string strChunkId(reinterpret_cast<const char *>(chunkHead.CData()), WEBP_CHUNK_ID_SIZE);
+
+        std::string strChunkId(reinterpret_cast<const char*>(chunkHead.CData()), WEBP_CHUNK_ID_SIZE);
         if (strChunkId == WEBP_CHUNK_HEADER_VP8 || strChunkId == WEBP_CHUNK_HEADER_VP8L ||
             strChunkId == WEBP_CHUNK_HEADER_ANMF) {
             return GetWidthAndHeightFormChunk(strChunkId, chunkData);
@@ -386,8 +386,8 @@ std::tuple<uint32_t, uint32_t> WebpExifMetadataAccessor::GetImageWidthAndHeight(
     return std::make_tuple(0, 0);
 }
 
-std::tuple<uint32_t, uint32_t> WebpExifMetadataAccessor::GetWidthAndHeightFormChunk(const std::string &strChunkId,
-    const DataBuf &chunkData)
+std::tuple<uint32_t, uint32_t> WebpExifMetadataAccessor::GetWidthAndHeightFormChunk(
+    const std::string& strChunkId, const DataBuf& chunkData)
 {
     uint32_t width = 0;
     uint32_t height = 0;
@@ -403,7 +403,7 @@ std::tuple<uint32_t, uint32_t> WebpExifMetadataAccessor::GetWidthAndHeightFormCh
         height = GetUShort(sizeBuf, littleEndian) & bitOperVp8;
         return std::make_tuple(width, height);
     }
-    
+
     if (strChunkId == WEBP_CHUNK_HEADER_VP8L) {
         byte bufWidth[WEBP_BUF_SIZE];
         byte bufHeight[WEBP_BUF_SIZE + 1];
@@ -412,17 +412,17 @@ std::tuple<uint32_t, uint32_t> WebpExifMetadataAccessor::GetWidthAndHeightFormCh
         bufWidth[1] &= WEBP_VP8L_WIDTH_BIT;
         width = GetUShort(bufWidth, littleEndian) + 1;
         (void)memcpy_s(&bufHeight, WEBP_BUF_SIZE + 1, chunkData.CData(WEBP_BUF_SIZE), WEBP_BUF_SIZE + 1);
-        bufHeight[0] = ((bufHeight[0] >> WEBP_CHUNK_WIDTH_OFFSET) & offset3) |
-            ((bufHeight[1] & WEBP_VP8L_HEIGHT_BIT) << offset2);
+        bufHeight[0] =
+            ((bufHeight[0] >> WEBP_CHUNK_WIDTH_OFFSET) & offset3) | ((bufHeight[1] & WEBP_VP8L_HEIGHT_BIT) << offset2);
         bufHeight[1] = ((bufHeight[1] >> WEBP_CHUNK_WIDTH_OFFSET) & offset3) |
-            ((bufHeight[WEBP_BUF_SIZE] & WEBP_VP8L_HEIGHT_BIT1) << offset2);
+                       ((bufHeight[WEBP_BUF_SIZE] & WEBP_VP8L_HEIGHT_BIT1) << offset2);
         height = GetUShort(bufHeight, littleEndian) + 1;
         return std::make_tuple(width, height);
     }
 
     if (strChunkId == WEBP_CHUNK_HEADER_ANMF) {
         byte sizeBuf[WEBP_CHUNK_SIZE];
-        
+
         (void)memcpy_s(&sizeBuf, offset3, chunkData.CData(WEBP_CHUNK_WIDTH_OFFSET), offset3);
         sizeBuf[offset3] = 0;
         width = GetULong(sizeBuf, littleEndian) + 1;
@@ -434,7 +434,7 @@ std::tuple<uint32_t, uint32_t> WebpExifMetadataAccessor::GetWidthAndHeightFormCh
     return std::make_tuple(width, height);
 }
 
-bool WebpExifMetadataAccessor::CopyRestData(BufferMetadataStream &bufStream)
+bool WebpExifMetadataAccessor::CopyRestData(BufferMetadataStream& bufStream)
 {
     DataBuf buf(WEBP_WRITE_BLOCK);
     ssize_t readSize = imageStream_->Read(buf.Data(), buf.Size());
@@ -449,7 +449,7 @@ bool WebpExifMetadataAccessor::CopyRestData(BufferMetadataStream &bufStream)
     return true;
 }
 
-bool WebpExifMetadataAccessor::WriteHeader(BufferMetadataStream &bufStream, uint32_t size, Vp8xAndExifInfo &exifFlag)
+bool WebpExifMetadataAccessor::WriteHeader(BufferMetadataStream& bufStream, uint32_t size, Vp8xAndExifInfo& exifFlag)
 {
     DataBuf headInfo(WEBP_CHUNK_HEAD_SIZE);
     imageStream_->Seek(0, SeekPos::BEGIN);
@@ -481,12 +481,12 @@ bool WebpExifMetadataAccessor::WriteHeader(BufferMetadataStream &bufStream, uint
 
     fileSize -= (exifData.Size() % WEBP_BUF_SIZE) ? (exifData.Size() + 1) : exifData.Size();
     UL2Data(headInfo.Data(WEBP_FILE_SIZE_BUFF_SIZE), fileSize, littleEndian);
-    IMAGE_LOGD("Write webp file size: %{public}u, old exif size: %{public}u, new exif size: %{public}lu",
-        fileSize, size, static_cast<unsigned long>(exifData.Size()));
+    IMAGE_LOGD("Write webp file size: %{public}u, old exif size: %{public}u, new exif size: %{public}lu", fileSize,
+        size, static_cast<unsigned long>(exifData.Size()));
     return bufStream.Write(headInfo.Data(), headInfo.Size()) == (ssize_t)headInfo.Size();
 }
 
-bool WebpExifMetadataAccessor::WirteChunkVp8x(BufferMetadataStream &bufStream, const Vp8xAndExifInfo &exifFlag)
+bool WebpExifMetadataAccessor::WirteChunkVp8x(BufferMetadataStream& bufStream, const Vp8xAndExifInfo& exifFlag)
 {
     if (exifFlag == Vp8xAndExifInfo::VP8X_NOT_EXIST) {
         auto [width, height] = GetImageWidthAndHeight();
@@ -494,8 +494,8 @@ bool WebpExifMetadataAccessor::WirteChunkVp8x(BufferMetadataStream &bufStream, c
         if (width <= 0 || height <= 0) {
             return false;
         }
-        static byte chunckHeader[] = { 0x56, 0x50, 0x38, 0x58, 0x0a, 0x00, 0x00, 0x00, 0x08,
-                                       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+        static byte chunckHeader[] = { 0x56, 0x50, 0x38, 0x58, 0x0a, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00,
+            0x00, 0x00, 0x00, 0x00, 0x00 };
         size_t offset = WEBP_CHUNK_HEAD_SIZE;
         uint32_t w = width - 1;
         chunckHeader[offset] = w & WEBP_CHUNK_OPERATE_FLAG;

@@ -18,10 +18,10 @@
 
 namespace OHOS::Ace {
 namespace {
-    constexpr Dimension MAX_SCREEN_WIDTH_SM = 320.0_vp;
-    constexpr Dimension MAX_SCREEN_WIDTH_MD = 600.0_vp;
-    constexpr Dimension MAX_SCREEN_WIDTH_LG = 840.0_vp;
-    constexpr Dimension MAX_SCREEN_WIDTH_XL = 1024.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_SM = 320.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_MD = 600.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_LG = 840.0_vp;
+constexpr Dimension MAX_SCREEN_WIDTH_XL = 1024.0_vp;
 } // namespace
 
 void ScreenSystemManager::OnSurfaceChanged(double width)

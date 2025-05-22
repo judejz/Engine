@@ -66,8 +66,8 @@ napi_value AttachOffscreenCanvas(napi_env env, void* value, void*)
         LOGW("Invalid context.");
         return nullptr;
     }
-    auto offscreenCanvasPattern = AceType::MakeRefPtr<NG::OffscreenCanvasPattern>(
-        workCanvas->GetWidth(), workCanvas->GetHeight());
+    auto offscreenCanvasPattern =
+        AceType::MakeRefPtr<NG::OffscreenCanvasPattern>(workCanvas->GetWidth(), workCanvas->GetHeight());
     workCanvas->SetOffscreenPattern(offscreenCanvasPattern);
     auto bitmapSize = offscreenCanvasPattern->GetBitmapSize();
 
@@ -160,8 +160,8 @@ napi_value JSOffscreenCanvas::Constructor(napi_env env, napi_callback_info info)
         fHeight *= density;
         workCanvas->SetHeight(fHeight);
     }
-    workCanvas->offscreenCanvasPattern_ = AceType::MakeRefPtr<NG::OffscreenCanvasPattern>(
-        static_cast<int32_t>(fWidth), static_cast<int32_t>(fHeight));
+    workCanvas->offscreenCanvasPattern_ =
+        AceType::MakeRefPtr<NG::OffscreenCanvasPattern>(static_cast<int32_t>(fWidth), static_cast<int32_t>(fHeight));
     auto bitmapSize = workCanvas->offscreenCanvasPattern_->GetBitmapSize();
     napi_coerce_to_native_binding_object(
         env, thisVar, DetachOffscreenCanvas, AttachOffscreenCanvas, workCanvas, nullptr);

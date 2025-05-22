@@ -45,37 +45,37 @@ napi_value ImageNapi::New(napi_env env, napi_callback_info info)
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *image = new (std::nothrow) ImageNapi();
+    auto* image = new (std::nothrow) ImageNapi();
     ASSERT_ERR(ctxt->env, image != nullptr, Status::E_ERROR, "no memory for image!");
     image->value_ = std::make_shared<Image>();
     ASSERT_CALL(env, napi_wrap(env, ctxt->self, image, Destructor, nullptr, nullptr), image);
     return ctxt->self;
 }
 
-void ImageNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void ImageNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "ImageNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *image = new (std::nothrow) ImageNapi();
+    auto* image = new (std::nothrow) ImageNapi();
     ASSERT_ERR_VOID(env, image != nullptr, Status::E_ERROR, "no memory for image!");
     image->value_ = std::static_pointer_cast<Image>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, image, Destructor, nullptr, nullptr), image);
 }
 
-void ImageNapi::Destructor(napi_env env, void *data, void *hint)
+void ImageNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "ImageNapi finalize.");
-    auto *image = static_cast<ImageNapi *>(data);
+    auto* image = static_cast<ImageNapi*>(data);
     ASSERT_VOID(image != nullptr, "finalize null!");
     delete image;
 }
 
-ImageNapi *ImageNapi::GetImage(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
+ImageNapi* ImageNapi::GetImage(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "ImageNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<ImageNapi *>(ctxt->native);
+    return static_cast<ImageNapi*>(ctxt->native);
 }
 
 napi_value ImageNapi::GetImageUri(napi_env env, napi_callback_info info)
@@ -83,8 +83,7 @@ napi_value ImageNapi::GetImageUri(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "ImageNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto image = GetImage(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (image != nullptr && image->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (image != nullptr && image->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, image->value_->GetUri(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set image uri failed!");
     return ctxt->output;
@@ -95,18 +94,17 @@ napi_value ImageNapi::SetImageUri(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "ImageNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string uri;
-    auto input = [env, ctxt, &uri](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &uri](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], uri);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter imageUri type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter imageUri type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto image = static_cast<ImageNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (image != nullptr && image->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto image = static_cast<ImageNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (image != nullptr && image->value_ != nullptr), Status::E_ERROR, "invalid object!");
     image->value_->SetUri(uri);
     return nullptr;
 }

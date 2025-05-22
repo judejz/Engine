@@ -78,5 +78,5 @@ HWTEST_F(AVCodecSysEventTest, DemuxerInitEventWrite, TestSize.Level1)
     std::string sourceType = "unitest";
     DemuxerInitEventWrite(downloadSize, sourceType);
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

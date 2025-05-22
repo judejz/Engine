@@ -36,14 +36,13 @@ static bool isNumber(const std::string& str)
 
 void PlayListDownloader::PlayListDownloaderInit()
 {
-    dataSave_ = [this] (uint8_t*&& data, uint32_t&& len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
     // this is default callback
-    statusCallback_ = [this] (DownloadStatus&& status, std::shared_ptr<Downloader> d,
-            std::shared_ptr<DownloadRequest>& request) {
-        OnDownloadStatus(std::forward<decltype(status)>(status), downloader_,
-                         std::forward<decltype(request)>(request));
+    statusCallback_ = [this](DownloadStatus&& status, std::shared_ptr<Downloader> d,
+                          std::shared_ptr<DownloadRequest>& request) {
+        OnDownloadStatus(std::forward<decltype(status)>(status), downloader_, std::forward<decltype(request)>(request));
     };
     updateTask_ = std::make_shared<Task>(std::string("OS_FragmentListUpdate"), "", TaskType::SINGLETON);
     updateTask_->RegisterJob([this] {
@@ -71,8 +70,8 @@ void PlayListDownloader::SaveHttpHeader(const std::map<std::string, std::string>
 
 void PlayListDownloader::DoOpen(const std::string& url)
 {
-    auto realStatusCallback = [this] (DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
-                                      std::shared_ptr<DownloadRequest>& request) {
+    auto realStatusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                                  std::shared_ptr<DownloadRequest>& request) {
         statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
     };
 
@@ -84,7 +83,7 @@ void PlayListDownloader::DoOpen(const std::string& url)
         MEDIA_LOG_E("no enough memory downloadRequest_ is nullptr");
         return;
     }
-    auto downloadDoneCallback = [this] (const std::string& url, const std::string& location) {
+    auto downloadDoneCallback = [this](const std::string& url, const std::string& location) {
         UpdateDownloadFinished(url, location);
     };
     downloadRequest_->SetDownloadDoneCb(downloadDoneCallback);
@@ -121,15 +120,13 @@ bool PlayListDownloader::ParseUriInfo(const std::string& uri)
     MEDIA_LOG_D("uri: ");
     std::smatch fdUriMatch;
     FALSE_RETURN_V_MSG_E(std::regex_match(uri, fdUriMatch, std::regex("^fd://(.*)\\?offset=(.*)&size=(.*)")) ||
-        std::regex_match(uri, fdUriMatch, std::regex("^fd://(.*)")),
+                             std::regex_match(uri, fdUriMatch, std::regex("^fd://(.*)")),
         false, "Invalid fd uri format");
-    FALSE_RETURN_V_MSG_E(fdUriMatch.size() >= FDPOS && isNumber(fdUriMatch[1].str()),
-        false, "Invalid fd uri format");
+    FALSE_RETURN_V_MSG_E(fdUriMatch.size() >= FDPOS && isNumber(fdUriMatch[1].str()), false, "Invalid fd uri format");
     fd_ = std::stoi(fdUriMatch[1].str()); // 1: sub match fd subscript
-    FALSE_RETURN_V_MSG_E(fd_ != -1 && FileSystem::IsRegularFile(fd_),
-        false, "Invalid fd: " PUBLIC_LOG_D32, fd_);
+    FALSE_RETURN_V_MSG_E(fd_ != -1 && FileSystem::IsRegularFile(fd_), false, "Invalid fd: " PUBLIC_LOG_D32, fd_);
     fileSize_ = GetFileSize(fd_);
-    if (fdUriMatch.size() == 4) { // 4：4 sub match
+    if (fdUriMatch.size() == 4) {                  // 4：4 sub match
         offset_ = std::stoll(fdUriMatch[2].str()); // 2: sub match offset subscript
         if (static_cast<uint64_t>(offset_) > fileSize_) {
             offset_ = static_cast<int64_t>(fileSize_);
@@ -207,8 +204,8 @@ void PlayListDownloader::UpdateDownloadFinished(const std::string& url, const st
     playList_.clear();
 }
 
-void PlayListDownloader::OnDownloadStatus(DownloadStatus status, std::shared_ptr<Downloader>&,
-                                          std::shared_ptr<DownloadRequest>& request)
+void PlayListDownloader::OnDownloadStatus(
+    DownloadStatus status, std::shared_ptr<Downloader>&, std::shared_ptr<DownloadRequest>& request)
 {
     // This should not be called normally
     MEDIA_LOG_D("Should not call this OnDownloadStatus, should call monitor.");
@@ -299,7 +296,7 @@ void PlayListDownloader::SetInterruptState(bool isInterruptNeeded)
     }
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

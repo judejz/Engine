@@ -63,7 +63,6 @@ const char INSPECTOR_OPACITY[] = "opacity";
 const char INSPECTOR_ZINDEX[] = "zindex";
 const char INSPECTOR_VISIBILITY[] = "visibility";
 
-
 const uint32_t LONG_PRESS_DELAY = 1000;
 RectF deviceRect;
 
@@ -199,9 +198,12 @@ void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS
         if (rect.IsEmpty()) {
             rect.SetRect(0, 0, 0, 0);
         }
-        auto strRec = std::to_string(rect.Left()).append(",")
-                          .append(std::to_string(rect.Top())).append(",")
-                          .append(std::to_string(rect.Width())).append(",")
+        auto strRec = std::to_string(rect.Left())
+                          .append(",")
+                          .append(std::to_string(rect.Top()))
+                          .append(",")
+                          .append(std::to_string(rect.Width()))
+                          .append(",")
                           .append(std::to_string(rect.Height()));
         jsonNode->Put(INSPECTOR_RECT, strRec.c_str());
         jsonNode->Put(INSPECTOR_DEBUGLINE, node->GetDebugLine().c_str());
@@ -236,8 +238,8 @@ void GetInspectorChildren(const RefPtr<NG::UINode>& parent, std::unique_ptr<OHOS
 }
 
 #else
-void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<RefPtr<NG::UINode>>& children,
-    int32_t pageId, bool isLayoutInspector = false)
+void GetFrameNodeChildren(const RefPtr<NG::UINode>& uiNode, std::vector<RefPtr<NG::UINode>>& children, int32_t pageId,
+    bool isLayoutInspector = false)
 {
     if (AceType::InstanceOf<NG::FrameNode>(uiNode) || AceType::InstanceOf<SpanNode>(uiNode) ||
         AceType::InstanceOf<CustomNode>(uiNode)) {
@@ -288,7 +290,7 @@ void GetSpanInspector(
     jsonNodeArray->PutRef(std::move(jsonNode));
 }
 
-void GetCustomNodeInfo(const RefPtr<NG::UINode> &customNode, std::unique_ptr<OHOS::Ace::JsonValue> &jsonNode)
+void GetCustomNodeInfo(const RefPtr<NG::UINode>& customNode, std::unique_ptr<OHOS::Ace::JsonValue>& jsonNode)
 {
     // custom node rect follows parent size
     auto hostNode = customNode->GetParent();
@@ -487,8 +489,7 @@ void Inspector::GetRectangleById(const std::string& key, Rectangle& rectangle)
     rectangle.size = frameNode->GetGeometryNode()->GetFrameSize();
     auto context = frameNode->GetRenderContext();
     if (!context) {
-        LOGW("Internal error! The RenderContext returned by the component(id=%{public}s) is null",
-            key.c_str());
+        LOGW("Internal error! The RenderContext returned by the component(id=%{public}s) is null", key.c_str());
         return;
     }
     rectangle.localOffset = context->GetPaintRectWithTransform().GetOffset();

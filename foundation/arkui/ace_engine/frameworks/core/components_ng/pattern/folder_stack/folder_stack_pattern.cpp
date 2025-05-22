@@ -38,8 +38,7 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t ANIMATION_TIME = 400;
 constexpr int32_t DELAY_TIME = 300;
-const RefPtr<Curve> FOLDER_STACK_ANIMATION_CURVE =
-    AceType::MakeRefPtr<InterpolatingSpring>(0.0f, 1.0f, 328.0f, 36.0f);
+const RefPtr<Curve> FOLDER_STACK_ANIMATION_CURVE = AceType::MakeRefPtr<InterpolatingSpring>(0.0f, 1.0f, 328.0f, 36.0f);
 } // namespace
 
 void FolderStackPattern::OnAttachToFrameNode()
@@ -139,38 +138,38 @@ void FolderStackPattern::RefreshStack(FoldStatus foldStatus)
     CHECK_NULL_VOID(pipeline);
     auto taskExecutor = pipeline->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
-    foldStatusDelayTask_.Reset([weak = WeakClaim(this), currentFoldStatus = currentFoldStatus_,
-        lastFoldStatus = lastFoldStatus_]() {
-        auto pattern = weak.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        auto container = Container::Current();
-        CHECK_NULL_VOID(container);
-        auto pipeline = PipelineContext::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        auto displayInfo = container->GetDisplayInfo();
-        if (displayInfo->GetFoldStatus() != FoldStatus::HALF_FOLD) {
-            pattern->RestoreScreenState();
-        } else {
-            pattern->SetAutoRotate();
-        }
-        auto windowManager = pipeline->GetWindowManager();
-        auto windowMode = windowManager->GetWindowMode();
-        auto rotation = displayInfo->GetRotation();
-        auto isLandscape = rotation == Rotation::ROTATION_90 || rotation == Rotation::ROTATION_270;
-        if (currentFoldStatus == displayInfo->GetFoldStatus() && isLandscape &&
-            windowMode == WindowMode::WINDOW_MODE_FULLSCREEN) {
-            auto host = pattern->GetHost();
-            CHECK_NULL_VOID(host);
-            auto hostNode = AceType::DynamicCast<FolderStackGroupNode>(host);
-            CHECK_NULL_VOID(hostNode);
-            if (currentFoldStatus == FoldStatus::EXPAND && lastFoldStatus == FoldStatus::HALF_FOLD) {
-                pattern->SetLayoutBeforeAnimation(hostNode);
+    foldStatusDelayTask_.Reset(
+        [weak = WeakClaim(this), currentFoldStatus = currentFoldStatus_, lastFoldStatus = lastFoldStatus_]() {
+            auto pattern = weak.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            auto container = Container::Current();
+            CHECK_NULL_VOID(container);
+            auto pipeline = PipelineContext::GetCurrentContext();
+            CHECK_NULL_VOID(pipeline);
+            auto displayInfo = container->GetDisplayInfo();
+            if (displayInfo->GetFoldStatus() != FoldStatus::HALF_FOLD) {
+                pattern->RestoreScreenState();
+            } else {
+                pattern->SetAutoRotate();
             }
-            pattern->OnFolderStateChangeSend(currentFoldStatus);
-            host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        }
-        pattern->hasFoldStatusDelayTask_ = false;
-    });
+            auto windowManager = pipeline->GetWindowManager();
+            auto windowMode = windowManager->GetWindowMode();
+            auto rotation = displayInfo->GetRotation();
+            auto isLandscape = rotation == Rotation::ROTATION_90 || rotation == Rotation::ROTATION_270;
+            if (currentFoldStatus == displayInfo->GetFoldStatus() && isLandscape &&
+                windowMode == WindowMode::WINDOW_MODE_FULLSCREEN) {
+                auto host = pattern->GetHost();
+                CHECK_NULL_VOID(host);
+                auto hostNode = AceType::DynamicCast<FolderStackGroupNode>(host);
+                CHECK_NULL_VOID(hostNode);
+                if (currentFoldStatus == FoldStatus::EXPAND && lastFoldStatus == FoldStatus::HALF_FOLD) {
+                    pattern->SetLayoutBeforeAnimation(hostNode);
+                }
+                pattern->OnFolderStateChangeSend(currentFoldStatus);
+                host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+            }
+            pattern->hasFoldStatusDelayTask_ = false;
+        });
     lastFoldStatus_ = currentFoldStatus_;
     TAG_LOGD(AceLogTag::ACE_FOLDER_STACK, "the last folding state was:%{public}d", lastFoldStatus_);
     hasFoldStatusDelayTask_ = true;
@@ -250,8 +249,7 @@ void FolderStackPattern::SetAutoRotate()
     displayInfo_ = displayInfo;
     auto foldStatus = displayInfo->GetFoldStatus();
     auto orientation = container->GetOrientation();
-    TAG_LOGI(AceLogTag::ACE_FOLDER_STACK,
-        "the autoHalfFold state is:%{public}d, direction of rotation is:%{public}d",
+    TAG_LOGI(AceLogTag::ACE_FOLDER_STACK, "the autoHalfFold state is:%{public}d, direction of rotation is:%{public}d",
         autoHalfFold, orientation);
     if (autoHalfFold && foldStatus == FoldStatus::HALF_FOLD && orientation != Orientation::SENSOR) {
         container->SetOrientation(Orientation::SENSOR);

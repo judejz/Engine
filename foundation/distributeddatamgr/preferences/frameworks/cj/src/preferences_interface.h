@@ -62,10 +62,8 @@ struct HelperAysncContext {
     std::string dataGroupId;
     std::shared_ptr<NativePreferences::Preferences> proxy;
 
-    HelperAysncContext()
-    {
-    }
-    virtual ~HelperAysncContext(){};
+    HelperAysncContext() {}
+    virtual ~HelperAysncContext() {};
 };
 
 } // namespace Preferences

@@ -43,7 +43,7 @@ void CencInfoCapiUnitTest::TearDown() {}
 HWTEST_F(CencInfoCapiUnitTest, CencInfo_Create_001, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
     errNo = OH_AVCencInfo_Destroy(cencInfo);
     EXPECT_EQ(errNo, AV_ERR_OK);
@@ -56,7 +56,7 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_Create_001, TestSize.Level0)
 HWTEST_F(CencInfoCapiUnitTest, CencInfo_Destroy_001, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
     errNo = OH_AVCencInfo_Destroy(cencInfo);
     EXPECT_EQ(errNo, AV_ERR_OK);
@@ -80,7 +80,7 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_Destroy_002, TestSize.Level0)
 HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAlgorithm_001, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
 
     errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_UNENCRYPTED);
@@ -127,15 +127,12 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetKeyIdAndIv_001, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
     EXPECT_EQ(errNo, AV_ERR_OK);
@@ -151,13 +148,10 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetKeyIdAndIv_002, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
     errNo = OH_AVCencInfo_SetKeyIdAndIv(nullptr, keyId, keyIdLen, iv, ivLen);
     EXPECT_NE(errNo, AV_ERR_OK);
 }
@@ -171,11 +165,9 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetKeyIdAndIv_003, TestSize.Level0)
     OH_AVErrCode errNo = AV_ERR_OK;
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, nullptr, keyIdLen, iv, ivLen);
     EXPECT_NE(errNo, AV_ERR_OK);
@@ -191,15 +183,12 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetKeyIdAndIv_004, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen + 1, iv, ivLen);
     EXPECT_NE(errNo, AV_ERR_OK);
@@ -215,12 +204,11 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetKeyIdAndIv_005, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, nullptr, ivLen);
     EXPECT_NE(errNo, AV_ERR_OK);
@@ -236,15 +224,12 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetKeyIdAndIv_006, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen + 1);
     EXPECT_NE(errNo, AV_ERR_OK);
@@ -263,12 +248,12 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetSubsampleInfo_001, TestSize.Level0)
     uint32_t skippedBlockCount = 0;
     uint32_t firstEncryptedOffset = 0;
     uint32_t subsampleCount = 1;
-    DrmSubsample subsamples[1] = { {0x10, 0x16} };
+    DrmSubsample subsamples[1] = { { 0x10, 0x16 } };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, subsamples);
     EXPECT_EQ(errNo, AV_ERR_OK);
     errNo = OH_AVCencInfo_Destroy(cencInfo);
     EXPECT_EQ(errNo, AV_ERR_OK);
@@ -285,10 +270,10 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetSubsampleInfo_002, TestSize.Level0)
     uint32_t skippedBlockCount = 0;
     uint32_t firstEncryptedOffset = 0;
     uint32_t subsampleCount = 1;
-    DrmSubsample subsamples[1] = { {0x10, 0x16} };
+    DrmSubsample subsamples[1] = { { 0x10, 0x16 } };
 
-    errNo = OH_AVCencInfo_SetSubsampleInfo(nullptr, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        nullptr, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, subsamples);
     EXPECT_NE(errNo, AV_ERR_OK);
 }
 
@@ -303,12 +288,12 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetSubsampleInfo_003, TestSize.Level0)
     uint32_t skippedBlockCount = 0;
     uint32_t firstEncryptedOffset = 0;
     uint32_t subsampleCount = DRM_KEY_MAX_SUB_SAMPLE_NUM;
-    DrmSubsample subsamples[1] = { {0x10, 0x16} };
+    DrmSubsample subsamples[1] = { { 0x10, 0x16 } };
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount + 1, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount + 1, subsamples);
     EXPECT_NE(errNo, AV_ERR_OK);
     errNo = OH_AVCencInfo_Destroy(cencInfo);
     EXPECT_EQ(errNo, AV_ERR_OK);
@@ -326,10 +311,10 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetSubsampleInfo_004, TestSize.Level0)
     uint32_t firstEncryptedOffset = 0;
     uint32_t subsampleCount = 1;
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, nullptr);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, nullptr);
     EXPECT_NE(errNo, AV_ERR_OK);
     errNo = OH_AVCencInfo_Destroy(cencInfo);
     EXPECT_EQ(errNo, AV_ERR_OK);
@@ -343,7 +328,7 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetMode_001, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
 
     errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
@@ -352,8 +337,8 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetMode_001, TestSize.Level0)
     errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET);
     EXPECT_EQ(errNo, AV_ERR_OK);
 
-    errNo = OH_AVCencInfo_SetMode(cencInfo,
-        static_cast<enum DrmCencInfoMode>(DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET + 1));
+    errNo =
+        OH_AVCencInfo_SetMode(cencInfo, static_cast<enum DrmCencInfoMode>(DRM_CENC_INFO_KEY_IV_SUBSAMPLES_NOT_SET + 1));
     EXPECT_EQ(errNo, AV_ERR_OK);
 
     errNo = OH_AVCencInfo_Destroy(cencInfo);
@@ -379,18 +364,15 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetMode_002, TestSize.Level0)
 HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAVBuffer_001, TestSize.Level0)
 {
     uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-    uint8_t keyId[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t keyId[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+        0x01 };
     uint32_t ivLen = DRM_KEY_IV_SIZE;
-    uint8_t iv[] = {
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
-        0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01};
+    uint8_t iv[] = { 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01 };
     uint32_t encryptedBlockCount = 0;
     uint32_t skippedBlockCount = 0;
     uint32_t firstEncryptedOffset = 0;
     uint32_t subsampleCount = 1;
-    DrmSubsample subsamples[1] = { {0x10, 0x16} };
+    DrmSubsample subsamples[1] = { { 0x10, 0x16 } };
     OH_AVErrCode errNo = AV_ERR_OK;
     MemoryFlag memFlag = MEMORY_READ_WRITE;
 
@@ -402,10 +384,10 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAVBuffer_001, TestSize.Level0)
     EXPECT_NE(inBuf->memory_, nullptr);
     EXPECT_EQ(inBuf->memory_->GetCapacity(), DRM_KEY_ID_SIZE);
 
-    struct OH_AVBuffer *buffer = new (std::nothrow) OH_AVBuffer(inBuf);
+    struct OH_AVBuffer* buffer = new (std::nothrow) OH_AVBuffer(inBuf);
     EXPECT_NE(buffer, nullptr);
 
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
 
     errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
@@ -414,8 +396,8 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAVBuffer_001, TestSize.Level0)
     errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
     EXPECT_EQ(errNo, AV_ERR_OK);
 
-    errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-        subsampleCount, subsamples);
+    errNo = OH_AVCencInfo_SetSubsampleInfo(
+        cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset, subsampleCount, subsamples);
     EXPECT_EQ(errNo, AV_ERR_OK);
 
     errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
@@ -446,7 +428,7 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAVBuffer_002, TestSize.Level0)
     EXPECT_NE(inBuf->memory_, nullptr);
     EXPECT_EQ(inBuf->memory_->GetCapacity(), DRM_KEY_ID_SIZE);
 
-    struct OH_AVBuffer *buffer = new (std::nothrow) OH_AVBuffer(inBuf);
+    struct OH_AVBuffer* buffer = new (std::nothrow) OH_AVBuffer(inBuf);
     EXPECT_NE(buffer, nullptr);
 
     errNo = OH_AVCencInfo_SetAVBuffer(nullptr, buffer);
@@ -462,7 +444,7 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAVBuffer_002, TestSize.Level0)
 HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAVBuffer_003, TestSize.Level0)
 {
     OH_AVErrCode errNo = AV_ERR_OK;
-    OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+    OH_AVCencInfo* cencInfo = OH_AVCencInfo_Create();
     EXPECT_NE(cencInfo, nullptr);
 
     errNo = OH_AVCencInfo_SetAVBuffer(cencInfo, nullptr);
@@ -472,5 +454,5 @@ HWTEST_F(CencInfoCapiUnitTest, CencInfo_SetAVBuffer_003, TestSize.Level0)
     EXPECT_EQ(errNo, AV_ERR_OK);
 }
 
-} // CencInfoUT
-} // OHOS
+} // namespace CencInfoUT
+} // namespace OHOS

@@ -65,12 +65,12 @@ typedef struct OH_PackingOptions OH_PackingOptions;
  */
 typedef enum {
     /*
-    * Packing according to the content of the image.
-    */
+     * Packing according to the content of the image.
+     */
     IMAGE_PACKER_DYNAMIC_RANGE_AUTO = 0,
     /*
-    * Packing to standard dynamic range.
-    */
+     * Packing to standard dynamic range.
+     */
     IMAGE_PACKER_DYNAMIC_RANGE_SDR = 1,
 } IMAGE_PACKER_DYNAMIC_RANGE;
 
@@ -81,7 +81,7 @@ typedef enum {
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions **options);
+Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions** options);
 
 /**
  * @brief Get mime type for DecodingOptions struct.
@@ -92,8 +92,7 @@ Image_ErrorCode OH_PackingOptions_Create(OH_PackingOptions **options);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
-    Image_MimeType *format);
+Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions* options, Image_MimeType* format);
 
 /**
  * @brief Set format number for DecodingOptions struct.
@@ -103,8 +102,7 @@ Image_ErrorCode OH_PackingOptions_GetMimeType(OH_PackingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
-    Image_MimeType *format);
+Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions* options, Image_MimeType* format);
 
 /**
  * @brief Get quality for DecodingOptions struct.
@@ -114,8 +112,7 @@ Image_ErrorCode OH_PackingOptions_SetMimeType(OH_PackingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options,
-    uint32_t *quality);
+Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions* options, uint32_t* quality);
 
 /**
  * @brief Set quality number for DecodingOptions struct.
@@ -125,8 +122,7 @@ Image_ErrorCode OH_PackingOptions_GetQuality(OH_PackingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options,
-    uint32_t quality);
+Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions* options, uint32_t quality);
 /**
  * @brief Get needsPackProperties for OH_PackingOptions struct.
  *
@@ -135,8 +131,7 @@ Image_ErrorCode OH_PackingOptions_SetQuality(OH_PackingOptions *options,
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *options,
-    bool *needsPackProperties);
+Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions* options, bool* needsPackProperties);
 
 /**
  * @brief Set needsPackProperties for OH_PackingOptions struct.
@@ -146,8 +141,7 @@ Image_ErrorCode OH_PackingOptions_GetNeedsPackProperties(OH_PackingOptions *opti
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *options,
-    bool needsPackProperties);
+Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions* options, bool needsPackProperties);
 
 /**
  * @brief Get desiredDynamicRange for PackingOptions struct.
@@ -157,7 +151,7 @@ Image_ErrorCode OH_PackingOptions_SetNeedsPackProperties(OH_PackingOptions *opti
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *options, int32_t* desiredDynamicRange);
+Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions* options, int32_t* desiredDynamicRange);
 
 /**
  * @brief Set desiredDynamicRange number for PackingOptions struct.
@@ -167,7 +161,7 @@ Image_ErrorCode OH_PackingOptions_GetDesiredDynamicRange(OH_PackingOptions *opti
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions *options, int32_t desiredDynamicRange);
+Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions* options, int32_t desiredDynamicRange);
 
 /**
  * @brief Set Loop number for PackingOptions struct.
@@ -177,7 +171,7 @@ Image_ErrorCode OH_PackingOptions_SetDesiredDynamicRange(OH_PackingOptions *opti
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_SetLoop(OH_PackingOptions *options, uint16_t loop);
+Image_ErrorCode OH_PackingOptions_SetLoop(OH_PackingOptions* options, uint16_t loop);
 
 /**
  * @brief Get Loop number for PackingOptions struct.
@@ -187,7 +181,7 @@ Image_ErrorCode OH_PackingOptions_SetLoop(OH_PackingOptions *options, uint16_t l
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_GetLoop(OH_PackingOptions *options, uint16_t *loop);
+Image_ErrorCode OH_PackingOptions_GetLoop(OH_PackingOptions* options, uint16_t* loop);
 
 /**
  * @brief Set DelayTimes number for PackingOptions struct.
@@ -198,8 +192,8 @@ Image_ErrorCode OH_PackingOptions_GetLoop(OH_PackingOptions *options, uint16_t *
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_SetDelayTimes(OH_PackingOptions *options, uint16_t* delayTimes,
-    uint32_t delayTimesSize);
+Image_ErrorCode OH_PackingOptions_SetDelayTimes(
+    OH_PackingOptions* options, uint16_t* delayTimes, uint32_t delayTimesSize);
 
 /**
  * @brief Get DelayTimes number for PackingOptions struct.
@@ -210,8 +204,8 @@ Image_ErrorCode OH_PackingOptions_SetDelayTimes(OH_PackingOptions *options, uint
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_GetDelayTimes(OH_PackingOptions *options, uint16_t* delayTimes,
-    uint32_t *delayTimesSize);
+Image_ErrorCode OH_PackingOptions_GetDelayTimes(
+    OH_PackingOptions* options, uint16_t* delayTimes, uint32_t* delayTimesSize);
 
 /**
  * @brief Set DisposalTypes number for PackingOptions struct.
@@ -222,8 +216,8 @@ Image_ErrorCode OH_PackingOptions_GetDelayTimes(OH_PackingOptions *options, uint
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_SetDisposalTypes(OH_PackingOptions *options, uint16_t* disposalTypes,
-    uint32_t disposalTypesSize);
+Image_ErrorCode OH_PackingOptions_SetDisposalTypes(
+    OH_PackingOptions* options, uint16_t* disposalTypes, uint32_t disposalTypesSize);
 
 /**
  * @brief Get DisposalTypes number for PackingOptions struct.
@@ -234,8 +228,8 @@ Image_ErrorCode OH_PackingOptions_SetDisposalTypes(OH_PackingOptions *options, u
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_GetDisposalTypes(OH_PackingOptions *options, uint16_t* disposalTypes,
-    uint32_t* disposalTypesSize);
+Image_ErrorCode OH_PackingOptions_GetDisposalTypes(
+    OH_PackingOptions* options, uint16_t* disposalTypes, uint32_t* disposalTypesSize);
 
 /**
  * @brief delete DecodingOptions pointer.
@@ -244,7 +238,7 @@ Image_ErrorCode OH_PackingOptions_GetDisposalTypes(OH_PackingOptions *options, u
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_PackingOptions_Release(OH_PackingOptions *options);
+Image_ErrorCode OH_PackingOptions_Release(OH_PackingOptions* options);
 
 /**
  * @brief Create a pointer for OH_ImagePackerNative struct.
@@ -253,7 +247,7 @@ Image_ErrorCode OH_PackingOptions_Release(OH_PackingOptions *options);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative **imagePacker);
+Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative** imagePacker);
 
 /**
  * @brief Encoding an <b>ImageSource</b> into the data with required format.
@@ -266,8 +260,8 @@ Image_ErrorCode OH_ImagePackerNative_Create(OH_ImagePackerNative **imagePacker);
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_ImageSourceNative *imageSource, uint8_t *outData, size_t *size);
+Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNative* imagePacker,
+    OH_PackingOptions* options, OH_ImageSourceNative* imageSource, uint8_t* outData, size_t* size);
 
 /**
  * @brief Encoding a <b>Pixelmap</b> into the data with required format.
@@ -280,8 +274,8 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNat
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_PixelmapNative *pixelmap, uint8_t *outData, size_t *size);
+Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative* imagePacker,
+    OH_PackingOptions* options, OH_PixelmapNative* pixelmap, uint8_t* outData, size_t* size);
 
 /**
  * @brief Encoding a <b>PixelMap</b> list into the a file with fd with required format
@@ -295,8 +289,8 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative *imagePacker, OH_PackingOptions *options,
-    OH_PixelmapNative **pixelmaps, int32_t mapSize, uint8_t* outData, size_t* outDataSize);
+Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative* imagePacker, OH_PackingOptions* options,
+    OH_PixelmapNative** pixelmaps, int32_t mapSize, uint8_t* outData, size_t* outDataSize);
 
 /**
  * @brief Encoding an <b>ImageSource</b> into the a file with fd with required format.
@@ -308,26 +302,26 @@ Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative *image
  * @return Returns {@link Image_ErrorCode}
  * @since 12
  */
-Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_ImageSourceNative *imageSource, int32_t fd);
+Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(
+    OH_ImagePackerNative* imagePacker, OH_PackingOptions* options, OH_ImageSourceNative* imageSource, int32_t fd);
 
 /**
-  * @brief Encoding a <b>Pixelmap</b> into the a file with fd with required format
-  *
-  * @param imagePacker The image packer to use for packing.
-  * @param options Indicates the encoding {@link OH_PackingOptions}.
-  * @param pixelmap The pixelmap to be packed.
-  * @param fd Indicates a writable file descriptor.
-  * @return Returns {@link Image_ErrorCode}
-  * @since 12
+ * @brief Encoding a <b>Pixelmap</b> into the a file with fd with required format
+ *
+ * @param imagePacker The image packer to use for packing.
+ * @param options Indicates the encoding {@link OH_PackingOptions}.
+ * @param pixelmap The pixelmap to be packed.
+ * @param fd Indicates a writable file descriptor.
+ * @return Returns {@link Image_ErrorCode}
+ * @since 12
  */
-Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(OH_ImagePackerNative *imagePacker,
-    OH_PackingOptions *options, OH_PixelmapNative *pixelmap, int32_t fd);
+Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(
+    OH_ImagePackerNative* imagePacker, OH_PackingOptions* options, OH_PixelmapNative* pixelmap, int32_t fd);
 
 /**
  * @brief Encoding a <b>PixelMap</b> list into the a file with fd with required format
  *
- 
+
   * @param imagePacker The image packer to use for packing.
   * @param options Indicates the encoding {@link OH_PackingOptions}.
   * @param pixelmaps The pixelmap array to be packed.
@@ -336,17 +330,17 @@ Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(OH_ImagePackerNative
   * @return Returns {@link Image_ErrorCode}
   * @since 12
  */
-Image_ErrorCode OH_ImagePacker_PackToFileMultiFrames(OH_ImagePackerNative *imagePacker, OH_PackingOptions *options,
-    OH_PixelmapNative **pixelmaps, int32_t mapSize, int32_t fd);
+Image_ErrorCode OH_ImagePacker_PackToFileMultiFrames(OH_ImagePackerNative* imagePacker, OH_PackingOptions* options,
+    OH_PixelmapNative** pixelmaps, int32_t mapSize, int32_t fd);
 
 /**
-  * @brief Releases an imagePacker object.
-  *
-  * @param imagePacker A pointer to the image packer object to be released.
-  * @return Returns {@link Image_ErrorCode}
-  * @since 12
+ * @brief Releases an imagePacker object.
+ *
+ * @param imagePacker A pointer to the image packer object to be released.
+ * @return Returns {@link Image_ErrorCode}
+ * @since 12
  */
-Image_ErrorCode OH_ImagePackerNative_Release(OH_ImagePackerNative *imagePacker);
+Image_ErrorCode OH_ImagePackerNative_Release(OH_ImagePackerNative* imagePacker);
 
 #ifdef __cplusplus
 };

@@ -31,11 +31,11 @@ public:
 protected:
     class RdbCallback : public RdbOpenCallback {
     public:
-        int OnCreate(RdbStore &store) override
+        int OnCreate(RdbStore& store) override
         {
             return E_OK;
         }
-        int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override
+        int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override
         {
             return E_OK;
         }
@@ -154,8 +154,8 @@ HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT64, TestSize.Level1)
 HWTEST_F(RdbBigIntTest, Insert_BigInt_INT128, TestSize.Level1)
 {
     int64_t outRowId = -1;
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
+    BigInteger value1 = BigInteger(0, std::vector<uint64_t> { 158, 0xDEADDEADDEADDEAD });
+    BigInteger value2 = BigInteger(1, std::vector<uint64_t> { 158, 0xDEADDEADDEADDEAD });
     ValuesBucket bucket;
     bucket.Put("value1", value1);
     bucket.Put("value2", value2);
@@ -190,8 +190,8 @@ HWTEST_F(RdbBigIntTest, Insert_BigInt_INT128, TestSize.Level1)
 HWTEST_F(RdbBigIntTest, GetValue_BigInt_INT128, TestSize.Level1)
 {
     int64_t outRowId = -1;
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
+    BigInteger value1 = BigInteger(0, std::vector<uint64_t> { 158, 0xDEADDEADDEADDEAD });
+    BigInteger value2 = BigInteger(1, std::vector<uint64_t> { 158, 0xDEADDEADDEADDEAD });
     ValuesBucket bucket;
     bucket.Put("value1", value1);
     bucket.Put("value2", value2);
@@ -226,8 +226,8 @@ HWTEST_F(RdbBigIntTest, GetValue_BigInt_INT128, TestSize.Level1)
 HWTEST_F(RdbBigIntTest, Insert_Step_BigInt_INT128, TestSize.Level1)
 {
     int64_t outRowId = -1;
-    BigInteger value1 = BigInteger(0, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
-    BigInteger value2 = BigInteger(1, std::vector<uint64_t>{ 158, 0xDEADDEADDEADDEAD });
+    BigInteger value1 = BigInteger(0, std::vector<uint64_t> { 158, 0xDEADDEADDEADDEAD });
+    BigInteger value2 = BigInteger(1, std::vector<uint64_t> { 158, 0xDEADDEADDEADDEAD });
     ValuesBucket bucket;
     bucket.Put("value1", value1);
     bucket.Put("value2", value2);

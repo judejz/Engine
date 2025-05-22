@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-heif_error HeifFtypBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifFtypBox::ParseContent(HeifStreamReader& reader)
 {
     majorBrand_ = reader.Read32();
     minorVersion_ = reader.Read32();
@@ -31,13 +31,13 @@ heif_error HeifFtypBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifFtypBox::Write(HeifStreamWriter &writer) const
+heif_error HeifFtypBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
     writer.Write32(majorBrand_);
     writer.Write32(minorVersion_);
-    for (uint32_t b: compatibleBrands_) {
+    for (uint32_t b : compatibleBrands_) {
         writer.Write32(b);
     }
 
@@ -45,13 +45,13 @@ heif_error HeifFtypBox::Write(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-heif_error HeifMetaBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifMetaBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     return ReadChildren(reader);
 }
 
-heif_error HeifHdlrBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifHdlrBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     isPreDefined_ = reader.Read32();
@@ -63,7 +63,7 @@ heif_error HeifHdlrBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifHdlrBox::Write(HeifStreamWriter &writer) const
+heif_error HeifHdlrBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 

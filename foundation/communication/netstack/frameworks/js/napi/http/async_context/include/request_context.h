@@ -30,7 +30,7 @@
 
 namespace OHOS::NetStack::Http {
 struct LoadBytes {
-    LoadBytes() : nLen(0), tLen(0){};
+    LoadBytes() : nLen(0), tLen(0) {};
     LoadBytes(curl_off_t nowLen, curl_off_t totalLen)
     {
         nLen = nowLen;
@@ -52,13 +52,13 @@ class RequestContext final : public BaseContext {
 public:
     RequestContext() = delete;
 
-    RequestContext(napi_env env, EventManager *manager);
+    RequestContext(napi_env env, EventManager* manager);
 
     ~RequestContext() override;
 
     void StartTiming();
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
     HttpRequestOptions options;
 
@@ -66,11 +66,11 @@ public:
 
     [[nodiscard]] bool IsUsingCache() const;
 
-    void SetCurlHeaderList(curl_slist *curlHeaderList);
+    void SetCurlHeaderList(curl_slist* curlHeaderList);
 
-    curl_slist *GetCurlHeaderList();
+    curl_slist* GetCurlHeaderList();
 
-    void SetCacheResponse(const HttpResponse &cacheResponse);
+    void SetCacheResponse(const HttpResponse& cacheResponse);
 
     void SetResponseByCache();
 
@@ -92,7 +92,7 @@ public:
 
     bool CompareWithLastElement(curl_off_t nowLen, curl_off_t totalLen);
 
-    void SetTempData(const void *data, size_t size);
+    void SetTempData(const void* data, size_t size);
 
     std::string GetTempData();
 
@@ -100,17 +100,17 @@ public:
 
     void ParseClientCert(napi_value optionsValue);
 
-    void CachePerformanceTimingItem(const std::string &key, double value);
+    void CachePerformanceTimingItem(const std::string& key, double value);
 
-    void StopAndCacheNapiPerformanceTiming(const char *key);
+    void StopAndCacheNapiPerformanceTiming(const char* key);
 
     void SetPerformanceTimingToResult(napi_value result);
 
-    void SetMultipart(curl_mime *multipart);
+    void SetMultipart(curl_mime* multipart);
 
-    void SetCertsPath(std::vector<std::string> &&certPathList, const std::string &certFile);
+    void SetCertsPath(std::vector<std::string>&& certPathList, const std::string& certFile);
 
-    const CertsPath &GetCertsPath();
+    const CertsPath& GetCertsPath();
 
     [[nodiscard]] int32_t GetTaskId() const;
 
@@ -118,25 +118,26 @@ public:
 
     uint64_t GetModuleId() const;
 
-    void SetCurlHostList(curl_slist *curlHostList);
+    void SetCurlHostList(curl_slist* curlHostList);
 
-    [[nodiscard]] curl_slist *GetCurlHostList();
+    [[nodiscard]] curl_slist* GetCurlHostList();
 
     void SetAtomicService(bool isAtomicService);
 
     [[nodiscard]] bool IsAtomicService() const;
 
-    void SetBundleName(const std::string &bundleName);
+    void SetBundleName(const std::string& bundleName);
 
     [[nodiscard]] std::string GetBundleName() const;
 
-    void SetTraceName(const std::string &traceName);
+    void SetTraceName(const std::string& traceName);
 
     [[nodiscard]] std::string GetTraceName() const;
 
-    void SetCurlHandle(CURL *handle);
+    void SetCurlHandle(CURL* handle);
 
     void SendNetworkProfiler();
+
 private:
     int32_t taskId_ = -1;
     bool usingCache_ = true;
@@ -148,22 +149,22 @@ private:
     HttpResponse cacheResponse_;
     std::queue<LoadBytes> dlBytes_;
     std::queue<LoadBytes> ulBytes_;
-    curl_slist *curlHeaderList_ = nullptr;
+    curl_slist* curlHeaderList_ = nullptr;
     Timing::TimerMap timerMap_;
     std::map<std::string, double> performanceTimingMap_;
-    curl_mime *multipart_ = nullptr;
+    curl_mime* multipart_ = nullptr;
     CertsPath certsPath_;
     uint64_t moduleId_ = 0;
-    curl_slist *curlHostList_ = nullptr;
+    curl_slist* curlHostList_ = nullptr;
     bool isAtomicService_ = false;
     std::string bundleName_;
     std::string traceName_;
 #if HAS_NETMANAGER_BASE
     std::unique_ptr<NetworkProfilerUtils> networkProfilerUtils_;
 #endif
-    CURL *curlHandle_;
+    CURL* curlHandle_;
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
     void ParseNumberOptions(napi_value optionsValue);
 
@@ -195,7 +196,7 @@ private:
 
     CertificatePinning NapiValue2CertPinning(napi_value certPIN);
 
-    void SaveFormData(napi_env env, napi_value dataValue, MultiFormData &multiFormData);
+    void SaveFormData(napi_env env, napi_value dataValue, MultiFormData& multiFormData);
 };
 } // namespace OHOS::NetStack::Http
 

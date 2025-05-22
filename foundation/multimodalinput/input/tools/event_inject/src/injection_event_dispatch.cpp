@@ -56,12 +56,12 @@ void InjectionEventDispatch::InitManageFunction()
 {
     CALL_DEBUG_ENTER;
     InjectFunctionMap funs[] = {
-        {"help", std::bind(&InjectionEventDispatch::OnHelp, this)},
-        {"sendevent", std::bind(&InjectionEventDispatch::OnSendEvent, this)},
-        {"json", std::bind(&InjectionEventDispatch::OnJson, this)},
+        { "help", std::bind(&InjectionEventDispatch::OnHelp, this) },
+        { "sendevent", std::bind(&InjectionEventDispatch::OnSendEvent, this) },
+        { "json", std::bind(&InjectionEventDispatch::OnJson, this) },
     };
 
-    for (auto &it : funs) {
+    for (auto& it : funs) {
         if (!RegisterInjectEvent(it)) {
             MMI_HILOGW("Failed to register event errCode:%{public}d", EVENT_REG_FAIL);
             continue;
@@ -90,7 +90,7 @@ int32_t InjectionEventDispatch::OnJson()
     return manageInjectDevice_.TransformJsonData(DataInit(jsonBuf, logStatus));
 }
 
-void InjectionEventDispatch::SetArgvs(const std::vector<std::string> &injectArgvs)
+void InjectionEventDispatch::SetArgvs(const std::vector<std::string>& injectArgvs)
 {
     injectArgvs_ = injectArgvs;
 }
@@ -160,13 +160,13 @@ int32_t InjectionEventDispatch::OnHelp()
     return RET_OK;
 }
 
-int32_t InjectionEventDispatch::GetDeviceIndex(const std::string &deviceNameText) const
+int32_t InjectionEventDispatch::GetDeviceIndex(const std::string& deviceNameText) const
 {
     if (deviceNameText.empty()) {
         MMI_HILOGE("The deviceNameText is empty");
         return RET_ERR;
     }
-    for (const auto &item : allDevices_) {
+    for (const auto& item : allDevices_) {
         if (deviceNameText == item.chipName) {
             return item.devIndex;
         }
@@ -175,7 +175,7 @@ int32_t InjectionEventDispatch::GetDeviceIndex(const std::string &deviceNameText
     return RET_ERR;
 }
 
-bool InjectionEventDispatch::CheckValue(const std::string &inputValue)
+bool InjectionEventDispatch::CheckValue(const std::string& inputValue)
 {
     if ((inputValue.length()) > INPUT_VALUE_LENGTH) {
         MMI_HILOGE("The value entered is out of range, value:%{public}s", inputValue.c_str());
@@ -191,7 +191,7 @@ bool InjectionEventDispatch::CheckValue(const std::string &inputValue)
     return false;
 }
 
-bool InjectionEventDispatch::CheckCode(const std::string &inputCode)
+bool InjectionEventDispatch::CheckCode(const std::string& inputCode)
 {
     if ((inputCode.length()) > INPUT_CODE_LENGTH) {
         MMI_HILOGE("The value entered is out of range, code:%{public}s", inputCode.c_str());
@@ -207,7 +207,7 @@ bool InjectionEventDispatch::CheckCode(const std::string &inputCode)
     return false;
 }
 
-bool InjectionEventDispatch::CheckType(const std::string &inputType)
+bool InjectionEventDispatch::CheckType(const std::string& inputType)
 {
     if ((inputType.length()) > INPUT_TYPE_LENGTH) {
         MMI_HILOGE("The value entered is out of range, type:%{public}s", inputType.c_str());
@@ -223,8 +223,8 @@ bool InjectionEventDispatch::CheckType(const std::string &inputType)
     return false;
 }
 
-bool InjectionEventDispatch::CheckEventValue(const std::string &inputType, const std::string &inputCode,
-    const std::string &inputValue)
+bool InjectionEventDispatch::CheckEventValue(
+    const std::string& inputType, const std::string& inputCode, const std::string& inputValue)
 {
     if (!(CheckType(inputType))) {
         MMI_HILOGE("Input error in type, type:%{public}s", inputType.c_str());
@@ -268,7 +268,7 @@ int32_t InjectionEventDispatch::OnSendEvent()
     event.input_event_sec = tm.tv_sec;
     event.input_event_usec = tm.tv_usec;
     if (!(CheckEventValue(injectArgvs_[SEND_EVENT_TYPE_INDEX], injectArgvs_[SEND_EVENT_CODE_INDEX],
-        injectArgvs_[SEND_EVENT_VALUE_INDEX]))) {
+            injectArgvs_[SEND_EVENT_VALUE_INDEX]))) {
         return RET_ERR;
     }
     event.type = static_cast<uint16_t>(std::stoi(injectArgvs_[SEND_EVENT_TYPE_INDEX]));
@@ -287,7 +287,7 @@ int32_t InjectionEventDispatch::OnSendEvent()
 
 int32_t InjectionEventDispatch::GetDevTypeIndex(int32_t devIndex) const
 {
-    for (const auto &item : allDevices_) {
+    for (const auto& item : allDevices_) {
         if (devIndex == item.devIndex) {
             return item.devType;
         }
@@ -297,7 +297,7 @@ int32_t InjectionEventDispatch::GetDevTypeIndex(int32_t devIndex) const
 
 int32_t InjectionEventDispatch::GetDevIndexType(int32_t devType) const
 {
-    for (const auto &item : allDevices_) {
+    for (const auto& item : allDevices_) {
         if (item.devType == devType) {
             return item.devIndex;
         }

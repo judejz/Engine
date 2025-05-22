@@ -25,14 +25,14 @@ public:
     NoneMixEngine();
     ~NoneMixEngine() override;
 
-    int32_t Init(const DeviceInfo &type, bool isVoip) override;
+    int32_t Init(const DeviceInfo& type, bool isVoip) override;
     int32_t Start() override;
     int32_t Stop() override;
     int32_t Pause() override;
     int32_t Flush() override;
 
-    int32_t AddRenderer(const std::shared_ptr<IRendererStream> &stream) override;
-    void RemoveRenderer(const std::shared_ptr<IRendererStream> &stream) override;
+    int32_t AddRenderer(const std::shared_ptr<IRendererStream>& stream) override;
+    void RemoveRenderer(const std::shared_ptr<IRendererStream>& stream) override;
     bool IsPlaybackEngineRunning() const noexcept override;
 
 protected:
@@ -40,9 +40,9 @@ protected:
 
 private:
     void StandbySleep();
-    int32_t InitSink(const AudioStreamInfo &streamInfo);
+    int32_t InitSink(const AudioStreamInfo& streamInfo);
     int32_t InitSink(uint32_t channel, HdiAdapterFormat format, uint32_t rate);
-    int32_t SwitchSink(const AudioStreamInfo &streamInfo, bool isVoip);
+    int32_t SwitchSink(const AudioStreamInfo& streamInfo, bool isVoip);
     void PauseAsync();
     int32_t SinkStopTimeOut();
     void DoFadeinOut(bool isFadeOut, char* buffer, size_t bufferSize);

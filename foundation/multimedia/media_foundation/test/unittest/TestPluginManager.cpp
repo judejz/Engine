@@ -36,7 +36,7 @@ HWTEST(TestPluginManager, ListPlugins_case4, TestSize.Level1)
 {
     std::vector<std::string> plugins = PluginManager::Instance().ListPlugins(PluginType::DEMUXER);
     ASSERT_TRUE(plugins.size() > 1);
-    for (const auto & plugin : plugins) {
+    for (const auto& plugin : plugins) {
         ASSERT_NE(plugin, "");
     }
 }
@@ -45,7 +45,7 @@ HWTEST(TestPluginManager, ListPlugins_case5, TestSize.Level1)
 {
     std::vector<std::string> plugins = PluginManager::Instance().ListPlugins(PluginType::AUDIO_DECODER);
     ASSERT_TRUE(plugins.size() > 1);
-    for (const auto & plugin : plugins) {
+    for (const auto& plugin : plugins) {
         ASSERT_NE(plugin, "");
     }
 }
@@ -68,8 +68,7 @@ HWTEST(TestPluginManager, ListPlugins_case8, TestSize.Level1)
 
 HWTEST(TestPluginManager, GetPluginInfo_case1, TestSize.Level1)
 {
-    std::shared_ptr<PluginInfo> info = PluginManager::Instance().GetPluginInfo(
-            PluginType::SOURCE, "UtSourceTest1");
+    std::shared_ptr<PluginInfo> info = PluginManager::Instance().GetPluginInfo(PluginType::SOURCE, "UtSourceTest1");
     ASSERT_FALSE(info != nullptr);
 }
 
@@ -137,13 +136,13 @@ class UtDataSourceHelperTest1 : public DataSourceHelper {
 public:
     ~UtDataSourceHelperTest1() override = default;
 
-    Status ReadAt(int64_t offset, std::shared_ptr<Buffer> &buffer, size_t expectedLen) override
+    Status ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen) override
     {
-        buffer->GetMemory()->Write(reinterpret_cast<const uint8_t *>("UtPlugin"), 8);
+        buffer->GetMemory()->Write(reinterpret_cast<const uint8_t*>("UtPlugin"), 8);
         return Status::OK;
     }
 
-    Status GetSize(uint64_t &size) override
+    Status GetSize(uint64_t& size) override
     {
         return Status::OK;
     }
@@ -158,13 +157,13 @@ class UtDataSourceHelperTest2 : public DataSourceHelper {
 public:
     ~UtDataSourceHelperTest2() override = default;
 
-    Status ReadAt(int64_t offset, std::shared_ptr<Buffer> &buffer, size_t expectedLen) override
+    Status ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen) override
     {
-        buffer->GetMemory()->Write(reinterpret_cast<const uint8_t *>("12345678"), 8);
+        buffer->GetMemory()->Write(reinterpret_cast<const uint8_t*>("12345678"), 8);
         return Status::OK;
     }
 
-    Status GetSize(uint64_t &size) override
+    Status GetSize(uint64_t& size) override
     {
         return Status::OK;
     }
@@ -177,14 +176,12 @@ public:
 
 HWTEST(TestPluginManager, Sniffer_case2, TestSize.Level1)
 {
-    ASSERT_TRUE(PluginManager::Instance().Sniffer("UtDemuxerTest1",
-                                                  std::make_shared<UtDataSourceHelperTest2>()) == 0);
+    ASSERT_TRUE(PluginManager::Instance().Sniffer("UtDemuxerTest1", std::make_shared<UtDataSourceHelperTest2>()) == 0);
 }
 
 HWTEST(TestPluginManager, Sniffer_case3, TestSize.Level1)
 {
-    ASSERT_TRUE(PluginManager::Instance().Sniffer("UtDemuxerTest3",
-                                                  std::make_shared<UtDataSourceHelperTest1>()) == 0);
+    ASSERT_TRUE(PluginManager::Instance().Sniffer("UtDemuxerTest3", std::make_shared<UtDataSourceHelperTest1>()) == 0);
 }
 
 HWTEST(TestPluginManager, Sniffer_case4, TestSize.Level1)

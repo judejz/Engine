@@ -26,7 +26,7 @@ public:
     LocalSocketRemoteInfo() {}
     virtual ~LocalSocketRemoteInfo() {}
 
-    void SetAddress(const std::string &address)
+    void SetAddress(const std::string& address)
     {
         address_ = address;
     }
@@ -34,7 +34,7 @@ public:
     {
         size_ = size;
     }
-    [[nodiscard]] const std::string &GetAddress() const
+    [[nodiscard]] const std::string& GetAddress() const
     {
         return address_;
     }
@@ -52,13 +52,13 @@ class LocalSocketOptions {
 public:
     LocalSocketOptions() {}
     ~LocalSocketOptions() {}
-    void SetBuffer(const std::string &buffer);
-    void SetBuffer(void *data, size_t size);
-    void SetEncoding(const std::string &encoding)
+    void SetBuffer(const std::string& buffer);
+    void SetBuffer(void* data, size_t size);
+    void SetEncoding(const std::string& encoding)
     {
         encoding_ = encoding;
     }
-    [[nodiscard]] const std::string &GetBufferRef() const;
+    [[nodiscard]] const std::string& GetBufferRef() const;
 
 private:
     std::string buffer_;

@@ -34,7 +34,7 @@ typedef struct OH_AVMuxer OH_AVMuxer;
  * @return Returns a pointer to an OH_AVMuxer instance, needs to be freed by OH_AVMuxer_Destroy.
  * @since 10
  */
-OH_AVMuxer *OH_AVMuxer_Create(int32_t fd, OH_AVOutputFormat format);
+OH_AVMuxer* OH_AVMuxer_Create(int32_t fd, OH_AVOutputFormat format);
 
 /**
  * @brief Set the rotation for output video playback.
@@ -48,7 +48,7 @@ OH_AVMuxer *OH_AVMuxer_Create(int32_t fd, OH_AVOutputFormat format);
  * {@link AV_ERR_OPERATE_NOT_PERMIT}, not permit to call the interface, it was called in invalid state.
  * @since 10
  */
-OH_AVErrCode OH_AVMuxer_SetRotation(OH_AVMuxer *muxer, int32_t rotation);
+OH_AVErrCode OH_AVMuxer_SetRotation(OH_AVMuxer* muxer, int32_t rotation);
 
 /**
  * @brief Add track format to the muxer.
@@ -68,7 +68,7 @@ OH_AVErrCode OH_AVMuxer_SetRotation(OH_AVMuxer *muxer, int32_t rotation);
  * {@link AV_ERR_UNKNOWN}, unknown error.
  * @since 10
  */
-OH_AVErrCode OH_AVMuxer_AddTrack(OH_AVMuxer *muxer, int32_t *trackIndex, OH_AVFormat *trackFormat);
+OH_AVErrCode OH_AVMuxer_AddTrack(OH_AVMuxer* muxer, int32_t* trackIndex, OH_AVFormat* trackFormat);
 
 /**
  * @brief Start the muxer.
@@ -82,7 +82,7 @@ OH_AVErrCode OH_AVMuxer_AddTrack(OH_AVMuxer *muxer, int32_t *trackIndex, OH_AVFo
  * {@link AV_ERR_UNKNOWN}, unknown error.
  * @since 10
  */
-OH_AVErrCode OH_AVMuxer_Start(OH_AVMuxer *muxer);
+OH_AVErrCode OH_AVMuxer_Start(OH_AVMuxer* muxer);
 
 /**
  * @brief Write an encoded sample to the muxer.
@@ -104,8 +104,8 @@ OH_AVErrCode OH_AVMuxer_Start(OH_AVMuxer *muxer);
  * @useinstead OH_AVMuxer_WriteSampleBuffer
  * @since 10
  */
-OH_AVErrCode OH_AVMuxer_WriteSample(OH_AVMuxer *muxer, uint32_t trackIndex,
-    OH_AVMemory *sample, OH_AVCodecBufferAttr info);
+OH_AVErrCode OH_AVMuxer_WriteSample(
+    OH_AVMuxer* muxer, uint32_t trackIndex, OH_AVMemory* sample, OH_AVCodecBufferAttr info);
 
 /**
  * @brief Write an encoded sample to the muxer.
@@ -124,8 +124,7 @@ OH_AVErrCode OH_AVMuxer_WriteSample(OH_AVMuxer *muxer, uint32_t trackIndex,
  * {@link AV_ERR_UNKNOWN}, unknown error.
  * @since 11
  */
-OH_AVErrCode OH_AVMuxer_WriteSampleBuffer(OH_AVMuxer *muxer, uint32_t trackIndex,
-    const OH_AVBuffer *sample);
+OH_AVErrCode OH_AVMuxer_WriteSampleBuffer(OH_AVMuxer* muxer, uint32_t trackIndex, const OH_AVBuffer* sample);
 
 /**
  * @brief Stop the muxer.
@@ -138,7 +137,7 @@ OH_AVErrCode OH_AVMuxer_WriteSampleBuffer(OH_AVMuxer *muxer, uint32_t trackIndex
  * {@link AV_ERR_OPERATE_NOT_PERMIT}, not permit to call the interface, it was called in invalid state.
  * @since 10
  */
-OH_AVErrCode OH_AVMuxer_Stop(OH_AVMuxer *muxer);
+OH_AVErrCode OH_AVMuxer_Stop(OH_AVMuxer* muxer);
 
 /**
  * @brief Clear the internal resources of the muxer and destroy the muxer instance
@@ -149,7 +148,7 @@ OH_AVErrCode OH_AVMuxer_Stop(OH_AVMuxer *muxer);
  * {@link AV_ERR_INVALID_VAL}, the muxer invalid.
  * @since 10
  */
-OH_AVErrCode OH_AVMuxer_Destroy(OH_AVMuxer *muxer);
+OH_AVErrCode OH_AVMuxer_Destroy(OH_AVMuxer* muxer);
 
 #ifdef __cplusplus
 }

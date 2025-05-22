@@ -29,9 +29,9 @@ namespace NetManagerStandard {
 using namespace testing::ext;
 namespace {
 constexpr int32_t TEST_UID = 1010;
-constexpr const char *TEST_IDENT = "testIdent";
+constexpr const char* TEST_IDENT = "testIdent";
 constexpr uint32_t TEST_TIMEOUTMS = 1000;
-constexpr const char *TEST_HOST = "testHost";
+constexpr const char* TEST_HOST = "testHost";
 constexpr int32_t TEST_NETID = 3;
 constexpr int32_t TEST_SOCKETFD = 2;
 constexpr int32_t TEST_SUPPLIERID = 1021;
@@ -47,7 +47,7 @@ public:
         return 0;
     }
 
-    int SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override
+    int SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override
     {
         reply.WriteInt32(NETMANAGER_SUCCESS);
         switch (code) {
@@ -116,17 +116,17 @@ public:
         return true;
     }
 
-    bool AddDeathRecipient(const sptr<DeathRecipient> &recipient) override
+    bool AddDeathRecipient(const sptr<DeathRecipient>& recipient) override
     {
         return true;
     }
 
-    bool RemoveDeathRecipient(const sptr<DeathRecipient> &recipient) override
+    bool RemoveDeathRecipient(const sptr<DeathRecipient>& recipient) override
     {
         return true;
     }
 
-    bool Marshalling(Parcel &parcel) const override
+    bool Marshalling(Parcel& parcel) const override
     {
         return true;
     }
@@ -136,7 +136,7 @@ public:
         return nullptr;
     }
 
-    int Dump(int fd, const std::vector<std::u16string> &args) override
+    int Dump(int fd, const std::vector<std::u16string>& args) override
     {
         return 0;
     }
@@ -158,7 +158,7 @@ private:
 
 class NetDetectionTestCallback : public IRemoteStub<INetDetectionCallback> {
 public:
-    int32_t OnNetDetectionResultChanged(NetDetectionResultCode resultCode, const std::string &urlRedirect) override
+    int32_t OnNetDetectionResultChanged(NetDetectionResultCode resultCode, const std::string& urlRedirect) override
     {
         return 0;
     }
@@ -685,6 +685,6 @@ HWTEST_F(NetConnServiceProxyTest, DisableVnicNetwork001, TestSize.Level1)
     int32_t ret = instance_->DisableVnicNetwork();
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
-}
+} // namespace
 } // namespace NetManagerStandard
 } // namespace OHOS

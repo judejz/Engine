@@ -35,7 +35,7 @@ void ContextBase::SetAction(
     size_t argc = MAX_INPUT_COUNT;
     napi_value self = nullptr;
     napi_value argv[MAX_INPUT_COUNT] = { nullptr };
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, argv, &self, &data);
     if (status == napi_ok && argc > 0) {
         napi_valuetype valueType = napi_undefined;
@@ -51,7 +51,7 @@ void ContextBase::SetAction(
         }
     }
     if (data) {
-        isAsync_ = *reinterpret_cast<bool *>(data);
+        isAsync_ = *reinterpret_cast<bool*>(data);
     }
 
     // int -->input_(env, argc, argv, self)
@@ -109,7 +109,7 @@ ContextBase::~ContextBase()
     env_ = nullptr;
 }
 
-void AsyncCall::SetBusinessError(napi_env env, std::shared_ptr<Error> error, napi_value *businessError)
+void AsyncCall::SetBusinessError(napi_env env, std::shared_ptr<Error> error, napi_value* businessError)
 {
     LOG_DEBUG("SetBusinessError enter");
     // if error is not inner error
@@ -122,11 +122,12 @@ void AsyncCall::SetBusinessError(napi_env env, std::shared_ptr<Error> error, nap
     }
 }
 
-napi_value AsyncCall::Call(napi_env env, std::shared_ptr<ContextBase> context, const char *fun)
+napi_value AsyncCall::Call(napi_env env, std::shared_ptr<ContextBase> context, const char* fun)
 {
     record_.total_.times_++;
-    record_.total_.lastTime_ = std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+    record_.total_.lastTime_ =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     context->executed_ = record_.executed_;
     context->fun = (fun == nullptr || fun[0] == '\0') ? "RelationalStoreAsyncCall" : fun;
     return context->isAsync_ ? Async(env, context) : Sync(env, context);
@@ -147,7 +148,7 @@ napi_value AsyncCall::Async(napi_env env, std::shared_ptr<ContextBase> context)
     napi_create_string_utf8(env, context->fun, NAPI_AUTO_LENGTH, &resource);
     // create async work, execute function is OnExecute, complete function is OnComplete
     napi_create_async_work(env, nullptr, resource, AsyncCall::OnExecute, AsyncCall::OnComplete,
-        reinterpret_cast<void *>(context.get()), &context->work_);
+        reinterpret_cast<void*>(context.get()), &context->work_);
     // add async work to execute queue
     auto status = napi_queue_async_work_with_qos(env, context->work_, napi_qos_user_initiated);
     if (status != napi_ok) {
@@ -155,8 +156,8 @@ napi_value AsyncCall::Async(napi_env env, std::shared_ptr<ContextBase> context)
     }
     auto report = (record_.total_.times_.load() - record_.completed_.times_.load()) / EXCEPT_DELTA;
     if (report > record_.reportTimes_ && record_.executed_ != nullptr) {
-        LOG_WARN("Warning:Times:(C:%{public}" PRId64 ", E:%{public}" PRId64 ", F:%{public}" PRId64") Last time("
-            "C:%{public}" PRId64 ", E:%{public}" PRId64 ", F:%{public}" PRId64")",
+        LOG_WARN("Warning:Times:(C:%{public}" PRId64 ", E:%{public}" PRId64 ", F:%{public}" PRId64 ") Last time("
+                 "C:%{public}" PRId64 ", E:%{public}" PRId64 ", F:%{public}" PRId64 ")",
             record_.total_.times_.load(), record_.executed_->times_.load(), record_.completed_.times_.load(),
             record_.total_.lastTime_, record_.executed_->lastTime_, record_.completed_.lastTime_);
     }
@@ -166,8 +167,8 @@ napi_value AsyncCall::Async(napi_env env, std::shared_ptr<ContextBase> context)
 
 napi_value AsyncCall::Sync(napi_env env, std::shared_ptr<ContextBase> context)
 {
-    OnExecute(env, reinterpret_cast<void *>(context.get()));
-    OnComplete(env, reinterpret_cast<void *>(context.get()));
+    OnExecute(env, reinterpret_cast<void*>(context.get()));
+    OnComplete(env, reinterpret_cast<void*>(context.get()));
     if (context->execCode_ != NativeRdb::E_OK) {
         napi_value error;
         SetBusinessError(env, context->error, &error);
@@ -176,14 +177,15 @@ napi_value AsyncCall::Sync(napi_env env, std::shared_ptr<ContextBase> context)
     return context->result_;
 }
 
-void AsyncCall::OnExecute(napi_env env, void *data)
+void AsyncCall::OnExecute(napi_env env, void* data)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
-    ContextBase *context = reinterpret_cast<ContextBase *>(data);
+    ContextBase* context = reinterpret_cast<ContextBase*>(data);
     if (context->executed_ != nullptr) {
         context->executed_->times_++;
-        context->executed_->lastTime_ = std::chrono::duration_cast<std::chrono::milliseconds>(
-            std::chrono::system_clock::now().time_since_epoch()).count();
+        context->executed_->lastTime_ =
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count();
     }
     if (context->error == nullptr && context->exec_) {
         context->execCode_ = context->exec_();
@@ -191,9 +193,9 @@ void AsyncCall::OnExecute(napi_env env, void *data)
     context->exec_ = nullptr;
 }
 
-void AsyncCall::OnComplete(napi_env env, void *data)
+void AsyncCall::OnComplete(napi_env env, void* data)
 {
-    ContextBase *context = reinterpret_cast<ContextBase *>(data);
+    ContextBase* context = reinterpret_cast<ContextBase*>(data);
     if (context->execCode_ != NativeRdb::E_OK) {
         context->SetError(std::make_shared<InnerError>(context->execCode_));
     }
@@ -203,20 +205,21 @@ void AsyncCall::OnComplete(napi_env env, void *data)
     }
     context->output_ = nullptr;
     record_.completed_.times_++;
-    record_.completed_.lastTime_ = std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+    record_.completed_.lastTime_ =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
 }
 
-void AsyncCall::OnComplete(napi_env env, napi_status status, void *data)
+void AsyncCall::OnComplete(napi_env env, napi_status status, void* data)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     OnComplete(env, data);
     OnReturn(env, status, data);
 }
 
-void AsyncCall::OnReturn(napi_env env, napi_status status, void *data)
+void AsyncCall::OnReturn(napi_env env, napi_status status, void* data)
 {
-    ContextBase *context = reinterpret_cast<ContextBase *>(data);
+    ContextBase* context = reinterpret_cast<ContextBase*>(data);
     napi_value result[ARG_BUTT] = { 0 };
     // if out function status is ok then async renturn output data, else return error.
     if (context->error == nullptr) {

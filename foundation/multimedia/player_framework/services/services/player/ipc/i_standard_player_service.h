@@ -27,11 +27,11 @@ namespace Media {
 class IStandardPlayerService : public IRemoteBroker {
 public:
     virtual ~IStandardPlayerService() = default;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t SetSource(const std::string &url) = 0;
-    virtual int32_t SetSource(const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
+    virtual int32_t SetSource(const std::string& url) = 0;
+    virtual int32_t SetSource(const sptr<IRemoteObject>& object) = 0;
     virtual int32_t SetSource(int32_t fd, int64_t offset, int64_t size) = 0;
-    virtual int32_t AddSubSource(const std::string &url) = 0;
+    virtual int32_t AddSubSource(const std::string& url) = 0;
     virtual int32_t AddSubSource(int32_t fd, int64_t offset, int64_t size) = 0;
     virtual int32_t Play() = 0;
     virtual int32_t Prepare() = 0;
@@ -64,30 +64,30 @@ public:
     }
     virtual int32_t SetVolume(float leftVolume, float rightVolume) = 0;
     virtual int32_t Seek(int32_t mSeconds, PlayerSeekMode mode) = 0;
-    virtual int32_t GetCurrentTime(int32_t &currentTime) = 0;
-    virtual int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) = 0;
-    virtual int32_t GetPlaybackInfo(Format &playbackInfo) = 0;
-    virtual int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) = 0;
-    virtual int32_t GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack) = 0;
+    virtual int32_t GetCurrentTime(int32_t& currentTime) = 0;
+    virtual int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) = 0;
+    virtual int32_t GetPlaybackInfo(Format& playbackInfo) = 0;
+    virtual int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) = 0;
+    virtual int32_t GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack) = 0;
     virtual int32_t GetVideoWidth() = 0;
     virtual int32_t GetVideoHeight() = 0;
-    virtual int32_t GetDuration(int32_t &duration) = 0;
+    virtual int32_t GetDuration(int32_t& duration) = 0;
     virtual int32_t SetPlaybackSpeed(PlaybackRateMode mode) = 0;
-    virtual int32_t GetPlaybackSpeed(PlaybackRateMode &mode) = 0;
-    virtual int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy) = 0;
+    virtual int32_t GetPlaybackSpeed(PlaybackRateMode& mode) = 0;
+    virtual int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy) = 0;
 #ifdef SUPPORT_VIDEO
     virtual int32_t SetVideoSurface(sptr<Surface> surface) = 0;
 #endif
     virtual bool IsPlaying() = 0;
     virtual bool IsLooping() = 0;
     virtual int32_t SetLooping(bool loop) = 0;
-    virtual int32_t SetParameter(const Format &param) = 0;
+    virtual int32_t SetParameter(const Format& param) = 0;
     virtual int32_t DestroyStub() = 0;
     virtual int32_t SetPlayerCallback() = 0;
     virtual int32_t SelectBitRate(uint32_t bitRate) = 0;
     virtual int32_t SelectTrack(int32_t index, PlayerSwitchMode mode = PlayerSwitchMode::SWITCH_SMOOTH) = 0;
     virtual int32_t DeselectTrack(int32_t index) = 0;
-    virtual int32_t GetCurrentTrack(int32_t trackType, int32_t &index) = 0;
+    virtual int32_t GetCurrentTrack(int32_t trackType, int32_t& index) = 0;
 
     virtual int32_t SetPlaybackStrategy(AVPlayStrategy playbackStrategy)
     {
@@ -95,8 +95,7 @@ public:
         return 0;
     }
     virtual int32_t SetMediaMuted(MediaType mediaType, bool isMuted) = 0;
-    virtual int32_t SetDecryptConfig(const sptr<OHOS::DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp)
+    virtual int32_t SetDecryptConfig(const sptr<OHOS::DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
     {
         (void)keySessionProxy;
         (void)svp;

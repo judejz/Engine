@@ -22,10 +22,7 @@
 
 namespace DistributedDB {
 MultiVerStorageEngine::MultiVerStorageEngine()
-    : kvDB_(nullptr),
-      dataStorage_(nullptr),
-      commitStorage_(nullptr),
-      kvDataStorage_(nullptr)
+    : kvDB_(nullptr), dataStorage_(nullptr), commitStorage_(nullptr), kvDataStorage_(nullptr)
 {}
 
 MultiVerStorageEngine::~MultiVerStorageEngine()
@@ -36,14 +33,13 @@ MultiVerStorageEngine::~MultiVerStorageEngine()
     kvDataStorage_ = nullptr;
 }
 
-int MultiVerStorageEngine::InitDatabases(IKvDB *kvDB, IKvDBMultiVerDataStorage *dataStorage,
-    IKvDBCommitStorage *commitStorage, MultiVerKvDataStorage *kvDataStorage, const StorageEngineAttr &poolSize)
+int MultiVerStorageEngine::InitDatabases(IKvDB* kvDB, IKvDBMultiVerDataStorage* dataStorage,
+    IKvDBCommitStorage* commitStorage, MultiVerKvDataStorage* kvDataStorage, const StorageEngineAttr& poolSize)
 {
     if (StorageEngine::CheckEngineAttr(poolSize)) {
         return -E_INVALID_ARGS;
     }
-    if (kvDB == nullptr || dataStorage == nullptr ||
-        commitStorage == nullptr || kvDataStorage == nullptr) {
+    if (kvDB == nullptr || dataStorage == nullptr || commitStorage == nullptr || kvDataStorage == nullptr) {
         return -E_INVALID_DB;
     }
     engineAttr_ = poolSize;
@@ -54,7 +50,7 @@ int MultiVerStorageEngine::InitDatabases(IKvDB *kvDB, IKvDBMultiVerDataStorage *
     return Init();
 }
 
-int MultiVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor *&handle)
+int MultiVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor*& handle)
 {
     handle = new (std::nothrow) MultiVerStorageExecutor(kvDB_, dataStorage_, commitStorage_, kvDataStorage_, isWrite);
     if (handle == nullptr) {
@@ -62,5 +58,5 @@ int MultiVerStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor *&han
     }
     return E_OK;
 }
-}
+} // namespace DistributedDB
 #endif

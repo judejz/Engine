@@ -42,47 +42,43 @@ static constexpr const int PARAM_URL_AND_OPTIONS_AND_CALLBACK = 3;
 
 static constexpr const uint32_t DNS_SERVER_SIZE = 3;
 namespace OHOS::NetStack::Http {
-static const std::map<int32_t, const char *> HTTP_ERR_MAP = {
-    {HTTP_UNSUPPORTED_PROTOCOL, "Unsupported protocol"},
-    {HTTP_URL_MALFORMAT, "URL using bad/illegal format or missing URL"},
-    {HTTP_COULDNT_RESOLVE_PROXY, "Couldn't resolve proxy name"},
-    {HTTP_COULDNT_RESOLVE_HOST, "Couldn't resolve host name"},
-    {HTTP_COULDNT_CONNECT, "Couldn't connect to server"},
-    {HTTP_WEIRD_SERVER_REPLY, "Weird server reply"},
-    {HTTP_REMOTE_ACCESS_DENIED, "Access denied to remote resource"},
-    {HTTP_HTTP2_ERROR, "Error in the HTTP2 framing layer"},
-    {HTTP_PARTIAL_FILE, "Transferred a partial file"},
-    {HTTP_WRITE_ERROR, "Failed writing received data to disk/application"},
-    {HTTP_UPLOAD_FAILED, "Upload failed"},
-    {HTTP_READ_ERROR, "Failed to open/read local data from file/application"},
-    {HTTP_OUT_OF_MEMORY, "Out of memory"},
-    {HTTP_OPERATION_TIMEDOUT, "Timeout was reached"},
-    {HTTP_TOO_MANY_REDIRECTS, "Number of redirects hit maximum amount"},
-    {HTTP_GOT_NOTHING, "Server returned nothing (no headers, no data)"},
-    {HTTP_SEND_ERROR, "Failed sending data to the peer"},
-    {HTTP_RECV_ERROR, "Failure when receiving data from the peer"},
-    {HTTP_SSL_CERTPROBLEM, "Problem with the local SSL certificate"},
-    {HTTP_SSL_CIPHER, "Couldn't use specified SSL cipher"},
-    {HTTP_PEER_FAILED_VERIFICATION, "SSL peer certificate or SSH remote key was not OK"},
-    {HTTP_BAD_CONTENT_ENCODING, "Unrecognized or bad HTTP Content or Transfer-Encoding"},
-    {HTTP_FILESIZE_EXCEEDED, "Maximum file size exceeded"},
-    {HTTP_REMOTE_DISK_FULL, "Disk full or allocation exceeded"},
-    {HTTP_REMOTE_FILE_EXISTS, "Remote file already exists"},
-    {HTTP_SSL_CACERT_BADFILE, "Problem with the SSL CA cert (path? access rights?)"},
-    {HTTP_REMOTE_FILE_NOT_FOUND, "Remote file not found"},
-    {HTTP_AUTH_ERROR, "An authentication function returned an error"},
-    {HTTP_SSL_PINNEDPUBKEYNOTMATCH, "Specified pinned public key did not match"},
-    {HTTP_NOT_ALLOWED_HOST, "It is not allowed to access this domain"},
-    {HTTP_UNKNOWN_OTHER_ERROR, "Unknown Other Error"},
+static const std::map<int32_t, const char*> HTTP_ERR_MAP = {
+    { HTTP_UNSUPPORTED_PROTOCOL, "Unsupported protocol" },
+    { HTTP_URL_MALFORMAT, "URL using bad/illegal format or missing URL" },
+    { HTTP_COULDNT_RESOLVE_PROXY, "Couldn't resolve proxy name" },
+    { HTTP_COULDNT_RESOLVE_HOST, "Couldn't resolve host name" },
+    { HTTP_COULDNT_CONNECT, "Couldn't connect to server" },
+    { HTTP_WEIRD_SERVER_REPLY, "Weird server reply" },
+    { HTTP_REMOTE_ACCESS_DENIED, "Access denied to remote resource" },
+    { HTTP_HTTP2_ERROR, "Error in the HTTP2 framing layer" },
+    { HTTP_PARTIAL_FILE, "Transferred a partial file" },
+    { HTTP_WRITE_ERROR, "Failed writing received data to disk/application" },
+    { HTTP_UPLOAD_FAILED, "Upload failed" },
+    { HTTP_READ_ERROR, "Failed to open/read local data from file/application" },
+    { HTTP_OUT_OF_MEMORY, "Out of memory" },
+    { HTTP_OPERATION_TIMEDOUT, "Timeout was reached" },
+    { HTTP_TOO_MANY_REDIRECTS, "Number of redirects hit maximum amount" },
+    { HTTP_GOT_NOTHING, "Server returned nothing (no headers, no data)" },
+    { HTTP_SEND_ERROR, "Failed sending data to the peer" },
+    { HTTP_RECV_ERROR, "Failure when receiving data from the peer" },
+    { HTTP_SSL_CERTPROBLEM, "Problem with the local SSL certificate" },
+    { HTTP_SSL_CIPHER, "Couldn't use specified SSL cipher" },
+    { HTTP_PEER_FAILED_VERIFICATION, "SSL peer certificate or SSH remote key was not OK" },
+    { HTTP_BAD_CONTENT_ENCODING, "Unrecognized or bad HTTP Content or Transfer-Encoding" },
+    { HTTP_FILESIZE_EXCEEDED, "Maximum file size exceeded" },
+    { HTTP_REMOTE_DISK_FULL, "Disk full or allocation exceeded" },
+    { HTTP_REMOTE_FILE_EXISTS, "Remote file already exists" },
+    { HTTP_SSL_CACERT_BADFILE, "Problem with the SSL CA cert (path? access rights?)" },
+    { HTTP_REMOTE_FILE_NOT_FOUND, "Remote file not found" },
+    { HTTP_AUTH_ERROR, "An authentication function returned an error" },
+    { HTTP_SSL_PINNEDPUBKEYNOTMATCH, "Specified pinned public key did not match" },
+    { HTTP_NOT_ALLOWED_HOST, "It is not allowed to access this domain" },
+    { HTTP_UNKNOWN_OTHER_ERROR, "Unknown Other Error" },
 };
 static std::atomic<int32_t> g_currentTaskId = std::numeric_limits<int32_t>::min();
-RequestContext::RequestContext(napi_env env, EventManager *manager)
-    : BaseContext(env, manager),
-      usingCache_(true),
-      requestInStream_(false),
-      curlHeaderList_(nullptr),
-      multipart_(nullptr),
-      curlHostList_(nullptr)
+RequestContext::RequestContext(napi_env env, EventManager* manager)
+    : BaseContext(env, manager), usingCache_(true), requestInStream_(false), curlHeaderList_(nullptr),
+      multipart_(nullptr), curlHostList_(nullptr)
 {
     taskId_ = g_currentTaskId++;
     isAtomicService_ = false;
@@ -101,7 +97,7 @@ void RequestContext::StartTiming()
     timerMap_.RecieveTimer(HttpConstant::RESPONSE_TOTAL_TIMING).Start(startTime);
 }
 
-void RequestContext::ParseParams(napi_value *params, size_t paramsCount)
+void RequestContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
@@ -154,7 +150,7 @@ void RequestContext::ParseParams(napi_value *params, size_t paramsCount)
     }
 }
 
-bool RequestContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool RequestContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_URL) {
         // just url
@@ -238,10 +234,10 @@ void RequestContext::ParseHeader(napi_value optionsValue)
     }
     if (HttpExec::MethodForPost(options.GetMethod())) {
         options.SetHeader(CommonUtils::ToLower(HttpConstant::HTTP_CONTENT_TYPE),
-                          HttpConstant::HTTP_CONTENT_TYPE_JSON); // default
+            HttpConstant::HTTP_CONTENT_TYPE_JSON); // default
     }
     auto names = NapiUtils::GetPropertyNames(GetEnv(), header);
-    std::for_each(names.begin(), names.end(), [header, this](const std::string &name) {
+    std::for_each(names.begin(), names.end(), [header, this](const std::string& name) {
         napi_value value = NapiUtils::GetNamedProperty(GetEnv(), header, name);
         std::string valueStr = NapiUtils::NapiValueToString(GetEnv(), value);
         options.SetHeader(CommonUtils::ToLower(name), valueStr);
@@ -277,8 +273,8 @@ bool RequestContext::HandleMethodForGet(napi_value extraData)
             bool encodeName = HttpExec::EncodeUrlParam(name);
             bool encodeValue = HttpExec::EncodeUrlParam(value);
             if (encodeName || encodeValue) {
-                options.SetHeader(CommonUtils::ToLower(HttpConstant::HTTP_CONTENT_TYPE),
-                                  HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE);
+                options.SetHeader(
+                    CommonUtils::ToLower(HttpConstant::HTTP_CONTENT_TYPE), HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE);
             }
             extraParam +=
                 name + HttpConstant::HTTP_URL_NAME_VALUE_SEPARATOR + value + HttpConstant::HTTP_URL_PARAM_SEPARATOR;
@@ -370,7 +366,7 @@ bool RequestContext::GetRequestBody(napi_value extraData)
 
     if (NapiUtils::ValueIsArrayBuffer(GetEnv(), extraData)) {
         size_t length = 0;
-        void *data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), extraData, &length);
+        void* data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), extraData, &length);
         if (data == nullptr) {
             return false;
         }
@@ -450,22 +446,22 @@ bool RequestContext::IsUsingCache() const
     return usingCache_;
 }
 
-void RequestContext::SetCurlHeaderList(curl_slist *curlHeaderList)
+void RequestContext::SetCurlHeaderList(curl_slist* curlHeaderList)
 {
     curlHeaderList_ = curlHeaderList;
 }
 
-curl_slist *RequestContext::GetCurlHeaderList()
+curl_slist* RequestContext::GetCurlHeaderList()
 {
     return curlHeaderList_;
 }
 
-void RequestContext::SetCurlHostList(curl_slist *curlHostList)
+void RequestContext::SetCurlHostList(curl_slist* curlHostList)
 {
     curlHostList_ = curlHostList;
 }
 
-curl_slist *RequestContext::GetCurlHostList()
+curl_slist* RequestContext::GetCurlHostList()
 {
     return curlHostList_;
 }
@@ -485,7 +481,7 @@ RequestContext::~RequestContext()
     NETSTACK_LOGD("the destructor of request context is invoked");
 }
 
-void RequestContext::SetCacheResponse(const HttpResponse &cacheResponse)
+void RequestContext::SetCacheResponse(const HttpResponse& cacheResponse)
 {
     cacheResponse_ = cacheResponse;
 }
@@ -550,17 +546,17 @@ bool RequestContext::IsRequestInStream() const
 void RequestContext::SetDlLen(curl_off_t nowLen, curl_off_t totalLen)
 {
     std::lock_guard<std::mutex> lock(dlLenLock_);
-    LoadBytes dlBytes{nowLen, totalLen};
+    LoadBytes dlBytes { nowLen, totalLen };
     dlBytes_.push(dlBytes);
 }
 
-void RequestContext::SetCertsPath(std::vector<std::string> &&certPathList, const std::string &certFile)
+void RequestContext::SetCertsPath(std::vector<std::string>&& certPathList, const std::string& certFile)
 {
     certsPath_.certPathList = std::move(certPathList);
     certsPath_.certFile = certFile;
 }
 
-const CertsPath &RequestContext::GetCertsPath()
+const CertsPath& RequestContext::GetCertsPath()
 {
     return certsPath_;
 }
@@ -583,7 +579,7 @@ void RequestContext::SetUlLen(curl_off_t nowLen, curl_off_t totalLen)
     if (!ulBytes_.empty()) {
         ulBytes_.pop();
     }
-    LoadBytes ulBytes{nowLen, totalLen};
+    LoadBytes ulBytes { nowLen, totalLen };
     ulBytes_.push(ulBytes);
 }
 
@@ -604,15 +600,15 @@ bool RequestContext::CompareWithLastElement(curl_off_t nowLen, curl_off_t totalL
     if (ulBytes_.empty()) {
         return false;
     }
-    const LoadBytes &lastElement = ulBytes_.back();
+    const LoadBytes& lastElement = ulBytes_.back();
     return nowLen == lastElement.nLen && totalLen == lastElement.tLen;
 }
 
-void RequestContext::SetTempData(const void *data, size_t size)
+void RequestContext::SetTempData(const void* data, size_t size)
 {
     std::lock_guard<std::mutex> lock(tempDataLock_);
     std::string tempString;
-    tempString.append(reinterpret_cast<const char *>(data), size);
+    tempString.append(reinterpret_cast<const char*>(data), size);
     tempData_.push(tempString);
 }
 
@@ -670,14 +666,14 @@ void RequestContext::ParseDnsServers(napi_value optionsValue)
     NETSTACK_LOGD("SetDnsServers success");
 }
 
-void RequestContext::CachePerformanceTimingItem(const std::string &key, double value)
+void RequestContext::CachePerformanceTimingItem(const std::string& key, double value)
 {
     performanceTimingMap_[key] = value;
 }
 
-void RequestContext::StopAndCacheNapiPerformanceTiming(const char *key)
+void RequestContext::StopAndCacheNapiPerformanceTiming(const char* key)
 {
-    Timing::Timer &timer = timerMap_.RecieveTimer(key);
+    Timing::Timer& timer = timerMap_.RecieveTimer(key);
     timer.Stop();
     CachePerformanceTimingItem(key, timer.Elapsed());
 }
@@ -691,7 +687,7 @@ void RequestContext::SetPerformanceTimingToResult(napi_value result)
     napi_value performanceTimingValue;
     napi_env env = GetEnv();
     napi_create_object(env, &performanceTimingValue);
-    for (const auto &pair : performanceTimingMap_) {
+    for (const auto& pair : performanceTimingMap_) {
         NapiUtils::SetDoubleProperty(env, performanceTimingValue, pair.first, pair.second);
     }
     NapiUtils::SetNamedProperty(env, result, HttpConstant::RESPONSE_PERFORMANCE_TIMING, performanceTimingValue);
@@ -773,7 +769,7 @@ CertificatePinning RequestContext::NapiValue2CertPinning(napi_value certPIN)
     return singleCertPIN;
 }
 
-void RequestContext::SaveFormData(napi_env env, napi_value dataValue, MultiFormData &multiFormData)
+void RequestContext::SaveFormData(napi_env env, napi_value dataValue, MultiFormData& multiFormData)
 {
     napi_valuetype type = NapiUtils::GetValueType(env, dataValue);
     if (type == napi_string) {
@@ -781,11 +777,11 @@ void RequestContext::SaveFormData(napi_env env, napi_value dataValue, MultiFormD
         NETSTACK_LOGD("SaveFormData string");
     } else if (NapiUtils::ValueIsArrayBuffer(GetEnv(), dataValue)) {
         size_t length = 0;
-        void *data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), dataValue, &length);
+        void* data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), dataValue, &length);
         if (data == nullptr) {
             return;
         }
-        multiFormData.data = std::string(static_cast<const char *>(data), length);
+        multiFormData.data = std::string(static_cast<const char*>(data), length);
         NETSTACK_LOGD("SaveFormData ArrayBuffer");
     } else if (type == napi_object) {
         multiFormData.data = NapiUtils::GetStringFromValueUtf8(GetEnv(), NapiUtils::JsonStringify(GetEnv(), dataValue));
@@ -829,7 +825,7 @@ void RequestContext::ParseCertificatePinning(napi_value optionsValue)
     }
 }
 
-void RequestContext::SetMultipart(curl_mime *multipart)
+void RequestContext::SetMultipart(curl_mime* multipart)
 {
     multipart_ = multipart;
 }
@@ -859,7 +855,7 @@ void RequestContext::SetAtomicService(bool isAtomicService)
     isAtomicService_ = isAtomicService;
 }
 
-void RequestContext::SetBundleName(const std::string &bundleName)
+void RequestContext::SetBundleName(const std::string& bundleName)
 {
     bundleName_ = bundleName;
 }
@@ -869,7 +865,7 @@ std::string RequestContext::GetBundleName() const
     return bundleName_;
 }
 
-void RequestContext::SetTraceName(const std::string &traceName)
+void RequestContext::SetTraceName(const std::string& traceName)
 {
     traceName_ = traceName;
 }
@@ -879,7 +875,7 @@ std::string RequestContext::GetTraceName() const
     return traceName_;
 }
 
-void RequestContext::SetCurlHandle(CURL *handle)
+void RequestContext::SetCurlHandle(CURL* handle)
 {
     curlHandle_ = handle;
 }

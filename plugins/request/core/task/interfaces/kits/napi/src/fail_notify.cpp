@@ -20,19 +20,17 @@
 
 namespace OHOS::Plugin::Request {
 std::map<Reason, DownloadErrorCode> FailNotify::failMap_ = {
-    {REASON_OK, ERROR_FILE_ALREADY_EXISTS},
-    {IO_ERROR, ERROR_FILE_ERROR},
-    {REDIRECT_ERROR, ERROR_TOO_MANY_REDIRECTS},
-    {OTHERS_ERROR, ERROR_UNKNOWN},
-    {NETWORK_OFFLINE, ERROR_OFFLINE},
-    {UNSUPPORTED_NETWORK_TYPE, ERROR_UNSUPPORTED_NETWORK_TYPE},
-    {UNSUPPORT_RANGE_REQUEST, ERROR_UNKNOWN},
+    { REASON_OK, ERROR_FILE_ALREADY_EXISTS },
+    { IO_ERROR, ERROR_FILE_ERROR },
+    { REDIRECT_ERROR, ERROR_TOO_MANY_REDIRECTS },
+    { OTHERS_ERROR, ERROR_UNKNOWN },
+    { NETWORK_OFFLINE, ERROR_OFFLINE },
+    { UNSUPPORTED_NETWORK_TYPE, ERROR_UNSUPPORTED_NETWORK_TYPE },
+    { UNSUPPORT_RANGE_REQUEST, ERROR_UNKNOWN },
 };
 
-FailNotify::FailNotify(napi_env env, napi_value cb, Version version, Action action)
-    : JsNotify(env, cb, version, action)
-{
-}
+FailNotify::FailNotify(napi_env env, napi_value cb, Version version, Action action) : JsNotify(env, cb, version, action)
+{}
 
 void FailNotify::HandleCallback(napi_env env, napi_value cb, const std::string& param)
 {
@@ -67,4 +65,4 @@ void FailNotify::HandleCallback(napi_env env, napi_value cb, const std::string& 
 
     REQUEST_HILOGI("FailNotify::HandleCallback end");
 }
-}
+} // namespace OHOS::Plugin::Request

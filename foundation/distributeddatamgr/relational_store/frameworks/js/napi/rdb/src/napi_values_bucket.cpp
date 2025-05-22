@@ -24,11 +24,11 @@ using namespace OHOS::AppDataMgrJsKit;
 using namespace OHOS::NativeRdb;
 
 __attribute__((visibility("default"))) napi_value NAPI_OHOS_Data_RdbJsKit_ValuesBucketProxy_NewInstance(
-    napi_env env, ValuesBucket &valuesBucket)
+    napi_env env, ValuesBucket& valuesBucket)
 {
     napi_value ret = nullptr;
     NAPI_CALL(env, napi_create_object(env, &ret));
-    for (auto &[key, value]: valuesBucket.values_) {
+    for (auto& [key, value] : valuesBucket.values_) {
         napi_value jsValue = JSUtils::Convert2JSValue(env, value.value);
         NAPI_CALL(env, napi_set_named_property(env, ret, key.c_str(), jsValue));
     }
@@ -36,10 +36,10 @@ __attribute__((visibility("default"))) napi_value NAPI_OHOS_Data_RdbJsKit_Values
     return ret;
 }
 
-__attribute__((visibility("default"))) ValuesBucket *NAPI_OHOS_Data_RdbJsKit_ValuesBucketProxy_GetNativeObject(
-    napi_env env, napi_value &arg)
+__attribute__((visibility("default"))) ValuesBucket* NAPI_OHOS_Data_RdbJsKit_ValuesBucketProxy_GetNativeObject(
+    napi_env env, napi_value& arg)
 {
-    ValuesBucket *valuesBucket = new (std::nothrow) ValuesBucket;
+    ValuesBucket* valuesBucket = new (std::nothrow) ValuesBucket;
     if (valuesBucket == nullptr) {
         LOG_ERROR("ValuesBucket new failed, valuesBucket is nullptr");
         return nullptr;

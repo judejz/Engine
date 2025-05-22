@@ -216,8 +216,8 @@ void UIContentImpl::InitializeByName(OHOS::Rosen::Window* window, const std::str
     InitializeInner(window, name, storage, true);
 }
 
-void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::string& url,
-    napi_value storage, bool isNamedRouter)
+void UIContentImpl::InitializeInner(
+    OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter)
 {
     if (window) {
         CommonInitialize(window, url, storage);
@@ -225,8 +225,7 @@ void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::stri
     LOGI("InitializeInner startUrl = %{public}s", startUrl_.c_str());
 
     Platform::AceContainerSG::RunPage(instanceId_,
-        Platform::AceContainerSG::GetContainer(instanceId_)->GeneratePageId(),
-        startUrl_, "", isNamedRouter);
+        Platform::AceContainerSG::GetContainer(instanceId_)->GeneratePageId(), startUrl_, "", isNamedRouter);
     LOGI("InitializeInner RunPage UIContentImpl done.");
 }
 
@@ -428,7 +427,6 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
     InitializeSafeArea(container);
 }
 
-
 void UIContentImpl::InitializeSafeArea(const RefPtr<Platform::AceContainerSG>& container)
 {
     constexpr static int32_t PLATFORM_VERSION_TEN = 10;
@@ -451,7 +449,7 @@ NG::SafeAreaInsets UIContentImpl::GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaTy
         return safeAreaInsets;
     }
     return {};
- }
+}
 
 void UIContentImpl::InitOnceAceInfo()
 {

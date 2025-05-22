@@ -20,7 +20,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 static constexpr uint32_t STATS_INFO_MAX_SIZE = 5000;
-bool NetStatsInfoSequence::Marshalling(Parcel &parcel) const
+bool NetStatsInfoSequence::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint64(startTime_)) {
         NETMGR_LOG_E("Write statsInfoSequence startTime failed. time=%{public}lu", startTime_);
@@ -33,7 +33,7 @@ bool NetStatsInfoSequence::Marshalling(Parcel &parcel) const
     return NetStatsInfo::Marshalling(parcel, info_);
 }
 
-bool NetStatsInfoSequence::Marshalling(Parcel &parcel, const NetStatsInfoSequence &statsSequence)
+bool NetStatsInfoSequence::Marshalling(Parcel& parcel, const NetStatsInfoSequence& statsSequence)
 {
     if (!parcel.WriteUint64(statsSequence.startTime_)) {
         NETMGR_LOG_E("Write statsInfoSequence startTime failed. time=%{public}lu", statsSequence.startTime_);
@@ -46,7 +46,7 @@ bool NetStatsInfoSequence::Marshalling(Parcel &parcel, const NetStatsInfoSequenc
     return NetStatsInfo::Marshalling(parcel, statsSequence.info_);
 }
 
-bool NetStatsInfoSequence::Marshalling(Parcel &parcel, const std::vector<NetStatsInfoSequence> &statsSequence)
+bool NetStatsInfoSequence::Marshalling(Parcel& parcel, const std::vector<NetStatsInfoSequence>& statsSequence)
 {
     uint32_t vSize = statsSequence.size();
     if (vSize > STATS_INFO_MAX_SIZE) {
@@ -58,10 +58,10 @@ bool NetStatsInfoSequence::Marshalling(Parcel &parcel, const std::vector<NetStat
         return false;
     }
     return std::all_of(statsSequence.begin(), statsSequence.end(),
-                       [&parcel](const NetStatsInfoSequence &info) { return info.Marshalling(parcel); });
+        [&parcel](const NetStatsInfoSequence& info) { return info.Marshalling(parcel); });
 }
 
-bool NetStatsInfoSequence::Unmarshalling(Parcel &parcel, NetStatsInfoSequence &statsSequence)
+bool NetStatsInfoSequence::Unmarshalling(Parcel& parcel, NetStatsInfoSequence& statsSequence)
 {
     if (!parcel.ReadUint64(statsSequence.startTime_)) {
         NETMGR_LOG_E("Read statsInfoSequence startTime failed.");
@@ -74,7 +74,7 @@ bool NetStatsInfoSequence::Unmarshalling(Parcel &parcel, NetStatsInfoSequence &s
     return NetStatsInfo::Unmarshalling(parcel, statsSequence.info_);
 }
 
-bool NetStatsInfoSequence::Unmarshalling(Parcel &parcel, std::vector<NetStatsInfoSequence> &statsSequence)
+bool NetStatsInfoSequence::Unmarshalling(Parcel& parcel, std::vector<NetStatsInfoSequence>& statsSequence)
 {
     uint32_t vSize = 0;
     if (!parcel.ReadUint32(vSize)) {

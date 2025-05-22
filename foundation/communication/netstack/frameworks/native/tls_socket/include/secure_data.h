@@ -27,14 +27,14 @@ class SecureData {
 public:
     SecureData();
     ~SecureData();
-    explicit SecureData(const std::string &secureData);
-    SecureData(const uint8_t *SecureData, size_t length);
+    explicit SecureData(const std::string& secureData);
+    SecureData(const uint8_t* SecureData, size_t length);
 
-    SecureData(const SecureData &secureData);
-    SecureData &operator=(const SecureData &secureData);
+    SecureData(const SecureData& secureData);
+    SecureData& operator=(const SecureData& secureData);
 
 public:
-    const char *Data() const;
+    const char* Data() const;
     size_t Length() const;
 
 private:

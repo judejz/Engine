@@ -22,14 +22,11 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioManagerListenerProxy::AudioManagerListenerProxy(const sptr<IRemoteObject> &impl)
+AudioManagerListenerProxy::AudioManagerListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardAudioServerManagerListener>(impl)
-{
-}
+{}
 
-AudioManagerListenerProxy::~AudioManagerListenerProxy()
-{
-}
+AudioManagerListenerProxy::~AudioManagerListenerProxy() {}
 
 void AudioManagerListenerProxy::WriteParameterEventParams(MessageParcel& data, const std::string networkId,
     const AudioParamKey key, const std::string& condition, const std::string& value)
@@ -40,8 +37,8 @@ void AudioManagerListenerProxy::WriteParameterEventParams(MessageParcel& data, c
     data.WriteString(static_cast<std::string>(value));
 }
 
-void AudioManagerListenerProxy::OnAudioParameterChange(const std::string networkId, const AudioParamKey key,
-    const std::string& condition, const std::string& value)
+void AudioManagerListenerProxy::OnAudioParameterChange(
+    const std::string networkId, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -92,15 +89,12 @@ void AudioManagerListenerProxy::OnWakeupClose()
 
 AudioManagerListenerCallback::AudioManagerListenerCallback(const sptr<IStandardAudioServerManagerListener>& listener)
     : listener_(listener)
-{
-}
+{}
 
-AudioManagerListenerCallback::~AudioManagerListenerCallback()
-{
-}
+AudioManagerListenerCallback::~AudioManagerListenerCallback() {}
 
-void AudioManagerListenerCallback::OnAudioParameterChange(const std::string networkId, const AudioParamKey key,
-    const std::string& condition, const std::string& value)
+void AudioManagerListenerCallback::OnAudioParameterChange(
+    const std::string networkId, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     if (listener_ != nullptr) {
         listener_->OnAudioParameterChange(networkId, key, condition, value);

@@ -27,8 +27,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSTransitionTest : public RSAnimationBaseTest {
-};
+class RSTransitionTest : public RSAnimationBaseTest {};
 
 class TransitionModifier : public RSTransitionModifier {
 public:
@@ -89,6 +88,7 @@ public:
         SetBackgroundColor(Color(0, 0, 255));
         SetAlpha(1);
     }
+
 private:
     std::shared_ptr<RSAnimatableProperty<Vector4f>> rect_;
     std::shared_ptr<RSAnimatableProperty<Color>> backgroundColor_;
@@ -122,11 +122,9 @@ HWTEST_F(RSTransitionTest, CustomTransitionEffectTest001, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(2000);
     bool isFinished = false;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        rootNode->AddChild(newCanvasNode, -1);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { rootNode->AddChild(newCanvasNode, -1); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -137,11 +135,9 @@ HWTEST_F(RSTransitionTest, CustomTransitionEffectTest001, TestSize.Level1)
      * @tc.steps: step3. start transition-out test
      */
     isFinished = false;
-    animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        rootNode->RemoveChild(newCanvasNode);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { rootNode->RemoveChild(newCanvasNode); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -180,11 +176,9 @@ HWTEST_F(RSTransitionTest, CustomTransitionEffectTest002, TestSize.Level1)
     protocol.SetDuration(2000);
     newCanvasNode->SetVisible(false);
     bool isFinished = false;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->SetVisible(true);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->SetVisible(true); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -195,11 +189,9 @@ HWTEST_F(RSTransitionTest, CustomTransitionEffectTest002, TestSize.Level1)
      * @tc.steps: step3. start transition-out test
      */
     isFinished = false;
-    animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->SetVisible(false);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->SetVisible(false); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -237,11 +229,9 @@ HWTEST_F(RSTransitionTest, CustomTransitionEffectTest003, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(2000);
     bool isFinished = false;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->NotifyTransition(transitionInEffect, true);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->NotifyTransition(transitionInEffect, true); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -252,11 +242,9 @@ HWTEST_F(RSTransitionTest, CustomTransitionEffectTest003, TestSize.Level1)
      * @tc.steps: step3. start transition-out test
      */
     isFinished = false;
-    animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->NotifyTransition(transitionOutEffect, false);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->NotifyTransition(transitionOutEffect, false); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -284,15 +272,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest001, TestSize.Level1)
     auto transitionModifier = std::make_shared<TransitionModifier>();
     newCanvasNode->AddModifier(transitionModifier);
     auto transitionInEffect =
-            RSTransitionEffect::Create()
-            ->Custom(transitionModifier)
-            ->Opacity(0)
-            ->Translate({ -250, 0, 0 });
+        RSTransitionEffect::Create()->Custom(transitionModifier)->Opacity(0)->Translate({ -250, 0, 0 });
     auto transitionOutEffect =
-            RSTransitionEffect::Create()
-            ->Custom(transitionModifier)
-            ->Opacity(0)
-            ->Translate({ 250, 0, 0 });
+        RSTransitionEffect::Create()->Custom(transitionModifier)->Opacity(0)->Translate({ 250, 0, 0 });
     newCanvasNode->SetTransitionEffect(RSTransitionEffect::Asymmetric(transitionInEffect, transitionOutEffect));
 
     /**
@@ -301,11 +283,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest001, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(2000);
     bool isFinished = false;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        rootNode->AddChild(newCanvasNode, -1);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { rootNode->AddChild(newCanvasNode, -1); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -316,11 +296,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest001, TestSize.Level1)
      * @tc.steps: step3. start transition-out test
      */
     isFinished = false;
-    animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        rootNode->RemoveChild(newCanvasNode);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { rootNode->RemoveChild(newCanvasNode); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -349,15 +327,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest002, TestSize.Level1)
     auto transitionModifier = std::make_shared<TransitionModifier>();
     newCanvasNode->AddModifier(transitionModifier);
     auto transitionInEffect =
-            RSTransitionEffect::Create()
-            ->Custom(transitionModifier)
-            ->Opacity(0)
-            ->Translate({ -250, 0, 0 });
+        RSTransitionEffect::Create()->Custom(transitionModifier)->Opacity(0)->Translate({ -250, 0, 0 });
     auto transitionOutEffect =
-            RSTransitionEffect::Create()
-            ->Custom(transitionModifier)
-            ->Opacity(0)
-            ->Translate({ 250, 0, 0 });
+        RSTransitionEffect::Create()->Custom(transitionModifier)->Opacity(0)->Translate({ 250, 0, 0 });
     newCanvasNode->SetTransitionEffect(RSTransitionEffect::Asymmetric(transitionInEffect, transitionOutEffect));
 
     /**
@@ -367,11 +339,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest002, TestSize.Level1)
     protocol.SetDuration(2000);
     newCanvasNode->SetVisible(false);
     bool isFinished = false;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->SetVisible(true);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->SetVisible(true); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -382,11 +352,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest002, TestSize.Level1)
      * @tc.steps: step3. start transition-out test
      */
     isFinished = false;
-    animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->SetVisible(false);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->SetVisible(false); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -415,15 +383,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest003, TestSize.Level1)
     auto transitionModifier = std::make_shared<TransitionModifier>();
     newCanvasNode->AddModifier(transitionModifier);
     auto transitionInEffect =
-            RSTransitionEffect::Create()
-            ->Custom(transitionModifier)
-            ->Opacity(0)
-            ->Translate({ -250, 0, 0 });
+        RSTransitionEffect::Create()->Custom(transitionModifier)->Opacity(0)->Translate({ -250, 0, 0 });
     auto transitionOutEffect =
-            RSTransitionEffect::Create()
-            ->Custom(transitionModifier)
-            ->Opacity(0)
-            ->Translate({ 250, 0, 0 });
+        RSTransitionEffect::Create()->Custom(transitionModifier)->Opacity(0)->Translate({ 250, 0, 0 });
     newCanvasNode->SetTransitionEffect(RSTransitionEffect::Asymmetric(transitionInEffect, transitionOutEffect));
 
     /**
@@ -432,11 +394,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest003, TestSize.Level1)
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(2000);
     bool isFinished = false;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->NotifyTransition(transitionInEffect, true);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->NotifyTransition(transitionInEffect, true); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -447,11 +407,9 @@ HWTEST_F(RSTransitionTest, CombinedTransitionEffectTest003, TestSize.Level1)
      * @tc.steps: step3. start transition-out test
      */
     isFinished = false;
-    animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE, [&]() {
-        newCanvasNode->NotifyTransition(transitionOutEffect, false);
-    }, [&isFinished]() {
-        isFinished = true;
-    });
+    animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&]() { newCanvasNode->NotifyTransition(transitionOutEffect, false); },
+        [&isFinished]() { isFinished = true; });
     EXPECT_TRUE(animations.size() == CORRECT_SIZE);
     EXPECT_FALSE(animations[FIRST_ANIMATION] == nullptr);
     EXPECT_TRUE(animations[FIRST_ANIMATION]->IsRunning());
@@ -617,17 +575,15 @@ HWTEST_F(RSTransitionTest, RSNodeAnimateTest001, TestSize.Level1)
     /**
      * @tc.steps: step1. init RSNodeAnimate
      */
-    auto effect = RSTransitionEffect::Create()->Translate({500.f, 300.f, 0.f});
+    auto effect = RSTransitionEffect::Create()->Translate({ 500.f, 300.f, 0.f });
     auto newCanvasNode = RSCanvasNode::Create();
     newCanvasNode->SetBoundsWidth(200.f);
     newCanvasNode->SetBoundsHeight(300.f);
     newCanvasNode->SetBackgroundColor(SK_ColorRED);
     newCanvasNode->SetTransitionEffect(effect);
     RSAnimationTimingProtocol protocol;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE,
-        [&newCanvasNode]() {
-        rootNode->AddChild(newCanvasNode, -1);
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&newCanvasNode]() { rootNode->AddChild(newCanvasNode, -1); });
 
     /**
      * @tc.steps: step2. start RSNodeAnimate test
@@ -660,10 +616,8 @@ HWTEST_F(RSTransitionTest, RSNodeAnimateTest002, TestSize.Level1)
     newCanvasNode->SetTransitionEffect(effect);
     rootNode->AddChild(newCanvasNode, -1);
     RSAnimationTimingProtocol protocol;
-    auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE,
-        [&newCanvasNode]() {
-        newCanvasNode->SetVisible(false);
-    });
+    auto animations = RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE, [&newCanvasNode]() { newCanvasNode->SetVisible(false); });
 
     /**
      * @tc.steps: step2. start RSNodeAnimate test
@@ -689,16 +643,14 @@ HWTEST_F(RSTransitionTest, RSNodeAnimateTest003, TestSize.Level1)
     /**
      * @tc.steps: step1. init RSNodeAnimate
      */
-    auto effect = RSTransitionEffect::Create()->Scale({0.1f, 0.4f, 0.5f});
+    auto effect = RSTransitionEffect::Create()->Scale({ 0.1f, 0.4f, 0.5f });
     auto newCanvasNode = RSCanvasNode::Create();
     newCanvasNode->SetFrame(ANIMATION_START_BOUNDS);
     newCanvasNode->SetBackgroundColor(SK_ColorRED);
     rootNode->AddChild(newCanvasNode, -1);
     RSAnimationTimingProtocol protocol;
     auto animations = RSNode::Animate(protocol, RSAnimationTimingCurve::EASE,
-        [&newCanvasNode, &effect]() {
-        newCanvasNode->NotifyTransition(effect, true);
-    });
+        [&newCanvasNode, &effect]() { newCanvasNode->NotifyTransition(effect, true); });
     /**
      * @tc.steps: step2. start RSNodeAnimate test
      */

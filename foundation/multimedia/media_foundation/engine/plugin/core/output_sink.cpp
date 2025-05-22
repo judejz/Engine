@@ -20,8 +20,9 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 OutputSink::OutputSink(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<OutputSinkPlugin> plugin)
-    : Base(pkgVer, apiVer, plugin), outputSink_(std::move(plugin)) {}
-Status OutputSink::SetSink(const MediaSink &sink)
+    : Base(pkgVer, apiVer, plugin), outputSink_(std::move(plugin))
+{}
+Status OutputSink::SetSink(const MediaSink& sink)
 {
     return outputSink_->SetSink(sink);
 }

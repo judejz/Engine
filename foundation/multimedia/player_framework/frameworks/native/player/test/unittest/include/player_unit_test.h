@@ -32,11 +32,12 @@ public:
     void SetUp(void);
     // TearDown: Called after each test cases
     void TearDown(void);
+
 protected:
     std::shared_ptr<PlayerMock> player_ = nullptr;
     std::shared_ptr<PlayerCallbackTest> callback_ = nullptr;
-    void PlayFunTest(const std::string &protocol = PlayerTestParam::LOCAL_PLAY);
-    void NoRunPlayFunTest(const std::string &protocol = PlayerTestParam::LOCAL_PLAY);
+    void PlayFunTest(const std::string& protocol = PlayerTestParam::LOCAL_PLAY);
+    void NoRunPlayFunTest(const std::string& protocol = PlayerTestParam::LOCAL_PLAY);
     void GetSetParaFunTest();
 };
 } // namespace Media

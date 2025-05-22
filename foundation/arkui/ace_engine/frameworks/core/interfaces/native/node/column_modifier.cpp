@@ -137,5 +137,5 @@ const CJUIColumnModifier* GetCJUIColumnModifier()
     };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

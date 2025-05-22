@@ -21,22 +21,22 @@
 namespace OHOS::Ace::Platform {
 struct ComponentInfo {
 public:
-  std::string text;
-  std::string type;
-  std::string compid;
-  float top = 0.0f;
-  float width = 0.0f;
-  float left = 0.0f;
-  float height = 0.0f;
-  bool clickable = false;
-  bool checkable = false;
-  bool checked = false;
-  bool selected = false;
-  bool scrollable = false;
-  bool enabled = false;
-  bool focused = false;
-  bool longClickable = false;
-  std::vector<ComponentInfo> children;
+    std::string text;
+    std::string type;
+    std::string compid;
+    float top = 0.0f;
+    float width = 0.0f;
+    float left = 0.0f;
+    float height = 0.0f;
+    bool clickable = false;
+    bool checkable = false;
+    bool checked = false;
+    bool selected = false;
+    bool scrollable = false;
+    bool enabled = false;
+    bool focused = false;
+    bool longClickable = false;
+    std::vector<ComponentInfo> children;
 };
 } // namespace OHOS::Ace::Platform
 #endif

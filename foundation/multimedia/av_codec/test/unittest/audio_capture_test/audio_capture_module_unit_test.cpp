@@ -31,68 +31,51 @@ using namespace OHOS::Media;
 using namespace std;
 using namespace testing::ext;
 using namespace Security::AccessToken;
-namespace {
-} // namespace
+namespace {} // namespace
 
 /**********************************source FD**************************************/
 namespace OHOS {
 
 void AudioCaptureModuleUnitTest::SetUpTestCase(void)
 {
-    HapInfoParams info = {
-        .userID = 100, // 100 user ID
+    HapInfoParams info = { .userID = 100, // 100 user ID
         .bundleName = "com.ohos.test.audiocapturertdd",
         .instIndex = 0, // 0 index
         .appIDDesc = "com.ohos.test.audiocapturertdd",
-        .isSystemApp = true
-    };
+        .isSystemApp = true };
 
-    HapPolicyParams policy = {
-        .apl = APL_SYSTEM_BASIC,
+    HapPolicyParams policy = { .apl = APL_SYSTEM_BASIC,
         .domain = "test.audiocapturermodule",
-        .permList = { },
-        .permStateList = {
-            {
-                .permissionName = "ohos.permission.MICROPHONE",
+        .permList = {},
+        .permStateList = { { .permissionName = "ohos.permission.MICROPHONE",
+                               .isGeneral = true,
+                               .resDeviceID = { "local" },
+                               .grantStatus = { PermissionState::PERMISSION_GRANTED },
+                               .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.READ_MEDIA",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.READ_MEDIA",
+                .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.WRITE_MEDIA",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.WRITE_MEDIA",
+                .grantFlags = { 1 } },
+            { .permissionName = "ohos.permission.KEEP_BACKGROUND_RUNNING",
                 .isGeneral = true,
                 .resDeviceID = { "local" },
                 .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            },
-            {
-                .permissionName = "ohos.permission.KEEP_BACKGROUND_RUNNING",
-                .isGeneral = true,
-                .resDeviceID = { "local" },
-                .grantStatus = { PermissionState::PERMISSION_GRANTED },
-                .grantFlags = { 1 }
-            }
-        }
-    };
+                .grantFlags = { 1 } } } };
     AccessTokenIDEx tokenIdEx = { 0 };
     tokenIdEx = AccessTokenKit::AllocHapToken(info, policy);
     int ret = SetSelfTokenID(tokenIdEx.tokenIDEx);
     if (ret != 0) {
-        std::cout<<"Set hap token failed"<<std::endl;
+        std::cout << "Set hap token failed" << std::endl;
     }
 }
 
-void AudioCaptureModuleUnitTest::TearDownTestCase(void)
-{
-}
+void AudioCaptureModuleUnitTest::TearDownTestCase(void) {}
 
 void AudioCaptureModuleUnitTest::SetUp(void)
 {
@@ -115,20 +98,20 @@ void AudioCaptureModuleUnitTest::TearDown(void)
 }
 class CapturerInfoChangeCallback : public AudioStandard::AudioCapturerInfoChangeCallback {
 public:
-    explicit CapturerInfoChangeCallback() { }
-    void OnStateChange(const AudioStandard::AudioCapturerChangeInfo &info)
+    explicit CapturerInfoChangeCallback() {}
+    void OnStateChange(const AudioStandard::AudioCapturerChangeInfo& info)
     {
         (void)info;
-        std::cout<<"AudioCapturerInfoChangeCallback"<<std::endl;
+        std::cout << "AudioCapturerInfoChangeCallback" << std::endl;
     }
 };
 
 class AudioCaptureModuleCallbackTest : public AudioCaptureModule::AudioCaptureModuleCallback {
 public:
-    explicit AudioCaptureModuleCallbackTest() { }
-    void OnInterrupt(const std::string &interruptInfo) override
+    explicit AudioCaptureModuleCallbackTest() {}
+    void OnInterrupt(const std::string& interruptInfo) override
     {
-        std::cout<<"AudioCaptureModuleCallback interrupt"<<interruptInfo<<std::endl;
+        std::cout << "AudioCaptureModuleCallback interrupt" << interruptInfo << std::endl;
     }
 };
 
@@ -228,8 +211,7 @@ HWTEST_F(AudioCaptureModuleUnitTest, AudioCaptureRead_0100, TestSize.Level1)
     uint64_t bufferSize = 0;
     ret = audioCaptureModule_->GetSize(bufferSize);
     ASSERT_TRUE(ret == Status::OK);
-    std::shared_ptr<AVAllocator> avAllocator =
-        AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     int32_t capacity = 1024;
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(avAllocator, capacity);
     ret = audioCaptureModule_->Read(buffer, bufferSize);
@@ -241,16 +223,14 @@ HWTEST_F(AudioCaptureModuleUnitTest, AudioCaptureRead_0100, TestSize.Level1)
 }
 HWTEST_F(AudioCaptureModuleUnitTest, AudioCaptureRead_0200, TestSize.Level1)
 {
-    std::shared_ptr<AVAllocator> avAllocator =
-        AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(avAllocator);
     size_t bufferSize = 1024;
     audioCaptureModule_->Read(buffer, bufferSize);
 }
 HWTEST_F(AudioCaptureModuleUnitTest, AudioCaptureRead_0300, TestSize.Level1)
 {
-    std::shared_ptr<AVAllocator> avAllocator =
-        AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(avAllocator);
     buffer->meta_ = nullptr;
     size_t bufferSize = 1024;
@@ -268,8 +248,7 @@ HWTEST_F(AudioCaptureModuleUnitTest, AudioCaptureRead_0400, TestSize.Level1)
     uint64_t bufferSize = 0;
     ret = audioCaptureModule_->GetSize(bufferSize);
     ASSERT_TRUE(ret == Status::OK);
-    std::shared_ptr<AVAllocator> avAllocator =
-    AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     int32_t capacity = 1024;
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(avAllocator, capacity);
     EXPECT_NE(Status::OK, audioCaptureModule_->Read(buffer, bufferSize));
@@ -342,8 +321,7 @@ HWTEST_F(AudioCaptureModuleUnitTest, AudioCaptureGetMaxAmplitude_0100, TestSize.
     ASSERT_TRUE(ret == Status::OK);
     audioCaptureModule_->GetMaxAmplitude();
     audioCaptureModule_->GetMaxAmplitude();
-    std::shared_ptr<AVAllocator> avAllocator =
-        AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     int32_t capacity = 1024;
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(avAllocator, capacity);
     ret = audioCaptureModule_->Read(buffer, bufferSize);
@@ -512,8 +490,7 @@ HWTEST_F(AudioCaptureModuleUnitTest, AudioReset_0100, TestSize.Level1)
     uint64_t bufferSize = 0;
     ret = audioCaptureModule_->GetSize(bufferSize);
     ASSERT_TRUE(ret == Status::OK);
-    std::shared_ptr<AVAllocator> avAllocator =
-        AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     int32_t capacity = 1024;
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer(avAllocator, capacity);
     ret = audioCaptureModule_->Read(buffer, bufferSize);

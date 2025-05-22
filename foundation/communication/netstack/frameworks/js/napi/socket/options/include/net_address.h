@@ -29,15 +29,15 @@ public:
 
     NetAddress();
 
-    NetAddress(const NetAddress &other);
+    NetAddress(const NetAddress& other);
 
     ~NetAddress() = default;
 
-    void SetRawAddress(const std::string &address);
+    void SetRawAddress(const std::string& address);
 
-    void SetIpAddress(const std::string &address);
+    void SetIpAddress(const std::string& address);
 
-    void SetAddress(const std::string &address);
+    void SetAddress(const std::string& address);
 
     void SetFamilyByJsValue(uint32_t family);
 
@@ -45,7 +45,7 @@ public:
 
     void SetPort(uint16_t port);
 
-    [[nodiscard]] const std::string &GetAddress() const;
+    [[nodiscard]] const std::string& GetAddress() const;
 
     [[nodiscard]] uint32_t GetJsValueFamily() const;
 
@@ -55,10 +55,10 @@ public:
 
     [[nodiscard]] Family GetFamily() const;
 
-    NetAddress &operator=(const NetAddress &other);
+    NetAddress& operator=(const NetAddress& other);
 
 private:
-    void SetIpAddressInner(const std::string &address);
+    void SetIpAddressInner(const std::string& address);
 
     std::string address_;
 

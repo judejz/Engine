@@ -26,8 +26,8 @@ public:
     friend class AVAllocatorFactory;
     ~AVHardwareAllocator() override;
 
-    void *Alloc(int32_t capacity) override;
-    bool Free(void *ptr) override;
+    void* Alloc(int32_t capacity) override;
+    bool Free(void* ptr) override;
     MemoryType GetMemoryType() override;
 
     MemoryFlag GetMemFlag();
@@ -40,7 +40,7 @@ private:
 
     int32_t fd_;
     int32_t capacity_;
-    uint8_t *allocBase_;
+    uint8_t* allocBase_;
     MemoryFlag memFlag_;
     bool isAllocated_;
     bool isSecure_;

@@ -33,11 +33,11 @@ private:
 public:
     class Listener final : public RefObject {
     public:
-        using OnEvent = std::function<void(void *)>;
+        using OnEvent = std::function<void(void*)>;
         using OnFinalize = std::function<void(void)>;
 
         // Called by ListenerChain.callbackListeners, it will call the OnEvent
-        void NotifyListener(void *arg);
+        void NotifyListener(void* arg);
 
         // Drop this listener. after call this function, the listener will be destroy
         int Drop(bool wait = false);
@@ -46,9 +46,9 @@ public:
         void KillWait();
 
         // Set the listener chain we belong to.
-        void SetOwner(ListenerChain *listenerChain);
+        void SetOwner(ListenerChain* listenerChain);
 
-        Listener(const OnEvent &onEvent, const OnFinalize &onFinalize);
+        Listener(const OnEvent& onEvent, const OnFinalize& onFinalize);
 
         // Delete the copy and assign constructors
         DISABLE_COPY_ASSIGN_MOVE(Listener);
@@ -67,7 +67,7 @@ public:
         constexpr static int KILL_WAIT_SECONDS = 5; // wait only 5 seconds when killing to avoid dead-lock.
         OnEvent onEvent_;
         OnFinalize onFinalize_;
-        ListenerChain *listenerChain_;
+        ListenerChain* listenerChain_;
         std::thread::id eventRunningThread_;
         std::condition_variable safeKill_;
     };
@@ -76,8 +76,8 @@ public:
     // The param type should match the RegisterEventsType
     // The param onEvent will be call when events happened.
     // The param onFinalize will be call when this listener destroy
-    Listener *RegisterListener(EventType type, const Listener::OnEvent &onEvent,
-        const Listener::OnFinalize &onFinalize, int &errCode);
+    Listener* RegisterListener(
+        EventType type, const Listener::OnEvent& onEvent, const Listener::OnFinalize& onFinalize, int& errCode);
 
     // User to register an events type to the NotificationChain, needs to call at init
     int RegisterEventType(EventType type);
@@ -86,7 +86,7 @@ public:
     int UnRegisterEventType(EventType type);
 
     // Should be call when events happened.
-    void NotifyEvent(EventType type, void *arg);
+    void NotifyEvent(EventType type, void* arg);
 
     bool EmptyListener(EventType type) const;
 
@@ -102,13 +102,13 @@ private:
     class ListenerChain final : public RefObject {
     public:
         // Add a listener to the ListenerChain
-        int RegisterListener(Listener *listener);
+        int RegisterListener(Listener* listener);
 
         // Remove a listener to the ListenerChain
-        int UnRegisterListener(Listener *listener, bool wait = false);
+        int UnRegisterListener(Listener* listener, bool wait = false);
 
         // Callback all the listeners
-        void NotifyListeners(void *arg);
+        void NotifyListeners(void* arg);
 
         // Clear all listeners
         void ClearListeners();
@@ -119,28 +119,29 @@ private:
 
         // Delete the copy and assign constructors
         DISABLE_COPY_ASSIGN_MOVE(ListenerChain);
+
     protected:
         ~ListenerChain() override;
 
     private:
         // Used to back up listenerSet_, need to lock
-        void BackupListenerSet(std::set<Listener *> &backupSet) const;
+        void BackupListenerSet(std::set<Listener*>& backupSet) const;
 
         DECLARE_OBJECT_TAG(ListenerChain);
 
-        std::set<Listener *> listenerSet_;
+        std::set<Listener*> listenerSet_;
     };
 
     // Find a ListenerChain from  the eventChains_ with given type,
     // this function needs to lock.
-    ListenerChain *FindAndGetListenerChainLocked(EventType type) const;
+    ListenerChain* FindAndGetListenerChainLocked(EventType type) const;
 
     // Find a ListenerChain from  the eventChains_ with given type,
-    ListenerChain *FindListenerChain(EventType type) const;
+    ListenerChain* FindListenerChain(EventType type) const;
 
     DECLARE_OBJECT_TAG(NotificationChain);
 
-    std::map<EventType, ListenerChain *> eventChains_;
+    std::map<EventType, ListenerChain*> eventChains_;
 };
 } // namespace DistributedDB
 

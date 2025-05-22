@@ -23,33 +23,33 @@ class DistributeddbNbCursorTestcase final {
 public:
     DistributeddbNbCursorTestcase() {};
     ~DistributeddbNbCursorTestcase() {}
-    static void ResultSetDb001(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb002(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb003(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb004(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb005(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb006(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb007(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb008(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb009(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb010(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb011(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb012(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb013(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb014(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb015(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb016(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb017(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb018(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb019(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb020(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb021(DistributedDB::KvStoreNbDelegate *delegate,
-        DistributedDB::KvStoreDelegateManager *manager, bool isRowIdMode);
+    static void ResultSetDb001(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb002(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb003(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb004(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb005(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb006(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb007(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb008(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb009(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb010(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb011(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb012(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb013(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb014(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb015(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb016(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb017(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb018(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb019(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb020(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb021(
+        DistributedDB::KvStoreNbDelegate* delegate, DistributedDB::KvStoreDelegateManager* manager, bool isRowIdMode);
     static void ResultSetDb022(bool isRowIdMode);
     static void ResultSetDb023(bool isRowIdMode);
     static void ResultSetDb024(bool isRowIdMode);
-    static void ResultSetDb025(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
-    static void ResultSetDb026(DistributedDB::KvStoreNbDelegate *delegate, bool isRowIdMode);
+    static void ResultSetDb025(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
+    static void ResultSetDb026(DistributedDB::KvStoreNbDelegate* delegate, bool isRowIdMode);
     static void ResultSetDb027(bool isRowIdMode);
 };
 #endif // DISTRIBUTED_NB_CURSOR_TESTCASE_H

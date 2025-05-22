@@ -34,9 +34,9 @@ public:
     void TearDown(void);
 
 protected:
-    std::shared_ptr<FileFdSourcePlugin> fileFdSourcePlugin_{nullptr};
+    std::shared_ptr<FileFdSourcePlugin> fileFdSourcePlugin_ { nullptr };
 };
-} // namespace FileSource
+} // namespace FileFdSource
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS

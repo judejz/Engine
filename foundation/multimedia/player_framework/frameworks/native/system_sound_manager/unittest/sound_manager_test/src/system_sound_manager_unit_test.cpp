@@ -33,8 +33,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetDefaultRingtoneAttrs_00
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    std::shared_ptr<ToneAttrs> toneAttrs_ = systemSoundManager_->GetDefaultRingtoneAttrs(context_,
-        RingtoneType::RINGTONE_TYPE_SIM_CARD_0);
+    std::shared_ptr<ToneAttrs> toneAttrs_ =
+        systemSoundManager_->GetDefaultRingtoneAttrs(context_, RingtoneType::RINGTONE_TYPE_SIM_CARD_0);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -47,8 +47,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetRingtoneAttrList_001, T
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    auto ringtoneAttrsArray_ = systemSoundManager_->GetRingtoneAttrList(context_,
-        RingtoneType::RINGTONE_TYPE_SIM_CARD_0);
+    auto ringtoneAttrsArray_ =
+        systemSoundManager_->GetRingtoneAttrList(context_, RingtoneType::RINGTONE_TYPE_SIM_CARD_0);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -61,8 +61,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetDefaultSystemToneAttrs_
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    auto toneAttrs_ = systemSoundManager_->GetDefaultSystemToneAttrs(context_,
-        SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_0);
+    auto toneAttrs_ =
+        systemSoundManager_->GetDefaultSystemToneAttrs(context_, SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_0);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -75,8 +75,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetDefaultSystemToneAttrs_
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    auto toneAttrs_ = systemSoundManager_->GetDefaultSystemToneAttrs(context_,
-        SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_1);
+    auto toneAttrs_ =
+        systemSoundManager_->GetDefaultSystemToneAttrs(context_, SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_1);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -89,8 +89,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetDefaultSystemToneAttrs_
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    auto toneAttrs_ = systemSoundManager_->GetDefaultSystemToneAttrs(context_,
-        SystemToneType::SYSTEM_TONE_TYPE_NOTIFICATION);
+    auto toneAttrs_ =
+        systemSoundManager_->GetDefaultSystemToneAttrs(context_, SystemToneType::SYSTEM_TONE_TYPE_NOTIFICATION);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -103,8 +103,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetSystemToneAttrList_001,
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    auto ringtoneAttrsArray_ = systemSoundManager_->GetSystemToneAttrList(context_,
-        SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_0);
+    auto ringtoneAttrsArray_ =
+        systemSoundManager_->GetSystemToneAttrList(context_, SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_0);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -117,8 +117,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetSystemToneAttrList_002,
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    auto ringtoneAttrsArray_ = systemSoundManager_->GetSystemToneAttrList(context_,
-        SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_1);
+    auto ringtoneAttrsArray_ =
+        systemSoundManager_->GetSystemToneAttrList(context_, SystemToneType::SYSTEM_TONE_TYPE_SIM_CARD_1);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -131,8 +131,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_GetSystemToneAttrList_003,
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    auto ringtoneAttrsArray_ = systemSoundManager_->GetSystemToneAttrList(context_,
-        SystemToneType::SYSTEM_TONE_TYPE_NOTIFICATION);
+    auto ringtoneAttrsArray_ =
+        systemSoundManager_->GetSystemToneAttrList(context_, SystemToneType::SYSTEM_TONE_TYPE_NOTIFICATION);
     EXPECT_NE(systemSoundManager_, nullptr);
 }
 
@@ -224,8 +224,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_AddCustomizedToneByExterna
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    std::shared_ptr<ToneAttrs> toneAttrs_ = std::make_shared<ToneAttrs>("default",
-        "default", "default", CUSTOMISED, TONE_CATEGORY_RINGTONE);
+    std::shared_ptr<ToneAttrs> toneAttrs_ =
+        std::make_shared<ToneAttrs>("default", "default", "default", CUSTOMISED, TONE_CATEGORY_RINGTONE);
     auto vec = systemSoundManager_->GetAlarmToneAttrList(context_);
     std::string uri = "";
     if (vec.size() > 0) {
@@ -249,8 +249,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_AddCustomizedToneByFdAndOf
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    std::shared_ptr<ToneAttrs> toneAttrs_ = std::make_shared<ToneAttrs>("default",
-        "default", "default", CUSTOMISED, TONE_CATEGORY_RINGTONE);
+    std::shared_ptr<ToneAttrs> toneAttrs_ =
+        std::make_shared<ToneAttrs>("default", "default", "default", CUSTOMISED, TONE_CATEGORY_RINGTONE);
     auto vec = systemSoundManager_->GetAlarmToneAttrList(context_);
     std::string uri = "";
     if (vec.size() > 0) {
@@ -284,8 +284,8 @@ HWTEST(SystemSoundManagerUnitTest, Media_SoundManager_RemoveCustomizedTone_001, 
 {
     auto systemSoundManager_ = SystemSoundManagerFactory::CreateSystemSoundManager();
     std::shared_ptr<AbilityRuntime::Context> context_ = std::make_shared<ContextImpl>();
-    std::shared_ptr<ToneAttrs> toneAttrs_ = std::make_shared<ToneAttrs>("default",
-        "default", "default", CUSTOMISED, TONE_CATEGORY_RINGTONE);
+    std::shared_ptr<ToneAttrs> toneAttrs_ =
+        std::make_shared<ToneAttrs>("default", "default", "default", CUSTOMISED, TONE_CATEGORY_RINGTONE);
     int res;
     auto vec = systemSoundManager_->GetAlarmToneAttrList(context_);
     std::string uri = "";

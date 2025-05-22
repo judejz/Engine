@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-Text::Text() : UnifiedRecord(TEXT)
-{
-}
+Text::Text() : UnifiedRecord(TEXT) {}
 
-Text::Text(UDDetails &variantMap) : UnifiedRecord(TEXT)
+Text::Text(UDDetails& variantMap) : UnifiedRecord(TEXT)
 {
     this->details_ = variantMap;
 }
@@ -36,7 +34,7 @@ int64_t Text::GetSize()
     return UnifiedDataUtils::GetDetailsSize(this->details_);
 }
 
-void Text::SetDetails(UDDetails &variantMap)
+void Text::SetDetails(UDDetails& variantMap)
 {
     this->details_ = variantMap;
     InitObject();

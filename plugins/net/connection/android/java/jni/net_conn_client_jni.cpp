@@ -30,14 +30,13 @@
 namespace OHOS::Plugin {
 namespace {
 const char NetConnClient_CLASS_NAME[] = "ohos/ace/plugin/netconnclientplugin/NetConnClientPlugin";
-static const JNINativeMethod METHODS[] = {
-    {"nativeInit", "()V", reinterpret_cast<void *>(NetConnClientJni::NativeInit)},
-    {"nativeOnAvailable", "(JI)V", reinterpret_cast<void *>(NetConnClientJni::NativeOnAvailable)},
-    {"nativeOnCapabilitiesChanged", "(Landroid/net/NetworkCapabilities;JI)V",
-        reinterpret_cast<void *>(NetConnClientJni::NativeOnCapabilitiesChanged)},
-    {"nativeOnLost", "(JI)V", reinterpret_cast<void *>(NetConnClientJni::NativeOnLost)},
-    {"nativeOnUnavailable", "(J)V", reinterpret_cast<void *>(NetConnClientJni::NativeOnUnavailable)}
-};
+static const JNINativeMethod METHODS[] = { { "nativeInit", "()V",
+                                               reinterpret_cast<void*>(NetConnClientJni::NativeInit) },
+    { "nativeOnAvailable", "(JI)V", reinterpret_cast<void*>(NetConnClientJni::NativeOnAvailable) },
+    { "nativeOnCapabilitiesChanged", "(Landroid/net/NetworkCapabilities;JI)V",
+        reinterpret_cast<void*>(NetConnClientJni::NativeOnCapabilitiesChanged) },
+    { "nativeOnLost", "(JI)V", reinterpret_cast<void*>(NetConnClientJni::NativeOnLost) },
+    { "nativeOnUnavailable", "(J)V", reinterpret_cast<void*>(NetConnClientJni::NativeOnUnavailable) } };
 
 static const char METHOD_REGISTE_DEFALT_NET_CONN_CALLBACK[] = "registerDefaultNetConnCallback";
 static const char METHOD_REGISTER_NET_CONN_CALLBACK[] = "registerNetConnCallback";
@@ -56,17 +55,17 @@ struct {
     jmethodID isDefaultNetworkActive;
     jobject globalRef;
 } g_netconnclientpluginClass;
-}  // namespace
+} // namespace
 std::map<long, sptr<NetManagerStandard::INetConnCallback>> NetConnClientJni::observer_;
 bool NetConnClientJni::hasInit_ = false;
 
-bool NetConnClientJni::Register(void *env)
+bool NetConnClientJni::Register(void* env)
 {
     LOGI("NetConnClientJni::Register");
     if (hasInit_) {
         return hasInit_;
     }
-    auto *jniEnv = static_cast<JNIEnv *>(env);
+    auto* jniEnv = static_cast<JNIEnv*>(env);
     CHECK_NULL_RETURN(jniEnv, false);
     jclass cls = jniEnv->FindClass(NetConnClient_CLASS_NAME);
     CHECK_NULL_RETURN(cls, false);
@@ -80,7 +79,7 @@ bool NetConnClientJni::Register(void *env)
     return true;
 }
 
-void NetConnClientJni::NativeInit(JNIEnv *env, jobject jobj)
+void NetConnClientJni::NativeInit(JNIEnv* env, jobject jobj)
 {
     LOGI("NetConnClientJni::NativeInit");
     CHECK_NULL_VOID(env);
@@ -89,35 +88,34 @@ void NetConnClientJni::NativeInit(JNIEnv *env, jobject jobj)
     jclass cls = env->GetObjectClass(jobj);
     CHECK_NULL_VOID(cls);
 
-    g_netconnclientpluginClass.registerDefaultNetConnCallback = env->GetMethodID(
-        cls, METHOD_REGISTE_DEFALT_NET_CONN_CALLBACK, SIGNATURE_REGISTE_DEFALT_NET_CONN_CALLBACK);
+    g_netconnclientpluginClass.registerDefaultNetConnCallback =
+        env->GetMethodID(cls, METHOD_REGISTE_DEFALT_NET_CONN_CALLBACK, SIGNATURE_REGISTE_DEFALT_NET_CONN_CALLBACK);
     CHECK_NULL_VOID(g_netconnclientpluginClass.registerDefaultNetConnCallback);
 
-    g_netconnclientpluginClass.registerNetConnCallback = env->GetMethodID(
-        cls, METHOD_REGISTER_NET_CONN_CALLBACK, SIGNATURE_REGISTER_NET_CONN_CALLBACK);
+    g_netconnclientpluginClass.registerNetConnCallback =
+        env->GetMethodID(cls, METHOD_REGISTER_NET_CONN_CALLBACK, SIGNATURE_REGISTER_NET_CONN_CALLBACK);
     CHECK_NULL_VOID(g_netconnclientpluginClass.registerNetConnCallback);
 
-    g_netconnclientpluginClass.unregisterNetConnCallback = env->GetMethodID(
-        cls, METHOD_UNREGISTER_NET_CONN_CALLBACK, SIGNATURE_UNREGISTER_NET_CONN_CALLBACK);
+    g_netconnclientpluginClass.unregisterNetConnCallback =
+        env->GetMethodID(cls, METHOD_UNREGISTER_NET_CONN_CALLBACK, SIGNATURE_UNREGISTER_NET_CONN_CALLBACK);
     CHECK_NULL_VOID(g_netconnclientpluginClass.unregisterNetConnCallback);
 
-    g_netconnclientpluginClass.isDefaultNetworkActive = env->GetMethodID(
-        cls, METHOD_IS_DEFAULT_NETWORK_ACTIVE, SIGNATURE_IS_DEFAULT_NETWORK_ACTIVE);
+    g_netconnclientpluginClass.isDefaultNetworkActive =
+        env->GetMethodID(cls, METHOD_IS_DEFAULT_NETWORK_ACTIVE, SIGNATURE_IS_DEFAULT_NETWORK_ACTIVE);
     CHECK_NULL_VOID(g_netconnclientpluginClass.isDefaultNetworkActive);
 
     env->DeleteLocalRef(cls);
     hasInit_ = true;
 }
 
-void NetConnClientJni::NativeOnAvailable(JNIEnv *env, jobject jthiz, jlong jcallbackKey, jint jNetId)
+void NetConnClientJni::NativeOnAvailable(JNIEnv* env, jobject jthiz, jlong jcallbackKey, jint jNetId)
 {
     if (env == nullptr || jthiz == nullptr) {
         return;
     }
     int32_t netId = (int32_t)jNetId;
 
-    sptr<NetManagerStandard::NetHandle> netHandle =
-        std::make_unique<NetManagerStandard::NetHandle>(netId).release();
+    sptr<NetManagerStandard::NetHandle> netHandle = std::make_unique<NetManagerStandard::NetHandle>(netId).release();
     long key = (long)jcallbackKey;
     auto iter = observer_.find(key);
     if (iter != observer_.end()) {
@@ -125,8 +123,8 @@ void NetConnClientJni::NativeOnAvailable(JNIEnv *env, jobject jthiz, jlong jcall
     }
 }
 
-void NetConnClientJni::NativeOnCapabilitiesChanged(JNIEnv *env, jobject jthiz, jobject jNetworkCapabilities, 
-    jlong jcallbackKey, jint jNetId)
+void NetConnClientJni::NativeOnCapabilitiesChanged(
+    JNIEnv* env, jobject jthiz, jobject jNetworkCapabilities, jlong jcallbackKey, jint jNetId)
 {
     if (env == nullptr || jthiz == nullptr || jNetworkCapabilities == nullptr) {
         return;
@@ -140,7 +138,7 @@ void NetConnClientJni::NativeOnCapabilitiesChanged(JNIEnv *env, jobject jthiz, j
     jmethodID jGetTransportTypes = env->GetMethodID(cls_networkcapabilities, "getTransportTypes", "()[I");
     jobject jtype_obj = env->CallObjectMethod(jNetworkCapabilities, jGetTransportTypes);
     jintArray jtype_int = (jintArray)jtype_obj;
-    int *type = env->GetIntArrayElements(jtype_int, NULL);
+    int* type = env->GetIntArrayElements(jtype_int, NULL);
     int nSize = env->GetArrayLength(jtype_int);
     int int_type[nSize];
     if (memcpy_s(int_type, nSize * sizeof(int), type, nSize * sizeof(int)) != EOK) {
@@ -151,8 +149,7 @@ void NetConnClientJni::NativeOnCapabilitiesChanged(JNIEnv *env, jobject jthiz, j
         netAllCap->bearerTypes_.insert(static_cast<NetManagerStandard::NetBearType>(int_type[i]));
     }
     env->DeleteLocalRef(jtype_int);
-    sptr<NetManagerStandard::NetHandle> netHandle =
-        std::make_unique<NetManagerStandard::NetHandle>(netId).release();
+    sptr<NetManagerStandard::NetHandle> netHandle = std::make_unique<NetManagerStandard::NetHandle>(netId).release();
     long key = (long)jcallbackKey;
     auto iter = observer_.find(key);
     if (iter != observer_.end()) {
@@ -160,14 +157,13 @@ void NetConnClientJni::NativeOnCapabilitiesChanged(JNIEnv *env, jobject jthiz, j
     }
 }
 
-void NetConnClientJni::NativeOnLost(JNIEnv *env, jobject jthiz, jlong jcallbackKey, jint jNetId)
+void NetConnClientJni::NativeOnLost(JNIEnv* env, jobject jthiz, jlong jcallbackKey, jint jNetId)
 {
     if (env == nullptr || jthiz == nullptr) {
         return;
     }
     int32_t netId = (int32_t)jNetId;
-    sptr<NetManagerStandard::NetHandle> netHandle =
-        std::make_unique<NetManagerStandard::NetHandle>(netId).release();
+    sptr<NetManagerStandard::NetHandle> netHandle = std::make_unique<NetManagerStandard::NetHandle>(netId).release();
     long key = (long)jcallbackKey;
     auto iter = observer_.find(key);
     if (iter != observer_.end()) {
@@ -175,7 +171,7 @@ void NetConnClientJni::NativeOnLost(JNIEnv *env, jobject jthiz, jlong jcallbackK
     }
 }
 
-void NetConnClientJni::NativeOnUnavailable(JNIEnv *env, jobject jthiz, jlong jcallbackKey)
+void NetConnClientJni::NativeOnUnavailable(JNIEnv* env, jobject jthiz, jlong jcallbackKey)
 {
     long key = (long)jcallbackKey;
     auto iter = observer_.find(key);
@@ -184,7 +180,7 @@ void NetConnClientJni::NativeOnUnavailable(JNIEnv *env, jobject jthiz, jlong jca
     }
 }
 
-void NetConnClientJni::RegisterCallback(const sptr<NetManagerStandard::INetConnCallback> &callback)
+void NetConnClientJni::RegisterCallback(const sptr<NetManagerStandard::INetConnCallback>& callback)
 {
     long key = (long)callback.GetRefPtr();
     auto iter = observer_.find(key);
@@ -193,7 +189,7 @@ void NetConnClientJni::RegisterCallback(const sptr<NetManagerStandard::INetConnC
     }
 }
 
-void NetConnClientJni::UnregisterCallback(const sptr<NetManagerStandard::INetConnCallback> &callback)
+void NetConnClientJni::UnregisterCallback(const sptr<NetManagerStandard::INetConnCallback>& callback)
 {
     long key = (long)callback.GetRefPtr();
     auto iter = observer_.find(key);
@@ -202,7 +198,7 @@ void NetConnClientJni::UnregisterCallback(const sptr<NetManagerStandard::INetCon
     }
 }
 
-int32_t NetConnClientJni::RegisterDefaultNetConnCallback(const sptr<NetManagerStandard::INetConnCallback> &callback)
+int32_t NetConnClientJni::RegisterDefaultNetConnCallback(const sptr<NetManagerStandard::INetConnCallback>& callback)
 {
     if (!hasInit_) {
         NetConnClientJniRegister();
@@ -211,8 +207,8 @@ int32_t NetConnClientJni::RegisterDefaultNetConnCallback(const sptr<NetManagerSt
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.globalRef, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
-    CHECK_NULL_RETURN(g_netconnclientpluginClass.registerDefaultNetConnCallback,
-        NetManagerStandard::NETMANAGER_ERR_INTERNAL);
+    CHECK_NULL_RETURN(
+        g_netconnclientpluginClass.registerDefaultNetConnCallback, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     jlong callbackKey = (jlong)callback.GetRefPtr();
     env->CallVoidMethod(
         g_netconnclientpluginClass.globalRef, g_netconnclientpluginClass.registerDefaultNetConnCallback, callbackKey);
@@ -225,8 +221,8 @@ int32_t NetConnClientJni::RegisterDefaultNetConnCallback(const sptr<NetManagerSt
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnClientJni::RegisterNetConnCallback(const sptr<NetManagerStandard::NetSpecifier> &netSpecifier,
-    const sptr<NetManagerStandard::INetConnCallback> &callback, const uint32_t &timeoutMS)
+int32_t NetConnClientJni::RegisterNetConnCallback(const sptr<NetManagerStandard::NetSpecifier>& netSpecifier,
+    const sptr<NetManagerStandard::INetConnCallback>& callback, const uint32_t& timeoutMS)
 {
     if (!hasInit_) {
         NetConnClientJniRegister();
@@ -240,14 +236,13 @@ int32_t NetConnClientJni::RegisterNetConnCallback(const sptr<NetManagerStandard:
     int types[size];
     int index = 0;
     for (auto it = netSpecifier->netCapabilities_.bearerTypes_.begin();
-        it != netSpecifier->netCapabilities_.bearerTypes_.end(); ++it) {
+         it != netSpecifier->netCapabilities_.bearerTypes_.end(); ++it) {
         types[index] = *it;
     }
     jintArray jtypeArray = env->NewIntArray(size);
     env->SetIntArrayRegion(jtypeArray, 0, size, types);
     jlong callbackKey = (jlong)callback.GetRefPtr();
-    env->CallVoidMethod(
-        g_netconnclientpluginClass.globalRef, g_netconnclientpluginClass.registerNetConnCallback,
+    env->CallVoidMethod(g_netconnclientpluginClass.globalRef, g_netconnclientpluginClass.registerNetConnCallback,
         callbackKey, jtypeArray);
     if (env->ExceptionCheck()) {
         LOGE("NetConnClientJni JNI: call RegisterNetConnCallback has exception");
@@ -258,7 +253,7 @@ int32_t NetConnClientJni::RegisterNetConnCallback(const sptr<NetManagerStandard:
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnClientJni::UnregisterNetConnCallback(const sptr<NetManagerStandard::INetConnCallback> &callback)
+int32_t NetConnClientJni::UnregisterNetConnCallback(const sptr<NetManagerStandard::INetConnCallback>& callback)
 {
     if (!hasInit_) {
         NetConnClientJniRegister();
@@ -267,8 +262,8 @@ int32_t NetConnClientJni::UnregisterNetConnCallback(const sptr<NetManagerStandar
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.globalRef, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
-    CHECK_NULL_RETURN(g_netconnclientpluginClass.unregisterNetConnCallback,
-        NetManagerStandard::NETMANAGER_ERR_INTERNAL);
+    CHECK_NULL_RETURN(
+        g_netconnclientpluginClass.unregisterNetConnCallback, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     jlong callbackKey = (jlong)callback.GetRefPtr();
     env->CallVoidMethod(
         g_netconnclientpluginClass.globalRef, g_netconnclientpluginClass.unregisterNetConnCallback, callbackKey);
@@ -281,7 +276,7 @@ int32_t NetConnClientJni::UnregisterNetConnCallback(const sptr<NetManagerStandar
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetConnClientJni::HasDefaultNet(bool &flag)
+int32_t NetConnClientJni::HasDefaultNet(bool& flag)
 {
     LOGI("NetConnClientJni HasDefaultNet");
     if (!hasInit_) {
@@ -290,8 +285,7 @@ int32_t NetConnClientJni::HasDefaultNet(bool &flag)
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     CHECK_NULL_RETURN(g_netconnclientpluginClass.globalRef, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
-    CHECK_NULL_RETURN(g_netconnclientpluginClass.isDefaultNetworkActive,
-        NetManagerStandard::NETMANAGER_ERR_INTERNAL);
+    CHECK_NULL_RETURN(g_netconnclientpluginClass.isDefaultNetworkActive, NetManagerStandard::NETMANAGER_ERR_INTERNAL);
     flag = static_cast<bool>(env->CallBooleanMethod(
         g_netconnclientpluginClass.globalRef, g_netconnclientpluginClass.isDefaultNetworkActive));
     if (env->ExceptionCheck()) {
@@ -309,4 +303,4 @@ void NetConnClientJni::NetConnClientJniRegister()
     LOGI("NetConnClientJni::NetConnClientJniRegister!");
     KEELS_Plugin_RegisterJavaPlugin(&Plugin::NetConnClientJni::Register, className);
 }
-}
+} // namespace OHOS::Plugin

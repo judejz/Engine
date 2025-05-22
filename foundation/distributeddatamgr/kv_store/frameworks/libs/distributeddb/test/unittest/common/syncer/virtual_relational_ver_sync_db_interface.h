@@ -24,8 +24,9 @@
 namespace DistributedDB {
 struct ObjectData {
 public:
-    void PutDataValue(const std::string &fieldName, const DataValue &value) const;
-    int GetDataValue(const std::string &fieldName, DataValue &value) const;
+    void PutDataValue(const std::string& fieldName, const DataValue& value) const;
+    int GetDataValue(const std::string& fieldName, DataValue& value) const;
+
 private:
     mutable std::map<std::string, DataValue> fieldData;
 };
@@ -40,23 +41,22 @@ public:
     VirtualRelationalVerSyncDBInterface();
     ~VirtualRelationalVerSyncDBInterface() override = default;
 
-    int PutSyncDataWithQuery(const QueryObject &query, const std::vector<SingleVerKvEntry *> &entries,
-        const std::string &deviceName) override;
+    int PutSyncDataWithQuery(const QueryObject& query, const std::vector<SingleVerKvEntry*>& entries,
+        const std::string& deviceName) override;
 
-    int PutLocalData(const std::vector<VirtualRowData> &dataList, const std::string &tableName);
+    int PutLocalData(const std::vector<VirtualRowData>& dataList, const std::string& tableName);
 
     RelationalSchemaObject GetSchemaInfo() const override;
-    void SetSchemaInfo(const RelationalSchemaObject &schema);
+    void SetSchemaInfo(const RelationalSchemaObject& schema);
 
-    int GetDatabaseCreateTimestamp(Timestamp &outTime) const override;
+    int GetDatabaseCreateTimestamp(Timestamp& outTime) const override;
 
     std::vector<QuerySyncObject> GetTablesQuery() override;
 
-    int LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject> &queryObj) override;
+    int LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject>& queryObj) override;
 
-    int GetSyncData(QueryObject &query, const SyncTimeRange &timeRange,
-        const DataSizeSpecInfo &dataSizeInfo, ContinueToken &continueStmtToken,
-        std::vector<SingleVerKvEntry *> &entries) const override;
+    int GetSyncData(QueryObject& query, const SyncTimeRange& timeRange, const DataSizeSpecInfo& dataSizeInfo,
+        ContinueToken& continueStmtToken, std::vector<SingleVerKvEntry*>& entries) const override;
 
     int GetInterfaceType() const override;
 
@@ -66,60 +66,61 @@ public:
 
     std::vector<uint8_t> GetIdentifier() const override;
 
-    void GetMaxTimestamp(Timestamp &stamp) const override;
+    void GetMaxTimestamp(Timestamp& stamp) const override;
 
     // Get the max timestamp of one table.
-    int GetMaxTimestamp(const std::string &tableName, Timestamp &timestamp) const override;
+    int GetMaxTimestamp(const std::string& tableName, Timestamp& timestamp) const override;
 
-    int GetMetaData(const Key &key, Value &value) const override;
+    int GetMetaData(const Key& key, Value& value) const override;
 
-    int PutMetaData(const Key &key, const Value &value, bool isInTransaction) override;
+    int PutMetaData(const Key& key, const Value& value, bool isInTransaction) override;
 
-    int DeleteMetaData(const std::vector<Key> &keys) override;
+    int DeleteMetaData(const std::vector<Key>& keys) override;
 
-    int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const override;
+    int DeleteMetaDataByPrefixKey(const Key& keyPrefix) const override;
 
-    int GetAllMetaKeys(std::vector<Key> &keys) const override;
+    int GetAllMetaKeys(std::vector<Key>& keys) const override;
 
-    const RelationalDBProperties &GetDbProperties() const override;
+    const RelationalDBProperties& GetDbProperties() const override;
 
-    void SetLocalFieldInfo(const std::vector<FieldInfo> &localFieldInfo);
+    void SetLocalFieldInfo(const std::vector<FieldInfo>& localFieldInfo);
 
-    int GetAllSyncData(const std::string &tableName, std::vector<VirtualRowData> &data);
+    int GetAllSyncData(const std::string& tableName, std::vector<VirtualRowData>& data);
 
-    int GetVirtualSyncData(const std::string &tableName, const std::string &hashKey, VirtualRowData &data);
+    int GetVirtualSyncData(const std::string& tableName, const std::string& hashKey, VirtualRowData& data);
 
-    int InterceptData(std::vector<SingleVerKvEntry *> &entries,
-        const std::string &sourceID, const std::string &targetID, bool isPush) const override
+    int InterceptData(std::vector<SingleVerKvEntry*>& entries, const std::string& sourceID, const std::string& targetID,
+        bool isPush) const override
     {
         return E_OK;
     }
 
-    int CheckAndInitQueryCondition(QueryObject &query) const override
+    int CheckAndInitQueryCondition(QueryObject& query) const override
     {
         return E_OK;
     }
 
-    int CreateDistributedDeviceTable(const std::string &device, const RelationalSyncStrategy &syncStrategy) override;
+    int CreateDistributedDeviceTable(const std::string& device, const RelationalSyncStrategy& syncStrategy) override;
 
-    int RegisterSchemaChangedCallback(const std::function<void()> &onSchemaChanged) override;
+    int RegisterSchemaChangedCallback(const std::function<void()>& onSchemaChanged) override;
 
-    void EraseSyncData(const std::string &tableName);
+    void EraseSyncData(const std::string& tableName);
 
-    void SetTableInfo(const TableInfo &tableInfo);
+    void SetTableInfo(const TableInfo& tableInfo);
 
-    int ExecuteQuery(const PreparedStmt &prepStmt, size_t packetSize, RelationalRowDataSet &data,
-        ContinueToken &token) const override;
+    int ExecuteQuery(const PreparedStmt& prepStmt, size_t packetSize, RelationalRowDataSet& data,
+        ContinueToken& token) const override;
 
-    int SaveRemoteDeviceSchema(const std::string &deviceId, const std::string &remoteSchema, uint8_t type) override;
+    int SaveRemoteDeviceSchema(const std::string& deviceId, const std::string& remoteSchema, uint8_t type) override;
 
-    int GetRemoteDeviceSchema(const std::string &deviceId, RelationalSchemaObject &schemaObj) override;
+    int GetRemoteDeviceSchema(const std::string& deviceId, RelationalSchemaObject& schemaObj) override;
 
     void SetPermitCreateDistributedTable(bool permitCreateDistributedTable);
 
-    int GetSecurityOption(SecurityOption &option) const override;
+    int GetSecurityOption(SecurityOption& option) const override;
 
-    void ReleaseRemoteQueryContinueToken(ContinueToken &token) const override;
+    void ReleaseRemoteQueryContinueToken(ContinueToken& token) const override;
+
 private:
     mutable std::map<std::vector<uint8_t>, std::vector<uint8_t>> metadata_;
     std::map<std::string, std::map<std::string, VirtualRowData>, CaseInsensitiveComparator> syncData_;
@@ -133,6 +134,6 @@ private:
     bool permitCreateDistributedTable_ = true;
     uint64_t dbCreateTime_;
 };
-}
+} // namespace DistributedDB
 #endif
 #endif // VIRTUAL_RELATIONAL_VER_SYNC_DB_INTERFACE_H

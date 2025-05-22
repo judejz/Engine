@@ -29,9 +29,9 @@ public:
 
     MulticastSetLoopbackContext() = delete;
 
-    MulticastSetLoopbackContext(napi_env env, EventManager *manager);
+    MulticastSetLoopbackContext(napi_env env, EventManager* manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 
     [[nodiscard]] int GetSocketFd() const;
 
@@ -44,7 +44,7 @@ public:
     bool GetLoopbackMode() const;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 
     bool isLoopback_ = false;
 };

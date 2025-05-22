@@ -34,7 +34,7 @@ const std::string FILE_MANAGER_AUTHORITY = "docs";
 const std::string MEDIA_AUTHORITY = "media";
 const std::string DISTRIBUTED_PATH = "/data/storage/el2/distributedfiles/";
 
-void TransListener::RmDir(const std::string &path)
+void TransListener::RmDir(const std::string& path)
 {
     HILOGI("RmDirm path : %{public}s", path.c_str());
     std::filesystem::path pathName(path);
@@ -59,7 +59,7 @@ std::string TransListener::CreateDfsCopyPath()
     return random;
 }
 
-NError TransListener::CopyFileFromSoftBus(const std::string &srcUri, const std::string &destUri,
+NError TransListener::CopyFileFromSoftBus(const std::string& srcUri, const std::string& destUri,
     std::shared_ptr<FileInfos> fileInfos, std::shared_ptr<JsCallbackObject> callback)
 {
     HILOGI("CopyFileFromSoftBus begin.");
@@ -70,7 +70,7 @@ NError TransListener::CopyFileFromSoftBus(const std::string &srcUri, const std::
     }
     transListener->callback_ = std::move(callback);
 
-    Storage::DistributedFile::HmdfsInfo info{};
+    Storage::DistributedFile::HmdfsInfo info {};
     Uri uri(destUri);
     info.authority = uri.GetAuthority();
     info.sandboxPath = SandboxHelper::Decode(uri.GetPath());
@@ -85,8 +85,7 @@ NError TransListener::CopyFileFromSoftBus(const std::string &srcUri, const std::
     }
     std::unique_lock<std::mutex> lock(transListener->cvMutex_);
     transListener->cv_.wait(lock, [&transListener]() {
-            return transListener->copyEvent_.copyResult == SUCCESS ||
-                transListener->copyEvent_.copyResult == FAILED;
+        return transListener->copyEvent_.copyResult == SUCCESS || transListener->copyEvent_.copyResult == FAILED;
     });
     HILOGI("dfs PrepareSession Finish, result is %{public}d", transListener->copyEvent_.copyResult);
     if (transListener->copyEvent_.copyResult == FAILED) {
@@ -113,14 +112,11 @@ NError TransListener::CopyFileFromSoftBus(const std::string &srcUri, const std::
     return NError(ERRNO_NOERR);
 }
 
-int32_t TransListener::PrepareCopySession(const std::string &srcUri,
-                                          const std::string &destUri,
-                                          TransListener* transListener,
-                                          Storage::DistributedFile::HmdfsInfo &info,
-                                          std::string &disSandboxPath)
+int32_t TransListener::PrepareCopySession(const std::string& srcUri, const std::string& destUri,
+    TransListener* transListener, Storage::DistributedFile::HmdfsInfo& info, std::string& disSandboxPath)
 {
     std::string tmpDir;
-    if (info.authority != FILE_MANAGER_AUTHORITY && info.authority  != MEDIA_AUTHORITY) {
+    if (info.authority != FILE_MANAGER_AUTHORITY && info.authority != MEDIA_AUTHORITY) {
         tmpDir = CreateDfsCopyPath();
         disSandboxPath = DISTRIBUTED_PATH + tmpDir;
         std::error_code errCode;
@@ -143,8 +139,8 @@ int32_t TransListener::PrepareCopySession(const std::string &srcUri,
     info.copyPath = tmpDir;
     auto networkId = GetNetworkIdFromUri(srcUri);
     HILOGI("dfs PrepareSession begin.");
-    auto ret = Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().PrepareSession(srcUri, destUri,
-        networkId, transListener, info);
+    auto ret = Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().PrepareSession(
+        srcUri, destUri, networkId, transListener, info);
     if (ret != ERRNO_NOERR) {
         HILOGE("PrepareSession failed, ret = %{public}d.", ret);
         if (info.authority != FILE_MANAGER_AUTHORITY && info.authority != MEDIA_AUTHORITY) {
@@ -155,8 +151,8 @@ int32_t TransListener::PrepareCopySession(const std::string &srcUri,
     return ERRNO_NOERR;
 }
 
-int32_t TransListener::CopyToSandBox(const std::string &srcUri, const std::string &disSandboxPath,
-    const std::string &sandboxPath)
+int32_t TransListener::CopyToSandBox(
+    const std::string& srcUri, const std::string& disSandboxPath, const std::string& sandboxPath)
 {
     std::error_code errCode;
     if (std::filesystem::exists(sandboxPath) && std::filesystem::is_directory(sandboxPath)) {
@@ -176,8 +172,8 @@ int32_t TransListener::CopyToSandBox(const std::string &srcUri, const std::strin
             RmDir(disSandboxPath);
             return EIO;
         }
-        std::filesystem::copy(disSandboxPath + fileName, sandboxPath, std::filesystem::copy_options::update_existing,
-            errCode);
+        std::filesystem::copy(
+            disSandboxPath + fileName, sandboxPath, std::filesystem::copy_options::update_existing, errCode);
         if (errCode.value() != 0) {
             HILOGE("Copy file failed: errCode: %{public}d", errCode.value());
             return EIO;
@@ -187,7 +183,7 @@ int32_t TransListener::CopyToSandBox(const std::string &srcUri, const std::strin
     return ERRNO_NOERR;
 }
 
-std::string TransListener::GetFileName(const std::string &path)
+std::string TransListener::GetFileName(const std::string& path)
 {
     auto pos = path.find_last_of('/');
     if (pos == std::string::npos) {
@@ -197,19 +193,19 @@ std::string TransListener::GetFileName(const std::string &path)
     return SandboxHelper::Decode(path.substr(pos));
 }
 
-std::string TransListener::GetNetworkIdFromUri(const std::string &uri)
+std::string TransListener::GetNetworkIdFromUri(const std::string& uri)
 {
     return uri.substr(uri.find(NETWORK_PARA) + NETWORK_PARA.size(), uri.size());
 }
 
-void TransListener::CallbackComplete(uv_work_t *work, int stat)
+void TransListener::CallbackComplete(uv_work_t* work, int stat)
 {
     if (work == nullptr) {
         HILOGE("Failed to get uv_queue_work pointer");
         return;
     }
 
-    std::shared_ptr<UvEntry> entry(static_cast<UvEntry *>(work->data), [work](UvEntry *data) {
+    std::shared_ptr<UvEntry> entry(static_cast<UvEntry*>(work->data), [work](UvEntry* data) {
         delete data;
         delete work;
     });
@@ -250,20 +246,20 @@ int32_t TransListener::OnFileReceive(uint64_t totalBytes, uint64_t processedByte
         return ENOMEM;
     }
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(callback_->env, &loop);
     if (loop == nullptr) {
         HILOGE("Failed to get uv event loop");
         return ENOMEM;
     }
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         HILOGE("Failed to create uv_work_t pointer");
         return ENOMEM;
     }
 
-    UvEntry *entry = new (std::nothrow) UvEntry(callback_);
+    UvEntry* entry = new (std::nothrow) UvEntry(callback_);
     if (entry == nullptr) {
         HILOGE("entry ptr is nullptr");
         delete work;
@@ -273,17 +269,17 @@ int32_t TransListener::OnFileReceive(uint64_t totalBytes, uint64_t processedByte
     entry->totalSize = totalBytes;
     work->data = entry;
     int retVal = uv_queue_work(
-        loop, work, [](uv_work_t *work) {}, reinterpret_cast<uv_after_work_cb>(CallbackComplete));
+        loop, work, [](uv_work_t* work) {}, reinterpret_cast<uv_after_work_cb>(CallbackComplete));
     if (retVal != 0) {
         HILOGE("failed to get uv_queue_work");
-        delete (reinterpret_cast<UvEntry *>(work->data));
+        delete (reinterpret_cast<UvEntry*>(work->data));
         delete work;
         return ENOMEM;
     }
     return ERRNO_NOERR;
 }
 
-int32_t TransListener::OnFinished(const std::string &sessionName)
+int32_t TransListener::OnFinished(const std::string& sessionName)
 {
     HILOGI("OnFinished");
     {
@@ -295,7 +291,7 @@ int32_t TransListener::OnFinished(const std::string &sessionName)
     return ERRNO_NOERR;
 }
 
-int32_t TransListener::OnFailed(const std::string &sessionName, int32_t errorCode)
+int32_t TransListener::OnFailed(const std::string& sessionName, int32_t errorCode)
 {
     HILOGI("OnFailed, errorCode is %{public}d", errorCode);
     {

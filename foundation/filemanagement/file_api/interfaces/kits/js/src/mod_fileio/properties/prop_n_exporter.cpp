@@ -58,7 +58,7 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 namespace {
-    static constexpr int MODE_RUO_RWX = 0770;
+static constexpr int MODE_RUO_RWX = 0770;
 }
 
 napi_value PropNExporter::AccessSync(napi_env env, napi_callback_info info)
@@ -134,8 +134,8 @@ napi_value PropNExporter::Access(napi_env env, napi_callback_info info)
 
     const string procedureName = "FileIOAccess";
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbComplete).val_;
     } else {
         int cbInd = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD);
@@ -222,8 +222,8 @@ napi_value PropNExporter::Mkdir(napi_env env, napi_callback_info info)
 
     NVal thisVar(env, funcArg.GetThisVar());
     const string procedureName = "fileioMkdir";
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD);
@@ -352,11 +352,10 @@ napi_value PropNExporter::ReadSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t pos = -1;
-    tie(succ, buf, len, pos, ignore) =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
+    tie(succ, buf, len, pos, ignore) = CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
     if (!succ) {
         return nullptr;
     }
@@ -402,11 +401,9 @@ static NVal ReadCallbackCompleter(napi_env env, UniError err, shared_ptr<AsyncIO
         return { env, err.GetNapiErr(env) };
     }
     NVal obj = NVal::CreateObject(env);
-    obj.AddProp({
-        NVal::DeclareNapiProperty("bytesRead", NVal::CreateInt64(env, arg->lenRead).val_),
+    obj.AddProp({ NVal::DeclareNapiProperty("bytesRead", NVal::CreateInt64(env, arg->lenRead).val_),
         NVal::DeclareNapiProperty("buffer", arg->refReadBuf.Deref(env).val_),
-        NVal::DeclareNapiProperty("offset", NVal::CreateInt64(env, arg->offset).val_)
-    });
+        NVal::DeclareNapiProperty("offset", NVal::CreateInt64(env, arg->offset).val_) });
     return { obj };
 }
 
@@ -419,7 +416,7 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
     }
 
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int fd = -1;
     int64_t pos = -1;
@@ -430,8 +427,7 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    tie(succ, buf, len, pos, offset) =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
+    tie(succ, buf, len, pos, offset) = CommonFunc::GetReadArg(env, funcArg[NARG_POS::SECOND], funcArg[NARG_POS::THIRD]);
     if (!succ) {
         return nullptr;
     }
@@ -447,13 +443,11 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
         return ReadCallbackExecutor(env, actLen, arg, offset);
     };
 
-    auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
-        return ReadCallbackCompleter(env, err, arg);
-    };
+    auto cbCompl = [arg](napi_env env, UniError err) -> NVal { return ReadCallbackCompleter(env, err, arg); };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule("FileIORead", cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH);
@@ -462,7 +456,7 @@ napi_value PropNExporter::Read(napi_env env, napi_callback_info info)
     }
 }
 
-static UniError WriteExec(shared_ptr<AsyncIOWrtieArg> arg, void *buf, size_t len, int fd, int64_t position)
+static UniError WriteExec(shared_ptr<AsyncIOWrtieArg> arg, void* buf, size_t len, int fd, int64_t position)
 {
     if (position >= 0) {
         arg->actLen = pwrite(fd, buf, len, position);
@@ -493,7 +487,7 @@ napi_value PropNExporter::Write(napi_env env, napi_callback_info info)
     }
 
     unique_ptr<char[]> bufGuard = nullptr;
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t position = -1;
     tie(succ, bufGuard, buf, len, position) =
@@ -503,9 +497,8 @@ napi_value PropNExporter::Write(napi_env env, napi_callback_info info)
     }
 
     auto arg = make_shared<AsyncIOWrtieArg>(move(bufGuard));
-    auto cbExec = [arg, buf, len, fd, position](napi_env env) -> UniError {
-        return WriteExec(arg, buf, len, fd, position);
-    };
+    auto cbExec = [arg, buf, len, fd, position](
+                      napi_env env) -> UniError { return WriteExec(arg, buf, len, fd, position); };
 
     auto cbCompl = [arg](napi_env env, UniError err) -> NVal {
         if (err) {
@@ -515,8 +508,8 @@ napi_value PropNExporter::Write(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule("FileIOWrite", cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH);
@@ -565,7 +558,7 @@ napi_value PropNExporter::WriteSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t len = 0;
     int64_t position = -1;
     unique_ptr<char[]> bufGuard = nullptr;

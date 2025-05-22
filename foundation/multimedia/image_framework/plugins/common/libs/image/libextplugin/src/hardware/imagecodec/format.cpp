@@ -30,7 +30,7 @@ Format& Format::operator=(const Format& src)
     return *this;
 }
 
-bool Format::ContainKey(const std::string &key) const
+bool Format::ContainKey(const std::string& key) const
 {
     return (m_items.find(key) != m_items.end());
 }

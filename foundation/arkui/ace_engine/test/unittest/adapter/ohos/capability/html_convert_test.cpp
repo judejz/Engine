@@ -399,16 +399,15 @@ HWTEST_F(HtmlConvertTestNg, HtmlConvert010, TestSize.Level1)
 
 HWTEST_F(HtmlConvertTestNg, HtmlConvert011, TestSize.Level1)
 {
-    const std::string multiHtml =
-        "<html>"
-        "<head>"
-        "</head>"
-        "<body>"
-        "<p style=\"font-size:50px;text-shadow: 0 0 3px red, green 0 0;\">"
-        "<span style=\"font-size:100px\">100fontsize</span>dddd当地经的123456<span "
-        "style=\"font-size:30px\">30fontsize</span>1232132</p>"
-        "</body>"
-        "</html>";
+    const std::string multiHtml = "<html>"
+                                  "<head>"
+                                  "</head>"
+                                  "<body>"
+                                  "<p style=\"font-size:50px;text-shadow: 0 0 3px red, green 0 0;\">"
+                                  "<span style=\"font-size:100px\">100fontsize</span>dddd当地经的123456<span "
+                                  "style=\"font-size:30px\">30fontsize</span>1232132</p>"
+                                  "</body>"
+                                  "</html>";
     HtmlToSpan toSpan;
     auto dstSpan = toSpan.ToSpanString(multiHtml);
     std::list<RefPtr<NG::SpanItem>> spans = dstSpan->GetSpanItems();

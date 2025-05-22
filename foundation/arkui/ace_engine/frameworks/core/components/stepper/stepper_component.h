@@ -330,6 +330,7 @@ public:
     ACE_DEFINE_COMPONENT_EVENT(OnNext, void(int32_t, int32_t));
 
     ACE_DEFINE_COMPONENT_EVENT(OnPrevious, void(int32_t, int32_t));
+
 private:
     std::vector<StepperLabels> stepperLabels_;
     std::vector<TextStyle> labelsTextStyles_;

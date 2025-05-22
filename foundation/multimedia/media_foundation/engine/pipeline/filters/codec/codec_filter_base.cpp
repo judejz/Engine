@@ -24,12 +24,12 @@
 namespace {
 constexpr uint32_t DEFAULT_OUT_BUFFER_POOL_SIZE = 5;
 constexpr int32_t MAX_OUT_DECODED_DATA_SIZE_PER_FRAME = 20 * 1024; // 20kB
-};
+};                                                                 // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-CodecFilterBase::CodecFilterBase(const std::string &name): FilterBase(name) {}
+CodecFilterBase::CodecFilterBase(const std::string& name) : FilterBase(name) {}
 
 CodecFilterBase::~CodecFilterBase()
 {
@@ -50,7 +50,7 @@ ErrorCode CodecFilterBase::Stop()
 {
     MEDIA_LOG_D("CodecFilterBase stop start.");
     // 先改变底层状态 然后停掉上层线程 否则会产生死锁
-    FALSE_RETURN_V_MSG_W(plugin_!= nullptr, ErrorCode::ERROR_NULL_POINTER, "plugin is null");
+    FALSE_RETURN_V_MSG_W(plugin_ != nullptr, ErrorCode::ERROR_NULL_POINTER, "plugin is null");
     FAIL_RETURN_MSG(TranslatePluginStatus(plugin_->Flush()), "Flush plugin fail");
     FAIL_RETURN_MSG(TranslatePluginStatus(plugin_->Stop()), "Stop plugin fail");
     FAIL_RETURN_MSG(codecMode_->Stop(), "Codec mode stop fail");
@@ -81,12 +81,14 @@ ErrorCode CodecFilterBase::UpdateMetaFromPlugin(Plugin::Meta& meta)
         auto ret = TranslatePluginStatus(plugin_->GetParameter(keyPair.first, tmpVal));
         if (ret != ErrorCode::SUCCESS) {
             if (Plugin::HasTagInfo(keyPair.first)) {
-                MEDIA_LOG_I("GetParameter " PUBLIC_LOG_S " from plugin " PUBLIC_LOG_S "failed with code "
-                    PUBLIC_LOG_D32, Plugin::GetTagStrName(keyPair.first), pluginInfo_->name.c_str(), ret);
+                MEDIA_LOG_I("GetParameter " PUBLIC_LOG_S " from plugin " PUBLIC_LOG_S
+                            "failed with code " PUBLIC_LOG_D32,
+                    Plugin::GetTagStrName(keyPair.first), pluginInfo_->name.c_str(), ret);
             } else {
                 MEDIA_LOG_I("Tag " PUBLIC_LOG_D32 " is not is map, may be update it?", keyPair.first);
-                MEDIA_LOG_I("GetParameter " PUBLIC_LOG_D32 " from plugin " PUBLIC_LOG_S " failed with code "
-                    PUBLIC_LOG_D32, keyPair.first, pluginInfo_->name.c_str(), ret);
+                MEDIA_LOG_I("GetParameter " PUBLIC_LOG_D32 " from plugin " PUBLIC_LOG_S
+                            " failed with code " PUBLIC_LOG_D32,
+                    keyPair.first, pluginInfo_->name.c_str(), ret);
             }
             continue;
         }
@@ -117,7 +119,7 @@ ErrorCode CodecFilterBase::SetParameter(int32_t key, const Plugin::Any& value)
     }
     Tag tag = Tag::INVALID;
     FALSE_RETURN_V_MSG_E(TranslateIntoParameter(key, tag), ErrorCode::ERROR_INVALID_PARAMETER_VALUE,
-                         "key " PUBLIC_LOG_D32 " is out of boundary", key);
+        "key " PUBLIC_LOG_D32 " is out of boundary", key);
     RETURN_AGAIN_IF_NULL(plugin_);
     return SetPluginParameterLocked(tag, value);
 }
@@ -129,15 +131,14 @@ ErrorCode CodecFilterBase::GetParameter(int32_t key, Plugin::Any& outVal)
     }
     Tag tag = Tag::INVALID;
     FALSE_RETURN_V_MSG_E(TranslateIntoParameter(key, tag), ErrorCode::ERROR_INVALID_PARAMETER_VALUE,
-                      "key " PUBLIC_LOG_D32 " is out of boundary", key);
+        "key " PUBLIC_LOG_D32 " is out of boundary", key);
     RETURN_AGAIN_IF_NULL(plugin_);
     return TranslatePluginStatus(plugin_->GetParameter(tag, outVal));
 }
 
-void CodecFilterBase::UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta,
-                                   std::shared_ptr<Plugin::Meta>& meta)
-{
-}
+void CodecFilterBase::UpdateParams(
+    const std::shared_ptr<const Plugin::Meta>& upMeta, std::shared_ptr<Plugin::Meta>& meta)
+{}
 
 std::shared_ptr<Allocator> CodecFilterBase::GetAllocator()
 {
@@ -165,7 +166,7 @@ bool CodecFilterBase::CheckRequiredOutCapKeys(const Capability& capability)
     for (auto outCapKey : outCapKeys) {
         if (capability.keys.count(outCapKey) == 0) {
             MEDIA_LOG_W("decoder plugin must specify key " PUBLIC_LOG_S " in out caps",
-                        Plugin::Tag2String(static_cast<Plugin::Tag>(outCapKey)));
+                Plugin::Tag2String(static_cast<Plugin::Tag>(outCapKey)));
             return false;
         }
     }
@@ -178,11 +179,8 @@ std::vector<Capability::Key> CodecFilterBase::GetRequiredOutCapKeys()
     return {};
 }
 
-bool CodecFilterBase::Negotiate(const std::string& inPort,
-                                const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                Plugin::Capability& negotiatedCap,
-                                const Plugin::Meta& upstreamParams,
-                                Plugin::Meta& downstreamParams)
+bool CodecFilterBase::Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+    Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("CodecFilterBase negotiate start");
     FALSE_RETURN_V_MSG_W(state_ == FilterState::PREPARING, false, "filter is not preparing when negotiate");
@@ -192,8 +190,8 @@ bool CodecFilterBase::Negotiate(const std::string& inPort,
     bool atLeastOutCapMatched = false;
     auto candidatePlugins = FindAvailablePlugins(*upstreamCap, pluginType_, preferredCodecMode_);
     for (const auto& candidate : candidatePlugins) {
-        FALSE_LOG_MSG(!candidate.first->outCaps.empty(),
-                      "plugin " PUBLIC_LOG_S " has no out caps", candidate.first->name.c_str());
+        FALSE_LOG_MSG(!candidate.first->outCaps.empty(), "plugin " PUBLIC_LOG_S " has no out caps",
+            candidate.first->name.c_str());
         for (const auto& outCap : candidate.first->outCaps) { // each codec plugin should have at least one out cap
             if (!CheckRequiredOutCapKeys(outCap)) {
                 continue;
@@ -222,10 +220,10 @@ bool CodecFilterBase::Negotiate(const std::string& inPort,
     FALSE_RETURN_V_MSG_E(atLeastOutCapMatched && selectedPluginInfo != nullptr, false,
         "can't find available codec plugin with " PUBLIC_LOG_S, Capability2String(*upstreamCap).c_str());
 
-    auto res = UpdateAndInitPluginByInfo<Plugin::Codec>(plugin_, pluginInfo_, selectedPluginInfo,
-        [this](const std::string& name)-> std::shared_ptr<Plugin::Codec> {
+    auto res = UpdateAndInitPluginByInfo<Plugin::Codec>(
+        plugin_, pluginInfo_, selectedPluginInfo, [this](const std::string& name) -> std::shared_ptr<Plugin::Codec> {
             return Plugin::PluginManager::Instance().CreateCodecPlugin(name, pluginType_);
-    });
+        });
     FALSE_RETURN_V(codecMode_->Init(plugin_, outPorts_), false);
     PROFILE_END("async codec negotiate end");
     MEDIA_LOG_D("codec filter base negotiate end");
@@ -233,14 +231,14 @@ bool CodecFilterBase::Negotiate(const std::string& inPort,
 }
 
 bool CodecFilterBase::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     MEDIA_LOG_I("receive upstream meta " PUBLIC_LOG_S, Meta2String(*upstreamMeta).c_str());
-    FALSE_RETURN_V_MSG_E(plugin_ != nullptr && pluginInfo_ != nullptr, false,
-                         "can't configure codec when no plugin available");
+    FALSE_RETURN_V_MSG_E(
+        plugin_ != nullptr && pluginInfo_ != nullptr, false, "can't configure codec when no plugin available");
     auto thisMeta = std::make_shared<Plugin::Meta>();
     FALSE_RETURN_V_MSG_E(MergeMetaWithCapability(*upstreamMeta, capNegWithDownstream_, *thisMeta), false,
-                         "can't configure codec plugin since meta is not compatible with negotiated caps");
+        "can't configure codec plugin since meta is not compatible with negotiated caps");
     UpdateParams(upstreamMeta, thisMeta);
 
     // When use hdi as codec plugin interfaces, must set width & height into hdi,
@@ -275,11 +273,11 @@ bool CodecFilterBase::Configure(const std::string& inPort, const std::shared_ptr
     auto err = ConfigureToStartPluginLocked(thisMeta);
     if (err != ErrorCode::SUCCESS) {
         MEDIA_LOG_E("CodecFilterBase configure error");
-        OnEvent({name_, EventType::EVENT_ERROR, err});
+        OnEvent({ name_, EventType::EVENT_ERROR, err });
         return false;
     }
     state_ = FilterState::READY;
-    OnEvent({name_, EventType::EVENT_READY});
+    OnEvent({ name_, EventType::EVENT_READY });
     MEDIA_LOG_I("CodecFilterBase send EVENT_READY");
     return true;
 }
@@ -312,7 +310,7 @@ void CodecFilterBase::FlushEnd()
     isFlushing_ = false;
 }
 
-ErrorCode CodecFilterBase::PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset)
+ErrorCode CodecFilterBase::PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset)
 {
     if (state_ != FilterState::READY && state_ != FilterState::PAUSED && state_ != FilterState::RUNNING) {
         MEDIA_LOG_W("pushing data to decoder when state is " PUBLIC_LOG_D32, static_cast<int>(state_.load()));

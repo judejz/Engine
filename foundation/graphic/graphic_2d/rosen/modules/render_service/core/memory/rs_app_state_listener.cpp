@@ -17,13 +17,9 @@
 #include "pipeline/rs_main_thread.h"
 
 namespace OHOS::Rosen {
-RSAppStateListener::RSAppStateListener()
-{
-}
+RSAppStateListener::RSAppStateListener() {}
 
-RSAppStateListener::~RSAppStateListener()
-{
-}
+RSAppStateListener::~RSAppStateListener() {}
 
 void RSAppStateListener::OnTrim(Memory::SystemMemoryLevel level)
 {

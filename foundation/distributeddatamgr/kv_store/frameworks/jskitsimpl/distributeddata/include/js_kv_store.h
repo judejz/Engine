@@ -61,11 +61,12 @@ public:
 
 protected:
     bool IsSchemaStore() const;
+
 private:
     class DataObserver : public DistributedKv::KvStoreObserver, public JSObserver {
     public:
         DataObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback, bool schema)
-            : JSObserver(uvQueue, callback), isSchema_(schema){};
+            : JSObserver(uvQueue, callback), isSchema_(schema) {};
         virtual ~DataObserver() = default;
         void OnChange(const DistributedKv::ChangeNotification& notification) override;
 

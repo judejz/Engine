@@ -393,8 +393,7 @@ void PlatformViewPattern::PlatformViewDispatchTouchEvent(const TouchLocationInfo
 
 void PlatformViewPattern::FireExternalEvent(
     RefPtr<NG::PipelineContext> context, const std::string& componentId, const uint32_t nodeId, const bool isDestroy)
-{
-}
+{}
 
 ExternalEvent PlatformViewPattern::CreateExternalEvent()
 {

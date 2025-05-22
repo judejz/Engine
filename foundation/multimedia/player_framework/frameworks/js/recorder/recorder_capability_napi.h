@@ -25,12 +25,11 @@ namespace OHOS {
 namespace Media {
 class MediaJsAudioRecorderCapsArray : public MediaJsResult {
 public:
-    explicit MediaJsAudioRecorderCapsArray(const std::vector<std::shared_ptr<OHOS::Media::AudioRecorderCaps>> &value)
+    explicit MediaJsAudioRecorderCapsArray(const std::vector<std::shared_ptr<OHOS::Media::AudioRecorderCaps>>& value)
         : value_(value)
-    {
-    }
+    {}
     ~MediaJsAudioRecorderCapsArray() = default;
-    napi_status GetJsResult(napi_env env, napi_value &result) override;
+    napi_status GetJsResult(napi_env env, napi_value& result) override;
 
 private:
     std::vector<std::shared_ptr<OHOS::Media::AudioRecorderCaps>> value_;
@@ -38,12 +37,11 @@ private:
 
 class MediaJsVideoRecorderCapsArray : public MediaJsResult {
 public:
-    explicit MediaJsVideoRecorderCapsArray(const std::vector<std::shared_ptr<OHOS::Media::VideoRecorderCaps>> &value)
+    explicit MediaJsVideoRecorderCapsArray(const std::vector<std::shared_ptr<OHOS::Media::VideoRecorderCaps>>& value)
         : value_(value)
-    {
-    }
+    {}
     ~MediaJsVideoRecorderCapsArray() = default;
-    napi_status GetJsResult(napi_env env, napi_value &result) override;
+    napi_status GetJsResult(napi_env env, napi_value& result) override;
 
 private:
     std::vector<std::shared_ptr<OHOS::Media::VideoRecorderCaps>> value_;
@@ -51,12 +49,9 @@ private:
 
 class MediaJsVideoRecorderProfile : public MediaJsResult {
 public:
-    explicit MediaJsVideoRecorderProfile(std::shared_ptr<OHOS::Media::VideoRecorderProfile> value)
-        : value_(value)
-    {
-    }
+    explicit MediaJsVideoRecorderProfile(std::shared_ptr<OHOS::Media::VideoRecorderProfile> value) : value_(value) {}
     ~MediaJsVideoRecorderProfile() = default;
-    napi_status GetJsResult(napi_env env, napi_value &result) override;
+    napi_status GetJsResult(napi_env env, napi_value& result) override;
 
 private:
     std::shared_ptr<OHOS::Media::VideoRecorderProfile> value_;
@@ -71,7 +66,7 @@ public:
     static napi_value HasVideoRecorderProfile(napi_env env, napi_callback_info info);
 
 private:
-    static bool ExtractAudioRecorderProfile(napi_env env, napi_value profile, AudioRecorderProfile &result);
+    static bool ExtractAudioRecorderProfile(napi_env env, napi_value profile, AudioRecorderProfile& result);
     RecorderCapabilityNapi() = delete;
     ~RecorderCapabilityNapi() = delete;
 };
@@ -80,7 +75,7 @@ struct RecorderCapabilityAsyncContext : public MediaAsyncContext {
     explicit RecorderCapabilityAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~RecorderCapabilityAsyncContext() = default;
 
-    RecorderCapabilityNapi *napi = nullptr;
+    RecorderCapabilityNapi* napi = nullptr;
     Format format;
     int32_t sourceId = 0;
     int32_t qualityLevel = 0;

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include <cstring>
 #include "gtest/gtest.h"
 
@@ -45,7 +44,6 @@ public:
 namespace {
 using namespace std;
 using namespace testing::ext;
-
 
 HWTEST_F(HttpExecTest, SetOption001, TestSize.Level1)
 {

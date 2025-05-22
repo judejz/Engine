@@ -39,7 +39,7 @@ enum class AsyncWorkType : int32_t {
 struct VideoPlayerAsyncContext : public MediaAsyncContext {
     explicit VideoPlayerAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~VideoPlayerAsyncContext() = default;
-    VideoPlayerNapi *jsPlayer = nullptr;
+    VideoPlayerNapi* jsPlayer = nullptr;
     AsyncWorkType asyncWorkType = AsyncWorkType::ASYNC_WORK_INVALID;
     double volume = 1.0f; // default volume level
     int32_t seekPosition = 0;
@@ -54,8 +54,8 @@ public:
     explicit VideoCallbackNapi(napi_env env);
     ~VideoCallbackNapi() override;
 
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
     PlayerStates GetCurrentState() const override;
     int32_t GetVideoWidth() const
     {
@@ -65,8 +65,8 @@ public:
     {
         return height_;
     }
-    void QueueAsyncWork(VideoPlayerAsyncContext *context);
-    void ClearAsyncWork(bool error, const std::string &msg);
+    void QueueAsyncWork(VideoPlayerAsyncContext* context);
+    void ClearAsyncWork(bool error, const std::string& msg);
 
 protected:
     void OnStateChangeCb(PlayerStates state) override;
@@ -74,21 +74,21 @@ protected:
 private:
     void OnStartRenderFrameCb() const;
     void OnPlaybackCompleteCb() const;
-    void OnVideoSizeChangedCb(const Format &infoBody);
+    void OnVideoSizeChangedCb(const Format& infoBody);
     void OnSeekDoneCb(int32_t position);
     void OnSpeedDoneCb(int32_t speedMode);
     void OnVolumeDoneCb();
     void OnBitRateDoneCb(int32_t bitRate);
-    void OnBitRateCollectedCb(const Format &infoBody) const;
+    void OnBitRateCollectedCb(const Format& infoBody) const;
     void DequeueAsyncWork();
-    static void UvWorkCallBack(uv_work_t *work, int status);
-    void OnJsCallBack(VideoPlayerAsyncContext *context) const;
-    void ClearAsyncWorkWithErrorCode(MediaServiceExtErrCode errorCode, bool error, const std::string &msg);
+    static void UvWorkCallBack(uv_work_t* work, int status);
+    void OnJsCallBack(VideoPlayerAsyncContext* context) const;
+    void ClearAsyncWorkWithErrorCode(MediaServiceExtErrCode errorCode, bool error, const std::string& msg);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
     PlayerStates currentState_ = PLAYER_IDLE;
-    std::map<AsyncWorkType, std::queue<VideoPlayerAsyncContext *>> contextMap_;
+    std::map<AsyncWorkType, std::queue<VideoPlayerAsyncContext*>> contextMap_;
     int32_t width_ = 0;
     int32_t height_ = 0;
 };

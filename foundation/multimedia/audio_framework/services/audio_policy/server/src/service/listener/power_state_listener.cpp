@@ -38,8 +38,8 @@ void PowerListerMethods::InitAudioInterruptInfo(AudioInterrupt& audioInterrupt)
     audioInterrupt.pid = getpid();
 }
 
-int32_t PowerStateListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+int32_t PowerStateListenerStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     AUDIO_DEBUG_LOG("code = %{public}d, flag = %{public}d", code, option.GetFlags());
     std::u16string descriptor = PowerStateListenerStub::GetDescriptor();
@@ -62,7 +62,7 @@ int32_t PowerStateListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &da
     return ret;
 }
 
-int32_t PowerStateListenerStub::OnSyncSleepCallbackStub(MessageParcel &data)
+int32_t PowerStateListenerStub::OnSyncSleepCallbackStub(MessageParcel& data)
 {
     bool forceSleep = data.ReadBool();
     OnSyncSleep(forceSleep);
@@ -70,7 +70,7 @@ int32_t PowerStateListenerStub::OnSyncSleepCallbackStub(MessageParcel &data)
     return ERR_OK;
 }
 
-int32_t PowerStateListenerStub::OnSyncWakeupCallbackStub(MessageParcel &data)
+int32_t PowerStateListenerStub::OnSyncWakeupCallbackStub(MessageParcel& data)
 {
     bool forceSleep = data.ReadBool();
     OnSyncWakeup(forceSleep);
@@ -79,7 +79,8 @@ int32_t PowerStateListenerStub::OnSyncWakeupCallbackStub(MessageParcel &data)
 }
 
 PowerStateListener::PowerStateListener(const sptr<AudioPolicyServer> audioPolicyServer)
-    : audioPolicyServer_(audioPolicyServer) {}
+    : audioPolicyServer_(audioPolicyServer)
+{}
 
 void PowerStateListener::OnSyncSleep(bool OnForceSleep)
 {
@@ -114,14 +115,14 @@ void PowerStateListener::ControlAudioFocus(bool applyFocus)
     }
 }
 
-int32_t SyncHibernateListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+int32_t SyncHibernateListenerStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     AUDIO_DEBUG_LOG("code = %{public}d, flag = %{public}d", code, option.GetFlags());
     std::u16string descriptor = SyncHibernateListenerStub::GetDescriptor();
     std::u16string remoteDescriptor = data.ReadInterfaceToken();
     CHECK_AND_RETURN_RET_LOG(descriptor == remoteDescriptor, -1, "Descriptor not match");
- 
+
     int32_t ret = ERR_OK;
     switch (code) {
         case static_cast<int32_t>(PowerMgr::SyncHibernateCallbackInterfaceCode::CMD_ON_SYNC_HIBERNATE):
@@ -134,44 +135,45 @@ int32_t SyncHibernateListenerStub::OnRemoteRequest(uint32_t code, MessageParcel 
             ret = IPCObjectStub::OnRemoteRequest(code, data, reply, option);
             break;
     }
- 
+
     return ret;
 }
- 
+
 int32_t SyncHibernateListenerStub::OnSyncHibernateCallbackStub()
 {
     OnSyncHibernate();
- 
+
     return ERR_OK;
 }
- 
+
 int32_t SyncHibernateListenerStub::OnSyncWakeupCallbackStub()
 {
     OnSyncWakeup();
- 
+
     return ERR_OK;
 }
- 
+
 SyncHibernateListener::SyncHibernateListener(const sptr<AudioPolicyServer> audioPolicyServer)
-    : audioPolicyServer_(audioPolicyServer) {}
- 
+    : audioPolicyServer_(audioPolicyServer)
+{}
+
 void SyncHibernateListener::OnSyncHibernate()
 {
     AUDIO_INFO_LOG("OnSyncHibernate in hibernate");
     ControlAudioFocus(true);
 }
- 
+
 void SyncHibernateListener::OnSyncWakeup()
 {
     AUDIO_INFO_LOG("OnSyncWakeup in hibernate");
     ControlAudioFocus(false);
 }
- 
+
 void SyncHibernateListener::ControlAudioFocus(bool isHibernate)
 {
     AudioInterrupt audioInterrupt;
     PowerListerMethods::InitAudioInterruptInfo(audioInterrupt);
- 
+
     int32_t result = -1;
     if (isHibernate) {
         result = audioPolicyServer_->ActivateAudioInterrupt(audioInterrupt);

@@ -37,7 +37,7 @@ namespace {
 // DFX drawing alpha
 constexpr float DFXFillAlpha = 0.2f;
 constexpr float DFXFontSize = 24.f;
-}
+} // namespace
 
 static const std::map<DirtyRegionType, std::string> DIRTY_REGION_TYPE_MAP {
     { DirtyRegionType::UPDATE_DIRTY_REGION, "UPDATE_DIRTY_REGION" },
@@ -186,8 +186,7 @@ void RSDirtyRectsDfx::DrawCurrentRefreshRate()
     canvas_->AttachBrush(brush);
     auto rotation = displayParams_->GetScreenRotation();
     // fold device with one logic screen
-    if (RSSystemProperties::IsFoldScreenFlag() && FOLD_SCREEN_TYPE[0] != DUAL_DISPLAY
-        && screenId == 0) {
+    if (RSSystemProperties::IsFoldScreenFlag() && FOLD_SCREEN_TYPE[0] != DUAL_DISPLAY && screenId == 0) {
         rotation =
             (rotation == ScreenRotation::ROTATION_270 ? ScreenRotation::ROTATION_0
                                                       : static_cast<ScreenRotation>(static_cast<int>(rotation) + 1));
@@ -282,10 +281,10 @@ void RSDirtyRectsDfx::DrawAndTraceSingleDirtyRegionTypeForDFX(
         }
     }
     RS_TRACE_NAME_FMT("DrawAndTraceSingleDirtyRegionTypeForDFX target surface node %s - id[%" PRIu64 "]"
-        " has dirtytype %s %s", surfaceDrawable.GetName().c_str(), surfaceDrawable.GetId(),
-        matchType->second.c_str(), subInfo.c_str());
+                      " has dirtytype %s %s",
+        surfaceDrawable.GetName().c_str(), surfaceDrawable.GetId(), matchType->second.c_str(), subInfo.c_str());
     ROSEN_LOGD("DrawAndTraceSingleDirtyRegionTypeForDFX target surface node %{public}s, id[%{public}" PRIu64 "]"
-        "has dirtytype %{public}s%{public}s",
+               "has dirtytype %{public}s%{public}s",
         surfaceDrawable.GetName().c_str(), surfaceDrawable.GetId(), matchType->second.c_str(), subInfo.c_str());
 }
 

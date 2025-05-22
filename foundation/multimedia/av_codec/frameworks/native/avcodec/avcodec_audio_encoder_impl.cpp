@@ -21,12 +21,12 @@
 #include "codec_server.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AVCodecAudioEncoderImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AVCodecAudioEncoderImpl" };
 }
 
 namespace OHOS {
 namespace MediaAVCodec {
-std::shared_ptr<AVCodecAudioEncoder> AudioEncoderFactory::CreateByMime(const std::string &mime)
+std::shared_ptr<AVCodecAudioEncoder> AudioEncoderFactory::CreateByMime(const std::string& mime)
 {
     AVCODEC_SYNC_TRACE;
     std::shared_ptr<AVCodecAudioEncoderImpl> impl = std::make_shared<AVCodecAudioEncoderImpl>();
@@ -37,7 +37,7 @@ std::shared_ptr<AVCodecAudioEncoder> AudioEncoderFactory::CreateByMime(const std
     return impl;
 }
 
-std::shared_ptr<AVCodecAudioEncoder> AudioEncoderFactory::CreateByName(const std::string &name)
+std::shared_ptr<AVCodecAudioEncoder> AudioEncoderFactory::CreateByName(const std::string& name)
 {
     AVCODEC_SYNC_TRACE;
     std::shared_ptr<AVCodecAudioEncoderImpl> impl = std::make_shared<AVCodecAudioEncoderImpl>();
@@ -48,7 +48,7 @@ std::shared_ptr<AVCodecAudioEncoder> AudioEncoderFactory::CreateByName(const std
     return impl;
 }
 
-int32_t AVCodecAudioEncoderImpl::Init(AVCodecType type, bool isMimeType, const std::string &name)
+int32_t AVCodecAudioEncoderImpl::Init(AVCodecType type, bool isMimeType, const std::string& name)
 {
     AVCODEC_SYNC_TRACE;
     Format format;
@@ -69,7 +69,7 @@ AVCodecAudioEncoderImpl::~AVCodecAudioEncoderImpl()
     AVCODEC_LOGD("AVCodecAudioEncoderImpl:0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t AVCodecAudioEncoderImpl::Configure(const Format &format)
+int32_t AVCodecAudioEncoderImpl::Configure(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_OPERATION, "service died");
@@ -125,7 +125,7 @@ int32_t AVCodecAudioEncoderImpl::QueueInputBuffer(uint32_t index, AVCodecBufferI
     return codecService_->QueueInputBuffer(index, info, flag);
 }
 
-int32_t AVCodecAudioEncoderImpl::GetOutputFormat(Format &format)
+int32_t AVCodecAudioEncoderImpl::GetOutputFormat(Format& format)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_OPERATION, "service died");
@@ -139,14 +139,14 @@ int32_t AVCodecAudioEncoderImpl::ReleaseOutputBuffer(uint32_t index)
     return codecService_->ReleaseOutputBuffer(index);
 }
 
-int32_t AVCodecAudioEncoderImpl::SetParameter(const Format &format)
+int32_t AVCodecAudioEncoderImpl::SetParameter(const Format& format)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_OPERATION, "service died");
     return codecService_->SetParameter(format);
 }
 
-int32_t AVCodecAudioEncoderImpl::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+int32_t AVCodecAudioEncoderImpl::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     CHECK_AND_RETURN_RET_LOG(codecService_ != nullptr, AVCS_ERR_INVALID_OPERATION, "service died");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AVCS_ERR_INVALID_VAL, "callback is nullptr");

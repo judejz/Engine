@@ -82,9 +82,10 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("alignment", DialogAlignmentUtils::ConvertDialogAlignmentToString(
-                                         propDialogAlignment_.value_or(DialogAlignment::BOTTOM))
-                                         .c_str(), filter);
+        json->PutExtAttr("alignment",
+            DialogAlignmentUtils::ConvertDialogAlignmentToString(propDialogAlignment_.value_or(DialogAlignment::BOTTOM))
+                .c_str(),
+            filter);
 
         auto offsetValue = JsonUtil::Create(true);
         offsetValue->Put("dX", propDialogOffset_.value_or(DimensionOffset()).GetX().Value());
@@ -97,9 +98,11 @@ public:
         json->PutExtAttr("showInSubWindow", propShowInSubWindow_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("isModal", propIsModal_.value_or(false) ? "true" : "false", filter);
         json->PutExtAttr("isScenceBoardDialog", propIsScenceBoardDialog_.value_or(false) ? "true" : "false", filter);
-        json->PutExtAttr("buttonDirection", DialogButtonDirectionUtils::ConvertDialogButtonDirectionToString(
-                                         propDialogButtonDirection_.value_or(DialogButtonDirection::AUTO))
-                                         .c_str(), filter);
+        json->PutExtAttr("buttonDirection",
+            DialogButtonDirectionUtils::ConvertDialogButtonDirectionToString(
+                propDialogButtonDirection_.value_or(DialogButtonDirection::AUTO))
+                .c_str(),
+            filter);
         json->PutExtAttr("width", propWidth_.value_or(CalcDimension(Dimension(-1))).Value(), filter);
         json->PutExtAttr("height", propHeight_.value_or(CalcDimension(Dimension(-1))).Value(), filter);
     }

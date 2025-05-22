@@ -34,98 +34,98 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
-    KvStoreNbDelegate::Option g_option;
-    const int RESULT_SET_COUNT = 9;
-    const int RESULT_SET_INIT_POS = -1;
-    Key g_keyPrefix = {'A', 'B', 'C'};
-    uint8_t g_testDict[RESULT_SET_COUNT] = {'1', '2', '3', '4', '5', '6', '7', '8', '9'};
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
+KvStoreNbDelegate::Option g_option;
+const int RESULT_SET_COUNT = 9;
+const int RESULT_SET_INIT_POS = -1;
+Key g_keyPrefix = { 'A', 'B', 'C' };
+uint8_t g_testDict[RESULT_SET_COUNT] = { '1', '2', '3', '4', '5', '6', '7', '8', '9' };
 
-    // define the g_kvNbDelegateCallback, used to get some information when open a kv store.
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    const int OBSERVER_SLEEP_TIME = 100;
-    const int BATCH_PRESET_SIZE_TEST = 10;
-    const int DIVIDE_BATCH_PRESET_SIZE = 5;
-    const int VALUE_OFFSET = 5;
+// define the g_kvNbDelegateCallback, used to get some information when open a kv store.
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+const int OBSERVER_SLEEP_TIME = 100;
+const int BATCH_PRESET_SIZE_TEST = 10;
+const int DIVIDE_BATCH_PRESET_SIZE = 5;
+const int VALUE_OFFSET = 5;
 
-    const int DEFAULT_KEY_VALUE_SIZE = 10;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+const int DEFAULT_KEY_VALUE_SIZE = 10;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
-    void InitResultSet()
-    {
-        Key testKey;
-        Value testValue;
-        for (int i = 0; i < RESULT_SET_COUNT; i++) {
-            testKey.clear();
-            testValue.clear();
-            // set key
-            testKey = g_keyPrefix;
-            testKey.push_back(g_testDict[i]);
-            // set value
-            testValue.push_back(g_testDict[i]);
-            // insert entry
-            EXPECT_EQ(g_kvNbDelegatePtr->Put(testKey, testValue), OK);
-        }
+void InitResultSet()
+{
+    Key testKey;
+    Value testValue;
+    for (int i = 0; i < RESULT_SET_COUNT; i++) {
+        testKey.clear();
+        testValue.clear();
+        // set key
+        testKey = g_keyPrefix;
+        testKey.push_back(g_testDict[i]);
+        // set value
+        testValue.push_back(g_testDict[i]);
+        // insert entry
+        EXPECT_EQ(g_kvNbDelegatePtr->Put(testKey, testValue), OK);
     }
+}
 
-    void ReadResultSet(KvStoreResultSet *readResultSet)
-    {
-        if (readResultSet == nullptr) {
-            return;
-        }
-        // index from 0 to 8(first to last)
-        for (int i = 0; i < RESULT_SET_COUNT; i++) {
-            Entry entry;
-            std::vector<uint8_t> cursorKey = g_keyPrefix;
-            cursorKey.push_back(g_testDict[i]);
-            std::vector<uint8_t> cursorValue;
-            cursorValue.push_back(g_testDict[i]);
-            EXPECT_TRUE(readResultSet->MoveToNext());
-            EXPECT_EQ(readResultSet->GetEntry(entry), OK);
-            EXPECT_EQ(entry.key, cursorKey);
-            EXPECT_EQ(entry.value, cursorValue);
-            EXPECT_TRUE(!readResultSet->IsBeforeFirst());
-            EXPECT_TRUE(!readResultSet->IsAfterLast());
-        }
-        // change index to 8(last)
-        EXPECT_EQ(readResultSet->GetPosition(), RESULT_SET_COUNT - 1);
-        EXPECT_TRUE(!readResultSet->IsFirst());
-        EXPECT_TRUE(readResultSet->IsLast());
+void ReadResultSet(KvStoreResultSet* readResultSet)
+{
+    if (readResultSet == nullptr) {
+        return;
+    }
+    // index from 0 to 8(first to last)
+    for (int i = 0; i < RESULT_SET_COUNT; i++) {
+        Entry entry;
+        std::vector<uint8_t> cursorKey = g_keyPrefix;
+        cursorKey.push_back(g_testDict[i]);
+        std::vector<uint8_t> cursorValue;
+        cursorValue.push_back(g_testDict[i]);
+        EXPECT_TRUE(readResultSet->MoveToNext());
+        EXPECT_EQ(readResultSet->GetEntry(entry), OK);
+        EXPECT_EQ(entry.key, cursorKey);
+        EXPECT_EQ(entry.value, cursorValue);
         EXPECT_TRUE(!readResultSet->IsBeforeFirst());
         EXPECT_TRUE(!readResultSet->IsAfterLast());
     }
+    // change index to 8(last)
+    EXPECT_EQ(readResultSet->GetPosition(), RESULT_SET_COUNT - 1);
+    EXPECT_TRUE(!readResultSet->IsFirst());
+    EXPECT_TRUE(readResultSet->IsLast());
+    EXPECT_TRUE(!readResultSet->IsBeforeFirst());
+    EXPECT_TRUE(!readResultSet->IsAfterLast());
+}
 
-    void CheckResultSetValue(KvStoreResultSet *readResultSet, DBStatus errCode, int position)
-    {
-        if (readResultSet == nullptr) {
-            return;
-        }
-        Entry entry;
-        EXPECT_EQ(readResultSet->GetPosition(), position);
-        EXPECT_EQ(readResultSet->GetEntry(entry), errCode);
-        if (errCode == OK) {
-            std::vector<uint8_t> cursorKey;
-            std::vector<uint8_t> cursorValue;
-            if (position > RESULT_SET_INIT_POS && position < RESULT_SET_COUNT) {
-                uint8_t keyPostfix = g_testDict[position];
-                // set key
-                cursorKey = g_keyPrefix;
-                cursorKey.push_back(keyPostfix);
-                // set value
-                cursorValue.push_back(keyPostfix);
-            }
-            // check key and value
-            EXPECT_EQ(entry.key, cursorKey);
-            EXPECT_EQ(entry.value, cursorValue);
-        }
+void CheckResultSetValue(KvStoreResultSet* readResultSet, DBStatus errCode, int position)
+{
+    if (readResultSet == nullptr) {
+        return;
     }
+    Entry entry;
+    EXPECT_EQ(readResultSet->GetPosition(), position);
+    EXPECT_EQ(readResultSet->GetEntry(entry), errCode);
+    if (errCode == OK) {
+        std::vector<uint8_t> cursorKey;
+        std::vector<uint8_t> cursorValue;
+        if (position > RESULT_SET_INIT_POS && position < RESULT_SET_COUNT) {
+            uint8_t keyPostfix = g_testDict[position];
+            // set key
+            cursorKey = g_keyPrefix;
+            cursorKey.push_back(keyPostfix);
+            // set value
+            cursorValue.push_back(keyPostfix);
+        }
+        // check key and value
+        EXPECT_EQ(entry.key, cursorKey);
+        EXPECT_EQ(entry.value, cursorValue);
+    }
+}
 
 class DistributedDBInterfacesNBDelegateRdTest : public testing::Test {
 public:
@@ -180,12 +180,12 @@ void DistributedDBInterfacesNBDelegateRdTest::TearDown(void)
 }
 
 /**
-  * @tc.name:
-  * @tc.desc:
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author:
-  */
+ * @tc.name:
+ * @tc.desc:
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author:
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, CombineTest001, TestSize.Level1)
 {
     /**
@@ -200,7 +200,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, CombineTest001, TestSize.Level
     std::string valueStr("acd");
     Value value(valueStr.begin(), valueStr.end());
     Value valueRead;
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register a non-null but unsupported observer for the special key.
@@ -254,12 +254,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, CombineTest001, TestSize.Level
 }
 
 /**
-  * @tc.name: SingleVerGetLocalEntries001
-  * @tc.desc: Test GetEntries interface for the single ver database.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTTA
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SingleVerGetLocalEntries001
+ * @tc.desc: Test GetEntries interface for the single ver database.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTTA
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetLocalEntries001, TestSize.Level1)
 {
     /**
@@ -273,7 +273,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetLocalEntries001, T
     /**
      * @tc.steps:step2. Put one data whose key has prefix 'p' into the local zone.
      */
-    Entry entry1 = {{'p'}, {'q'}};
+    Entry entry1 = { { 'p' }, { 'q' } };
     EXPECT_EQ(g_kvNbDelegatePtr->Put(entry1.key, entry1.value), OK);
 
     /**
@@ -281,13 +281,13 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetLocalEntries001, T
      * @tc.expected: step3. Get results NOT_FOUND.
      */
     std::vector<Entry> entries;
-    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries({'k'}, entries), NOT_FOUND);
+    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries({ 'k' }, entries), NOT_FOUND);
 
     /**
      * @tc.steps:step4. Put two data whose key have prefix 'k' into the local zone.
      */
-    Entry entry2 = {{'k', '1'}, {'d'}};
-    Entry entry3 = {{'k', '2'}, {'d'}};
+    Entry entry2 = { { 'k', '1' }, { 'd' } };
+    Entry entry3 = { { 'k', '2' }, { 'd' } };
     EXPECT_EQ(g_kvNbDelegatePtr->Put(entry2.key, entry2.value), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->Put(entry3.key, entry3.value), OK);
 
@@ -295,14 +295,14 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetLocalEntries001, T
      * @tc.steps:step5. Get batch data whose key has prefix 'k' from the local zone.
      * @tc.expected: step5. Get results OK, and the entries size is 2.
      */
-    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries({'k'}, entries), OK);
+    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries({ 'k' }, entries), OK);
     EXPECT_EQ(entries.size(), 2UL);
 
     /**
      * @tc.steps:step6. Get batch data whose key has empty prefix from the local zone.
      * @tc.expected: step6. Get results OK, and the entries size is 3.
      */
-    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries((Key){}, entries), OK);
+    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries((Key) {}, entries), OK);
     EXPECT_EQ(entries.size(), 3UL);
 
     /**
@@ -314,7 +314,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetLocalEntries001, T
      * @tc.steps:step8. Get batch data whose key has prefix 'k' from the local zone.
      * @tc.expected: step8. Get results OK, and the entries size is 1.
      */
-    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries({'k'}, entries), OK);
+    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries({ 'k' }, entries), OK);
     EXPECT_EQ(entries.size(), 1UL);
 
     EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
@@ -323,12 +323,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetLocalEntries001, T
 }
 
 /**
-  * @tc.name: ResultSetTest001
-  * @tc.desc: Test the NbDelegate for result set function.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: wumin
-  */
+ * @tc.name: ResultSetTest001
+ * @tc.desc: Test the NbDelegate for result set function.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, ResultSetTest001, TestSize.Level1)
 {
     /**
@@ -344,7 +344,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, ResultSetTest001, TestSize.Lev
      * @tc.steps: step2. get entries using result set.
      * @tc.expected: step2. Success.
      */
-    KvStoreResultSet *readResultSet = nullptr;
+    KvStoreResultSet* readResultSet = nullptr;
     Key keyPrefix = { g_keyPrefix };
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(keyPrefix, readResultSet), OK);
     ASSERT_TRUE(readResultSet != nullptr);
@@ -412,12 +412,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, ResultSetTest001, TestSize.Lev
 }
 
 /**
-  * @tc.name: PutBatchVerify001
-  * @tc.desc: This test case use to verify the putBatch interface function
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wumin
-  */
+ * @tc.name: PutBatchVerify001
+ * @tc.desc: This test case use to verify the putBatch interface function
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, PutBatchVerify001, TestSize.Level1)
 {
     /**
@@ -455,12 +455,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, PutBatchVerify001, TestSize.Le
 }
 
 /**
-  * @tc.name: SingleVerPutBatch001
-  * @tc.desc: Check for illegal parameters
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ8
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SingleVerPutBatch001
+ * @tc.desc: Check for illegal parameters
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ8
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch001, TestSize.Level1)
 {
     /**
@@ -474,9 +474,9 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch001, TestSize
     DistributedDBToolsUnitTest::GetRandomKeyValue(illegalKey, DBConstant::MAX_KEY_SIZE + 1); // 1K + 1
     Value illegalValue;
     DistributedDBToolsUnitTest::GetRandomKeyValue(illegalValue, DBConstant::MAX_VALUE_SIZE + 1); // 4M + 1
-    vector<Entry> entrysKeyIllegal = {KV_ENTRY_1, KV_ENTRY_2, {illegalKey, VALUE_3}};
-    vector<Entry> entrysValueIllegal = {KV_ENTRY_1, KV_ENTRY_2, {KEY_3, illegalValue}};
-    vector<Entry> entrysIllegal = {KV_ENTRY_1, KV_ENTRY_2, {illegalKey, illegalValue}};
+    vector<Entry> entrysKeyIllegal = { KV_ENTRY_1, KV_ENTRY_2, { illegalKey, VALUE_3 } };
+    vector<Entry> entrysValueIllegal = { KV_ENTRY_1, KV_ENTRY_2, { KEY_3, illegalValue } };
+    vector<Entry> entrysIllegal = { KV_ENTRY_1, KV_ENTRY_2, { illegalKey, illegalValue } };
 
     g_mgr.GetKvStore("distributed_SingleVerPutBatch_001", g_option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -495,12 +495,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch001, TestSize
 }
 
 /**
-  * @tc.name: SingleVerPutBatch002
-  * @tc.desc: PutBatch normal insert function test.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ8
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SingleVerPutBatch002
+ * @tc.desc: PutBatch normal insert function test.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ8
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch002, TestSize.Level1)
 {
     g_mgr.GetKvStore("distributed_SingleVerPutBatch_002", g_option, g_kvNbDelegateCallback);
@@ -521,10 +521,10 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch002, TestSize
         entry.value.push_back(i);
         entrysMaxNumber.push_back(entry);
     }
-    Key keyTemp = {'1', '1'};
+    Key keyTemp = { '1', '1' };
     Value valueTemp;
-    Entry entryTemp = {keyTemp, VALUE_1};
-    vector<Entry> entrysOneRecord = {entryTemp};
+    Entry entryTemp = { keyTemp, VALUE_1 };
+    vector<Entry> entrysOneRecord = { entryTemp };
     vector<Entry> entrysOverSize = entrysMaxNumber;
     entrysOverSize.push_back(entryTemp);
 
@@ -546,9 +546,9 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch002, TestSize
     EXPECT_EQ(valueTemp, VALUE_1);
     EXPECT_EQ(g_kvNbDelegatePtr->PutBatch(entrysMaxNumber), OK);
     /**
-    * @tc.steps: step4. Use get check the result of Vect3.
-    * @tc.expected: step4. Return OK and get the correct value.
-    */
+     * @tc.steps: step4. Use get check the result of Vect3.
+     * @tc.expected: step4. Return OK and get the correct value.
+     */
     for (size_t i = 0; i < entrysMaxNumber.size(); i++) {
         EXPECT_EQ(g_kvNbDelegatePtr->Get(entrysMaxNumber[i].key, valueTemp), OK);
         EXPECT_EQ(valueTemp, entrysMaxNumber[i].value);
@@ -560,12 +560,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch002, TestSize
 }
 
 /**
-  * @tc.name: SingleVerPutBatch003
-  * @tc.desc: Check interface atomicity
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ8
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SingleVerPutBatch003
+ * @tc.desc: Check interface atomicity
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ8
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch003, TestSize.Level1)
 {
     g_mgr.GetKvStore("distributed_SingleVerPutBatch_003", g_option, g_kvNbDelegateCallback);
@@ -601,7 +601,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch003, TestSize
     g_kvNbDelegatePtr = nullptr;
 }
 
-static void PreparePutBatch004(vector<Entry> &entrys1, vector<Entry> &entrys2, vector<Entry> &entrys3)
+static void PreparePutBatch004(vector<Entry>& entrys1, vector<Entry>& entrys2, vector<Entry>& entrys3)
 {
     g_mgr.GetKvStore("distributed_SingleVerPutBatch_004", g_option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -630,12 +630,12 @@ static void PreparePutBatch004(vector<Entry> &entrys1, vector<Entry> &entrys2, v
 }
 
 /**
-  * @tc.name: SingleVerPutBatch004
-  * @tc.desc: Check interface data insertion and update functions.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ8
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SingleVerPutBatch004
+ * @tc.desc: Check interface data insertion and update functions.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ8
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch004, TestSize.Level1)
 {
     /**
@@ -719,7 +719,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatch004, TestSize
     g_kvNbDelegatePtr = nullptr;
 }
 
-static void CreatEntrys(int recordSize, vector<Key> &keys, vector<Value> &values, vector<Entry> &entries)
+static void CreatEntrys(int recordSize, vector<Key>& keys, vector<Value>& values, vector<Entry>& entries)
 {
     keys.clear();
     values.clear();
@@ -729,7 +729,7 @@ static void CreatEntrys(int recordSize, vector<Key> &keys, vector<Value> &values
         Entry entry;
         Key keyTemp;
         Value valueTemp;
-        for (auto &iter : temp) {
+        for (auto& iter : temp) {
             entry.key.push_back(iter);
             entry.value.push_back(iter);
             keyTemp.push_back(iter);
@@ -742,12 +742,12 @@ static void CreatEntrys(int recordSize, vector<Key> &keys, vector<Value> &values
 }
 
 /**
-  * @tc.name: SingleVerDeleteBatch001
-  * @tc.desc: Check for illegal parameters.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ8
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SingleVerDeleteBatch001
+ * @tc.desc: Check for illegal parameters.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ8
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerDeleteBatch001, TestSize.Level1)
 {
     g_mgr.GetKvStore("distributed_SingleVerDeleteBatch_001", g_option, g_kvNbDelegateCallback);
@@ -845,12 +845,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerDeleteBatch001, TestS
 }
 
 /**
-  * @tc.name: SingleVerDeleteBatch002
-  * @tc.desc: Check normal delete batch ability.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTQ8
-  * @tc.author: sunpeng
-  */
+ * @tc.name: SingleVerDeleteBatch002
+ * @tc.desc: Check normal delete batch ability.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTQ8
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerDeleteBatch002, TestSize.Level1)
 {
     g_mgr.GetKvStore("distributed_SingleVerPutBatch_002", g_option, g_kvNbDelegateCallback);
@@ -915,12 +915,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerDeleteBatch002, TestS
 }
 
 /**
-  * @tc.name: SingleVerPutBatchObserver001
-  * @tc.desc: Test the observer function of PutBatch() interface.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTTA
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPutBatchObserver001
+ * @tc.desc: Test the observer function of PutBatch() interface.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTTA
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver001, TestSize.Level1)
 {
     /**
@@ -931,7 +931,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver001, 
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -982,12 +982,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver001, 
 }
 
 /**
-  * @tc.name: SingleVerPutBatchObserver002
-  * @tc.desc: Test the observer function of PutBatch() for invalid input.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTTA
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPutBatchObserver002
+ * @tc.desc: Test the observer function of PutBatch() for invalid input.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTTA
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver002, TestSize.Level4)
 {
     /**
@@ -998,7 +998,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver002, 
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -1029,8 +1029,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver002, 
 
     vector<Entry> entrysInvalid;
     vector<Key> keysInvalid;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrysInvalid, keysInvalid,
-        DBConstant::MAX_KEY_SIZE + 10);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrysInvalid, keysInvalid, DBConstant::MAX_KEY_SIZE + 10);
     EXPECT_EQ(entrysInvalid.size(), 10UL);
     entrys2[0].key = entrysInvalid[0].key;
 
@@ -1068,12 +1068,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver002, 
 }
 
 /**
-  * @tc.name: SingleVerPutBatchObserver003
-  * @tc.desc: Test the observer function of PutBatch() update function.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTTA
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPutBatchObserver003
+ * @tc.desc: Test the observer function of PutBatch() update function.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTTA
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver003, TestSize.Level1)
 {
     /**
@@ -1084,7 +1084,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver003, 
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -1110,8 +1110,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver003, 
      */
     vector<Entry> entrysUpdate;
     vector<Key> keysUpdate;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrysUpdate, keysUpdate, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 10);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrysUpdate, keysUpdate, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 10);
 
     EXPECT_EQ(entrysUpdate.size(), 10UL);
     EXPECT_EQ(g_kvNbDelegatePtr->PutBatch(entrysUpdate), OK);
@@ -1134,12 +1134,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver003, 
 }
 
 /**
-  * @tc.name: SingleVerPutBatchObserver004
-  * @tc.desc: Test the observer function of PutBatch(), same keys handle.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTTA
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerPutBatchObserver004
+ * @tc.desc: Test the observer function of PutBatch(), same keys handle.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTTA
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver004, TestSize.Level1)
 {
     /**
@@ -1150,7 +1150,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver004, 
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -1167,8 +1167,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver004, 
     DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys1, keys1);
     vector<Entry> entrys2;
     vector<Key> keys2;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys2, keys2, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 10);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrys2, keys2, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 10);
     entrys1.insert(entrys1.end(), entrys2.begin(), entrys2.end());
 
     EXPECT_EQ(entrys1.size(), 20UL);
@@ -1179,12 +1179,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver004, 
 
     vector<Entry> entrys3;
     vector<Key> keys3;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys3, keys3, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 20);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrys3, keys3, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 20);
     vector<Entry> entrys4;
     vector<Key> keys4;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys4, keys4, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 30);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrys4, keys4, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 30);
     entrys3.insert(entrys3.end(), entrys4.begin(), entrys4.end());
     EXPECT_EQ(g_kvNbDelegatePtr->PutBatch(entrys3), OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
@@ -1208,12 +1208,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerPutBatchObserver004, 
 }
 
 /**
-  * @tc.name: SingleVerDeleteBatchObserver001
-  * @tc.desc: Test the observer function of DeleteBatch() interface.
-  * @tc.type: FUNC
-  * @tc.require: AR000DPTTA
-  * @tc.author: wumin
-  */
+ * @tc.name: SingleVerDeleteBatchObserver001
+ * @tc.desc: Test the observer function of DeleteBatch() interface.
+ * @tc.type: FUNC
+ * @tc.require: AR000DPTTA
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerDeleteBatchObserver001, TestSize.Level1)
 {
     /**
@@ -1224,7 +1224,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerDeleteBatchObserver00
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -1268,12 +1268,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerDeleteBatchObserver00
 }
 
 /**
-  * @tc.name: SingleVerGetSecurityOption001
-  * @tc.desc: Test GetSecurityOption interface for the single ver database.
-  * @tc.type: FUNC
-  * @tc.require: AR000EV1G2
-  * @tc.author: liuwenkai
-  */
+ * @tc.name: SingleVerGetSecurityOption001
+ * @tc.desc: Test GetSecurityOption interface for the single ver database.
+ * @tc.type: FUNC
+ * @tc.require: AR000EV1G2
+ * @tc.author: liuwenkai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetSecurityOption001, TestSize.Level1)
 {
     SecurityOption savedOption;
@@ -1293,7 +1293,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetSecurityOption001,
     EXPECT_TRUE(g_kvNbDelegatePtr->GetSecurityOption(savedOption) == OK);
     EXPECT_TRUE(savedOption.securityLabel == 0);
     EXPECT_TRUE(savedOption.securityFlag == 0);
-    KvStoreNbDelegate *kvNbDelegatePtr1 = g_kvNbDelegatePtr;
+    KvStoreNbDelegate* kvNbDelegatePtr1 = g_kvNbDelegatePtr;
 
     /**
      * @tc.steps:step2. Create databases with new securityOption(Check ignore the new option).
@@ -1315,12 +1315,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetSecurityOption001,
 }
 
 /**
-  * @tc.name: SingleVerGetSecurityOption002
-  * @tc.desc: Test GetSecurityOption interface for the single ver database.
-  * @tc.type: FUNC
-  * @tc.require: AR000EV1G2
-  * @tc.author: liuwenkai
-  */
+ * @tc.name: SingleVerGetSecurityOption002
+ * @tc.desc: Test GetSecurityOption interface for the single ver database.
+ * @tc.type: FUNC
+ * @tc.require: AR000EV1G2
+ * @tc.author: liuwenkai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetSecurityOption002, TestSize.Level1)
 {
     SecurityOption savedOption;
@@ -1342,7 +1342,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, SingleVerGetSecurityOption002,
     EXPECT_TRUE(g_kvNbDelegatePtr->GetSecurityOption(savedOption) == OK);
     EXPECT_TRUE(savedOption.securityLabel == S3);
     EXPECT_TRUE(savedOption.securityFlag == 1);
-    KvStoreNbDelegate *kvNbDelegatePtr1 = g_kvNbDelegatePtr;
+    KvStoreNbDelegate* kvNbDelegatePtr1 = g_kvNbDelegatePtr;
 
     /**
      * @tc.steps:step2. Create databases without securityOption.
@@ -1435,13 +1435,13 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, MaxLogSize002, TestSize.Level2
      */
     Key key;
     Value value;
-    DistributedDBToolsUnitTest::GetRandomKeyValue(key, 30); // for 30B random key
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key, 30);     // for 30B random key
     DistributedDBToolsUnitTest::GetRandomKeyValue(value, 1024); // 1M value
     EXPECT_EQ(g_kvNbDelegatePtr->Put(key, value), OK);
     DistributedDBToolsUnitTest::GetRandomKeyValue(key, 40); // for 40B random key
     EXPECT_EQ(g_kvNbDelegatePtr->Put(key, value), OK);
 
-    DistributedDBToolsUnitTest::GetRandomKeyValue(key, 20); // for 20B random key
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key, 20);   // for 20B random key
     DistributedDBToolsUnitTest::GetRandomKeyValue(value, 30); // 30B
     EXPECT_EQ(g_kvNbDelegatePtr->Put(key, value), OK);
 
@@ -1449,8 +1449,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, MaxLogSize002, TestSize.Level2
      * @tc.steps:step3. Get the resultset.
      * @tc.expected: step3. Returns OK.
      */
-    KvStoreResultSet *resultSet = nullptr;
-    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(Key{}, resultSet), OK);
+    KvStoreResultSet* resultSet = nullptr;
+    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(Key {}, resultSet), OK);
     ASSERT_NE(resultSet, nullptr);
     EXPECT_EQ(resultSet->GetCount(), 3); // size of all the entries is 3
     EXPECT_EQ(resultSet->MoveToFirst(), true);
@@ -1493,7 +1493,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, MaxLogCheckPoint001, TestSize.
      */
     Key key;
     Value value;
-    DistributedDBToolsUnitTest::GetRandomKeyValue(key, 30); // for 30B random key(different size)
+    DistributedDBToolsUnitTest::GetRandomKeyValue(key, 30);         // for 30B random key(different size)
     DistributedDBToolsUnitTest::GetRandomKeyValue(value, 1 * 1024); // 1M
     EXPECT_EQ(g_kvNbDelegatePtr->Put(key, value), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->Delete(key), OK);
@@ -1511,12 +1511,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, MaxLogCheckPoint001, TestSize.
 }
 
 /**
-  * @tc.name: OpenStorePathCheckTest001
-  * @tc.desc: Test open store with same label but different path.
-  * @tc.type: FUNC
-  * @tc.require: AR000GK58F
-  * @tc.author: lianhuix
-  */
+ * @tc.name: OpenStorePathCheckTest001
+ * @tc.desc: Test open store with same label but different path.
+ * @tc.type: FUNC
+ * @tc.require: AR000GK58F
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, OpenStorePathCheckTest001, TestSize.Level1)
 {
     std::string dir1 = g_testDir + "/dbDir1";
@@ -1525,21 +1525,21 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, OpenStorePathCheckTest001, Tes
     EXPECT_EQ(OS::MakeDBDirectory(dir2), E_OK);
 
     KvStoreDelegateManager mgr1(APP_ID, USER_ID);
-    mgr1.SetKvStoreConfig({dir1});
+    mgr1.SetKvStoreConfig({ dir1 });
 
-    KvStoreNbDelegate *delegate1 = nullptr;
-    auto callback1 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(delegate1));
+    KvStoreNbDelegate* delegate1 = nullptr;
+    auto callback1 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2,
+        std::ref(g_kvDelegateStatus), std::ref(delegate1));
 
     mgr1.GetKvStore(STORE_ID_1, g_option, callback1);
     EXPECT_EQ(g_kvDelegateStatus, OK);
     ASSERT_NE(delegate1, nullptr);
 
-    KvStoreNbDelegate *delegate2 = nullptr;
-    auto callback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(delegate2));
+    KvStoreNbDelegate* delegate2 = nullptr;
+    auto callback2 = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2,
+        std::ref(g_kvDelegateStatus), std::ref(delegate2));
     KvStoreDelegateManager mgr2(APP_ID, USER_ID);
-    mgr2.SetKvStoreConfig({dir2});
+    mgr2.SetKvStoreConfig({ dir2 });
     mgr2.GetKvStore(STORE_ID_1, g_option, callback2);
     EXPECT_EQ(g_kvDelegateStatus, INVALID_ARGS);
     ASSERT_EQ(delegate2, nullptr);
@@ -1571,34 +1571,29 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, GetKeys001, TestSize.Level1)
      * @tc.steps:step2. Put the all keys into the database.
      * @tc.expected: step2. Returns OK.
      */
-    std::vector<Key> expectKeys = {
-            {'k', '1', '1'},
-            {'k', '2'},
-            {'k', '3'},
-            {'k', '4'}
-    };
-    for (const auto &key : expectKeys) {
+    std::vector<Key> expectKeys = { { 'k', '1', '1' }, { 'k', '2' }, { 'k', '3' }, { 'k', '4' } };
+    for (const auto& key : expectKeys) {
         EXPECT_EQ(g_kvNbDelegatePtr->Put(key, key), OK);
     }
-    EXPECT_EQ(g_kvNbDelegatePtr->Put({'k', '2'}, {'k', '2'}), OK);
-    EXPECT_EQ(g_kvNbDelegatePtr->Delete({'k', '4'}), OK);
+    EXPECT_EQ(g_kvNbDelegatePtr->Put({ 'k', '2' }, { 'k', '2' }), OK);
+    EXPECT_EQ(g_kvNbDelegatePtr->Delete({ 'k', '4' }), OK);
 
     /**
      * @tc.steps:step3. Get the all keys.
      * @tc.expected: step3. Returns OK.
      */
-    Key keyPrefix = {'k', '1'};
+    Key keyPrefix = { 'k', '1' };
     std::vector<Key> actualKeys;
     EXPECT_EQ(g_kvNbDelegatePtr->GetKeys(keyPrefix, actualKeys), NOT_SUPPORT);
     EXPECT_EQ(actualKeys.size(), 0u); // get the k11, but now not support, so it is 0 for now
-    for (const auto &key : actualKeys) {
+    for (const auto& key : actualKeys) {
         EXPECT_EQ(key, expectKeys[0]);
     }
     keyPrefix.clear();
     EXPECT_EQ(g_kvNbDelegatePtr->GetKeys(keyPrefix, actualKeys), NOT_SUPPORT);
     EXPECT_EQ(actualKeys.size(), 0u); // size of all the key is 3, but now not support, so it is 0 for now
 
-    keyPrefix = {'k', '4'};
+    keyPrefix = { 'k', '4' };
     EXPECT_EQ(g_kvNbDelegatePtr->GetKeys(keyPrefix, actualKeys), NOT_SUPPORT);
     EXPECT_EQ(actualKeys.size(), 0u); // not found key and size is 0
 
@@ -1612,12 +1607,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, GetKeys001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: TimeChangeWithCloseStoreTest001
-  * @tc.desc: Test close store with time changed
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuix
-  */
+ * @tc.name: TimeChangeWithCloseStoreTest001
+ * @tc.desc: Test close store with time changed
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest001, TestSize.Level3)
 {
     KvStoreDelegateManager mgr(APP_ID, USER_ID);
@@ -1638,7 +1633,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest00
     std::thread th([&isFinished]() {
         int timeChangedCnt = 0;
         while (!isFinished.load()) {
-            OS::SetOffsetBySecond(100 - timeChangedCnt++ * 2); // 100 2 : fake system time change
+            OS::SetOffsetBySecond(100 - timeChangedCnt++ * 2);           // 100 2 : fake system time change
             std::this_thread::sleep_for(std::chrono::milliseconds(100)); // 100: wait for a while
         }
     });
@@ -1654,19 +1649,19 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest00
     std::this_thread::sleep_for(std::chrono::milliseconds(1000)); // 1000: wait for a while
     isFinished.store(true);
     th.join();
-    for (auto &it : slowThreads) {
+    for (auto& it : slowThreads) {
         it.join();
     }
     EXPECT_EQ(mgr.DeleteKvStore(STORE_ID_1), OK);
 }
 
 /**
-  * @tc.name: TimeChangeWithCloseStoreTest002
-  * @tc.desc: Test close store with time changed
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: TimeChangeWithCloseStoreTest002
+ * @tc.desc: Test close store with time changed
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest002, TestSize.Level3)
 {
     KvStoreDelegateManager mgr(APP_ID, USER_ID);
@@ -1677,11 +1672,11 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest00
     EXPECT_EQ(g_kvDelegateStatus, OK);
     const int threadPoolMax = 10;
     for (int i = 0; i < threadPoolMax; ++i) {
-        (void) RuntimeContext::GetInstance()->ScheduleTask([]() {
+        (void)RuntimeContext::GetInstance()->ScheduleTask([]() {
             std::this_thread::sleep_for(std::chrono::seconds(10)); // sleep 10s for block thread pool
         });
     }
-    OS::SetOffsetBySecond(100); // 100 2 : fake system time change
+    OS::SetOffsetBySecond(100);                           // 100 2 : fake system time change
     std::this_thread::sleep_for(std::chrono::seconds(1)); // sleep 1s for time tick
 
     EXPECT_EQ(mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
@@ -1692,12 +1687,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest00
 }
 
 /**
-  * @tc.name: TimeChangeWithCloseStoreTest003
-  * @tc.desc: Test store close with timechange listener
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: TimeChangeWithCloseStoreTest003
+ * @tc.desc: Test store close with timechange listener
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest003, TestSize.Level3)
 {
     /**
@@ -1709,16 +1704,18 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest00
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     std::shared_ptr<bool> timeChange = std::make_shared<bool>(false);
     int errCode = E_OK;
-    auto *listener = RuntimeContext::GetInstance()->RegisterTimeChangedLister([timeChange](void *) {
-        std::this_thread::sleep_for(std::chrono::seconds(10)); // block close store 10s
-        *timeChange = true;
-    }, nullptr, errCode);
+    auto* listener = RuntimeContext::GetInstance()->RegisterTimeChangedLister(
+        [timeChange](void*) {
+            std::this_thread::sleep_for(std::chrono::seconds(10)); // block close store 10s
+            *timeChange = true;
+        },
+        nullptr, errCode);
     /**
      * @tc.steps:step2. Block time change 10s and trigger time change.
      * @tc.expected: step2. close store cost time > 5s.
      */
     ASSERT_EQ(errCode, E_OK);
-    OS::SetOffsetBySecond(100); // 100 : fake system time change
+    OS::SetOffsetBySecond(100);                           // 100 : fake system time change
     std::this_thread::sleep_for(std::chrono::seconds(1)); // wait 1s for time change
     Timestamp beginTime;
     (void)OS::GetCurrentSysTimeInMicrosecond(beginTime);
@@ -1735,12 +1732,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, TimeChangeWithCloseStoreTest00
 }
 
 /**
-  * @tc.name: ResultSetLimitTest001
-  * @tc.desc: Get result set over limit
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: lianhuix
-  */
+ * @tc.name: ResultSetLimitTest001
+ * @tc.desc: Get result set over limit
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: lianhuix
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, ResultSetLimitTest001, TestSize.Level0)
 {
     /**
@@ -1763,16 +1760,16 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, ResultSetLimitTest001, TestSiz
      * @tc.steps:step3. Get the resultset overlimit.
      * @tc.expected: step3. In limit returns OK, else return OVER_MAX_LIMITS.
      */
-    std::vector<KvStoreResultSet *> dataResultSet;
+    std::vector<KvStoreResultSet*> dataResultSet;
     for (int i = 0; i < 8; i++) { // 8: max result set count
-        KvStoreResultSet *resultSet = nullptr;
-        EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(Key{}, resultSet), OK);
+        KvStoreResultSet* resultSet = nullptr;
+        EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(Key {}, resultSet), OK);
         dataResultSet.push_back(resultSet);
         EXPECT_NE(resultSet, nullptr);
     }
 
-    KvStoreResultSet *resultSet = nullptr;
-    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(Key{}, resultSet), OVER_MAX_LIMITS);
+    KvStoreResultSet* resultSet = nullptr;
+    EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(Key {}, resultSet), OVER_MAX_LIMITS);
     EXPECT_EQ(resultSet, nullptr);
     if (resultSet != nullptr) {
         EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
@@ -1835,12 +1832,12 @@ void FreqGet001()
 }
 
 /**
-  * @tc.name: FreqGet001
-  * @tc.desc: Open and close the kv store concurrently.
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: wanyi
-  */
+ * @tc.name: FreqGet001
+ * @tc.desc: Open and close the kv store concurrently.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: wanyi
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, FreqGet001, TestSize.Level2)
 {
     ASSERT_NO_FATAL_FAILURE(FreqGet001());
@@ -1861,12 +1858,12 @@ void PutRangeDataIntoDB()
 }
 
 /**
-  * @tc.name: RdRangeQuery001
-  * @tc.desc: Test GetEntries and the out of the parameter is entries.
-  * @tc.type: FUNC
-  * @tc.require: AR.SR.IR20230714002092.017.001
-  * @tc.author: mazhao
-  */
+ * @tc.name: RdRangeQuery001
+ * @tc.desc: Test GetEntries and the out of the parameter is entries.
+ * @tc.type: FUNC
+ * @tc.require: AR.SR.IR20230714002092.017.001
+ * @tc.author: mazhao
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery001, TestSize.Level0)
 {
     /**
@@ -1883,7 +1880,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery001, TestSize.Leve
      * @tc.steps: step2. Use range query conditions to obtain the dataset and check the dataset
      * @tc.expected: step2. The expected data are 2, 3, 4.
      */
-    Query query1 = Query::Select().Range({'2'}, {'4'});
+    Query query1 = Query::Select().Range({ '2' }, { '4' });
     std::vector<Entry> entries;
     int ret = g_kvNbDelegatePtr->GetEntries(query1, entries);
     EXPECT_EQ(entries.size(), 3u);
@@ -1898,7 +1895,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery001, TestSize.Leve
      * @tc.steps: step3. Use range query conditions to obtain the dataset and check the dataset
      * @tc.expected: step3. The expected data are 0, 1, 2, 3, 4.
      */
-    Query query2 = Query::Select().Range({}, {'4'});
+    Query query2 = Query::Select().Range({}, { '4' });
     ret = g_kvNbDelegatePtr->GetEntries(query2, entries);
     EXPECT_EQ(entries.size(), 5u);
     targetKey = 0; // 0 is the initial key that is expected to be found
@@ -1912,7 +1909,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery001, TestSize.Leve
      * @tc.steps: step4. Use range query conditions to obtain the dataset and check the dataset
      * @tc.expected: step4. The expected data are 2, 3, 4, 5.
      */
-    Query query3 = Query::Select().Range({'2'}, {});
+    Query query3 = Query::Select().Range({ '2' }, {});
     ret = g_kvNbDelegatePtr->GetEntries(query3, entries);
     EXPECT_EQ(entries.size(), 4u);
     targetKey = 2; // 2 is the initial key that is expected to be found
@@ -1931,7 +1928,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery001, TestSize.Leve
     g_kvNbDelegatePtr = nullptr;
 }
 
-void ChkRangeResultSet(KvStoreResultSet *resultSet, int beginNum, int EndNum)
+void ChkRangeResultSet(KvStoreResultSet* resultSet, int beginNum, int EndNum)
 {
     while (resultSet->MoveToNext()) {
         Entry entryValue;
@@ -1945,12 +1942,12 @@ void ChkRangeResultSet(KvStoreResultSet *resultSet, int beginNum, int EndNum)
 }
 
 /**
-  * @tc.name: RdRangeQuery002
-  * @tc.desc:Test GetEntries and the out of the parameter is resultSet.
-  * @tc.type: FUNC
-  * @tc.require: AR.SR.IR20230714002092.017.001
-  * @tc.author: mazhao
-  */
+ * @tc.name: RdRangeQuery002
+ * @tc.desc:Test GetEntries and the out of the parameter is resultSet.
+ * @tc.type: FUNC
+ * @tc.require: AR.SR.IR20230714002092.017.001
+ * @tc.author: mazhao
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery002, TestSize.Level0)
 {
     /**
@@ -1966,12 +1963,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery002, TestSize.Leve
      * @tc.steps: step2. Use range query conditions to obtain the resultset and check the resultset
      * @tc.expected: step2. The expected data are 2, 3, 4.
      */
-    Query fullQuery = Query::Select().Range({'2'}, {'4'});
-    KvStoreResultSet *resultSet = nullptr;
+    Query fullQuery = Query::Select().Range({ '2' }, { '4' });
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     int beginTargetKey = 2; // 2 is the initial key that is expected to be found
-    int endTargetKey = 4; // 4 is the end key that is expected to be found
+    int endTargetKey = 4;   // 4 is the end key that is expected to be found
     ChkRangeResultSet(resultSet, beginTargetKey, endTargetKey);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
     EXPECT_EQ(resultSet, nullptr);
@@ -1980,11 +1977,11 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery002, TestSize.Leve
      * @tc.steps: step3. Use range query conditions to obtain the resultset and check the resultset
      * @tc.expected: step3. The expected data are 0, 1, 2, 3, 4.
      */
-    Query fullQuery2 = Query::Select().Range({}, {'4'});
+    Query fullQuery2 = Query::Select().Range({}, { '4' });
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery2, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     beginTargetKey = 0; // 0 is the initial key that is expected to be found
-    endTargetKey = 4; // 4 is the end key that is expected to be found
+    endTargetKey = 4;   // 4 is the end key that is expected to be found
     ChkRangeResultSet(resultSet, beginTargetKey, endTargetKey);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
     EXPECT_EQ(resultSet, nullptr);
@@ -1993,11 +1990,11 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery002, TestSize.Leve
      * @tc.steps: step4. Use range query conditions to obtain the resultset and check the resultset
      * @tc.expected: step4. The expected data are 2, 3, 4, 5.
      */
-    Query fullQuery3 = Query::Select().Range({'2'}, {});
+    Query fullQuery3 = Query::Select().Range({ '2' }, {});
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery3, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     beginTargetKey = 2; // 2 is the initial key that is expected to be found
-    endTargetKey = 5; // 5 is the end key that is expected to be found
+    endTargetKey = 5;   // 5 is the end key that is expected to be found
     ChkRangeResultSet(resultSet, beginTargetKey, endTargetKey);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
     EXPECT_EQ(resultSet, nullptr);
@@ -2010,7 +2007,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery002, TestSize.Leve
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery4, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     beginTargetKey = 0; // 0 is the initial key that is expected to be found
-    endTargetKey = 5; // 5 is the end key that is expected to be found
+    endTargetKey = 5;   // 5 is the end key that is expected to be found
     ChkRangeResultSet(resultSet, beginTargetKey, endTargetKey);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
     EXPECT_EQ(resultSet, nullptr);
@@ -2025,12 +2022,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery002, TestSize.Leve
 }
 
 /**
-  * @tc.name: RdRangeQuery003
-  * @tc.desc: Test GetEntries and the in put paramter is invalid.
-  * @tc.type: FUNC
-  * @tc.require: AR.SR.IR20230714002092.017.001
-  * @tc.author: mazhao
-  */
+ * @tc.name: RdRangeQuery003
+ * @tc.desc: Test GetEntries and the in put paramter is invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR.SR.IR20230714002092.017.001
+ * @tc.author: mazhao
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery003, TestSize.Level0)
 {
     /**
@@ -2046,8 +2043,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery003, TestSize.Leve
      * @tc.steps: step2. Use invalid range query conditions to obtain the resultset.
      * @tc.expected: step2. return INVALID_ARGS.
      */
-    KvStoreResultSet *resultSet = nullptr;
-    Query inValidQuery = Query::Select().Range({'2'}, {'4'}).Range({'1'}, {'6'});
+    KvStoreResultSet* resultSet = nullptr;
+    Query inValidQuery = Query::Select().Range({ '2' }, { '4' }).Range({ '1' }, { '6' });
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(inValidQuery, resultSet), INVALID_ARGS);
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(inValidQuery, entries), INVALID_ARGS);
 
@@ -2055,7 +2052,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery003, TestSize.Leve
      * @tc.steps: step3. Use invalid range query conditions to obtain the resultset.
      * @tc.expected: step3. return INVALID_ARGS.
      */
-    Query inValidQuery2 = Query::Select().Range({'2'}, {'4'}).And();
+    Query inValidQuery2 = Query::Select().Range({ '2' }, { '4' }).And();
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(inValidQuery2, resultSet), INVALID_ARGS);
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(inValidQuery2, entries), INVALID_ARGS);
 
@@ -2064,12 +2061,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery003, TestSize.Leve
      * @tc.expected: step4. return INVALID_ARGS.
      */
     Key keyCan(1024, 'a');
-    Query ValidQuery3 = Query::Select().Range(keyCan, {'4'});
+    Query ValidQuery3 = Query::Select().Range(keyCan, { '4' });
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(ValidQuery3, resultSet), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(ValidQuery3, entries), NOT_FOUND);
 
     Key keyInvalid(1025, 'a');
-    Query inValidQuery4 = Query::Select().Range(keyInvalid, {'4'});
+    Query inValidQuery4 = Query::Select().Range(keyInvalid, { '4' });
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(inValidQuery4, resultSet), INVALID_ARGS);
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(inValidQuery4, entries), INVALID_ARGS);
 
@@ -2084,7 +2081,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery003, TestSize.Leve
     g_kvNbDelegatePtr = nullptr;
 }
 
-void ChkRangeResultSetMoveFuc(KvStoreResultSet *resultSet, int beginNum, int endNum)
+void ChkRangeResultSetMoveFuc(KvStoreResultSet* resultSet, int beginNum, int endNum)
 {
     EXPECT_EQ(resultSet->MoveToLast(), true);
     Entry entryValue;
@@ -2104,12 +2101,12 @@ void ChkRangeResultSetMoveFuc(KvStoreResultSet *resultSet, int beginNum, int end
 }
 
 /**
-  * @tc.name: RdRangeQuery004
-  * @tc.desc: Test resultSet fuction.
-  * @tc.type: FUNC
-  * @tc.require: AR.SR.IR20230714002092.017.001
-  * @tc.author: mazhao
-  */
+ * @tc.name: RdRangeQuery004
+ * @tc.desc: Test resultSet fuction.
+ * @tc.type: FUNC
+ * @tc.require: AR.SR.IR20230714002092.017.001
+ * @tc.author: mazhao
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery004, TestSize.Level0)
 {
     /**
@@ -2125,12 +2122,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery004, TestSize.Leve
      * @tc.steps: step2. Use range query conditions to obtain the resultset and check the resultset move fuction.
      * @tc.expected: step2. move founction is OK and the expected data are 2, 3, 4.
      */
-    Query fullQuery = Query::Select().Range({'2'}, {'4'});
-    KvStoreResultSet *resultSet = nullptr;
+    Query fullQuery = Query::Select().Range({ '2' }, { '4' });
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     int beginTargetKey = 2; // 2 is the initial key that is expected to be found
-    int endTargetKey = 4;  // 4 is the end key that is expected to be found
+    int endTargetKey = 4;   // 4 is the end key that is expected to be found
     ChkRangeResultSetMoveFuc(resultSet, beginTargetKey, endTargetKey);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
     EXPECT_EQ(resultSet, nullptr);
@@ -2139,12 +2136,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery004, TestSize.Leve
      * @tc.steps: step3. Use range query conditions to obtain the resultset and check the resultset move fuction.
      * @tc.expected: step3. move founction is OK and the expected data are 0, 1, 2, 3, 4.
      */
-    Query fullQuery2 = Query::Select().Range({}, {'4'});
+    Query fullQuery2 = Query::Select().Range({}, { '4' });
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery2, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
 
     beginTargetKey = 0; // 0 is the initial key that is expected to be found
-    endTargetKey = 4;  // 4 is the end key that is expected to be found
+    endTargetKey = 4;   // 4 is the end key that is expected to be found
     ChkRangeResultSetMoveFuc(resultSet, beginTargetKey, endTargetKey);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
     EXPECT_EQ(resultSet, nullptr);
@@ -2153,11 +2150,11 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery004, TestSize.Leve
      * @tc.steps: step3. Use range query conditions to obtain the resultset and check the resultset move fuction.
      * @tc.expected: step3. move founction is OK and the expected data are 2, 3, 4, 5.
      */
-    Query fullQuery3 = Query::Select().Range({'2'}, {});
+    Query fullQuery3 = Query::Select().Range({ '2' }, {});
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery3, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     beginTargetKey = 2; // 2 is the initial key that is expected to be found
-    endTargetKey = 5;  // 5 is the end key that is expected to be found
+    endTargetKey = 5;   // 5 is the end key that is expected to be found
     ChkRangeResultSetMoveFuc(resultSet, beginTargetKey, endTargetKey);
     EXPECT_EQ(g_kvNbDelegatePtr->CloseResultSet(resultSet), OK);
     EXPECT_EQ(resultSet, nullptr);
@@ -2172,12 +2169,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery004, TestSize.Leve
 }
 
 /**
-  * @tc.name: RdRangeQuery005
-  * @tc.desc:Test resultSet fuction, end key is bigger or equal than the biggest data in DB.
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: mazhao
-  */
+ * @tc.name: RdRangeQuery005
+ * @tc.desc:Test resultSet fuction, end key is bigger or equal than the biggest data in DB.
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: mazhao
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery005, TestSize.Level0)
 {
     /**
@@ -2194,8 +2191,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery005, TestSize.Leve
      * @tc.steps: step2. Use range query conditions that end key equal with data in db, then move to next.
      * @tc.expected: step2. move to next four times successfully.
      */
-    Query fullQuery = Query::Select().Range({'2'}, {'5'});
-    KvStoreResultSet *resultSet = nullptr;
+    Query fullQuery = Query::Select().Range({ '2' }, { '5' });
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     int beginTargetKey = 0; // 0 is the initial key that is expected to be found
@@ -2211,7 +2208,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery005, TestSize.Leve
      * @tc.steps: step2. Use range query conditions that end key equal with data in db, then move to next.
      * @tc.expected: step2. move to next four times successfully.
      */
-    Query fullQuery2 = Query::Select().Range({'2'}, {'8'});
+    Query fullQuery2 = Query::Select().Range({ '2' }, { '8' });
     EXPECT_EQ(g_kvNbDelegatePtr->GetEntries(fullQuery2, resultSet), OK);
     EXPECT_NE(resultSet, nullptr);
     beginTargetKey = 0; // 0 is the initial key that is expected to be found
@@ -2231,5 +2228,5 @@ HWTEST_F(DistributedDBInterfacesNBDelegateRdTest, RdRangeQuery005, TestSize.Leve
     EXPECT_EQ(g_mgr.DeleteKvStore("RdRangeQuery005"), OK);
     g_kvNbDelegatePtr = nullptr;
 }
-}
+} // namespace
 #endif // USE_RD_KERNEL

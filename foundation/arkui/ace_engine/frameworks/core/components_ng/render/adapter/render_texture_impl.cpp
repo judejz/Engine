@@ -35,9 +35,9 @@ void RenderTextureImpl::InitSurface()
     CHECK_NULL_VOID(container);
     auto uiTaskExecutor = SingleTaskExecutor::Make(container->GetTaskExecutor(), TaskExecutor::TaskType::UI);
     auto errorCallback = [weak = WeakClaim(this), uiTaskExecutor](
-        const std::string& errorId, const std::string& param) {
-            uiTaskExecutor.PostTask([weak, errorId, param] {}, "ArkUIInitSurfaceTextureError");
-        };
+                             const std::string& errorId, const std::string& param) {
+        uiTaskExecutor.PostTask([weak, errorId, param] {}, "ArkUIInitSurfaceTextureError");
+    };
     extTexture_ = AceType::MakeRefPtr<ExtTexture>(container->GetPipelineContext(), errorCallback);
 
     extTexture_->Create([weak = WeakClaim(this), errorCallback](int64_t id) mutable {

@@ -29,7 +29,7 @@ public:
     /**
      * Indicates that the default timeout is 5 seconds.
      */
-    static constexpr int64_t MAX_TIME_OUT {5000};
+    static constexpr int64_t MAX_TIME_OUT { 5000 };
 
 public:
     /**
@@ -38,7 +38,7 @@ public:
      * @param abilityName Indicates the specified ability name for monitoring the lifecycle state changes
      * of the ability.
      */
-    explicit IAbilityMonitor(const std::string &abilityName);
+    explicit IAbilityMonitor(const std::string& abilityName);
 
     /**
      * Default deconstructor used to deconstruct.
@@ -53,7 +53,7 @@ public:
      * @param isNotify Indicates whether to notify the matched ability to the object who waited.
      * @return true if match is successful; returns false otherwise.
      */
-    virtual bool Match(const std::shared_ptr<ADelegatorAbilityProperty> &ability, bool isNotify = false);
+    virtual bool Match(const std::shared_ptr<ADelegatorAbilityProperty>& ability, bool isNotify = false);
 
     /**
      * Waits for and returns the started Ability object that matches the conditions specified in this monitor
@@ -81,49 +81,49 @@ public:
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityStart(const std::weak_ptr<NativeReference> &abilityObj);
+    virtual void OnAbilityStart(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when ability is in foreground.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityForeground(const std::weak_ptr<NativeReference> &abilityObj);
+    virtual void OnAbilityForeground(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when ability is in background.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityBackground(const std::weak_ptr<NativeReference> &abilityObj);
+    virtual void OnAbilityBackground(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when ability is stopped.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnAbilityStop(const std::weak_ptr<NativeReference> &abilityObj);
+    virtual void OnAbilityStop(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when window stage is created.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnWindowStageCreate(const std::weak_ptr<NativeReference> &abilityObj);
+    virtual void OnWindowStageCreate(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when window stage is restored.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnWindowStageRestore(const std::weak_ptr<NativeReference> &abilityObj);
+    virtual void OnWindowStageRestore(const std::weak_ptr<NativeReference>& abilityObj);
 
     /**
      * Called when window stage is destroyed.
      *
      * @param abilityObj Indicates the ability object.
      */
-    virtual void OnWindowStageDestroy(const std::weak_ptr<NativeReference> &abilityObj);
+    virtual void OnWindowStageDestroy(const std::weak_ptr<NativeReference>& abilityObj);
 
 private:
     std::string abilityName_;
@@ -132,7 +132,7 @@ private:
     std::condition_variable cvMatch_;
     std::mutex mMatch_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_IABILITY_MONITORE_H
+#endif // OHOS_ABILITY_RUNTIME_IABILITY_MONITORE_H

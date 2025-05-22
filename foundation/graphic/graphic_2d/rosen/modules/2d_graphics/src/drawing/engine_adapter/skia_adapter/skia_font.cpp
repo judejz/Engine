@@ -153,7 +153,7 @@ void SkiaFont::GetWidths(const uint16_t glyphs[], int count, scalar widths[], Re
         LOGE("SkiaFont GetWidths error param");
         return;
     }
-    SkRect *skBounds = new(std::nothrow) SkRect[count];
+    SkRect* skBounds = new (std::nothrow) SkRect[count];
     if (!skBounds) {
         LOGE("SkiaFont GetWidths no memory or count is too big %{public}d", count);
         return;
@@ -233,8 +233,8 @@ uint16_t SkiaFont::UnicharToGlyph(int32_t uni) const
     return skFont_.unicharToGlyph(uni);
 }
 
-int SkiaFont::TextToGlyphs(const void* text, size_t byteLength, TextEncoding encoding,
-    uint16_t glyphs[], int maxGlyphCount) const
+int SkiaFont::TextToGlyphs(
+    const void* text, size_t byteLength, TextEncoding encoding, uint16_t glyphs[], int maxGlyphCount) const
 {
     SkTextEncoding skEncoding = static_cast<SkTextEncoding>(encoding);
     return skFont_.textToGlyphs(text, byteLength, skEncoding, glyphs, maxGlyphCount);

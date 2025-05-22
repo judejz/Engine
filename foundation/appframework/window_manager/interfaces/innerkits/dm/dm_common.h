@@ -25,14 +25,14 @@ namespace Rosen {
 using DisplayId = uint64_t;
 using ScreenId = uint64_t;
 namespace {
-    constexpr DisplayId DISPLAY_ID_INVALID = -1ULL;
-    constexpr ScreenId SCREEN_ID_INVALID = -1ULL;
-    constexpr int DOT_PER_INCH = 160;
-    const static std::string DEFAULT_SCREEN_NAME = "buildIn";
-    constexpr int DOT_PER_INCH_MAXIMUM_VALUE = 640;
-    constexpr int DOT_PER_INCH_MINIMUM_VALUE = 80;
-    constexpr uint32_t BASELINE_DENSITY = 160;
-}
+constexpr DisplayId DISPLAY_ID_INVALID = -1ULL;
+constexpr ScreenId SCREEN_ID_INVALID = -1ULL;
+constexpr int DOT_PER_INCH = 160;
+const static std::string DEFAULT_SCREEN_NAME = "buildIn";
+constexpr int DOT_PER_INCH_MAXIMUM_VALUE = 640;
+constexpr int DOT_PER_INCH_MINIMUM_VALUE = 80;
+constexpr uint32_t BASELINE_DENSITY = 160;
+} // namespace
 
 /**
  * @brief Power state change reason.
@@ -114,22 +114,22 @@ enum class DmErrorCode : int32_t {
  * @brief Constructs the mapping of the DM errors to the DM error codes.
  */
 const std::map<DMError, DmErrorCode> DM_JS_TO_ERROR_CODE_MAP {
-    {DMError::DM_OK,                                    DmErrorCode::DM_OK                          },
-    {DMError::DM_ERROR_INVALID_PERMISSION,              DmErrorCode::DM_ERROR_NO_PERMISSION         },
-    {DMError::DM_ERROR_INIT_DMS_PROXY_LOCKED,           DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_IPC_FAILED,                      DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_REMOTE_CREATE_FAILED,            DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_NULLPTR,                         DmErrorCode::DM_ERROR_INVALID_SCREEN        },
-    {DMError::DM_ERROR_INVALID_PARAM,                   DmErrorCode::DM_ERROR_INVALID_PARAM         },
-    {DMError::DM_ERROR_WRITE_INTERFACE_TOKEN_FAILED,    DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_DEATH_RECIPIENT,                 DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_INVALID_MODE_ID,                 DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_WRITE_DATA_FAILED,               DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_RENDER_SERVICE_FAILED,           DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_UNREGISTER_AGENT_FAILED,         DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
-    {DMError::DM_ERROR_INVALID_CALLING,                 DmErrorCode::DM_ERROR_INVALID_CALLING       },
-    {DMError::DM_ERROR_NOT_SYSTEM_APP,                  DmErrorCode::DM_ERROR_NOT_SYSTEM_APP        },
-    {DMError::DM_ERROR_UNKNOWN,                         DmErrorCode::DM_ERROR_SYSTEM_INNORMAL       },
+    { DMError::DM_OK, DmErrorCode::DM_OK },
+    { DMError::DM_ERROR_INVALID_PERMISSION, DmErrorCode::DM_ERROR_NO_PERMISSION },
+    { DMError::DM_ERROR_INIT_DMS_PROXY_LOCKED, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_IPC_FAILED, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_REMOTE_CREATE_FAILED, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_NULLPTR, DmErrorCode::DM_ERROR_INVALID_SCREEN },
+    { DMError::DM_ERROR_INVALID_PARAM, DmErrorCode::DM_ERROR_INVALID_PARAM },
+    { DMError::DM_ERROR_WRITE_INTERFACE_TOKEN_FAILED, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_DEATH_RECIPIENT, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_INVALID_MODE_ID, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_WRITE_DATA_FAILED, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_RENDER_SERVICE_FAILED, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_UNREGISTER_AGENT_FAILED, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
+    { DMError::DM_ERROR_INVALID_CALLING, DmErrorCode::DM_ERROR_INVALID_CALLING },
+    { DMError::DM_ERROR_NOT_SYSTEM_APP, DmErrorCode::DM_ERROR_NOT_SYSTEM_APP },
+    { DMError::DM_ERROR_UNKNOWN, DmErrorCode::DM_ERROR_SYSTEM_INNORMAL },
 };
 
 using DisplayStateCallback = std::function<void(DisplayState)>;
@@ -219,7 +219,7 @@ enum class DisplayChangeEvent : uint32_t {
 /**
  * @brief Enumerates screen source mode.
  */
-enum class ScreenSourceMode: uint32_t {
+enum class ScreenSourceMode : uint32_t {
     SCREEN_MAIN = 0,
     SCREEN_MIRROR = 1,
     SCREEN_EXTEND = 2,
@@ -229,6 +229,6 @@ enum class ScreenSourceMode: uint32_t {
 enum class DisplayType : uint32_t {
     DEFAULT = 0,
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // OHOS_ROSEN_DM_COMMON_H

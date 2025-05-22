@@ -27,7 +27,7 @@
 #include "buffer/avbuffer_queue_consumer.h"
 #include "common/status.h"
 
-#define TIME_NONE ((int64_t) -1)
+#define TIME_NONE ((int64_t)-1)
 
 namespace OHOS {
 namespace Media {
@@ -36,10 +36,9 @@ class VideoCaptureFilter : public Filter, public std::enable_shared_from_this<Vi
 public:
     explicit VideoCaptureFilter(std::string name, FilterType type);
     ~VideoCaptureFilter() override;
-    Status SetCodecFormat(const std::shared_ptr<Meta> &format);
-    void Init(const std::shared_ptr<EventReceiver> &receiver,
-        const std::shared_ptr<FilterCallback> &callback) override;
-    Status Configure(const std::shared_ptr<Meta> &parameter);
+    Status SetCodecFormat(const std::shared_ptr<Meta>& format);
+    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
+    Status Configure(const std::shared_ptr<Meta>& parameter);
     Status SetInputSurface(sptr<Surface> surface);
     sptr<Surface> GetInputSurface();
     Status DoPrepare() override;
@@ -50,28 +49,28 @@ public:
     Status DoFlush() override;
     Status DoRelease() override;
     Status NotifyEos();
-    void SetParameter(const std::shared_ptr<Meta> &parameter) override;
-    void GetParameter(std::shared_ptr<Meta> &parameter) override;
-    Status LinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UpdateNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
-    Status UnLinkNext(const std::shared_ptr<Filter> &nextFilter, StreamType outType) override;
+    void SetParameter(const std::shared_ptr<Meta>& parameter) override;
+    void GetParameter(std::shared_ptr<Meta>& parameter) override;
+    Status LinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UpdateNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
+    Status UnLinkNext(const std::shared_ptr<Filter>& nextFilter, StreamType outType) override;
     FilterType GetFilterType();
-    void OnLinkedResult(const sptr<AVBufferQueueProducer> &outputBufferQueue, std::shared_ptr<Meta> &meta);
-    void OnUpdatedResult(std::shared_ptr<Meta> &meta);
-    void OnUnlinkedResult(std::shared_ptr<Meta> &meta);
+    void OnLinkedResult(const sptr<AVBufferQueueProducer>& outputBufferQueue, std::shared_ptr<Meta>& meta);
+    void OnUpdatedResult(std::shared_ptr<Meta>& meta);
+    void OnUnlinkedResult(std::shared_ptr<Meta>& meta);
     void OnBufferAvailable();
 
 protected:
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
-        const std::shared_ptr<FilterLinkCallback> &callback) override;
+    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
+    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
+        const std::shared_ptr<FilterLinkCallback>& callback) override;
     Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
 
 private:
     void UpdateBufferConfig(std::shared_ptr<AVBuffer> buffer, int64_t timestamp);
-    static constexpr uint32_t ENCODE_USAGE = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE |
-                                             BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_VIDEO_ENCODER;
+    static constexpr uint32_t ENCODE_USAGE =
+        BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_VIDEO_ENCODER;
     std::string name_;
     FilterType filterType_ = FilterType::VIDEO_CAPTURE;
 
@@ -86,14 +85,14 @@ private:
 
     sptr<Surface> inputSurface_;
 
-    bool isStop_{false};
-    bool refreshTotalPauseTime_{false};
-    int64_t startBufferTime_{TIME_NONE};
-    int64_t latestBufferTime_{TIME_NONE};
-    int64_t latestPausedTime_{TIME_NONE};
-    int64_t totalPausedTime_{0};
+    bool isStop_ { false };
+    bool refreshTotalPauseTime_ { false };
+    int64_t startBufferTime_ { TIME_NONE };
+    int64_t latestBufferTime_ { TIME_NONE };
+    int64_t latestPausedTime_ { TIME_NONE };
+    int64_t totalPausedTime_ { 0 };
 };
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS
 #endif // FILTERS_VIDEO_CAPTURE_FILTER_H

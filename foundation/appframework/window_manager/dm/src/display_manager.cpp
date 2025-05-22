@@ -25,7 +25,7 @@
 
 namespace OHOS::Rosen {
 namespace {
-    const static uint32_t MAX_INTERVAL_US = 5000;
+const static uint32_t MAX_INTERVAL_US = 5000;
 }
 WM_IMPLEMENT_SINGLE_INSTANCE(DisplayManager)
 
@@ -35,6 +35,7 @@ public:
     ~Impl();
     static inline SingletonDelegator<DisplayManager> delegator;
     sptr<Display> GetDefaultDisplaySync();
+
 private:
     bool UpdateDisplayInfoLocked(sptr<DisplayInfo>);
     void Clear();
@@ -44,18 +45,14 @@ private:
     std::recursive_mutex& mutex_;
 };
 
-void DisplayManager::Impl::Clear()
-{
-}
+void DisplayManager::Impl::Clear() {}
 
 DisplayManager::Impl::~Impl()
 {
     Clear();
 }
 
-DisplayManager::DisplayManager() : pImpl_(new Impl(mutex_))
-{
-}
+DisplayManager::DisplayManager() : pImpl_(new Impl(mutex_)) {}
 
 DisplayManager::~DisplayManager()
 {
@@ -79,13 +76,13 @@ sptr<Display> DisplayManager::Impl::GetDefaultDisplaySync()
     }
 
     WLOGI("DisplayManager::Impl::GetDefaultDisplaySync : allocate new display info");
-  
-    DisplayInfo *displayInfo = new DisplayInfo();
+
+    DisplayInfo* displayInfo = new DisplayInfo();
     if (displayInfo == nullptr) {
         WLOGI("DisplayManager::Impl::GetDefaultDisplaySync : allocate new display info failed!");
         return nullptr;
     }
-    
+
     auto displayId = displayInfo->GetDisplayId();
     WLOGI("DisplayManager::Impl::GetDefaultDisplaySync : get displayId = %{public}d", displayId);
     std::lock_guard<std::recursive_mutex> lock(mutex_);

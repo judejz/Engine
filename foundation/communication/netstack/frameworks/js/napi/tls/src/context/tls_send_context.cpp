@@ -27,9 +27,9 @@ namespace NetStack {
 namespace TlsSocket {
 static constexpr std::string_view PARSE_ERROR = "data is not string";
 
-TLSSendContext::TLSSendContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSSendContext::TLSSendContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TLSSendContext::ParseParams(napi_value *params, size_t paramsCount)
+void TLSSendContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -47,7 +47,7 @@ void TLSSendContext::ParseParams(napi_value *params, size_t paramsCount)
 
     if (NapiUtils::ValueIsArrayBuffer(GetEnv(), params[ARG_INDEX_0])) {
         size_t length = 0;
-        void *data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), params[ARG_INDEX_0], &length);
+        void* data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), params[ARG_INDEX_0], &length);
         if (data == nullptr || length == 0) {
             NETSTACK_LOGE("arraybuffer data is empty");
             if (paramsCount == PARAM_OPTIONS_AND_CALLBACK && SetCallback(params[1]) != napi_ok) {
@@ -55,7 +55,7 @@ void TLSSendContext::ParseParams(napi_value *params, size_t paramsCount)
             }
             return;
         }
-        data_.append(reinterpret_cast<char *>(data), length);
+        data_.append(reinterpret_cast<char*>(data), length);
     }
 
     if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
@@ -65,7 +65,7 @@ void TLSSendContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool TLSSendContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TLSSendContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[ARG_INDEX_0]) != napi_string &&

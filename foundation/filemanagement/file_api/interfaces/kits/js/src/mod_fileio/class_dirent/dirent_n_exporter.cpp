@@ -34,7 +34,7 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static DirentEntity *GetDirentEntity(napi_env env, napi_callback_info cbinfo)
+static DirentEntity* GetDirentEntity(napi_env env, napi_callback_info cbinfo)
 {
     NFuncArg funcArg(env, cbinfo);
     if (!funcArg.InitArgs(NARG_CNT::ZERO)) {
@@ -52,7 +52,7 @@ static DirentEntity *GetDirentEntity(napi_env env, napi_callback_info cbinfo)
 
 static napi_value CheckDirentDType(napi_env env, napi_callback_info cbinfo, unsigned char dType)
 {
-    DirentEntity *direntEntity = GetDirentEntity(env, cbinfo);
+    DirentEntity* direntEntity = GetDirentEntity(env, cbinfo);
     if (!direntEntity) {
         return nullptr;
     }
@@ -97,7 +97,7 @@ napi_value DirentNExporter::isSymbolicLink(napi_env env, napi_callback_info cbin
 
 napi_value DirentNExporter::GetName(napi_env env, napi_callback_info cbinfo)
 {
-    DirentEntity *direntEntity = GetDirentEntity(env, cbinfo);
+    DirentEntity* direntEntity = GetDirentEntity(env, cbinfo);
     if (!direntEntity) {
         return nullptr;
     }
@@ -137,10 +137,8 @@ bool DirentNExporter::Export()
     string className = GetClassName();
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_,
-                                                className,
-                                                DirentNExporter::Constructor,
-                                                std::move(props));
+    tie(succ, classValue) =
+        NClass::DefineClass(exports_.env_, className, DirentNExporter::Constructor, std::move(props));
     if (!succ) {
         UniError(EIO).ThrowErr(exports_.env_, "INNER BUG. Failed to define class Dirent");
         return false;

@@ -46,37 +46,37 @@ napi_value LinkNapi::New(napi_env env, napi_callback_info info)
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *link = new (std::nothrow) LinkNapi();
+    auto* link = new (std::nothrow) LinkNapi();
     ASSERT_ERR(ctxt->env, link != nullptr, Status::E_ERROR, "no memory for link!");
     link->value_ = std::make_shared<Link>();
     ASSERT_CALL(env, napi_wrap(env, ctxt->self, link, Destructor, nullptr, nullptr), link);
     return ctxt->self;
 }
 
-void LinkNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void LinkNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "LinkNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *link = new (std::nothrow) LinkNapi();
+    auto* link = new (std::nothrow) LinkNapi();
     ASSERT_ERR_VOID(env, link != nullptr, Status::E_ERROR, "no memory for link!");
     link->value_ = std::static_pointer_cast<Link>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, link, Destructor, nullptr, nullptr), link);
 }
 
-void LinkNapi::Destructor(napi_env env, void *data, void *hint)
+void LinkNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "LinkNapi finalize.");
-    auto *link = static_cast<LinkNapi *>(data);
+    auto* link = static_cast<LinkNapi*>(data);
     ASSERT_VOID(link != nullptr, "finalize null!");
     delete link;
 }
 
-LinkNapi *LinkNapi::GetLink(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
+LinkNapi* LinkNapi::GetLink(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "LinkNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<LinkNapi *>(ctxt->native);
+    return static_cast<LinkNapi*>(ctxt->native);
 }
 
 napi_value LinkNapi::GetUrl(napi_env env, napi_callback_info info)
@@ -84,8 +84,7 @@ napi_value LinkNapi::GetUrl(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "LinkNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto link = GetLink(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, link->value_->GetUrl(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set url failed!");
     return ctxt->output;
@@ -96,18 +95,17 @@ napi_value LinkNapi::SetUrl(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "LinkNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string url;
-    auto input = [env, ctxt, &url](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &url](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], url);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter url type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter url type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto link = static_cast<LinkNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto link = static_cast<LinkNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
     link->value_->SetUrl(url);
     return nullptr;
 }
@@ -117,8 +115,7 @@ napi_value LinkNapi::GetDescription(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "LinkNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto link = GetLink(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, link->value_->GetDescription(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set description failed!");
     return ctxt->output;
@@ -129,18 +126,17 @@ napi_value LinkNapi::SetDescription(napi_env env, napi_callback_info info)
     LOG_DEBUG(UDMF_KITS_NAPI, "LinkNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string description;
-    auto input = [env, ctxt, &description](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &description](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], description);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter description type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter description type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto link = static_cast<LinkNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto link = static_cast<LinkNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (link != nullptr && link->value_ != nullptr), Status::E_ERROR, "invalid object!");
     link->value_->SetDescription(description);
     return nullptr;
 }

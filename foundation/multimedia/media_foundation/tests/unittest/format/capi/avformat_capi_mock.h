@@ -23,32 +23,32 @@ namespace OHOS {
 namespace Media {
 class AVFormatCapiMock : public FormatMock {
 public:
-    explicit AVFormatCapiMock(OH_AVFormat *format) : format_(format) {}
+    explicit AVFormatCapiMock(OH_AVFormat* format) : format_(format) {}
     AVFormatCapiMock();
     ~AVFormatCapiMock();
-    bool PutIntValue(const std::string_view &key, int32_t value) override;
-    bool GetIntValue(const std::string_view &key, int32_t &value) override;
-    bool PutStringValue(const std::string_view &key, const std::string_view &value) override;
-    bool GetStringValue(const std::string_view &key, std::string &value) override;
+    bool PutIntValue(const std::string_view& key, int32_t value) override;
+    bool GetIntValue(const std::string_view& key, int32_t& value) override;
+    bool PutStringValue(const std::string_view& key, const std::string_view& value) override;
+    bool GetStringValue(const std::string_view& key, std::string& value) override;
     void Destroy() override;
-    bool PutLongValue(const std::string_view &key, int64_t value) override;
-    bool GetLongValue(const std::string_view &key, int64_t &value) override;
-    bool PutFloatValue(const std::string_view &key, float value) override;
-    bool GetFloatValue(const std::string_view &key, float &value) override;
-    bool PutDoubleValue(const std::string_view &key, double value) override;
-    bool GetDoubleValue(const std::string_view &key, double &value) override;
-    bool GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size) override;
-    bool PutBuffer(const std::string_view &key, const uint8_t *addr, size_t size) override;
+    bool PutLongValue(const std::string_view& key, int64_t value) override;
+    bool GetLongValue(const std::string_view& key, int64_t& value) override;
+    bool PutFloatValue(const std::string_view& key, float value) override;
+    bool GetFloatValue(const std::string_view& key, float& value) override;
+    bool PutDoubleValue(const std::string_view& key, double value) override;
+    bool GetDoubleValue(const std::string_view& key, double& value) override;
+    bool GetBuffer(const std::string_view& key, uint8_t** addr, size_t& size) override;
+    bool PutBuffer(const std::string_view& key, const uint8_t* addr, size_t size) override;
     void InitTrackFormat() override;
-    void InitAudioTrackFormat(const std::string_view &mimeType, int32_t sampleRate, int32_t channelCount) override;
-    void InitVideoTrackFormat(const std::string_view &mimeType, int32_t width, int32_t height) override;
-    const char *DumpInfo() override;
-    bool AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from);
-    OH_AVFormat *GetFormat();
+    void InitAudioTrackFormat(const std::string_view& mimeType, int32_t sampleRate, int32_t channelCount) override;
+    void InitVideoTrackFormat(const std::string_view& mimeType, int32_t width, int32_t height) override;
+    const char* DumpInfo() override;
+    bool AVFormat_Copy(struct OH_AVFormat* to, struct OH_AVFormat* from);
+    OH_AVFormat* GetFormat();
 
 private:
-    OH_AVFormat *format_;
+    OH_AVFormat* format_;
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // AVFORMAT_CAPI_MOCK_H

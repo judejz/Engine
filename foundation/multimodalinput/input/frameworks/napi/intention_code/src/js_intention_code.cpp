@@ -40,7 +40,7 @@ napi_value JsIntentionCode::EnumClassConstructor(napi_env env, napi_callback_inf
     size_t argc = 0;
     napi_value args[1] = { 0 };
     napi_value ret = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
     return ret;
 }
@@ -67,7 +67,8 @@ napi_value JsIntentionCode::Export(napi_env env, napi_value exports)
 
     napi_value result = nullptr;
     CHKRP(napi_define_class(env, "IntentionCode", NAPI_AUTO_LENGTH, EnumClassConstructor, nullptr,
-        sizeof(desc) / sizeof(*desc), desc, &result), DEFINE_CLASS);
+              sizeof(desc) / sizeof(*desc), desc, &result),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "IntentionCode", result), SET_NAMED_PROPERTY);
     return exports;
 }

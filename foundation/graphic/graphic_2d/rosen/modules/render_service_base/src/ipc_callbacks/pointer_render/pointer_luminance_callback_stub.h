@@ -12,26 +12,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_STUB_H
 #define ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_STUB_H
- 
+
 #include <iremote_stub.h>
 #include "common/rs_macros.h"
 #include "ipc_callbacks/pointer_render/pointer_luminance_change_callback.h"
 #include "ipc_callbacks/pointer_render/pointer_luminance_change_callback_ipc_interface_code_access_verifier.h"
 #include "ipc_security/rs_ipc_interface_code_security_manager.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 class RSB_EXPORT RSPointerLuminanceChangeCallbackStub : public IRemoteStub<RSIPointerLuminanceChangeCallback> {
 public:
     RSPointerLuminanceChangeCallbackStub() = default;
     ~RSPointerLuminanceChangeCallbackStub() = default;
- 
+
     int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 };
 } // namespace Rosen
 } // namespace OHOS
- 
+
 #endif // ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_STUB_H

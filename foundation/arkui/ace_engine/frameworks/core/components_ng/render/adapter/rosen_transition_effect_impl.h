@@ -111,12 +111,12 @@ RosenOpacityTransitionEffect::PropertyTransitionEffectTemplate();
 class RosenPivotTransitionEffect final : public RosenTransitionEffect {
 public:
     RosenPivotTransitionEffect() = default;
-    RosenPivotTransitionEffect(const Dimension& centerX, const Dimension& centerY,
-        const Dimension& centerZ = Dimension(0.0));
+    RosenPivotTransitionEffect(
+        const Dimension& centerX, const Dimension& centerY, const Dimension& centerZ = Dimension(0.0));
     ~RosenPivotTransitionEffect() override = default;
 
-    void SetPivot(const Dimension& centerX, const Dimension& centerY, const Dimension& centerZ = Dimension(0.0,
-        DimensionUnit::VP));
+    void SetPivot(const Dimension& centerX, const Dimension& centerY,
+        const Dimension& centerZ = Dimension(0.0, DimensionUnit::VP));
 
 private:
     void OnUpdateTransitionContext(

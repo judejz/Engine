@@ -27,7 +27,7 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static tuple<bool, int, int, int> GetPosixFallocateArg(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, int, int, int> GetPosixFallocateArg(napi_env env, const NFuncArg& funcArg)
 {
     auto [resGetFirstArg, fd] = NVal(env, funcArg[NARG_POS::FIRST]).ToInt32();
     if (!resGetFirstArg) {

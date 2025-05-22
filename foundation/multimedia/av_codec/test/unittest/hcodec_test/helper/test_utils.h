@@ -36,5 +36,5 @@ private:
     };
     std::map<std::string, Total> records_;
 };
-}
+} // namespace OHOS::MediaAVCodec
 #endif

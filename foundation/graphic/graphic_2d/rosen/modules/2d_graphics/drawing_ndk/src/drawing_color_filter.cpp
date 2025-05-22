@@ -36,19 +36,19 @@ static ColorFilter& CastToColorFilter(OH_Drawing_ColorFilter& cColorFilter)
 
 OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateBlendMode(uint32_t color, OH_Drawing_BlendMode cBlendMode)
 {
-    return (OH_Drawing_ColorFilter*)new ColorFilter(ColorFilter::FilterType::BLEND_MODE, color,
-        static_cast<BlendMode>(cBlendMode));
+    return (OH_Drawing_ColorFilter*)new ColorFilter(
+        ColorFilter::FilterType::BLEND_MODE, color, static_cast<BlendMode>(cBlendMode));
 }
 
-OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateCompose(OH_Drawing_ColorFilter* colorFilter1,
-    OH_Drawing_ColorFilter* colorFilter2)
+OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateCompose(
+    OH_Drawing_ColorFilter* colorFilter1, OH_Drawing_ColorFilter* colorFilter2)
 {
     if (colorFilter1 == nullptr || colorFilter2 == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (OH_Drawing_ColorFilter*)new ColorFilter(ColorFilter::FilterType::COMPOSE, CastToColorFilter(*colorFilter1),
-        CastToColorFilter(*colorFilter2));
+    return (OH_Drawing_ColorFilter*)new ColorFilter(
+        ColorFilter::FilterType::COMPOSE, CastToColorFilter(*colorFilter1), CastToColorFilter(*colorFilter2));
 }
 
 OH_Drawing_ColorFilter* OH_Drawing_ColorFilterCreateMatrix(const float matrix[20])

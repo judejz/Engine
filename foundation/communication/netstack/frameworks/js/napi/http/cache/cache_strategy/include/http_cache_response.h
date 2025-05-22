@@ -30,7 +30,7 @@ public:
 
     ~HttpCacheResponse();
 
-    void ParseCacheResponseHeader(const std::map<std::string, std::string> &cacheResponseHeader);
+    void ParseCacheResponseHeader(const std::map<std::string, std::string>& cacheResponseHeader);
 
     [[nodiscard]] time_t GetDate() const;
 
@@ -72,14 +72,14 @@ public:
 
     void SetRespCode(ResponseCode respCode);
 
-    void SetResponseTime(const std::string &responseTime);
+    void SetResponseTime(const std::string& responseTime);
 
-    void SetRequestTime(const std::string &requestTime);
+    void SetRequestTime(const std::string& requestTime);
 
     [[nodiscard]] time_t GetRequestTime() const;
 
 private:
-    void ParseCacheControl(const std::string &cacheControl);
+    void ParseCacheControl(const std::string& cacheControl);
 
     std::string date_;
     std::string expires_;

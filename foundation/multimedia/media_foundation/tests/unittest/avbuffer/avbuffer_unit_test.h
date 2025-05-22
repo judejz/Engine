@@ -124,7 +124,7 @@ private:
 
 class HardwareHeapFactory {
 public:
-    static HardwareHeapFactory &GetInstance();
+    static HardwareHeapFactory& GetInstance();
     int32_t GetHardwareHeapFd() const;
 
 private:

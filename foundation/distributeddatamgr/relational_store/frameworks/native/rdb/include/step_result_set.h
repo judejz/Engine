@@ -30,14 +30,14 @@ namespace OHOS {
 namespace NativeRdb {
 class StepResultSet : public AbsResultSet {
 public:
-    StepResultSet(std::shared_ptr<ConnectionPool> pool, const std::string &sql,
-        const std::vector<ValueObject> &selectionArgs);
+    StepResultSet(
+        std::shared_ptr<ConnectionPool> pool, const std::string& sql, const std::vector<ValueObject>& selectionArgs);
     ~StepResultSet() override;
-    int GetColumnType(int columnIndex, ColumnType &columnType) override;
+    int GetColumnType(int columnIndex, ColumnType& columnType) override;
     int GoToRow(int position) override;
     int GoToNextRow() override;
-    int GetSize(int columnIndex, size_t &size) override;
-    int Get(int32_t col, ValueObject &value) override;
+    int GetSize(int columnIndex, size_t& size) override;
+    int Get(int32_t col, ValueObject& value) override;
     int Close() override;
 
 protected:
@@ -45,7 +45,7 @@ protected:
 
 private:
     template<typename T>
-    int GetValue(int32_t col, T &value);
+    int GetValue(int32_t col, T& value);
     std::pair<int, ValueObject> GetValueObject(int32_t col, size_t index);
     std::shared_ptr<Statement> GetStatement();
     int Reset();

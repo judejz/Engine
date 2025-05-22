@@ -24,21 +24,21 @@ class FetchRequest final {
 public:
     FetchRequest();
 
-    void SetUrl(const std::string &url);
+    void SetUrl(const std::string& url);
 
-    void SetMethod(const std::string &method);
+    void SetMethod(const std::string& method);
 
-    void SetBody(const void *data, size_t length);
+    void SetBody(const void* data, size_t length);
 
-    void SetHeader(const std::string &key, const std::string &val);
+    void SetHeader(const std::string& key, const std::string& val);
 
-    [[nodiscard]] const std::string &GetUrl() const;
+    [[nodiscard]] const std::string& GetUrl() const;
 
-    [[nodiscard]] const std::string &GetMethod() const;
+    [[nodiscard]] const std::string& GetMethod() const;
 
-    [[nodiscard]] const std::string &GetBody() const;
+    [[nodiscard]] const std::string& GetBody() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeader() const;
 
 private:
     std::string url_;

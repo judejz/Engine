@@ -17,7 +17,7 @@
 #include "platform/common/rs_log.h"
 
 namespace {
-    static constexpr size_t PARCEL_MAX_CAPACITY = 2000 * 1024;
+static constexpr size_t PARCEL_MAX_CAPACITY = 2000 * 1024;
 }
 
 namespace OHOS {
@@ -46,7 +46,7 @@ RSHgmConfigData* RSHgmConfigData::Unmarshalling(Parcel& parcel)
         auto minSpeed = parcel.ReadInt32();
         auto maxSpeed = parcel.ReadInt32();
         auto preferredFps = parcel.ReadInt32();
-        AnimDynamicItem item = {type, name, minSpeed, maxSpeed, preferredFps};
+        AnimDynamicItem item = { type, name, minSpeed, maxSpeed, preferredFps };
         data->AddAnimDynamicItem(item);
     }
     return data;

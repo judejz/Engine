@@ -17,7 +17,7 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServerMemState"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServerMemState" };
 }
 
 namespace OHOS {
@@ -50,12 +50,12 @@ int32_t PlayerServerMem::MemBaseState::MemRecoverToInitialized()
 {
     playerServerMem_.SetPlayerServerConfig();
     auto ret = playerServerMem_.SetSourceInternal();
-    CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION,
-        "curState:%{public}s failed to SetSource url", GetStateName().c_str());
+    CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "curState:%{public}s failed to SetSource url",
+        GetStateName().c_str());
     ret = playerServerMem_.SetConfigInternal();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION,
         "curState:%{public}s failed to SetConfigInternal", GetStateName().c_str());
-    
+
     return MSERR_OK;
 }
 
@@ -63,8 +63,8 @@ int32_t PlayerServerMem::MemBaseState::MemRecoverToPrepared()
 {
     playerServerMem_.SetPlayerServerConfig();
     auto res = playerServerMem_.SetSourceInternal();
-    CHECK_AND_RETURN_RET_LOG(res == MSERR_OK, MSERR_INVALID_OPERATION,
-        "curState:%{public}s failed to SetSource url.", GetStateName().c_str());
+    CHECK_AND_RETURN_RET_LOG(res == MSERR_OK, MSERR_INVALID_OPERATION, "curState:%{public}s failed to SetSource url.",
+        GetStateName().c_str());
     res = playerServerMem_.SetConfigInternal();
     CHECK_AND_RETURN_RET_LOG(res == MSERR_OK, MSERR_INVALID_OPERATION,
         "curState:%{public}s failed to SetConfigInternal.", GetStateName().c_str());
@@ -82,8 +82,8 @@ int32_t PlayerServerMem::MemBaseState::MemRecoverToCompleted()
 {
     playerServerMem_.SetPlayerServerConfig();
     auto ret = playerServerMem_.SetSourceInternal();
-    CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION,
-        "curState:%{public}s failed to SetSource url", GetStateName().c_str());
+    CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "curState:%{public}s failed to SetSource url",
+        GetStateName().c_str());
     ret = playerServerMem_.SetConfigInternal();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION,
         "curState:%{public}s failed to SetConfigInternal", GetStateName().c_str());
@@ -93,7 +93,7 @@ int32_t PlayerServerMem::MemBaseState::MemRecoverToCompleted()
     ret = playerServerMem_.SetPlaybackSpeedInternal();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION,
         "curState:%{public}s failed to SetPlaybackSpeedInternal", GetStateName().c_str());
-    
+
     return MSERR_OK;
 }
 
@@ -177,5 +177,5 @@ int32_t PlayerServerMem::MemPlaybackCompletedState::MemPlayerCbRecover(PlayerOnI
     playerServerMem_.RecoverToCompleted(type, extra);
     return MSERR_OK;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

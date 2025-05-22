@@ -41,7 +41,7 @@ void SideBarContainerPaintMethod::ClipPadding(PaintWrapper* paintWrapper, RSCanv
     auto renderContext = paintWrapper->GetRenderContext();
     if (!renderContext || renderContext->GetClipEdge().value_or(true)) {
         auto clipRect = RSRect(paddingOffset.GetX(), paddingOffset.GetY(), frameSize.Width() + paddingOffset.GetX(),
-                    paddingOffset.GetY() + frameSize.Height());
+            paddingOffset.GetY() + frameSize.Height());
         canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
     }
 }

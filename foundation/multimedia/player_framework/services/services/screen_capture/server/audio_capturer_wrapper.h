@@ -33,7 +33,7 @@ namespace Media {
 using namespace AudioStandard;
 class AudioCapturerCallbackImpl : public AudioCapturerCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
+    void OnInterrupt(const InterruptEvent& interruptEvent) override;
     void OnStateChange(const CapturerState state) override;
 };
 
@@ -47,22 +47,21 @@ enum AudioCapturerWrapperState : int32_t {
 
 class AudioCapturerWrapper {
 public:
-    explicit AudioCapturerWrapper(AudioCaptureInfo &audioInfo,
-        std::shared_ptr<ScreenCaptureCallBack> &screenCaptureCb, std::string &&name,
-        ScreenCaptureContentFilter filter)
-        : screenCaptureCb_(screenCaptureCb), audioInfo_(audioInfo), threadName_(std::move(name)),
-        contentFilter_(filter) {}
+    explicit AudioCapturerWrapper(AudioCaptureInfo& audioInfo, std::shared_ptr<ScreenCaptureCallBack>& screenCaptureCb,
+        std::string&& name, ScreenCaptureContentFilter filter)
+        : screenCaptureCb_(screenCaptureCb), audioInfo_(audioInfo), threadName_(std::move(name)), contentFilter_(filter)
+    {}
     virtual ~AudioCapturerWrapper();
-    int32_t Start(const OHOS::AudioStandard::AppInfo &appInfo);
+    int32_t Start(const OHOS::AudioStandard::AppInfo& appInfo);
     int32_t Pause();
     int32_t Resume();
     int32_t Stop();
     void SetIsMuted(bool isMuted);
     bool GetIsMuted();
-    int32_t UpdateAudioCapturerConfig(ScreenCaptureContentFilter &filter);
+    int32_t UpdateAudioCapturerConfig(ScreenCaptureContentFilter& filter);
     int32_t CaptureAudio();
-    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer);
-    int32_t GetBufferSize(size_t &size);
+    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer);
+    int32_t GetBufferSize(size_t& size);
     int32_t ReleaseAudioBuffer();
     AudioCapturerWrapperState GetAudioCapturerState();
 
@@ -71,8 +70,8 @@ protected:
 
 private:
     std::shared_ptr<OHOS::AudioStandard::AudioCapturer> CreateAudioCapturer(
-        const OHOS::AudioStandard::AppInfo &appInfo);
-    void SetInnerStreamUsage(std::vector<OHOS::AudioStandard::StreamUsage> &usages);
+        const OHOS::AudioStandard::AppInfo& appInfo);
+    void SetInnerStreamUsage(std::vector<OHOS::AudioStandard::StreamUsage>& usages);
 
 protected:
     std::shared_ptr<ScreenCaptureCallBack> screenCaptureCb_;
@@ -93,7 +92,7 @@ private:
     std::condition_variable bufferCond_;
     std::queue<std::shared_ptr<AudioBuffer>> availBuffers_;
     std::string bundleName_;
-    std::atomic<AudioCapturerWrapperState> captureState_ {CAPTURER_UNKNOWN};
+    std::atomic<AudioCapturerWrapperState> captureState_ { CAPTURER_UNKNOWN };
 
     /* used for hilog output */
     int32_t captureAudioLogCount_ = 0;
@@ -101,17 +100,16 @@ private:
     static constexpr uint32_t MAX_THREAD_NAME_LENGTH = 15;
     static constexpr uint32_t MAX_AUDIO_BUFFER_SIZE = 128;
     static constexpr uint32_t SEC_TO_NANOSECOND = 1000000000; // 10^9ns
-    static constexpr uint32_t OPERATION_TIMEOUT_IN_MS = 200; // 200ms
+    static constexpr uint32_t OPERATION_TIMEOUT_IN_MS = 200;  // 200ms
     static constexpr int32_t AC_LOG_SKIP_NUM = 1000;
 };
 
 class MicAudioCapturerWrapper : public AudioCapturerWrapper {
 public:
-    explicit MicAudioCapturerWrapper(AudioCaptureInfo &audioInfo,
-        std::shared_ptr<ScreenCaptureCallBack> &screenCaptureCb, std::string &&name,
-        ScreenCaptureContentFilter filter)
-        : AudioCapturerWrapper(audioInfo, screenCaptureCb, std::move(name),
-        filter) {}
+    explicit MicAudioCapturerWrapper(AudioCaptureInfo& audioInfo,
+        std::shared_ptr<ScreenCaptureCallBack>& screenCaptureCb, std::string&& name, ScreenCaptureContentFilter filter)
+        : AudioCapturerWrapper(audioInfo, screenCaptureCb, std::move(name), filter)
+    {}
     ~MicAudioCapturerWrapper() override {}
 
 protected:

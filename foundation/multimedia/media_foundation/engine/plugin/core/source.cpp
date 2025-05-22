@@ -20,8 +20,7 @@ using namespace OHOS::Media::Plugin;
 
 Source::Source(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<SourcePlugin> plugin)
     : Base(pkgVer, apiVer, plugin), source_(std::move(plugin))
-{
-}
+{}
 
 Status Source::SetSource(std::shared_ptr<MediaSource> source)
 {
@@ -50,7 +49,7 @@ Status Source::SeekToPos(int64_t offset)
 
 Status Source::SeekToTime(int64_t offset)
 {
-	return source_->SeekToTime(offset);
+    return source_->SeekToTime(offset);
 }
 
 Status Source::GetDuration(int64_t& duration)

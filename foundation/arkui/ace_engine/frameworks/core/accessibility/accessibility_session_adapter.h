@@ -34,15 +34,16 @@ public:
     AccessibilitySessionAdapter() = default;
     ~AccessibilitySessionAdapter() override = default;
 
-    virtual void TransferHoverEvent(const PointF& point, SourceType source,
-        AccessibilityHoverEventType eventType, TimeStamp time) { }
+    virtual void TransferHoverEvent(
+        const PointF& point, SourceType source, AccessibilityHoverEventType eventType, TimeStamp time)
+    {}
 
     virtual bool IgnoreHostNode() const;
 
     /*
-    * Get session adapter of node if node type is in ${SESSION_ADAPTER_MAP}
-    * {param} node: not-null
-    */
+     * Get session adapter of node if node type is in ${SESSION_ADAPTER_MAP}
+     * {param} node: not-null
+     */
     static RefPtr<AccessibilitySessionAdapter> GetSessionAdapter(const RefPtr<FrameNode>& node);
 };
 } // namespace NG

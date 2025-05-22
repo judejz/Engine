@@ -55,7 +55,7 @@ static constexpr int E_VALUE_EXCEED_LENGTH_LIMIT_STSTEM_STORAGE = -1017;
 
 static constexpr int E_DEFAULT_EXCEED_LENGTH_LIMIT_STSTEM_STORAGE = -1018;
 
-void ParseString(napi_env env, napi_value object, const char *name, const bool enable, std::string &output)
+void ParseString(napi_env env, napi_value object, const char* name, const bool enable, std::string& output)
 {
     napi_value value = nullptr;
     bool exist = false;
@@ -68,7 +68,7 @@ void ParseString(napi_env env, napi_value object, const char *name, const bool e
     }
 }
 
-void ParseFunction(napi_env env, napi_value object, const char *name, napi_ref &output)
+void ParseFunction(napi_env env, napi_value object, const char* name, napi_ref& output)
 {
     napi_value value = nullptr;
     bool exist = false;
@@ -82,7 +82,7 @@ void ParseFunction(napi_env env, napi_value object, const char *name, napi_ref &
     }
 }
 
-const std::string GetMessageInfo(const int &errCode)
+const std::string GetMessageInfo(const int& errCode)
 {
     switch (errCode) {
         case E_KEY_EMPTY:
@@ -98,7 +98,7 @@ const std::string GetMessageInfo(const int &errCode)
     }
 }
 
-int32_t ConversionToSysStorageErrorCode(const int &errCode)
+int32_t ConversionToSysStorageErrorCode(const int& errCode)
 {
     switch (errCode) {
         case E_KEY_EMPTY:
@@ -114,9 +114,9 @@ int32_t ConversionToSysStorageErrorCode(const int &errCode)
     }
 }
 
-void Complete(napi_env env, napi_status status, void *data)
+void Complete(napi_env env, napi_status status, void* data)
 {
-    AsyncContext *ctx = static_cast<AsyncContext *>(data);
+    AsyncContext* ctx = static_cast<AsyncContext*>(data);
     if (status != napi_ok) {
         napi_throw_type_error(env, nullptr, "Execute callback failed.");
         return;
@@ -170,8 +170,8 @@ std::string GetPrefName(napi_env env)
     return contextInfo.preferencesDir + "/default.xml";
 }
 
-napi_value Operate(napi_env env, napi_callback_info info, const char *resource, bool parseStrFlag,
-    napi_async_execute_callback execute)
+napi_value Operate(
+    napi_env env, napi_callback_info info, const char* resource, bool parseStrFlag, napi_async_execute_callback execute)
 {
     size_t argc = 1;
     napi_value argv[1] = { 0 };
@@ -181,7 +181,7 @@ napi_value Operate(napi_env env, napi_callback_info info, const char *resource, 
     NAPI_CALL(env, napi_typeof(env, argv[0], &valueType));
     NAPI_ASSERT(env, valueType == napi_object, "Wrong argument type, object expected.");
 
-    AsyncContext *context = new (std::nothrow) AsyncContext();
+    AsyncContext* context = new (std::nothrow) AsyncContext();
     if (context == nullptr) {
         LOG_ERROR("Operate new failed, context is nullptr");
         return nullptr;
@@ -226,8 +226,8 @@ napi_value Operate(napi_env env, napi_callback_info info, const char *resource, 
 
 napi_value NapiGet(napi_env env, napi_callback_info info)
 {
-    return Operate(env, info, "get", true, [](napi_env env, void *data) {
-        AsyncContext *context = static_cast<AsyncContext *>(data);
+    return Operate(env, info, "get", true, [](napi_env env, void* data) {
+        AsyncContext* context = static_cast<AsyncContext*>(data);
         if (context->key.size() > MAX_KEY_LENGTH) {
             context->output = E_KEY_EXCEED_LENGTH_LIMIT;
             return;
@@ -245,8 +245,8 @@ napi_value NapiGet(napi_env env, napi_callback_info info)
 
 napi_value NapiSet(napi_env env, napi_callback_info info)
 {
-    return Operate(env, info, "set", true, [](napi_env env, void *data) {
-        AsyncContext *context = static_cast<AsyncContext *>(data);
+    return Operate(env, info, "set", true, [](napi_env env, void* data) {
+        AsyncContext* context = static_cast<AsyncContext*>(data);
         if (context->key.size() > MAX_KEY_LENGTH) {
             context->output = E_KEY_EXCEED_LENGTH_LIMIT;
             return;
@@ -267,8 +267,8 @@ napi_value NapiSet(napi_env env, napi_callback_info info)
 
 napi_value NapiDelete(napi_env env, napi_callback_info info)
 {
-    return Operate(env, info, "delete", true, [](napi_env env, void *data) {
-        AsyncContext *context = static_cast<AsyncContext *>(data);
+    return Operate(env, info, "delete", true, [](napi_env env, void* data) {
+        AsyncContext* context = static_cast<AsyncContext*>(data);
         if (context->key.size() > MAX_KEY_LENGTH) {
             context->output = E_KEY_EXCEED_LENGTH_LIMIT;
             return;
@@ -285,8 +285,8 @@ napi_value NapiDelete(napi_env env, napi_callback_info info)
 
 napi_value NapiClear(napi_env env, napi_callback_info info)
 {
-    return Operate(env, info, "clear", false, [](napi_env env, void *data) {
-        AsyncContext *context = static_cast<AsyncContext *>(data);
+    return Operate(env, info, "clear", false, [](napi_env env, void* data) {
+        AsyncContext* context = static_cast<AsyncContext*>(data);
         auto pref = PreferencesHelper::GetPreferences(context->prefName, context->output);
         if (context->output != E_OK) {
             return;

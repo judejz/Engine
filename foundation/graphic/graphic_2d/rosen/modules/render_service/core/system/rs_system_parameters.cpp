@@ -24,7 +24,7 @@
 namespace OHOS {
 namespace Rosen {
 constexpr int DEFAULT_QUICK_SKIP_PREPARE_TYPE_VALUE = 3;
-int ConvertToInt(const char *originValue, int defaultValue)
+int ConvertToInt(const char* originValue, int defaultValue)
 {
     return originValue == nullptr ? defaultValue : std::atoi(originValue);
 }
@@ -33,7 +33,7 @@ bool RSSystemParameters::GetCalcCostEnabled()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.calcCost.enabled", "0");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enable, 0) != 0;
 }
 
@@ -41,7 +41,7 @@ int RSSystemParameters::GetDumpRSTreeCount()
 {
     static CachedHandle g_Handle = CachedParameterCreate("debug.graphic.dumpRSTreeCount", "0");
     int changed = 0;
-    const char *num = CachedParameterGetChanged(g_Handle, &changed);
+    const char* num = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(num, 0);
 }
 
@@ -56,7 +56,7 @@ bool RSSystemParameters::GetDrawingCacheEnabled()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.drawingCache.enabled", "1");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enable, 1) != 0;
 }
 
@@ -64,7 +64,7 @@ bool RSSystemParameters::GetDrawingCacheEnabledDfx()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.drawingCache.enabledDfx", "0");
     int changed = 0;
-    const char *enabledDfx = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enabledDfx = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enabledDfx, 0) != 0;
 }
 
@@ -72,7 +72,7 @@ bool RSSystemParameters::GetShowRefreshRateEnabled()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.showRefreshRate.enabled", "0");
     int changed = 0;
-    const char *enabled = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enabled = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enabled, 0) != 0;
 }
 
@@ -80,7 +80,7 @@ QuickSkipPrepareType RSSystemParameters::GetQuickSkipPrepareType()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.quickskipprepare.enabled", "2");
     int changed = 0;
-    const char *type = CachedParameterGetChanged(g_Handle, &changed);
+    const char* type = CachedParameterGetChanged(g_Handle, &changed);
     return static_cast<QuickSkipPrepareType>(ConvertToInt(type, DEFAULT_QUICK_SKIP_PREPARE_TYPE_VALUE));
 }
 
@@ -88,7 +88,7 @@ RsParallelType RSSystemParameters::GetRsParallelType()
 {
     static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.parallel.type", "0");
     int changed = 0;
-    const char *type = CachedParameterGetChanged(g_Handle, &changed);
+    const char* type = CachedParameterGetChanged(g_Handle, &changed);
     return static_cast<RsParallelType>(ConvertToInt(type, 0));
 }
 
@@ -97,10 +97,9 @@ RsSurfaceCaptureType RSSystemParameters::GetRsSurfaceCaptureType()
     if (GetRsParallelType() == RsParallelType::RS_PARALLEL_TYPE_SINGLE_THREAD) {
         return RsSurfaceCaptureType::RS_SURFACE_CAPTURE_TYPE_MAIN_THREAD;
     }
-    static CachedHandle g_Handle =
-        CachedParameterCreate("persist.sys.graphic.surface_capture.type", "0");
+    static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.surface_capture.type", "0");
     int changed = 0;
-    const char *type = CachedParameterGetChanged(g_Handle, &changed);
+    const char* type = CachedParameterGetChanged(g_Handle, &changed);
     return static_cast<RsSurfaceCaptureType>(ConvertToInt(type, 0));
 }
 
@@ -129,7 +128,7 @@ bool RSSystemParameters::GetSkipCanvasNodeOutofScreenEnabled()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.skipCanvasNodeOutofScreen.enabled", "0");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enable, 1) != 0;
 }
 
@@ -137,7 +136,7 @@ bool RSSystemParameters::GetDrawingEffectRegionEnabledDfx()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.graphic.drawingEffectRegionEnabledDfx", "0");
     int changed = 0;
-    const char *enableDfx = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enableDfx = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enableDfx, 0) != 0;
 }
 
@@ -145,7 +144,7 @@ bool RSSystemParameters::GetRenderStop()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.render.stop", "0");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enable, 0) != 0;
 }
 
@@ -153,7 +152,7 @@ bool RSSystemParameters::GetOcclusionCallBackToWMSDebugType()
 {
     static CachedHandle g_Handle = CachedParameterCreate("rosen.occlusion.callbacktowms.debug.enabled", "0");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     return ConvertToInt(enable, 0) != 0;
 }
 
@@ -175,7 +174,7 @@ bool RSSystemParameters::GetHideNotchStatus()
 {
     static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.hideNotch.status", "0");
     int changed = 0;
-    const char *enable = CachedParameterGetChanged(g_Handle, &changed);
+    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
     if (!enable) {
         return false;
     }

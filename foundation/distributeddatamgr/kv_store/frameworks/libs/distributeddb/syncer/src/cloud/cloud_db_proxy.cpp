@@ -19,12 +19,9 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-CloudDBProxy::CloudDBProxy()
-    : timeout_(0)
-{
-}
+CloudDBProxy::CloudDBProxy() : timeout_(0) {}
 
-void CloudDBProxy::SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDB)
+void CloudDBProxy::SetCloudDB(const std::shared_ptr<ICloudDb>& cloudDB)
 {
     std::unique_lock<std::shared_mutex> writeLock(cloudMutex_);
     if (!iCloudDb_) {
@@ -32,7 +29,7 @@ void CloudDBProxy::SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDB)
     }
 }
 
-int CloudDBProxy::SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs)
+int CloudDBProxy::SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>>& cloudDBs)
 {
     std::unique_lock<std::shared_mutex> writeLock(cloudMutex_);
     cloudDbs_ = cloudDBs;
@@ -45,7 +42,7 @@ const std::map<std::string, std::shared_ptr<ICloudDb>> CloudDBProxy::GetCloudDB(
     return cloudDbs_;
 }
 
-void CloudDBProxy::SwitchCloudDB(const std::string &user)
+void CloudDBProxy::SwitchCloudDB(const std::string& user)
 {
     std::unique_lock<std::shared_mutex> writeLock(cloudMutex_);
     if (cloudDbs_.find(user) == cloudDbs_.end()) {
@@ -54,14 +51,14 @@ void CloudDBProxy::SwitchCloudDB(const std::string &user)
     iCloudDb_ = cloudDbs_[user];
 }
 
-void CloudDBProxy::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
+void CloudDBProxy::SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader)
 {
     std::unique_lock<std::shared_mutex> writeLock(assetLoaderMutex_);
     iAssetLoader_ = loader;
 }
 
-int CloudDBProxy::BatchInsert(const std::string &tableName, std::vector<VBucket> &record,
-    std::vector<VBucket> &extend, Info &uploadInfo)
+int CloudDBProxy::BatchInsert(
+    const std::string& tableName, std::vector<VBucket>& record, std::vector<VBucket>& extend, Info& uploadInfo)
 {
     std::shared_lock<std::shared_mutex> readLock(cloudMutex_);
     if (iCloudDb_ == nullptr) {
@@ -77,8 +74,8 @@ int CloudDBProxy::BatchInsert(const std::string &tableName, std::vector<VBucket>
     return errCode;
 }
 
-int CloudDBProxy::BatchUpdate(const std::string &tableName, std::vector<VBucket> &record,
-    std::vector<VBucket> &extend, Info &uploadInfo)
+int CloudDBProxy::BatchUpdate(
+    const std::string& tableName, std::vector<VBucket>& record, std::vector<VBucket>& extend, Info& uploadInfo)
 {
     std::shared_lock<std::shared_mutex> readLock(cloudMutex_);
     if (iCloudDb_ == nullptr) {
@@ -94,8 +91,8 @@ int CloudDBProxy::BatchUpdate(const std::string &tableName, std::vector<VBucket>
     return errCode;
 }
 
-int CloudDBProxy::BatchDelete(const std::string &tableName, std::vector<VBucket> &record, std::vector<VBucket> &extend,
-    Info &uploadInfo)
+int CloudDBProxy::BatchDelete(
+    const std::string& tableName, std::vector<VBucket>& record, std::vector<VBucket>& extend, Info& uploadInfo)
 {
     std::shared_lock<std::shared_mutex> readLock(cloudMutex_);
     if (iCloudDb_ == nullptr) {
@@ -111,7 +108,7 @@ int CloudDBProxy::BatchDelete(const std::string &tableName, std::vector<VBucket>
     return errCode;
 }
 
-int CloudDBProxy::Query(const std::string &tableName, VBucket &extend, std::vector<VBucket> &data)
+int CloudDBProxy::Query(const std::string& tableName, VBucket& extend, std::vector<VBucket>& data)
 {
     std::shared_lock<std::shared_mutex> readLock(cloudMutex_);
     if (iCloudDb_ == nullptr) {
@@ -163,7 +160,7 @@ int CloudDBProxy::Close()
         }
         iCloudDb = iCloudDb_;
         iCloudDb_ = nullptr;
-        for (const auto &item : cloudDbs_) {
+        for (const auto& item : cloudDbs_) {
             if (iCloudDb == item.second) {
                 iCloudDb = nullptr;
             }
@@ -176,7 +173,7 @@ int CloudDBProxy::Close()
     if (iCloudDb != nullptr) {
         status = iCloudDb->Close();
     }
-    for (const auto &item : waitForClose) {
+    for (const auto& item : waitForClose) {
         DBStatus ret = item->Close();
         status = (status == OK ? ret : status);
     }
@@ -203,8 +200,8 @@ bool CloudDBProxy::IsNotExistCloudDB() const
     return iCloudDb_ == nullptr && cloudDbs_.empty();
 }
 
-int CloudDBProxy::Download(const std::string &tableName, const std::string &gid, const Type &prefix,
-    std::map<std::string, Assets> &assets)
+int CloudDBProxy::Download(
+    const std::string& tableName, const std::string& gid, const Type& prefix, std::map<std::string, Assets>& assets)
 {
     std::shared_lock<std::shared_mutex> readLock(assetLoaderMutex_);
     if (iAssetLoader_ == nullptr) {
@@ -221,7 +218,7 @@ int CloudDBProxy::Download(const std::string &tableName, const std::string &gid,
     return GetInnerErrorCode(status);
 }
 
-int CloudDBProxy::RemoveLocalAssets(const std::vector<Asset> &assets)
+int CloudDBProxy::RemoveLocalAssets(const std::vector<Asset>& assets)
 {
     std::shared_lock<std::shared_mutex> readLock(assetLoaderMutex_);
     if (iAssetLoader_ == nullptr) {
@@ -236,7 +233,7 @@ int CloudDBProxy::RemoveLocalAssets(const std::vector<Asset> &assets)
     return E_OK;
 }
 
-std::pair<int, std::string> CloudDBProxy::GetEmptyCursor(const std::string &tableName)
+std::pair<int, std::string> CloudDBProxy::GetEmptyCursor(const std::string& tableName)
 {
     std::shared_lock<std::shared_mutex> readLock(cloudMutex_);
     if (iCloudDb_ == nullptr) {
@@ -252,8 +249,8 @@ std::pair<int, std::string> CloudDBProxy::GetEmptyCursor(const std::string &tabl
     return cursorStatus;
 }
 
-int CloudDBProxy::InnerAction(const std::shared_ptr<CloudActionContext> &context,
-    const std::shared_ptr<ICloudDb> &cloudDb, InnerActionCode action)
+int CloudDBProxy::InnerAction(const std::shared_ptr<CloudActionContext>& context,
+    const std::shared_ptr<ICloudDb>& cloudDb, InnerActionCode action)
 {
     if (action >= InnerActionCode::INVALID_ACTION) {
         return -E_INVALID_ARGS;
@@ -262,8 +259,8 @@ int CloudDBProxy::InnerAction(const std::shared_ptr<CloudActionContext> &context
     return context->GetActionRes();
 }
 
-DBStatus CloudDBProxy::DMLActionTask(const std::shared_ptr<CloudActionContext> &context,
-    const std::shared_ptr<ICloudDb> &cloudDb, InnerActionCode action)
+DBStatus CloudDBProxy::DMLActionTask(const std::shared_ptr<CloudActionContext>& context,
+    const std::shared_ptr<ICloudDb>& cloudDb, InnerActionCode action)
 {
     DBStatus status = OK;
     std::vector<VBucket> record;
@@ -302,8 +299,8 @@ DBStatus CloudDBProxy::DMLActionTask(const std::shared_ptr<CloudActionContext> &
     return status;
 }
 
-void CloudDBProxy::InnerActionTask(const std::shared_ptr<CloudActionContext> &context,
-    const std::shared_ptr<ICloudDb> &cloudDb, InnerActionCode action)
+void CloudDBProxy::InnerActionTask(const std::shared_ptr<CloudActionContext>& context,
+    const std::shared_ptr<ICloudDb>& cloudDb, InnerActionCode action)
 {
     DBStatus status = OK;
     bool setResAlready = false;
@@ -345,8 +342,8 @@ void CloudDBProxy::InnerActionTask(const std::shared_ptr<CloudActionContext> &co
     context->FinishAndNotify();
 }
 
-DBStatus CloudDBProxy::InnerActionLock(const std::shared_ptr<CloudActionContext> &context,
-    const std::shared_ptr<ICloudDb> &cloudDb)
+DBStatus CloudDBProxy::InnerActionLock(
+    const std::shared_ptr<CloudActionContext>& context, const std::shared_ptr<ICloudDb>& cloudDb)
 {
     DBStatus status = OK;
     std::pair<int, uint64_t> lockRet;
@@ -362,8 +359,8 @@ DBStatus CloudDBProxy::InnerActionLock(const std::shared_ptr<CloudActionContext>
     return status;
 }
 
-DBStatus CloudDBProxy::InnerActionGetEmptyCursor(const std::shared_ptr<CloudActionContext> &context,
-    const std::shared_ptr<ICloudDb> &cloudDb)
+DBStatus CloudDBProxy::InnerActionGetEmptyCursor(
+    const std::shared_ptr<CloudActionContext>& context, const std::shared_ptr<ICloudDb>& cloudDb)
 {
     std::string tableName = context->GetTableName();
     std::pair<DBStatus, std::string> cursorStatus = cloudDb->GetEmptyCursor(tableName);
@@ -402,8 +399,8 @@ int CloudDBProxy::GetInnerErrorCode(DBStatus status)
     }
 }
 
-DBStatus CloudDBProxy::QueryAction(const std::shared_ptr<CloudActionContext> &context,
-    const std::shared_ptr<ICloudDb> &cloudDb)
+DBStatus CloudDBProxy::QueryAction(
+    const std::shared_ptr<CloudActionContext>& context, const std::shared_ptr<ICloudDb>& cloudDb)
 {
     VBucket queryExtend;
     std::vector<VBucket> data;
@@ -417,69 +414,63 @@ DBStatus CloudDBProxy::QueryAction(const std::shared_ptr<CloudActionContext> &co
 }
 
 CloudDBProxy::CloudActionContext::CloudActionContext()
-    : actionFinished_(false),
-      actionRes_(OK),
-      totalCount_(0u),
-      successCount_(0u),
-      failedCount_(0u)
-{
-}
+    : actionFinished_(false), actionRes_(OK), totalCount_(0u), successCount_(0u), failedCount_(0u)
+{}
 
-void CloudDBProxy::CloudActionContext::MoveInRecordAndExtend(std::vector<VBucket> &record,
-    std::vector<VBucket> &extend)
+void CloudDBProxy::CloudActionContext::MoveInRecordAndExtend(std::vector<VBucket>& record, std::vector<VBucket>& extend)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     record_ = std::move(record);
     extend_ = std::move(extend);
 }
 
-void CloudDBProxy::CloudActionContext::MoveInExtend(std::vector<VBucket> &extend)
+void CloudDBProxy::CloudActionContext::MoveInExtend(std::vector<VBucket>& extend)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     extend_ = std::move(extend);
 }
 
-void CloudDBProxy::CloudActionContext::MoveOutRecordAndExtend(std::vector<VBucket> &record,
-    std::vector<VBucket> &extend)
+void CloudDBProxy::CloudActionContext::MoveOutRecordAndExtend(
+    std::vector<VBucket>& record, std::vector<VBucket>& extend)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     record = std::move(record_);
     extend = std::move(extend_);
 }
 
-void CloudDBProxy::CloudActionContext::MoveInQueryExtendAndData(VBucket &extend, std::vector<VBucket> &data)
+void CloudDBProxy::CloudActionContext::MoveInQueryExtendAndData(VBucket& extend, std::vector<VBucket>& data)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     queryExtend_ = std::move(extend);
     data_ = std::move(data);
 }
 
-void CloudDBProxy::CloudActionContext::MoveOutQueryExtendAndData(VBucket &extend, std::vector<VBucket> &data)
+void CloudDBProxy::CloudActionContext::MoveOutQueryExtendAndData(VBucket& extend, std::vector<VBucket>& data)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     extend = std::move(queryExtend_);
     data = std::move(data_);
 }
 
-void CloudDBProxy::CloudActionContext::MoveInLockStatus(std::pair<int, uint64_t> &lockStatus)
+void CloudDBProxy::CloudActionContext::MoveInLockStatus(std::pair<int, uint64_t>& lockStatus)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     lockStatus_ = std::move(lockStatus);
 }
 
-void CloudDBProxy::CloudActionContext::MoveOutLockStatus(std::pair<int, uint64_t> &lockStatus)
+void CloudDBProxy::CloudActionContext::MoveOutLockStatus(std::pair<int, uint64_t>& lockStatus)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     lockStatus = std::move(lockStatus_);
 }
 
-void CloudDBProxy::CloudActionContext::MoveInCursorStatus(std::pair<int, std::string> &cursorStatus)
+void CloudDBProxy::CloudActionContext::MoveInCursorStatus(std::pair<int, std::string>& cursorStatus)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     cursorStatus_ = std::move(cursorStatus);
 }
 
-void CloudDBProxy::CloudActionContext::MoveOutCursorStatus(std::pair<int, std::string> &cursorStatus)
+void CloudDBProxy::CloudActionContext::MoveOutCursorStatus(std::pair<int, std::string>& cursorStatus)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     cursorStatus = std::move(cursorStatus_);
@@ -516,9 +507,9 @@ Info CloudDBProxy::CloudActionContext::GetInfo()
     return info;
 }
 
-bool CloudDBProxy::CloudActionContext::IsEmptyAssetId(const Assets &assets)
+bool CloudDBProxy::CloudActionContext::IsEmptyAssetId(const Assets& assets)
 {
-    for (auto &asset : assets) {
+    for (auto& asset : assets) {
         if (asset.assetId.empty()) {
             return true;
         }
@@ -526,7 +517,7 @@ bool CloudDBProxy::CloudActionContext::IsEmptyAssetId(const Assets &assets)
     return false;
 }
 
-bool CloudDBProxy::CloudActionContext::IsRecordActionFail(const VBucket &extend, bool isInsert, DBStatus status)
+bool CloudDBProxy::CloudActionContext::IsRecordActionFail(const VBucket& extend, bool isInsert, DBStatus status)
 {
     if (extend.count(CloudDbConstant::GID_FIELD) == 0) {
         return true;
@@ -534,7 +525,7 @@ bool CloudDBProxy::CloudActionContext::IsRecordActionFail(const VBucket &extend,
     if (status != OK) {
         if (DBCommon::IsRecordError(extend) ||
             (!DBCommon::IsRecordSuccess(extend) && !DBCommon::IsRecordIgnored(extend) &&
-            !DBCommon::IsRecordVersionConflict(extend))) {
+                !DBCommon::IsRecordVersionConflict(extend))) {
             return true;
         }
     }
@@ -542,7 +533,7 @@ bool CloudDBProxy::CloudActionContext::IsRecordActionFail(const VBucket &extend,
     if (gid == nullptr || (isInsert && (*gid).empty())) {
         return true;
     }
-    for (auto &entry : extend) {
+    for (auto& entry : extend) {
         auto asset = std::get_if<Asset>(&entry.second);
         if (asset != nullptr && (*asset).assetId.empty()) {
             return true;
@@ -555,7 +546,7 @@ bool CloudDBProxy::CloudActionContext::IsRecordActionFail(const VBucket &extend,
     return false;
 }
 
-void CloudDBProxy::CloudActionContext::SetInfo(const CloudWaterType &type, DBStatus status)
+void CloudDBProxy::CloudActionContext::SetInfo(const CloudWaterType& type, DBStatus status)
 {
     totalCount_ = record_.size();
 
@@ -564,7 +555,7 @@ void CloudDBProxy::CloudActionContext::SetInfo(const CloudWaterType &type, DBSta
         failedCount_ += record_.size();
         return;
     }
-    for (auto &extend : extend_) {
+    for (auto& extend : extend_) {
         if (DBCommon::IsNeedCompensatedForUpload(extend, type)) {
             continue;
         }
@@ -576,7 +567,7 @@ void CloudDBProxy::CloudActionContext::SetInfo(const CloudWaterType &type, DBSta
     }
 }
 
-void CloudDBProxy::CloudActionContext::SetTableName(const std::string &tableName)
+void CloudDBProxy::CloudActionContext::SetTableName(const std::string& tableName)
 {
     std::lock_guard<std::mutex> autoLock(actionMutex_);
     tableName_ = tableName;
@@ -588,7 +579,7 @@ std::string CloudDBProxy::CloudActionContext::GetTableName()
     return tableName_;
 }
 
-void CloudDBProxy::SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback)
+void CloudDBProxy::SetGenCloudVersionCallback(const GenerateCloudVersionCallback& callback)
 {
     std::lock_guard<std::mutex> autoLock(genVersionMutex_);
     genVersionCallback_ = callback;
@@ -601,19 +592,19 @@ bool CloudDBProxy::IsExistCloudVersionCallback() const
     return genVersionCallback_ != nullptr;
 }
 
-std::pair<int, std::string> CloudDBProxy::GetCloudVersion(const std::string &originVersion) const
+std::pair<int, std::string> CloudDBProxy::GetCloudVersion(const std::string& originVersion) const
 {
     GenerateCloudVersionCallback genVersionCallback;
     {
         std::lock_guard<std::mutex> autoLock(genVersionMutex_);
         if (genVersionCallback_ == nullptr) {
-            return {-E_NOT_SUPPORT, ""};
+            return { -E_NOT_SUPPORT, "" };
         }
         genVersionCallback = genVersionCallback_;
     }
     LOGI("[CloudDBProxy] Begin get cloud version");
     std::string version = genVersionCallback(originVersion);
     LOGI("[CloudDBProxy] End get cloud version");
-    return {E_OK, version};
+    return { E_OK, version };
 }
-}
+} // namespace DistributedDB

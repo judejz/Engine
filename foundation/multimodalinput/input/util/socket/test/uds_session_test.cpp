@@ -36,7 +36,7 @@ public:
     int32_t writeFd_ = -1;
     int32_t readFd_ = -1;
     void SetUp() override;
-    void TearDown()  override;
+    void TearDown() override;
 };
 void UDSSessionTest::SetUp()
 {
@@ -78,7 +78,7 @@ HWTEST_F(UDSSessionTest, Construct, TestSize.Level1)
  */
 HWTEST_F(UDSSessionTest, SendMsg_type1_001, TestSize.Level1)
 {
-    const char *buf = "1234";
+    const char* buf = "1234";
     size_t size = 4;
     UDSSession sesObj(PROGRAM_NAME, moduleType_, writeFd_, UID_ROOT, pid_);
     bool retResult = sesObj.SendMsg(buf, size);
@@ -93,7 +93,7 @@ HWTEST_F(UDSSessionTest, SendMsg_type1_001, TestSize.Level1)
  */
 HWTEST_F(UDSSessionTest, SendMsg_type1_002, TestSize.Level1)
 {
-    const char *buf = nullptr;
+    const char* buf = nullptr;
     size_t size = 4;
 
     UDSSession sesObj(PROGRAM_NAME, moduleType_, writeFd_, UID_ROOT, pid_);
@@ -109,7 +109,7 @@ HWTEST_F(UDSSessionTest, SendMsg_type1_002, TestSize.Level1)
  */
 HWTEST_F(UDSSessionTest, SendMsg_type1_003, TestSize.Level1)
 {
-    const char *buf = nullptr;
+    const char* buf = nullptr;
     size_t size = 0;
     UDSSession sesObj(PROGRAM_NAME, moduleType_, writeFd_, UID_ROOT, pid_);
     bool retResult = sesObj.SendMsg(buf, size);
@@ -124,7 +124,7 @@ HWTEST_F(UDSSessionTest, SendMsg_type1_003, TestSize.Level1)
  */
 HWTEST_F(UDSSessionTest, SendMsg_type1_004, TestSize.Level1)
 {
-    const char *buf = "this unit data";
+    const char* buf = "this unit data";
     size_t size = 14;
 
     UDSSession sesObj(PROGRAM_NAME, moduleType_, writeFd_, UID_ROOT, pid_);
@@ -140,7 +140,7 @@ HWTEST_F(UDSSessionTest, SendMsg_type1_004, TestSize.Level1)
  */
 HWTEST_F(UDSSessionTest, SendMsg_type1_005, TestSize.Level1)
 {
-    const char *buf = "this unit data";
+    const char* buf = "this unit data";
     size_t size = -1001;
 
     UDSSession sesObj(PROGRAM_NAME, moduleType_, writeFd_, UID_ROOT, pid_);

@@ -40,7 +40,7 @@ void InitSystemFontMockVars(Mockvars vars)
 }
 
 #ifndef USE_ROSEN_DRAWING
-std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromFile(const std::string &path)
+std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromFile(const std::string& path)
 {
     return g_fontLoadMockvars.texgineTypeface;
 }

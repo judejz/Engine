@@ -26,6 +26,7 @@ public:
     JpegHwDecoderFlow();
     ~JpegHwDecoderFlow();
     bool Run(const CommandOpt& opt, bool needDumpOutput);
+
 private:
     bool AllocOutputBuffer();
     bool DoDecode();
@@ -35,6 +36,7 @@ private:
         return ((width + alignment - 1) & (~(alignment - 1)));
     };
     std::optional<PixelFormat> UserColorFmtToPixelFmt(UserColorFormat usrColorFmt);
+
 private:
     static constexpr uint32_t ALIGN_8 = 8;
     static constexpr uint32_t ALIGN_16 = 16;
@@ -48,6 +50,6 @@ private:
     OHOS::HDI::Display::Buffer::V1_0::IDisplayBuffer* bufferMgr_;
     OHOS::HDI::Codec::Image::V2_0::CodecImageBuffer outputBuffer_;
 };
-} // OHOS::ImagePlugin
+} // namespace OHOS::ImagePlugin
 
 #endif // JPEG_HW_DECODER_DEMO_H

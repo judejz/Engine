@@ -238,8 +238,7 @@ AceContainer::AceContainer(int32_t instanceId, FrontendType type,
 AceContainer::AceContainer(int32_t instanceId, FrontendType type,
     std::weak_ptr<OHOS::AbilityRuntime::Context> runtimeContext,
     std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo, std::unique_ptr<PlatformEventCallback> callback,
-    std::shared_ptr<TaskWrapper> taskWrapper,
-    bool useCurrentEventRunner, bool isSubAceContainer, bool useNewPipeline)
+    std::shared_ptr<TaskWrapper> taskWrapper, bool useCurrentEventRunner, bool isSubAceContainer, bool useNewPipeline)
     : instanceId_(instanceId), type_(type), runtimeContext_(std::move(runtimeContext)),
       abilityInfo_(std::move(abilityInfo)), useCurrentEventRunner_(useCurrentEventRunner),
       isSubContainer_(isSubAceContainer)
@@ -731,8 +730,8 @@ void AceContainer::InitializeCallback()
     ACE_FUNCTION_TRACE();
 
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
-    auto&& touchEventCallback = [context = pipelineContext_, id = instanceId_](
-                                    const TouchEvent& event, const std::function<void()>& markProcess,
+    auto&& touchEventCallback = [context = pipelineContext_, id = instanceId_](const TouchEvent& event,
+                                    const std::function<void()>& markProcess,
                                     const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->CheckAndLogLastReceivedTouchEventInfo(event.touchEventId, event.type);
@@ -761,8 +760,8 @@ void AceContainer::InitializeCallback()
     };
     aceView_->RegisterTouchEventCallback(touchEventCallback);
 
-    auto&& mouseEventCallback = [context = pipelineContext_, id = instanceId_](
-                                    const MouseEvent& event, const std::function<void()>& markProcess,
+    auto&& mouseEventCallback = [context = pipelineContext_, id = instanceId_](const MouseEvent& event,
+                                    const std::function<void()>& markProcess,
                                     const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->CheckAndLogLastReceivedMouseEventInfo(event.touchEventId, event.action);
@@ -786,8 +785,8 @@ void AceContainer::InitializeCallback()
     };
     aceView_->RegisterMouseEventCallback(mouseEventCallback);
 
-    auto&& axisEventCallback = [context = pipelineContext_, id = instanceId_](
-                                   const AxisEvent& event, const std::function<void()>& markProcess,
+    auto&& axisEventCallback = [context = pipelineContext_, id = instanceId_](const AxisEvent& event,
+                                   const std::function<void()>& markProcess,
                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->CheckAndLogLastReceivedAxisEventInfo(event.touchEventId, event.action);
@@ -828,8 +827,8 @@ void AceContainer::InitializeCallback()
         ContainerScope scope(id);
         bool result = false;
         context->GetTaskExecutor()->PostSyncTask(
-            [context, event, &result]() { result = context->OnRotationEvent(event); },
-            TaskExecutor::TaskType::UI, "ArkUIAceContainerRotationEvent");
+            [context, event, &result]() { result = context->OnRotationEvent(event); }, TaskExecutor::TaskType::UI,
+            "ArkUIAceContainerRotationEvent");
         return result;
     };
     aceView_->RegisterRotationEventCallback(rotationEventCallback);
@@ -863,8 +862,7 @@ void AceContainer::InitializeCallback()
     auto&& viewPositionChangeCallback = [context = pipelineContext_, id = instanceId_](int32_t posX, int32_t posY) {
         ContainerScope scope(id);
         ACE_SCOPED_TRACE("ViewPositionChangeCallback(%d, %d)", posX, posY);
-        context->GetTaskExecutor()->PostTask(
-            [context, posX, posY]() { context->OnSurfacePositionChanged(posX, posY); },
+        context->GetTaskExecutor()->PostTask([context, posX, posY]() { context->OnSurfacePositionChanged(posX, posY); },
             TaskExecutor::TaskType::UI, "ArkUISurfacePositionChanged");
     };
     aceView_->RegisterViewPositionChangeCallback(viewPositionChangeCallback);
@@ -925,8 +923,8 @@ void AceContainer::InitializeCallback()
     aceView_->RegisterSurfaceDestroyCallback(surfaceDestroyCallback);
 
     if (!isFormRender_) {
-        auto&& dragEventCallback = [context = pipelineContext_, id = instanceId_](
-            const PointerEvent& pointerEvent, const DragEventAction& action, const RefPtr<NG::FrameNode>& node) {
+        auto&& dragEventCallback = [context = pipelineContext_, id = instanceId_](const PointerEvent& pointerEvent,
+                                       const DragEventAction& action, const RefPtr<NG::FrameNode>& node) {
             ContainerScope scope(id);
             CHECK_NULL_VOID(context);
             auto callback = [context, pointerEvent, action, node]() {
@@ -1084,8 +1082,8 @@ UIContentErrorCode AceContainer::RunPage(
     auto front = container->GetFrontend();
     CHECK_NULL_RETURN(front, UIContentErrorCode::NULL_POINTER);
 
-    if (front->GetType() != FrontendType::DECLARATIVE_CJ && !isFormRender && !isNamedRouter &&
-        isStageModel && !CheckUrlValid(content, container->GetHapPath())) {
+    if (front->GetType() != FrontendType::DECLARATIVE_CJ && !isFormRender && !isNamedRouter && isStageModel &&
+        !CheckUrlValid(content, container->GetHapPath())) {
         return UIContentErrorCode::INVALID_URL;
     }
 
@@ -1144,7 +1142,8 @@ class FillRequestCallback : public AbilityRuntime::IFillRequestCallback {
 public:
     FillRequestCallback(WeakPtr<NG::PipelineContext> pipelineContext, const RefPtr<NG::FrameNode>& node,
         AceAutoFillType autoFillType, bool isNative = true)
-        : pipelineContext_(pipelineContext), node_(node), autoFillType_(autoFillType), isNative_(isNative) {}
+        : pipelineContext_(pipelineContext), node_(node), autoFillType_(autoFillType), isNative_(isNative)
+    {}
     virtual ~FillRequestCallback() = default;
     void OnFillRequestSuccess(const AbilityBase::ViewData& viewData) override
     {
@@ -1216,8 +1215,7 @@ public:
             if (placement == AbilityRuntime::AutoFill::PopupPlacement::BOTTOM ||
                 placement == AbilityRuntime::AutoFill::PopupPlacement::BOTTOM_LEFT ||
                 placement == AbilityRuntime::AutoFill::PopupPlacement::BOTTOM_RIGHT) {
-                offset.deltaY = rect_.top + rect_.height -
-                    ((rectf.Height() - size.height) / POPUP_CALCULATE_RATIO);
+                offset.deltaY = rect_.top + rect_.height - ((rectf.Height() - size.height) / POPUP_CALCULATE_RATIO);
             } else {
                 offset.deltaY = rect_.top - ((rectf.Height() + size.height) / POPUP_CALCULATE_RATIO);
             }
@@ -1255,6 +1253,7 @@ public:
     {
         windowRect_ = rect;
     }
+
 private:
     WeakPtr<NG::PipelineContext> pipelineContext_ = nullptr;
     WeakPtr<NG::FrameNode> node_ = nullptr;
@@ -1264,8 +1263,7 @@ private:
     Rosen::Rect windowRect_ { 0, 0, 0, 0 };
 };
 
-bool AceContainer::UpdatePopupUIExtension(const RefPtr<NG::FrameNode>& node,
-    uint32_t autoFillSessionId, bool isNative)
+bool AceContainer::UpdatePopupUIExtension(const RefPtr<NG::FrameNode>& node, uint32_t autoFillSessionId, bool isNative)
 {
     CHECK_NULL_RETURN(node, false);
     CHECK_NULL_RETURN(uiWindow_, false);
@@ -1326,7 +1324,7 @@ bool AceContainer::ChangeType(AbilityBase::ViewData& viewData)
     return viewDataWrapOhos->GetPlaceHolderValue(viewData);
 }
 
-void AceContainer::FillAutoFillViewData(const RefPtr<NG::FrameNode> &node, RefPtr<ViewDataWrap> &viewDataWrap)
+void AceContainer::FillAutoFillViewData(const RefPtr<NG::FrameNode>& node, RefPtr<ViewDataWrap>& viewDataWrap)
 {
     CHECK_NULL_VOID(node);
     CHECK_NULL_VOID(viewDataWrap);
@@ -1356,8 +1354,7 @@ void AceContainer::FillAutoFillViewData(const RefPtr<NG::FrameNode> &node, RefPt
     }
 }
 
-void AceContainer::OverwritePageNodeInfo(const RefPtr<NG::FrameNode>& frameNode,
-    AbilityBase::ViewData& viewData)
+void AceContainer::OverwritePageNodeInfo(const RefPtr<NG::FrameNode>& frameNode, AbilityBase::ViewData& viewData)
 {
     // Non-native component like web/xcomponent, does not have PageNodeInfo
     CHECK_NULL_VOID(frameNode);
@@ -1389,8 +1386,8 @@ void AceContainer::OverwritePageNodeInfo(const RefPtr<NG::FrameNode>& frameNode,
     viewData.pageUrl = viewDataWrap->GetPageUrl();
 }
 
-void FillAutoFillCustomConfig(const RefPtr<NG::FrameNode>& node,
-    AbilityRuntime::AutoFill::AutoFillCustomConfig& customConfig, bool isNative)
+void FillAutoFillCustomConfig(
+    const RefPtr<NG::FrameNode>& node, AbilityRuntime::AutoFill::AutoFillCustomConfig& customConfig, bool isNative)
 {
     CHECK_NULL_VOID(node);
     AbilityRuntime::AutoFill::PopupSize popupSize;
@@ -1415,8 +1412,8 @@ void GetFocusedElementRect(const AbilityBase::ViewData& viewData, AbilityBase::R
     }
 }
 
-bool AceContainer::RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType,
-    bool isNewPassWord, bool& isPopup, uint32_t& autoFillSessionId, bool isNative)
+bool AceContainer::RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFillType autoFillType, bool isNewPassWord,
+    bool& isPopup, uint32_t& autoFillSessionId, bool isNative)
 {
     TAG_LOGI(AceLogTag::ACE_AUTO_FILL, "called, autoFillType: %{public}d", static_cast<int32_t>(autoFillType));
     auto pipelineContext = AceType::DynamicCast<NG::PipelineContext>(pipelineContext_);
@@ -1457,8 +1454,8 @@ bool AceContainer::RequestAutoFill(const RefPtr<NG::FrameNode>& node, AceAutoFil
     autoFillRequest.autoFillCommand = AbilityRuntime::AutoFill::AutoFillCommand::FILL;
     autoFillRequest.viewData = viewData;
     AbilityRuntime::AutoFill::AutoFillResult result;
-    if (AbilityRuntime::AutoFillManager::GetInstance().RequestAutoFill(
-        uiContent, autoFillRequest, callback, result) != 0) {
+    if (AbilityRuntime::AutoFillManager::GetInstance().RequestAutoFill(uiContent, autoFillRequest, callback, result) !=
+        0) {
         return false;
     }
     isPopup = result.isPopup;
@@ -1475,7 +1472,8 @@ bool AceContainer::IsNeedToCreatePopupWindow(const AceAutoFillType& autoFillType
 class SaveRequestCallback : public AbilityRuntime::ISaveRequestCallback {
 public:
     SaveRequestCallback(WeakPtr<NG::PipelineContext> pipelineContext, const std::function<void()>& onFinish)
-        : pipelineContext_(pipelineContext), onFinish_(onFinish) {}
+        : pipelineContext_(pipelineContext), onFinish_(onFinish)
+    {}
     virtual ~SaveRequestCallback() = default;
     void OnSaveRequestSuccess() override
     {
@@ -1507,6 +1505,7 @@ public:
             },
             TaskExecutor::TaskType::UI, "ProcessOnFinish");
     }
+
 private:
     WeakPtr<NG::PipelineContext> pipelineContext_ = nullptr;
     std::function<void()> onFinish_;
@@ -1544,15 +1543,14 @@ bool AceContainer::RequestAutoSave(const RefPtr<NG::FrameNode>& node, const std:
         CHECK_NULL_RETURN(uiContent, false);
     }
     AbilityRuntime::AutoFill::AutoFillResult result;
-    if (AbilityRuntime::AutoFillManager::GetInstance().RequestAutoSave(
-        uiContent, autoFillRequest, callback, result) != 0) {
+    if (AbilityRuntime::AutoFillManager::GetInstance().RequestAutoSave(uiContent, autoFillRequest, callback, result) !=
+        0) {
         return false;
     }
     return true;
 }
 
-std::shared_ptr<NavigationController> AceContainer::GetNavigationController(
-    const std::string& navigationId)
+std::shared_ptr<NavigationController> AceContainer::GetNavigationController(const std::string& navigationId)
 {
     CHECK_NULL_RETURN(pipelineContext_, nullptr);
     return pipelineContext_->GetNavigationController(navigationId);
@@ -1913,8 +1911,8 @@ void AceContainer::AttachView(std::shared_ptr<Window> window, const RefPtr<AceVi
     if (GetSettings().usePlatformAsUIThread) {
         FrameReport::GetInstance().Init();
     } else {
-        taskExecutor_->PostTask([] { FrameReport::GetInstance().Init(); },
-            TaskExecutor::TaskType::UI, "ArkUIFrameReportInit");
+        taskExecutor_->PostTask(
+            [] { FrameReport::GetInstance().Init(); }, TaskExecutor::TaskType::UI, "ArkUIFrameReportInit");
     }
 
     // Load custom style at UI thread before frontend attach, for loading style before building tree.
@@ -2121,22 +2119,17 @@ void AceContainer::InitWindowCallback()
         [window = uiWindow_]() -> WindowMode { return static_cast<WindowMode>(window->GetMode()); });
     windowManager->SetWindowGetTypeCallBack(
         [window = uiWindow_]() -> WindowType { return static_cast<WindowType>(window->GetType()); });
-    windowManager->SetWindowSetMaximizeModeCallBack(
-        [window = uiWindow_](MaximizeMode mode) {
+    windowManager->SetWindowSetMaximizeModeCallBack([window = uiWindow_](MaximizeMode mode) {
         window->SetGlobalMaximizeMode(static_cast<Rosen::MaximizeMode>(mode));
     });
     windowManager->SetWindowGetMaximizeModeCallBack(
-        [window = uiWindow_]() -> MaximizeMode {
-            return static_cast<MaximizeMode>(window->GetGlobalMaximizeMode());
-        });
-    windowManager->SetGetSystemBarStyleCallBack(
-        [window = uiWindow_]() -> RefPtr<SystemBarStyle> {
-            return SystemBarStyleOhos::GetCurrentSystemBarStyle(window);
-        });
-    windowManager->SetSetSystemBarStyleCallBack(
-        [window = uiWindow_](const RefPtr<SystemBarStyle>& style) {
-            SystemBarStyleOhos::SetSystemBarStyle(window, style);
-        });
+        [window = uiWindow_]() -> MaximizeMode { return static_cast<MaximizeMode>(window->GetGlobalMaximizeMode()); });
+    windowManager->SetGetSystemBarStyleCallBack([window = uiWindow_]() -> RefPtr<SystemBarStyle> {
+        return SystemBarStyleOhos::GetCurrentSystemBarStyle(window);
+    });
+    windowManager->SetSetSystemBarStyleCallBack([window = uiWindow_](const RefPtr<SystemBarStyle>& style) {
+        SystemBarStyleOhos::SetSystemBarStyle(window, style);
+    });
 
     pipelineContext_->SetGetWindowRectImpl([window = uiWindow_]() -> Rect {
         Rect rect;
@@ -2315,8 +2308,8 @@ void AceContainer::SetFontScaleAndWeightScale(
         }
     }
     if (!parsedConfig.fontWeightScale.empty()) {
-        TAG_LOGD(AceLogTag::ACE_AUTO_FILL, "parsedConfig fontWeightScale: %{public}s",
-            parsedConfig.fontWeightScale.c_str());
+        TAG_LOGD(
+            AceLogTag::ACE_AUTO_FILL, "parsedConfig fontWeightScale: %{public}s", parsedConfig.fontWeightScale.c_str());
         CHECK_NULL_VOID(pipelineContext_);
         float fontWeightScale = StringUtils::StringToFloat(parsedConfig.fontWeightScale);
         if (fontWeightScale != pipelineContext_->GetFontWeightScale()) {
@@ -2328,7 +2321,7 @@ void AceContainer::SetFontScaleAndWeightScale(
 
 void AceContainer::ReleaseResourceAdapter()
 {
-    for (auto &encode : resAdapterRecord_) {
+    for (auto& encode : resAdapterRecord_) {
         std::string bundleName;
         std::string moduleName;
         DecodeBundleAndModule(encode, bundleName, moduleName);
@@ -2461,8 +2454,7 @@ void AceContainer::NotifyConfigToSubContainers(const ParsedConfig& parsedConfig,
     }
 }
 
-void AceContainer::NotifyConfigurationChange(
-    bool needReloadTransition, const ConfigurationChange& configurationChange)
+void AceContainer::NotifyConfigurationChange(bool needReloadTransition, const ConfigurationChange& configurationChange)
 {
     auto taskExecutor = GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
@@ -2793,7 +2785,7 @@ bool AceContainer::IsSystemWindow() const
 {
     CHECK_NULL_RETURN(uiWindow_, false);
     return uiWindow_->GetType() >= Rosen::WindowType::ABOVE_APP_SYSTEM_WINDOW_BASE &&
-        uiWindow_->GetType() <= Rosen::WindowType::ABOVE_APP_SYSTEM_WINDOW_END;
+           uiWindow_->GetType() <= Rosen::WindowType::ABOVE_APP_SYSTEM_WINDOW_END;
 }
 
 bool AceContainer::IsHostMainWindow() const
@@ -2818,7 +2810,7 @@ bool AceContainer::IsHostSystemWindow() const
 {
     CHECK_NULL_RETURN(uiWindow_, false);
     return uiWindow_->GetParentWindowType() >= Rosen::WindowType::ABOVE_APP_SYSTEM_WINDOW_BASE &&
-        uiWindow_->GetParentWindowType() <= Rosen::WindowType::ABOVE_APP_SYSTEM_WINDOW_END;
+           uiWindow_->GetParentWindowType() <= Rosen::WindowType::ABOVE_APP_SYSTEM_WINDOW_END;
 }
 
 bool AceContainer::IsHostScenceBoardWindow() const
@@ -2834,8 +2826,8 @@ uint32_t AceContainer::GetParentMainWindowId(uint32_t currentWindowId) const
         parentMainWindowId = uiWindow_->GetParentMainWindowId(currentWindowId);
         if (parentMainWindowId == 0) {
             TAG_LOGE(AceLogTag::ACE_SUB_WINDOW,
-                "GetParentMainWindowId, current windowId: %{public}d, main windowId: %{public}d",
-                currentWindowId, parentMainWindowId);
+                "GetParentMainWindowId, current windowId: %{public}d, main windowId: %{public}d", currentWindowId,
+                parentMainWindowId);
         }
     } else {
         TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "Window in container is nullptr when getting main windowId");
@@ -2883,8 +2875,7 @@ void AceContainer::SetCurPointerEvent(const std::shared_ptr<MMI::PointerEvent>& 
     }
 }
 
-bool AceContainer::GetCurPointerEventInfo(
-    int32_t& pointerId, int32_t& globalX, int32_t& globalY, int32_t& sourceType,
+bool AceContainer::GetCurPointerEventInfo(int32_t& pointerId, int32_t& globalX, int32_t& globalY, int32_t& sourceType,
     int32_t& sourceTool, StopDragCallback&& stopDragCallback)
 {
     std::lock_guard<std::mutex> lock(pointerEventMutex_);
@@ -2930,8 +2921,7 @@ void AceContainer::RegisterStopDragCallback(int32_t pointerId, StopDragCallback&
 }
 
 void AceContainer::SearchElementInfoByAccessibilityIdNG(
-    int64_t elementId, int32_t mode, int64_t baseParent,
-    std::list<Accessibility::AccessibilityElementInfo>& output)
+    int64_t elementId, int32_t mode, int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output)
 {
     CHECK_NULL_VOID(taskExecutor_);
     taskExecutor_->PostSyncTaskTimeout(
@@ -2945,14 +2935,12 @@ void AceContainer::SearchElementInfoByAccessibilityIdNG(
             CHECK_NULL_VOID(frontend);
             auto accessibilityManager = frontend->GetAccessibilityManager();
             CHECK_NULL_VOID(accessibilityManager);
-            accessibilityManager->SearchElementInfoByAccessibilityIdNG(
-                elementId, mode, output, ngPipeline, baseParent);
+            accessibilityManager->SearchElementInfoByAccessibilityIdNG(elementId, mode, output, ngPipeline, baseParent);
         },
         TaskExecutor::TaskType::UI, SEARCH_ELEMENT_TIMEOUT_TIME, "ArkUISearchElementInfoById");
 }
 
-void AceContainer::SearchElementInfosByTextNG(
-    int64_t elementId, const std::string& text, int64_t baseParent,
+void AceContainer::SearchElementInfosByTextNG(int64_t elementId, const std::string& text, int64_t baseParent,
     std::list<Accessibility::AccessibilityElementInfo>& output)
 {
     CHECK_NULL_VOID(taskExecutor_);
@@ -2967,15 +2955,13 @@ void AceContainer::SearchElementInfosByTextNG(
             CHECK_NULL_VOID(frontend);
             auto accessibilityManager = frontend->GetAccessibilityManager();
             CHECK_NULL_VOID(accessibilityManager);
-            accessibilityManager->SearchElementInfosByTextNG(
-                elementId, text, output, ngPipeline, baseParent);
+            accessibilityManager->SearchElementInfosByTextNG(elementId, text, output, ngPipeline, baseParent);
         },
         TaskExecutor::TaskType::UI, SEARCH_ELEMENT_TIMEOUT_TIME, "ArkUISearchElementInfoByText");
 }
 
 void AceContainer::FindFocusedElementInfoNG(
-    int64_t elementId, int32_t focusType, int64_t baseParent,
-    Accessibility::AccessibilityElementInfo& output)
+    int64_t elementId, int32_t focusType, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
 {
     CHECK_NULL_VOID(taskExecutor_);
     taskExecutor_->PostSyncTaskTimeout(
@@ -2989,15 +2975,13 @@ void AceContainer::FindFocusedElementInfoNG(
             CHECK_NULL_VOID(frontend);
             auto accessibilityManager = frontend->GetAccessibilityManager();
             CHECK_NULL_VOID(accessibilityManager);
-            accessibilityManager->FindFocusedElementInfoNG(
-                elementId, focusType, output, ngPipeline, baseParent);
+            accessibilityManager->FindFocusedElementInfoNG(elementId, focusType, output, ngPipeline, baseParent);
         },
         TaskExecutor::TaskType::UI, SEARCH_ELEMENT_TIMEOUT_TIME, "ArkUIFindFocusedElementInfo");
 }
 
 void AceContainer::FocusMoveSearchNG(
-    int64_t elementId, int32_t direction, int64_t baseParent,
-    Accessibility::AccessibilityElementInfo& output)
+    int64_t elementId, int32_t direction, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
 {
     CHECK_NULL_VOID(taskExecutor_);
     taskExecutor_->PostSyncTaskTimeout(
@@ -3017,8 +3001,7 @@ void AceContainer::FocusMoveSearchNG(
 }
 
 bool AceContainer::NotifyExecuteAction(
-    int64_t elementId, const std::map<std::string, std::string>& actionArguments,
-    int32_t action, int64_t offset)
+    int64_t elementId, const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset)
 {
     bool IsExecuted = false;
     CHECK_NULL_RETURN(taskExecutor_, IsExecuted);
@@ -3033,15 +3016,15 @@ bool AceContainer::NotifyExecuteAction(
             CHECK_NULL_VOID(frontend);
             auto accessibilityManager = frontend->GetAccessibilityManager();
             CHECK_NULL_VOID(accessibilityManager);
-            IsExecuted = accessibilityManager->ExecuteExtensionActionNG(
-                elementId, actionArguments, action, ngPipeline, offset);
+            IsExecuted =
+                accessibilityManager->ExecuteExtensionActionNG(elementId, actionArguments, action, ngPipeline, offset);
         },
         TaskExecutor::TaskType::UI, SEARCH_ELEMENT_TIMEOUT_TIME, "ArkUIExecuteExtensionAction");
     return IsExecuted;
 }
 
-void AceContainer::HandleAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
+void AceContainer::HandleAccessibilityHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
     CHECK_NULL_VOID(taskExecutor_);
     taskExecutor_->PostTask(

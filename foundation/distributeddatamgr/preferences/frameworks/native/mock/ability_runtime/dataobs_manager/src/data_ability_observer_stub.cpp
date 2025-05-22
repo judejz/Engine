@@ -17,12 +17,8 @@
 
 namespace OHOS {
 namespace AAFwk {
-DataAbilityObserverStub::DataAbilityObserverStub()
-{
-}
+DataAbilityObserverStub::DataAbilityObserverStub() {}
 
-DataAbilityObserverStub::~DataAbilityObserverStub()
-{
-}
+DataAbilityObserverStub::~DataAbilityObserverStub() {}
 } // namespace AAFwk
 } // namespace OHOS

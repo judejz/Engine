@@ -19,7 +19,7 @@
 using namespace std;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemToneOptionsNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemToneOptionsNapi" };
 }
 
 namespace OHOS {
@@ -29,16 +29,14 @@ thread_local napi_ref SystemToneOptionsNapi::sConstructor_ = nullptr;
 bool SystemToneOptionsNapi::sMuteAudio_ = false;
 bool SystemToneOptionsNapi::sMuteHaptics_ = false;
 
-SystemToneOptionsNapi::SystemToneOptionsNapi()
-    : env_(nullptr) {
-}
+SystemToneOptionsNapi::SystemToneOptionsNapi() : env_(nullptr) {}
 
 SystemToneOptionsNapi::~SystemToneOptionsNapi() = default;
 
-void SystemToneOptionsNapi::Destructor(napi_env env, void *nativeObject, void *finalize_hint)
+void SystemToneOptionsNapi::Destructor(napi_env env, void* nativeObject, void* finalize_hint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<SystemToneOptionsNapi *>(nativeObject);
+        auto obj = static_cast<SystemToneOptionsNapi*>(nativeObject);
         delete obj;
         obj = nullptr;
     }
@@ -51,13 +49,12 @@ napi_value SystemToneOptionsNapi::Init(napi_env env, napi_value exports)
     napi_value result = nullptr;
     napi_get_undefined(env, &result);
 
-    napi_property_descriptor system_tone_options_properties[] = {
-        DECLARE_NAPI_GETTER_SETTER("muteAudio", IsAudioMute, SetAudioMute),
-        DECLARE_NAPI_GETTER_SETTER("muteHaptics", IsHapticsMute, SetHapticsMute)
-    };
+    napi_property_descriptor system_tone_options_properties[] = { DECLARE_NAPI_GETTER_SETTER(
+                                                                      "muteAudio", IsAudioMute, SetAudioMute),
+        DECLARE_NAPI_GETTER_SETTER("muteHaptics", IsHapticsMute, SetHapticsMute) };
 
-    status = napi_define_class(env, SYSTEM_TONE_OPTIONS_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct,
-        nullptr, sizeof(system_tone_options_properties) / sizeof(system_tone_options_properties[0]),
+    status = napi_define_class(env, SYSTEM_TONE_OPTIONS_NAPI_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct, nullptr,
+        sizeof(system_tone_options_properties) / sizeof(system_tone_options_properties[0]),
         system_tone_options_properties, &constructor);
     if (status != napi_ok) {
         return result;
@@ -88,8 +85,8 @@ napi_value SystemToneOptionsNapi::Construct(napi_env env, napi_callback_info inf
             obj->env_ = env;
             obj->muteAudio_ = sMuteAudio_;
             obj->muteHaptics_ = sMuteHaptics_;
-            status = napi_wrap(env, jsThis, static_cast<void*>(obj.get()),
-                SystemToneOptionsNapi::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, jsThis, static_cast<void*>(obj.get()), SystemToneOptionsNapi::Destructor, nullptr, nullptr);
             if (status == napi_ok) {
                 obj.release();
                 return jsThis;
@@ -128,7 +125,7 @@ napi_value SystemToneOptionsNapi::CreateSystemToneOptionsWrapper(napi_env env, b
 napi_value SystemToneOptionsNapi::IsAudioMute(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    SystemToneOptionsNapi *systemToneOptionsNapi = nullptr;
+    SystemToneOptionsNapi* systemToneOptionsNapi = nullptr;
     size_t argc = 0;
     napi_value jsThis = nullptr;
     napi_value jsResult = nullptr;
@@ -140,7 +137,7 @@ napi_value SystemToneOptionsNapi::IsAudioMute(napi_env env, napi_callback_info i
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&systemToneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&systemToneOptionsNapi);
     if (status == napi_ok) {
         status = napi_get_boolean(env, systemToneOptionsNapi->muteAudio_, &jsResult);
         if (status == napi_ok) {
@@ -154,7 +151,7 @@ napi_value SystemToneOptionsNapi::IsAudioMute(napi_env env, napi_callback_info i
 napi_value SystemToneOptionsNapi::SetAudioMute(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    SystemToneOptionsNapi *systemToneOptionsNapi = nullptr;
+    SystemToneOptionsNapi* systemToneOptionsNapi = nullptr;
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
@@ -168,7 +165,7 @@ napi_value SystemToneOptionsNapi::SetAudioMute(napi_env env, napi_callback_info 
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&systemToneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&systemToneOptionsNapi);
     if (status == napi_ok) {
         napi_valuetype valueType = napi_undefined;
         if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_boolean) {
@@ -188,7 +185,7 @@ napi_value SystemToneOptionsNapi::SetAudioMute(napi_env env, napi_callback_info 
 napi_value SystemToneOptionsNapi::IsHapticsMute(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    SystemToneOptionsNapi *systemToneOptionsNapi = nullptr;
+    SystemToneOptionsNapi* systemToneOptionsNapi = nullptr;
     size_t argc = 0;
     napi_value jsThis = nullptr;
     napi_value jsResult = nullptr;
@@ -200,7 +197,7 @@ napi_value SystemToneOptionsNapi::IsHapticsMute(napi_env env, napi_callback_info
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&systemToneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&systemToneOptionsNapi);
     if (status == napi_ok) {
         status = napi_get_boolean(env, systemToneOptionsNapi->muteHaptics_, &jsResult);
         if (status == napi_ok) {
@@ -214,7 +211,7 @@ napi_value SystemToneOptionsNapi::IsHapticsMute(napi_env env, napi_callback_info
 napi_value SystemToneOptionsNapi::SetHapticsMute(napi_env env, napi_callback_info info)
 {
     napi_status status;
-    SystemToneOptionsNapi *ringtoneOptionsNapi = nullptr;
+    SystemToneOptionsNapi* ringtoneOptionsNapi = nullptr;
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
@@ -228,7 +225,7 @@ napi_value SystemToneOptionsNapi::SetHapticsMute(napi_env env, napi_callback_inf
         return jsResult;
     }
 
-    status = napi_unwrap(env, jsThis, (void **)&ringtoneOptionsNapi);
+    status = napi_unwrap(env, jsThis, (void**)&ringtoneOptionsNapi);
     if (status == napi_ok) {
         napi_valuetype valueType = napi_undefined;
         if (napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_boolean) {
@@ -244,5 +241,5 @@ napi_value SystemToneOptionsNapi::SetHapticsMute(napi_env env, napi_callback_inf
 
     return jsResult;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

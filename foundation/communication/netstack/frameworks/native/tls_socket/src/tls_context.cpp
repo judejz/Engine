@@ -32,7 +32,7 @@ namespace OHOS {
 namespace NetStack {
 namespace TlsSocket {
 VerifyMode TLSContext::verifyMode_ = TWO_WAY_MODE;
-std::unique_ptr<TLSContext> TLSContext::CreateConfiguration(const TLSConfiguration &configuration)
+std::unique_ptr<TLSContext> TLSContext::CreateConfiguration(const TLSConfiguration& configuration)
 {
     auto tlsContext = std::make_unique<TLSContext>();
     if (!InitTlsContext(tlsContext.get(), configuration)) {
@@ -49,7 +49,7 @@ void InitEnv()
     SSL_load_error_strings();
 }
 
-bool TLSContext::SetCipherList(TLSContext *tlsContext, const TLSConfiguration &configuration)
+bool TLSContext::SetCipherList(TLSContext* tlsContext, const TLSConfiguration& configuration)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("tlsContext is null");
@@ -63,28 +63,28 @@ bool TLSContext::SetCipherList(TLSContext *tlsContext, const TLSConfiguration &c
     return true;
 }
 
-void TLSContext::GetCiphers(TLSContext *tlsContext)
+void TLSContext::GetCiphers(TLSContext* tlsContext)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("tlsContext is null");
         return;
     }
     std::vector<CipherSuite> cipherSuiteVec;
-    STACK_OF(SSL_CIPHER) *sk = SSL_CTX_get_ciphers(tlsContext->ctx_);
+    STACK_OF(SSL_CIPHER)* sk = SSL_CTX_get_ciphers(tlsContext->ctx_);
     if (!sk) {
         NETSTACK_LOGE("sk is null");
         return;
     }
     CipherSuite cipherSuite;
     for (int i = 0; i < sk_SSL_CIPHER_num(sk); i++) {
-        const SSL_CIPHER *cipher = sk_SSL_CIPHER_value(sk, i);
+        const SSL_CIPHER* cipher = sk_SSL_CIPHER_value(sk, i);
         cipherSuite.cipherId_ = SSL_CIPHER_get_id(cipher);
         cipherSuite.cipherName_ = SSL_CIPHER_get_name(cipher);
         cipherSuiteVec.push_back(cipherSuite);
     }
 }
 
-bool TLSContext::SetSignatureAlgorithms(TLSContext *tlsContext, const TLSConfiguration &configuration)
+bool TLSContext::SetSignatureAlgorithms(TLSContext* tlsContext, const TLSConfiguration& configuration)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("tlsContext is null");
@@ -102,7 +102,7 @@ bool TLSContext::SetSignatureAlgorithms(TLSContext *tlsContext, const TLSConfigu
     return true;
 }
 
-void TLSContext::UseRemoteCipher(TLSContext *tlsContext)
+void TLSContext::UseRemoteCipher(TLSContext* tlsContext)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("TLSContext::UseRemoteCipher: tlsContext is null");
@@ -111,11 +111,11 @@ void TLSContext::UseRemoteCipher(TLSContext *tlsContext)
     if (tlsContext->tlsConfiguration_.GetUseRemoteCipherPrefer()) {
         SSL_CTX_set_options(tlsContext->ctx_, SSL_OP_CIPHER_SERVER_PREFERENCE);
     }
-    NETSTACK_LOGI("SSL_CTX_get_options = %{public}" PRIx64,
-                  static_cast<uint64_t>(SSL_CTX_get_options(tlsContext->ctx_)));
+    NETSTACK_LOGI(
+        "SSL_CTX_get_options = %{public}" PRIx64, static_cast<uint64_t>(SSL_CTX_get_options(tlsContext->ctx_)));
 }
 
-void TLSContext::SetMinAndMaxProtocol(TLSContext *tlsContext)
+void TLSContext::SetMinAndMaxProtocol(TLSContext* tlsContext)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("TLSContext::SetMinAndMaxProtocol: tlsContext is null");
@@ -162,10 +162,10 @@ void TLSContext::SetMinAndMaxProtocol(TLSContext *tlsContext)
     }
 
     NETSTACK_LOGD("minProtocol = %{public}lx, maxProtocol = %{public}lx",
-                  SSL_CTX_get_min_proto_version(tlsContext->ctx_), SSL_CTX_get_max_proto_version(tlsContext->ctx_));
+        SSL_CTX_get_min_proto_version(tlsContext->ctx_), SSL_CTX_get_max_proto_version(tlsContext->ctx_));
 }
 
-bool TLSContext::SetDefaultCa(TLSContext *tlsContext, const TLSConfiguration &configuration)
+bool TLSContext::SetDefaultCa(TLSContext* tlsContext, const TLSConfiguration& configuration)
 {
 #ifdef HAS_NETMANAGER_BASE
     auto hostname = CommonUtils::GetHostnameFromURL(configuration.GetNetAddress().GetAddress());
@@ -176,7 +176,7 @@ bool TLSContext::SetDefaultCa(TLSContext *tlsContext, const TLSConfiguration &co
         NETSTACK_LOGE("get customize trusted CAs failed");
         return false;
     }
-    for (const auto &path : cert_paths) {
+    for (const auto& path : cert_paths) {
         if (!X509_STORE_load_path(SSL_CTX_get_cert_store(tlsContext->ctx_), path.c_str())) {
             NETSTACK_LOGE("load customize certificates failed");
             return false;
@@ -209,7 +209,7 @@ bool TLSContext::SetDefaultCa(TLSContext *tlsContext, const TLSConfiguration &co
     return true;
 }
 
-bool TLSContext::SetCaAndVerify(TLSContext *tlsContext, const TLSConfiguration &configuration)
+bool TLSContext::SetCaAndVerify(TLSContext* tlsContext, const TLSConfiguration& configuration)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("tlsContext is null");
@@ -219,9 +219,9 @@ bool TLSContext::SetCaAndVerify(TLSContext *tlsContext, const TLSConfiguration &
     if (configuration.GetCaCertificate().empty()) {
         return SetDefaultCa(tlsContext, configuration);
     } else {
-        for (const auto &cert : configuration.GetCaCertificate()) {
+        for (const auto& cert : configuration.GetCaCertificate()) {
             TLSCertificate ca(cert, CA_CERT);
-            if (X509_STORE_add_cert(SSL_CTX_get_cert_store(tlsContext->ctx_), static_cast<X509 *>(ca.handle())) != 1) {
+            if (X509_STORE_add_cert(SSL_CTX_get_cert_store(tlsContext->ctx_), static_cast<X509*>(ca.handle())) != 1) {
                 NETSTACK_LOGE("Failed to add x509 cert");
                 return false;
             }
@@ -231,38 +231,38 @@ bool TLSContext::SetCaAndVerify(TLSContext *tlsContext, const TLSConfiguration &
     return true;
 }
 
-bool TLSContext::SetLocalCertificate(TLSContext *tlsContext, const TLSConfiguration &configuration)
+bool TLSContext::SetLocalCertificate(TLSContext* tlsContext, const TLSConfiguration& configuration)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("tlsContext is null");
         return false;
     }
-    if (!SSL_CTX_use_certificate(tlsContext->ctx_, static_cast<X509 *>(configuration.GetLocalCertificate().handle()))) {
+    if (!SSL_CTX_use_certificate(tlsContext->ctx_, static_cast<X509*>(configuration.GetLocalCertificate().handle()))) {
         NETSTACK_LOGD("The local certificate is unavailable");
         return false;
     }
     return true;
 }
 
-bool TLSContext::SetKeyAndCheck(TLSContext *tlsContext, const TLSConfiguration &configuration)
+bool TLSContext::SetKeyAndCheck(TLSContext* tlsContext, const TLSConfiguration& configuration)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("The parameter tlsContext is null");
         return false;
     }
     if (configuration.GetPrivateKey().Algorithm() == OPAQUE) {
-        tlsContext->pkey_ = reinterpret_cast<EVP_PKEY *>(configuration.GetPrivateKey().handle());
+        tlsContext->pkey_ = reinterpret_cast<EVP_PKEY*>(configuration.GetPrivateKey().handle());
     } else {
         tlsContext->pkey_ = EVP_PKEY_new();
         if (configuration.GetPrivateKey().Algorithm() == ALGORITHM_RSA) {
-            EVP_PKEY_assign_RSA(tlsContext->pkey_, reinterpret_cast<RSA *>(configuration.GetPrivateKey().handle()));
+            EVP_PKEY_assign_RSA(tlsContext->pkey_, reinterpret_cast<RSA*>(configuration.GetPrivateKey().handle()));
         } else if (tlsContext->tlsConfiguration_.GetPrivateKey().Algorithm() == ALGORITHM_DSA) {
-            EVP_PKEY_assign_DSA(tlsContext->pkey_, reinterpret_cast<DSA *>(configuration.GetPrivateKey().handle()));
+            EVP_PKEY_assign_DSA(tlsContext->pkey_, reinterpret_cast<DSA*>(configuration.GetPrivateKey().handle()));
         } else if (tlsContext->tlsConfiguration_.GetPrivateKey().Algorithm() == ALGORITHM_DH) {
-            EVP_PKEY_assign_DH(tlsContext->pkey_, reinterpret_cast<DH *>(configuration.GetPrivateKey().handle()));
+            EVP_PKEY_assign_DH(tlsContext->pkey_, reinterpret_cast<DH*>(configuration.GetPrivateKey().handle()));
         } else if (tlsContext->tlsConfiguration_.GetPrivateKey().Algorithm() == ALGORITHM_EC) {
-            EVP_PKEY_assign_EC_KEY(tlsContext->pkey_,
-                                   reinterpret_cast<EC_KEY *>(configuration.GetPrivateKey().handle()));
+            EVP_PKEY_assign_EC_KEY(
+                tlsContext->pkey_, reinterpret_cast<EC_KEY*>(configuration.GetPrivateKey().handle()));
         }
     }
 
@@ -277,8 +277,8 @@ bool TLSContext::SetKeyAndCheck(TLSContext *tlsContext, const TLSConfiguration &
 
     if (!configuration.GetPrivateKey().GetKeyPass().Length()) {
         SSL_CTX_set_default_passwd_cb_userdata(tlsContext->ctx_,
-                                               reinterpret_cast<void *>(const_cast<char *>(
-                                                   tlsContext->tlsConfiguration_.GetPrivateKey().GetKeyPass().Data())));
+            reinterpret_cast<void*>(
+                const_cast<char*>(tlsContext->tlsConfiguration_.GetPrivateKey().GetKeyPass().Data())));
     }
     // Check if the certificate matches the private key.
     if (!SSL_CTX_check_private_key(tlsContext->ctx_)) {
@@ -288,7 +288,7 @@ bool TLSContext::SetKeyAndCheck(TLSContext *tlsContext, const TLSConfiguration &
     return true;
 }
 
-void TLSContext::SetVerify(TLSContext *tlsContext)
+void TLSContext::SetVerify(TLSContext* tlsContext)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("tlsContext is null");
@@ -309,11 +309,11 @@ void TLSContext::SetVerify(TLSContext *tlsContext)
         SSL_CTX_set_verify(tlsContext->ctx_, SSL_VERIFY_NONE, nullptr);
     }
 
-    NETSTACK_LOGD("Authentication mode is %{public}s",
-                  verifyMode_ ? "two-way authentication" : "one-way authentication");
+    NETSTACK_LOGD(
+        "Authentication mode is %{public}s", verifyMode_ ? "two-way authentication" : "one-way authentication");
 }
 
-bool TLSContext::InitTlsContext(TLSContext *tlsContext, const TLSConfiguration &configuration)
+bool TLSContext::InitTlsContext(TLSContext* tlsContext, const TLSConfiguration& configuration)
 {
     if (!tlsContext) {
         NETSTACK_LOGE("tlsContext is null");
@@ -357,7 +357,7 @@ bool TLSContext::InitTlsContext(TLSContext *tlsContext, const TLSConfiguration &
     }
     return true;
 }
-SSL *TLSContext::CreateSsl()
+SSL* TLSContext::CreateSsl()
 {
     ctxSsl_ = SSL_new(ctx_);
     return ctxSsl_;

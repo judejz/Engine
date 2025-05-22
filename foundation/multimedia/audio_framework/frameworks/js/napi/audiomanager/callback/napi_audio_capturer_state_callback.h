@@ -31,7 +31,7 @@ public:
     virtual ~NapiAudioCapturerStateCallback();
     void SaveCallbackReference(napi_value args);
     void OnCapturerStateChange(
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos) override;
+        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos) override;
 
 private:
     struct AudioCapturerStateJsCallback {
@@ -39,13 +39,13 @@ private:
         std::vector<std::unique_ptr<AudioCapturerChangeInfo>> changeInfos;
     };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackCapturerState(std::unique_ptr<AudioCapturerStateJsCallback> &jsCb);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
+    void OnJsCallbackCapturerState(std::unique_ptr<AudioCapturerStateJsCallback>& jsCb);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
     std::shared_ptr<AutoRef> capturerStateCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_CAPTURER_STATE_CALLBACK_H */

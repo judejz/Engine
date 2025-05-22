@@ -60,9 +60,7 @@ int CreateFenceFromTimeline(int timeline, const char* name, unsigned int totalSt
         unsigned int fence;
     };
 
-    struct sw_sync_create_fence_data data = {
-        .value = totalSteps
-    };
+    struct sw_sync_create_fence_data data = { .value = totalSteps };
 
     if (strcpy_s(data.name, sizeof(data.name), name)) {
         HiLogPrint(LOG_CORE, LOG_ERROR, 0, "fence", "Create Fence From Timeline Failed");
@@ -152,4 +150,3 @@ int FenceMerge(const char* name, int fd1, int fd2)
     }
     return sync_merge_data.fence;
 }
-

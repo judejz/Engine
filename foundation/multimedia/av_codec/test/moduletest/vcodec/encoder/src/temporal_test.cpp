@@ -23,20 +23,20 @@
 #include "native_avcapability.h"
 
 namespace {
-OH_AVCodec *venc_ = NULL;
-OH_AVCapability *cap = nullptr;
-OH_AVCapability *cap_hevc = nullptr;
+OH_AVCodec* venc_ = NULL;
+OH_AVCapability* cap = nullptr;
+OH_AVCapability* cap_hevc = nullptr;
 constexpr uint32_t CODEC_NAME_SIZE = 128;
 char g_codecName[CODEC_NAME_SIZE] = {};
 char g_codecNameHEVC[CODEC_NAME_SIZE] = {};
-OH_AVFormat *format;
+OH_AVFormat* format;
 constexpr uint32_t DEFAULT_WIDTH = 1280;
 constexpr uint32_t DEFAULT_HEIGHT = 720;
 constexpr uint32_t DEFAULT_KEY_FRAME_INTERVAL = 1000;
 constexpr uint32_t DEFAULT_BITRATE = 10000000;
 constexpr double DEFAULT_FRAME_RATE = 30.0;
 OH_AVPixelFormat DEFAULT_PIX_FMT = AV_PIXEL_FORMAT_NV12;
-const char *INP_DIR_720 = "/data/test/media/1280_720_nv.yuv";
+const char* INP_DIR_720 = "/data/test/media/1280_720_nv.yuv";
 } // namespace
 namespace OHOS {
 namespace Media {
@@ -52,15 +52,15 @@ public:
     int32_t Stop();
 
 protected:
-    const char *inpDir720 = "/data/test/media/1280_720_nv.yuv";
-    const char *inpDir720Array[16] = {"/data/test/media/1280_720_nv.yuv",    "/data/test/media/1280_720_nv_1.yuv",
-                                      "/data/test/media/1280_720_nv_2.yuv",  "/data/test/media/1280_720_nv_3.yuv",
-                                      "/data/test/media/1280_720_nv_7.yuv",  "/data/test/media/1280_720_nv_10.yuv",
-                                      "/data/test/media/1280_720_nv_13.yuv", "/data/test/media/1280_720_nv_4.yuv",
-                                      "/data/test/media/1280_720_nv_8.yuv",  "/data/test/media/1280_720_nv_11.yuv",
-                                      "/data/test/media/1280_720_nv_14.yuv", "/data/test/media/1280_720_nv_5.yuv",
-                                      "/data/test/media/1280_720_nv_9.yuv",  "/data/test/media/1280_720_nv_12.yuv",
-                                      "/data/test/media/1280_720_nv_15.yuv", "/data/test/media/1280_720_nv_6.yuv"};
+    const char* inpDir720 = "/data/test/media/1280_720_nv.yuv";
+    const char* inpDir720Array[16] = { "/data/test/media/1280_720_nv.yuv", "/data/test/media/1280_720_nv_1.yuv",
+        "/data/test/media/1280_720_nv_2.yuv", "/data/test/media/1280_720_nv_3.yuv",
+        "/data/test/media/1280_720_nv_7.yuv", "/data/test/media/1280_720_nv_10.yuv",
+        "/data/test/media/1280_720_nv_13.yuv", "/data/test/media/1280_720_nv_4.yuv",
+        "/data/test/media/1280_720_nv_8.yuv", "/data/test/media/1280_720_nv_11.yuv",
+        "/data/test/media/1280_720_nv_14.yuv", "/data/test/media/1280_720_nv_5.yuv",
+        "/data/test/media/1280_720_nv_9.yuv", "/data/test/media/1280_720_nv_12.yuv",
+        "/data/test/media/1280_720_nv_15.yuv", "/data/test/media/1280_720_nv_6.yuv" };
 };
 } // namespace Media
 } // namespace OHOS
@@ -73,12 +73,12 @@ using namespace testing::ext;
 void HwEncTemporalNdkTest::SetUpTestCase()
 {
     cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
+    const char* tmpCodecName = OH_AVCapability_GetName(cap);
     if (memcpy_s(g_codecName, sizeof(g_codecName), tmpCodecName, strlen(tmpCodecName)) != 0)
         cout << "memcpy failed" << endl;
     cout << "codecname: " << g_codecName << endl;
     cap_hevc = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
-    const char *tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
+    const char* tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
     if (memcpy_s(g_codecNameHEVC, sizeof(g_codecNameHEVC), tmpCodecNameHevc, strlen(tmpCodecNameHevc)) != 0)
         cout << "memcpy failed" << endl;
     cout << "codecname_hevc: " << g_codecNameHEVC << endl;
@@ -165,13 +165,13 @@ HWTEST_F(HwEncTemporalNdkTest, VIDEO_TEMPORAL_ENCODE_FUNCTION_0010, TestSize.Lev
     int32_t temporalGopSize = 2;
     if (!access("/system/lib64/media/", 0)) {
         auto vEncSample = make_unique<VEncAPI11Sample>();
-        cout << "running on phone=========="<< endl;
+        cout << "running on phone==========" << endl;
         ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecName));
         vEncSample->TEMPORAL_ENABLE = true;
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(temporalGopSize));
     } else {
         auto vEncSample = make_unique<VEncAPI11Sample>();
-        cout << "running on rk=========="<< endl;
+        cout << "running on rk==========" << endl;
         ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecName));
         vEncSample->TEMPORAL_ENABLE = true;
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(temporalGopSize));
@@ -331,7 +331,7 @@ HWTEST_F(HwEncTemporalNdkTest, VIDEO_TEMPORAL_ENCODE_FUNCTION_0060, TestSize.Lev
         vEncSample->TEMPORAL_ENABLE = true;
         vEncSample->TEMPORAL_CONFIG = true;
 
-        int32_t temporalGopSize = vEncSample->DEFAULT_FRAME_RATE-1;
+        int32_t temporalGopSize = vEncSample->DEFAULT_FRAME_RATE - 1;
         ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecNameHEVC));
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(temporalGopSize));
@@ -387,7 +387,7 @@ HWTEST_F(HwEncTemporalNdkTest, VIDEO_TEMPORAL_ENCODE_FUNCTION_0080, TestSize.Lev
         vEncSample->TEMPORAL_ENABLE = true;
         vEncSample->TEMPORAL_CONFIG = true;
         vEncSample->TEMPORAL_JUMP_MODE = true;
-        int32_t temporalGopSize = vEncSample->DEFAULT_FRAME_RATE-1;
+        int32_t temporalGopSize = vEncSample->DEFAULT_FRAME_RATE - 1;
         ASSERT_EQ(AV_ERR_OK, vEncSample->CreateVideoEncoder(g_codecName));
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder_Temporal(temporalGopSize));
@@ -704,7 +704,7 @@ HWTEST_F(HwEncTemporalNdkTest, LTR_FUNC_001, TestSize.Level0)
  */
 HWTEST_F(HwEncTemporalNdkTest, LTR_FUNC_002, TestSize.Level0)
 {
-    OH_AVCapability *capa = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
+    OH_AVCapability* capa = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
     const char* codecName = OH_AVCapability_GetName(capa);
     if (!strcmp(codecName, "OMX.hisi.video.encoder.hevc")) {
         ASSERT_EQ(true, OH_AVCapability_IsFeatureSupported(capa, VIDEO_ENCODER_LONG_TERM_REFERENCE));

@@ -25,7 +25,7 @@ public:
     ~ArcOfZorro() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
     float x = 10;
     float y = 10;
     float w = 200;

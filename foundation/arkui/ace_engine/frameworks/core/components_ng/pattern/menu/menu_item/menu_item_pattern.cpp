@@ -124,8 +124,8 @@ void UpdateFontFamily(RefPtr<TextLayoutProperty>& textProperty, RefPtr<MenuLayou
     }
 }
 
-void UpdateIconSrc(RefPtr<FrameNode>& node, const Dimension& horizontalSize,
-    const Dimension& verticalSize, const Color& color, const bool& useDefaultIcon)
+void UpdateIconSrc(RefPtr<FrameNode>& node, const Dimension& horizontalSize, const Dimension& verticalSize,
+    const Color& color, const bool& useDefaultIcon)
 {
     auto props = node->GetLayoutProperty<ImageLayoutProperty>();
     CHECK_NULL_VOID(props);
@@ -457,8 +457,7 @@ void MenuItemPattern::ShowEmbeddedExpandMenu(const RefPtr<FrameNode>& expandable
     CHECK_NULL_VOID(expandableAreaContext);
     expandableAreaContext->UpdateBackShadow(ShadowConfig::NoneShadow);
     auto itemSize = host->GetGeometryNode()->GetFrameSize();
-    expandableAreaContext->ClipWithRRect(RectF(0.0f, 0.0f, itemSize.Width(), 0.0f),
-        RadiusF(EdgeF(0.0f, 0.0f)));
+    expandableAreaContext->ClipWithRRect(RectF(0.0f, 0.0f, itemSize.Width(), 0.0f), RadiusF(EdgeF(0.0f, 0.0f)));
 
     AnimationOption option = AnimationOption();
     auto rotateOption = AceType::MakeRefPtr<InterpolatingSpring>(VELOCITY, MASS, STIFFNESS, DAMPING);
@@ -473,8 +472,9 @@ void MenuItemPattern::ShowEmbeddedExpandMenu(const RefPtr<FrameNode>& expandable
         CHECK_NULL_VOID(pipeline);
         pipeline->FlushUITasks();
         auto expandableAreaFrameSize = expandableNode->GetGeometryNode()->GetFrameSize();
-        expandableAreaContext->ClipWithRRect(RectF(0.0f, 0.0f, expandableAreaFrameSize.Width(),
-            expandableAreaFrameSize.Height()), RadiusF(EdgeF(0.0f, 0.0f)));
+        expandableAreaContext->ClipWithRRect(
+            RectF(0.0f, 0.0f, expandableAreaFrameSize.Width(), expandableAreaFrameSize.Height()),
+            RadiusF(EdgeF(0.0f, 0.0f)));
     });
 }
 
@@ -667,9 +667,10 @@ void MenuItemPattern::OnClick()
         pattern->SetChange();
     }
     menuPattern->SetLastSelectedItem(host);
-    if (GetSubBuilder() != nullptr && (expandingMode_ == SubMenuExpandingMode::SIDE ||
-        (expandingMode_ == SubMenuExpandingMode::STACK && !IsSubMenu() && !hasSubMenu) ||
-        (expandingMode_ == SubMenuExpandingMode::EMBEDDED && !IsEmbedded()))) {
+    if (GetSubBuilder() != nullptr &&
+        (expandingMode_ == SubMenuExpandingMode::SIDE ||
+            (expandingMode_ == SubMenuExpandingMode::STACK && !IsSubMenu() && !hasSubMenu) ||
+            (expandingMode_ == SubMenuExpandingMode::EMBEDDED && !IsEmbedded()))) {
         ShowSubMenu();
         return;
     }
@@ -708,9 +709,10 @@ void MenuItemPattern::NotifyPressStatus(bool isPress)
     auto menuWrapperPattern = menuWrapper ? menuWrapper->GetPattern<MenuWrapperPattern>() : nullptr;
 
     // do not change color for stacked level-1 menu items if level-2 is shown
-    auto canChangeColor = !(expandingMode_ == SubMenuExpandingMode::STACK
-        && menuWrapperPattern && menuWrapperPattern->HasStackSubMenu() && !IsSubMenu());
-    if (!canChangeColor) return;
+    auto canChangeColor = !(expandingMode_ == SubMenuExpandingMode::STACK && menuWrapperPattern &&
+                            menuWrapperPattern->HasStackSubMenu() && !IsSubMenu());
+    if (!canChangeColor)
+        return;
 
     if (isPress) {
         // change background color, update press status
@@ -917,12 +919,11 @@ void MenuItemPattern::AddSelfHoverRegion(const RefPtr<FrameNode>& targetNode)
 }
 
 OffsetF MenuItemPattern::GetSubMenuPosition(const RefPtr<FrameNode>& targetNode)
-{    // show menu at left top point of targetNode
+{ // show menu at left top point of targetNode
     auto frameSize = targetNode->GetGeometryNode()->GetMarginFrameSize();
     OffsetF position = targetNode->GetPaintRectOffset() + OffsetF(frameSize.Width(), 0.0);
     return position;
 }
-
 
 void MenuItemPattern::AddHoverRegions(const OffsetF& topLeftPoint, const OffsetF& bottomRightPoint)
 {
@@ -978,8 +979,8 @@ void MenuItemPattern::UpdateImageNode(RefPtr<FrameNode>& row, RefPtr<FrameNode>&
         Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && SystemProperties::IsNeedSymbol()) {
         // iamge -> symbol
         row->RemoveChild(selectIcon);
-        selectIcon = FrameNode::GetOrCreateFrameNode(V2::SYMBOL_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<TextPattern>(); });
+        selectIcon = FrameNode::GetOrCreateFrameNode(V2::SYMBOL_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
+            []() { return AceType::MakeRefPtr<TextPattern>(); });
         auto selectTheme = pipeline->GetTheme<SelectTheme>();
         CHECK_NULL_VOID(selectTheme);
         auto props = selectIcon->GetLayoutProperty<TextLayoutProperty>();
@@ -1044,7 +1045,6 @@ void MenuItemPattern::UpdateSymbolNode(RefPtr<FrameNode>& row, RefPtr<FrameNode>
     }
 }
 
-
 void MenuItemPattern::AddSelectIcon(RefPtr<FrameNode>& row)
 {
     auto itemProperty = GetLayoutProperty<MenuItemLayoutProperty>();
@@ -1091,9 +1091,9 @@ void MenuItemPattern::AddExpandIcon(RefPtr<FrameNode>& row)
     auto menuPattern = menuNode ? menuNode->GetPattern<MenuPattern>() : nullptr;
     auto menuProperty = menuNode ? menuNode->GetLayoutProperty<MenuLayoutProperty>() : nullptr;
     CHECK_NULL_VOID(menuProperty);
-    auto canExpand = GetSubBuilder() != nullptr && menuPattern
-        && !menuPattern->IsEmbedded() && !menuPattern->IsStackSubmenu()
-        && (expandingMode_ == SubMenuExpandingMode::EMBEDDED || expandingMode_ == SubMenuExpandingMode::STACK);
+    auto canExpand =
+        GetSubBuilder() != nullptr && menuPattern && !menuPattern->IsEmbedded() && !menuPattern->IsStackSubmenu() &&
+        (expandingMode_ == SubMenuExpandingMode::EMBEDDED || expandingMode_ == SubMenuExpandingMode::STACK);
     if (!canExpand) {
         if (expandIcon_) {
             row->RemoveChild(expandIcon_);
@@ -1112,10 +1112,9 @@ void MenuItemPattern::AddExpandIcon(RefPtr<FrameNode>& row)
     CHECK_NULL_VOID(pipeline);
     auto iconTheme = pipeline->GetTheme<IconTheme>();
     CHECK_NULL_VOID(iconTheme);
-    auto iconPath = iconTheme->GetIconPath(
-        expandingMode_ == SubMenuExpandingMode::STACK
-            ? InternalResource::ResourceId::IC_PUBLIC_ARROW_RIGHT_SVG
-            : InternalResource::ResourceId::IC_PUBLIC_ARROW_DOWN_SVG);
+    auto iconPath = iconTheme->GetIconPath(expandingMode_ == SubMenuExpandingMode::STACK
+                                               ? InternalResource::ResourceId::IC_PUBLIC_ARROW_RIGHT_SVG
+                                               : InternalResource::ResourceId::IC_PUBLIC_ARROW_DOWN_SVG);
     auto selectTheme = pipeline->GetTheme<SelectTheme>();
     CHECK_NULL_VOID(selectTheme);
     ImageSourceInfo imageSourceInfo(iconPath);
@@ -1340,7 +1339,7 @@ void MenuItemPattern::UpdateText(RefPtr<FrameNode>& row, RefPtr<MenuLayoutProper
     if (layoutDirection == TextDirection::RTL) {
         if (textAlign == TextAlign::LEFT) {
             textAlign = TextAlign::RIGHT;
-        } else if (textAlign ==TextAlign::RIGHT) {
+        } else if (textAlign == TextAlign::RIGHT) {
             textAlign = TextAlign::LEFT;
         } else if (textAlign == TextAlign::START) {
             textAlign = TextAlign::END;
@@ -1602,15 +1601,15 @@ RefPtr<FrameNode> MenuItemPattern::FindTouchedEmbeddedMenuItem(const OffsetF& po
 {
     auto host = GetHost();
     CHECK_NULL_RETURN(host, nullptr);
-    if (expandingMode_ != SubMenuExpandingMode::EMBEDDED || !isExpanded_
-        || embeddedMenu_ == nullptr || embeddedMenu_->GetTag() != V2::MENU_ETS_TAG) {
+    if (expandingMode_ != SubMenuExpandingMode::EMBEDDED || !isExpanded_ || embeddedMenu_ == nullptr ||
+        embeddedMenu_->GetTag() != V2::MENU_ETS_TAG) {
         return host;
     }
     CHECK_NULL_RETURN(clickableArea_, host);
     auto clickableAreaOffset = clickableArea_->GetPaintRectOffset();
     auto clickableAreaSize = clickableArea_->GetGeometryNode()->GetFrameSize();
-    auto clickableAreaZone = RectF(clickableAreaOffset.GetX(), clickableAreaOffset.GetY(),
-        clickableAreaSize.Width(), clickableAreaSize.Height());
+    auto clickableAreaZone = RectF(
+        clickableAreaOffset.GetX(), clickableAreaOffset.GetY(), clickableAreaSize.Width(), clickableAreaSize.Height());
     if (clickableAreaZone.IsInRegion(PointF(position.GetX(), position.GetY()))) {
         return host;
     }
@@ -1622,8 +1621,8 @@ RefPtr<FrameNode> MenuItemPattern::FindTouchedEmbeddedMenuItem(const OffsetF& po
         if (menuItem) {
             auto menuItemOffset = menuItem->GetPaintRectOffset();
             auto menuItemSize = menuItem->GetGeometryNode()->GetFrameSize();
-            auto menuItemZone = RectF(menuItemOffset.GetX(), menuItemOffset.GetY(),
-                menuItemSize.Width(), menuItemSize.Height());
+            auto menuItemZone =
+                RectF(menuItemOffset.GetX(), menuItemOffset.GetY(), menuItemSize.Width(), menuItemSize.Height());
             if (menuItemZone.IsInRegion(PointF(position.GetX(), position.GetY()))) {
                 break;
             } else {

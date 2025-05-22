@@ -26,7 +26,7 @@
 #endif
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "VideoPlayerNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "VideoPlayerNapi" };
 }
 
 namespace OHOS {
@@ -38,7 +38,7 @@ const std::string STATE_PLAYING = "playing";
 const std::string STATE_PAUSED = "paused";
 const std::string STATE_STOPPED = "stopped";
 const std::string STATE_ERROR = "error";
-};
+}; // namespace VideoPlayState
 thread_local napi_ref VideoPlayerNapi::constructor_ = nullptr;
 const std::string CLASS_NAME = "VideoPlayer";
 
@@ -151,7 +151,7 @@ napi_value VideoPlayerNapi::Constructor(napi_env env, napi_callback_info info)
         return result;
     }
 
-    VideoPlayerNapi *jsPlayer = new(std::nothrow) VideoPlayerNapi();
+    VideoPlayerNapi* jsPlayer = new (std::nothrow) VideoPlayerNapi();
     CHECK_AND_RETURN_RET_LOG(jsPlayer != nullptr, nullptr, "failed to new VideoPlayerNapi");
 
     jsPlayer->env_ = env;
@@ -165,8 +165,7 @@ napi_value VideoPlayerNapi::Constructor(napi_env env, napi_callback_info info)
         (void)jsPlayer->nativePlayer_->SetPlayerCallback(jsPlayer->jsCallback_);
     }
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(jsPlayer),
-        VideoPlayerNapi::Destructor, nullptr, nullptr);
+    status = napi_wrap(env, jsThis, reinterpret_cast<void*>(jsPlayer), VideoPlayerNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         napi_get_undefined(env, &result);
         delete jsPlayer;
@@ -178,12 +177,12 @@ napi_value VideoPlayerNapi::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void VideoPlayerNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void VideoPlayerNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)env;
     (void)finalize;
     if (nativeObject != nullptr) {
-        delete reinterpret_cast<VideoPlayerNapi *>(nativeObject);
+        delete reinterpret_cast<VideoPlayerNapi*>(nativeObject);
     }
     MEDIA_LOGD("Destructor success");
 }
@@ -210,8 +209,9 @@ napi_value VideoPlayerNapi::CreateVideoPlayer(napi_env env, napi_callback_info i
     asyncContext->JsResult = std::make_unique<MediaJsResultInstance>(constructor_);
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "CreateVideoPlayer", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
 
@@ -234,8 +234,8 @@ napi_value VideoPlayerNapi::SetUrl(napi_env env, napi_callback_info info)
     }
 
     // get VideoPlayerNapi
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
     if (jsPlayer->nativePlayer_ == nullptr) {
         jsPlayer->ErrorCallback(MSERR_EXT_NO_MEMORY, "player is released(null), please create player again");
@@ -291,8 +291,8 @@ napi_value VideoPlayerNapi::GetUrl(napi_env env, napi_callback_info info)
     }
 
     // get VideoPlayerNapi
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     napi_value jsResult = nullptr;
@@ -319,8 +319,8 @@ napi_value VideoPlayerNapi::SetFdSrc(napi_env env, napi_callback_info info)
     }
 
     // get VideoPlayerNapi
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
     if (jsPlayer->nativePlayer_ == nullptr) {
         jsPlayer->ErrorCallback(MSERR_EXT_NO_MEMORY, "player is released(null), please create player again");
@@ -340,8 +340,8 @@ napi_value VideoPlayerNapi::SetFdSrc(napi_env env, napi_callback_info info)
     }
 
     // set url to server
-    int32_t ret = jsPlayer->nativePlayer_->SetSource(jsPlayer->rawFd_.fd, jsPlayer->rawFd_.offset,
-        jsPlayer->rawFd_.length);
+    int32_t ret =
+        jsPlayer->nativePlayer_->SetSource(jsPlayer->rawFd_.fd, jsPlayer->rawFd_.offset, jsPlayer->rawFd_.length);
     if (ret != MSERR_OK) {
         jsPlayer->ErrorCallback(MSErrorToExtError(static_cast<MediaServiceErrCode>(ret)), "failed to SetSource");
         return undefinedResult;
@@ -366,8 +366,8 @@ napi_value VideoPlayerNapi::GetFdSrc(napi_env env, napi_callback_info info)
     }
 
     // get VideoPlayerNapi
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     napi_value jsResult = nullptr;
@@ -375,19 +375,19 @@ napi_value VideoPlayerNapi::GetFdSrc(napi_env env, napi_callback_info info)
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "create jsResult object error");
 
     CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt32(env, jsResult, "fd", jsPlayer->rawFd_.fd) == true, nullptr);
-    CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt64(env, jsResult, "offset", jsPlayer->rawFd_.offset) == true,
-        nullptr);
-    CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt64(env, jsResult, "length", jsPlayer->rawFd_.length) == true,
-        nullptr);
+    CHECK_AND_RETURN_RET(
+        CommonNapi::AddNumberPropInt64(env, jsResult, "offset", jsPlayer->rawFd_.offset) == true, nullptr);
+    CHECK_AND_RETURN_RET(
+        CommonNapi::AddNumberPropInt64(env, jsResult, "length", jsPlayer->rawFd_.length) == true, nullptr);
 
     MEDIA_LOGD("GetFdSrc success");
     return jsResult;
 }
 
-void VideoPlayerNapi::AsyncSetDisplaySurface(napi_env env, void *data)
+void VideoPlayerNapi::AsyncSetDisplaySurface(napi_env env, void* data)
 {
     MEDIA_LOGD("AsyncSetDisplaySurface In");
-    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext *>(data);
+    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext*>(data);
     CHECK_AND_RETURN_LOG(asyncContext != nullptr, "VideoPlayerAsyncContext is nullptr!");
 
     if (asyncContext->jsPlayer == nullptr) {
@@ -446,21 +446,22 @@ napi_value VideoPlayerNapi::SetDisplaySurface(napi_env env, napi_callback_info i
     asyncContext->callbackRef = CommonNapi::CreateReference(env, args[1]);
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "SetDisplaySurface", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, VideoPlayerNapi::AsyncSetDisplaySurface,
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(
+        env, napi_create_async_work(env, nullptr, resource, VideoPlayerNapi::AsyncSetDisplaySurface,
+                 MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
 
     return result;
 }
 
-int32_t VideoPlayerNapi::ProcessWork(napi_env env, napi_status status, void *data)
+int32_t VideoPlayerNapi::ProcessWork(napi_env env, napi_status status, void* data)
 {
-    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext *>(data);
+    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext*>(data);
 
     int32_t ret = MSERR_OK;
     auto player = asyncContext->jsPlayer->nativePlayer_;
@@ -492,10 +493,10 @@ int32_t VideoPlayerNapi::ProcessWork(napi_env env, napi_status status, void *dat
     return ret;
 }
 
-void VideoPlayerNapi::CompleteAsyncWork(napi_env env, napi_status status, void *data)
+void VideoPlayerNapi::CompleteAsyncWork(napi_env env, napi_status status, void* data)
 {
     MEDIA_LOGD("CompleteAsyncFunc In");
-    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext *>(data);
+    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext*>(data);
     CHECK_AND_RETURN_LOG(asyncContext != nullptr, "VideoPlayerAsyncContext is nullptr!");
 
     if (status != napi_ok) {
@@ -556,12 +557,13 @@ napi_value VideoPlayerNapi::Prepare(napi_env env, napi_callback_info info)
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
 
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Prepare", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -587,15 +589,16 @@ napi_value VideoPlayerNapi::Play(napi_env env, napi_callback_info info)
     asyncContext->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
 #ifdef SUPPORT_JSSTACK
     HiviewDFX::ReportXPowerJsStackSysEvent(env, "STREAM_CHANGE", "SRC=Media");
 #endif
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Play", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -623,12 +626,13 @@ napi_value VideoPlayerNapi::Pause(napi_env env, napi_callback_info info)
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
 
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Pause", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -655,12 +659,13 @@ napi_value VideoPlayerNapi::Stop(napi_env env, napi_callback_info info)
     asyncContext->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Stop", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -688,12 +693,13 @@ napi_value VideoPlayerNapi::Reset(napi_env env, napi_callback_info info)
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
 
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Reset", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -720,7 +726,7 @@ napi_value VideoPlayerNapi::Release(napi_env env, napi_callback_info info)
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
 
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     if (asyncContext->jsPlayer == nullptr) {
         asyncContext->SignError(MSERR_EXT_NO_MEMORY, "jsPlayer is destroyed(null), please check js_runtime");
     } else if (asyncContext->jsPlayer->nativePlayer_ == nullptr) {
@@ -736,8 +742,9 @@ napi_value VideoPlayerNapi::Release(napi_env env, napi_callback_info info)
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Release", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -759,7 +766,7 @@ napi_value VideoPlayerNapi::Seek(napi_env env, napi_callback_info info)
     if (status != napi_ok || jsThis == nullptr) {
         asyncContext->SignError(MSERR_EXT_INVALID_VAL, "failed to napi_get_cb_info");
     }
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     if (asyncContext->jsPlayer != nullptr && asyncContext->jsPlayer->jsCallback_ != nullptr) {
         auto cb = std::static_pointer_cast<VideoCallbackNapi>(asyncContext->jsPlayer->jsCallback_);
         if (GetJSState(cb->GetCurrentState()) == VideoPlayState::STATE_STOPPED) {
@@ -779,7 +786,7 @@ napi_value VideoPlayerNapi::Seek(napi_env env, napi_callback_info info)
         if (asyncContext->seekMode < SEEK_NEXT_SYNC || asyncContext->seekMode > SEEK_CLOSEST) {
             asyncContext->SignError(MSERR_EXT_INVALID_VAL, "seek mode invalid");
         }
-        if (CommonNapi::CheckValueType(env, args[2], napi_function)) {  // callback:AsyncCallback<number>
+        if (CommonNapi::CheckValueType(env, args[2], napi_function)) {             // callback:AsyncCallback<number>
             asyncContext->callbackRef = CommonNapi::CreateReference(env, args[2]); // callback:AsyncCallback<number>
         }
     } else if (CommonNapi::CheckValueType(env, args[1], napi_function)) {
@@ -789,8 +796,9 @@ napi_value VideoPlayerNapi::Seek(napi_env env, napi_callback_info info)
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Seek", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -820,8 +828,7 @@ napi_value VideoPlayerNapi::SetSpeed(napi_env env, napi_callback_info info)
         asyncContext->SignError(MSERR_EXT_INVALID_VAL, "failed get speed mode");
     }
     status = napi_get_value_int32(env, args[0], &asyncContext->speedMode);
-    if (status != napi_ok ||
-        asyncContext->speedMode < SPEED_FORWARD_0_75_X ||
+    if (status != napi_ok || asyncContext->speedMode < SPEED_FORWARD_0_75_X ||
         asyncContext->speedMode > SPEED_FORWARD_2_00_X) {
         asyncContext->SignError(MSERR_EXT_INVALID_VAL, "speed mode invalid");
     }
@@ -829,12 +836,13 @@ napi_value VideoPlayerNapi::SetSpeed(napi_env env, napi_callback_info info)
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
 
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "SetSpeed", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -871,20 +879,21 @@ napi_value VideoPlayerNapi::SelectBitrate(napi_env env, napi_callback_info info)
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
 
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "SelectBitrate", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
 }
 
-void VideoPlayerNapi::AsyncGetTrackDescription(napi_env env, void *data)
+void VideoPlayerNapi::AsyncGetTrackDescription(napi_env env, void* data)
 {
-    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext *>(data);
+    auto asyncContext = reinterpret_cast<VideoPlayerAsyncContext*>(data);
     CHECK_AND_RETURN_LOG(asyncContext != nullptr, "VideoPlayerAsyncContext is nullptr!");
 
     if (asyncContext->jsPlayer == nullptr) {
@@ -898,19 +907,19 @@ void VideoPlayerNapi::AsyncGetTrackDescription(napi_env env, void *data)
     }
 
     auto player = asyncContext->jsPlayer->nativePlayer_;
-    std::vector<Format> &videoInfo = asyncContext->jsPlayer->videoTrackInfoVec_;
+    std::vector<Format>& videoInfo = asyncContext->jsPlayer->videoTrackInfoVec_;
     videoInfo.clear();
     int32_t ret = player->GetVideoTrackInfo(videoInfo);
     if (ret != MSERR_OK) {
-        asyncContext->SignError(MSErrorToExtError(static_cast<MediaServiceErrCode>(ret)),
-            "failed to GetVideoTrackInfo");
+        asyncContext->SignError(
+            MSErrorToExtError(static_cast<MediaServiceErrCode>(ret)), "failed to GetVideoTrackInfo");
         return;
     }
 
     ret = player->GetAudioTrackInfo(videoInfo);
     if (ret != MSERR_OK) {
-        asyncContext->SignError(MSErrorToExtError(static_cast<MediaServiceErrCode>(ret)),
-            "failed to GetAudioTrackInfo");
+        asyncContext->SignError(
+            MSErrorToExtError(static_cast<MediaServiceErrCode>(ret)), "failed to GetAudioTrackInfo");
         return;
     }
 
@@ -943,12 +952,13 @@ napi_value VideoPlayerNapi::GetTrackDescription(napi_env env, napi_callback_info
     asyncContext->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "GetTrackDescription", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, VideoPlayerNapi::AsyncGetTrackDescription,
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(
+        env, napi_create_async_work(env, nullptr, resource, VideoPlayerNapi::AsyncGetTrackDescription,
+                 MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -985,15 +995,16 @@ napi_value VideoPlayerNapi::SetVolume(napi_env env, napi_callback_info info)
     asyncContext->callbackRef = CommonNapi::CreateReference(env, args[1]);
     asyncContext->deferred = CommonNapi::CreatePromise(env, asyncContext->callbackRef, result);
     // get jsPlayer
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncContext->jsPlayer));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncContext->jsPlayer));
 #ifdef SUPPORT_JSSTACK
     HiviewDFX::ReportXPowerJsStackSysEvent(env, "VOLUME_CHANGE", "SRC=Media");
 #endif
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "SetVolume", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        CompleteAsyncWork, static_cast<void *>(asyncContext.get()), &asyncContext->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, CompleteAsyncWork,
+                       static_cast<void*>(asyncContext.get()), &asyncContext->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     asyncContext.release();
     return result;
@@ -1014,8 +1025,8 @@ napi_value VideoPlayerNapi::On(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
@@ -1053,8 +1064,8 @@ napi_value VideoPlayerNapi::SetLoop(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
     if (jsPlayer->nativePlayer_ == nullptr) {
         jsPlayer->ErrorCallback(MSERR_EXT_NO_MEMORY, "player is released(null), please create player again");
@@ -1092,8 +1103,8 @@ napi_value VideoPlayerNapi::GetLoop(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (jsPlayer->nativePlayer_ == nullptr) {
@@ -1124,8 +1135,8 @@ napi_value VideoPlayerNapi::SetVideoScaleType(napi_env env, napi_callback_info i
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (jsPlayer->nativePlayer_ == nullptr) {
@@ -1142,8 +1153,8 @@ napi_value VideoPlayerNapi::SetVideoScaleType(napi_env env, napi_callback_info i
     int32_t videoScaleType = 0;
     status = napi_get_value_int32(env, args[0], &videoScaleType);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "napi_get_value_int32 error");
-    if (videoScaleType > static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP)
-        || videoScaleType < static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT)) {
+    if (videoScaleType > static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT_CROP) ||
+        videoScaleType < static_cast<int32_t>(Plugins::VideoScaleType::VIDEO_SCALE_TYPE_FIT)) {
         jsPlayer->ErrorCallback(MSERR_EXT_INVALID_VAL, "invalid parameters, please check the input parameters");
         return undefinedResult;
     }
@@ -1176,8 +1187,8 @@ napi_value VideoPlayerNapi::GetVideoScaleType(napi_env env, napi_callback_info i
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     napi_value jsResult = nullptr;
@@ -1200,8 +1211,8 @@ napi_value VideoPlayerNapi::GetCurrentTime(napi_env env, napi_callback_info info
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (jsPlayer->nativePlayer_ == nullptr) {
@@ -1231,8 +1242,8 @@ napi_value VideoPlayerNapi::GetDuration(napi_env env, napi_callback_info info)
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (jsPlayer->nativePlayer_ == nullptr) {
@@ -1260,8 +1271,8 @@ napi_value VideoPlayerNapi::GetState(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "Failed to retrieve details about the callback");
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "Failed to retrieve instance");
 
     std::string curState = VideoPlayState::STATE_ERROR;
@@ -1288,8 +1299,8 @@ napi_value VideoPlayerNapi::GetWidth(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "Failed to retrieve details about the callback");
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     int32_t width = 0;
@@ -1315,8 +1326,8 @@ napi_value VideoPlayerNapi::GetHeight(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "Failed to retrieve details about the callback");
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     int32_t height = 0;
@@ -1354,8 +1365,8 @@ napi_value VideoPlayerNapi::SetAudioInterruptMode(napi_env env, napi_callback_in
         return undefinedResult;
     }
 
-    VideoPlayerNapi *jsPlayer = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&jsPlayer));
+    VideoPlayerNapi* jsPlayer = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&jsPlayer));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsPlayer != nullptr, undefinedResult, "Failed to retrieve instance");
 
     if (jsPlayer->nativePlayer_ == nullptr) {
@@ -1406,8 +1417,8 @@ napi_value VideoPlayerNapi::GetAudioInterruptMode(napi_env env, napi_callback_in
         return undefinedResult;
     }
 
-    VideoPlayerNapi *player = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&player));
+    VideoPlayerNapi* player = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&player));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && player != nullptr, undefinedResult, "Failed to retrieve instance");
 
     CHECK_AND_RETURN_RET_LOG(player->nativePlayer_ != nullptr, undefinedResult, "No memory");
@@ -1415,13 +1426,13 @@ napi_value VideoPlayerNapi::GetAudioInterruptMode(napi_env env, napi_callback_in
     status = napi_create_object(env, &jsResult);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "create jsresult object error");
 
-    CHECK_AND_RETURN_RET(CommonNapi::AddNumberPropInt32(env, jsResult, "InterruptMode",
-        player->interruptMode_) == true, nullptr);
+    CHECK_AND_RETURN_RET(
+        CommonNapi::AddNumberPropInt32(env, jsResult, "InterruptMode", player->interruptMode_) == true, nullptr);
     MEDIA_LOGD("GetAudioInterruptMode success");
     return jsResult;
 }
 
-void VideoPlayerNapi::SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void VideoPlayerNapi::SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     refMap_[callbackName] = ref;
     if (jsCallback_ != nullptr) {

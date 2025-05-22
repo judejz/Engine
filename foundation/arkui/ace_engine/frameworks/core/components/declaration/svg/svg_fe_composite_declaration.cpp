@@ -36,9 +36,7 @@ bool SvgFeCompositeDeclaration::SetSpecializedValue(const std::pair<std::string,
 {
     static const LinearMapNode<void (*)(const std::string&, SvgFeCompositeDeclaration&)> attrs[] = {
         { DOM_SVG_FE_IN2,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetIn2(val);
-            } },
+            [](const std::string& val, SvgFeCompositeDeclaration& declaration) { declaration.SetIn2(val); } },
         { DOM_SVG_FE_K1,
             [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
                 declaration.SetK1(declaration.ParseDouble(val));
@@ -56,9 +54,7 @@ bool SvgFeCompositeDeclaration::SetSpecializedValue(const std::pair<std::string,
                 declaration.SetK4(declaration.ParseDouble(val));
             } },
         { DOM_SVG_FE_OPERATOR_TYPE,
-            [](const std::string& val, SvgFeCompositeDeclaration& declaration) {
-                declaration.SetOperatorType(val);
-            } },
+            [](const std::string& val, SvgFeCompositeDeclaration& declaration) { declaration.SetOperatorType(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

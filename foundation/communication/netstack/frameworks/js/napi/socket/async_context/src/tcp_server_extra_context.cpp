@@ -22,12 +22,11 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-TcpServerSetExtraOptionsContext::TcpServerSetExtraOptionsContext(napi_env env, EventManager *manager)
+TcpServerSetExtraOptionsContext::TcpServerSetExtraOptionsContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager)
-{
-}
+{}
 
-void TcpServerSetExtraOptionsContext::ParseContextKey(napi_value *params)
+void TcpServerSetExtraOptionsContext::ParseContextKey(napi_value* params)
 {
     if (NapiUtils::HasNamedProperty(GetEnv(), params[0], KEY_RECEIVE_BUFFER_SIZE)) {
         options_.SetReceiveBufferSize(NapiUtils::GetUint32Property(GetEnv(), params[0], KEY_RECEIVE_BUFFER_SIZE));
@@ -72,7 +71,7 @@ void TcpServerSetExtraOptionsContext::ParseContextKey(napi_value *params)
     }
 }
 
-void TcpServerSetExtraOptionsContext::ParseParams(napi_value *params, size_t paramsCount)
+void TcpServerSetExtraOptionsContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
@@ -105,7 +104,7 @@ int TcpServerSetExtraOptionsContext::GetSocketFd() const
     return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
 }
 
-bool TcpServerSetExtraOptionsContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TcpServerSetExtraOptionsContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_object) {
@@ -153,7 +152,7 @@ std::string TcpServerSetExtraOptionsContext::GetErrorMessage() const
     if (errCode == PARSE_ERROR_CODE) {
         return PARSE_ERROR_MSG;
     }
-    char err[MAX_ERR_NUM] = {0};
+    char err[MAX_ERR_NUM] = { 0 };
     (void)strerror_r(errCode, err, MAX_ERR_NUM);
     return err;
 }

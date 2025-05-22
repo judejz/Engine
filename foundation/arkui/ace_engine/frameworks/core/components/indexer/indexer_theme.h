@@ -198,8 +198,9 @@ private:
         theme->selectedTextColor_ = indexerPattern->GetAttr<Color>("selected_text_color", Color(SELECT_TEXT_COLOR));
         theme->popupTextColor_ = indexerPattern->GetAttr<Color>("popup_text_color", Color(POPUP_TEXT_COLOR));
         theme->selectedBackgroundColor_ =
-            indexerPattern->GetAttr<Color>("selected_background_color", Color(SELECT_BACKGROUD_COLOR)).ChangeOpacity(
-                indexerPattern->GetAttr<double>("selected_background_color_opacity", SELECT_BACKGROUND_OPACITY));
+            indexerPattern->GetAttr<Color>("selected_background_color", Color(SELECT_BACKGROUD_COLOR))
+                .ChangeOpacity(
+                    indexerPattern->GetAttr<double>("selected_background_color_opacity", SELECT_BACKGROUND_OPACITY));
         theme->popupSeparateColor_ =
             indexerPattern->GetAttr<Color>("popup_separator_color", Color(POPUP_SEPARATOR_COLOR));
         theme->popupSelectedTextColor_ =
@@ -223,8 +224,7 @@ private:
             indexerPattern->GetAttr<Color>("popup_unclicked_bg_area_color", Color(POPUP_UNCLICKED_BG_AREA_COLOR));
     }
 
-    static void ParseDimensionAttributes(const RefPtr<ThemeStyle>& indexerPattern,
-        const RefPtr<IndexerTheme>& theme)
+    static void ParseDimensionAttributes(const RefPtr<ThemeStyle>& indexerPattern, const RefPtr<IndexerTheme>& theme)
     {
         theme->popupTextSize_ =
             indexerPattern->GetAttr<Dimension>("popup_text_size", Dimension(POPUP_TEXT_SIZE, DimensionUnit::FP));
@@ -240,8 +240,7 @@ private:
             "focus_bg_outline_size", Dimension(FOCUS_BG_OUTLINE_SIZE, DimensionUnit::VP));
     }
 
-    static void ParseTextStyleAttributes(const RefPtr<ThemeStyle>& indexerPattern,
-        const RefPtr<IndexerTheme>& theme)
+    static void ParseTextStyleAttributes(const RefPtr<ThemeStyle>& indexerPattern, const RefPtr<IndexerTheme>& theme)
     {
         std::vector<std::string> fontFamilies;
         std::string defaultFamily = "HarmonyOS Sans";

@@ -32,8 +32,8 @@ private:
     friend class ImplClass;
     // the plugin manager guarantees that the key object continue to be valid until the plugin object is destroyed.
     // return MAGIC_CODE used to check if the plugin class correctly inherits the PluginClassBase class.
-    uint32_t SetImplClassKey(AbsImplClassKey &key);
-    AbsImplClassKey *implClassKey_ = nullptr;
+    uint32_t SetImplClassKey(AbsImplClassKey& key);
+    AbsImplClassKey* implClassKey_ = nullptr;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

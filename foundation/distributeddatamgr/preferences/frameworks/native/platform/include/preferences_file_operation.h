@@ -59,7 +59,7 @@
 namespace OHOS {
 namespace NativePreferences {
 
-static UNUSED_FUNCTION void *DBDlOpen()
+static UNUSED_FUNCTION void* DBDlOpen()
 {
 #ifndef _WIN32
     return dlopen("libarkdata_db_core.z.so", RTLD_LAZY);
@@ -68,7 +68,7 @@ static UNUSED_FUNCTION void *DBDlOpen()
 #endif
 }
 
-static UNUSED_FUNCTION int Mkdir(const std::string &filePath)
+static UNUSED_FUNCTION int Mkdir(const std::string& filePath)
 {
 #if defined(WINDOWS_PLATFORM)
     return mkdir(filePath.c_str());
@@ -77,7 +77,7 @@ static UNUSED_FUNCTION int Mkdir(const std::string &filePath)
 #endif
 }
 
-static UNUSED_FUNCTION int Access(const std::string &filePath)
+static UNUSED_FUNCTION int Access(const std::string& filePath)
 {
 #if defined(WINDOWS_PLATFORM)
     return _access(filePath.c_str(), FILE_EXIST);
@@ -86,7 +86,7 @@ static UNUSED_FUNCTION int Access(const std::string &filePath)
 #endif
 }
 
-static UNUSED_FUNCTION bool Fsync(const std::string &filePath)
+static UNUSED_FUNCTION bool Fsync(const std::string& filePath)
 {
 #if defined(WINDOWS_PLATFORM)
     int fd = _open(filePath.c_str(), _O_WRONLY, _S_IWRITE);
@@ -113,7 +113,7 @@ static UNUSED_FUNCTION bool Fsync(const std::string &filePath)
     return true;
 }
 
-static UNUSED_FUNCTION std::string ExtractFileName(const std::string &path)
+static UNUSED_FUNCTION std::string ExtractFileName(const std::string& path)
 {
     auto pos = path.rfind('/');
     if (pos == std::string::npos) {

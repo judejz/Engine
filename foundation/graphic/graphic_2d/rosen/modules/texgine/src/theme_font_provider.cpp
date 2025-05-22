@@ -44,7 +44,7 @@ std::shared_ptr<ThemeFontProvider> ThemeFontProvider::GetInstance() noexcept(tru
     return tfp;
 }
 
-int ThemeFontProvider::LoadFont(const std::string &familyName, const void *data, size_t datalen) noexcept(true)
+int ThemeFontProvider::LoadFont(const std::string& familyName, const void* data, size_t datalen) noexcept(true)
 {
     if (familyName.empty() || data == nullptr) {
         familyName_ = "";
@@ -77,7 +77,7 @@ int ThemeFontProvider::LoadFont(const std::string &familyName, const void *data,
     return SUCCESS;
 }
 
-std::shared_ptr<VariantFontStyleSet> ThemeFontProvider::MatchFamily(const std::string &familyName) noexcept(true)
+std::shared_ptr<VariantFontStyleSet> ThemeFontProvider::MatchFamily(const std::string& familyName) noexcept(true)
 {
     if (themeFontStyleSet_ != nullptr && (familyName == familyName_ || familyName.empty())) {
         return themeFontStyleSet_;

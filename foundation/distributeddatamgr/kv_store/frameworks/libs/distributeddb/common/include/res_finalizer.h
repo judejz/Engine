@@ -25,7 +25,7 @@ namespace DistributedDB {
 // function after where the resource allocated. Suggest using this RAII style instead of using goto statement.
 class ResFinalizer {
 public:
-    explicit ResFinalizer(const std::function<void(void)> &inFinalizer) : finalizer_(inFinalizer) {}
+    explicit ResFinalizer(const std::function<void(void)>& inFinalizer) : finalizer_(inFinalizer) {}
     ~ResFinalizer()
     {
         if (finalizer_) {
@@ -34,6 +34,7 @@ public:
     }
 
     DISABLE_COPY_ASSIGN_MOVE(ResFinalizer);
+
 private:
     std::function<void(void)> finalizer_;
 };

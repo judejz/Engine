@@ -226,7 +226,7 @@ DistributedKv::Blob JSUtil::VariantValue2Blob(const JSUtil::KvStoreVariant& valu
         data.push_back(JSUtil::BOOLEAN);
         data.push_back(static_cast<uint8_t>(*boolValue));
     }
-    uint8_t *res = nullptr;
+    uint8_t* res = nullptr;
     auto intValue = std::get_if<int32_t>(&value);
     if (intValue != nullptr) {
         uint32_t tmp = static_cast<uint32_t>(*intValue); // copy value, and make it available in stack space.
@@ -416,7 +416,7 @@ napi_status JSUtil::SetValue(napi_env env, const std::vector<uint8_t>& in, napi_
     return status;
 }
 
-template <typename T>
+template<typename T>
 void TypedArray2Vector(uint8_t* data, size_t length, napi_typedarray_type type, std::vector<T>& out)
 {
     auto convert = [&out](auto* data, size_t elements) {
@@ -474,8 +474,8 @@ napi_status JSUtil::GetValue(napi_env env, napi_value in, std::vector<int32_t>& 
     napi_value buffer = nullptr;
     size_t offset = 0;
     uint8_t* data = nullptr;
-    napi_status status = napi_get_typedarray_info(env, in, &type, &length,
-                                                  reinterpret_cast<void**>(&data), &buffer, &offset);
+    napi_status status =
+        napi_get_typedarray_info(env, in, &type, &length, reinterpret_cast<void**>(&data), &buffer, &offset);
     ZLOGD("array type=%{public}d length=%{public}d offset=%{public}d", (int)type, (int)length, (int)offset);
     CHECK_RETURN(status == napi_ok, "napi_get_typedarray_info failed!", napi_invalid_arg);
     CHECK_RETURN(type <= napi_int32_array, "is not int32 supported typed array!", napi_invalid_arg);
@@ -513,8 +513,8 @@ napi_status JSUtil::GetValue(napi_env env, napi_value in, std::vector<uint32_t>&
     napi_value buffer = nullptr;
     size_t offset = 0;
     uint8_t* data = nullptr;
-    napi_status status = napi_get_typedarray_info(env, in, &type, &length,
-                                                  reinterpret_cast<void**>(&data), &buffer, &offset);
+    napi_status status =
+        napi_get_typedarray_info(env, in, &type, &length, reinterpret_cast<void**>(&data), &buffer, &offset);
     ZLOGD("napi_get_typedarray_info type=%{public}d", (int)type);
     CHECK_RETURN(status == napi_ok, "napi_get_typedarray_info failed!", napi_invalid_arg);
     CHECK_RETURN((type <= napi_uint16_array) || (type == napi_uint32_array), "invalid type!", napi_invalid_arg);
@@ -552,8 +552,8 @@ napi_status JSUtil::GetValue(napi_env env, napi_value in, std::vector<int64_t>& 
     napi_value buffer = nullptr;
     size_t offset = 0;
     uint8_t* data = nullptr;
-    napi_status status = napi_get_typedarray_info(env, in, &type, &length,
-                                                  reinterpret_cast<void**>(&data), &buffer, &offset);
+    napi_status status =
+        napi_get_typedarray_info(env, in, &type, &length, reinterpret_cast<void**>(&data), &buffer, &offset);
     ZLOGD("array type=%{public}d length=%{public}d offset=%{public}d", (int)type, (int)length, (int)offset);
     CHECK_RETURN(status == napi_ok, "napi_get_typedarray_info failed!", napi_invalid_arg);
     CHECK_RETURN((type <= napi_uint32_array) || (type == napi_bigint64_array), "invalid type!", napi_invalid_arg);
@@ -785,7 +785,7 @@ napi_status JSUtil::SetValue(napi_env env, const std::list<DistributedKv::Entry>
     return status;
 }
 
-napi_status JSUtil::GetValue(napi_env env, napi_value jsValue, ValueObject::Type &valueObject)
+napi_status JSUtil::GetValue(napi_env env, napi_value jsValue, ValueObject::Type& valueObject)
 {
     napi_valuetype type = napi_undefined;
     napi_typeof(env, jsValue, &type);
@@ -808,7 +808,7 @@ napi_status JSUtil::GetValue(napi_env env, napi_value jsValue, ValueObject::Type
     }
     return napi_ok;
 }
-napi_status JSUtil::GetValue(napi_env env, napi_value in, std::vector<DistributedKv::Entry> &out, bool hasSchema)
+napi_status JSUtil::GetValue(napi_env env, napi_value in, std::vector<DistributedKv::Entry>& out, bool hasSchema)
 {
     out.clear();
     ZLOGD("napi_value -> std::vector<DistributedKv::Entry> ");
@@ -949,7 +949,7 @@ napi_status JSUtil::GetValue(napi_env env, napi_value in, DistributedKv::Options
     CHECK_RETURN(status == napi_ok, "get kvStoreType param failed", napi_invalid_arg);
     options.kvStoreType = static_cast<DistributedKv::KvStoreType>(kvStoreType);
 
-    JsSchema *jsSchema = nullptr;
+    JsSchema* jsSchema = nullptr;
     std::string strSchema;
     status = GetNamedProperty(env, in, "schema", jsSchema, true);
     CHECK_RETURN((status == napi_ok || GetNamedProperty(env, in, "schema", strSchema, true) == napi_ok),
@@ -986,8 +986,8 @@ napi_status JSUtil::SetValue(napi_env env, const DistributedKv::Options& in, nap
     return napi_invalid_arg;
 }
 
-napi_value JSUtil::DefineClass(napi_env env, const std::string& name,
-    const napi_property_descriptor* properties, size_t count, napi_callback newcb)
+napi_value JSUtil::DefineClass(napi_env env, const std::string& name, const napi_property_descriptor* properties,
+    size_t count, napi_callback newcb)
 {
     // base64("data.distributeddata") as rootPropName, i.e. global.<root>
     const std::string rootPropName = "ZGF0YS5kaXN0cmlidXRlZGRhdGE";
@@ -1081,14 +1081,14 @@ bool JSUtil::IsNull(napi_env env, napi_value value)
     return false;
 }
 
-napi_status JSUtil::GetValue(napi_env env, napi_value in, DataQuery &query)
+napi_status JSUtil::GetValue(napi_env env, napi_value in, DataQuery& query)
 {
     ZLOGD("napi_value -> std::GetValue DataQuery");
     napi_valuetype type = napi_undefined;
     napi_status nstatus = napi_typeof(env, in, &type);
     CHECK_RETURN((nstatus == napi_ok) && (type == napi_object), "invalid type", napi_invalid_arg);
-    PredicatesProxy *predicates = nullptr;
-    napi_unwrap(env, in, reinterpret_cast<void **>(&predicates));
+    PredicatesProxy* predicates = nullptr;
+    napi_unwrap(env, in, reinterpret_cast<void**>(&predicates));
     CHECK_RETURN((predicates != nullptr), "invalid type", napi_invalid_arg);
     Status status = KvUtils::ToQuery(*(predicates->predicates_), query);
     if (status != Status::SUCCESS) {
@@ -1097,7 +1097,7 @@ napi_status JSUtil::GetValue(napi_env env, napi_value in, DataQuery &query)
     return nstatus;
 }
 
-napi_status JSUtil::GetCurrentAbilityParam(napi_env env, ContextParam &param)
+napi_status JSUtil::GetCurrentAbilityParam(napi_env env, ContextParam& param)
 {
     auto ability = AbilityRuntime::GetCurrentAbility(env);
     if (ability == nullptr) {
@@ -1121,7 +1121,7 @@ napi_status JSUtil::GetCurrentAbilityParam(napi_env env, ContextParam &param)
     return napi_ok;
 }
 
-napi_status JSUtil::GetValue(napi_env env, napi_value in, ContextParam &param)
+napi_status JSUtil::GetValue(napi_env env, napi_value in, ContextParam& param)
 {
     if (in == nullptr) {
         ZLOGD("hasProp is false -> fa stage");

@@ -37,8 +37,8 @@ public:
     sptr<Surface> getSurfaceByKeyId(string keyId);
     shared_ptr<ImageReceiver> getImageReceiverByKeyId(string keyId);
     static void ReleaseReceiverById(string id);
-private:
 
+private:
     ImageReceiverManager() {}
     ImageHolderManager<ImageReceiver> receiverManager_;
 };

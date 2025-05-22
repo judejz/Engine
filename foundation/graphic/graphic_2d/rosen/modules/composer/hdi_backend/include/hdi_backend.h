@@ -38,10 +38,10 @@ struct PrepareCompleteParam {
     uint32_t screenId;
 };
 
-using OnScreenHotplugFunc = std::function<void(OutputPtr &output, bool connected, void* data)>;
+using OnScreenHotplugFunc = std::function<void(OutputPtr& output, bool connected, void* data)>;
 using OnScreenRefreshFunc = std::function<void(uint32_t deviceId, void* data)>;
-using OnPrepareCompleteFunc = std::function<void(sptr<Surface>& surface,
-                                                 const struct PrepareCompleteParam &param, void* data)>;
+using OnPrepareCompleteFunc =
+    std::function<void(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data)>;
 
 class HdiBackend {
 public:
@@ -52,15 +52,16 @@ public:
     RosenError RegPrepareComplete(OnPrepareCompleteFunc func, void* data);
     RosenError RegHwcDeadListener(OnHwcDeadCallback func, void* data);
     RosenError RegScreenVBlankIdleCallback(OnVBlankIdleCallback func, void* data);
-    void Repaint(const OutputPtr &output);
+    void Repaint(const OutputPtr& output);
     void ResetDevice();
     /* for RS end */
 
     /* only used for mock tests */
     RosenError SetHdiBackendDevice(HdiDevice* device);
-    void StartSample(const OutputPtr &output);
+    void StartSample(const OutputPtr& output);
     /* set a temporary period used only for VSyncSampler::GetHardwarePeriod interface */
-    void SetPendingMode(const OutputPtr &output, int64_t period, int64_t timestamp);
+    void SetPendingMode(const OutputPtr& output, int64_t period, int64_t timestamp);
+
 private:
     HdiBackend() = default;
     virtual ~HdiBackend() = default;
@@ -70,7 +71,7 @@ private:
     HdiBackend(HdiBackend&& rhs) = delete;
     HdiBackend& operator=(HdiBackend&& rhs) = delete;
 
-    HdiDevice *device_ = nullptr;
+    HdiDevice* device_ = nullptr;
     void* onHotPlugCbData_ = nullptr;
     void* onRefreshCbData_ = nullptr;
     void* onPrepareCompleteCbData_ = nullptr;
@@ -79,16 +80,16 @@ private:
     OnPrepareCompleteFunc onPrepareCompleteCb_ = nullptr;
     std::unordered_map<uint32_t, OutputPtr> outputs_;
 
-    static void OnHdiBackendHotPlugEvent(uint32_t deviceId, bool connected, void *data);
-    static void OnHdiBackendRefreshEvent(uint32_t deviceId, void *data);
+    static void OnHdiBackendHotPlugEvent(uint32_t deviceId, bool connected, void* data);
+    static void OnHdiBackendRefreshEvent(uint32_t deviceId, void* data);
     RosenError InitDevice();
     void OnHdiBackendConnected(uint32_t screenId, bool connected);
     void CreateHdiOutput(uint32_t screenId);
     void OnScreenHotplug(uint32_t screenId, bool connected);
     void OnScreenRefresh(uint32_t deviceId);
-    void ReorderLayerInfo(std::vector<LayerInfoPtr> &newLayerInfos);
-    void OnPrepareComplete(bool needFlush, const OutputPtr &output, std::vector<LayerInfoPtr> &newLayerInfos);
-    int32_t PrepareCompleteIfNeed(const OutputPtr &output, bool needFlush);
+    void ReorderLayerInfo(std::vector<LayerInfoPtr>& newLayerInfos);
+    void OnPrepareComplete(bool needFlush, const OutputPtr& output, std::vector<LayerInfoPtr>& newLayerInfos);
+    int32_t PrepareCompleteIfNeed(const OutputPtr& output, bool needFlush);
 };
 } // namespace Rosen
 } // namespace OHOS

@@ -227,7 +227,7 @@ bool DoSetProps(const uint8_t* data, size_t size)
     RSScreenCapability capability;
     std::string capName(STRING_LEN, GetData<char>());
     RSScreenProps prop = RSScreenProps(capName, GetData<uint32_t>(), GetData<uint64_t>());
-    std::vector<RSScreenProps> props = {prop};
+    std::vector<RSScreenProps> props = { prop };
     capability.SetProps(props);
     return true;
 }
@@ -383,7 +383,7 @@ bool DoWriteVector(const uint8_t* data, size_t size)
     RSScreenCapability capability;
     std::string capName(STRING_LEN, GetData<char>());
     RSScreenProps prop = RSScreenProps(capName, GetData<uint32_t>(), GetData<uint64_t>());
-    std::vector<RSScreenProps> props = {prop};
+    std::vector<RSScreenProps> props = { prop };
     Parcel parcel;
     capability.WriteVector(props, parcel);
     return true;
@@ -403,7 +403,7 @@ bool DoReadVector(const uint8_t* data, size_t size)
     // test
     std::string capName(STRING_LEN, GetData<char>());
     RSScreenProps prop = RSScreenProps(capName, GetData<uint32_t>(), GetData<uint64_t>());
-    std::vector<RSScreenProps> unmarProps = {prop};
+    std::vector<RSScreenProps> unmarProps = { prop };
     uint32_t unmarPropCount = GetData<uint32_t>();
     Parcel parcel;
     RSScreenCapability::ReadVector(unmarProps, unmarPropCount, parcel);
@@ -438,4 +438,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoReadVector(data, size);
     return 0;
 }
-

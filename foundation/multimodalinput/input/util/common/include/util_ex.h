@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef UTIL_EX_H
 #define UTIL_EX_H
 
@@ -34,7 +34,7 @@
 
 namespace OHOS {
 namespace MMI {
-template<class ...Ts>
+template<class... Ts>
 int32_t mprintf(int32_t fd, const char* fmt, Ts... args)
 {
     if (fmt == nullptr) {
@@ -58,14 +58,14 @@ int32_t mprintf(int32_t fd, const char* fmt, Ts... args)
     return ret;
 }
 
-template <class Enum>
+template<class Enum>
 constexpr auto EnumUnderlyingValue(Enum const e) -> typename std::underlying_type<Enum>::type
 {
     static_assert(std::is_enum<Enum>::value, "input value is not of enum class nor enum");
     return static_cast<typename std::underlying_type<Enum>::type>(e);
 }
 
-template <class Enum, class T>
+template<class Enum, class T>
 Enum EnumAdd(Enum const e, T val)
 {
     static_assert(std::is_enum<Enum>::value, "input value is not of enum class nor enum");

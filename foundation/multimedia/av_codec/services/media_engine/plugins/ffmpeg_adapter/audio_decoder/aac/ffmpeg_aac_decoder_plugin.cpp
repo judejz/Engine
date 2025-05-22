@@ -25,15 +25,15 @@ using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
 using namespace Ffmpeg;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegAACDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-FFmpegAACDecoderPlugin" };
 constexpr int MIN_CHANNELS = 1;
 constexpr int MAX_CHANNELS = 8;
 constexpr int32_t INPUT_BUFFER_SIZE_DEFAULT = 8192;
 constexpr int32_t OUTPUT_BUFFER_SIZE_DEFAULT = 4 * 1024 * 8;
-static std::vector<int32_t> supportedSampleRate = {96000, 88200, 64000, 48000, 44100, 32000, 24000,
-                                                   22050, 16000, 12000, 11025, 8000,  7350};
-static std::vector<int32_t> supportedSampleRates = {7350,  8000,  11025, 12000, 16000, 22050, 24000,
-                                                    32000, 44100, 48000, 64000, 88200, 96000};
+static std::vector<int32_t> supportedSampleRate = { 96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000,
+    12000, 11025, 8000, 7350 };
+static std::vector<int32_t> supportedSampleRates = { 7350, 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000,
+    64000, 88200, 96000 };
 } // namespace
 
 namespace OHOS {
@@ -42,8 +42,7 @@ namespace Plugins {
 namespace Ffmpeg {
 FFmpegAACDecoderPlugin::FFmpegAACDecoderPlugin(const std::string& name)
     : CodecPlugin(name), channels_(0), basePlugin(std::make_unique<FfmpegBaseDecoder>())
-{
-}
+{}
 
 FFmpegAACDecoderPlugin::~FFmpegAACDecoderPlugin()
 {
@@ -77,7 +76,7 @@ Status FFmpegAACDecoderPlugin::Stop()
     return Status::OK;
 }
 
-Status FFmpegAACDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status FFmpegAACDecoderPlugin::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     if (!CheckFormat(parameter)) {
         return Status::ERROR_INVALID_PARAMETER;
@@ -102,28 +101,28 @@ Status FFmpegAACDecoderPlugin::SetParameter(const std::shared_ptr<Meta> &paramet
     return basePlugin->OpenContext();
 }
 
-Status FFmpegAACDecoderPlugin::GetParameter(std::shared_ptr<Meta> &parameter)
+Status FFmpegAACDecoderPlugin::GetParameter(std::shared_ptr<Meta>& parameter)
 {
     parameter = basePlugin->GetFormat();
     return Status::OK;
 }
 
-Status FFmpegAACDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer)
+Status FFmpegAACDecoderPlugin::QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-Status FFmpegAACDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer)
+Status FFmpegAACDecoderPlugin::QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer)
 {
     return basePlugin->ProcessReceiveData(outputBuffer);
 }
 
-Status FFmpegAACDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers)
+Status FFmpegAACDecoderPlugin::GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers)
 {
     return Status::OK;
 }
 
-Status FFmpegAACDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers)
+Status FFmpegAACDecoderPlugin::GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers)
 {
     return Status::OK;
 }
@@ -138,7 +137,7 @@ Status FFmpegAACDecoderPlugin::Release()
     return basePlugin->Release();
 }
 
-bool FFmpegAACDecoderPlugin::CheckAdts(const std::shared_ptr<Meta> &format)
+bool FFmpegAACDecoderPlugin::CheckAdts(const std::shared_ptr<Meta>& format)
 {
     int type;
     if (format->GetData(Tag::AUDIO_AAC_IS_ADTS, type)) {
@@ -155,12 +154,12 @@ bool FFmpegAACDecoderPlugin::CheckAdts(const std::shared_ptr<Meta> &format)
     return true;
 }
 
-bool FFmpegAACDecoderPlugin::CheckSampleFormat(const std::shared_ptr<Meta> &format)
+bool FFmpegAACDecoderPlugin::CheckSampleFormat(const std::shared_ptr<Meta>& format)
 {
     return basePlugin->CheckSampleFormat(format, channels_);
 }
 
-bool FFmpegAACDecoderPlugin::CheckFormat(const std::shared_ptr<Meta> &format)
+bool FFmpegAACDecoderPlugin::CheckFormat(const std::shared_ptr<Meta>& format)
 {
     if (!CheckAdts(format) || !CheckChannelCount(format) || !CheckSampleRate(format)) {
         return false;
@@ -168,7 +167,7 @@ bool FFmpegAACDecoderPlugin::CheckFormat(const std::shared_ptr<Meta> &format)
     return true;
 }
 
-bool FFmpegAACDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta> &format)
+bool FFmpegAACDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta>& format)
 {
     if (!format->GetData(Tag::AUDIO_CHANNEL_COUNT, channels_)) {
         AVCODEC_LOGE("parameter channel_count missing");
@@ -181,7 +180,7 @@ bool FFmpegAACDecoderPlugin::CheckChannelCount(const std::shared_ptr<Meta> &form
     return true;
 }
 
-bool FFmpegAACDecoderPlugin::CheckSampleRate(const std::shared_ptr<Meta> &format) const
+bool FFmpegAACDecoderPlugin::CheckSampleRate(const std::shared_ptr<Meta>& format) const
 {
     int32_t sampleRate;
     if (!format->GetData(Tag::AUDIO_SAMPLE_RATE, sampleRate)) {

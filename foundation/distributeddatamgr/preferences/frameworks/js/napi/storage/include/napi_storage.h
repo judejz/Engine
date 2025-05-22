@@ -34,11 +34,11 @@ class StorageProxy {
 public:
     static void Init(napi_env env, napi_value exports);
     static napi_value New(napi_env env, napi_callback_info info);
-    static napi_status NewInstance(napi_env env, napi_value arg, napi_value *instance);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static napi_status NewInstance(napi_env env, napi_value arg, napi_value* instance);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
 
 private:
-    explicit StorageProxy(std::shared_ptr<OHOS::NativePreferences::Preferences> &value);
+    explicit StorageProxy(std::shared_ptr<OHOS::NativePreferences::Preferences>& value);
     ~StorageProxy();
 
     static napi_value GetValueSync(napi_env env, napi_callback_info info);
@@ -66,7 +66,7 @@ private:
     std::shared_ptr<PreferencesJsKit::UvQueue> uvQueue_;
     std::list<std::shared_ptr<PreferencesJsKit::JSPreferencesObserver>> dataObserver_;
 };
-} // namespace PreferencesJsKit
+} // namespace StorageJsKit
 } // namespace OHOS
 
 #endif // PREFERENCES_JSKIT_NAPI_PREFERENCE_H

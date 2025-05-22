@@ -29,7 +29,7 @@
 namespace OHOS {
 namespace MMI {
 
-void SetNamedProperty(const napi_env &env, napi_value &object, const std::string &name, int32_t value)
+void SetNamedProperty(const napi_env& env, napi_value& object, const std::string& name, int32_t value)
 {
     MMI_HILOGD("%{public}s=%{public}d", name.c_str(), value);
     napi_value napiValue;
@@ -37,7 +37,7 @@ void SetNamedProperty(const napi_env &env, napi_value &object, const std::string
     NAPI_CALL_RETURN_VOID(env, napi_set_named_property(env, object, name.c_str(), napiValue));
 }
 
-void SetNamedProperty(const napi_env &env, napi_value &object, const std::string &name, std::string value)
+void SetNamedProperty(const napi_env& env, napi_value& object, const std::string& name, std::string value)
 {
     MMI_HILOGD("%{public}s=%{public}s", name.c_str(), value.c_str());
     napi_value napiValue;
@@ -45,7 +45,7 @@ void SetNamedProperty(const napi_env &env, napi_value &object, const std::string
     NAPI_CALL_RETURN_VOID(env, napi_set_named_property(env, object, name.c_str(), napiValue));
 }
 
-bool GetNamedPropertyBool(const napi_env &env, const napi_value &object, const std::string &name, bool &ret)
+bool GetNamedPropertyBool(const napi_env& env, const napi_value& object, const std::string& name, bool& ret)
 {
     napi_value napiValue = {};
     napi_get_named_property(env, object, name.c_str(), &napiValue);
@@ -62,7 +62,7 @@ bool GetNamedPropertyBool(const napi_env &env, const napi_value &object, const s
     return true;
 }
 
-std::optional<int32_t> GetNamedPropertyInt32(const napi_env &env, const napi_value &object, const std::string &name)
+std::optional<int32_t> GetNamedPropertyInt32(const napi_env& env, const napi_value& object, const std::string& name)
 {
     napi_value napiValue = {};
     napi_get_named_property(env, object, name.c_str(), &napiValue);
@@ -85,7 +85,7 @@ std::optional<int32_t> GetNamedPropertyInt32(const napi_env &env, const napi_val
     return std::make_optional(ret);
 }
 
-napi_value GetPreKeys(const napi_env &env, const napi_value &value, std::set<int32_t> &params)
+napi_value GetPreKeys(const napi_env& env, const napi_value& value, std::set<int32_t>& params)
 {
     CALL_DEBUG_ENTER;
     uint32_t arrayLength = 0;
@@ -118,7 +118,7 @@ napi_value GetPreKeys(const napi_env &env, const napi_value &value, std::set<int
     return ret;
 }
 
-int32_t GetPreSubscribeId(Callbacks &callbacks, KeyEventMonitorInfo *event)
+int32_t GetPreSubscribeId(Callbacks& callbacks, KeyEventMonitorInfo* event)
 {
     CHKPR(event, ERROR_NULL_POINTER);
     auto it = callbacks.find(event->eventType);
@@ -130,8 +130,8 @@ int32_t GetPreSubscribeId(Callbacks &callbacks, KeyEventMonitorInfo *event)
     return it->second.front()->subscribeId;
 }
 
-int32_t DelEventCallbackRef(const napi_env &env, std::list<KeyEventMonitorInfo *> &info,
-    napi_value handler, int32_t &subscribeId)
+int32_t DelEventCallbackRef(
+    const napi_env& env, std::list<KeyEventMonitorInfo*>& info, napi_value handler, int32_t& subscribeId)
 {
     CALL_DEBUG_ENTER;
     for (auto iter = info.begin(); iter != info.end();) {
@@ -141,8 +141,8 @@ int32_t DelEventCallbackRef(const napi_env &env, std::list<KeyEventMonitorInfo *
         }
         if (handler != nullptr) {
             napi_value iterHandler = nullptr;
-            CHKRR(napi_get_reference_value(env, (*iter)->callback[0], &iterHandler),
-                GET_REFERENCE_VALUE, JS_CALLBACK_EVENT_FAILED);
+            CHKRR(napi_get_reference_value(env, (*iter)->callback[0], &iterHandler), GET_REFERENCE_VALUE,
+                JS_CALLBACK_EVENT_FAILED);
             bool isEquals = false;
             CHKRR(napi_strict_equals(env, handler, iterHandler, &isEquals), STRICT_EQUALS, JS_CALLBACK_EVENT_FAILED);
             if (isEquals) {
@@ -151,7 +151,7 @@ int32_t DelEventCallbackRef(const napi_env &env, std::list<KeyEventMonitorInfo *
                     MMI_HILOGW("current (*iter)->callback[0] is not nullptr");
                     (*iter)->callback[0] = nullptr;
                 }
-                KeyEventMonitorInfo *monitorInfo = *iter;
+                KeyEventMonitorInfo* monitorInfo = *iter;
                 info.erase(iter++);
                 if (info.empty()) {
                     subscribeId = monitorInfo->subscribeId;
@@ -169,7 +169,7 @@ int32_t DelEventCallbackRef(const napi_env &env, std::list<KeyEventMonitorInfo *
             MMI_HILOGW("(*iter)->callback[0] is not nullptr");
             (*iter)->callback[0] = nullptr;
         }
-        KeyEventMonitorInfo *monitorInfo = *iter;
+        KeyEventMonitorInfo* monitorInfo = *iter;
         info.erase(iter++);
         if (info.empty()) {
             subscribeId = monitorInfo->subscribeId;
@@ -182,7 +182,7 @@ int32_t DelEventCallbackRef(const napi_env &env, std::list<KeyEventMonitorInfo *
     return JS_CALLBACK_EVENT_SUCCESS;
 }
 
-int32_t AddEventCallback(const napi_env &env, Callbacks &callbacks, KeyEventMonitorInfo *event)
+int32_t AddEventCallback(const napi_env& env, Callbacks& callbacks, KeyEventMonitorInfo* event)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, ERROR_NULL_POINTER);
@@ -197,7 +197,7 @@ int32_t AddEventCallback(const napi_env &env, Callbacks &callbacks, KeyEventMoni
         return JS_CALLBACK_EVENT_FAILED;
     }
     auto it = callbacks.find(event->eventType);
-    for (const auto &iter : it->second) {
+    for (const auto& iter : it->second) {
         napi_value handler2 = nullptr;
         status = napi_get_reference_value(env, (*iter).callback[0], &handler2);
         if (status != napi_ok) {
@@ -219,7 +219,7 @@ int32_t AddEventCallback(const napi_env &env, Callbacks &callbacks, KeyEventMoni
     return JS_CALLBACK_EVENT_SUCCESS;
 }
 
-int32_t DelEventCallback(const napi_env &env, Callbacks &callbacks, KeyEventMonitorInfo *event, int32_t &subscribeId)
+int32_t DelEventCallback(const napi_env& env, Callbacks& callbacks, KeyEventMonitorInfo* event, int32_t& subscribeId)
 {
     CALL_DEBUG_ENTER;
     CHKPR(event, ERROR_NULL_POINTER);
@@ -227,7 +227,7 @@ int32_t DelEventCallback(const napi_env &env, Callbacks &callbacks, KeyEventMoni
         MMI_HILOGE("Callback doesn't exists");
         return JS_CALLBACK_EVENT_FAILED;
     }
-    auto &info = callbacks[event->eventType];
+    auto& info = callbacks[event->eventType];
     MMI_HILOGD("EventType:%{public}s, keyEventMonitorInfos:%{public}zu", event->eventType.c_str(), info.size());
     napi_value eventHandler = nullptr;
     if (event->callback[0] != nullptr) {
@@ -237,7 +237,7 @@ int32_t DelEventCallback(const napi_env &env, Callbacks &callbacks, KeyEventMoni
     return DelEventCallbackRef(env, info, eventHandler, subscribeId);
 }
 
-static void AsyncWorkFn(const napi_env &env, KeyEventMonitorInfo *event, napi_value &result)
+static void AsyncWorkFn(const napi_env& env, KeyEventMonitorInfo* event, napi_value& result)
 {
     CHKPV(event);
     CHKPV(event->keyOption);
@@ -248,7 +248,7 @@ static void AsyncWorkFn(const napi_env &env, KeyEventMonitorInfo *event, napi_va
     std::set<int32_t> preKeys = event->keyOption->GetPreKeys();
     int32_t i = 0;
     napi_value value;
-    for (const auto &preKey : preKeys) {
+    for (const auto& preKey : preKeys) {
         CHKRV(napi_create_int32(env, preKey, &value), CREATE_INT32);
         CHKRV(napi_set_element(env, arr, i, value), SET_ELEMENT);
         ++i;
@@ -262,10 +262,10 @@ static void AsyncWorkFn(const napi_env &env, KeyEventMonitorInfo *event, napi_va
 
 struct KeyEventMonitorInfoWorker {
     napi_env env { nullptr };
-    KeyEventMonitorInfo *reportEvent { nullptr };
+    KeyEventMonitorInfo* reportEvent { nullptr };
 };
 
-void UvQueueWorkAsyncCallback(uv_work_t *work, int32_t status)
+void UvQueueWorkAsyncCallback(uv_work_t* work, int32_t status)
 {
     CALL_DEBUG_ENTER;
     CHKPV(work);
@@ -276,10 +276,10 @@ void UvQueueWorkAsyncCallback(uv_work_t *work, int32_t status)
         return;
     }
     (void)status;
-    KeyEventMonitorInfoWorker *dataWorker = static_cast<KeyEventMonitorInfoWorker *>(work->data);
+    KeyEventMonitorInfoWorker* dataWorker = static_cast<KeyEventMonitorInfoWorker*>(work->data);
     delete work;
     work = nullptr;
-    KeyEventMonitorInfo *event = dataWorker->reportEvent;
+    KeyEventMonitorInfo* event = dataWorker->reportEvent;
     napi_env env = dataWorker->env;
     delete dataWorker;
     dataWorker = nullptr;
@@ -306,26 +306,27 @@ void UvQueueWorkAsyncCallback(uv_work_t *work, int32_t status)
     napi_close_handle_scope(env, scope);
 }
 
-void EmitAsyncCallbackWork(KeyEventMonitorInfo *reportEvent)
+void EmitAsyncCallbackWork(KeyEventMonitorInfo* reportEvent)
 {
     CALL_DEBUG_ENTER;
     CHKPV(reportEvent);
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     CHKRV(napi_get_uv_event_loop(reportEvent->env, &loop), GET_UV_EVENT_LOOP);
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHKPV(work);
-    KeyEventMonitorInfoWorker *dataWorker = new (std::nothrow) KeyEventMonitorInfoWorker();
+    KeyEventMonitorInfoWorker* dataWorker = new (std::nothrow) KeyEventMonitorInfoWorker();
     if (dataWorker == nullptr) {
         MMI_HILOGE("dataWorker is nullptr");
         delete work;
         return;
     }
-    reportEvent->delCallback = [dataWorker]() {dataWorker->reportEvent = nullptr;};
+    reportEvent->delCallback = [dataWorker]() { dataWorker->reportEvent = nullptr; };
     dataWorker->env = reportEvent->env;
     dataWorker->reportEvent = reportEvent;
-    work->data = static_cast<void *>(dataWorker);
+    work->data = static_cast<void*>(dataWorker);
 
-    int32_t ret = uv_queue_work_with_qos(loop, work, [](uv_work_t *work) {}, UvQueueWorkAsyncCallback, uv_qos_user_initiated);
+    int32_t ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, UvQueueWorkAsyncCallback, uv_qos_user_initiated);
     if (ret != 0) {
         delete dataWorker;
         delete work;

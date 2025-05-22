@@ -22,9 +22,7 @@ namespace OHOS {
 namespace Media {
 class ImageReceiverBufferProcessor : public IBufferProcessor {
 public:
-    explicit ImageReceiverBufferProcessor(ImageReceiver* receiver) : receiver_(receiver)
-    {
-    }
+    explicit ImageReceiverBufferProcessor(ImageReceiver* receiver) : receiver_(receiver) {}
     ~ImageReceiverBufferProcessor()
     {
         receiver_ = nullptr;
@@ -35,6 +33,7 @@ public:
             receiver_->ReleaseBuffer(buffer);
         }
     }
+
 private:
     ImageReceiver* receiver_ = nullptr;
 };

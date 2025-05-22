@@ -267,5 +267,5 @@ const CJUICommonShapeModifier* GetCJUICommonShapeModifier()
         ResetShapeForegroundColor };
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

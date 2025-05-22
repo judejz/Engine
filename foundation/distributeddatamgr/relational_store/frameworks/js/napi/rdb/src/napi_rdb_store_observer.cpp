@@ -22,18 +22,14 @@ using namespace OHOS::Rdb;
 using namespace OHOS::AppDataMgrJsKit;
 
 namespace OHOS::RdbJsKit {
-NapiRdbStoreObserver::NapiRdbStoreObserver(napi_env env, napi_value callback) : NapiUvQueue(env, callback)
-{
-}
+NapiRdbStoreObserver::NapiRdbStoreObserver(napi_env env, napi_value callback) : NapiUvQueue(env, callback) {}
 
-NapiRdbStoreObserver::~NapiRdbStoreObserver() noexcept
-{
-}
+NapiRdbStoreObserver::~NapiRdbStoreObserver() noexcept {}
 
-void NapiRdbStoreObserver::OnChange(const std::vector<std::string> &devices)
+void NapiRdbStoreObserver::OnChange(const std::vector<std::string>& devices)
 {
     LOG_INFO("NapiRdbStoreObserver::OnChange begin.");
-    CallFunction([devices](napi_env env, int &argc, napi_value *argv) {
+    CallFunction([devices](napi_env env, int& argc, napi_value* argv) {
         argc = 1;
         if (argv == nullptr) {
             LOG_ERROR("NapiRdbStoreObserver::CallFunction error.");

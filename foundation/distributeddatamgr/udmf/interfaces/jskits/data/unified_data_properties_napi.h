@@ -33,8 +33,8 @@ public:
 
 private:
     static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static UnifiedDataPropertiesNapi *GetPropertiesNapi(
+    static void Destructor(napi_env env, void* data, void* hint);
+    static UnifiedDataPropertiesNapi* GetPropertiesNapi(
         napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
     static napi_value GetExtras(napi_env env, napi_callback_info info);
     static napi_value SetExtras(napi_env env, napi_callback_info info);

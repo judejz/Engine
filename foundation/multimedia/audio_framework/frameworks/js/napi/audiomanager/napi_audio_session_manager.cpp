@@ -32,15 +32,14 @@ static __thread napi_ref g_sessionMgrConstructor = nullptr;
 
 const std::string AUDIO_SESSION_MGR_NAPI_CLASS_NAME = "AudioSessionManager";
 
-NapiAudioSessionMgr::NapiAudioSessionMgr()
-    : env_(nullptr), audioSessionMngr_(nullptr) {}
+NapiAudioSessionMgr::NapiAudioSessionMgr() : env_(nullptr), audioSessionMngr_(nullptr) {}
 
 NapiAudioSessionMgr::~NapiAudioSessionMgr() = default;
 
-void NapiAudioSessionMgr::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void NapiAudioSessionMgr::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
     if (nativeObject != nullptr) {
-        auto obj = static_cast<NapiAudioSessionMgr *>(nativeObject);
+        auto obj = static_cast<NapiAudioSessionMgr*>(nativeObject);
         ObjectRefMap<NapiAudioSessionMgr>::DecreaseRef(obj);
     }
     AUDIO_INFO_LOG("Destructor is successful");
@@ -54,9 +53,9 @@ napi_value NapiAudioSessionMgr::Construct(napi_env env, napi_callback_info info)
     NapiParamUtils::GetUndefinedValue(env);
 
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data);
     unique_ptr<NapiAudioSessionMgr> napiSessionMgr = make_unique<NapiAudioSessionMgr>();
     CHECK_AND_RETURN_RET_LOG(napiSessionMgr != nullptr, result, "No memory");
@@ -65,8 +64,8 @@ napi_value NapiAudioSessionMgr::Construct(napi_env env, napi_callback_info info)
     napiSessionMgr->audioSessionMngr_ = AudioSessionManager::GetInstance();
     ObjectRefMap<NapiAudioSessionMgr>::Insert(napiSessionMgr.get());
 
-    status = napi_wrap(env, thisVar, static_cast<void*>(napiSessionMgr.get()),
-        NapiAudioSessionMgr::Destructor, nullptr, nullptr);
+    status = napi_wrap(
+        env, thisVar, static_cast<void*>(napiSessionMgr.get()), NapiAudioSessionMgr::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         ObjectRefMap<NapiAudioSessionMgr>::Erase(napiSessionMgr.get());
         return result;
@@ -145,11 +144,11 @@ napi_value NapiAudioSessionMgr::ActivateAudioSession(napi_env env, napi_callback
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetAudioSessionStrategy(env, context->audioSessionStrategy, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "getAudioSessionStrategy failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "getAudioSessionStrategy failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -162,16 +161,15 @@ napi_value NapiAudioSessionMgr::ActivateAudioSession(napi_env env, napi_callback
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioSessionMgr*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiSessionMgr = objectGuard.GetPtr();
+        auto* napiSessionMgr = objectGuard.GetPtr();
         context->intValue = napiSessionMgr->audioSessionMngr_->ActivateAudioSession(context->audioSessionStrategy);
         if (context->intValue != SUCCESS) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueInt32(env, context->intValue, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueInt32(env, context->intValue, output); };
     return NapiAsyncWork::Enqueue(env, context, "ActivateAudioSession", executor, complete);
 }
 
@@ -189,16 +187,15 @@ napi_value NapiAudioSessionMgr::DeactivateAudioSession(napi_env env, napi_callba
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioSessionMgr*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiSessionMgr = objectGuard.GetPtr();
+        auto* napiSessionMgr = objectGuard.GetPtr();
         context->intValue = napiSessionMgr->audioSessionMngr_->DeactivateAudioSession();
         if (context->intValue != SUCCESS) {
             context->SignError(NAPI_ERR_SYSTEM);
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueInt32(env, context->intValue, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueInt32(env, context->intValue, output); };
     return NapiAsyncWork::Enqueue(env, context, "DeactivateAudioSession", executor, complete);
 }
 
@@ -213,10 +210,10 @@ napi_value NapiAudioSessionMgr::IsAudioSessionActivated(napi_env env, napi_callb
     }
     context->GetCbInfo(env, info);
 
-    CHECK_AND_RETURN_RET_LOG(CheckContextStatus(context), result,  "context object state is error.");
+    CHECK_AND_RETURN_RET_LOG(CheckContextStatus(context), result, "context object state is error.");
     auto obj = reinterpret_cast<NapiAudioSessionMgr*>(context->native);
     ObjectRefMap objectGuard(obj);
-    auto *napiSessionMgr = objectGuard.GetPtr();
+    auto* napiSessionMgr = objectGuard.GetPtr();
     if (napiSessionMgr == nullptr || napiSessionMgr->audioSessionMngr_ == nullptr) {
         AUDIO_ERR_LOG("The napiSessionMgr or audioSessionMngr is nullptr");
         return nullptr;
@@ -226,29 +223,29 @@ napi_value NapiAudioSessionMgr::IsAudioSessionActivated(napi_env env, napi_callb
     return result;
 }
 
-void NapiAudioSessionMgr::RegisterCallback(napi_env env, napi_value jsThis,
-    napi_value *args, const std::string &cbName)
+void NapiAudioSessionMgr::RegisterCallback(napi_env env, napi_value jsThis, napi_value* args, const std::string& cbName)
 {
     if (!cbName.compare(AUDIOSESSION_CALLBACK_NAME)) {
-        NapiAudioSessionMgr *napiSessionMgr = nullptr;
-        napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiSessionMgr));
-        CHECK_AND_RETURN_LOG((status == napi_ok) && (napiSessionMgr != nullptr) &&
-            (napiSessionMgr->audioSessionMngr_ != nullptr), "Failed to retrieve session mgr napi instance.");
+        NapiAudioSessionMgr* napiSessionMgr = nullptr;
+        napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiSessionMgr));
+        CHECK_AND_RETURN_LOG(
+            (status == napi_ok) && (napiSessionMgr != nullptr) && (napiSessionMgr->audioSessionMngr_ != nullptr),
+            "Failed to retrieve session mgr napi instance.");
         RegisterAudioSessionCallback(env, args, cbName, napiSessionMgr);
     } else {
         AUDIO_ERR_LOG("NapiAudioSessionMgr::No such callback supported");
-        NapiAudioError::ThrowError(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of type is not supported");
     }
 }
 
-void NapiAudioSessionMgr::RegisterAudioSessionCallback(napi_env env, napi_value *args,
-    const std::string &cbName, NapiAudioSessionMgr *napiSessionMgr)
+void NapiAudioSessionMgr::RegisterAudioSessionCallback(
+    napi_env env, napi_value* args, const std::string& cbName, NapiAudioSessionMgr* napiSessionMgr)
 {
     if (!napiSessionMgr->audioSessionCallbackNapi_) {
         napiSessionMgr->audioSessionCallbackNapi_ = std::make_shared<NapiAudioSessionCallback>(env);
-        CHECK_AND_RETURN_LOG(napiSessionMgr->audioSessionCallbackNapi_ != nullptr,
-            "NapiAudioSessionMgr: Memory Allocation Failed !!");
+        CHECK_AND_RETURN_LOG(
+            napiSessionMgr->audioSessionCallbackNapi_ != nullptr, "NapiAudioSessionMgr: Memory Allocation Failed !!");
 
         int32_t ret =
             napiSessionMgr->audioSessionMngr_->SetAudioSessionCallback(napiSessionMgr->audioSessionCallbackNapi_);
@@ -270,24 +267,28 @@ napi_value NapiAudioSessionMgr::On(napi_env env, napi_callback_info info)
     napi_value undefinedResult = nullptr;
     napi_get_undefined(env, &undefinedResult);
 
-    napi_value args[requireArgc + PARAM1] = {nullptr, nullptr, nullptr};
+    napi_value args[requireArgc + PARAM1] = { nullptr, nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && argc == requireArgc, NapiAudioError::ThrowErrorAndReturn(env,
-        NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"), "status for arguments error");
+    CHECK_AND_RETURN_RET_LOG(status == napi_ok && argc == requireArgc,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID, "mandatory parameters are left unspecified"),
+        "status for arguments error");
 
     napi_valuetype eventType = napi_undefined;
     napi_typeof(env, args[PARAM0], &eventType);
-    CHECK_AND_RETURN_RET_LOG(eventType == napi_string, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of eventType must be string"), "eventType error");
+    CHECK_AND_RETURN_RET_LOG(eventType == napi_string,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string"),
+        "eventType error");
     std::string callbackName = NapiParamUtils::GetStringArgument(env, args[PARAM0]);
     AUDIO_DEBUG_LOG("AudioStreamMgrNapi: On callbackName: %{public}s", callbackName.c_str());
 
     napi_valuetype handler = napi_undefined;
     napi_typeof(env, args[PARAM1], &handler);
-    CHECK_AND_RETURN_RET_LOG(
-        handler == napi_function, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of handler must be function"), "handler is invalid");
+    CHECK_AND_RETURN_RET_LOG(handler == napi_function,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of handler must be function"),
+        "handler is invalid");
     RegisterCallback(env, jsThis, args, callbackName);
     return undefinedResult;
 }
@@ -295,10 +296,11 @@ napi_value NapiAudioSessionMgr::On(napi_env env, napi_callback_info info)
 void NapiAudioSessionMgr::UnregisterCallback(napi_env env, napi_value jsThis)
 {
     AUDIO_INFO_LOG("UnregisterCallback");
-    NapiAudioSessionMgr *napiSessionMgr = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiSessionMgr));
-    CHECK_AND_RETURN_LOG((status == napi_ok) && (napiSessionMgr != nullptr) &&
-        (napiSessionMgr->audioSessionMngr_ != nullptr), "Failed to retrieve session mgr  instance.");
+    NapiAudioSessionMgr* napiSessionMgr = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiSessionMgr));
+    CHECK_AND_RETURN_LOG(
+        (status == napi_ok) && (napiSessionMgr != nullptr) && (napiSessionMgr->audioSessionMngr_ != nullptr),
+        "Failed to retrieve session mgr  instance.");
 
     int32_t ret = napiSessionMgr->audioSessionMngr_->UnsetAudioSessionCallback();
     if (ret) {
@@ -312,17 +314,17 @@ void NapiAudioSessionMgr::UnregisterCallback(napi_env env, napi_value jsThis)
     AUDIO_ERR_LOG("Unset AudioSessionCallback Success");
 }
 
-void NapiAudioSessionMgr::UnregisterCallbackCarryParam(napi_env env, napi_value jsThis, napi_value *args)
+void NapiAudioSessionMgr::UnregisterCallbackCarryParam(napi_env env, napi_value jsThis, napi_value* args)
 {
     AUDIO_INFO_LOG("UnregisterCallback");
-    NapiAudioSessionMgr *napiSessionMgr = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiSessionMgr));
-    CHECK_AND_RETURN_LOG((status == napi_ok) && (napiSessionMgr != nullptr) &&
-        (napiSessionMgr->audioSessionMngr_ != nullptr), "Failed to retrieve session mgr  instance.");
+    NapiAudioSessionMgr* napiSessionMgr = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiSessionMgr));
+    CHECK_AND_RETURN_LOG(
+        (status == napi_ok) && (napiSessionMgr != nullptr) && (napiSessionMgr->audioSessionMngr_ != nullptr),
+        "Failed to retrieve session mgr  instance.");
     if (!napiSessionMgr->audioSessionCallbackNapi_) {
         napiSessionMgr->audioSessionCallbackNapi_ = std::make_shared<NapiAudioSessionCallback>(env);
-        CHECK_AND_RETURN_LOG(napiSessionMgr->audioSessionCallbackNapi_ != nullptr,
-            "Memory Allocation Failed !!");
+        CHECK_AND_RETURN_LOG(napiSessionMgr->audioSessionCallbackNapi_ != nullptr, "Memory Allocation Failed !!");
         int32_t ret =
             napiSessionMgr->audioSessionMngr_->UnsetAudioSessionCallback(napiSessionMgr->audioSessionCallbackNapi_);
         CHECK_AND_RETURN_LOG(ret == SUCCESS, "Unregister Callback CarryParam Failed");
@@ -341,7 +343,7 @@ napi_value NapiAudioSessionMgr::Off(napi_env env, napi_callback_info info)
     napi_value undefinedResult = nullptr;
     napi_get_undefined(env, &undefinedResult);
 
-    napi_value args[requireArgc + PARAM1] = {nullptr, nullptr};
+    napi_value args[requireArgc + PARAM1] = { nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
     if (status != napi_ok || argc < requireArgc) {
@@ -352,8 +354,10 @@ napi_value NapiAudioSessionMgr::Off(napi_env env, napi_callback_info info)
 
     napi_valuetype eventType = napi_undefined;
     napi_typeof(env, args[PARAM0], &eventType);
-    CHECK_AND_RETURN_RET_LOG(eventType == napi_string, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_INPUT_INVALID,
-        "incorrect parameter types: The type of eventType must be string"), "event error");
+    CHECK_AND_RETURN_RET_LOG(eventType == napi_string,
+        NapiAudioError::ThrowErrorAndReturn(
+            env, NAPI_ERR_INPUT_INVALID, "incorrect parameter types: The type of eventType must be string"),
+        "event error");
     std::string callbackName = NapiParamUtils::GetStringArgument(env, args[PARAM0]);
     if (!callbackName.compare(AUDIOSESSION_CALLBACK_NAME)) {
         napi_valuetype handler = napi_undefined;
@@ -365,10 +369,10 @@ napi_value NapiAudioSessionMgr::Off(napi_env env, napi_callback_info info)
         }
     } else {
         AUDIO_ERR_LOG("NapiAudioSessionMgr::No such callback supported");
-        NapiAudioError::ThrowError(env, NAPI_ERR_INVALID_PARAM,
-            "parameter verification failed: The param of type is not supported");
+        NapiAudioError::ThrowError(
+            env, NAPI_ERR_INVALID_PARAM, "parameter verification failed: The param of type is not supported");
     }
     return undefinedResult;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

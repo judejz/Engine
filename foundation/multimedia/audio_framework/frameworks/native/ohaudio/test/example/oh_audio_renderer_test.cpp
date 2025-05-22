@@ -28,15 +28,15 @@
 extern "C" {
 #endif
 namespace AudioTestConstants {
-    constexpr int32_t FIRST_ARG_IDX = 1;
-    constexpr int32_t SECOND_ARG_IDX = 2;
-    constexpr int32_t THIRD_ARG_IDX = 3;
-    constexpr int32_t FOUR_ARG_IDX = 4;
-    constexpr int32_t FIFTH_ARG_IDX = 5;
-    constexpr int32_t SIXTH_ARG_IDX = 6;
-    constexpr int32_t SEVEN_ARG_IDX = 7;
-    constexpr int32_t WAIT_INTERVAL = 1000;
-}
+constexpr int32_t FIRST_ARG_IDX = 1;
+constexpr int32_t SECOND_ARG_IDX = 2;
+constexpr int32_t THIRD_ARG_IDX = 3;
+constexpr int32_t FOUR_ARG_IDX = 4;
+constexpr int32_t FIFTH_ARG_IDX = 5;
+constexpr int32_t SIXTH_ARG_IDX = 6;
+constexpr int32_t SEVEN_ARG_IDX = 7;
+constexpr int32_t WAIT_INTERVAL = 1000;
+} // namespace AudioTestConstants
 
 std::string g_filePath = "/data/data/oh_test_audio.pcm";
 FILE* g_file = nullptr;
@@ -48,10 +48,7 @@ int32_t g_sampleFormat = 1;
 int32_t g_frameSize = 240;
 float g_speed = 1.0f;
 
-static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer, void* userData, void* buffer, int32_t bufferLen)
 {
     size_t readCount = fread(buffer, bufferLen, 1, g_file);
     if (!readCount) {
@@ -66,38 +63,32 @@ static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer,
     return 0;
 }
 
-static int32_t AudioErrCallback(OH_AudioRenderer* renderer,
-    void* userData,
-    OH_AudioStream_Result error)
+static int32_t AudioErrCallback(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_Result error)
 {
     printf("recv err : code %d \n", error);
     return 0;
 }
 
-static int32_t AudioInterruptCallback(OH_AudioRenderer* renderer,
-    void* userData,
-    OH_AudioInterrupt_ForceType type,
-    OH_AudioInterrupt_Hint hint)
+static int32_t AudioInterruptCallback(
+    OH_AudioRenderer* renderer, void* userData, OH_AudioInterrupt_ForceType type, OH_AudioInterrupt_Hint hint)
 {
     printf("recv interrupt event : type: %d hint: %d \n", type, hint);
     return 0;
 }
 
-static int32_t AudioEventCallback(OH_AudioRenderer* renderer,
-    void* userData,
-    OH_AudioStream_Event event)
+static int32_t AudioEventCallback(OH_AudioRenderer* renderer, void* userData, OH_AudioStream_Event event)
 {
     printf("recv event : event: %d \n", event);
     return 0;
 }
 
-static void AudioRendererDeviceChangeCb(OH_AudioRenderer* renderer, void* userData,
-    OH_AudioStream_DeviceChangeReason reason)
+static void AudioRendererDeviceChangeCb(
+    OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason)
 {
     printf("AudioRendererDeviceChangeCb reason: %d \n", reason);
 }
 
-void PlayerTest(char *argv[])
+void PlayerTest(char* argv[])
 {
     OH_AudioStream_Result ret;
 
@@ -166,7 +157,7 @@ void PlayerTest(char *argv[])
     printf("destroy builder ret: %d \n", ret);
 }
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     printf("start \n");
     if ((argv == nullptr) || (argc < AudioTestConstants::SIXTH_ARG_IDX)) {

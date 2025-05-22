@@ -22,9 +22,9 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFile {
 namespace {
-    constexpr int32_t PARAMS_NUMBER_THREE = 3;
-    constexpr int32_t DEFAULT_RESULT = -100;
-}
+constexpr int32_t PARAMS_NUMBER_THREE = 3;
+constexpr int32_t DEFAULT_RESULT = -100;
+} // namespace
 enum COMMON_NUM {
     ZERO = 0,
     ONE = 1,
@@ -198,7 +198,7 @@ public:
     FileNExporter(napi_env env, napi_value exports);
     ~FileNExporter() override;
 };
-}  // namespace ModuleFile
-}  // namespace DistributedFS
-}  // namespace OHOS
+} // namespace ModuleFile
+} // namespace DistributedFS
+} // namespace OHOS
 #endif // INTERFACES_KITS_JS_SRC_MOD_FILE_CLASS_FILE_FILE_N_EXPORTER_H

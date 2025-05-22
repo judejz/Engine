@@ -30,29 +30,29 @@ using namespace OHOS;
 using namespace OHOS::AudioStandard;
 
 namespace {
-    constexpr int32_t ARGS_INDEX_THREE = 3;
-    constexpr int32_t ARGS_INDEX_TWO = 2;
-    constexpr int32_t ARGS_COUNT_TWO = 2;
-    constexpr int32_t ARGS_COUNT_THREE = 3;
-    constexpr int32_t ARGS_COUNT_FOUR = 4;
-    constexpr int32_t SUCCESS = 0;
+constexpr int32_t ARGS_INDEX_THREE = 3;
+constexpr int32_t ARGS_INDEX_TWO = 2;
+constexpr int32_t ARGS_COUNT_TWO = 2;
+constexpr int32_t ARGS_COUNT_THREE = 3;
+constexpr int32_t ARGS_COUNT_FOUR = 4;
+constexpr int32_t SUCCESS = 0;
 #ifndef LATENCY_ACCURACY_TEST
-    constexpr int32_t STOP_BUFFER_POSITION = 700000;
-    constexpr int32_t PAUSE_BUFFER_POSITION = 1400000;
-    constexpr int32_t PAUSE_RENDER_TIME_SECONDS = 1;
-    constexpr int32_t STOP_RENDER_TIME_SECONDS = 1;
-    constexpr float TRACK_VOLUME = 0.2f;
+constexpr int32_t STOP_BUFFER_POSITION = 700000;
+constexpr int32_t PAUSE_BUFFER_POSITION = 1400000;
+constexpr int32_t PAUSE_RENDER_TIME_SECONDS = 1;
+constexpr int32_t STOP_RENDER_TIME_SECONDS = 1;
+constexpr float TRACK_VOLUME = 0.2f;
 #endif // LATENCY_ACCURACY_TEST
-    
-    constexpr int32_t SAMPLE_FORMAT_U8 = 8;
-    constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
-    constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
-    constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
-}
+
+constexpr int32_t SAMPLE_FORMAT_U8 = 8;
+constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
+constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
+constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
+} // namespace
 
 class AudioRendererCallbackTestImpl : public AudioRendererCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override {}
+    void OnInterrupt(const InterruptEvent& interruptEvent) override {}
     void OnStateChange(const RendererState state, const StateChangeCmdType __attribute__((unused)) cmdType) override
     {
         AUDIO_DEBUG_LOG("AudioRendererCallbackTestImpl:: OnStateChange");
@@ -96,8 +96,7 @@ public:
             AUDIO_INFO_LOG("AudioRendererTest: channel %{public}d", *i);
         }
 
-        vector<AudioEncodingType> supportedEncodingTypes
-                                    = AudioRenderer::GetSupportedEncodingTypes();
+        vector<AudioEncodingType> supportedEncodingTypes = AudioRenderer::GetSupportedEncodingTypes();
         AUDIO_INFO_LOG("AudioRendererTest: Supported encoding types:");
         for (auto i = supportedEncodingTypes.begin(); i != supportedEncodingTypes.end(); ++i) {
             AUDIO_INFO_LOG("AudioRendererTest: encoding type %{public}d", *i);
@@ -110,11 +109,11 @@ public:
         }
     }
 
-    void GetRendererStreamInfo(const unique_ptr<AudioRenderer> &audioRenderer) const
+    void GetRendererStreamInfo(const unique_ptr<AudioRenderer>& audioRenderer) const
     {
         AUDIO_INFO_LOG("AudioRendererTest: GetRendererInfo:");
         AudioRendererInfo rendererInfo;
-        if (audioRenderer->GetRendererInfo(rendererInfo) ==  SUCCESS) {
+        if (audioRenderer->GetRendererInfo(rendererInfo) == SUCCESS) {
             AUDIO_INFO_LOG("AudioRendererTest: Get ContentType: %{public}d", rendererInfo.contentType);
             AUDIO_INFO_LOG("AudioRendererTest: Get StreamUsage: %{public}d", rendererInfo.streamUsage);
         } else {
@@ -123,7 +122,7 @@ public:
 
         AUDIO_INFO_LOG("AudioRendererTest: GetStreamInfo:");
         AudioStreamInfo streamInfo;
-        if (audioRenderer->GetStreamInfo(streamInfo) ==  SUCCESS) {
+        if (audioRenderer->GetStreamInfo(streamInfo) == SUCCESS) {
             AUDIO_INFO_LOG("AudioRendererTest: Get AudioSamplingRate: %{public}d", streamInfo.samplingRate);
             AUDIO_INFO_LOG("AudioRendererTest: Get AudioEncodingType: %{public}d", streamInfo.encoding);
             AUDIO_INFO_LOG("AudioRendererTest: Get AudioSampleFormat: %{public}d", streamInfo.format);
@@ -133,7 +132,7 @@ public:
         }
     }
 
-    bool InitRender(const unique_ptr<AudioRenderer> &audioRenderer) const
+    bool InitRender(const unique_ptr<AudioRenderer>& audioRenderer) const
     {
         AUDIO_INFO_LOG("AudioRendererTest: Starting renderer");
         if (!audioRenderer->Start()) {
@@ -154,8 +153,8 @@ public:
     }
 
 #ifndef LATENCY_ACCURACY_TEST
-    bool TestPauseStop(const unique_ptr<AudioRenderer> &audioRenderer, bool &pauseTested, bool &stopTested,
-                       FILE &wavFile) const
+    bool TestPauseStop(
+        const unique_ptr<AudioRenderer>& audioRenderer, bool& pauseTested, bool& stopTested, FILE& wavFile) const
     {
         int64_t currFilePos = ftell(&wavFile);
         if (!stopTested && (currFilePos > STOP_BUFFER_POSITION) && audioRenderer->Stop()) {
@@ -166,14 +165,12 @@ public:
                 AUDIO_ERR_LOG("resume stream failed");
                 return false;
             }
-        } else if (!pauseTested && (currFilePos > PAUSE_BUFFER_POSITION)
-                   && audioRenderer->Pause()) {
+        } else if (!pauseTested && (currFilePos > PAUSE_BUFFER_POSITION) && audioRenderer->Pause()) {
             pauseTested = true;
             sleep(PAUSE_RENDER_TIME_SECONDS);
             AUDIO_INFO_LOG("Audio render resume");
             if (audioRenderer->SetVolume(1.0) == SUCCESS) {
-                AUDIO_INFO_LOG("AudioRendererTest: after resume volume set to: %{public}f",
-                               audioRenderer->GetVolume());
+                AUDIO_INFO_LOG("AudioRendererTest: after resume volume set to: %{public}f", audioRenderer->GetVolume());
             }
             if (!audioRenderer->Flush()) {
                 AUDIO_ERR_LOG("AudioRendererTest: flush failed");
@@ -189,7 +186,7 @@ public:
     }
 #endif // LATENCY_ACCURACY_TEST
 
-    bool GetBufferLen(const unique_ptr<AudioRenderer> &audioRenderer, size_t &bufferLen) const
+    bool GetBufferLen(const unique_ptr<AudioRenderer>& audioRenderer, size_t& bufferLen) const
     {
         if (audioRenderer->GetBufferSize(bufferLen)) {
             return false;
@@ -204,7 +201,7 @@ public:
         return true;
     }
 
-    bool StartRender(const unique_ptr<AudioRenderer> &audioRenderer, FILE* wavFile) const
+    bool StartRender(const unique_ptr<AudioRenderer>& audioRenderer, FILE* wavFile) const
     {
         size_t bufferLen = 0;
         if (!GetBufferLen(audioRenderer, bufferLen)) {
@@ -227,7 +224,7 @@ public:
         bool pauseTested = false;
 #endif // LATENCY_ACCURACY_TEST
 #ifdef LATENCY_ACCURACY_TEST
-        uint32_t writeCount {0};
+        uint32_t writeCount { 0 };
 #endif // LATENCY_ACCURACY_TEST
 
         while (!feof(wavFile)) {
@@ -244,8 +241,7 @@ public:
             AUDIO_DEBUG_LOG("start: %{public}d", ++writeCount);
 #endif // LATENCY_ACCURACY_TEST
             while ((bytesWritten < bytesToWrite) && ((bytesToWrite - bytesWritten) > minBytes)) {
-                bytesWritten += audioRenderer->Write(buffer.get() + bytesWritten,
-                                                     bytesToWrite - bytesWritten);
+                bytesWritten += audioRenderer->Write(buffer.get() + bytesWritten, bytesToWrite - bytesWritten);
                 AUDIO_INFO_LOG("AudioRendererTest: Bytes written: %{public}zu", bytesWritten);
                 if (bytesWritten < 0) {
                     break;
@@ -279,7 +275,7 @@ public:
 
         return true;
     }
-    
+
     AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat) const
     {
         switch (wavSampleFormat) {
@@ -296,15 +292,15 @@ public:
         }
     }
 
-    bool TestPlayback(int argc, char *argv[]) const
+    bool TestPlayback(int argc, char* argv[]) const
     {
         AUDIO_INFO_LOG("AudioRendererTest: TestPlayback start ");
 
         int numBase = 10;
         wav_hdr wavHeader;
         size_t headerSize = sizeof(wav_hdr);
-        char *inputPath = argv[1];
-        char path[PATH_MAX + 1] = {0x00};
+        char* inputPath = argv[1];
+        char path[PATH_MAX + 1] = { 0x00 };
         if ((strlen(inputPath) > PATH_MAX) || (realpath(inputPath, path) == nullptr)) {
             AUDIO_ERR_LOG("Invalid path");
             return false;
@@ -396,7 +392,7 @@ public:
     }
 };
 
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     AUDIO_INFO_LOG("AudioRendererTest: Render test in");
 

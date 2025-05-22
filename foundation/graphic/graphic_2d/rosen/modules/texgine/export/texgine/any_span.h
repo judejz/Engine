@@ -31,16 +31,16 @@ namespace TextEngine {
  * @brief AnySpanAlignment is the alignment of the AnySpan in a Typography.
  */
 enum class AnySpanAlignment {
-    OFFSET_AT_BASELINE,  // The bottom edge of the AnySpan is aligned with
-                         // the offset position below the baseline.
-    ABOVE_BASELINE,      // The bottom edge of the AnySpan is aligned with baseline.
-    BELOW_BASELINE,      // The top edge of the AnySpan is aligned with baseline.
-    TOP_OF_ROW_BOX,      // The top edge of the AnySpan is aligned with the
-                         // top edge of the row box.
-    BOTTOM_OF_ROW_BOX,   // The bottom edge of the AnySpan is aligned with the
-                         // bottom edge of the row box.
-    CENTER_OF_ROW_BOX,   // The vertical centerline of the AnySpan is aligned with the
-                         // vertical centerline of the row box.
+    OFFSET_AT_BASELINE, // The bottom edge of the AnySpan is aligned with
+                        // the offset position below the baseline.
+    ABOVE_BASELINE,     // The bottom edge of the AnySpan is aligned with baseline.
+    BELOW_BASELINE,     // The top edge of the AnySpan is aligned with baseline.
+    TOP_OF_ROW_BOX,     // The top edge of the AnySpan is aligned with the
+                        // top edge of the row box.
+    BOTTOM_OF_ROW_BOX,  // The bottom edge of the AnySpan is aligned with the
+                        // bottom edge of the row box.
+    CENTER_OF_ROW_BOX,  // The vertical centerline of the AnySpan is aligned with the
+                        // vertical centerline of the row box.
 };
 
 /*

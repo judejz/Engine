@@ -47,10 +47,10 @@ public:
 
     // Data size should be rounded to each sample size
     // There will be significant sound quality loss when process uint8_t samples.
-    static int32_t Process(const BufferDesc &buffer, AudioSampleFormat format, ChannelVolumes vols);
+    static int32_t Process(const BufferDesc& buffer, AudioSampleFormat format, ChannelVolumes vols);
 
     // will count volume for each channel, vol sum will be kept in volStart
-    static ChannelVolumes CountVolumeLevel(const BufferDesc &buffer, AudioSampleFormat format, AudioChannel channel);
+    static ChannelVolumes CountVolumeLevel(const BufferDesc& buffer, AudioSampleFormat format, AudioChannel channel);
 };
 } // namespace AudioStandard
 } // namespace OHOS

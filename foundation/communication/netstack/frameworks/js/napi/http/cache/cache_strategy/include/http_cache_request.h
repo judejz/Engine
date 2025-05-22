@@ -29,9 +29,9 @@ public:
 
     ~HttpCacheRequest();
 
-    void ParseRequestHeader(const std::map<std::string, std::string> &requestHeader);
+    void ParseRequestHeader(const std::map<std::string, std::string>& requestHeader);
 
-    void SetRequestTime(const std::string &requestTime);
+    void SetRequestTime(const std::string& requestTime);
 
     [[nodiscard]] time_t GetIfModifiedSince() const;
 
@@ -54,7 +54,7 @@ public:
     [[nodiscard]] std::string GetIfNoneMatch() const;
 
 private:
-    void ParseCacheControl(const std::string &cacheControl);
+    void ParseCacheControl(const std::string& cacheControl);
 
 private:
     std::string requestTime_;

@@ -23,23 +23,23 @@ namespace DistributedDB {
 class RelationalRowDataImpl : public RelationalRowData {
 public:
     RelationalRowDataImpl() = default;
-    explicit RelationalRowDataImpl(RowData &&rowData) : data_(std::move(rowData)) {}
+    explicit RelationalRowDataImpl(RowData&& rowData) : data_(std::move(rowData)) {}
     ~RelationalRowDataImpl() override {}
 
     std::size_t GetColSize() override;
 
     int CalcLength() const override;
-    int Serialize(Parcel &parcel) const override;
-    int DeSerialize(Parcel &parcel) override;
+    int Serialize(Parcel& parcel) const override;
+    int DeSerialize(Parcel& parcel) override;
 
-    int GetType(int index, StorageType &type) const override;
-    int Get(int index, int64_t &value) const override;
-    int Get(int index, double &value) const override;
-    int Get(int index, std::string &value) const override;
-    int Get(int index, std::vector<uint8_t> &value) const override;
+    int GetType(int index, StorageType& type) const override;
+    int Get(int index, int64_t& value) const override;
+    int Get(int index, double& value) const override;
+    int Get(int index, std::string& value) const override;
+    int Get(int index, std::vector<uint8_t>& value) const override;
 
 private:
     RowData data_;
 };
-}  // namespace DistributedDB
-#endif  // RELATIONAL_ROW_DATA_IMPL_H
+} // namespace DistributedDB
+#endif // RELATIONAL_ROW_DATA_IMPL_H

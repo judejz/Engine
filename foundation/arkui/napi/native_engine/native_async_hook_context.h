@@ -31,8 +31,7 @@ enum CallbackScopeCode {
 
 class NativeAsyncHookContext {
 public:
-    NativeAsyncHookContext(NativeEngine* env,
-                           bool isExternalResource) : env_(env)
+    NativeAsyncHookContext(NativeEngine* env, bool isExternalResource) : env_(env)
     {
         asyncId_ = env->NewAsyncId();
         triggerAsyncId_ = env->GetDefaultTriggerAsyncId();
@@ -61,7 +60,7 @@ public:
 
     inline AsyncIdInfo GetAsyncIdInfo()
     {
-        return {asyncId_, triggerAsyncId_};
+        return { asyncId_, triggerAsyncId_ };
     }
 
     inline NativeCallbackScope* OpenCallbackScope()
@@ -100,17 +99,16 @@ public:
             return CALLBACK_SCOPE_MISMATCH;
         }
     }
+
 private:
-    NativeEngine* env_ {nullptr};
+    NativeEngine* env_ { nullptr };
     double asyncId_ = 0;
     double triggerAsyncId_ = 0;
     bool lostReference_ = false;
 };
 
-static void CloseScope(NativeAsyncHookContext* nativeAsyncContext,
-                       NativeCallbackScopeManager* callbackScopeMgr,
-                       NativeCallbackScope* callbackScope,
-                       NativeEngine* engine)
+static void CloseScope(NativeAsyncHookContext* nativeAsyncContext, NativeCallbackScopeManager* callbackScopeMgr,
+    NativeCallbackScope* callbackScope, NativeEngine* engine)
 {
     if (nativeAsyncContext != nullptr) {
         nativeAsyncContext->CloseCallbackScope(engine, callbackScope);

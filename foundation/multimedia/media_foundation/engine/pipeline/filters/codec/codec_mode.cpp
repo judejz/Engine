@@ -73,8 +73,8 @@ uint32_t CodecMode::GetOutBufferPoolSize() const
     return outBufPoolSize_;
 }
 
-void CodecMode::CreateOutBufferPool(std::shared_ptr<Allocator>& outAllocator,
-                                    uint32_t bufferCnt, uint32_t bufferSize, Plugin::BufferMetaType bufferMetaType)
+void CodecMode::CreateOutBufferPool(std::shared_ptr<Allocator>& outAllocator, uint32_t bufferCnt, uint32_t bufferSize,
+    Plugin::BufferMetaType bufferMetaType)
 {
     // 每次重新创建bufferPool
     outBufPool_ = std::make_shared<BufferPool<AVBuffer>>(bufferCnt);

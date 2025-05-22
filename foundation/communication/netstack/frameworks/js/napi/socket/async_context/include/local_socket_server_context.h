@@ -53,8 +53,8 @@ struct LocalSocketServerManager : public SocketBaseManager {
     std::condition_variable finishCond_;
     std::mutex clientMutex_;
     std::condition_variable cond_;
-    std::map<int, int> acceptFds_;                      // id & fd
-    std::map<int, EventManager *> clientEventManagers_; // id & EventManager*
+    std::map<int, int> acceptFds_;                     // id & fd
+    std::map<int, EventManager*> clientEventManagers_; // id & EventManager*
     explicit LocalSocketServerManager(int sockfd) : SocketBaseManager(sockfd) {}
 
     void SetServerDestructStatus(bool flag)
@@ -97,14 +97,14 @@ struct LocalSocketServerManager : public SocketBaseManager {
     int GetClientId(int fd)
     {
         std::lock_guard<std::mutex> lock(clientMutex_);
-        for (const auto &[clientId, connectFd] : acceptFds_) {
+        for (const auto& [clientId, connectFd] : acceptFds_) {
             if (fd == connectFd) {
                 return clientId;
             }
         }
         return -1;
     }
-    EventManager *GetManager(int id)
+    EventManager* GetManager(int id)
     {
         std::lock_guard<std::mutex> lock(clientMutex_);
         if (auto ite = clientEventManagers_.find(id); ite != clientEventManagers_.end()) {
@@ -122,7 +122,7 @@ struct LocalSocketServerManager : public SocketBaseManager {
     void RemoveAllAccept()
     {
         std::lock_guard<std::mutex> lock(clientMutex_);
-        for (const auto &[id, fd] : acceptFds_) {
+        for (const auto& [id, fd] : acceptFds_) {
             if (fd > 0) {
                 close(fd);
             }
@@ -154,9 +154,9 @@ struct LocalSocketServerManager : public SocketBaseManager {
         return acceptFds_.size();
     }
 #if defined(MAC_PLATFORM) || defined(IOS_PLATFORM)
-    EventManager *WaitForManager(int clientId)
+    EventManager* WaitForManager(int clientId)
     {
-        EventManager *manager = nullptr;
+        EventManager* manager = nullptr;
         std::unique_lock<std::mutex> lock(clientMutex_);
         cond_.wait(lock, [&manager, &clientId, this]() {
             if (auto iter = clientEventManagers_.find(clientId); iter != clientEventManagers_.end()) {
@@ -175,7 +175,7 @@ struct LocalSocketServerManager : public SocketBaseManager {
         std::lock_guard<std::mutex> lock(clientMutex_);
         cond_.notify_one();
     }
-    void AddEventManager(int clientId, EventManager *manager)
+    void AddEventManager(int clientId, EventManager* manager)
     {
         std::lock_guard<std::mutex> lock(clientMutex_);
         clientEventManagers_.insert(std::make_pair(clientId, manager));
@@ -192,7 +192,7 @@ struct LocalSocketServerManager : public SocketBaseManager {
     void RemoveAllEventManager()
     {
         std::lock_guard<std::mutex> lock(clientMutex_);
-        for (const auto &[id, manager] : clientEventManagers_) {
+        for (const auto& [id, manager] : clientEventManagers_) {
             EventManager::SetInvalid(manager);
         }
         clientEventManagers_.clear();
@@ -213,24 +213,22 @@ struct LocalSocketServerManager : public SocketBaseManager {
     void WaitForEndingLoop()
     {
         std::unique_lock<std::mutex> lock(finishMutex_);
-        finishCond_.wait(lock, [this]() {
-            return isLoopFinished_;
-        });
+        finishCond_.wait(lock, [this]() { return isLoopFinished_; });
     }
 };
 
 class LocalSocketServerBaseContext : public LocalSocketBaseContext {
 public:
-    LocalSocketServerBaseContext(napi_env env, EventManager *manager) : LocalSocketBaseContext(env, manager) {}
+    LocalSocketServerBaseContext(napi_env env, EventManager* manager) : LocalSocketBaseContext(env, manager) {}
     [[nodiscard]] int GetSocketFd() const override;
     void SetSocketFd(int sock) override;
 };
 
 class LocalSocketServerListenContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerListenContext(napi_env env, EventManager *manager) : LocalSocketServerBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    const std::string &GetSocketPath() const;
+    LocalSocketServerListenContext(napi_env env, EventManager* manager) : LocalSocketServerBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    const std::string& GetSocketPath() const;
 
 private:
     std::string socketPath_;
@@ -238,17 +236,16 @@ private:
 
 class LocalSocketServerEndContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerEndContext(napi_env env, EventManager *manager) : LocalSocketServerBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    LocalSocketServerEndContext(napi_env env, EventManager* manager) : LocalSocketServerBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
 };
 
 class LocalSocketServerGetStateContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerGetStateContext(napi_env env, EventManager *manager) : LocalSocketServerBaseContext(env, manager)
-    {
-    }
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    SocketStateBase &GetStateRef();
+    LocalSocketServerGetStateContext(napi_env env, EventManager* manager) : LocalSocketServerBaseContext(env, manager)
+    {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    SocketStateBase& GetStateRef();
 
 private:
     SocketStateBase state_;
@@ -256,9 +253,10 @@ private:
 
 class LocalSocketServerGetLocalAddressContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerGetLocalAddressContext(napi_env env, EventManager *manager)
-        : LocalSocketServerBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    LocalSocketServerGetLocalAddressContext(napi_env env, EventManager* manager)
+        : LocalSocketServerBaseContext(env, manager)
+    {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
     void SetSocketPath(const std::string socketPath);
     std::string GetSocketPath();
     int GetClientId() const;
@@ -271,12 +269,11 @@ private:
 
 class LocalSocketServerSetExtraOptionsContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerSetExtraOptionsContext(napi_env env, EventManager *manager)
+    LocalSocketServerSetExtraOptionsContext(napi_env env, EventManager* manager)
         : LocalSocketServerBaseContext(env, manager)
-    {
-    }
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    LocalExtraOptions &GetOptionsRef();
+    {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    LocalExtraOptions& GetOptionsRef();
 
 private:
     LocalExtraOptions options_;
@@ -284,12 +281,11 @@ private:
 
 class LocalSocketServerGetExtraOptionsContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerGetExtraOptionsContext(napi_env env, EventManager *manager)
+    LocalSocketServerGetExtraOptionsContext(napi_env env, EventManager* manager)
         : LocalSocketServerBaseContext(env, manager)
-    {
-    }
-    void ParseParams(napi_value *params, size_t paramsCount) override;
-    LocalExtraOptions &GetOptionsRef();
+    {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
+    LocalExtraOptions& GetOptionsRef();
 
 private:
     LocalExtraOptions options_;
@@ -297,10 +293,10 @@ private:
 
 class LocalSocketServerSendContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerSendContext(napi_env env, EventManager *manager) : LocalSocketServerBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    LocalSocketServerSendContext(napi_env env, EventManager* manager) : LocalSocketServerBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
     int GetAcceptFd();
-    LocalSocketOptions &GetOptionsRef();
+    LocalSocketOptions& GetOptionsRef();
     int GetClientId() const;
     void SetClientId(int clientId);
 
@@ -312,8 +308,8 @@ private:
 
 class LocalSocketServerCloseContext final : public LocalSocketServerBaseContext {
 public:
-    LocalSocketServerCloseContext(napi_env env, EventManager *manager) : LocalSocketServerBaseContext(env, manager) {}
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    LocalSocketServerCloseContext(napi_env env, EventManager* manager) : LocalSocketServerBaseContext(env, manager) {}
+    void ParseParams(napi_value* params, size_t paramsCount) override;
     int GetClientId() const;
     void SetClientId(int clientId);
 

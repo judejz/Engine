@@ -34,7 +34,7 @@ std::string TlsUtilsTest::GetIp(std::string ip)
     return ip.substr(0, ip.length() - 1);
 }
 
-bool TlsUtilsTest::CheckCaFileExistence(const char *function)
+bool TlsUtilsTest::CheckCaFileExistence(const char* function)
 {
     if (access(CA_DER.data(), 0)) {
         std::cout << "CA file does not exist! (" << function << ")";
@@ -43,7 +43,7 @@ bool TlsUtilsTest::CheckCaFileExistence(const char *function)
     return true;
 }
 
-bool TlsUtilsTest::CheckCaPathChainExistence(const char *function)
+bool TlsUtilsTest::CheckCaPathChainExistence(const char* function)
 {
     if (access(CA_PATH_CHAIN.data(), 0)) {
         std::cout << "CA file does not exist! (" << function << ")";

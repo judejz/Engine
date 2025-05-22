@@ -75,8 +75,8 @@ bool OptionComponent::Initialize(const RefPtr<AccessibilityManager>& manager)
 
     if (icon_) {
         icon_->SetImageFit(ImageFit::SCALE_DOWN);
-        icon_->SetAlignment((SystemProperties::GetDeviceType() == DeviceType::TV ?
-            Alignment::CENTER : Alignment::CENTER_LEFT));
+        icon_->SetAlignment(
+            (SystemProperties::GetDeviceType() == DeviceType::TV ? Alignment::CENTER : Alignment::CENTER_LEFT));
         icon_->SetWidth(24.0_vp); // icon is only for phone which is fixes size 24dp*24dp
         icon_->SetHeight(24.0_vp);
         AppendChild(icon_);
@@ -121,8 +121,7 @@ bool OptionComponent::Initialize(const RefPtr<AccessibilityManager>& manager)
         }
     }
     textStyle.SetAllowScale(IsAllowScale());
-    double minFontSize = (SystemProperties::GetDeviceType() == DeviceType::TV ?
-        MIN_TEXT_SIZE_TV : MIN_TEXT_SIZE_PHONE);
+    double minFontSize = (SystemProperties::GetDeviceType() == DeviceType::TV ? MIN_TEXT_SIZE_TV : MIN_TEXT_SIZE_PHONE);
     textStyle.SetAdaptTextSize(textStyle.GetFontSize(), Dimension(minFontSize, DimensionUnit::FP));
     if (SystemProperties::GetDeviceType() == DeviceType::TV) {
         textStyle.SetTextAlign(TextAlign::CENTER);
@@ -137,7 +136,8 @@ bool OptionComponent::Initialize(const RefPtr<AccessibilityManager>& manager)
     text_->SetTextStyle(textStyle);
     text_->SetFocusColor(textStyle.GetTextColor());
     AppendChild(text_);
-    SetNode((!manager ? nullptr
+    SetNode(
+        (!manager ? nullptr
                   : manager->CreateAccessibilityNode("option", StringUtils::StringToInt(GetId()), GetParentId(), -1)));
 #if defined(PREVIEW)
     if (node_) {

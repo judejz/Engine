@@ -35,13 +35,13 @@ static const std::string AUDIO_HAPTIC_PLAYER_NAPI_CLASS_NAME = "AudioHapticPlaye
 class AudioHapticPlayerNapi {
 public:
     static napi_value Init(napi_env env, napi_value exports);
-    static napi_value CreatePlayerInstance(napi_env env, std::shared_ptr<AudioHapticPlayer> &audioHapticPlayer);
+    static napi_value CreatePlayerInstance(napi_env env, std::shared_ptr<AudioHapticPlayer>& audioHapticPlayer);
 
     AudioHapticPlayerNapi();
     ~AudioHapticPlayerNapi();
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value Constructor(napi_env env, napi_callback_info info);
     static napi_value IsMuted(napi_env env, napi_callback_info info);
     static napi_value Start(napi_env env, napi_callback_info info);
@@ -51,13 +51,13 @@ private:
     static napi_value Off(napi_env env, napi_callback_info info);
 
     static napi_value RegisterCallback(napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName);
-    static napi_value RegisterAudioHapticPlayerCallback(napi_env env, napi_value* argv, const std::string& cbName,
-        AudioHapticPlayerNapi *audioHapticPlayerNapi);
+    static napi_value RegisterAudioHapticPlayerCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, AudioHapticPlayerNapi* audioHapticPlayerNapi);
     static napi_value UnregisterCallback(napi_env env, napi_value jsThis, const std::string& cbName);
-    static napi_value UnregisterAudioHapticPlayerCallback(napi_env env, const std::string& cbName,
-        AudioHapticPlayerNapi *audioHapticPlayerNapi);
+    static napi_value UnregisterAudioHapticPlayerCallback(
+        napi_env env, const std::string& cbName, AudioHapticPlayerNapi* audioHapticPlayerNapi);
 
-    static void CommonAsyncCallbackComp(napi_env env, napi_status status, void *data);
+    static void CommonAsyncCallbackComp(napi_env env, napi_status status, void* data);
 
     static bool IsLegalAudioHapticType(int32_t audioHapticType);
 
@@ -74,7 +74,7 @@ struct AudioHapticPlayerAsyncContext {
     napi_async_work work;
     napi_deferred deferred;
     bool status;
-    AudioHapticPlayerNapi *objectInfo;
+    AudioHapticPlayerNapi* objectInfo;
 };
 } // namespace Media
 } // namespace OHOS

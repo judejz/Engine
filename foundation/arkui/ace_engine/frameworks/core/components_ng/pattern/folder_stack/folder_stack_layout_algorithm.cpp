@@ -245,7 +245,7 @@ void FolderStackLayoutAlgorithm::AdjustNodeTree(const RefPtr<FolderStackGroupNod
     if (isChangeItemId) {
         hostNode->SetIsChangeItemId(false);
     } else if ((!isIntoFolderStack_ && hoverNode->GetChildren().size() == 0) ||
-        (isIntoFolderStack_ && hoverNode->GetChildren().size() > 0)) {
+               (isIntoFolderStack_ && hoverNode->GetChildren().size() > 0)) {
         return;
     }
     hoverNode->Clean();

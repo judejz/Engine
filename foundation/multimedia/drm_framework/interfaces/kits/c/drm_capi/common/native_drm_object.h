@@ -33,7 +33,7 @@ class MediaKeySystemCallbackCapi;
 class MediaKeySessionCallbackCapi;
 
 struct MediaKeySystemObject : public MediaKeySystem {
-    explicit MediaKeySystemObject(const OHOS::sptr<OHOS::DrmStandard::MediaKeySystemImpl> &impl) : systemImpl_(impl) {}
+    explicit MediaKeySystemObject(const OHOS::sptr<OHOS::DrmStandard::MediaKeySystemImpl>& impl) : systemImpl_(impl) {}
     ~MediaKeySystemObject() = default;
 
     const OHOS::sptr<OHOS::DrmStandard::MediaKeySystemImpl> systemImpl_ = nullptr;
@@ -41,7 +41,7 @@ struct MediaKeySystemObject : public MediaKeySystem {
 };
 
 struct MediaKeySessionObject : public MediaKeySession {
-    explicit MediaKeySessionObject(const OHOS::sptr<OHOS::DrmStandard::MediaKeySessionImpl> &impl) : sessionImpl_(impl)
+    explicit MediaKeySessionObject(const OHOS::sptr<OHOS::DrmStandard::MediaKeySessionImpl>& impl) : sessionImpl_(impl)
     {}
     ~MediaKeySessionObject() = default;
 
@@ -60,8 +60,7 @@ public:
     void InitEventMap()
     {
         DRM_INFO_LOG("InitEventMap enter.");
-        eventMap_.insert({ MediaKeySystemEvent::EVENT_STR_PROVISION_REQUIRED,
-            EVENT_PROVISION_REQUIRED });
+        eventMap_.insert({ MediaKeySystemEvent::EVENT_STR_PROVISION_REQUIRED, EVENT_PROVISION_REQUIRED });
         DRM_INFO_LOG("InitEventMap exit.");
     }
 
@@ -77,7 +76,7 @@ public:
         callback_ = callback;
     }
 
-    void SetCallbackReference(MediaKeySystem *system, OH_MediaKeySystem_Callback systemCallback)
+    void SetCallbackReference(MediaKeySystem* system, OH_MediaKeySystem_Callback systemCallback)
     {
         DRM_INFO_LOG("MediaKeySystemCallbackCapi SetCallbackReference.");
         std::lock_guard<std::mutex> lock(mutex_);
@@ -94,7 +93,7 @@ public:
         systemCallback_ = nullptr;
     }
 
-    void SendEvent(const std::string &event, int32_t extra, const std::vector<uint8_t> &data) override
+    void SendEvent(const std::string& event, int32_t extra, const std::vector<uint8_t>& data) override
     {
         DRM_INFO_LOG("MediaKeySystemCallbackCapi SendEvent.");
         std::lock_guard<std::mutex> lock(mutex_);
@@ -106,9 +105,9 @@ public:
             return;
         }
 
-        unsigned char *dataInfo = nullptr;
+        unsigned char* dataInfo = nullptr;
         if (data.size() != 0) {
-            dataInfo = (unsigned char *)malloc(data.size());
+            dataInfo = (unsigned char*)malloc(data.size());
             DRM_CHECK_AND_RETURN_LOG(dataInfo != nullptr, "malloc faild!");
             errno_t ret = memcpy_s(dataInfo, data.size(), data.data(), data.size());
             if (ret != EOK) {
@@ -133,7 +132,7 @@ public:
     }
 
 private:
-    MediaKeySystem *system_ = nullptr;
+    MediaKeySystem* system_ = nullptr;
     MediaKeySystem_Callback callback_ = nullptr;
     OH_MediaKeySystem_Callback systemCallback_ = nullptr;
     std::mutex mutex_;
@@ -150,12 +149,10 @@ public:
 
     void InitEventMap()
     {
-        eventMap_.insert({ static_cast<std::string>(MediaKeySessionEvent::EVENT_STR_EXPIRATION_UPDATED),
-            EVENT_EXPIRATION_UPDATE });
         eventMap_.insert(
-            { static_cast<std::string>(MediaKeySessionEvent::EVENT_STR_KEY_EXPIRED), EVENT_KEY_EXPIRED });
-        eventMap_.insert(
-            { static_cast<std::string>(MediaKeySessionEvent::EVENT_STR_KEY_NEEDED), EVENT_KEY_REQUIRED });
+            { static_cast<std::string>(MediaKeySessionEvent::EVENT_STR_EXPIRATION_UPDATED), EVENT_EXPIRATION_UPDATE });
+        eventMap_.insert({ static_cast<std::string>(MediaKeySessionEvent::EVENT_STR_KEY_EXPIRED), EVENT_KEY_EXPIRED });
+        eventMap_.insert({ static_cast<std::string>(MediaKeySessionEvent::EVENT_STR_KEY_NEEDED), EVENT_KEY_REQUIRED });
         eventMap_.insert(
             { static_cast<std::string>(MediaKeySessionEvent::EVENT_STR_VENDOR_DEFINED), EVENT_VENDOR_DEFINED });
     }
@@ -172,7 +169,7 @@ public:
         callback_ = callback;
     }
 
-    void SetCallbackReference(MediaKeySession *session, OH_MediaKeySession_Callback sessionCallback)
+    void SetCallbackReference(MediaKeySession* session, OH_MediaKeySession_Callback sessionCallback)
     {
         DRM_INFO_LOG("MediaKeySessionCallbackCapi SetCallbackReference.");
         std::lock_guard<std::mutex> lock(mutex_);
@@ -189,7 +186,7 @@ public:
         sessionCallback_ = {};
     }
 
-    void SendEvent(const std::string &event, int32_t extra, const std::vector<uint8_t> &data) override
+    void SendEvent(const std::string& event, int32_t extra, const std::vector<uint8_t>& data) override
     {
         DRM_INFO_LOG("MediaKeySessionCallbackCapi SendEvent.");
         std::lock_guard<std::mutex> lock(mutex_);
@@ -200,9 +197,9 @@ public:
             return;
         }
 
-        unsigned char *dataInfo = nullptr;
+        unsigned char* dataInfo = nullptr;
         if (data.size() != 0) {
-            dataInfo = (unsigned char *)malloc(data.size());
+            dataInfo = (unsigned char*)malloc(data.size());
             DRM_CHECK_AND_RETURN_LOG(dataInfo != nullptr, "malloc faild!");
             errno_t ret = memcpy_s(dataInfo, data.size(), data.data(), data.size());
             if (ret != EOK) {
@@ -227,21 +224,22 @@ public:
         }
     }
 
-    void SendEventKeyChanged(std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable,
-        bool hasNewGoodLicense) override
+    void SendEventKeyChanged(
+        std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, bool hasNewGoodLicense) override
     {
         DRM_INFO_LOG("MediaKeySessionCallbackCapi SendEventKeyChanged.");
         std::lock_guard<std::mutex> lock(mutex_);
-        DRM_CHECK_AND_RETURN_LOG((callback_.keyChangeCallback != nullptr) ||
-            (sessionCallback_.keyChangeCallback != nullptr), "hasn't register any callback of KeyChanged event!");
+        DRM_CHECK_AND_RETURN_LOG(
+            (callback_.keyChangeCallback != nullptr) || (sessionCallback_.keyChangeCallback != nullptr),
+            "hasn't register any callback of KeyChanged event!");
 
         static std::unordered_map<MediaKeySessionKeyStatus, std::string> KeyStatusStringMap {
-            {MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_USABLE, "USABLE"},
-            {MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_EXPIRED, "EXPIRED"},
-            {MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_OUTPUT_NOT_ALLOWED, "OUTPUT_NOT_ALLOWED"},
-            {MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_PENDING, "PENDING"},
-            {MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_INTERNAL_ERROR, "INTERNAL_ERROR"},
-            {MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_USABLE_IN_FUTURE, "USABLE_IN_FUTURE"},
+            { MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_USABLE, "USABLE" },
+            { MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_EXPIRED, "EXPIRED" },
+            { MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_OUTPUT_NOT_ALLOWED, "OUTPUT_NOT_ALLOWED" },
+            { MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_PENDING, "PENDING" },
+            { MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_INTERNAL_ERROR, "INTERNAL_ERROR" },
+            { MediaKeySessionKeyStatus::MEDIA_KEY_SESSION_KEY_STATUS_USABLE_IN_FUTURE, "USABLE_IN_FUTURE" },
         };
 
         uint32_t tableCount = statusTable.size();
@@ -250,7 +248,7 @@ public:
         DRM_KeysInfo info;
         info.keysInfoCount = tableCount;
         uint32_t index = 0;
-        for (auto &item : statusTable) {
+        for (auto& item : statusTable) {
             uint32_t keyIdSize = item.first.size();
             DRM_CHECK_AND_RETURN_LOG(keyIdSize <= MAX_KEY_ID_LEN, "DRM_KeysInfo keyId has not enough space!");
             errno_t ret = memset_s(info.keyId[index], MAX_KEY_ID_LEN, 0x00, MAX_KEY_ID_LEN);
@@ -260,8 +258,8 @@ public:
 
             std::string keyStatus = KeyStatusStringMap[item.second];
             uint32_t statusSize = keyStatus.size();
-            DRM_CHECK_AND_RETURN_LOG(statusSize <= MAX_KEY_STATUS_VALUE_LEN,
-                "DRM_KeysInfo statusValue has not enough space!");
+            DRM_CHECK_AND_RETURN_LOG(
+                statusSize <= MAX_KEY_STATUS_VALUE_LEN, "DRM_KeysInfo statusValue has not enough space!");
             ret = memset_s(info.statusValue[index], MAX_KEY_STATUS_VALUE_LEN, 0x00, MAX_KEY_STATUS_VALUE_LEN);
             DRM_CHECK_AND_RETURN_LOG(ret == EOK, "memset_s statusValue failed!");
             ret = memcpy_s(info.statusValue[index], statusSize, keyStatus.data(), statusSize);
@@ -278,13 +276,13 @@ public:
     }
 
 private:
-    struct MediaKeySession *session_ = nullptr;
+    struct MediaKeySession* session_ = nullptr;
     struct MediaKeySession_Callback callback_ = {};
     struct OH_MediaKeySession_Callback sessionCallback_ = {};
     std::mutex mutex_;
     std::unordered_map<std::string, DRM_EventType> eventMap_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // NATIVE_DRM_OBJECT_H

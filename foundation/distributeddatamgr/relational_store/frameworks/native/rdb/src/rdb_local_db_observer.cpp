@@ -23,10 +23,10 @@ namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::DistributedRdb;
 
-void RdbStoreLocalDbObserver::OnChange(DistributedDB::StoreObserver::StoreChangedInfo &&data)
+void RdbStoreLocalDbObserver::OnChange(DistributedDB::StoreObserver::StoreChangedInfo&& data)
 {
     RdbStoreObserver::ChangeInfo changeInfo;
-    for (const auto &dataInfo : data) {
+    for (const auto& dataInfo : data) {
         Convert(dataInfo, changeInfo, RdbStoreObserver::ChangeType::CHG_TYPE_INSERT);
         Convert(dataInfo, changeInfo, RdbStoreObserver::ChangeType::CHG_TYPE_UPDATE);
         Convert(dataInfo, changeInfo, RdbStoreObserver::ChangeType::CHG_TYPE_DELETE);
@@ -36,15 +36,15 @@ void RdbStoreLocalDbObserver::OnChange(DistributedDB::StoreObserver::StoreChange
     observer_->OnChange(origin, fields, std::move(changeInfo));
 }
 
-void RdbStoreLocalDbObserver::Convert(const DistributedDB::ChangedData &dataInfo,
-    RdbStoreObserver::ChangeInfo &changeInfo, RdbStoreObserver::ChangeType changeType)
+void RdbStoreLocalDbObserver::Convert(const DistributedDB::ChangedData& dataInfo,
+    RdbStoreObserver::ChangeInfo& changeInfo, RdbStoreObserver::ChangeType changeType)
 {
     if (changeType < RdbStoreObserver::ChangeType::CHG_TYPE_INSERT ||
         changeType >= RdbStoreObserver::ChangeType::CHG_TYPE_BUTT) {
         return;
     }
     changeInfo.try_emplace(dataInfo.tableName);
-    for (const auto &primary : dataInfo.primaryData[changeType]) {
+    for (const auto& primary : dataInfo.primaryData[changeType]) {
         RdbStoreObserver::PrimaryKey primaryKey;
         RawDataParser::Convert(std::move(primary[0]), primaryKey);
         changeInfo[dataInfo.tableName][changeType].push_back(std::move(primaryKey));

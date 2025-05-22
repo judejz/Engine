@@ -91,7 +91,7 @@ public:
         UpdateParameter(updateFlag_);
         task(); // do task
     }
-    
+
     rs_rcd::RoundCornerHardware GetHardwareInfo() const
     {
         return hardInfo_;
@@ -117,9 +117,7 @@ private:
 
     std::map<std::string, bool> updateFlag_ = {
         // true of change
-        {"display", false},
-        {"notch", false},
-        {"orientation", false}
+        { "display", false }, { "notch", false }, { "orientation", false }
     };
 
     // notch resources
@@ -172,7 +170,7 @@ private:
     // load single image as Drawingimage
     static bool LoadImg(const char* path, std::shared_ptr<Drawing::Image>& img);
 
-    static bool DecodeBitmap(std::shared_ptr<Drawing::Image> image, Drawing::Bitmap &bitmap);
+    static bool DecodeBitmap(std::shared_ptr<Drawing::Image> image, Drawing::Bitmap& bitmap);
     bool SetHardwareLayerSize();
 
     // load all images according to the resolution
@@ -185,7 +183,7 @@ private:
     void DrawOneRoundCorner(RSPaintFilterCanvas* canvas, int surfaceType);
 
     // update resource
-    void UpdateParameter(std::map<std::string, bool> &updateFlag);
+    void UpdateParameter(std::map<std::string, bool>& updateFlag);
 
     // choose top rcd resource type
     void RcdChooseTopResourceType();

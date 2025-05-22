@@ -38,7 +38,7 @@ public:
     void TearDown(void);
 };
 
-static OH_AVMemory *memory = nullptr;
+static OH_AVMemory* memory = nullptr;
 static int32_t g_width = 3840;
 static int32_t g_height = 2160;
 
@@ -70,14 +70,14 @@ namespace {
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_MEMORY_0100, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1280x720_30.mp4";
+    const char* file = "/data/test/media/1280x720_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     uint32_t trackIndex = 0;
     OH_AVCodecBufferAttr attr;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -96,14 +96,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_MEMORY_0100, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_MEMORY_0200, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1920x1080_30.mp4";
+    const char* file = "/data/test/media/1920x1080_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     int fd = open(file, O_RDONLY);
     uint32_t trackIndex = 0;
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -122,14 +122,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_MEMORY_0200, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_MEMORY_0300, TestSize.Level3)
 {
-    const char *file = "/data/test/media/3840x2160_30.mp4";
+    const char* file = "/data/test/media/3840x2160_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -148,14 +148,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_MEMORY_0300, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0100, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1280x720_30.mp4";
+    const char* file = "/data/test/media/1280x720_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -179,14 +179,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0100, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0200, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1280x720_60.mp4";
+    const char* file = "/data/test/media/1280x720_60.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     int fd = open(file, O_RDONLY);
     uint32_t trackIndex = 0;
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -210,14 +210,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0200, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0300, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1920x1080_30.mp4";
+    const char* file = "/data/test/media/1920x1080_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -241,14 +241,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0300, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0400, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1920x1080_60.mp4";
+    const char* file = "/data/test/media/1920x1080_60.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -272,14 +272,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0400, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0500, TestSize.Level3)
 {
-    const char *file = "/data/test/media/3840x2160_30.mp4";
+    const char* file = "/data/test/media/3840x2160_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -303,14 +303,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0500, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0600, TestSize.Level3)
 {
-    const char *file = "/data/test/media/3840x2160_60.mp4";
+    const char* file = "/data/test/media/3840x2160_60.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -334,14 +334,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0600, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0700, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1280x720_30_10M.mp4";
+    const char* file = "/data/test/media/1280x720_30_10M.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -360,14 +360,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0700, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0800, TestSize.Level3)
 {
-    const char *file = "/data/test/media/1920x1080_30.mp4";
+    const char* file = "/data/test/media/1920x1080_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -386,14 +386,14 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0800, TestSize.Level3)
  */
 HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0900, TestSize.Level3)
 {
-    const char *file = "/data/test/media/3840x2160_30.mp4";
+    const char* file = "/data/test/media/3840x2160_30.mp4";
     OH_AVErrCode ret = AV_ERR_OK;
     OH_AVCodecBufferAttr attr;
     uint32_t trackIndex = 0;
     int fd = open(file, O_RDONLY);
-    OH_AVSource *source = OH_AVSource_CreateWithFD(fd, 0, 0);
+    OH_AVSource* source = OH_AVSource_CreateWithFD(fd, 0, 0);
     ASSERT_NE(source, nullptr);
-    OH_AVDemuxer *demuxer = OH_AVDemuxer_CreateWithSource(source);
+    OH_AVDemuxer* demuxer = OH_AVDemuxer_CreateWithSource(source);
     ASSERT_NE(demuxer, nullptr);
     ret = OH_AVDemuxer_SelectTrackByID(demuxer, 0);
     ASSERT_EQ(ret, AV_ERR_OK);
@@ -404,4 +404,4 @@ HWTEST_F(DemuxerPerfNdkTest, DEMUXER_PERFORMANCE_0900, TestSize.Level3)
     OH_AVSource_Destroy(source);
     close(fd);
 }
-}
+} // namespace

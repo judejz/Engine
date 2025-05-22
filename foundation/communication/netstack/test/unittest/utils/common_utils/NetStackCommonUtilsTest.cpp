@@ -24,8 +24,8 @@ namespace CommonUtils {
 namespace {
 using namespace testing::ext;
 static constexpr const char SPACE = ' ';
-static constexpr const char *STATUS_LINE_COMMA = ",";
-static constexpr const char *STATUS_LINE_SEP = " ";
+static constexpr const char* STATUS_LINE_COMMA = ",";
+static constexpr const char* STATUS_LINE_SEP = " ";
 static constexpr const size_t STATUS_LINE_ELEM_NUM = 2;
 } // namespace
 
@@ -339,7 +339,7 @@ HWTEST_F(NetStackCommonUtilsTest, GetPortFromURLTest007, TestSize.Level2)
 {
     std::string port = GetPortFromURL("https://www.example.com/path:data_string:234");
     EXPECT_STREQ(port.c_str(), "");
-    }
+}
 
 HWTEST_F(NetStackCommonUtilsTest, GetPortFromURLTest008, TestSize.Level2)
 {

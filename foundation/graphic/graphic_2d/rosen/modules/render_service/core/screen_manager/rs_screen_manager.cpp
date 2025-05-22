@@ -31,21 +31,21 @@ namespace OHOS {
 namespace Rosen {
 #ifdef RS_SUBSCRIBE_SENSOR_ENABLE
 namespace {
-    constexpr float ANGLE_MIN_VAL = 0.0F;
-    constexpr float ANGLE_MAX_VAL = 180.0F;
-    constexpr int32_t SENSOR_SUCCESS = 0;
-    constexpr int32_t POSTURE_INTERVAL = 4000000;
-    constexpr uint16_t SENSOR_EVENT_FIRST_DATA = 0;
-    constexpr float HALF_FOLDED_MAX_THRESHOLD = 140.0F;
-    constexpr float OPEN_HALF_FOLDED_MIN_THRESHOLD = 25.0F;
-    constexpr uint32_t WAIT_FOR_ACTIVE_SCREEN_ID_TIMEOUT = 1000;
-    constexpr uint32_t MAX_VIRTUAL_SCREEN_NUM = 64;
-    constexpr uint32_t MAX_VIRTUAL_SCREEN_WIDTH = 65536;
-    constexpr uint32_t MAX_VIRTUAL_SCREEN_HEIGHT = 65536;
-    void SensorPostureDataCallback(SensorEvent *event)
-    {
-        OHOS::Rosen::CreateOrGetScreenManager()->HandlePostureData(event);
-    }
+constexpr float ANGLE_MIN_VAL = 0.0F;
+constexpr float ANGLE_MAX_VAL = 180.0F;
+constexpr int32_t SENSOR_SUCCESS = 0;
+constexpr int32_t POSTURE_INTERVAL = 4000000;
+constexpr uint16_t SENSOR_EVENT_FIRST_DATA = 0;
+constexpr float HALF_FOLDED_MAX_THRESHOLD = 140.0F;
+constexpr float OPEN_HALF_FOLDED_MIN_THRESHOLD = 25.0F;
+constexpr uint32_t WAIT_FOR_ACTIVE_SCREEN_ID_TIMEOUT = 1000;
+constexpr uint32_t MAX_VIRTUAL_SCREEN_NUM = 64;
+constexpr uint32_t MAX_VIRTUAL_SCREEN_WIDTH = 65536;
+constexpr uint32_t MAX_VIRTUAL_SCREEN_HEIGHT = 65536;
+void SensorPostureDataCallback(SensorEvent* event)
+{
+    OHOS::Rosen::CreateOrGetScreenManager()->HandlePostureData(event);
+}
 } // namespace
 #endif
 using namespace HiviewDFX;
@@ -55,20 +55,14 @@ sptr<OHOS::Rosen::RSScreenManager> RSScreenManager::instance_ = nullptr;
 
 sptr<OHOS::Rosen::RSScreenManager> RSScreenManager::GetInstance() noexcept
 {
-    std::call_once(createFlag_, []() {
-        instance_ = new RSScreenManager();
-    });
+    std::call_once(createFlag_, []() { instance_ = new RSScreenManager(); });
 
     return instance_;
 }
 
-RSScreenManager::RSScreenManager()
-{
-}
+RSScreenManager::RSScreenManager() {}
 
-RSScreenManager::~RSScreenManager() noexcept
-{
-}
+RSScreenManager::~RSScreenManager() noexcept {}
 
 bool RSScreenManager::Init() noexcept
 {
@@ -132,8 +126,8 @@ void RSScreenManager::RegisterSensorCallback()
             usleep(1000); // wait 1000 us for next try
             tryCnt++;
         }
-    } while (tryCnt <= tryLimit && (subscribeRet != SENSOR_SUCCESS || setBatchRet != SENSOR_SUCCESS ||
-        activateRet != SENSOR_SUCCESS));
+    } while (tryCnt <= tryLimit &&
+             (subscribeRet != SENSOR_SUCCESS || setBatchRet != SENSOR_SUCCESS || activateRet != SENSOR_SUCCESS));
     if (tryCnt <= tryLimit) {
         RS_LOGI("RSScreenManager RegisterSensorCallback success.");
     }
@@ -148,7 +142,7 @@ void RSScreenManager::UnRegisterSensorCallback()
     }
 }
 
-void RSScreenManager::HandlePostureData(const SensorEvent * const event)
+void RSScreenManager::HandlePostureData(const SensorEvent* const event)
 {
     if (event == nullptr) {
         RS_LOGI("SensorEvent is nullptr.");
@@ -162,7 +156,7 @@ void RSScreenManager::HandlePostureData(const SensorEvent * const event)
         RS_LOGI("SensorEvent dataLen less than posture data size.");
         return;
     }
-    PostureData *postureData = reinterpret_cast<PostureData *>(event[SENSOR_EVENT_FIRST_DATA].data);
+    PostureData* postureData = reinterpret_cast<PostureData*>(event[SENSOR_EVENT_FIRST_DATA].data);
     float angle = (*postureData).angle;
     if (std::isless(angle, ANGLE_MIN_VAL) || std::isgreater(angle, ANGLE_MAX_VAL)) {
         RS_LOGD("Invalid angle value, angle is %{public}f.", angle);
@@ -215,10 +209,9 @@ ScreenId RSScreenManager::GetActiveScreenId()
         RS_LOGI("RSScreenManager activeScreenId: %{public}" PRIu64 " ", activeScreenId_);
         return activeScreenId_;
     }
-    activeScreenIdAssignedCV_.wait_until(lock, std::chrono::system_clock::now() +
-        std::chrono::milliseconds(WAIT_FOR_ACTIVE_SCREEN_ID_TIMEOUT), [this]() {
-            return isPostureSensorDataHandled_;
-        });
+    activeScreenIdAssignedCV_.wait_until(lock,
+        std::chrono::system_clock::now() + std::chrono::milliseconds(WAIT_FOR_ACTIVE_SCREEN_ID_TIMEOUT),
+        [this]() { return isPostureSensorDataHandled_; });
     if (isFirstTimeToGetActiveScreenId_) {
         isFirstTimeToGetActiveScreenId_ = false;
         UnRegisterSensorCallback();
@@ -239,7 +232,7 @@ bool RSScreenManager::IsAllScreensPowerOff() const
     if (screenPowerStatus_.empty()) {
         return false;
     }
-    for (const auto &[id, powerStatus] : screenPowerStatus_) {
+    for (const auto& [id, powerStatus] : screenPowerStatus_) {
         auto iter = screens_.find(id);
         if (iter != screens_.end() && iter->second->IsVirtual()) {
             continue;
@@ -286,25 +279,23 @@ void RSScreenManager::ForceRefreshOneFrameIfNoRNV()
     auto mainThread = RSMainThread::Instance();
     if (mainThread != nullptr && !mainThread->IsRequestedNextVSync()) {
         RS_TRACE_NAME("No RNV, ForceRefreshOneFrame");
-        mainThread->PostTask([mainThread]() {
-            mainThread->SetDirtyFlag();
-        });
+        mainThread->PostTask([mainThread]() { mainThread->SetDirtyFlag(); });
         mainThread->RequestNextVSync();
     }
 }
 
-void RSScreenManager::OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connected, void *data)
+void RSScreenManager::OnHotPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data)
 {
     if (output == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: output is nullptr.", __func__);
         return;
     }
 
-    RSScreenManager *screenManager = nullptr;
+    RSScreenManager* screenManager = nullptr;
     if (data != nullptr) {
-        screenManager = static_cast<RSScreenManager *>(data);
+        screenManager = static_cast<RSScreenManager*>(data);
     } else {
-        screenManager = static_cast<RSScreenManager *>(RSScreenManager::GetInstance().GetRefPtr());
+        screenManager = static_cast<RSScreenManager*>(RSScreenManager::GetInstance().GetRefPtr());
     }
 
     if (screenManager == nullptr) {
@@ -315,11 +306,11 @@ void RSScreenManager::OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connect
     screenManager->OnHotPlugEvent(output, connected);
 }
 
-void RSScreenManager::OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected)
+void RSScreenManager::OnHotPlugEvent(std::shared_ptr<HdiOutput>& output, bool connected)
 {
     {
         std::lock_guard<std::mutex> lock(mutex_);
-        pendingHotPlugEvents_.emplace_back(ScreenHotPlugEvent{output, connected});
+        pendingHotPlugEvents_.emplace_back(ScreenHotPlugEvent { output, connected });
     }
 
     // This func would be called in main thread first time immediately after calling composer_->RegScreenHotplug,
@@ -335,13 +326,13 @@ void RSScreenManager::OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool co
     mainThread->RequestNextVSync();
 }
 
-void RSScreenManager::OnRefresh(ScreenId id, void *data)
+void RSScreenManager::OnRefresh(ScreenId id, void* data)
 {
-    RSScreenManager *screenManager = nullptr;
+    RSScreenManager* screenManager = nullptr;
     if (data != nullptr) {
-        screenManager = static_cast<RSScreenManager *>(data);
+        screenManager = static_cast<RSScreenManager*>(data);
     } else {
-        screenManager = static_cast<RSScreenManager *>(RSScreenManager::GetInstance().GetRefPtr());
+        screenManager = static_cast<RSScreenManager*>(RSScreenManager::GetInstance().GetRefPtr());
     }
 
     if (screenManager == nullptr) {
@@ -363,10 +354,10 @@ void RSScreenManager::OnRefreshEvent(ScreenId id)
     });
 }
 
-void RSScreenManager::OnHwcDead(void *data)
+void RSScreenManager::OnHwcDead(void* data)
 {
     RS_LOGW("RSScreenManager %{public}s: The composer_host is already dead.", __func__);
-    RSScreenManager *screenManager = static_cast<RSScreenManager *>(RSScreenManager::GetInstance().GetRefPtr());
+    RSScreenManager* screenManager = static_cast<RSScreenManager*>(RSScreenManager::GetInstance().GetRefPtr());
     if (screenManager == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: Failed to find RSScreenManager instance.", __func__);
         return;
@@ -379,7 +370,7 @@ void RSScreenManager::OnHwcDead(void *data)
 void RSScreenManager::OnHwcDeadEvent()
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen) {
             // In sceneboard, we should not notify the WMS to remove node from RSTree
             if (screen->IsVirtual()) {
@@ -394,9 +385,9 @@ void RSScreenManager::OnHwcDeadEvent()
     defaultScreenId_ = INVALID_SCREEN_ID;
 }
 
-void RSScreenManager::OnScreenVBlankIdle(uint32_t devId, uint64_t ns, void *data)
+void RSScreenManager::OnScreenVBlankIdle(uint32_t devId, uint64_t ns, void* data)
 {
-    RSScreenManager *screenManager = static_cast<RSScreenManager *>(RSScreenManager::GetInstance().GetRefPtr());
+    RSScreenManager* screenManager = static_cast<RSScreenManager*>(RSScreenManager::GetInstance().GetRefPtr());
     if (screenManager == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: Failed to find RSScreenManager instance.", __func__);
         return;
@@ -412,14 +403,13 @@ void RSScreenManager::OnScreenVBlankIdleEvent(uint32_t devId, uint64_t ns)
         RS_LOGW("RSScreenManager %{public}s: There is no screen for id %{public}" PRIu64 ".", __func__, screenId);
         return;
     }
-    RSHardwareThread::Instance().PostTask([screenId, ns]() {
-        RSHardwareThread::Instance().OnScreenVBlankIdleCallback(screenId, ns);
-    });
+    RSHardwareThread::Instance().PostTask(
+        [screenId, ns]() { RSHardwareThread::Instance().OnScreenVBlankIdleCallback(screenId, ns); });
 }
 
 void RSScreenManager::CleanAndReinit()
 {
-    RSScreenManager *screenManager = static_cast<RSScreenManager *>(RSScreenManager::GetInstance().GetRefPtr());
+    RSScreenManager* screenManager = static_cast<RSScreenManager*>(RSScreenManager::GetInstance().GetRefPtr());
     if (screenManager == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: Failed to find RSScreenManager instance.", __func__);
         return;
@@ -440,8 +430,8 @@ void RSScreenManager::CleanAndReinit()
             }
             composer_->ResetDevice();
             if (!screenManager->Init()) {
-                RS_LOGE("RSScreenManager %{public}s: Reinit failed, screenManager init failed in mainThread.",
-                    __func__);
+                RS_LOGE(
+                    "RSScreenManager %{public}s: Reinit failed, screenManager init failed in mainThread.", __func__);
                 return;
             }
         });
@@ -476,7 +466,7 @@ bool RSScreenManager::TrySimpleProcessHotPlugEvents()
 void RSScreenManager::ProcessScreenHotPlugEvents()
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    for (auto &event : pendingHotPlugEvents_) {
+    for (auto& event : pendingHotPlugEvents_) {
         if (event.connected) {
             ProcessScreenConnectedLocked(event.output);
             AddScreenToHgm(event.output);
@@ -486,7 +476,7 @@ void RSScreenManager::ProcessScreenHotPlugEvents()
         }
     }
     for (auto id : connectedIds_) {
-        for (auto &cb : screenChangeCallbacks_) {
+        for (auto& cb : screenChangeCallbacks_) {
             if (!isHwcDead_) {
                 cb->OnScreenChanged(id, ScreenEvent::CONNECTED);
                 continue;
@@ -502,13 +492,12 @@ void RSScreenManager::ProcessScreenHotPlugEvents()
         if (screenCorrectionIt != screenCorrection_.end()) {
             screenIt->second->SetScreenCorrection(screenCorrectionIt->second);
         }
-        if (screenBacklightIt != screenBacklight_.end() && (screenPowerStatusIt == screenPowerStatus_.end() ||
-            screenPowerStatusIt->second == ScreenPowerStatus::POWER_STATUS_ON)) {
+        if (screenBacklightIt != screenBacklight_.end() &&
+            (screenPowerStatusIt == screenPowerStatus_.end() ||
+                screenPowerStatusIt->second == ScreenPowerStatus::POWER_STATUS_ON)) {
             screenIt->second->SetScreenBacklight(screenBacklightIt->second);
             auto mainThread = RSMainThread::Instance();
-            mainThread->PostTask([mainThread]() {
-                mainThread->SetDirtyFlag();
-            });
+            mainThread->PostTask([mainThread]() { mainThread->SetDirtyFlag(); });
             mainThread->ForceRefreshForUni();
         }
     }
@@ -518,14 +507,14 @@ void RSScreenManager::ProcessScreenHotPlugEvents()
     connectedIds_.clear();
 }
 
-void RSScreenManager::AddScreenToHgm(std::shared_ptr<HdiOutput> &output)
+void RSScreenManager::AddScreenToHgm(std::shared_ptr<HdiOutput>& output)
 {
     if (output == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: output is nullptr.", __func__);
         return;
     }
     RS_LOGI("RSScreenManager AddScreenToHgm");
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     ScreenId thisId = ToScreenId(output->GetScreenId());
     auto screensIt = screens_.find(thisId);
     if (screensIt == screens_.end()) {
@@ -538,17 +527,19 @@ void RSScreenManager::AddScreenToHgm(std::shared_ptr<HdiOutput> &output)
         RS_LOGW("AddScreenToHgm:screen %{public}" PRIu64 " not found", thisId);
         return;
     }
-    const auto &screen = screensIt->second;
+    const auto& screen = screensIt->second;
     auto initMode = screen->GetActiveMode();
     if (!initMode) {
         RS_LOGE("RSScreenManager failed to get initial mode");
     } else {
         initModeId = initMode->id;
     }
-    const auto &capability = screen->GetCapability();
-    ScreenSize screenSize = {screen->Width(), screen->Height(), capability.phyWidth, capability.phyHeight};
-    RS_LOGD_IF(DEBUG_SCREEN, "RSScreenManager add screen: w * h: [%{public}u * %{public}u], capability w * h: "
-        "[%{public}u * %{public}u]", screen->Width(), screen->Height(), capability.phyWidth, capability.phyHeight);
+    const auto& capability = screen->GetCapability();
+    ScreenSize screenSize = { screen->Width(), screen->Height(), capability.phyWidth, capability.phyHeight };
+    RS_LOGD_IF(DEBUG_SCREEN,
+        "RSScreenManager add screen: w * h: [%{public}u * %{public}u], capability w * h: "
+        "[%{public}u * %{public}u]",
+        screen->Width(), screen->Height(), capability.phyWidth, capability.phyHeight);
     if (hgmCore.AddScreen(thisId, initModeId, screenSize)) {
         RS_LOGW("RSScreenManager failed to add screen : %{public}" PRIu64 "", thisId);
         return;
@@ -559,15 +550,14 @@ void RSScreenManager::AddScreenToHgm(std::shared_ptr<HdiOutput> &output)
     int32_t modeId = 0;
     auto supportedModes = screen->GetSupportedModes();
     for (auto mode = supportedModes.begin(); mode != supportedModes.end(); ++mode) {
-        if (hgmCore.AddScreenInfo(thisId, (*mode).width, (*mode).height,
-            (*mode).freshRate, modeId)) {
+        if (hgmCore.AddScreenInfo(thisId, (*mode).width, (*mode).height, (*mode).freshRate, modeId)) {
             RS_LOGW("RSScreenManager failed to add a screen profile to the screen : %{public}" PRIu64 "", thisId);
         }
         modeId++;
     }
 }
 
-void RSScreenManager::RemoveScreenFromHgm(std::shared_ptr<HdiOutput> &output)
+void RSScreenManager::RemoveScreenFromHgm(std::shared_ptr<HdiOutput>& output)
 {
     if (output == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: output is nullptr.", __func__);
@@ -575,7 +565,7 @@ void RSScreenManager::RemoveScreenFromHgm(std::shared_ptr<HdiOutput> &output)
     }
 
     RS_LOGI("RSScreenManager RemoveScreenFromHgm");
-    auto &hgmCore = OHOS::Rosen::HgmCore::Instance();
+    auto& hgmCore = OHOS::Rosen::HgmCore::Instance();
     ScreenId id = ToScreenId(output->GetScreenId());
     RS_LOGD_IF(DEBUG_SCREEN, "RSScreenManager remove screen, id: %{public}" PRIu64 "", id);
     if (hgmCore.RemoveScreen(id)) {
@@ -583,7 +573,7 @@ void RSScreenManager::RemoveScreenFromHgm(std::shared_ptr<HdiOutput> &output)
     }
 }
 
-void RSScreenManager::ProcessScreenConnectedLocked(std::shared_ptr<HdiOutput> &output)
+void RSScreenManager::ProcessScreenConnectedLocked(std::shared_ptr<HdiOutput>& output)
 {
     if (output == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: output is nullptr.", __func__);
@@ -599,7 +589,7 @@ void RSScreenManager::ProcessScreenConnectedLocked(std::shared_ptr<HdiOutput> &o
         RS_LOGW("RSScreenManager %{public}s The screen for id %{public}" PRIu64 " already existed.", __func__, id);
 
         // [PLANNING]: should we erase it and create a new one?
-        for (auto &cb : screenChangeCallbacks_) {
+        for (auto& cb : screenChangeCallbacks_) {
             cb->OnScreenChanged(id, ScreenEvent::DISCONNECTED);
         }
         screens_.erase(it);
@@ -663,7 +653,7 @@ void RSScreenManager::ProcessScreenConnectedLocked(std::shared_ptr<HdiOutput> &o
 #endif
 }
 
-void RSScreenManager::ProcessScreenDisConnectedLocked(std::shared_ptr<HdiOutput> &output)
+void RSScreenManager::ProcessScreenDisConnectedLocked(std::shared_ptr<HdiOutput>& output)
 {
     ScreenId id = ToScreenId(output->GetScreenId());
     RS_LOGD_IF(DEBUG_SCREEN, "RSScreenManager process screen disconnected, id: %{public}" PRIu64 "", id);
@@ -671,7 +661,7 @@ void RSScreenManager::ProcessScreenDisConnectedLocked(std::shared_ptr<HdiOutput>
     if (screensIt == screens_.end()) {
         RS_LOGW("RSScreenManager %{public}s: There is no screen for id %{public}" PRIu64, __func__, id);
     } else {
-        for (auto &cb : screenChangeCallbacks_) {
+        for (auto& cb : screenChangeCallbacks_) {
             cb->OnScreenChanged(id, ScreenEvent::DISCONNECTED);
         }
         screens_.erase(screensIt);
@@ -692,7 +682,7 @@ void RSScreenManager::ProcessScreenDisConnectedLocked(std::shared_ptr<HdiOutput>
 void RSScreenManager::HandleDefaultScreenDisConnectedLocked()
 {
     defaultScreenId_ = INVALID_SCREEN_ID;
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             RS_LOGW("HandleDefaultScreenDisConnectedLocked:screen %{public}" PRIu64 " not found", id);
             continue;
@@ -715,9 +705,7 @@ void RSScreenManager::ForceRefreshOneFrame() const
 {
     auto mainThread = RSMainThread::Instance();
     if (mainThread != nullptr) {
-        mainThread->PostTask([mainThread]() {
-            mainThread->SetDirtyFlag();
-        });
+        mainThread->PostTask([mainThread]() { mainThread->SetDirtyFlag(); });
         mainThread->ForceRefreshForUni();
     }
 }
@@ -758,8 +746,8 @@ void RSScreenManager::ReuseVirtualScreenIdLocked(ScreenId id)
     freeVirtualScreenIds_.push(id);
 }
 
-void RSScreenManager::GetVirtualScreenResolutionLocked(ScreenId id,
-    RSVirtualScreenResolution& virtualScreenResolution) const
+void RSScreenManager::GetVirtualScreenResolutionLocked(
+    ScreenId id, RSVirtualScreenResolution& virtualScreenResolution) const
 {
     auto screensIt = screens_.find(id);
     if (screensIt == screens_.end() || screensIt->second == nullptr) {
@@ -831,8 +819,8 @@ RSScreenCapability RSScreenManager::GetScreenCapabilityLocked(ScreenId id) const
     uint32_t propCount = capability.propertyCount;
     props.resize(propCount);
     for (uint32_t propIndex = 0; propIndex < propCount; propIndex++) {
-        props[propIndex] = RSScreenProps(capability.props[propIndex].name, capability.props[propIndex].propId,
-            capability.props[propIndex].value);
+        props[propIndex] = RSScreenProps(
+            capability.props[propIndex].name, capability.props[propIndex].propId, capability.props[propIndex].value);
     }
     screenCapability.SetName(capability.name);
     screenCapability.SetType(static_cast<ScreenInterfaceType>(capability.type));
@@ -879,30 +867,25 @@ std::vector<ScreenId> RSScreenManager::GetAllScreenIds() const
     return ids;
 }
 
-ScreenId RSScreenManager::CreateVirtualScreen(
-    const std::string &name,
-    uint32_t width,
-    uint32_t height,
-    sptr<Surface> surface,
-    ScreenId mirrorId,
-    int32_t flags,
-    std::vector<NodeId> whiteList)
+ScreenId RSScreenManager::CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height,
+    sptr<Surface> surface, ScreenId mirrorId, int32_t flags, std::vector<NodeId> whiteList)
 {
     std::lock_guard<std::mutex> lock(mutex_);
 
     if (currentVirtualScreenNum_ >= MAX_VIRTUAL_SCREEN_NUM) {
-        RS_LOGW("RSScreenManager %{public}s: virtual screens num %{public}" PRIu32" has reached the maximum limit!",
+        RS_LOGW("RSScreenManager %{public}s: virtual screens num %{public}" PRIu32 " has reached the maximum limit!",
             __func__, currentVirtualScreenNum_);
         return INVALID_SCREEN_ID;
     }
     if (width > MAX_VIRTUAL_SCREEN_WIDTH || height > MAX_VIRTUAL_SCREEN_HEIGHT) {
-        RS_LOGW("RSScreenManager %{public}s: width %{public}" PRIu32" or height %{public}" PRIu32" has reached"
-            " the maximum limit!", __func__, width, height);
+        RS_LOGW("RSScreenManager %{public}s: width %{public}" PRIu32 " or height %{public}" PRIu32 " has reached"
+                " the maximum limit!",
+            __func__, width, height);
         return INVALID_SCREEN_ID;
     }
     if (surface != nullptr) {
         uint64_t surfaceId = surface->GetUniqueId();
-        for (auto &[_, screen] : screens_) {
+        for (auto& [_, screen] : screens_) {
             if (screen == nullptr || !screen->IsVirtual()) {
                 continue;
             }
@@ -912,7 +895,8 @@ ScreenId RSScreenManager::CreateVirtualScreen(
             }
             if (screenSurface->GetUniqueId() == surfaceId) {
                 RS_LOGW("RSScreenManager %{public}s: surface %{public}" PRIu64 " is used, create virtual"
-                    " screen failed!", __func__, surfaceId);
+                        " screen failed!",
+                    __func__, surfaceId);
                 return INVALID_SCREEN_ID;
             }
         }
@@ -989,8 +973,7 @@ int32_t RSScreenManager::SetVirtualScreenBlackList(ScreenId id, const std::vecto
 }
 
 int32_t RSScreenManager::SetVirtualScreenSecurityExemptionList(
-    ScreenId id,
-    const std::vector<uint64_t>& securityExemptionList)
+    ScreenId id, const std::vector<uint64_t>& securityExemptionList)
 {
     if (id == INVALID_SCREEN_ID) {
         RS_LOGD("RSScreenManager %{public}s: INVALID_SCREEN_ID.", __func__);
@@ -1095,7 +1078,7 @@ int32_t RSScreenManager::SetVirtualScreenSurface(ScreenId id, sptr<Surface> surf
         return SCREEN_NOT_FOUND;
     }
     uint64_t surfaceId = surface->GetUniqueId();
-    for (auto &[screenId, screen] : screens_) {
+    for (auto& [screenId, screen] : screens_) {
         if (screen == nullptr) {
             RS_LOGW("SetVirtualScreenSurface:screen %{public}" PRIu64 " not found", screenId);
             continue;
@@ -1108,8 +1091,8 @@ int32_t RSScreenManager::SetVirtualScreenSurface(ScreenId id, sptr<Surface> surf
             continue;
         }
         if (screenSurface->GetUniqueId() == surface->GetUniqueId()) {
-            RS_LOGE("RSScreenManager %{public}s: surface %{public}" PRIu64 " is used, set surface failed!",
-                __func__, surfaceId);
+            RS_LOGE("RSScreenManager %{public}s: surface %{public}" PRIu64 " is used, set surface failed!", __func__,
+                surfaceId);
             return SURFACE_NOT_UNIQUE;
         }
     }
@@ -1155,7 +1138,7 @@ void RSScreenManager::RemoveVirtualScreenLocked(ScreenId id)
     --currentVirtualScreenNum_;
 
     // Update other screens' mirrorId.
-    for (auto &[id, screen] : screens_) {
+    for (auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             RS_LOGW("RemoveVirtualScreenLocked:screen %{public}" PRIu64 " not found", id);
             continue;
@@ -1188,8 +1171,9 @@ int32_t RSScreenManager::SetVirtualScreenResolution(ScreenId id, uint32_t width,
     std::lock_guard<std::mutex> lock(mutex_);
 
     if (width > MAX_VIRTUAL_SCREEN_WIDTH || height > MAX_VIRTUAL_SCREEN_HEIGHT) {
-        RS_LOGW("RSScreenManager %{public}s: width %{public}" PRIu32" or height %{public}" PRIu32" has reached"
-            " the maximum limit!", __func__, width, height);
+        RS_LOGW("RSScreenManager %{public}s: width %{public}" PRIu32 " or height %{public}" PRIu32 " has reached"
+                " the maximum limit!",
+            __func__, width, height);
         return INVALID_ARGUMENTS;
     }
     auto screensIt = screens_.find(id);
@@ -1231,8 +1215,7 @@ void RSScreenManager::SetScreenPowerStatus(ScreenId id, ScreenPowerStatus status
     /*
      * If app adds the first frame when power on the screen, delete the code
      */
-    if (status == ScreenPowerStatus::POWER_STATUS_ON ||
-        status == ScreenPowerStatus::POWER_STATUS_ON_ADVANCED) {
+    if (status == ScreenPowerStatus::POWER_STATUS_ON || status == ScreenPowerStatus::POWER_STATUS_ON_ADVANCED) {
         auto mainThread = RSMainThread::Instance();
         if (mainThread == nullptr) {
             return;
@@ -1241,8 +1224,7 @@ void RSScreenManager::SetScreenPowerStatus(ScreenId id, ScreenPowerStatus status
             mainThread->SetDirtyFlag();
             mainThread->SetScreenPowerOnChanged(true);
         });
-        if (screenPowerStatus_.count(id) == 0 ||
-            screenPowerStatus_[id] == ScreenPowerStatus::POWER_STATUS_OFF ||
+        if (screenPowerStatus_.count(id) == 0 || screenPowerStatus_[id] == ScreenPowerStatus::POWER_STATUS_OFF ||
             screenPowerStatus_[id] == ScreenPowerStatus::POWER_STATUS_OFF_FAKE ||
             screenPowerStatus_[id] == ScreenPowerStatus::POWER_STATUS_OFF_ADVANCED) {
             mainThread->ForceRefreshForUni();
@@ -1352,8 +1334,9 @@ int32_t RSScreenManager::ResizeVirtualScreen(ScreenId id, uint32_t width, uint32
     std::lock_guard<std::mutex> lock(mutex_);
 
     if (width > MAX_VIRTUAL_SCREEN_WIDTH || height > MAX_VIRTUAL_SCREEN_HEIGHT) {
-        RS_LOGW("RSScreenManager %{public}s: width %{public}" PRIu32" or height %{public}" PRIu32" has reached"
-            " the maximum limit!", __func__, width, height);
+        RS_LOGW("RSScreenManager %{public}s: width %{public}" PRIu32 " or height %{public}" PRIu32 " has reached"
+                " the maximum limit!",
+            __func__, width, height);
         return INVALID_ARGUMENTS;
     }
     auto screensIt = screens_.find(id);
@@ -1362,8 +1345,8 @@ int32_t RSScreenManager::ResizeVirtualScreen(ScreenId id, uint32_t width, uint32
         return SCREEN_NOT_FOUND;
     }
     screensIt->second->ResizeVirtualScreen(width, height);
-    RS_LOGI("RSScreenManager %{public}s: resize virtual screen success, width:%{public}u, height:%{public}u",
-        __func__, width, height);
+    RS_LOGI("RSScreenManager %{public}s: resize virtual screen success, width:%{public}u, height:%{public}u", __func__,
+        width, height);
 
     return SUCCESS;
 }
@@ -1419,7 +1402,7 @@ ScreenInfo RSScreenManager::QueryScreenInfoLocked(ScreenId id) const
         return info;
     }
 
-    const auto &screen = screensIt->second;
+    const auto& screen = screensIt->second;
     if (!screen) {
         RS_LOGE("RSScreenManager::QueryScreenInfo screen %{public}" PRIu64 " has no info.", id);
         return info;
@@ -1469,12 +1452,11 @@ ScreenScaleMode RSScreenManager::GetScaleMode(ScreenId id) const
         RS_LOGD("RSScreenManager::GetScaleMode: There is no screen for id %{public}" PRIu64 ".", id);
         return ScreenScaleMode::INVALID_MODE;
     }
-    auto scaleModeDFX = static_cast<ScreenScaleMode>(
-        RSSystemProperties::GetVirtualScreenScaleModeDFX());
+    auto scaleModeDFX = static_cast<ScreenScaleMode>(RSSystemProperties::GetVirtualScreenScaleModeDFX());
     // Support mode can be configured for maintenance and testing before
     // upper layer application adaptation
-    const auto& scaleMode = (scaleModeDFX == ScreenScaleMode::INVALID_MODE) ?
-        screensIt->second->GetScaleMode() : scaleModeDFX;
+    const auto& scaleMode =
+        (scaleModeDFX == ScreenScaleMode::INVALID_MODE) ? screensIt->second->GetScaleMode() : scaleModeDFX;
     return scaleMode;
 }
 
@@ -1502,7 +1484,7 @@ std::shared_ptr<HdiOutput> RSScreenManager::GetOutput(ScreenId id) const
     return screensIt->second->GetOutput();
 }
 
-int32_t RSScreenManager::AddScreenChangeCallback(const sptr<RSIScreenChangeCallback> &callback)
+int32_t RSScreenManager::AddScreenChangeCallback(const sptr<RSIScreenChangeCallback>& callback)
 {
     if (callback == nullptr) {
         RS_LOGE("RSScreenManager %{public}s: callback is NULL.", __func__);
@@ -1512,7 +1494,7 @@ int32_t RSScreenManager::AddScreenChangeCallback(const sptr<RSIScreenChangeCallb
     std::lock_guard<std::mutex> lock(mutex_);
     // when the callback first registered, maybe there were some physical screens already connected,
     // so notify to remote immediately.
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             RS_LOGW("AddScreenChangeCallback:screen %{public}" PRIu64 " not found", id);
             continue;
@@ -1526,7 +1508,7 @@ int32_t RSScreenManager::AddScreenChangeCallback(const sptr<RSIScreenChangeCallb
     return SUCCESS;
 }
 
-void RSScreenManager::RemoveScreenChangeCallback(const sptr<RSIScreenChangeCallback> &callback)
+void RSScreenManager::RemoveScreenChangeCallback(const sptr<RSIScreenChangeCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     for (auto it = screenChangeCallbacks_.begin(); it != screenChangeCallbacks_.end(); it++) {
@@ -1542,7 +1524,7 @@ void RSScreenManager::DisplayDump(std::string& dumpString)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     int32_t index = 0;
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             continue;
         }
@@ -1555,7 +1537,7 @@ void RSScreenManager::SurfaceDump(std::string& dumpString)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     int32_t index = 0;
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             continue;
         }
@@ -1569,7 +1551,7 @@ void RSScreenManager::FpsDump(std::string& dumpString, std::string& arg)
     std::lock_guard<std::mutex> lock(mutex_);
     int32_t index = 0;
     dumpString += "\n-- The recently fps records info of screens:\n";
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             continue;
         }
@@ -1583,7 +1565,7 @@ void RSScreenManager::ClearFpsDump(std::string& dumpString, std::string& arg)
     std::lock_guard<std::mutex> lock(mutex_);
     int32_t index = 0;
     dumpString += "\n-- Clear fps records info of screens:\n";
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             RS_LOGW("ClearFpsDump:screen %{public}" PRIu64 " not found", id);
             continue;
@@ -1625,7 +1607,7 @@ void RSScreenManager::HitchsDump(std::string& dumpString, std::string& arg)
     std::lock_guard<std::mutex> lock(mutex_);
     int32_t index = 0;
     dumpString += "\n-- The recently window hitchs records info of screens:\n";
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (screen == nullptr) {
             continue;
         }
@@ -1699,7 +1681,7 @@ int32_t RSScreenManager::SetScreenCorrectionLocked(ScreenId id, ScreenRotation s
     return StatusCode::SUCCESS;
 }
 
-int32_t RSScreenManager::GetScreenGamutMapLocked(ScreenId id, ScreenGamutMap &mode) const
+int32_t RSScreenManager::GetScreenGamutMapLocked(ScreenId id, ScreenGamutMap& mode) const
 {
     auto screensIt = screens_.find(id);
     if (screensIt == screens_.end() || screensIt->second == nullptr) {
@@ -1757,8 +1739,8 @@ int32_t RSScreenManager::SetScreenSkipFrameIntervalLocked(ScreenId id, uint32_t 
         return INVALID_ARGUMENTS;
     }
     screensIt->second->SetScreenSkipFrameInterval(skipFrameInterval);
-    RS_LOGD("RSScreenManager %{public}s: screen(id %" PRIu64 "), skipFrameInterval(%d).",
-        __func__, id, skipFrameInterval);
+    RS_LOGD(
+        "RSScreenManager %{public}s: screen(id %" PRIu64 "), skipFrameInterval(%d).", __func__, id, skipFrameInterval);
     return StatusCode::SUCCESS;
 }
 
@@ -1859,7 +1841,7 @@ uint32_t RSScreenManager::GetActualScreensNum() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     uint32_t num = 0;
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (!screen) {
             continue;
         }
@@ -1879,7 +1861,7 @@ ScreenInfo RSScreenManager::GetActualScreenMaxResolution() const
     std::lock_guard<std::mutex> lock(mutex_);
     uint32_t maxResolution = 0;
     ScreenId maxScreenId = INVALID_SCREEN_ID;
-    for (const auto &[id, screen] : screens_) {
+    for (const auto& [id, screen] : screens_) {
         if (!screen || screen->IsVirtual()) {
             continue;
         }
@@ -1892,7 +1874,7 @@ ScreenInfo RSScreenManager::GetActualScreenMaxResolution() const
     return QueryScreenInfoLocked(maxScreenId);
 }
 
-int32_t RSScreenManager::GetScreenColorGamut(ScreenId id, ScreenColorGamut &mode) const
+int32_t RSScreenManager::GetScreenColorGamut(ScreenId id, ScreenColorGamut& mode) const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     return GetScreenColorGamutLocked(id, mode);
@@ -1916,7 +1898,7 @@ int32_t RSScreenManager::SetScreenCorrection(ScreenId id, ScreenRotation screenR
     return SetScreenCorrectionLocked(id, screenRotation);
 }
 
-int32_t RSScreenManager::GetScreenGamutMap(ScreenId id, ScreenGamutMap &mode) const
+int32_t RSScreenManager::GetScreenGamutMap(ScreenId id, ScreenGamutMap& mode) const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     return GetScreenGamutMapLocked(id, mode);
@@ -2011,7 +1993,7 @@ bool RSScreenManager::IsScreenPowerOff(ScreenId id) const
         return false;
     }
     return screenPowerStatus_.at(id) == GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_SUSPEND ||
-        screenPowerStatus_.at(id) == GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_OFF;
+           screenPowerStatus_.at(id) == GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_OFF;
 }
 
 void RSScreenManager::DisablePowerOffRenderControl(ScreenId id)

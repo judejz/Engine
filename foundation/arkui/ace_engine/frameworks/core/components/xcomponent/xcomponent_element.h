@@ -38,15 +38,17 @@ class XComponentElement;
 class XComponentSurfaceCallback : public OHOS::SurfaceDelegate::ISurfaceCallback {
 public:
     explicit XComponentSurfaceCallback(const WeakPtr<XComponentElement>& xcomponentElement)
-        : weakXComponentElement_(xcomponentElement) {}
+        : weakXComponentElement_(xcomponentElement)
+    {}
     ~XComponentSurfaceCallback() override = default;
 
     // override OHOS::SurfaceDelegate::ISurfaceCallback virtual callback function
     void OnSurfaceCreated(const OHOS::sptr<OHOS::Surface>& surface) override;
     void OnSurfaceChanged(const OHOS::sptr<OHOS::Surface>& surface, int32_t width, int32_t height) override;
     void OnSurfaceDestroyed() override {};
+
 private:
-    WeakPtr<XComponentElement>weakXComponentElement_;
+    WeakPtr<XComponentElement> weakXComponentElement_;
 };
 
 class XComponentElement : public RenderElement {
@@ -98,7 +100,7 @@ private:
     void CreateSurface();
 
     sptr<OHOS::Surface> producerSurface_ = nullptr;
-    struct NativeWindow *nativeWindow_ = nullptr;
+    struct NativeWindow* nativeWindow_ = nullptr;
     sptr<OHOS::SurfaceDelegate> surfaceDelegate_;
     int32_t surfaceWidth_ = 0;
     int32_t surfaceHeight_ = 0;

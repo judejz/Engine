@@ -28,39 +28,39 @@ namespace JSUtils {
 #define DECLARE_SENDABLE_PROPERTY(env, key, value) \
     napi_property_descriptor(DECLARE_NAPI_DEFAULT_PROPERTY((key), Convert2Sendable((env), (value))))
 
-int32_t Convert2Sendable(napi_env env, std::string value, napi_value &output);
-int32_t Convert2Sendable(napi_env env, bool value, napi_value &output);
-int32_t Convert2Sendable(napi_env env, double value, napi_value &output);
+int32_t Convert2Sendable(napi_env env, std::string value, napi_value& output);
+int32_t Convert2Sendable(napi_env env, bool value, napi_value& output);
+int32_t Convert2Sendable(napi_env env, double value, napi_value& output);
 
-napi_value Convert2Sendable(napi_env env, const std::string &value);
-napi_value Convert2Sendable(napi_env env, const std::vector<uint8_t> &value);
-napi_value Convert2Sendable(napi_env env, const std::vector<float> &value);
+napi_value Convert2Sendable(napi_env env, const std::string& value);
+napi_value Convert2Sendable(napi_env env, const std::vector<uint8_t>& value);
+napi_value Convert2Sendable(napi_env env, const std::vector<float>& value);
 napi_value Convert2Sendable(napi_env env, int32_t value);
 napi_value Convert2Sendable(napi_env env, uint32_t value);
 napi_value Convert2Sendable(napi_env env, int64_t value);
 napi_value Convert2Sendable(napi_env env, double value);
 napi_value Convert2Sendable(napi_env env, bool value);
-napi_value Convert2Sendable(napi_env env, const std::monostate &value);
+napi_value Convert2Sendable(napi_env env, const std::monostate& value);
 
 template<typename T>
-napi_value Convert2Sendable(napi_env env, const T &value);
+napi_value Convert2Sendable(napi_env env, const T& value);
 
 template<typename T>
-napi_value Convert2Sendable(napi_env env, const std::vector<T> &value);
+napi_value Convert2Sendable(napi_env env, const std::vector<T>& value);
 
 template<typename... Types>
-napi_value Convert2Sendable(napi_env env, const std::variant<Types...> &value);
+napi_value Convert2Sendable(napi_env env, const std::variant<Types...>& value);
 
 template<typename T>
-napi_value GetSendableValue(napi_env env, const T &value)
+napi_value GetSendableValue(napi_env env, const T& value)
 {
     return nullptr;
 }
 
 template<typename T, typename First, typename... Types>
-napi_value GetSendableValue(napi_env env, const T &value)
+napi_value GetSendableValue(napi_env env, const T& value)
 {
-    auto *val = std::get_if<First>(&value);
+    auto* val = std::get_if<First>(&value);
     if (val != nullptr) {
         return Convert2Sendable(env, *val);
     }
@@ -74,7 +74,7 @@ napi_value Convert2Sendable(napi_env env, napi_value jsValue);
 } // namespace JSUtils
 
 template<typename T>
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<T> &value)
+napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<T>& value)
 {
     napi_value jsValue;
     napi_status status = napi_create_sendable_array_with_length(env, value.size(), &jsValue);
@@ -89,7 +89,7 @@ napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<T> &value)
 }
 
 template<typename... Types>
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::variant<Types...> &value)
+napi_value JSUtils::Convert2Sendable(napi_env env, const std::variant<Types...>& value)
 {
     return GetSendableValue<decltype(value), Types...>(env, value);
 }

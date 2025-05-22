@@ -32,19 +32,19 @@ using namespace OHOS::HDI;
 class MediaDecryptModuleService : public MediaDecryptModuleServiceStub {
 public:
     MediaDecryptModuleService(sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule);
-    MediaDecryptModuleService(sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule,
-        StatisticsInfo statisticsInfo);
+    MediaDecryptModuleService(
+        sptr<OHOS::HDI::Drm::V1_0::IMediaDecryptModule> hdiMediaDecryptModule, StatisticsInfo statisticsInfo);
     ~MediaDecryptModuleService();
     int32_t Release() override;
-    int32_t DecryptMediaData(bool secureDecodrtState, IMediaDecryptModuleService::CryptInfo &cryptInfo,
-        IMediaDecryptModuleService::DrmBuffer &srcBuffer, IMediaDecryptModuleService::DrmBuffer &dstBuffer) override;
+    int32_t DecryptMediaData(bool secureDecodrtState, IMediaDecryptModuleService::CryptInfo& cryptInfo,
+        IMediaDecryptModuleService::DrmBuffer& srcBuffer, IMediaDecryptModuleService::DrmBuffer& dstBuffer) override;
     std::string GetDumpInfo();
 
 private:
-    void SetCryptInfo(OHOS::HDI::Drm::V1_0::CryptoInfo &cryptInfoTmp,
-        IMediaDecryptModuleService::CryptInfo &cryptInfo, uint32_t &bufLen);
+    void SetCryptInfo(OHOS::HDI::Drm::V1_0::CryptoInfo& cryptInfoTmp, IMediaDecryptModuleService::CryptInfo& cryptInfo,
+        uint32_t& bufLen);
     void SetDrmBufferInfo(OHOS::HDI::Drm::V1_0::DrmBuffer* drmSrcBuffer, OHOS::HDI::Drm::V1_0::DrmBuffer* drmDstBuffer,
-        IMediaDecryptModuleService::DrmBuffer &srcBuffer, IMediaDecryptModuleService::DrmBuffer &dstBuffer,
+        IMediaDecryptModuleService::DrmBuffer& srcBuffer, IMediaDecryptModuleService::DrmBuffer& dstBuffer,
         uint32_t bufLen);
     void UpdateDecryptionStatistics(int32_t decryptionResult, uint32_t bufLen, uint32_t curDuration);
     const std::string GetTopThreeDecryptionDurations();
@@ -56,7 +56,7 @@ private:
     DecryptionStatistics decryptStatistics_;
     uint64_t instanceId_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_MediaDecryptModuleService_H_

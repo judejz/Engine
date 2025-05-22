@@ -29,7 +29,7 @@
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
-napi_value AttachAbilityStageContext(napi_env env, void *value, void *)
+napi_value AttachAbilityStageContext(napi_env env, void* value, void*)
 {
     HILOG_INFO("AttachAbilityStageContext");
     if (env == nullptr || value == nullptr) {
@@ -55,10 +55,11 @@ napi_value AttachAbilityStageContext(napi_env env, void *value, void *)
     napi_coerce_to_native_binding_object(
         env, contextObj, DetachCallbackFunc, AttachAbilityStageContext, value, nullptr);
     auto workContext = new (std::nothrow) std::weak_ptr<Context>(ptr);
-    napi_wrap(env, contextObj, workContext,
-        [](napi_env, void *data, void *) {
+    napi_wrap(
+        env, contextObj, workContext,
+        [](napi_env, void* data, void*) {
             HILOG_DEBUG("Finalizer for weak_ptr ability stage context is called");
-            delete static_cast<std::weak_ptr<Context> *>(data);
+            delete static_cast<std::weak_ptr<Context>*>(data);
         },
         nullptr, nullptr);
     return contextObj;
@@ -66,7 +67,7 @@ napi_value AttachAbilityStageContext(napi_env env, void *value, void *)
 
 bool JsAbilityStage::UseCommonChunk(const AppExecFwk::HapModuleInfo& hapModuleInfo)
 {
-    for (auto &md: hapModuleInfo.metadata) {
+    for (auto& md : hapModuleInfo.metadata) {
         if (md.name == "USE_COMMON_CHUNK") {
             if (md.value != "true") {
                 HILOG_WARN("USE_COMMON_CHUNK = %s{public}s", md.value.c_str());
@@ -90,8 +91,7 @@ std::shared_ptr<AbilityStage> JsAbilityStage::Create(
     auto& jsRuntime = static_cast<JsRuntime&>(*runtime);
     std::unique_ptr<NativeReference> moduleObj;
     bool esmodule = hapModuleInfo.compileMode == AppExecFwk::CompileMode::ES_MODULE;
-    auto buffer = StageAssetManager::GetInstance()->GetModuleBuffer(hapModuleInfo.moduleName,
-        modulePath, esmodule);
+    auto buffer = StageAssetManager::GetInstance()->GetModuleBuffer(hapModuleInfo.moduleName, modulePath, esmodule);
     if (!esmodule || !hapModuleInfo.srcEntrance.empty()) {
         if (esmodule) {
             modulePath = hapModuleInfo.name;
@@ -104,8 +104,7 @@ std::shared_ptr<AbilityStage> JsAbilityStage::Create(
         moduleName.append("::").append("AbilityStage");
         HILOG_INFO("moduleName: %{public}s", moduleName.c_str());
 
-        moduleObj = jsRuntime.LoadModule(moduleName, modulePath, buffer,
-            hapModuleInfo.srcEntrance, esmodule);
+        moduleObj = jsRuntime.LoadModule(moduleName, modulePath, buffer, hapModuleInfo.srcEntrance, esmodule);
     }
     return std::make_shared<JsAbilityStage>(jsRuntime, std::move(moduleObj));
 }
@@ -141,7 +140,7 @@ void JsAbilityStage::OnCreate() const
         return;
     }
     napi_call_function(env, obj, methodOnCreate, 0, nullptr, nullptr);
-    
+
     auto delegator = AppExecFwk::AbilityDelegatorRegistry::GetAbilityDelegator();
     if (delegator) {
         HILOG_DEBUG("Call AbilityDelegator::PostPerformStageStart");
@@ -190,7 +189,8 @@ void JsAbilityStage::Init(const std::shared_ptr<Context>& context)
     napi_set_named_property(env, obj, "context", contextObj);
     HILOG_INFO("Set ability stage context");
 
-    napi_wrap(env, contextObj, workContext,
+    napi_wrap(
+        env, contextObj, workContext,
         [](napi_env, void* data, void*) {
             HILOG_DEBUG("Finalizer for weak_ptr ability stage context is called");
             delete static_cast<std::weak_ptr<Context>*>(data);
@@ -223,7 +223,7 @@ void JsAbilityStage::OnConfigurationUpdate(const Configuration& configuration)
     JsAbilityStageContext::ConfigurationUpdated(env, shellContextRef_, config);
 
     napi_value value = jsAbilityStageObj_->GetNapiValue();
-    
+
     napi_value methodOnCreate = nullptr;
     napi_get_named_property(env, value, "onConfigurationUpdate", &methodOnCreate);
 
@@ -241,7 +241,7 @@ std::shared_ptr<OHOS::AppExecFwk::DelegatorAbilityStageProperty> JsAbilityStage:
     return property;
 }
 
-std::string JsAbilityStage::GetHapModuleProp(const std::string &propName) const
+std::string JsAbilityStage::GetHapModuleProp(const std::string& propName) const
 {
     auto context = GetContext();
     if (!context) {

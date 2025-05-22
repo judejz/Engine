@@ -48,12 +48,10 @@ public:
         .timeout = 0,
     };
     static inline BufferFlushConfigWithDamages flushConfig = {
-        .damages = {
-            {
-                .w = 0x100,
-                .h = 0x100,
-            }
-        },
+        .damages = { {
+            .w = 0x100,
+            .h = 0x100,
+        } },
     };
     static inline sptr<IRemoteObject> robj = nullptr;
     static inline sptr<IBufferProducer> bp = nullptr;
@@ -69,7 +67,7 @@ public:
 static void InitNativeTokenInfo()
 {
     uint64_t tokenId;
-    const char *perms[2];
+    const char* perms[2];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     perms[1] = "ohos.permission.CAMERA";
     NativeTokenInfoParams infoInstance = {
@@ -86,7 +84,7 @@ static void InitNativeTokenInfo()
     SetSelfTokenID(tokenId);
     int32_t ret = Security::AccessToken::AccessTokenKit::ReloadNativeTokenInfo();
     ASSERT_EQ(ret, Security::AccessToken::RET_SUCCESS);
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));  // wait 50ms
+    std::this_thread::sleep_for(std::chrono::milliseconds(50)); // wait 50ms
 }
 
 void BufferClientProducerRemoteTest::SetUpTestCase()
@@ -149,11 +147,11 @@ void BufferClientProducerRemoteTest::TearDownTestCase()
 }
 
 /*
-* Function: IsProxyObject
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. check ret for IsProxyObject func
+ * Function: IsProxyObject
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. check ret for IsProxyObject func
  */
 HWTEST_F(BufferClientProducerRemoteTest, IsProxy001, Function | MediumTest | Level2)
 {
@@ -161,12 +159,12 @@ HWTEST_F(BufferClientProducerRemoteTest, IsProxy001, Function | MediumTest | Lev
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetQueueSize for default
-*                  2. call SetQueueSize and check the ret of GetQueueSize
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetQueueSize for default
+ *                  2. call SetQueueSize and check the ret of GetQueueSize
  */
 HWTEST_F(BufferClientProducerRemoteTest, QueueSize001, Function | MediumTest | Level2)
 {
@@ -182,12 +180,12 @@ HWTEST_F(BufferClientProducerRemoteTest, QueueSize001, Function | MediumTest | L
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetQueueSize for default
-*                  2. call SetQueueSize and check the ret of GetQueueSize
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetQueueSize for default
+ *                  2. call SetQueueSize and check the ret of GetQueueSize
  */
 HWTEST_F(BufferClientProducerRemoteTest, ReqCan001, Function | MediumTest | Level2)
 {
@@ -202,12 +200,12 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqCan001, Function | MediumTest | Leve
 }
 
 /*
-* Function: RequestBuffer and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call CancelBuffer 2 times
+ * Function: RequestBuffer and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call CancelBuffer 2 times
  */
 HWTEST_F(BufferClientProducerRemoteTest, ReqCan002, Function | MediumTest | Level2)
 {
@@ -224,11 +222,11 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqCan002, Function | MediumTest | Leve
 }
 
 /*
-* Function: RequestBuffer and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer and CancelBuffer 3 times
+ * Function: RequestBuffer and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer and CancelBuffer 3 times
  */
 HWTEST_F(BufferClientProducerRemoteTest, ReqCan003, Function | MediumTest | Level2)
 {
@@ -260,13 +258,13 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqCan003, Function | MediumTest | Leve
 }
 
 /*
-* Function: SetQueueSize, RequestBuffer and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetQueueSize
-*                  2. call RequestBuffer and CancelBuffer
-*                  3. call SetQueueSize again
+ * Function: SetQueueSize, RequestBuffer and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetQueueSize
+ *                  2. call RequestBuffer and CancelBuffer
+ *                  3. call SetQueueSize again
  */
 HWTEST_F(BufferClientProducerRemoteTest, SetQueueSizeDeleting001, Function | MediumTest | Level2)
 {
@@ -286,12 +284,12 @@ HWTEST_F(BufferClientProducerRemoteTest, SetQueueSizeDeleting001, Function | Med
 }
 
 /*
-* Function: RequestBuffer and FlushBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call FlushBuffer
+ * Function: RequestBuffer and FlushBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call FlushBuffer
  */
 HWTEST_F(BufferClientProducerRemoteTest, ReqFlu001, Function | MediumTest | Level2)
 {
@@ -305,12 +303,12 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqFlu001, Function | MediumTest | Leve
 }
 
 /*
-* Function: RequestBuffer and FlushBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call FlushBuffer 2 times
+ * Function: RequestBuffer and FlushBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call FlushBuffer 2 times
  */
 HWTEST_F(BufferClientProducerRemoteTest, ReqFlu002, Function | MediumTest | Level2)
 {
@@ -327,13 +325,13 @@ HWTEST_F(BufferClientProducerRemoteTest, ReqFlu002, Function | MediumTest | Leve
 }
 
 /*
-* Function: AttachBuffer and DetachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer
-*                  2. call DetachBuffer
-*/
+ * Function: AttachBuffer and DetachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer
+ *                  2. call DetachBuffer
+ */
 HWTEST_F(BufferClientProducerRemoteTest, AttachDetach001, Function | MediumTest | Level2)
 {
     sptr<OHOS::SurfaceBuffer> buffer = new SurfaceBufferImpl(0);
@@ -345,12 +343,12 @@ HWTEST_F(BufferClientProducerRemoteTest, AttachDetach001, Function | MediumTest 
 }
 
 /*
-* Function: RegisterReleaseListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterReleaseListener
-*/
+ * Function: RegisterReleaseListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterReleaseListener
+ */
 HWTEST_F(BufferClientProducerRemoteTest, RegisterReleaseListener001, Function | MediumTest | Level2)
 {
     OnReleaseFunc onBufferRelease = nullptr;
@@ -360,12 +358,12 @@ HWTEST_F(BufferClientProducerRemoteTest, RegisterReleaseListener001, Function | 
 }
 
 /*
-* Function: UnRegisterReleaseListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call UnRegisterReleaseListener
-*/
+ * Function: UnRegisterReleaseListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UnRegisterReleaseListener
+ */
 HWTEST_F(BufferClientProducerRemoteTest, UnRegisterReleaseListener001, Function | MediumTest | Level2)
 {
     GSError ret = bp->UnRegisterReleaseListener();
@@ -373,12 +371,12 @@ HWTEST_F(BufferClientProducerRemoteTest, UnRegisterReleaseListener001, Function 
 }
 
 /*
-* Function: GetName
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetName
-*/
+ * Function: GetName
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetName
+ */
 HWTEST_F(BufferClientProducerRemoteTest, GetName001, Function | MediumTest | Level2)
 {
     std::string name;
@@ -387,12 +385,12 @@ HWTEST_F(BufferClientProducerRemoteTest, GetName001, Function | MediumTest | Lev
 }
 
 /*
-* Function: GetUniqueId
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetUniqueId
-*/
+ * Function: GetUniqueId
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetUniqueId
+ */
 HWTEST_F(BufferClientProducerRemoteTest, GetUniqueId001, Function | MediumTest | Level2)
 {
     uint64_t bpid = bp->GetUniqueId();
@@ -400,12 +398,12 @@ HWTEST_F(BufferClientProducerRemoteTest, GetUniqueId001, Function | MediumTest |
 }
 
 /*
-* Function: GetDefaultUsage
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetDefaultUsage
-*/
+ * Function: GetDefaultUsage
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetDefaultUsage
+ */
 HWTEST_F(BufferClientProducerRemoteTest, GetDefaultUsage001, Function | MediumTest | Level2)
 {
     uint64_t usage = bp->GetDefaultUsage();
@@ -413,12 +411,12 @@ HWTEST_F(BufferClientProducerRemoteTest, GetDefaultUsage001, Function | MediumTe
 }
 
 /*
-* Function: SetTransform
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTransform
-*/
+ * Function: SetTransform
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTransform
+ */
 HWTEST_F(BufferClientProducerRemoteTest, SetTransform001, Function | MediumTest | Level2)
 {
     GraphicTransformType transform = GraphicTransformType::GRAPHIC_ROTATE_90;
@@ -427,12 +425,12 @@ HWTEST_F(BufferClientProducerRemoteTest, SetTransform001, Function | MediumTest 
 }
 
 /*
-* Function: IsSupportedAlloc
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsSupportedAlloc with abnormal parameters and check ret
-*/
+ * Function: IsSupportedAlloc
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsSupportedAlloc with abnormal parameters and check ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, isSupportedAlloc001, Function | MediumTest | Level2)
 {
     std::vector<BufferVerifyAllocInfo> infos;
@@ -442,12 +440,12 @@ HWTEST_F(BufferClientProducerRemoteTest, isSupportedAlloc001, Function | MediumT
 }
 
 /*
-* Function: IsSupportedAlloc
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsSupportedAlloc with abnormal parameters and check ret
-*/
+ * Function: IsSupportedAlloc
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsSupportedAlloc with abnormal parameters and check ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, isSupportedAlloc002, Function | MediumTest | Level2)
 {
     std::vector<BufferVerifyAllocInfo> infos;
@@ -472,12 +470,12 @@ HWTEST_F(BufferClientProducerRemoteTest, isSupportedAlloc002, Function | MediumT
 }
 
 /*
-* Function: SetScalingMode
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
-*/
+ * Function: SetScalingMode
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, SetScalingMode001, Function | MediumTest | Level2)
 {
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
@@ -486,12 +484,12 @@ HWTEST_F(BufferClientProducerRemoteTest, SetScalingMode001, Function | MediumTes
 }
 
 /*
-* Function: SetScalingMode002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
-*/
+ * Function: SetScalingMode002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, SetScalingMode002, Function | MediumTest | Level2)
 {
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
@@ -500,12 +498,12 @@ HWTEST_F(BufferClientProducerRemoteTest, SetScalingMode002, Function | MediumTes
 }
 
 /*
-* Function: SetMetaData
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaData with abnormal parameters and check ret
-*/
+ * Function: SetMetaData
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaData with abnormal parameters and check ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, SetMetaData001, Function | MediumTest | Level2)
 {
     std::vector<GraphicHDRMetaData> metaData;
@@ -514,12 +512,12 @@ HWTEST_F(BufferClientProducerRemoteTest, SetMetaData001, Function | MediumTest |
 }
 
 /*
-* Function: SetMetaDataSet
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaDataSet with abnormal parameters and check ret
-*/
+ * Function: SetMetaDataSet
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaDataSet with abnormal parameters and check ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, SetMetaDataSet001, Function | MediumTest | Level2)
 {
     GraphicHDRMetadataKey key = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR10_PLUS;
@@ -530,12 +528,12 @@ HWTEST_F(BufferClientProducerRemoteTest, SetMetaDataSet001, Function | MediumTes
 }
 
 /*
-* Function: GoBackground
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GoBackground
-*/
+ * Function: GoBackground
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GoBackground
+ */
 HWTEST_F(BufferClientProducerRemoteTest, GoBackground001, Function | MediumTest | Level2)
 {
     GSError ret = bp->GoBackground();
@@ -543,12 +541,12 @@ HWTEST_F(BufferClientProducerRemoteTest, GoBackground001, Function | MediumTest 
 }
 
 /*
-* Function: AttachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer
-*/
+ * Function: AttachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer
+ */
 HWTEST_F(BufferClientProducerRemoteTest, AttachBuffer001, Function | MediumTest | Level2)
 {
     GSError ret = bp->CleanCache(false);
@@ -563,13 +561,13 @@ HWTEST_F(BufferClientProducerRemoteTest, AttachBuffer001, Function | MediumTest 
 }
 
 /*
-* Function: SetSurfaceSourceType and GetSurfaceSourceType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurfaceSourceType for default
-*                  2. call SetSurfaceSourceType and check the ret
-*/
+ * Function: SetSurfaceSourceType and GetSurfaceSourceType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurfaceSourceType for default
+ *                  2. call SetSurfaceSourceType and check the ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, SurfaceSourceType001, Function | MediumTest | Level2)
 {
     OHSurfaceSource sourceType;
@@ -583,13 +581,13 @@ HWTEST_F(BufferClientProducerRemoteTest, SurfaceSourceType001, Function | Medium
 }
 
 /*
-* Function: SetSurfaceAppFrameworkType and GetSurfaceAppFrameworkType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurfaceAppFrameworkType for default
-*                  2. call SetSurfaceAppFrameworkType and check the ret
-*/
+ * Function: SetSurfaceAppFrameworkType and GetSurfaceAppFrameworkType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurfaceAppFrameworkType for default
+ *                  2. call SetSurfaceAppFrameworkType and check the ret
+ */
 HWTEST_F(BufferClientProducerRemoteTest, SurfaceAppFrameworkType001, Function | MediumTest | Level2)
 {
     std::string appFrameworkType;
@@ -602,12 +600,12 @@ HWTEST_F(BufferClientProducerRemoteTest, SurfaceAppFrameworkType001, Function | 
     ASSERT_EQ(appFrameworkType, "test");
 }
 /*
-* Function: RequestBuffersAndFlushBuffers
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffers and FlushBuffers
-* @tc.require: issueI5GMZN issueI5IWHW
+ * Function: RequestBuffersAndFlushBuffers
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffers and FlushBuffers
+ * @tc.require: issueI5GMZN issueI5IWHW
  */
 HWTEST_F(BufferClientProducerRemoteTest, RequestBuffersAndFlushBuffers, Function | MediumTest | Level2)
 {
@@ -629,7 +627,7 @@ HWTEST_F(BufferClientProducerRemoteTest, RequestBuffersAndFlushBuffers, Function
     bedatas.resize(size);
     ret = bp->RequestBuffers(requestConfig, bedatas, retvalues);
     EXPECT_EQ(ret, OHOS::GSERROR_OK);
-    for (const auto &retval : retvalues) {
+    for (const auto& retval : retvalues) {
         EXPECT_NE(retval.buffer, nullptr);
     }
     std::cout << "request buffers ok\n";
@@ -637,7 +635,7 @@ HWTEST_F(BufferClientProducerRemoteTest, RequestBuffersAndFlushBuffers, Function
     std::vector<uint32_t> sequences;
     ret = bp->FlushBuffers(sequences, bedatas, acquireFences, flushConfigs);
     EXPECT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
-    for (const auto &i : retvalues) {
+    for (const auto& i : retvalues) {
         sequences.emplace_back(i.sequence);
     }
     for (uint32_t i = 0; i < size * 10; ++i) {
@@ -651,4 +649,4 @@ HWTEST_F(BufferClientProducerRemoteTest, RequestBuffersAndFlushBuffers, Function
     ret = bp->FlushBuffers(sequences, bedatas, acquireFences, flushConfigs);
     EXPECT_EQ(ret, OHOS::GSERROR_OK);
 }
-}
+} // namespace OHOS::Rosen

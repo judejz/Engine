@@ -34,7 +34,8 @@ public:
     {
         return bytesWritten_;
     }
-    private:
+
+private:
     bool returnValue_ = false;
     size_t bytesWritten_ = 0;
 };

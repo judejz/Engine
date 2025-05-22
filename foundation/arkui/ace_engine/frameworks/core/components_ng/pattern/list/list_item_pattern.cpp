@@ -631,7 +631,7 @@ void ListItemPattern::StartSpringMotion(float start, float end, float velocity, 
         CHECK_NULL_VOID(listItem);
         if (listItem->GetEdgeEffect() == V2::SwipeEdgeEffect::None &&
             ((GreatNotEqual(end, start) && GreatOrEqual(position, end)) ||
-            (LessNotEqual(end, start) && LessOrEqual(position, end)))) {
+                (LessNotEqual(end, start) && LessOrEqual(position, end)))) {
             listItem->springController_->ClearStopListeners();
             listItem->springController_->Stop();
             position = end;
@@ -781,8 +781,8 @@ void ListItemPattern::HandleDragEnd(const GestureEvent& info)
     bool reachLeftSpeed = -velocity > SWIPER_SPEED_TH;
     isDragging_ = false;
 
-    TAG_LOGI(AceLogTag::ACE_LIST, "ListItem HandleDragEnd, velocity:%{public}f, curPos:%{public}f",
-        velocity, curOffset_);
+    TAG_LOGI(
+        AceLogTag::ACE_LIST, "ListItem HandleDragEnd, velocity:%{public}f, curPos:%{public}f", velocity, curOffset_);
     if (swiperIndex_ != ListItemSwipeIndex::SWIPER_ACTION && hasStartDeleteArea_ && !HasStartNode() && startOnDelete &&
         GreatOrEqual(curOffset_, startDeleteAreaDistance_) && swiperIndex_ != ListItemSwipeIndex::SWIPER_END) {
         DoDeleteAnimation(true);
@@ -817,8 +817,8 @@ void ListItemPattern::HandleDragEnd(const GestureEvent& info)
         if (swiperIndex_ == ListItemSwipeIndex::ITEM_CHILD && width > 0 &&
             (curOffset_ > width * threshold || reachRightSpeed)) {
             FireSwipeActionStateChange(ListItemSwipeIndex::SWIPER_START);
-        } else if (swiperIndex_ == ListItemSwipeIndex::SWIPER_START && (curOffset_ < width *
-                  (1 - threshold) || (reachLeftSpeed && curOffset_ < width))) {
+        } else if (swiperIndex_ == ListItemSwipeIndex::SWIPER_START &&
+                   (curOffset_ < width * (1 - threshold) || (reachLeftSpeed && curOffset_ < width))) {
             FireSwipeActionStateChange(ListItemSwipeIndex::ITEM_CHILD);
         } else if (swiperIndex_ == ListItemSwipeIndex::SWIPER_END ||
                    swiperIndex_ == ListItemSwipeIndex::SWIPER_ACTION) {
@@ -841,8 +841,8 @@ void ListItemPattern::HandleDragEnd(const GestureEvent& info)
         if (swiperIndex_ == ListItemSwipeIndex::ITEM_CHILD && width > 0 &&
             (width * threshold < -curOffset_ || reachLeftSpeed)) {
             FireSwipeActionStateChange(ListItemSwipeIndex::SWIPER_END);
-        } else if (swiperIndex_ == ListItemSwipeIndex::SWIPER_END && (-curOffset_ < width *
-                  (1 - threshold) || (reachRightSpeed && -curOffset_ < width))) {
+        } else if (swiperIndex_ == ListItemSwipeIndex::SWIPER_END &&
+                   (-curOffset_ < width * (1 - threshold) || (reachRightSpeed && -curOffset_ < width))) {
             FireSwipeActionStateChange(ListItemSwipeIndex::ITEM_CHILD);
         } else if (swiperIndex_ == ListItemSwipeIndex::SWIPER_START ||
                    swiperIndex_ == ListItemSwipeIndex::SWIPER_ACTION) {
@@ -1107,26 +1107,24 @@ void ListItemPattern::DumpAdvanceInfo()
             break;
     }
     hasStartDeleteArea_ ? DumpLog::GetInstance().AddDesc("hasStartDeleteArea:true")
-                     : DumpLog::GetInstance().AddDesc("hasStartDeleteArea:false");
+                        : DumpLog::GetInstance().AddDesc("hasStartDeleteArea:false");
     hasEndDeleteArea_ ? DumpLog::GetInstance().AddDesc("hasEndDeleteArea:true")
-                     : DumpLog::GetInstance().AddDesc("hasEndDeleteArea:false");
+                      : DumpLog::GetInstance().AddDesc("hasEndDeleteArea:false");
     inStartDeleteArea_ ? DumpLog::GetInstance().AddDesc("inStartDeleteArea:true")
-                     : DumpLog::GetInstance().AddDesc("inStartDeleteArea:false");
+                       : DumpLog::GetInstance().AddDesc("inStartDeleteArea:false");
     inEndDeleteArea_ ? DumpLog::GetInstance().AddDesc("inEndDeleteArea:true")
                      : DumpLog::GetInstance().AddDesc("inEndDeleteArea:false");
     selectable_ ? DumpLog::GetInstance().AddDesc("selectable:true")
                 : DumpLog::GetInstance().AddDesc("selectable:false");
     isSelected_ ? DumpLog::GetInstance().AddDesc("isSelected:true")
                 : DumpLog::GetInstance().AddDesc("isSelected:false");
-    isHover_ ? DumpLog::GetInstance().AddDesc("isHover:true")
-                : DumpLog::GetInstance().AddDesc("isHover:false");
-    isPressed_ ? DumpLog::GetInstance().AddDesc("isPressed:true")
-                : DumpLog::GetInstance().AddDesc("isPressed:false");
+    isHover_ ? DumpLog::GetInstance().AddDesc("isHover:true") : DumpLog::GetInstance().AddDesc("isHover:false");
+    isPressed_ ? DumpLog::GetInstance().AddDesc("isPressed:true") : DumpLog::GetInstance().AddDesc("isPressed:false");
     isLayouted_ ? DumpLog::GetInstance().AddDesc("isLayouted:true")
                 : DumpLog::GetInstance().AddDesc("isLayouted:false");
     if (enableOpacity_.has_value()) {
         enableOpacity_.value() ? DumpLog::GetInstance().AddDesc("enableOpacity:true")
-                            : DumpLog::GetInstance().AddDesc("enableOpacity:false");
+                               : DumpLog::GetInstance().AddDesc("enableOpacity:false");
     } else {
         DumpLog::GetInstance().AddDesc("enableOpacity:null");
     }
@@ -1212,4 +1210,3 @@ void ListItemPattern::OnDetachFromMainTree()
     listPattern->SetSwiperItemEnd(AceType::WeakClaim(this));
 }
 } // namespace OHOS::Ace::NG
-

@@ -53,7 +53,7 @@ static const int DATA_AUDIO_ID = 0;
 static const int DATA_VIDEO_ID = 1;
 int32_t g_testResult[10] = { -1 };
 
-int32_t AddAudioTrack(AVMuxerDemo *muxerDemo, int32_t &trackIndex)
+int32_t AddAudioTrack(AVMuxerDemo* muxerDemo, int32_t& trackIndex)
 {
     std::shared_ptr<Meta> audioParams = std::make_shared<Meta>();
 
@@ -73,7 +73,7 @@ int32_t AddAudioTrack(AVMuxerDemo *muxerDemo, int32_t &trackIndex)
     return ret;
 }
 
-int32_t AddAudioTrackAAC(AVMuxerDemo *muxerDemo, int32_t &trackIndex)
+int32_t AddAudioTrackAAC(AVMuxerDemo* muxerDemo, int32_t& trackIndex)
 {
     std::shared_ptr<Meta> audioParams = std::make_shared<Meta>();
 
@@ -93,7 +93,7 @@ int32_t AddAudioTrackAAC(AVMuxerDemo *muxerDemo, int32_t &trackIndex)
     return ret;
 }
 
-int32_t AddVideoTrack(AVMuxerDemo *muxerDemo, int32_t &trackIndex)
+int32_t AddVideoTrack(AVMuxerDemo* muxerDemo, int32_t& trackIndex)
 {
     std::shared_ptr<Meta> videoParams = std::make_shared<Meta>();
 
@@ -113,7 +113,7 @@ int32_t AddVideoTrack(AVMuxerDemo *muxerDemo, int32_t &trackIndex)
     return ret;
 }
 
-int32_t AddCoverTrack(AVMuxerDemo *muxerDemo, string coverType, int32_t trackIndex)
+int32_t AddCoverTrack(AVMuxerDemo* muxerDemo, string coverType, int32_t trackIndex)
 {
     std::shared_ptr<Meta> coverFormat = std::make_shared<Meta>();
 
@@ -135,14 +135,14 @@ int32_t AddCoverTrack(AVMuxerDemo *muxerDemo, string coverType, int32_t trackInd
 void RemoveHeader()
 {
     int extraSize = 0;
-    unsigned char buffer[100] = {0};
+    unsigned char buffer[100] = { 0 };
     read(g_inputFile, static_cast<void*>(&extraSize), sizeof(extraSize));
     if (extraSize <= EXTRA_SIZE_NUM && extraSize > 0) {
         read(g_inputFile, buffer, extraSize);
     }
 }
 
-void WriteTrackSample(AVMuxerDemo *muxerDemo, int audioTrackIndex, int videoTrackIndex)
+void WriteTrackSample(AVMuxerDemo* muxerDemo, int audioTrackIndex, int videoTrackIndex)
 {
     int dataTrackId = 0;
     int dataSize = 0;
@@ -187,7 +187,7 @@ void WriteTrackSample(AVMuxerDemo *muxerDemo, int audioTrackIndex, int videoTrac
     } while (ret > 0)
 }
 
-void WriteTrackSampleShort(AVMuxerDemo *muxerDemo, int audioTrackIndex, int videoTrackIndex, int audioWriteTime)
+void WriteTrackSampleShort(AVMuxerDemo* muxerDemo, int audioTrackIndex, int videoTrackIndex, int audioWriteTime)
 {
     int dataTrackId = 0;
     int dataSize = 0;
@@ -238,7 +238,7 @@ void WriteTrackSampleShort(AVMuxerDemo *muxerDemo, int audioTrackIndex, int vide
     } while (ret > 0)
 }
 
-int32_t AddAudioTrackByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t &trackIndex)
+int32_t AddAudioTrackByFd(AVMuxerDemo* muxerDemo, int32_t inputFile, int32_t& trackIndex)
 {
     std::shared_ptr<Meta> audioParams = std::shared_ptr<Meta>();
 
@@ -258,7 +258,7 @@ int32_t AddAudioTrackByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t &tr
     return ret;
 }
 
-int32_t AddAudioTrackAACByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t &trackIndex)
+int32_t AddAudioTrackAACByFd(AVMuxerDemo* muxerDemo, int32_t inputFile, int32_t& trackIndex)
 {
     std::shared_ptr<Meta> audioParams = std::shared_ptr<Meta>();
 
@@ -278,7 +278,7 @@ int32_t AddAudioTrackAACByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t 
     return ret;
 }
 
-int32_t AddVideoTrackByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t &trackIndex)
+int32_t AddVideoTrackByFd(AVMuxerDemo* muxerDemo, int32_t inputFile, int32_t& trackIndex)
 {
     std::shared_ptr<Meta> videoParams = std::shared_ptr<Meta>();
 
@@ -298,7 +298,7 @@ int32_t AddVideoTrackByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t &tr
     return ret;
 }
 
-int32_t AddVideoTrackH264ByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t &trackIndex)
+int32_t AddVideoTrackH264ByFd(AVMuxerDemo* muxerDemo, int32_t inputFile, int32_t& trackIndex)
 {
     std::shared_ptr<Meta> videoParams = std::shared_ptr<Meta>();
 
@@ -318,7 +318,7 @@ int32_t AddVideoTrackH264ByFd(AVMuxerDemo *muxerDemo, int32_t inputFile, int32_t
     return ret;
 }
 
-int WriteTrackSampleByFdRead(int *inputFile, int64_t *pts, int *dataSize, int *dataTrackId)
+int WriteTrackSampleByFdRead(int* inputFile, int64_t* pts, int* dataSize, int* dataTrackId)
 {
     int ret = read(*inputFile, static_cast<void*>(dataTrackId), sizeof(*dataTrackId));
     if (ret <= 0) {
@@ -338,7 +338,7 @@ int WriteTrackSampleByFdRead(int *inputFile, int64_t *pts, int *dataSize, int *d
     return 0;
 }
 
-int WriteTrackSampleByFdMem(int dataSize, std::shared_ptr<AVBuffer> &avMuxerDemoBuffer)
+int WriteTrackSampleByFdMem(int dataSize, std::shared_ptr<AVBuffer>& avMuxerDemoBuffer)
 {
     if (avMuxerDemoBuffer != nullptr && dataSize > avMuxerDemoBuffer->memory_->GetCapacity()) {
         avMuxerDemoBuffer = nullptr;
@@ -354,7 +354,7 @@ int WriteTrackSampleByFdMem(int dataSize, std::shared_ptr<AVBuffer> &avMuxerDemo
     return 0;
 }
 
-int WriteTrackSampleByFdGetIndex(const int *dataTrackId, const int *audioTrackIndex, int *videoTrackIndex)
+int WriteTrackSampleByFdGetIndex(const int* dataTrackId, const int* audioTrackIndex, int* videoTrackIndex)
 {
     int trackId = 0;
     if (*dataTrackId == DATA_AUDIO_ID) {
@@ -368,7 +368,7 @@ int WriteTrackSampleByFdGetIndex(const int *dataTrackId, const int *audioTrackIn
     return trackId;
 }
 
-void WriteTrackSampleByFd(AVMuxerDemo *muxerDemo, int audioTrackIndex, int videoTrackIndex, int32_t inputFile)
+void WriteTrackSampleByFd(AVMuxerDemo* muxerDemo, int audioTrackIndex, int videoTrackIndex, int32_t inputFile)
 {
     int dataTrackId = 0;
     int dataSize = 0;
@@ -389,8 +389,7 @@ void WriteTrackSampleByFd(AVMuxerDemo *muxerDemo, int audioTrackIndex, int video
             break;
         }
 
-        resultStr =
-            "inputFile is: " + to_string(inputFile) + ", avMuxerDemoBufferSize is " + to_string(dataSize);
+        resultStr = "inputFile is: " + to_string(inputFile) + ", avMuxerDemoBufferSize is " + to_string(dataSize);
         cout << resultStr << endl;
 
         ret = read(inputFile, static_cast<void*>(avMuxerDemoBuffer->memory_->GetAddr()), dataSize);
@@ -409,12 +408,12 @@ void WriteTrackSampleByFd(AVMuxerDemo *muxerDemo, int audioTrackIndex, int video
                 break;
             }
         }
-    }while (ret > 0)
+    } while (ret > 0)
 }
 
 void RunMuxer(string testcaseName, int threadId, Plugins::OutputFormat format)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
     string fileName = testcaseName + "_" + to_string(threadId);
 
     cout << "thread id is: " << threadId << ", cur file name is: " << fileName << endl;
@@ -439,7 +438,7 @@ void RunMuxer(string testcaseName, int threadId, Plugins::OutputFormat format)
         AddAudioTrackAACByFd(muxerDemo, inputFile, audioTrackId);
         videoTrackId = -1;
         int extraSize = 0;
-        unsigned char buffer[100] = {0};
+        unsigned char buffer[100] = { 0 };
         read(inputFile, static_cast<void*>(&extraSize), sizeof(extraSize));
         if (extraSize <= EXTRA_SIZE_NUM && extraSize > 0) {
             read(inputFile, buffer, extraSize);
@@ -466,7 +465,7 @@ void RunMuxer(string testcaseName, int threadId, Plugins::OutputFormat format)
     delete muxerDemo;
 }
 
-int WriteSingleTrackSampleRead(int *fp, int64_t *pts, int *dataSize, int *flags)
+int WriteSingleTrackSampleRead(int* fp, int64_t* pts, int* dataSize, int* flags)
 {
     int ret = read(*fp, static_cast<void*>(pts), sizeof(*pts));
     if (ret <= 0) {
@@ -501,7 +500,7 @@ int WriteSingleTrackSampleMem(int dataSize, std::shared_ptr<AVBuffer>& avMuxerDe
     return 0;
 }
 
-void WriteSingleTrackSample(AVMuxerDemo *muxerDemo, int trackId, int fd)
+void WriteSingleTrackSample(AVMuxerDemo* muxerDemo, int trackId, int fd)
 {
     int ret = 0;
     int dataSize = 0;
@@ -537,7 +536,7 @@ void WriteSingleTrackSample(AVMuxerDemo *muxerDemo, int trackId, int fd)
     } while (ret > 0)
 }
 
-void WriteTrackCover(AVMuxerDemo *muxerDemo, int coverTrackIndex, int fdInput)
+void WriteTrackCover(AVMuxerDemo* muxerDemo, int coverTrackIndex, int fdInput)
 {
     printf("WriteTrackCover\n");
     uint32_t trackIndex;
@@ -573,9 +572,9 @@ void WriteTrackCover(AVMuxerDemo *muxerDemo, int coverTrackIndex, int fdInput)
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_001, TestSize.Level2)
 {
-    const Plugins::OutputFormat formatList[] = {Plugins::OutputFormat::M4A, Plugins::OutputFormat::MPEG_4};
+    const Plugins::OutputFormat formatList[] = { Plugins::OutputFormat::M4A, Plugins::OutputFormat::MPEG_4 };
     for (int i = 0; i < 2; i++) {
-        AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+        AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
         Plugins::OutputFormat format = formatList[i];
         int32_t fd = muxerDemo->InnerGetFdByName(format, "FUNCTION_001_INNER_" + to_string(i));
@@ -621,9 +620,9 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_001, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_002, TestSize.Level2)
 {
-    const Plugins::OutputFormat formatList[] = {Plugins::OutputFormat::M4A, Plugins::OutputFormat::MPEG_4};
+    const Plugins::OutputFormat formatList[] = { Plugins::OutputFormat::M4A, Plugins::OutputFormat::MPEG_4 };
     for (int i = 0; i < 2; i++) {
-        AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+        AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
         Plugins::OutputFormat format = formatList[i];
         int32_t fd = muxerDemo->InnerGetFdByName(format, "FUNCTION_002_INNER_" + to_string(i));
@@ -667,9 +666,9 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_002, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_003, TestSize.Level2)
 {
-    const Plugins::OutputFormat formatList[] = {Plugins::OutputFormat::M4A, Plugins::OutputFormat::MPEG_4};
+    const Plugins::OutputFormat formatList[] = { Plugins::OutputFormat::M4A, Plugins::OutputFormat::MPEG_4 };
     for (int i = 0; i < 2; i++) {
-        AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+        AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
         Plugins::OutputFormat format = formatList[i];
         int32_t fd = muxerDemo->InnerGetFdByName(format, "FUNCTION_003_INNER_" + to_string(i));
@@ -717,7 +716,7 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_003, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_004, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
     Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
     int32_t fd = muxerDemo->InnerGetFdByName(format, "FUNCTION_004_INNER");
@@ -760,7 +759,7 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_004, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_005, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
     Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
     int32_t fd = muxerDemo->InnerGetFdByName(format, "FUNCTION_005_INNER");
@@ -808,8 +807,7 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_006, Test
     for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 10; i++)
-    {
+    for (int32_t i = 0; i < 10; i++) {
         ASSERT_EQ(AVCS_ERR_OK, g_testResult[i]);
     }
 }
@@ -829,8 +827,7 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_007, Test
     for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 10; i++)
-    {
+    for (int32_t i = 0; i < 10; i++) {
         ASSERT_EQ(AVCS_ERR_OK, g_testResult[i]);
     }
 }
@@ -842,7 +839,7 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_007, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_008, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
     Plugins::OutputFormat format = Plugins::OutputFormat::M4A;
     int32_t fd = muxerDemo->InnerGetFdByName(format, "FUNCTION_008_INNER");
@@ -891,7 +888,7 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_008, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_009, TestSize.Level2)
 {
-    AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+    AVMuxerDemo* muxerDemo = new AVMuxerDemo();
 
     Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
     int32_t fd = muxerDemo->InnerGetFdByName(format, "FUNCTION_009_INNER");
@@ -937,9 +934,9 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_009, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_010, TestSize.Level2)
 {
-    string coverTypeList[] = {"bmp", "jpg", "png"};
+    string coverTypeList[] = { "bmp", "jpg", "png" };
     for (int i = 0; i < 3; i++) {
-        AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+        AVMuxerDemo* muxerDemo = new AVMuxerDemo();
         string outputFile = "SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_010_INNER_" + coverTypeList[i];
         string coverFile = "greatwall." + coverTypeList[i];
 
@@ -993,9 +990,9 @@ HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_010, Test
  */
 HWTEST_F(InnerAVMuxerFunctionTest, SUB_MULTIMEDIA_MEDIA_MUXER_FUNCTION_011, TestSize.Level2)
 {
-    string coverTypeList[] = {"bmp", "jpg", "png"};
+    string coverTypeList[] = { "bmp", "jpg", "png" };
     for (int i = 0; i < 3; i++) {
-        AVMuxerDemo *muxerDemo = new AVMuxerDemo();
+        AVMuxerDemo* muxerDemo = new AVMuxerDemo();
         string outputFile = "FUNCTION_011_INNER_" + coverTypeList[i];
         string coverFile = "greatwall." + coverTypeList[i];
 

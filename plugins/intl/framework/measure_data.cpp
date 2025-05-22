@@ -183,8 +183,8 @@ const std::unordered_map<std::string, std::vector<double>> CONVERT_FACTORS {
     { "yard", { FT_TO_M * 3, 0 } },
     { "knot", { 1852 / 3600.0, 0 } },
     { "kilometer-per-hour", { 1000 / 3600.0, 0 } },
-    { "celsius", { 1, 273.15 }},
-    { "fahrenheit", {5.0 / 9, 2298.35 / 9 }},
+    { "celsius", { 1, 273.15 } },
+    { "fahrenheit", { 5.0 / 9, 2298.35 / 9 } },
     { "kelvin", { 1, 0 } },
     { "acre-foot", { 43560 * FT3_TO_M3, 0 } },
     { "bushel", { GAL_IMP_TO_M3 * 8, 0 } },
@@ -193,12 +193,12 @@ const std::unordered_map<std::string, std::vector<double>> CONVERT_FACTORS {
     { "cup", { GAL_IMP_TO_M3 / 16, 0 } },
     { "cup-UK", { GAL_IMP_TO_M3 / 16, 0 } },
     { "cup-US", { GAL_TO_M3 / 16, 0 } },
-    { "cup-metric", {0.00025, 0 } },
+    { "cup-metric", { 0.00025, 0 } },
     { "fluid-ounce", { GAL_IMP_TO_M3 / 128, 0 } },
     { "fluid-ounce-imperial", { GAL_IMP_TO_M3 / 160, 0 } },
     { "gallon", { GAL_TO_M3, 0 } },
     { "gallon-imperial", { GAL_IMP_TO_M3, 0 } },
-    { "liter", {0.001, 0 } },
+    { "liter", { 0.001, 0 } },
     { "pint-metric", { 0.0005, 0 } },
     { "pint", { GAL_IMP_TO_M3 / 8, 0 } },
     { "pint-UK", { GAL_IMP_TO_M3 / 8, 0 } },
@@ -283,37 +283,24 @@ const std::unordered_map<std::string, double> PREFIX_VALUE {
     { "mega", pow(10, 6) },
 };
 
-const std::vector<std::string> BYTE_VALUE {
-    "byte",
-    "kilobyte",
-    "megabyte",
-    "gigabyte",
-    "terabyte",
-    "petabyte"
-};
+const std::vector<std::string> BYTE_VALUE { "byte", "kilobyte", "megabyte", "gigabyte", "terabyte", "petabyte" };
 
-const std::vector<std::pair<std::string, double>> DATE_VALUE {
-    { "second", 1 },
-    { "minute", 60 },
-    { "hour", 60 },
-    { "day", 24},
-    { "month", 30 },
-    { "year", 365 / 30 }
-};
+const std::vector<std::pair<std::string, double>> DATE_VALUE { { "second", 1 }, { "minute", 60 }, { "hour", 60 },
+    { "day", 24 }, { "month", 30 }, { "year", 365 / 30 } };
 
 const std::unordered_map<std::string, double> POWER_VALUE {
     { "square-", 2 },
     { "cubic-", 3 },
 };
 
-uint32_t GetMask(const string &region)
+uint32_t GetMask(const string& region)
 {
     uint32_t firstChar = (region.c_str()[0] - CHAR_OFFSET);
     uint32_t secondChar = (region.c_str()[1] - CHAR_OFFSET);
     return (firstChar << REGION_OFFSET) | secondChar;
 }
 
-void GetDefaultPreferredUnit(const string &region, const string &type, vector<string> &units)
+void GetDefaultPreferredUnit(const string& region, const string& type, vector<string>& units)
 {
     switch (GetMask(region)) {
         case 0x00000B92: {
@@ -337,7 +324,7 @@ void GetDefaultPreferredUnit(const string &region, const string &type, vector<st
     }
 }
 
-void GetFallbackPreferredUnit(const string &region, const string &usage, vector<string> &units)
+void GetFallbackPreferredUnit(const string& region, const string& usage, vector<string>& units)
 {
     switch (GetMask(region)) {
         case 0x00000EA8: {
@@ -387,7 +374,7 @@ void GetFallbackPreferredUnit(const string &region, const string &usage, vector<
     }
 }
 
-void GetRestPreferredUnit(const string &region, const string &usage, vector<string> &units)
+void GetRestPreferredUnit(const string& region, const string& usage, vector<string>& units)
 {
     switch (GetMask(region)) {
         case 0x00000991:
@@ -438,7 +425,7 @@ void GetRestPreferredUnit(const string &region, const string &usage, vector<stri
     }
 }
 
-void GetPreferredUnit(const string &region, const string &usage, vector<string> &units)
+void GetPreferredUnit(const string& region, const string& usage, vector<string>& units)
 {
     switch (GetMask(region)) {
         case 0x000008A4:
@@ -489,7 +476,7 @@ void GetPreferredUnit(const string &region, const string &usage, vector<string> 
     }
 }
 
-void ComputeFactorValue(const string &unit, const string &measSys, vector<double> &factors)
+void ComputeFactorValue(const string& unit, const string& measSys, vector<double>& factors)
 {
     string unitKey = unit + "-" + measSys;
     if (CONVERT_FACTORS.count(unitKey) > 0) {
@@ -503,7 +490,7 @@ void ComputeFactorValue(const string &unit, const string &measSys, vector<double
     }
 }
 
-double ComputeSIPrefixValue(const string &unit)
+double ComputeSIPrefixValue(const string& unit)
 {
     for (auto& prefixValue : PREFIX_VALUE) {
         if (!unit.rfind(prefixValue.first, 0)) {
@@ -513,7 +500,7 @@ double ComputeSIPrefixValue(const string &unit)
     return 0.0;
 }
 
-void ComputePowerValue(const string &unit, const string &measSys, vector<double> &factors)
+void ComputePowerValue(const string& unit, const string& measSys, vector<double>& factors)
 {
     for (auto& powerValue : POWER_VALUE) {
         if (!unit.rfind(powerValue.first, 0)) {
@@ -528,7 +515,7 @@ void ComputePowerValue(const string &unit, const string &measSys, vector<double>
     }
 }
 
-int ComputeValue(const string &unit, const string &measSys, vector<double> &factors)
+int ComputeValue(const string& unit, const string& measSys, vector<double>& factors)
 {
     if (unit.find("-per-") != string::npos) {
         vector<string> baseValues;
@@ -563,12 +550,12 @@ int ComputeValue(const string &unit, const string &measSys, vector<double> &fact
     return 1;
 }
 
-int Convert(double &value, const string &fromUnit, const string &fromMeasSys, const string &toUnit,
-    const string &toMeasSys)
+int Convert(
+    double& value, const string& fromUnit, const string& fromMeasSys, const string& toUnit, const string& toMeasSys)
 {
     double baseResult = 0.0;
     double result = 0.0;
-    vector<double> fromFactors = {0.0, 0.0};
+    vector<double> fromFactors = { 0.0, 0.0 };
     string fromUnitType;
     string toUnitType;
     icu::MeasureUnit unitArray[MAX_UNIT_NUM];
@@ -592,7 +579,7 @@ int Convert(double &value, const string &fromUnit, const string &fromMeasSys, co
     if (!status) {
         return 0;
     }
-    vector<double> toFactors = {0.0, 0.0};
+    vector<double> toFactors = { 0.0, 0.0 };
     status = ComputeValue(toUnit, toMeasSys, toFactors);
     if (!status) {
         return 0;
@@ -631,7 +618,7 @@ bool ConvertByte(double& number, std::string& unit)
             indexSecond = i - 1;
         }
     }
-    
+
     for (size_t i = indexSecond + 1; i < BYTE_VALUE.size(); i++) {
         // 900 is the threshold for carry
         if (tempNumber > 900) {

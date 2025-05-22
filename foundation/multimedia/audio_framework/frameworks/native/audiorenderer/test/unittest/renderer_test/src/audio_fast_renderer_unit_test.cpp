@@ -26,7 +26,6 @@
 #include "audio_renderer_private.h"
 #include "audio_renderer_unit_test.h"
 
-
 using namespace std;
 using namespace std::chrono;
 using namespace testing::ext;
@@ -56,9 +55,9 @@ void AudioRenderModeCallbackTest::OnWriteData(size_t length)
     g_reqBufLen = length;
 }
 
-void AudioRendererCallbackTest::OnInterrupt(const InterruptEvent &interruptEvent) {}
+void AudioRendererCallbackTest::OnInterrupt(const InterruptEvent& interruptEvent) {}
 
-void InitializeFastRendererOptions(AudioRendererOptions &rendererOptions)
+void InitializeFastRendererOptions(AudioRendererOptions& rendererOptions)
 {
     rendererOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_48000;
     rendererOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -174,7 +173,7 @@ HWTEST_F(AudioFastRendererUnitTest, Audio_Fast_Renderer_003, TestSize.Level1)
         return;
     }
     int32_t ret = -1;
-    FILE *wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
+    FILE* wavFile = fopen(AUDIORENDER_TEST_FILE_PATH.c_str(), "rb");
     ASSERT_NE(nullptr, wavFile);
     AudioRendererOptions rendererOptions;
 
@@ -201,7 +200,7 @@ HWTEST_F(AudioFastRendererUnitTest, Audio_Fast_Renderer_003, TestSize.Level1)
     ret = audioRenderer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     size_t bytesToWrite = fread(buffer, 1, bufferLen, wavFile);
@@ -515,25 +514,25 @@ HWTEST_F(AudioFastRendererUnitTest, Audio_Fast_Renderer_011, TestSize.Level1)
     std::condition_variable cv;
     int32_t count = 0;
     cb->Install([&count, &audioRenderer, &mutex, &cv, sleepTime](size_t length) {
-                std::lock_guard lock(mutex);
-                cv.notify_one();
-                // only execute twice
-                if (count > 1) {
-                    return;
-                }
-                // sleep time trigger underflow
-                if (count == 1) {
-                    std::this_thread::sleep_for(sleepTime);
-                }
-                count++;
-                BufferDesc bufDesc {};
-                bufDesc.buffer = nullptr;
-                bufDesc.dataLength = g_reqBufLen;
-                auto ret = audioRenderer->GetBufferDesc(bufDesc);
-                EXPECT_EQ(SUCCESS, ret);
-                EXPECT_NE(nullptr, bufDesc.buffer);
-                audioRenderer->Enqueue(bufDesc);
-                });
+        std::lock_guard lock(mutex);
+        cv.notify_one();
+        // only execute twice
+        if (count > 1) {
+            return;
+        }
+        // sleep time trigger underflow
+        if (count == 1) {
+            std::this_thread::sleep_for(sleepTime);
+        }
+        count++;
+        BufferDesc bufDesc {};
+        bufDesc.buffer = nullptr;
+        bufDesc.dataLength = g_reqBufLen;
+        auto ret = audioRenderer->GetBufferDesc(bufDesc);
+        EXPECT_EQ(SUCCESS, ret);
+        EXPECT_NE(nullptr, bufDesc.buffer);
+        audioRenderer->Enqueue(bufDesc);
+    });
 
     bool isStarted = audioRenderer->Start();
     EXPECT_EQ(true, isStarted);

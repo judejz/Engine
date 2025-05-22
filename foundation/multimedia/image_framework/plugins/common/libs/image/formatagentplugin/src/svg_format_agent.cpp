@@ -34,7 +34,7 @@ namespace {
 static const std::string FORMAT_TYPE = "image/svg+xml";
 static const char SVG_STAMP[] = "<?xml";
 static constexpr uint8_t SVG_STAMP_LEN = 5;
-}
+} // namespace
 
 std::string SvgFormatAgent::GetFormatType()
 {
@@ -46,7 +46,7 @@ uint32_t SvgFormatAgent::GetHeaderSize()
     return SVG_STAMP_LEN;
 }
 
-bool SvgFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool SvgFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr) {
         IMAGE_LOGE("check format failed: header data is null.");

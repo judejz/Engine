@@ -21,36 +21,34 @@
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-#define LOG_WARN_IF_NOT_OK(plugin, status) \
-do { \
-    if ((status) != Status::OK) { \
-        MEDIA_LOG_W("plugin " PUBLIC_LOG_S " " PUBLIC_LOG_S " failed with status " PUBLIC_LOG_D32, \
-            (plugin)->GetName().c_str(), __FUNCTION__, status); \
-    } \
-} while (0)
+#define LOG_WARN_IF_NOT_OK(plugin, status)                                                             \
+    do {                                                                                               \
+        if ((status) != Status::OK) {                                                                  \
+            MEDIA_LOG_W("plugin " PUBLIC_LOG_S " " PUBLIC_LOG_S " failed with status " PUBLIC_LOG_D32, \
+                (plugin)->GetName().c_str(), __FUNCTION__, status);                                    \
+        }                                                                                              \
+    } while (0)
 
-#define RETURN_WRONG_STATE_IF_CON_TRUE(condition, plugin, state) \
-do { \
-    if (condition) { \
-        MEDIA_LOG_E("plugin " PUBLIC_LOG_S " cannot " PUBLIC_LOG_S " in state " PUBLIC_LOG_S, \
-            (plugin)->GetName().c_str(), __FUNCTION__, \
-            GetStateString(state)); \
-        return Status::ERROR_WRONG_STATE; \
-    } \
-} while (0)
+#define RETURN_WRONG_STATE_IF_CON_TRUE(condition, plugin, state)                                  \
+    do {                                                                                          \
+        if (condition) {                                                                          \
+            MEDIA_LOG_E("plugin " PUBLIC_LOG_S " cannot " PUBLIC_LOG_S " in state " PUBLIC_LOG_S, \
+                (plugin)->GetName().c_str(), __FUNCTION__, GetStateString(state));                \
+            return Status::ERROR_WRONG_STATE;                                                     \
+        }                                                                                         \
+    } while (0)
 
-#define RETURN_WRONG_STATE_IF_CON_FALSE(condition, plugin, state) \
-do { \
-    if (!(condition)) { \
-        MEDIA_LOG_E("plugin " PUBLIC_LOG_S " cannot " PUBLIC_LOG_S " in state " PUBLIC_LOG_S, \
-                    (plugin)->GetName().c_str(), __FUNCTION__, \
-        GetStateString(state)); \
-        return Status::ERROR_WRONG_STATE; \
-    } \
-} while (0)
+#define RETURN_WRONG_STATE_IF_CON_FALSE(condition, plugin, state)                                 \
+    do {                                                                                          \
+        if (!(condition)) {                                                                       \
+            MEDIA_LOG_E("plugin " PUBLIC_LOG_S " cannot " PUBLIC_LOG_S " in state " PUBLIC_LOG_S, \
+                (plugin)->GetName().c_str(), __FUNCTION__, GetStateString(state));                \
+            return Status::ERROR_WRONG_STATE;                                                     \
+        }                                                                                         \
+    } while (0)
 
 const char* GetStateString(State state);
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PLUGIN_CORE_UTILS_H

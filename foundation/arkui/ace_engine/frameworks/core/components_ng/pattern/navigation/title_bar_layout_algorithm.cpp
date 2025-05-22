@@ -104,13 +104,13 @@ void TitleBarLayoutAlgorithm::MeasureBackButton(LayoutWrapper* layoutWrapper, co
         }
         if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
             UpdateIconSize(backButtonNode);
-            constraint.selfIdealSize = OptionalSizeF(static_cast<float>(backButtonWidth_.ConvertToPx()),
-                static_cast<float>(backButtonWidth_.ConvertToPx()));
+            constraint.selfIdealSize = OptionalSizeF(
+                static_cast<float>(backButtonWidth_.ConvertToPx()), static_cast<float>(backButtonWidth_.ConvertToPx()));
             backButtonWrapper->Measure(constraint);
             return;
         }
-        constraint.selfIdealSize = OptionalSizeF(static_cast<float>(BACK_BUTTON_SIZE.ConvertToPx()),
-            static_cast<float>(BACK_BUTTON_SIZE.ConvertToPx()));
+        constraint.selfIdealSize = OptionalSizeF(
+            static_cast<float>(BACK_BUTTON_SIZE.ConvertToPx()), static_cast<float>(BACK_BUTTON_SIZE.ConvertToPx()));
         backButtonWrapper->Measure(constraint);
         return;
     }
@@ -128,8 +128,8 @@ void TitleBarLayoutAlgorithm::MeasureBackButton(LayoutWrapper* layoutWrapper, co
     backButtonLayoutProperty->UpdateVisibility(VisibleType::VISIBLE);
     if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
         UpdateIconSize(backButtonNode);
-        constraint.selfIdealSize = OptionalSizeF(static_cast<float>(backButtonWidth_.ConvertToPx()),
-            static_cast<float>(backButtonWidth_.ConvertToPx()));
+        constraint.selfIdealSize = OptionalSizeF(
+            static_cast<float>(backButtonWidth_.ConvertToPx()), static_cast<float>(backButtonWidth_.ConvertToPx()));
         backButtonWrapper->Measure(constraint);
         return;
     }
@@ -167,11 +167,11 @@ float TitleBarLayoutAlgorithm::GetTitleWidth(const RefPtr<TitleBarNode>& titleBa
         // left padding
         if (showBackButton_) {
             if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-                occupiedWidth += isCustom ? backButtonWidth_.ConvertToPx() + paddingLeft :
-                    backButtonWidth_.ConvertToPx() + paddingLeft + horizontalMargin;
+                occupiedWidth += isCustom ? backButtonWidth_.ConvertToPx() + paddingLeft
+                                          : backButtonWidth_.ConvertToPx() + paddingLeft + horizontalMargin;
             } else {
-                occupiedWidth += isCustom ? (BACK_BUTTON_ICON_SIZE + BUTTON_PADDING).ConvertToPx() + paddingLeft :
-                    (BACK_BUTTON_ICON_SIZE).ConvertToPx() + paddingLeft + horizontalMargin;
+                occupiedWidth += isCustom ? (BACK_BUTTON_ICON_SIZE + BUTTON_PADDING).ConvertToPx() + paddingLeft
+                                          : (BACK_BUTTON_ICON_SIZE).ConvertToPx() + paddingLeft + horizontalMargin;
             }
         } else {
             occupiedWidth += isCustom ? 0.0f : paddingLeft;
@@ -216,8 +216,7 @@ float TitleBarLayoutAlgorithm::GetTitleWidth(const RefPtr<TitleBarNode>& titleBa
     // left padding of full and free mode
     occupiedWidth = isCustom ? 0.0f : paddingLeft;
     // right padding of full mode
-    if (titleBarLayoutProperty->GetTitleModeValue(NavigationTitleMode::FREE) == NavigationTitleMode::FULL
-        || isCustom) {
+    if (titleBarLayoutProperty->GetTitleModeValue(NavigationTitleMode::FREE) == NavigationTitleMode::FULL || isCustom) {
         occupiedWidth += isCustom ? 0.0f : paddingRight;
         return titleBarSize.Width() < occupiedWidth ? 0.0f : titleBarSize.Width() - occupiedWidth;
     }
@@ -359,8 +358,8 @@ void TitleBarLayoutAlgorithm::MeasureTitle(LayoutWrapper* layoutWrapper, const R
         CHECK_NULL_VOID(subtitleWrapper);
         auto subtitleHeight = subtitleWrapper->GetGeometryNode()->GetFrameSize().Height();
         // mini mode double title height is 56vp, free/full mode is 82vp
-        auto maxTitleHeight = titleMode == NavigationTitleMode::MINI ? SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx() :
-            DOUBLE_LINE_TITLEBAR_HEIGHT.ConvertToPx();
+        auto maxTitleHeight = titleMode == NavigationTitleMode::MINI ? SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx()
+                                                                     : DOUBLE_LINE_TITLEBAR_HEIGHT.ConvertToPx();
         constraint.maxSize.SetWidth(maxWidth);
         constraint.maxSize.SetHeight(maxTitleHeight - subtitleHeight - titleSpaceVertical);
         titleWrapper->Measure(constraint);
@@ -440,8 +439,8 @@ void TitleBarLayoutAlgorithm::MeasureMenu(LayoutWrapper* layoutWrapper, const Re
         constraint.parentIdealSize.SetHeight(SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx());
         if (titleBarLayoutProperty->GetTitleModeValue(NavigationTitleMode::FREE) == NavigationTitleMode::MINI &&
             !titleBarLayoutProperty->HasTitleHeight()) {
-            auto maxWidth = static_cast<float>(MENU_ITEM_SIZE.ConvertToPx()) * maxMenu +
-                            defaultPaddingStart_.ConvertToPx();
+            auto maxWidth =
+                static_cast<float>(MENU_ITEM_SIZE.ConvertToPx()) * maxMenu + defaultPaddingStart_.ConvertToPx();
             constraint.parentIdealSize.SetWidth(maxWidth);
         }
         menuWrapper->Measure(constraint);
@@ -453,10 +452,10 @@ void TitleBarLayoutAlgorithm::MeasureMenu(LayoutWrapper* layoutWrapper, const Re
     if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
         if (menuItemNum >= maxMenu) {
             menuWidth_ = static_cast<float>(iconBackgroundWidth_.ConvertToPx()) * maxMenu +
-                static_cast<float>(menuCompPadding_.ConvertToPx()) * (maxMenu - 1);
+                         static_cast<float>(menuCompPadding_.ConvertToPx()) * (maxMenu - 1);
         } else {
             menuWidth_ = static_cast<float>(iconBackgroundWidth_.ConvertToPx()) * menuItemNum +
-                static_cast<float>(menuCompPadding_.ConvertToPx()) * (menuItemNum - 1);
+                         static_cast<float>(menuCompPadding_.ConvertToPx()) * (menuItemNum - 1);
         }
     } else {
         if (menuItemNum >= maxMenu) {
@@ -470,8 +469,8 @@ void TitleBarLayoutAlgorithm::MeasureMenu(LayoutWrapper* layoutWrapper, const Re
 }
 
 void TitleBarLayoutAlgorithm::ShowBackButtonLayout(LayoutWrapper* layoutWrapper,
-    const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty,
-    RefPtr<GeometryNode>& geometryNode, const RefPtr<LayoutWrapper>& backButtonWrapper)
+    const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, RefPtr<GeometryNode>& geometryNode,
+    const RefPtr<LayoutWrapper>& backButtonWrapper)
 {
     auto titleHeight = titleBarLayoutProperty->GetTitleHeightValue(SINGLE_LINE_TITLEBAR_HEIGHT);
     Dimension backButtonHeight = BACK_BUTTON_SIZE;
@@ -512,8 +511,8 @@ void TitleBarLayoutAlgorithm::LayoutBackButton(LayoutWrapper* layoutWrapper, con
         }
         if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
             auto offsetY = (menuHeight_ - BACK_BUTTON_ICON_SIZE.ConvertToPx()) / 2;
-            auto offsetXResult = ChangeOffsetByDirection(layoutWrapper, geometryNode,
-                static_cast<float>(maxPaddingStart_.ConvertToPx()));
+            auto offsetXResult = ChangeOffsetByDirection(
+                layoutWrapper, geometryNode, static_cast<float>(maxPaddingStart_.ConvertToPx()));
             backButtonOffset = OffsetF(offsetXResult, offsetY);
             geometryNode->SetMarginFrameOffset(backButtonOffset);
             backButtonWrapper->Layout();
@@ -542,8 +541,8 @@ void TitleBarLayoutAlgorithm::LayoutBackButton(LayoutWrapper* layoutWrapper, con
     ShowBackButtonLayout(layoutWrapper, titleBarLayoutProperty, geometryNode, backButtonWrapper);
 }
 
-float TitleBarLayoutAlgorithm::GetFullModeTitleOffsetY(float titleHeight, float subtitleHeight,
-    RefPtr<GeometryNode> titleBarGeometryNode)
+float TitleBarLayoutAlgorithm::GetFullModeTitleOffsetY(
+    float titleHeight, float subtitleHeight, RefPtr<GeometryNode> titleBarGeometryNode)
 {
     auto titleBarHeight = titleBarGeometryNode->GetFrameSize().Height();
     // fixed white space menuHeight
@@ -557,8 +556,8 @@ float TitleBarLayoutAlgorithm::GetFullModeTitleOffsetY(float titleHeight, float 
         return offsetY;
     }
     if (titleRealHeight <= titleSpace) {
-        offsetY = (titleSpace - titleRealHeight +
-            static_cast<float>(paddingTopTwolines_.ConvertToPx())) / dividerOffset;
+        offsetY =
+            (titleSpace - titleRealHeight + static_cast<float>(paddingTopTwolines_.ConvertToPx())) / dividerOffset;
     } else {
         offsetY = titleSpace - titleRealHeight;
     }
@@ -605,16 +604,16 @@ void TitleBarLayoutAlgorithm::LayoutTitle(LayoutWrapper* layoutWrapper, const Re
                 titleWrapper->Layout();
                 return;
             }
-            auto offsetXResult = ChangeOffsetByDirection(layoutWrapper, geometryNode,
-                static_cast<float>(maxPaddingStart_.ConvertToPx()));
+            auto offsetXResult = ChangeOffsetByDirection(
+                layoutWrapper, geometryNode, static_cast<float>(maxPaddingStart_.ConvertToPx()));
             titleOffset = OffsetF(offsetXResult, offsetY);
             geometryNode->SetMarginFrameOffset(titleOffset);
             titleWrapper->Layout();
             return;
         }
         if (showBackButton_) {
-            auto offsetX = isCustom ? (paddingLeft_ + navBackIconWidth_ + navButtonPadding_) :
-                (paddingLeft_ + navBackIconWidth_ + navHorizontalMargin_);
+            auto offsetX = isCustom ? (paddingLeft_ + navBackIconWidth_ + navButtonPadding_)
+                                    : (paddingLeft_ + navBackIconWidth_ + navHorizontalMargin_);
             offsetY = isCustom ? 0.0f : offsetY;
             auto offsetXResult = ChangeOffsetByDirection(layoutWrapper, geometryNode, offsetX);
             titleOffset = OffsetF(offsetXResult, offsetY);
@@ -639,8 +638,8 @@ void TitleBarLayoutAlgorithm::LayoutTitle(LayoutWrapper* layoutWrapper, const Re
     if (!isCustom) {
         float dividerOffset = 2.0f;
         if (!NearZero(subtitleHeight)) {
-            offsetY = (doubleLineTitleBarHeight_ - titleHeight -
-                subtitleHeight - navTitleSpaceVertical_) / dividerOffset;
+            offsetY =
+                (doubleLineTitleBarHeight_ - titleHeight - subtitleHeight - navTitleSpaceVertical_) / dividerOffset;
         } else {
             navTitleSpaceVertical_ = 0.0f;
             offsetY = (singleLineTitleHeight_ - titleHeight) / dividerOffset;
@@ -655,9 +654,9 @@ void TitleBarLayoutAlgorithm::LayoutTitle(LayoutWrapper* layoutWrapper, const Re
                 titleWrapper->Layout();
                 return;
             }
-            auto offsetX =  (defaultPaddingStart_ + BACK_BUTTON_ICON_SIZE + NAV_HORIZONTAL_MARGIN_L).ConvertToPx();
+            auto offsetX = (defaultPaddingStart_ + BACK_BUTTON_ICON_SIZE + NAV_HORIZONTAL_MARGIN_L).ConvertToPx();
             offsetX = ChangeOffsetByDirection(layoutWrapper, geometryNode, offsetX);
-            geometryNode->SetMarginFrameOffset(OffsetF {offsetX, offsetY});
+            geometryNode->SetMarginFrameOffset(OffsetF { offsetX, offsetY });
             titleWrapper->Layout();
             return;
         }
@@ -672,8 +671,8 @@ void TitleBarLayoutAlgorithm::LayoutTitle(LayoutWrapper* layoutWrapper, const Re
             return;
         }
 
-        auto offsetX = isCustom ? (paddingLeft_ + navBackIconWidth_ + navButtonPadding_) :
-                (paddingLeft_ + navBackIconWidth_ + navHorizontalMargin_);
+        auto offsetX = isCustom ? (paddingLeft_ + navBackIconWidth_ + navButtonPadding_)
+                                : (paddingLeft_ + navBackIconWidth_ + navHorizontalMargin_);
         offsetX = ChangeOffsetByDirection(layoutWrapper, geometryNode, offsetX);
         OffsetF offset = OffsetF(offsetX, offsetY);
         geometryNode->SetMarginFrameOffset(offset);
@@ -700,7 +699,7 @@ void TitleBarLayoutAlgorithm::LayoutTitle(LayoutWrapper* layoutWrapper, const Re
             auto customOffsetY = NearZero(menuWidth_) ? 0.0f : menuHeight_;
             float customOffsetX = 0.0f;
             customOffsetX = ChangeOffsetByDirection(layoutWrapper, geometryNode, customOffsetX);
-            geometryNode->SetMarginFrameOffset(OffsetF { customOffsetX, customOffsetY});
+            geometryNode->SetMarginFrameOffset(OffsetF { customOffsetX, customOffsetY });
             titleWrapper->Layout();
             return;
         }
@@ -718,7 +717,7 @@ void TitleBarLayoutAlgorithm::LayoutTitle(LayoutWrapper* layoutWrapper, const Re
         auto customOffsetY = NearZero(menuWidth_) ? 0.0f : menuHeight_;
         auto customOffsetX = 0.0f;
         customOffsetX = ChangeOffsetByDirection(layoutWrapper, geometryNode, customOffsetX);
-        geometryNode->SetMarginFrameOffset(OffsetF { customOffsetX, customOffsetY});
+        geometryNode->SetMarginFrameOffset(OffsetF { customOffsetX, customOffsetY });
         titleWrapper->Layout();
         return;
     }
@@ -728,7 +727,7 @@ void TitleBarLayoutAlgorithm::LayoutTitle(LayoutWrapper* layoutWrapper, const Re
         auto textLayoutProperty = title->GetLayoutProperty<TextLayoutProperty>();
         if (!textLayoutProperty) {
             // current title mode is Navigation common title
-            OffsetF titleOffset = OffsetF(offsetX, menuHeight_+ offsetY);
+            OffsetF titleOffset = OffsetF(offsetX, menuHeight_ + offsetY);
             geometryNode->SetMarginFrameOffset(titleOffset);
             titleWrapper->Layout();
             return;
@@ -780,8 +779,8 @@ void TitleBarLayoutAlgorithm::LayoutSubtitle(LayoutWrapper* layoutWrapper, const
     float offsetY = 0.0f;
     float dividerOffset = 2.0f;
     if (!NearZero(titleHeight)) {
-        offsetY = (doubleLineTitleBarHeight_ - titleHeight -
-                  subtitleHeight - navTitleSpaceVertical_) / dividerOffset + titleHeight + navTitleSpaceVertical_;
+        offsetY = (doubleLineTitleBarHeight_ - titleHeight - subtitleHeight - navTitleSpaceVertical_) / dividerOffset +
+                  titleHeight + navTitleSpaceVertical_;
     } else {
         navTitleSpaceVertical_ = 0.0f;
         offsetY = (singleLineTitleHeight_ - subtitleHeight) / dividerOffset;
@@ -799,8 +798,8 @@ void TitleBarLayoutAlgorithm::LayoutSubtitle(LayoutWrapper* layoutWrapper, const
                 subTitleOffset = OffsetF(offsetXResult, offsetY);
                 geometryNode->SetMarginFrameOffset(subTitleOffset);
             } else {
-                auto offsetXResult = ChangeOffsetByDirection(layoutWrapper, geometryNode,
-                    paddingLeft_ + navBackIconWidth_ + navHorizontalMargin_);
+                auto offsetXResult = ChangeOffsetByDirection(
+                    layoutWrapper, geometryNode, paddingLeft_ + navBackIconWidth_ + navHorizontalMargin_);
                 subTitleOffset = OffsetF(offsetXResult, offsetY);
                 geometryNode->SetMarginFrameOffset(subTitleOffset);
             }
@@ -866,8 +865,8 @@ void TitleBarLayoutAlgorithm::LayoutSubtitle(LayoutWrapper* layoutWrapper, const
     float occupiedWidth = 0.0f;
     // mini mode + back button
     if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
-        occupiedWidth = static_cast<float>((maxPaddingStart_ + BACK_BUTTON_ICON_SIZE +
-            NAV_HORIZONTAL_MARGIN_M).ConvertToPx());
+        occupiedWidth =
+            static_cast<float>((maxPaddingStart_ + BACK_BUTTON_ICON_SIZE + NAV_HORIZONTAL_MARGIN_M).ConvertToPx());
     } else {
         occupiedWidth = paddingLeft_ + navBackIconWidth_ + navHorizontalMargin_;
     }
@@ -908,8 +907,7 @@ void TitleBarLayoutAlgorithm::LayoutMenu(LayoutWrapper* layoutWrapper, const Ref
         // custom menu width has no right padding
         float offsetX = 0.0f;
         if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-            offsetX = isCustomMenu ? maxWidth - menuWidth
-                                   : (maxWidth - menuWidth - paddingRight_);
+            offsetX = isCustomMenu ? maxWidth - menuWidth : (maxWidth - menuWidth - paddingRight_);
         } else {
             offsetX = isCustomMenu ? maxWidth - menuWidth
                                    : (maxWidth - menuWidth - static_cast<float>(maxPaddingEnd_.ConvertToPx()) +
@@ -917,8 +915,8 @@ void TitleBarLayoutAlgorithm::LayoutMenu(LayoutWrapper* layoutWrapper, const Ref
         }
         currentOffsetX = ChangeOffsetByDirection(layoutWrapper, geometryNode, currentOffsetX);
         if (Container::LessThanAPIVersion(PlatformVersion::VERSION_TEN)) {
-            geometryNode->SetMarginFrameOffset(OffsetF { currentOffsetX,
-                menuOffsetY + overDragOffset / MENU_OFFSET_RATIO });
+            geometryNode->SetMarginFrameOffset(
+                OffsetF { currentOffsetX, menuOffsetY + overDragOffset / MENU_OFFSET_RATIO });
             menuWrapper->Layout();
             return;
         }
@@ -935,12 +933,11 @@ void TitleBarLayoutAlgorithm::LayoutMenu(LayoutWrapper* layoutWrapper, const Ref
         return;
     }
     // custom menu doesn't have top padding. if menu isn't custom, menu items has top padding
-    auto menuOffsetY =  isCustomMenu ? 0.0f : (SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx() - menuHeight_) / 2;
+    auto menuOffsetY = isCustomMenu ? 0.0f : (SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx() - menuHeight_) / 2;
     auto menuOffsetX = maxWidth - menuWidth;
     // custom menu doesn't have right padding. if menu isn't custom, menu items has right padding
     if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        menuOffsetX =
-            isCustomMenu ? menuOffsetX : (menuOffsetX - paddingRight_);
+        menuOffsetX = isCustomMenu ? menuOffsetX : (menuOffsetX - paddingRight_);
     } else {
         menuOffsetX =
             isCustomMenu ? menuOffsetX : (menuOffsetX - maxPaddingEnd_.ConvertToPx() + BUTTON_PADDING.ConvertToPx());
@@ -1017,7 +1014,7 @@ void TitleBarLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     InitializeTheme(titleBarNode, size);
     do {
         if (layoutProperty->GetTitleBarParentTypeValue(TitleBarParentType::NAVBAR) !=
-        TitleBarParentType::NAV_DESTINATION) {
+            TitleBarParentType::NAV_DESTINATION) {
             break;
         }
         auto navDestinationNode = AceType::DynamicCast<FrameNode>(titleBarNode->GetParent());
@@ -1040,7 +1037,7 @@ void TitleBarLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     if (pipeline && pipeline->GetInstallationFree()) {
-        //TitleBar run measure again during Layout in atomic service for avoiding menuBar
+        // TitleBar run measure again during Layout in atomic service for avoiding menuBar
         Measure(layoutWrapper);
     }
     auto titleBarNode = AceType::DynamicCast<TitleBarNode>(layoutWrapper->GetHostNode());
@@ -1074,8 +1071,8 @@ void TitleBarLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     LayoutMenu(layoutWrapper, titleBarNode, layoutProperty, subtitleHeight);
 }
 
-float TitleBarLayoutAlgorithm::ChangeOffsetByDirection(LayoutWrapper* layoutWrapper,
-    const RefPtr<NG::GeometryNode>& childGeometryNode, float offsetX) const
+float TitleBarLayoutAlgorithm::ChangeOffsetByDirection(
+    LayoutWrapper* layoutWrapper, const RefPtr<NG::GeometryNode>& childGeometryNode, float offsetX) const
 {
     CHECK_NULL_RETURN(layoutWrapper, offsetX);
     CHECK_NULL_RETURN(childGeometryNode, offsetX);
@@ -1088,8 +1085,8 @@ float TitleBarLayoutAlgorithm::ChangeOffsetByDirection(LayoutWrapper* layoutWrap
     return offsetX;
 }
 
-float TitleBarLayoutAlgorithm::ParseCalcDimensionToPx(const std::optional<CalcDimension>& value,
-    const SizeF& titleBarSize)
+float TitleBarLayoutAlgorithm::ParseCalcDimensionToPx(
+    const std::optional<CalcDimension>& value, const SizeF& titleBarSize)
 {
     float result = 0.0f;
     if (value.value().Unit() == DimensionUnit::PERCENT) {

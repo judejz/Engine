@@ -29,15 +29,16 @@ public:
         std::string deviceName;
         std::string deviceType;
     };
-    static DevManager &GetInstance();
-    std::string ToUUID(const std::string &networkId) const;
-    std::string ToNetworkId(const std::string &uuid) const;
-    const DetailInfo &GetLocalDevice();
+    static DevManager& GetInstance();
+    std::string ToUUID(const std::string& networkId) const;
+    std::string ToNetworkId(const std::string& uuid) const;
+    const DetailInfo& GetLocalDevice();
     std::vector<DetailInfo> GetRemoteDevices() const;
-    void Online(const std::string &networkId);
-    void Offline(const std::string &networkId);
-    void OnChanged(const std::string &networkId);
+    void Online(const std::string& networkId);
+    void Offline(const std::string& networkId);
+    void OnChanged(const std::string& networkId);
     void RegisterDevCallback();
+
 private:
     DevManager();
     ~DevManager() = default;
@@ -45,7 +46,7 @@ private:
     const DetailInfo invalidDetail_ {};
     mutable std::mutex mutex_ {};
     DetailInfo localInfo_ {};
-    mutable LRUBucket<std::string, DetailInfo> deviceInfos_ {64};
+    mutable LRUBucket<std::string, DetailInfo> deviceInfos_ { 64 };
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_DEV_MANAGER_H

@@ -19,11 +19,7 @@
 #include "log_print.h"
 
 namespace DistributedDB {
-UserChangeMonitor::UserChangeMonitor()
-    : userNotifier_(nullptr),
-      isStarted_(false)
-{
-}
+UserChangeMonitor::UserChangeMonitor() : userNotifier_(nullptr), isStarted_(false) {}
 
 UserChangeMonitor::~UserChangeMonitor()
 {
@@ -59,8 +55,8 @@ void UserChangeMonitor::Stop()
     isStarted_ = false;
 }
 
-NotificationChain::Listener *UserChangeMonitor::RegisterUserChangedListener(const UserChangedAction &action,
-    EventType event, int &errCode)
+NotificationChain::Listener* UserChangeMonitor::RegisterUserChangedListener(
+    const UserChangedAction& action, EventType event, int& errCode)
 {
     std::shared_lock<std::shared_mutex> lockGuard(userChangeMonitorLock_);
     if (action == nullptr) {

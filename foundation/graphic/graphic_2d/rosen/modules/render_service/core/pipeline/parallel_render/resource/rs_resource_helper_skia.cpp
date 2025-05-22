@@ -29,8 +29,8 @@ void UploadTextureWithSkia(bool paraUpload, const sk_sp<SkImage>& imageUp,
     auto& instance = RSUploadResourceThread::Instance();
     if (paraUpload && instance.IsEnable() && imageUp &&
         (instance.ImageSupportParallelUpload(imageUp->width(), imageUp->height()))) {
-        std::function<void()> uploadTexturetask =
-            [image = imageUp, pixelMap = pixelMapUp, count = instance.GetFrameCount()]() -> void {
+        std::function<void()> uploadTexturetask = [image = imageUp, pixelMap = pixelMapUp,
+                                                      count = instance.GetFrameCount()]() -> void {
             auto& instance = RSUploadResourceThread::Instance();
             auto grContext = instance.GetShareGrContext().get();
             if (grContext && image && pixelMap && instance.TaskIsValid(count)) {
@@ -47,4 +47,4 @@ void UploadTextureWithSkia(bool paraUpload, const sk_sp<SkImage>& imageUp,
         RSUploadResourceThread::Instance().PostTask(uploadTexturetask, std::to_string(uniqueId));
     }
 }
-}
+} // namespace OHOS::Rosen

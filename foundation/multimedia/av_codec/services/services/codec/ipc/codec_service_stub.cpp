@@ -29,44 +29,44 @@
 #include "ipc_skeleton.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecServiceStub" };
 
 const std::map<uint32_t, std::string> CODEC_FUNC_NAME = {
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_LISTENER_OBJ),
-     "CodecServiceStub SetListenerObject"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::INIT), "CodecServiceStub Init"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::CONFIGURE), "CodecServiceStub Configure"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::PREPARE), "CodecServiceStub Prepare"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::START), "CodecServiceStub Start"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::STOP), "CodecServiceStub Stop"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::FLUSH), "CodecServiceStub Flush"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RESET), "CodecServiceStub Reset"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RELEASE), "CodecServiceStub Release"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::NOTIFY_EOS), "CodecServiceStub NotifyEos"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::CREATE_INPUT_SURFACE),
-     "CodecServiceStub CreateInputSurface"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_OUTPUT_SURFACE),
-     "CodecServiceStub SetOutputSurface"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::QUEUE_INPUT_BUFFER),
-     "CodecServiceStub QueueInputBuffer"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::GET_OUTPUT_FORMAT),
-     "CodecServiceStub GetOutputFormat"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RELEASE_OUTPUT_BUFFER),
-     "CodecServiceStub ReleaseOutputBuffer"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_PARAMETER),
-     "CodecServiceStub SetParameter"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_INPUT_SURFACE),
-     "CodecServiceStub SetInputSurface"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::DEQUEUE_INPUT_BUFFER),
-     "CodecServiceStub DequeueInputBuffer"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::DEQUEUE_OUTPUT_BUFFER),
-     "CodecServiceStub DequeueOutputBuffer"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::DESTROY_STUB),
-     "CodecServiceStub DestroyStub"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_DECRYPT_CONFIG),
-     "CodecServiceStub SetDecryptConfig"},
-    {static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RENDER_OUTPUT_BUFFER_AT_TIME),
-     "CodecServiceStub RenderOutputBufferAtTime"},
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_LISTENER_OBJ),
+        "CodecServiceStub SetListenerObject" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::INIT), "CodecServiceStub Init" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::CONFIGURE), "CodecServiceStub Configure" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::PREPARE), "CodecServiceStub Prepare" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::START), "CodecServiceStub Start" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::STOP), "CodecServiceStub Stop" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::FLUSH), "CodecServiceStub Flush" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RESET), "CodecServiceStub Reset" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RELEASE), "CodecServiceStub Release" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::NOTIFY_EOS), "CodecServiceStub NotifyEos" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::CREATE_INPUT_SURFACE),
+        "CodecServiceStub CreateInputSurface" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_OUTPUT_SURFACE),
+        "CodecServiceStub SetOutputSurface" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::QUEUE_INPUT_BUFFER),
+        "CodecServiceStub QueueInputBuffer" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::GET_OUTPUT_FORMAT),
+        "CodecServiceStub GetOutputFormat" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RELEASE_OUTPUT_BUFFER),
+        "CodecServiceStub ReleaseOutputBuffer" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_PARAMETER),
+        "CodecServiceStub SetParameter" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_INPUT_SURFACE),
+        "CodecServiceStub SetInputSurface" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::DEQUEUE_INPUT_BUFFER),
+        "CodecServiceStub DequeueInputBuffer" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::DEQUEUE_OUTPUT_BUFFER),
+        "CodecServiceStub DequeueOutputBuffer" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::DESTROY_STUB),
+        "CodecServiceStub DestroyStub" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::SET_DECRYPT_CONFIG),
+        "CodecServiceStub SetDecryptConfig" },
+    { static_cast<uint32_t>(OHOS::MediaAVCodec::CodecServiceInterfaceCode::RENDER_OUTPUT_BUFFER_AT_TIME),
+        "CodecServiceStub RenderOutputBufferAtTime" },
 };
 } // namespace
 
@@ -120,7 +120,7 @@ int32_t CodecServiceStub::Dump(int32_t fd, const std::vector<std::u16string>& ar
     return std::static_pointer_cast<CodecServer>(codecServer_)->DumpInfo(fd);
 }
 
-int CodecServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int CodecServiceStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     auto remoteDescriptor = data.ReadInterfaceToken();
     if (CodecServiceStub::GetDescriptor() != remoteDescriptor) {
@@ -205,7 +205,7 @@ int CodecServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Messag
     return ret;
 }
 
-int32_t CodecServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t CodecServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, AVCS_ERR_NO_MEMORY, "Object is nullptr");
@@ -220,7 +220,7 @@ int32_t CodecServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Init(AVCodecType type, bool isMimeType, const std::string &name, Meta &callerInfo)
+int32_t CodecServiceStub::Init(AVCodecType type, bool isMimeType, const std::string& name, Meta& callerInfo)
 {
     std::unique_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecServer_ != nullptr, AVCS_ERR_NO_MEMORY, "Codec server is nullptr");
@@ -232,7 +232,7 @@ int32_t CodecServiceStub::Init(AVCodecType type, bool isMimeType, const std::str
     return ret;
 }
 
-int32_t CodecServiceStub::Configure(const Format &format)
+int32_t CodecServiceStub::Configure(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecServer_ != nullptr, AVCS_ERR_NO_MEMORY, "Codec server is nullptr");
@@ -299,7 +299,7 @@ int32_t CodecServiceStub::Reset()
     int32_t ret = codecServer_->Reset();
     if (ret == AVCS_ERR_OK) {
         (void)OHOS::IPCSkeleton::FlushCommands(listener_->AsObject().GetRefPtr());
-        static_cast<CodecListenerProxy *>(listener_.GetRefPtr())->ClearListenerCache();
+        static_cast<CodecListenerProxy*>(listener_.GetRefPtr())->ClearListenerCache();
     }
     return ret;
 }
@@ -350,7 +350,7 @@ int32_t CodecServiceStub::QueueInputParameter(uint32_t index)
     return AVCS_ERR_UNSUPPORT;
 }
 
-int32_t CodecServiceStub::GetOutputFormat(Format &format)
+int32_t CodecServiceStub::GetOutputFormat(Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecServer_ != nullptr, AVCS_ERR_NO_MEMORY, "Codec server is nullptr");
@@ -371,14 +371,14 @@ int32_t CodecServiceStub::RenderOutputBufferAtTime(uint32_t index, int64_t rende
     return codecServer_->RenderOutputBufferAtTime(index, renderTimestampNs);
 }
 
-int32_t CodecServiceStub::SetParameter(const Format &format)
+int32_t CodecServiceStub::SetParameter(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecServer_ != nullptr, AVCS_ERR_NO_MEMORY, "Codec server is nullptr");
     return codecServer_->SetParameter(format);
 }
 
-int32_t CodecServiceStub::GetInputFormat(Format &format)
+int32_t CodecServiceStub::GetInputFormat(Format& format)
 {
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecServer_ != nullptr, AVCS_ERR_NO_MEMORY, "Codec server is nullptr");
@@ -386,8 +386,8 @@ int32_t CodecServiceStub::GetInputFormat(Format &format)
 }
 
 #ifdef SUPPORT_DRM
-int32_t CodecServiceStub::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+int32_t CodecServiceStub::SetDecryptConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(codecServer_ != nullptr, AVCS_ERR_NO_MEMORY, "Codec server is nullptr");
@@ -395,7 +395,7 @@ int32_t CodecServiceStub::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySess
 }
 #endif
 
-int32_t CodecServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -405,7 +405,7 @@ int32_t CodecServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::SetListenerObject(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::SetListenerObject(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     sptr<IRemoteObject> object = data.ReadRemoteObject();
@@ -415,7 +415,7 @@ int32_t CodecServiceStub::SetListenerObject(MessageParcel &data, MessageParcel &
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Init(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Init(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     Meta callerInfo;
@@ -429,7 +429,7 @@ int32_t CodecServiceStub::Init(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Configure(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Configure(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     Format format;
@@ -439,7 +439,7 @@ int32_t CodecServiceStub::Configure(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Prepare(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Prepare(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -449,7 +449,7 @@ int32_t CodecServiceStub::Prepare(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Start(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Start(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -459,7 +459,7 @@ int32_t CodecServiceStub::Start(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Stop(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Stop(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -469,7 +469,7 @@ int32_t CodecServiceStub::Stop(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Flush(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Flush(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -479,7 +479,7 @@ int32_t CodecServiceStub::Flush(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Reset(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Reset(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -489,7 +489,7 @@ int32_t CodecServiceStub::Reset(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::Release(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::Release(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -499,7 +499,7 @@ int32_t CodecServiceStub::Release(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::NotifyEos(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::NotifyEos(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -509,7 +509,7 @@ int32_t CodecServiceStub::NotifyEos(MessageParcel &data, MessageParcel &reply)
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::CreateInputSurface(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::CreateInputSurface(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     (void)data;
@@ -524,7 +524,7 @@ int32_t CodecServiceStub::CreateInputSurface(MessageParcel &data, MessageParcel 
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::SetOutputSurface(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::SetOutputSurface(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
 
@@ -547,7 +547,7 @@ int32_t CodecServiceStub::SetOutputSurface(MessageParcel &data, MessageParcel &r
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::QueueInputBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::QueueInputBuffer(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
 
@@ -555,8 +555,8 @@ int32_t CodecServiceStub::QueueInputBuffer(MessageParcel &data, MessageParcel &r
     AVCodecBufferInfo info;
     AVCodecBufferFlag flag;
     CHECK_AND_RETURN_RET_LOG(listener_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Codec listener is nullptr");
-    bool ret = static_cast<CodecListenerProxy *>(listener_.GetRefPtr())->
-        InputBufferInfoFromParcel(index, info, flag, data);
+    bool ret =
+        static_cast<CodecListenerProxy*>(listener_.GetRefPtr())->InputBufferInfoFromParcel(index, info, flag, data);
     CHECK_AND_RETURN_RET_LOG(ret, AVCS_ERR_INVALID_OPERATION, "Listener read meta data failed");
 
     ret = reply.WriteInt32(QueueInputBuffer(index, info, flag));
@@ -564,7 +564,7 @@ int32_t CodecServiceStub::QueueInputBuffer(MessageParcel &data, MessageParcel &r
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::GetOutputFormat(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::GetOutputFormat(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
 
@@ -575,7 +575,7 @@ int32_t CodecServiceStub::GetOutputFormat(MessageParcel &data, MessageParcel &re
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::ReleaseOutputBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::ReleaseOutputBuffer(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
 
@@ -587,14 +587,14 @@ int32_t CodecServiceStub::ReleaseOutputBuffer(MessageParcel &data, MessageParcel
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::RenderOutputBufferAtTime(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::RenderOutputBufferAtTime(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
 
     uint32_t index = data.ReadUint32();
     int64_t renderTimestampNs = data.ReadInt64();
     CHECK_AND_RETURN_RET_LOG(listener_ != nullptr, AVCS_ERR_INVALID_OPERATION, "Codec listener is nullptr");
-    bool ret = static_cast<CodecListenerProxy *>(listener_.GetRefPtr())
+    bool ret = static_cast<CodecListenerProxy*>(listener_.GetRefPtr())
                    ->SetOutputBufferRenderTimestamp(index, renderTimestampNs);
     CHECK_AND_RETURN_RET_LOG(ret, AVCS_ERR_INVALID_OPERATION, "Listener read meta data failed");
 
@@ -603,7 +603,7 @@ int32_t CodecServiceStub::RenderOutputBufferAtTime(MessageParcel &data, MessageP
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::SetParameter(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::SetParameter(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     Format format;
@@ -614,7 +614,7 @@ int32_t CodecServiceStub::SetParameter(MessageParcel &data, MessageParcel &reply
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServiceStub::GetInputFormat(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::GetInputFormat(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
 
@@ -626,25 +626,24 @@ int32_t CodecServiceStub::GetInputFormat(MessageParcel &data, MessageParcel &rep
 }
 
 #ifdef SUPPORT_DRM
-int32_t CodecServiceStub::SetDecryptConfig(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::SetDecryptConfig(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     sptr<IRemoteObject> object = data.ReadRemoteObject();
-    CHECK_AND_RETURN_RET_LOG(object != nullptr, AVCS_ERR_INVALID_OPERATION,
-        "SetDecryptConfig read object is null");
+    CHECK_AND_RETURN_RET_LOG(object != nullptr, AVCS_ERR_INVALID_OPERATION, "SetDecryptConfig read object is null");
     bool svpFlag = data.ReadBool();
 
     sptr<DrmStandard::MediaKeySessionServiceProxy> keySessionServiceProxy =
         iface_cast<DrmStandard::MediaKeySessionServiceProxy>(object);
-    CHECK_AND_RETURN_RET_LOG(keySessionServiceProxy != nullptr, AVCS_ERR_INVALID_OPERATION,
-        "SetDecryptConfig cast object to proxy failed");
+    CHECK_AND_RETURN_RET_LOG(
+        keySessionServiceProxy != nullptr, AVCS_ERR_INVALID_OPERATION, "SetDecryptConfig cast object to proxy failed");
     bool ret = reply.WriteInt32(SetDecryptConfig(keySessionServiceProxy, svpFlag));
     CHECK_AND_RETURN_RET_LOG(ret == true, AVCS_ERR_INVALID_OPERATION, "Reply write failed");
     return AVCS_ERR_OK;
 }
 #endif
 
-int32_t CodecServiceStub::SetCustomBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t CodecServiceStub::SetCustomBuffer(MessageParcel& data, MessageParcel& reply)
 {
     AVCODEC_SYNC_TRACE;
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer();

@@ -24,11 +24,12 @@
 
 namespace OHOS::NetManagerStandard {
 static constexpr const size_t DEFAULT_CAPABILITY = 100;
-template <typename T> class LRUCache {
+template<typename T>
+class LRUCache {
 public:
     LRUCache() : capacity_(DEFAULT_CAPABILITY) {}
 
-    std::vector<T> Get(const std::string &key)
+    std::vector<T> Get(const std::string& key)
     {
         std::lock_guard<std::mutex> guard(mutex_);
 
@@ -41,12 +42,12 @@ public:
         return value;
     }
 
-    void Put(const std::string &key, const T &value)
+    void Put(const std::string& key, const T& value)
     {
         std::lock_guard<std::mutex> guard(mutex_);
 
         if (cache_.find(key) == cache_.end()) {
-            AddNode(Node(key, {value}));
+            AddNode(Node(key, { value }));
             if (cache_.size() > capacity_) {
                 EraseTailNode();
             }
@@ -61,7 +62,7 @@ public:
         }
     }
 
-    void Delete(const std::string &key)
+    void Delete(const std::string& key)
     {
         std::lock_guard<std::mutex> guard(mutex_);
 
@@ -92,13 +93,13 @@ private:
         Node(std::string key, std::vector<T> value) : key(std::move(key)), value(std::move(value)) {}
     };
 
-    void AddNode(const Node &node)
+    void AddNode(const Node& node)
     {
         nodeList_.emplace_front(node);
         cache_[node.key] = nodeList_.begin();
     }
 
-    void MoveNodeToHead(const typename std::list<Node>::iterator &it)
+    void MoveNodeToHead(const typename std::list<Node>::iterator& it)
     {
         std::string key = it->key;
         auto value = it->value;

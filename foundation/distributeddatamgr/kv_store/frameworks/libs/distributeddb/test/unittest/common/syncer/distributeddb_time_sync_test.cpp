@@ -30,18 +30,18 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-    const std::string DEVICE_A = "deviceA";
-    const std::string DEVICE_B = "deviceB";
-    VirtualTimeSyncCommunicator *g_virtualCommunicator = nullptr;
-    std::shared_ptr<TimeSync> g_timeSyncA = nullptr;
-    std::shared_ptr<TimeSync> g_timeSyncB = nullptr;
-    VirtualSingleVerSyncDBInterface *g_syncInterfaceA = nullptr;
-    VirtualSingleVerSyncDBInterface *g_syncInterfaceB = nullptr;
-    std::shared_ptr<Metadata> g_metadataA = nullptr;
-    std::shared_ptr<Metadata> g_metadataB = nullptr;
-    SingleVerSyncTaskContext *g_syncTaskContext = nullptr;
-    const int NETWORK_DELAY = 100 * 1000; // 100ms
-}
+const std::string DEVICE_A = "deviceA";
+const std::string DEVICE_B = "deviceB";
+VirtualTimeSyncCommunicator* g_virtualCommunicator = nullptr;
+std::shared_ptr<TimeSync> g_timeSyncA = nullptr;
+std::shared_ptr<TimeSync> g_timeSyncB = nullptr;
+VirtualSingleVerSyncDBInterface* g_syncInterfaceA = nullptr;
+VirtualSingleVerSyncDBInterface* g_syncInterfaceB = nullptr;
+std::shared_ptr<Metadata> g_metadataA = nullptr;
+std::shared_ptr<Metadata> g_metadataB = nullptr;
+SingleVerSyncTaskContext* g_syncTaskContext = nullptr;
+const int NETWORK_DELAY = 100 * 1000; // 100ms
+} // namespace
 
 class DistributedDBTimeSyncTest : public testing::Test {
 public:
@@ -330,7 +330,7 @@ HWTEST_F(DistributedDBTimeSyncTest, InvalidMessgeTest001, TestSize.Level0)
 
     g_virtualCommunicator->SetTimeSync(g_timeSyncA.get(), g_timeSyncB.get(), DEVICE_A, g_syncTaskContext);
 
-    Message *msg = new (std::nothrow) Message();
+    Message* msg = new (std::nothrow) Message();
     ASSERT_TRUE(msg != nullptr);
 
     /**
@@ -339,7 +339,7 @@ HWTEST_F(DistributedDBTimeSyncTest, InvalidMessgeTest001, TestSize.Level0)
      */
     msg->SetMessageId(TIME_SYNC_MESSAGE);
     msg->SetMessageType(TYPE_REQUEST);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     errCode = g_virtualCommunicator->SendMessage(DEVICE_B, msg, conf);
     EXPECT_TRUE(errCode == -E_INVALID_ARGS);
 
@@ -398,7 +398,7 @@ HWTEST_F(DistributedDBTimeSyncTest, InvalidMessgeTest002, TestSize.Level0)
     g_syncTaskContext->Initialize(DEVICE_B, g_syncInterfaceA, g_metadataA, g_virtualCommunicator);
     g_virtualCommunicator->SetTimeSync(g_timeSyncA.get(), g_timeSyncB.get(), DEVICE_A, g_syncTaskContext);
 
-    Message *msg = new (std::nothrow) Message();
+    Message* msg = new (std::nothrow) Message();
     ASSERT_TRUE(msg != nullptr);
 
     /**
@@ -407,7 +407,7 @@ HWTEST_F(DistributedDBTimeSyncTest, InvalidMessgeTest002, TestSize.Level0)
      */
     msg->SetMessageId(TIME_SYNC_MESSAGE);
     msg->SetMessageType(TYPE_RESPONSE);
-    SendConfig conf = {false, false, 0};
+    SendConfig conf = { false, false, 0 };
     errCode = g_virtualCommunicator->SendMessage(DEVICE_A, msg, conf);
     EXPECT_TRUE(errCode == -E_INVALID_ARGS);
 

@@ -85,20 +85,20 @@ private:
         const RefPtr<FrameNode>& buttonConfirmNode, const RefPtr<FrameNode>& cancelNextDividerNode,
         const RefPtr<FrameNode>& nextConfirmDividerNode);
     static bool GetIsUserSetTextProperties(const PickerTextProperties& properties);
-    static std::function<void(const GestureEvent&)> UpdateTimePickerSwitchEvent(
-        const RefPtr<FrameNode>& timeNode, const RefPtr<FrameNode>& textNode, const RefPtr<DialogTheme>& dialogTheme,
-        const RefPtr<FrameNode>& buttonNode, const std::function<void()>& timePickerSwitchEvent);
-    static std::function<void()> CloseDiaglogEvent(const RefPtr<TimePickerRowPattern>& timePickerPattern,
-        const RefPtr<FrameNode>& dialogNode);
-    static const Dimension ConvertFontSizeLimit(const Dimension& fontSizeValue,
-        const Dimension& fontSizeLimit, bool isUserSetFont = false);
-    static const Dimension ConvertFontScaleValue(const Dimension& fontSizeValue,
-        const Dimension& fontSizeLimit = 0.0_vp, bool isUserSetFont = false);
+    static std::function<void(const GestureEvent&)> UpdateTimePickerSwitchEvent(const RefPtr<FrameNode>& timeNode,
+        const RefPtr<FrameNode>& textNode, const RefPtr<DialogTheme>& dialogTheme, const RefPtr<FrameNode>& buttonNode,
+        const std::function<void()>& timePickerSwitchEvent);
+    static std::function<void()> CloseDiaglogEvent(
+        const RefPtr<TimePickerRowPattern>& timePickerPattern, const RefPtr<FrameNode>& dialogNode);
+    static const Dimension ConvertFontSizeLimit(
+        const Dimension& fontSizeValue, const Dimension& fontSizeLimit, bool isUserSetFont = false);
+    static const Dimension ConvertFontScaleValue(
+        const Dimension& fontSizeValue, const Dimension& fontSizeLimit = 0.0_vp, bool isUserSetFont = false);
     static const Dimension ConvertTitleFontScaleValue(const Dimension& fontSizeValue);
     static const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
     static void GetUserSettingLimit();
-    static void SetTextDisappearProperties(const RefPtr<PickerTheme>& pickerTheme,
-        const PickerTextProperties& properties);
+    static void SetTextDisappearProperties(
+        const RefPtr<PickerTheme>& pickerTheme, const PickerTextProperties& properties);
     static void UpdateConfirmButtonTextLayoutProperty(
         const RefPtr<TextLayoutProperty>& textLayoutProperty, const RefPtr<PickerTheme>& pickerTheme);
     static void UpdateCancelButtonTextLayoutProperty(

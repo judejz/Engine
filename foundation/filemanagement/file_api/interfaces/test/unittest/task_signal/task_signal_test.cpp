@@ -31,10 +31,10 @@ using namespace FileManagement;
 
 class TaskSignalTest : public testing::Test {
 public:
-    static void SetUpTestCase(void){};
-    static void TearDownTestCase(){};
-    void SetUp(){};
-    void TearDown(){};
+    static void SetUpTestCase(void) {};
+    static void TearDownTestCase() {};
+    void SetUp() {};
+    void TearDown() {};
 
     static std::condition_variable taskListenerCv_;
     static std::mutex taskListenerCallbackLock_;

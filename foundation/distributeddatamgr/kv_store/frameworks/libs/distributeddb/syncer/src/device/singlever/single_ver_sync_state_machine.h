@@ -40,12 +40,12 @@ public:
         TIME_SYNC,
         ABILITY_SYNC,
         WAIT_FOR_RECEIVE_DATA_FINISH, // all data send finished, wait for data revice if has pull request
-        SYNC_TASK_FINISHED, // current sync task finihsed, try to schedule next sync task
+        SYNC_TASK_FINISHED,           // current sync task finihsed, try to schedule next sync task
         SYNC_TIME_OUT,
         INNER_ERR,
         START_INITIACTIVE_DATA_SYNC, // used to do sync started by local device, use sliding window
-        START_PASSIVE_DATA_SYNC, // used to do pull response, use sliding window
-        SYNC_CONTROL_CMD // used to send control cmd.
+        START_PASSIVE_DATA_SYNC,     // used to do pull response, use sliding window
+        SYNC_CONTROL_CMD             // used to send control cmd.
     };
 
     enum Event {
@@ -73,16 +73,16 @@ public:
     ~SingleVerSyncStateMachine() override;
 
     // Init the SingleVerSyncStateMachine
-    int Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface, const std::shared_ptr<Metadata> &metaData,
-        ICommunicator *communicator) override;
+    int Initialize(ISyncTaskContext* context, ISyncInterface* syncInterface, const std::shared_ptr<Metadata>& metaData,
+        ICommunicator* communicator) override;
 
     // send Message to the StateMachine
-    int ReceiveMessageCallback(Message *inMsg) override;
+    int ReceiveMessageCallback(Message* inMsg) override;
 
     // Called by CommErrHandler, used to abort sync when handle err
     void CommErrAbort(uint32_t sessionId = 0) override;
 
-    int HandleDataRequestRecv(const Message *inMsg);
+    int HandleDataRequestRecv(const Message* inMsg);
 
     bool IsNeedErrCodeHandle(uint32_t sessionId) const;
 
@@ -90,12 +90,12 @@ public:
 
     void DataRecvErrCodeHandle(uint32_t sessionId, int errCode);
 
-    bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) override;
+    bool IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query) override;
 
-    void GetLocalWaterMark(const DeviceID &deviceId, uint64_t &outValue);
+    void GetLocalWaterMark(const DeviceID& deviceId, uint64_t& outValue);
 
-    int GetSendQueryWaterMark(const std::string &queryId, const DeviceID &deviceId, bool isAutoLift,
-        uint64_t &outValue);
+    int GetSendQueryWaterMark(
+        const std::string& queryId, const DeviceID& deviceId, bool isAutoLift, uint64_t& outValue);
 
     void InnerErrorAbort(uint32_t sessionId) override;
 
@@ -104,6 +104,7 @@ public:
     void SchemaChange() override;
 
     void TimeChange() override;
+
 protected:
     // Step the SingleVerSyncStateMachine
     void SyncStep() override;
@@ -123,7 +124,7 @@ protected:
     void SetCurStateErrStatus() override;
 
     // Used to get instance class' stateSwitchTables
-    const std::vector<StateSwitchTable> &GetStateSwitchTables() const override;
+    const std::vector<StateSwitchTable>& GetStateSwitchTables() const override;
 
     // Do some init for run a next sync task
     int PrepareNextSyncTask() override;
@@ -131,7 +132,7 @@ protected:
     // Called by StartSaveDataNotifyTimer, used to send a save data notify packet
     void SendNotifyPacket(uint32_t sessionId, uint32_t sequenceId, uint32_t inMsgId) override;
 
-    int TimeMarkSyncRecv(const Message *inMsg);
+    int TimeMarkSyncRecv(const Message* inMsg);
 
     void DataAckRecvErrCodeHandle(int errCode, bool handleError);
 
@@ -142,7 +143,7 @@ private:
     static void InitStateSwitchTables();
 
     // To generate the statemachine switchtable with the given version
-    static void InitStateSwitchTable(uint32_t version, const std::vector<std::vector<uint8_t>> &switchTable);
+    static void InitStateSwitchTable(uint32_t version, const std::vector<std::vector<uint8_t>>& switchTable);
 
     void InitStateMapping();
 
@@ -172,43 +173,43 @@ private:
 
     Event GetEventAfterTimeSync(int mode) const;
 
-    int HandleControlAckRecv(const Message *inMsg);
+    int HandleControlAckRecv(const Message* inMsg);
 
     int GetSyncOperationStatus(int errCode) const;
 
-    int AbilitySyncRecv(const Message *inMsg);
+    int AbilitySyncRecv(const Message* inMsg);
 
-    int DataPktRecv(Message *inMsg);
+    int DataPktRecv(Message* inMsg);
 
-    void ScheduleMsgAndHandle(Message *inMsg);
+    void ScheduleMsgAndHandle(Message* inMsg);
 
-    int ControlPktRecv(Message *inMsg);
+    int ControlPktRecv(Message* inMsg);
 
     void NeedAbilitySyncHandle();
 
-    int HandleDataAckRecv(const Message *inMsg);
+    int HandleDataAckRecv(const Message* inMsg);
 
-    void HandleDataAckRecvWithSlidingWindow(int errCode, const Message *inMsg, bool ignoreInnerErr);
+    void HandleDataAckRecvWithSlidingWindow(int errCode, const Message* inMsg, bool ignoreInnerErr);
 
     void Clear();
 
-    bool IsPacketValid(const Message *inMsg) const;
+    bool IsPacketValid(const Message* inMsg) const;
 
     void PreStartPullResponse();
 
     bool CheckIsStartPullResponse() const;
 
-    int MessageCallbackPre(const Message *inMsg);
+    int MessageCallbackPre(const Message* inMsg);
 
-    void AddPullResponseTarget(const Message *inMsg, WaterMark pullEndWatermark);
+    void AddPullResponseTarget(const Message* inMsg, WaterMark pullEndWatermark);
 
     Event TransformErrCodeToEvent(int errCode) const;
 
-    bool IsNeedResetWatchdog(const Message *inMsg) const;
+    bool IsNeedResetWatchdog(const Message* inMsg) const;
 
     Event TransforTimeOutErrCodeToEvent() const;
 
-    bool AbilityMsgSessionIdCheck(const Message *inMsg);
+    bool AbilityMsgSessionIdCheck(const Message* inMsg);
 
     SyncType GetSyncType(uint32_t messageId) const;
 
@@ -216,17 +217,17 @@ private:
 
     void ControlAckRecvErrCodeHandle(int errCode);
 
-    int AbilitySyncResponseRecv(const Message *inMsg);
+    int AbilitySyncResponseRecv(const Message* inMsg);
 
-    int AbilitySyncNotifyRecv(const Message *inMsg);
+    int AbilitySyncNotifyRecv(const Message* inMsg);
 
     DISABLE_COPY_ASSIGN_MOVE(SingleVerSyncStateMachine);
 
     static std::mutex stateSwitchTableLock_;
     static bool isStateSwitchTableInited_;
     static std::vector<StateSwitchTable> stateSwitchTables_;
-    SingleVerSyncTaskContext *context_;
-    SyncGenericInterface *syncInterface_;
+    SingleVerSyncTaskContext* context_;
+    SyncGenericInterface* syncInterface_;
     std::shared_ptr<TimeSync> timeSync_;
     std::unique_ptr<AbilitySync> abilitySync_;
     std::shared_ptr<SingleVerDataSync> dataSync_;

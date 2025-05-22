@@ -31,9 +31,9 @@ public:
     static void Init(napi_env env, napi_value exports);
     static napi_value NewInstance(
         napi_env env, std::shared_ptr<NativeRdb::RdbPredicates> value, int version = AppDataMgrJsKit::APIVERSION_8);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
 
-    explicit RdbPredicatesProxy(std::string &tableName);
+    explicit RdbPredicatesProxy(std::string& tableName);
     std::shared_ptr<NativeRdb::RdbPredicates> GetPredicates() const;
     int apiversion = AppDataMgrJsKit::APIVERSION_8;
 
@@ -45,20 +45,20 @@ private:
     static napi_value InnerNew(napi_env env, napi_callback_info info, int version = AppDataMgrJsKit::APIVERSION_8);
     static std::shared_ptr<NativeRdb::RdbPredicates> GetNativePredicates(napi_env env, napi_callback_info info);
 
-    static RdbPredicatesProxy *ParseFieldArrayByName(napi_env env, napi_callback_info info, napi_value &thiz,
-        std::vector<std::string> &fieldarray, const std::string fieldName, const std::string fieldType);
-    static RdbPredicatesProxy *ParseFieldByName(
-        napi_env env, napi_callback_info info, napi_value &thiz, std::string &field, const std::string fieldName);
-    static RdbPredicatesProxy *ParseInt32FieldByName(
-        napi_env env, napi_callback_info info, napi_value &thiz, int32_t &field, const std::string fieldName);
-    static RdbPredicatesProxy *ParseFieldAndValueArray(napi_env env, napi_callback_info info, napi_value &thiz,
-        std::string &field, std::vector<NativeRdb::ValueObject> &value, const std::string valueType);
-    static RdbPredicatesProxy *ParseFieldAndValue(napi_env env, napi_callback_info info, napi_value &thiz,
-        std::string &field, NativeRdb::ValueObject &value, const std::string valueType);
-    static RdbPredicatesProxy *ParseFieldAndStringValue(napi_env env, napi_callback_info info, napi_value &thiz,
-        std::string &field, std::string &value, const std::string valueType);
-    static RdbPredicatesProxy *ParseFieldLowAndHigh(napi_env env, napi_callback_info info, napi_value &thiz,
-        std::string &field, NativeRdb::ValueObject &low, NativeRdb::ValueObject &High);
+    static RdbPredicatesProxy* ParseFieldArrayByName(napi_env env, napi_callback_info info, napi_value& thiz,
+        std::vector<std::string>& fieldarray, const std::string fieldName, const std::string fieldType);
+    static RdbPredicatesProxy* ParseFieldByName(
+        napi_env env, napi_callback_info info, napi_value& thiz, std::string& field, const std::string fieldName);
+    static RdbPredicatesProxy* ParseInt32FieldByName(
+        napi_env env, napi_callback_info info, napi_value& thiz, int32_t& field, const std::string fieldName);
+    static RdbPredicatesProxy* ParseFieldAndValueArray(napi_env env, napi_callback_info info, napi_value& thiz,
+        std::string& field, std::vector<NativeRdb::ValueObject>& value, const std::string valueType);
+    static RdbPredicatesProxy* ParseFieldAndValue(napi_env env, napi_callback_info info, napi_value& thiz,
+        std::string& field, NativeRdb::ValueObject& value, const std::string valueType);
+    static RdbPredicatesProxy* ParseFieldAndStringValue(napi_env env, napi_callback_info info, napi_value& thiz,
+        std::string& field, std::string& value, const std::string valueType);
+    static RdbPredicatesProxy* ParseFieldLowAndHigh(napi_env env, napi_callback_info info, napi_value& thiz,
+        std::string& field, NativeRdb::ValueObject& low, NativeRdb::ValueObject& High);
 
     static napi_value EqualTo(napi_env env, napi_callback_info info);
     static napi_value NotEqualTo(napi_env env, napi_callback_info info);

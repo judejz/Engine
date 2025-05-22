@@ -36,18 +36,18 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    static constexpr int32_t VOLUME_SHIFT_NUMBER = 16; // 1 >> 16 = 65536, max volume
-    static const int64_t MOCK_LATENCY = 45000000; // 45000000 -> 45ms
-    static const int32_t NO_FADING = 0;
-    static const int32_t DO_FADINGOUT = 1;
-    static const int32_t FADING_OUT_DONE = 2;
-    static const float FADINGOUT_BEGIN = 1.0f;
-    static const float FADINGOUT_END = 0.0f;
-    static constexpr int32_t ONE_MINUTE = 60;
-    const int32_t MEDIA_UID = 1013;
-    const float AUDIO_VOLOMUE_EPSILON = 0.0001;
-    const int32_t OFFLOAD_INNER_CAP_PREBUF = 3;
-}
+static constexpr int32_t VOLUME_SHIFT_NUMBER = 16; // 1 >> 16 = 65536, max volume
+static const int64_t MOCK_LATENCY = 45000000;      // 45000000 -> 45ms
+static const int32_t NO_FADING = 0;
+static const int32_t DO_FADINGOUT = 1;
+static const int32_t FADING_OUT_DONE = 2;
+static const float FADINGOUT_BEGIN = 1.0f;
+static const float FADINGOUT_END = 0.0f;
+static constexpr int32_t ONE_MINUTE = 60;
+const int32_t MEDIA_UID = 1013;
+const float AUDIO_VOLOMUE_EPSILON = 0.0001;
+const int32_t OFFLOAD_INNER_CAP_PREBUF = 3;
+} // namespace
 
 RendererInServer::RendererInServer(AudioProcessConfig processConfig, std::weak_ptr<IStreamListener> streamListener)
     : processConfig_(processConfig)
@@ -85,15 +85,16 @@ int32_t RendererInServer::ConfigServerBuffer()
     spanSizeInByte_ = spanSizeInFrame_ * byteSizePerFrame_;
     CHECK_AND_RETURN_RET_LOG(spanSizeInByte_ != 0, ERR_OPERATION_FAILED, "Config oh audio buffer failed");
     AUDIO_INFO_LOG("totalSizeInFrame_: %{public}zu, spanSizeInFrame_: %{public}zu, byteSizePerFrame_:%{public}zu "
-        "spanSizeInByte_: %{public}zu,", totalSizeInFrame_, spanSizeInFrame_, byteSizePerFrame_, spanSizeInByte_);
+                   "spanSizeInByte_: %{public}zu,",
+        totalSizeInFrame_, spanSizeInFrame_, byteSizePerFrame_, spanSizeInByte_);
 
     // create OHAudioBuffer in server
     audioServerBuffer_ = OHAudioBuffer::CreateFromLocal(totalSizeInFrame_, spanSizeInFrame_, byteSizePerFrame_);
     CHECK_AND_RETURN_RET_LOG(audioServerBuffer_ != nullptr, ERR_OPERATION_FAILED, "Create oh audio buffer failed");
 
     // we need to clear data buffer to avoid dirty data.
-    memset_s(audioServerBuffer_->GetDataBase(), audioServerBuffer_->GetDataSize(), 0,
-        audioServerBuffer_->GetDataSize());
+    memset_s(
+        audioServerBuffer_->GetDataBase(), audioServerBuffer_->GetDataSize(), 0, audioServerBuffer_->GetDataSize());
     int32_t ret = InitBufferStatus();
     AUDIO_DEBUG_LOG("Clear data buffer, ret:%{public}d", ret);
 
@@ -112,7 +113,7 @@ int32_t RendererInServer::InitBufferStatus()
     uint32_t spanCount = audioServerBuffer_->GetSpanCount();
     AUDIO_INFO_LOG("InitBufferStatus: spanCount %{public}u", spanCount);
     for (uint32_t i = 0; i < spanCount; i++) {
-        SpanInfo *spanInfo = audioServerBuffer_->GetSpanInfoByIndex(i);
+        SpanInfo* spanInfo = audioServerBuffer_->GetSpanInfoByIndex(i);
         if (spanInfo == nullptr) {
             AUDIO_ERR_LOG("InitBufferStatus failed, null spaninfo");
             return ERR_ILLEGAL_STATE;
@@ -127,7 +128,7 @@ int32_t RendererInServer::InitBufferStatus()
         spanInfo->writeDoneTime = 0;
 
         spanInfo->volumeStart = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
-        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
+        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER;   // 65536 for initialize
         spanInfo->isMute = false;
     }
     return SUCCESS;
@@ -162,16 +163,16 @@ int32_t RendererInServer::Init()
     streamIndex_ = stream_->GetStreamIndex();
     traceTag_ = "[" + std::to_string(streamIndex_) + "]RendererInServer"; // [100001]RendererInServer:
     ret = ConfigServerBuffer();
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERR_OPERATION_FAILED,
-        "Construct rendererInServer failed: %{public}d", ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, ERR_OPERATION_FAILED, "Construct rendererInServer failed: %{public}d", ret);
     stream_->RegisterStatusCallback(shared_from_this());
     stream_->RegisterWriteCallback(shared_from_this());
 
     // eg: /data/data/.pulse_dir/10000_100001_48000_2_1_server_in.pcm
     AudioStreamInfo tempInfo = processConfig_.streamInfo;
-    dumpFileName_ = std::to_string(processConfig_.appInfo.appPid) + std::to_string(streamIndex_)
-        + "renderer_server_in_" + std::to_string(tempInfo.samplingRate) + "_"
-        + std::to_string(tempInfo.channels) + "_" + std::to_string(tempInfo.format) + ".pcm";
+    dumpFileName_ = std::to_string(processConfig_.appInfo.appPid) + std::to_string(streamIndex_) +
+                    "renderer_server_in_" + std::to_string(tempInfo.samplingRate) + "_" +
+                    std::to_string(tempInfo.channels) + "_" + std::to_string(tempInfo.format) + ".pcm";
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpFileName_, &dumpC2S_);
 
     return SUCCESS;
@@ -185,8 +186,7 @@ void RendererInServer::OnStatusUpdate(IOperation operation)
     CHECK_AND_RETURN_LOG(operation != OPERATION_RELEASED, "Stream already released");
     std::shared_ptr<IStreamListener> stateListener = streamListener_.lock();
     CHECK_AND_RETURN_LOG(stateListener != nullptr, "StreamListener is nullptr");
-    CHECK_AND_RETURN_LOG(audioServerBuffer_->GetStreamStatus() != nullptr,
-        "stream status is nullptr");
+    CHECK_AND_RETURN_LOG(audioServerBuffer_->GetStreamStatus() != nullptr, "stream status is nullptr");
     switch (operation) {
         case OPERATION_STARTED:
             if (standByEnable_) {
@@ -301,13 +301,13 @@ bool RendererInServer::ShouldEnableStandBy()
     int64_t timeCost = ClockTime::GetCurNano() - lastWriteTime_;
 
     uint32_t maxStandByCounter = 50; // for 20ms, 50 * 20 = 1000ms
-    int64_t timeLimit = 1000000000; // 1s
+    int64_t timeLimit = 1000000000;  // 1s
     if (offloadEnable_) {
-        maxStandByCounter = 400; // for 20ms, 50 * 400 = 8000ms
+        maxStandByCounter = 400;             // for 20ms, 50 * 400 = 8000ms
         timeLimit = 8 * AUDIO_NS_PER_SECOND; // for 20ms 8s
     }
     if (standByCounter_ >= maxStandByCounter && timeCost >= timeLimit) {
-        AUDIO_INFO_LOG("sessionId:%{public}u reach the limit of stand by: %{public}u time:%{public}" PRId64"ns",
+        AUDIO_INFO_LOG("sessionId:%{public}u reach the limit of stand by: %{public}u time:%{public}" PRId64 "ns",
             streamIndex_, standByCounter_, timeCost);
         return true;
     }
@@ -352,7 +352,7 @@ void RendererInServer::DoFadingOut(BufferDesc& bufferDesc)
     }
 }
 
-void RendererInServer::WriteMuteDataSysEvent(uint8_t *buffer, size_t bufferSize)
+void RendererInServer::WriteMuteDataSysEvent(uint8_t* buffer, size_t bufferSize)
 {
     if (silentModeAndMixWithOthers_) {
         return;
@@ -363,7 +363,7 @@ void RendererInServer::WriteMuteDataSysEvent(uint8_t *buffer, size_t bufferSize)
         }
         std::time_t currentTime = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
         if ((currentTime - startMuteTime_ >= ONE_MINUTE) && silentState_ == 1) { // 1 means unsilent
-            silentState_ = 0; // 0 means silent
+            silentState_ = 0;                                                    // 0 means silent
             AUDIO_WARNING_LOG("write invalid data for some time in server");
             ReportDataToResSched(true);
         }
@@ -381,17 +381,17 @@ void RendererInServer::WriteMuteDataSysEvent(uint8_t *buffer, size_t bufferSize)
 
 void RendererInServer::ReportDataToResSched(bool isSilent)
 {
-    #ifdef RESSCHE_ENABLE
+#ifdef RESSCHE_ENABLE
     std::unordered_map<std::string, std::string> payload;
     payload["uid"] = std::to_string(processConfig_.appInfo.appUid);
     payload["sessionId"] = std::to_string(streamIndex_);
     payload["isSilent"] = std::to_string(isSilent);
     uint32_t type = ResourceSchedule::ResType::RES_TYPE_AUDIO_RENDERER_SILENT_PLAYBACK;
     ResourceSchedule::ResSchedClient::GetInstance().ReportData(type, 0, payload);
-    #endif
+#endif
 }
 
-void RendererInServer::VolumeHandle(BufferDesc &desc)
+void RendererInServer::VolumeHandle(BufferDesc& desc)
 {
     // volume process in server
     if (audioServerBuffer_ == nullptr) {
@@ -411,11 +411,11 @@ void RendererInServer::VolumeHandle(BufferDesc &desc)
         applyVolume = 0.0f;
     }
 
-    //in plan: put system volume handle here
+    // in plan: put system volume handle here
     if (!IsVolumeSame(MAX_FLOAT_VOLUME, applyVolume, AUDIO_VOLOMUE_EPSILON) ||
         !IsVolumeSame(oldAppliedVolume_, applyVolume, AUDIO_VOLOMUE_EPSILON)) {
         Trace traceVol("RendererInServer::VolumeTools::Process " + std::to_string(oldAppliedVolume_) + "~" +
-            std::to_string(applyVolume));
+                       std::to_string(applyVolume));
         AudioChannel channel = processConfig_.streamInfo.channels;
         ChannelVolumes mapVols = VolumeTools::GetChannelVolumes(channel, oldAppliedVolume_, applyVolume);
         int32_t volRet = VolumeTools::Process(desc, processConfig_.streamInfo.format, mapVols);
@@ -437,7 +437,7 @@ int32_t RendererInServer::WriteData()
         return ERR_OPERATION_FAILED;
     }
 
-    BufferDesc bufferDesc = {nullptr, 0, 0}; // will be changed in GetReadbuffer
+    BufferDesc bufferDesc = { nullptr, 0, 0 }; // will be changed in GetReadbuffer
 
     if (audioServerBuffer_->GetReadbuffer(currentReadFrame, bufferDesc) == SUCCESS) {
         if (bufferDesc.buffer == nullptr) {
@@ -452,10 +452,10 @@ int32_t RendererInServer::WriteData()
         }
         Trace::CountVolume(traceTag_, *bufferDesc.buffer);
         stream_->EnqueueBuffer(bufferDesc);
-        DumpFileUtil::WriteDumpFile(dumpC2S_, static_cast<void *>(bufferDesc.buffer), bufferDesc.bufLength);
+        DumpFileUtil::WriteDumpFile(dumpC2S_, static_cast<void*>(bufferDesc.buffer), bufferDesc.bufLength);
         if (AudioDump::GetInstance().GetVersionType() == BETA_VERSION) {
-            Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(dumpFileName_,
-                static_cast<void *>(bufferDesc.buffer), bufferDesc.bufLength);
+            Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(
+                dumpFileName_, static_cast<void*>(bufferDesc.buffer), bufferDesc.bufLength);
         }
 
         OtherStreamEnqueue(bufferDesc);
@@ -472,7 +472,7 @@ int32_t RendererInServer::WriteData()
     return SUCCESS;
 }
 
-void RendererInServer::OtherStreamEnqueue(const BufferDesc &bufferDesc)
+void RendererInServer::OtherStreamEnqueue(const BufferDesc& bufferDesc)
 {
     // for inner capture
     if (isInnerCapEnabled_) {
@@ -481,8 +481,8 @@ void RendererInServer::OtherStreamEnqueue(const BufferDesc &bufferDesc)
         if (dupStream_ != nullptr) {
             if (renderEmptyCountForInnerCap_ > 0) {
                 size_t emptyBufferSize = renderEmptyCountForInnerCap_ * spanSizeInByte_;
-                auto buffer = std::make_unique<uint8_t []>(emptyBufferSize);
-                BufferDesc emptyBufferDesc = {buffer.get(), emptyBufferSize, emptyBufferSize};
+                auto buffer = std::make_unique<uint8_t[]>(emptyBufferSize);
+                BufferDesc emptyBufferDesc = { buffer.get(), emptyBufferSize, emptyBufferSize };
                 memset_s(emptyBufferDesc.buffer, emptyBufferDesc.bufLength, 0, emptyBufferDesc.bufLength);
                 dupStream_->EnqueueBuffer(emptyBufferDesc);
                 renderEmptyCountForInnerCap_ = 0;
@@ -567,18 +567,18 @@ int32_t RendererInServer::UpdateWriteIndex()
     return SUCCESS;
 }
 
-int32_t RendererInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t RendererInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer)
 {
     buffer = audioServerBuffer_;
     return SUCCESS;
 }
 
-int32_t RendererInServer::GetSessionId(uint32_t &sessionId)
+int32_t RendererInServer::GetSessionId(uint32_t& sessionId)
 {
     CHECK_AND_RETURN_RET_LOG(stream_ != nullptr, ERR_OPERATION_FAILED, "GetSessionId failed, stream_ is null");
     sessionId = streamIndex_;
-    CHECK_AND_RETURN_RET_LOG(sessionId < INT32_MAX, ERR_OPERATION_FAILED, "GetSessionId failed, sessionId:%{public}d",
-        sessionId);
+    CHECK_AND_RETURN_RET_LOG(
+        sessionId < INT32_MAX, ERR_OPERATION_FAILED, "GetSessionId failed, sessionId:%{public}d", sessionId);
 
     return SUCCESS;
 }
@@ -589,8 +589,9 @@ int32_t RendererInServer::Start()
     if (standByEnable_) {
         AUDIO_INFO_LOG("sessionId: %{public}u call to exit stand by!", streamIndex_);
         audioServerBuffer_->GetStreamStatus()->store(STREAM_STARTING);
-        int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK) ?
-            IStreamManager::GetPlaybackManager(managerType_).StartRender(streamIndex_) : stream_->Start();
+        int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK)
+                          ? IStreamManager::GetPlaybackManager(managerType_).StartRender(streamIndex_)
+                          : stream_->Start();
         return ret;
     }
     needForceWrite_ = 0;
@@ -605,14 +606,15 @@ int32_t RendererInServer::Start()
         AUDIO_INFO_LOG("fadeoutFlag_ = NO_FADING");
         fadeoutFlag_ = NO_FADING;
     }
-    int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK) ?
-        IStreamManager::GetPlaybackManager(managerType_).StartRender(streamIndex_) : stream_->Start();
+    int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK)
+                      ? IStreamManager::GetPlaybackManager(managerType_).StartRender(streamIndex_)
+                      : stream_->Start();
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "Start stream failed, reason: %{public}d", ret);
 
     uint64_t currentReadFrame = audioServerBuffer_->GetCurReadFrame();
     int64_t tempTime = ClockTime::GetCurNano() + MOCK_LATENCY;
     audioServerBuffer_->SetHandleInfo(currentReadFrame, tempTime);
-    AUDIO_INFO_LOG("Server update position %{public}" PRIu64" time%{public} " PRId64".", currentReadFrame, tempTime);
+    AUDIO_INFO_LOG("Server update position %{public}" PRIu64 " time%{public} " PRId64 ".", currentReadFrame, tempTime);
     resetTime_ = true;
 
     if (isInnerCapEnabled_) {
@@ -647,8 +649,9 @@ int32_t RendererInServer::Pause()
         standByEnable_ = false;
         audioServerBuffer_->GetStreamStatus()->store(STREAM_PAUSED);
     }
-    int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK) ?
-        IStreamManager::GetPlaybackManager(managerType_).PauseRender(streamIndex_) : stream_->Pause();
+    int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK)
+                      ? IStreamManager::GetPlaybackManager(managerType_).PauseRender(streamIndex_)
+                      : stream_->Pause();
     if (isInnerCapEnabled_) {
         std::lock_guard<std::mutex> lock(dupMutex_);
         if (dupStream_ != nullptr) {
@@ -688,7 +691,7 @@ int32_t RendererInServer::Flush()
     uint64_t readFrame = audioServerBuffer_->GetCurReadFrame();
 
     while (readFrame < writeFrame) {
-        BufferDesc bufferDesc = {nullptr, 0, 0};
+        BufferDesc bufferDesc = { nullptr, 0, 0 };
         int32_t readResult = audioServerBuffer_->GetReadbuffer(readFrame, bufferDesc);
         if (readResult != 0) {
             return ERR_OPERATION_FAILED;
@@ -696,7 +699,8 @@ int32_t RendererInServer::Flush()
         memset_s(bufferDesc.buffer, bufferDesc.bufLength, 0, bufferDesc.bufLength);
         readFrame += spanSizeInFrame_;
         AUDIO_INFO_LOG("On flush, read frame: %{public}" PRIu64 ", nextReadFrame: %{public}zu,"
-            "writeFrame: %{public}" PRIu64 "", readFrame, spanSizeInFrame_, writeFrame);
+                       "writeFrame: %{public}" PRIu64 "",
+            readFrame, spanSizeInFrame_, writeFrame);
         audioServerBuffer_->SetCurReadFrame(readFrame);
     }
 
@@ -777,8 +781,9 @@ int32_t RendererInServer::Stop()
         AUDIO_INFO_LOG("fadeoutFlag_ = NO_FADING");
         fadeoutFlag_ = NO_FADING;
     }
-    int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK) ?
-        IStreamManager::GetPlaybackManager(managerType_).StopRender(streamIndex_) : stream_->Stop();
+    int32_t ret = (managerType_ == DIRECT_PLAYBACK || managerType_ == VOIP_PLAYBACK)
+                      ? IStreamManager::GetPlaybackManager(managerType_).StopRender(streamIndex_)
+                      : stream_->Stop();
     if (isInnerCapEnabled_) {
         std::lock_guard<std::mutex> lock(dupMutex_);
         if (dupStream_ != nullptr) {
@@ -825,7 +830,7 @@ int32_t RendererInServer::Release()
     return SUCCESS;
 }
 
-int32_t RendererInServer::GetAudioTime(uint64_t &framePos, uint64_t &timestamp)
+int32_t RendererInServer::GetAudioTime(uint64_t& framePos, uint64_t& timestamp)
 {
     if (status_ == I_STATUS_STOPPED) {
         AUDIO_WARNING_LOG("Current status is stopped");
@@ -840,7 +845,7 @@ int32_t RendererInServer::GetAudioTime(uint64_t &framePos, uint64_t &timestamp)
     return SUCCESS;
 }
 
-int32_t RendererInServer::GetAudioPosition(uint64_t &framePos, uint64_t &timestamp)
+int32_t RendererInServer::GetAudioPosition(uint64_t& framePos, uint64_t& timestamp)
 {
     if (status_ == I_STATUS_STOPPED) {
         AUDIO_WARNING_LOG("Current status is stopped");
@@ -850,7 +855,7 @@ int32_t RendererInServer::GetAudioPosition(uint64_t &framePos, uint64_t &timesta
     return SUCCESS;
 }
 
-int32_t RendererInServer::GetLatency(uint64_t &latency)
+int32_t RendererInServer::GetLatency(uint64_t& latency)
 {
     std::unique_lock<std::mutex> lock(statusLock_);
     return stream_->GetLatency(latency);
@@ -871,7 +876,7 @@ int32_t RendererInServer::SetLowPowerVolume(float volume)
     return SUCCESS;
 }
 
-int32_t RendererInServer::GetLowPowerVolume(float &volume)
+int32_t RendererInServer::GetLowPowerVolume(float& volume)
 {
     return stream_->GetLowPowerVolume(volume);
 }
@@ -881,7 +886,7 @@ int32_t RendererInServer::SetAudioEffectMode(int32_t effectMode)
     return stream_->SetAudioEffectMode(effectMode);
 }
 
-int32_t RendererInServer::GetAudioEffectMode(int32_t &effectMode)
+int32_t RendererInServer::GetAudioEffectMode(int32_t& effectMode)
 {
     return stream_->GetAudioEffectMode(effectMode);
 }
@@ -891,7 +896,7 @@ int32_t RendererInServer::SetPrivacyType(int32_t privacyType)
     return stream_->SetPrivacyType(privacyType);
 }
 
-int32_t RendererInServer::GetPrivacyType(int32_t &privacyType)
+int32_t RendererInServer::GetPrivacyType(int32_t& privacyType)
 {
     return stream_->GetPrivacyType(privacyType);
 }
@@ -982,8 +987,8 @@ int32_t RendererInServer::InitDualToneStream()
         std::lock_guard<std::mutex> lock(dualToneMutex_);
 
         int32_t ret = IStreamManager::GetDualPlaybackManager().CreateRender(processConfig_, dualToneStream_);
-        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && dualToneStream_ != nullptr,
-            ERR_OPERATION_FAILED, "Failed: %{public}d", ret);
+        CHECK_AND_RETURN_RET_LOG(
+            ret == SUCCESS && dualToneStream_ != nullptr, ERR_OPERATION_FAILED, "Failed: %{public}d", ret);
         dualToneStreamIndex_ = dualToneStream_->GetStreamIndex();
         AUDIO_INFO_LOG("init dual tone renderer:[%{public}u]", dualToneStreamIndex_);
 
@@ -1052,8 +1057,8 @@ int32_t RendererInServer::UnsetOffloadMode()
     return ret;
 }
 
-int32_t RendererInServer::GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex,
-    uint64_t &cacheTimeDsp, uint64_t &cacheTimePa)
+int32_t RendererInServer::GetOffloadApproximatelyCacheTime(
+    uint64_t& timestamp, uint64_t& paWriteIndex, uint64_t& cacheTimeDsp, uint64_t& cacheTimePa)
 {
     return stream_->GetOffloadApproximatelyCacheTime(timestamp, paWriteIndex, cacheTimeDsp, cacheTimePa);
 }
@@ -1067,7 +1072,7 @@ int32_t RendererInServer::OffloadSetVolume(float volume)
 
     AudioVolumeType volumeType = PolicyHandler::GetInstance().GetVolumeTypeFromStreamType(processConfig_.streamType);
     DeviceType deviceType = PolicyHandler::GetInstance().GetActiveOutPutDevice();
-    Volume vol = {false, 0.0f, 0};
+    Volume vol = { false, 0.0f, 0 };
     PolicyHandler::GetInstance().GetSharedVolume(volumeType, deviceType, vol);
     float systemVol = vol.isMute ? 0.0f : vol.volumeFloat;
     if (PolicyHandler::GetInstance().IsAbsVolumeSupported() &&
@@ -1075,7 +1080,8 @@ int32_t RendererInServer::OffloadSetVolume(float volume)
         systemVol = 1.0f; // 1.0f for a2dp abs volume
     }
     AUDIO_INFO_LOG("sessionId %{public}u set volume:%{public}f [volumeType:%{public}d deviceType:%{public}d systemVol:"
-        "%{public}f]", streamIndex_, volume, volumeType, deviceType, systemVol);
+                   "%{public}f]",
+        streamIndex_, volume, volumeType, deviceType, systemVol);
     return stream_->OffloadSetVolume(systemVol * volume);
 }
 

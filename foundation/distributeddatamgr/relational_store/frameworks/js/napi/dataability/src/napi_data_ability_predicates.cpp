@@ -93,7 +93,7 @@ napi_value DataAbilityPredicatesProxy::New(napi_env env, napi_callback_info info
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr));
 
     if (is_constructor) {
-        auto *proxy = new (std::nothrow) DataAbilityPredicatesProxy();
+        auto* proxy = new (std::nothrow) DataAbilityPredicatesProxy();
         if (proxy == nullptr) {
             LOG_ERROR("DataAbilityPredicatesProxy::New new failed, proxy is nullptr.");
             return nullptr;
@@ -133,8 +133,8 @@ napi_value DataAbilityPredicatesProxy::NewInstance(
         return nullptr;
     }
 
-    DataAbilityPredicatesProxy *proxy = nullptr;
-    status = napi_unwrap(env, instance, reinterpret_cast<void **>(&proxy));
+    DataAbilityPredicatesProxy* proxy = nullptr;
+    status = napi_unwrap(env, instance, reinterpret_cast<void**>(&proxy));
     if (status != napi_ok) {
         LOG_ERROR("DataAbilityPredicatesProxy native instance is nullptr! napi_status:%{public}d!", status);
         return instance;
@@ -150,8 +150,8 @@ std::shared_ptr<NativeRdb::DataAbilityPredicates> DataAbilityPredicatesProxy::Ge
         LOG_ERROR("DataAbilityPredicatesProxy arg is null.");
         return nullptr;
     }
-    DataAbilityPredicatesProxy *proxy = nullptr;
-    napi_unwrap(env, arg, reinterpret_cast<void **>(&proxy));
+    DataAbilityPredicatesProxy* proxy = nullptr;
+    napi_unwrap(env, arg, reinterpret_cast<void**>(&proxy));
     if (proxy == nullptr) {
         LOG_ERROR("DataAbilityPredicatesProxy proxy is null.");
         return nullptr;
@@ -159,27 +159,23 @@ std::shared_ptr<NativeRdb::DataAbilityPredicates> DataAbilityPredicatesProxy::Ge
     return proxy->predicates_;
 }
 
-void DataAbilityPredicatesProxy::Destructor(napi_env env, void *nativeObject, void *)
+void DataAbilityPredicatesProxy::Destructor(napi_env env, void* nativeObject, void*)
 {
-    DataAbilityPredicatesProxy *proxy = static_cast<DataAbilityPredicatesProxy *>(nativeObject);
+    DataAbilityPredicatesProxy* proxy = static_cast<DataAbilityPredicatesProxy*>(nativeObject);
     delete proxy;
 }
 
-DataAbilityPredicatesProxy::~DataAbilityPredicatesProxy()
-{
-}
+DataAbilityPredicatesProxy::~DataAbilityPredicatesProxy() {}
 
-DataAbilityPredicatesProxy::DataAbilityPredicatesProxy() : predicates_(new DataAbilityPredicates())
-{
-}
+DataAbilityPredicatesProxy::DataAbilityPredicatesProxy() : predicates_(new DataAbilityPredicates()) {}
 
 std::shared_ptr<NativeRdb::DataAbilityPredicates> DataAbilityPredicatesProxy::GetNativePredicates(
     napi_env env, napi_callback_info info)
 {
-    DataAbilityPredicatesProxy *predicatesProxy = nullptr;
+    DataAbilityPredicatesProxy* predicatesProxy = nullptr;
     napi_value thiz = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr);
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     return predicatesProxy->predicates_;
 }
 
@@ -795,15 +791,15 @@ napi_value DataAbilityPredicatesProxy::IsSorted(napi_env env, napi_callback_info
 } // namespace OHOS
 
 EXTERN_C_START
-__attribute__((visibility("default")))
-    napi_value NAPI_OHOS_Data_DataAbilityJsKit_DataAbilityPredicatesProxy_NewInstance(
-        napi_env env, OHOS::NativeRdb::DataAbilityPredicates *predicates)
+__attribute__((visibility("default"))) napi_value
+NAPI_OHOS_Data_DataAbilityJsKit_DataAbilityPredicatesProxy_NewInstance(
+    napi_env env, OHOS::NativeRdb::DataAbilityPredicates* predicates)
 {
     return OHOS::DataAbilityJsKit::DataAbilityPredicatesProxy::NewInstance(
         env, std::shared_ptr<OHOS::NativeRdb::DataAbilityPredicates>(predicates));
 }
 
-__attribute__((visibility("default"))) OHOS::NativeRdb::DataAbilityPredicates *
+__attribute__((visibility("default"))) OHOS::NativeRdb::DataAbilityPredicates*
 NAPI_OHOS_Data_DataAbilityJsKit_DataAbilityPredicatesProxy_GetNativeObject(const napi_env env, const napi_value arg)
 {
     auto predicates = OHOS::DataAbilityJsKit::DataAbilityPredicatesProxy::GetNativePredicates(env, arg);

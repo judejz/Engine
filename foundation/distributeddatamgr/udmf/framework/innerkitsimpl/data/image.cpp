@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-Image::Image() : Image("")
-{
-}
+Image::Image() : Image("") {}
 
-Image::Image(const std::string &uri) : File(uri)
+Image::Image(const std::string& uri) : File(uri)
 {
     this->dataType_ = IMAGE;
 }

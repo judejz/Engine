@@ -30,10 +30,10 @@ static const std::string IS_ANIMATION_ENERGY_ASSURANCE_ENABLE = "animation_energ
 static const std::string ANIMATION_IDLE_FPS = "animation_idle_fps";
 static const std::string ANIMATION_IDLE_DURATION = "animation_idle_duration";
 static const std::unordered_map<std::string, int32_t> UI_RATE_TYPE_NAME_MAP = {
-    {"ui_animation", UI_ANIMATION_FRAME_RATE_TYPE },
-    {"display_sync", DISPLAY_SYNC_FRAME_RATE_TYPE },
-    {"ace_component", ACE_COMPONENT_FRAME_RATE_TYPE },
-    {"display_soloist", DISPLAY_SOLOIST_FRAME_RATE_TYPE },
+    { "ui_animation", UI_ANIMATION_FRAME_RATE_TYPE },
+    { "display_sync", DISPLAY_SYNC_FRAME_RATE_TYPE },
+    { "ace_component", ACE_COMPONENT_FRAME_RATE_TYPE },
+    { "display_soloist", DISPLAY_SOLOIST_FRAME_RATE_TYPE },
 };
 constexpr int DEFAULT_ENERGY_ASSURANCE_IDLE_FPS = 60;
 constexpr int DEFAULT_ANIMATION_IDLE_DURATION = 2000;

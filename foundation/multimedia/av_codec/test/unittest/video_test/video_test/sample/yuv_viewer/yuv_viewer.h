@@ -40,7 +40,7 @@ private:
     std::shared_ptr<SampleInfo> sampleInfo_ = nullptr;
     std::unique_ptr<std::thread> inputThread_ = nullptr;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_YUV_VIEWER_H

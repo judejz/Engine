@@ -38,7 +38,7 @@ public:
     const RefPtr<StageAppInfo>& GetAppInfo() const;
     const RefPtr<StageHapModuleInfo>& GetHapModuleInfo() const;
     const RefPtr<StagePkgContextInfo>& GetPkgContextInfo() const;
-    
+
 private:
     RefPtr<StageAppInfo> appInfo_;
     RefPtr<StageHapModuleInfo> hapModuleInfo_;

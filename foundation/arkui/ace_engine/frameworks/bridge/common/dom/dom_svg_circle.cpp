@@ -21,7 +21,6 @@ namespace OHOS::Ace::Framework {
 
 DOMSvgCircle::DOMSvgCircle(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
 
-
 RefPtr<Component> DOMSvgCircle::GetSpecializedComponent()
 {
     return circleComponent_;

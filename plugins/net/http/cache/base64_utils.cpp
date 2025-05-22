@@ -66,9 +66,9 @@ static void MakeCharFour(const std::array<uint8_t, CHAR_ARRAY_LENGTH_THREE>& cha
     uint8_t table[CHAR_ARRAY_LENGTH_FOUR] = {
         static_cast<uint8_t>((charArrayThree[BASE64_ENCODE_INDEX0] & BASE64_ENCODE_MASK1) >> BASE64_ENCODE_OFFSET2),
         static_cast<uint8_t>(((charArrayThree[BASE64_ENCODE_INDEX0] & BASE64_ENCODE_MASK2) << BASE64_ENCODE_OFFSET4) +
-                            ((charArrayThree[BASE64_ENCODE_INDEX1] & BASE64_ENCODE_MASK5) >> BASE64_ENCODE_OFFSET4)),
+                             ((charArrayThree[BASE64_ENCODE_INDEX1] & BASE64_ENCODE_MASK5) >> BASE64_ENCODE_OFFSET4)),
         static_cast<uint8_t>(((charArrayThree[BASE64_ENCODE_INDEX1] & BASE64_ENCODE_MASK3) << BASE64_ENCODE_OFFSET2) +
-                            ((charArrayThree[BASE64_ENCODE_INDEX2] & BASE64_ENCODE_MASK6) >> BASE64_ENCODE_OFFSET6)),
+                             ((charArrayThree[BASE64_ENCODE_INDEX2] & BASE64_ENCODE_MASK6) >> BASE64_ENCODE_OFFSET6)),
         static_cast<uint8_t>(charArrayThree[BASE64_ENCODE_INDEX2] & BASE64_ENCODE_MASK4),
     };
     for (size_t index = 0; index < CHAR_ARRAY_LENGTH_FOUR; ++index) {
@@ -81,18 +81,18 @@ static void MakeCharTree(const std::array<uint8_t, CHAR_ARRAY_LENGTH_FOUR>& char
 {
     uint8_t table[CHAR_ARRAY_LENGTH_THREE] = {
         static_cast<uint8_t>((charArrayFour[BASE64_DECODE_INDEX0] << BASE64_DECODE_OFFSET2) +
-                            ((charArrayFour[BASE64_DECODE_INDEX1] & BASE64_DECODE_MASK1) >> BASE64_DECODE_OFFSET4)),
+                             ((charArrayFour[BASE64_DECODE_INDEX1] & BASE64_DECODE_MASK1) >> BASE64_DECODE_OFFSET4)),
         static_cast<uint8_t>(((charArrayFour[BASE64_DECODE_INDEX1] & BASE64_DECODE_MASK2) << BASE64_DECODE_OFFSET4) +
-                            ((charArrayFour[BASE64_DECODE_INDEX2] & BASE64_DECODE_MASK3) >> BASE64_DECODE_OFFSET2)),
+                             ((charArrayFour[BASE64_DECODE_INDEX2] & BASE64_DECODE_MASK3) >> BASE64_DECODE_OFFSET2)),
         static_cast<uint8_t>(((charArrayFour[BASE64_DECODE_INDEX2] & BASE64_DECODE_MASK4) << BASE64_DECODE_OFFSET6) +
-                            charArrayFour[BASE64_DECODE_INDEX3]),
+                             charArrayFour[BASE64_DECODE_INDEX3]),
     };
     for (size_t index = 0; index < CHAR_ARRAY_LENGTH_THREE; ++index) {
         charArrayThree[index] = table[index];
     }
 }
 
-std::string Encode(const std::string &source)
+std::string Encode(const std::string& source)
 {
     auto it = source.begin();
     std::string ret;
@@ -133,7 +133,7 @@ std::string Encode(const std::string &source)
     return ret;
 }
 
-std::string Decode(const std::string &encoded)
+std::string Decode(const std::string& encoded)
 {
     auto it = encoded.begin();
     size_t index = 0;
@@ -164,7 +164,7 @@ std::string Decode(const std::string &encoded)
     for (auto i = index; i < CHAR_ARRAY_LENGTH_FOUR; ++i) {
         charArrayFour[i] = 0;
     }
-    for (unsigned char &i : charArrayFour) {
+    for (unsigned char& i : charArrayFour) {
         i = BASE64_CHARS.find(static_cast<char>(i));
     }
     MakeCharTree(charArrayFour, charArrayThree);
@@ -174,4 +174,4 @@ std::string Decode(const std::string &encoded)
     }
     return ret;
 }
-} // namespace OHOS::NetStack::Http::Base64
+} // namespace OHOS::NetStack::Base64

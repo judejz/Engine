@@ -35,7 +35,7 @@ public:
 
     int32_t GetFlushFence();
 
-    BufferHandle *GetBufferHandle();
+    BufferHandle* GetBufferHandle();
 
     uint32_t GetSurfaceBufferStride();
 
@@ -54,16 +54,16 @@ private:
     mutable OSAL::Mutex memMutex_ {};
 
     /// Surface buffer
-    sptr<SurfaceBuffer> surfaceBuffer_ {nullptr};
+    sptr<SurfaceBuffer> surfaceBuffer_ { nullptr };
 
-    std::shared_ptr<SurfaceAllocator> surfaceAllocator_ {nullptr};
+    std::shared_ptr<SurfaceAllocator> surfaceAllocator_ { nullptr };
 
     /// the fence fd for Surface
-    int32_t fence_ {-1};
+    int32_t fence_ { -1 };
 
-    uint32_t stride_ {0};
+    uint32_t stride_ { 0 };
 
-    bool needRender_ {false};
+    bool needRender_ { false };
 
     friend class Buffer;
 };

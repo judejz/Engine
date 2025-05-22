@@ -18,7 +18,6 @@
 #include "gtest/gtest.h"
 #include "AudioDecoderDemoCommon.h"
 
-
 using namespace std;
 using namespace testing::ext;
 using namespace OHOS;
@@ -38,196 +37,194 @@ constexpr int32_t AMRNB_CHANNEL_COUNT = 1;
 constexpr int32_t AMRNB_SAMPLE_RATE = 8000;
 
 namespace {
-    class NativeFunctionTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeFunctionTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeFunctionTest::SetUpTestCase() {}
-    void NativeFunctionTest::TearDownTestCase() {}
-    void NativeFunctionTest::SetUp() {}
-    void NativeFunctionTest::TearDown() {}
+void NativeFunctionTest::SetUpTestCase() {}
+void NativeFunctionTest::TearDownTestCase() {}
+void NativeFunctionTest::SetUp() {}
+void NativeFunctionTest::TearDown() {}
 
-    constexpr uint32_t DEFAULT_AAC_TYPE = 1;
-    int32_t testResult[16] = { -1 };
+constexpr uint32_t DEFAULT_AAC_TYPE = 1;
+int32_t testResult[16] = { -1 };
 
-    vector<string> SplitStringFully(const string& str, const string& separator)
-    {
-        vector<string> dest;
-        string substring;
-        string::size_type start = 0;
-        string::size_type index = str.find_first_of(separator, start);
+vector<string> SplitStringFully(const string& str, const string& separator)
+{
+    vector<string> dest;
+    string substring;
+    string::size_type start = 0;
+    string::size_type index = str.find_first_of(separator, start);
 
-        while (index != string::npos) {
-            substring = str.substr(start, index - start);
-            dest.push_back(substring);
-            start = str.find_first_not_of(separator, index);
-            if (start == string::npos) {
-                return dest;
-            }
-            index = str.find_first_of(separator, start);
-        }
-        substring = str.substr(start);
+    while (index != string::npos) {
+        substring = str.substr(start, index - start);
         dest.push_back(substring);
-
-        return dest;
+        start = str.find_first_not_of(separator, index);
+        if (start == string::npos) {
+            return dest;
+        }
+        index = str.find_first_of(separator, start);
     }
+    substring = str.substr(start);
+    dest.push_back(substring);
 
-    void string_replace(std::string& strBig, const std::string& strsrc, const std::string& strdst)
-    {
-        std::string::size_type pos = 0;
-        std::string::size_type srclen = strsrc.size();
-        std::string::size_type dstlen = strdst.size();
+    return dest;
+}
 
-        while ((pos = strBig.find(strsrc, pos)) != std::string::npos) {
-            strBig.replace(pos, srclen, strdst);
-            pos += dstlen;
-        }
-    }
+void string_replace(std::string& strBig, const std::string& strsrc, const std::string& strdst)
+{
+    std::string::size_type pos = 0;
+    std::string::size_type srclen = strsrc.size();
+    std::string::size_type dstlen = strdst.size();
 
-    bool compareFile(string file1, string file2)
-    {
-        string ans1, ans2;
-        (void)freopen(file1.c_str(), "r", stdin);
-        char c;
-        while (scanf_s("%c", &c, 1) != EOF) {
-            ans1 += c;
-        }
-        (void)fclose(stdin);
-
-        (void)freopen(file2.c_str(), "r", stdin);
-        while (scanf_s("%c", &c, 1) != EOF) {
-            ans2 += c;
-        }
-        (void)fclose(stdin);
-
-        if (ans1.size() != ans2.size()) {
-            return false;
-        }
-        for (uint32_t i = 0; i < ans1.size(); i++) {
-            if (ans1[i] != ans2[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    void getParamsByName(string decoderName, string inputFile, int32_t& channelCount,
-        int32_t& sampleRate, long& bitrate)
-    {
-        vector<string> dest = SplitStringFully(inputFile, "_");
-        if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
-            if (dest.size() < SIZE_7) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[INDEX_5]);
-            sampleRate = stoi(dest[INDEX_4]);
-
-            string bitStr = dest[INDEX_3];
-            string_replace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
-            if (dest.size() < SIZE_5) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[INDEX_3]);
-            sampleRate = stoi(dest[INDEX_2]);
-
-            string bitStr = dest[INDEX_1];
-            string_replace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
-            if (dest.size() < SIZE_4) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[INDEX_2]);
-            sampleRate = stoi(dest[INDEX_1]);
-
-            string bitStr = dest[INDEX_1];
-            string_replace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        } else {
-            if (dest.size() < SIZE_5) {
-                cout << "split error !!!" << endl;
-                return;
-            }
-            channelCount = stoi(dest[INDEX_3]);
-            sampleRate = stoi(dest[INDEX_2]);
-
-            string bitStr = dest[INDEX_1];
-            string_replace(bitStr, "k", "000");
-            bitrate = atol(bitStr.c_str());
-        }
-    }
-
-    void runDecode(string decoderName, string inputFile, string outputFile, int32_t threadId)
-    {
-        AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
-        int32_t channelCount;
-        int32_t sampleRate;
-        long bitrate;
-        getParamsByName(decoderName, inputFile, channelCount, sampleRate, bitrate);
-        if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
-            OH_AVFormat* format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
-
-            decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
-            OH_AVFormat_Destroy(format);
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
-            OH_AVFormat* format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-
-            decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
-
-            OH_AVFormat_Destroy(format);
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
-            OH_AVFormat* format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_S16P);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
-
-            decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
-
-            OH_AVFormat_Destroy(format);
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Amrwb") {
-            OH_AVFormat* format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, AMRWB_CHANNEL_COUNT);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, AMRWB_SAMPLE_RATE);
-
-            decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
-
-            OH_AVFormat_Destroy(format);
-        } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Amrnb") {
-            OH_AVFormat* format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, AMRNB_CHANNEL_COUNT);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, AMRNB_SAMPLE_RATE);
-
-            decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
-
-            OH_AVFormat_Destroy(format);
-        } else {
-            OH_AVFormat* format = OH_AVFormat_Create();
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-
-            decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
-            OH_AVFormat_Destroy(format);
-        }
-        testResult[threadId] = AV_ERR_OK;
-        delete decoderDemo;
+    while ((pos = strBig.find(strsrc, pos)) != std::string::npos) {
+        strBig.replace(pos, srclen, strdst);
+        pos += dstlen;
     }
 }
 
+bool compareFile(string file1, string file2)
+{
+    string ans1, ans2;
+    (void)freopen(file1.c_str(), "r", stdin);
+    char c;
+    while (scanf_s("%c", &c, 1) != EOF) {
+        ans1 += c;
+    }
+    (void)fclose(stdin);
+
+    (void)freopen(file2.c_str(), "r", stdin);
+    while (scanf_s("%c", &c, 1) != EOF) {
+        ans2 += c;
+    }
+    (void)fclose(stdin);
+
+    if (ans1.size() != ans2.size()) {
+        return false;
+    }
+    for (uint32_t i = 0; i < ans1.size(); i++) {
+        if (ans1[i] != ans2[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void getParamsByName(string decoderName, string inputFile, int32_t& channelCount, int32_t& sampleRate, long& bitrate)
+{
+    vector<string> dest = SplitStringFully(inputFile, "_");
+    if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
+        if (dest.size() < SIZE_7) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[INDEX_5]);
+        sampleRate = stoi(dest[INDEX_4]);
+
+        string bitStr = dest[INDEX_3];
+        string_replace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
+        if (dest.size() < SIZE_5) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[INDEX_3]);
+        sampleRate = stoi(dest[INDEX_2]);
+
+        string bitStr = dest[INDEX_1];
+        string_replace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
+        if (dest.size() < SIZE_4) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[INDEX_2]);
+        sampleRate = stoi(dest[INDEX_1]);
+
+        string bitStr = dest[INDEX_1];
+        string_replace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    } else {
+        if (dest.size() < SIZE_5) {
+            cout << "split error !!!" << endl;
+            return;
+        }
+        channelCount = stoi(dest[INDEX_3]);
+        sampleRate = stoi(dest[INDEX_2]);
+
+        string bitStr = dest[INDEX_1];
+        string_replace(bitStr, "k", "000");
+        bitrate = atol(bitStr.c_str());
+    }
+}
+
+void runDecode(string decoderName, string inputFile, string outputFile, int32_t threadId)
+{
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
+    int32_t channelCount;
+    int32_t sampleRate;
+    long bitrate;
+    getParamsByName(decoderName, inputFile, channelCount, sampleRate, bitrate);
+    if (decoderName == "OH.Media.Codec.Decoder.Audio.AAC") {
+        OH_AVFormat* format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
+
+        decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
+        OH_AVFormat_Destroy(format);
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Mpeg") {
+        OH_AVFormat* format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+
+        decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
+
+        OH_AVFormat_Destroy(format);
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Flac") {
+        OH_AVFormat* format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_S16P);
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
+
+        decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
+
+        OH_AVFormat_Destroy(format);
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Amrwb") {
+        OH_AVFormat* format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, AMRWB_CHANNEL_COUNT);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, AMRWB_SAMPLE_RATE);
+
+        decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
+
+        OH_AVFormat_Destroy(format);
+    } else if (decoderName == "OH.Media.Codec.Decoder.Audio.Amrnb") {
+        OH_AVFormat* format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, AMRNB_CHANNEL_COUNT);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, AMRNB_SAMPLE_RATE);
+
+        decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
+
+        OH_AVFormat_Destroy(format);
+    } else {
+        OH_AVFormat* format = OH_AVFormat_Create();
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+
+        decoderDemo->NativeRunCase(inputFile, outputFile, decoderName.c_str(), format);
+        OH_AVFormat_Destroy(format);
+    }
+    testResult[threadId] = AV_ERR_OK;
+    delete decoderDemo;
+}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_001
@@ -239,15 +236,13 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_001, TestSize
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     string decoderName = "OH.Media.Codec.Decoder.Audio.AAC";
 
-    string fileList[] = {"fltp_aac_low_128k_7350_1_dayuhaitang.aac", "fltp_aac_low_128k_16000_1_dayuhaitang.aac",
+    string fileList[] = { "fltp_aac_low_128k_7350_1_dayuhaitang.aac", "fltp_aac_low_128k_16000_1_dayuhaitang.aac",
         "fltp_aac_low_128k_44100_1_dayuhaitang.aac", "fltp_aac_low_128k_48000_1_dayuhaitang.aac",
-        "fltp_aac_low_128k_96000_1_dayuhaitang.aac"};
+        "fltp_aac_low_128k_96000_1_dayuhaitang.aac" };
 
-    for (int i = 0; i < SIZE_5; i++)
-    {
+    for (int i = 0; i < SIZE_5; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_7)
-        {
+        if (dest.size() < SIZE_7) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -275,7 +270,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_001, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_002
  * @tc.name      : aac(different channel num)
@@ -287,13 +281,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_002, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.AAC";
 
     string fileList[] = { "fltp_aac_low_128k_44100_1_dayuhaitang.aac", "fltp_aac_low_128k_44100_2_dayuhaitang.aac",
-    "fltp_aac_low_128k_44100_8_dayuhaitang.aac" };
+        "fltp_aac_low_128k_44100_8_dayuhaitang.aac" };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_7)
-        {
+        if (dest.size() < SIZE_7) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -321,7 +313,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_002, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_003
  * @tc.name      : aac(different bitrate)
@@ -333,13 +324,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_003, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.AAC";
 
     string fileList[] = { "fltp_aac_low_32k_16000_2_dayuhaitang.aac", "fltp_aac_low_128k_44100_2_dayuhaitang.aac",
-    "fltp_aac_low_500k_96000_2_dayuhaitang.aac" };
+        "fltp_aac_low_500k_96000_2_dayuhaitang.aac" };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_7)
-        {
+        if (dest.size() < SIZE_7) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -367,7 +356,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_003, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_004
  * @tc.name      : mp3(different sample rate)
@@ -379,13 +367,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_004, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.Mpeg";
 
     string fileList[] = { "fltp_40k_8000_2_dayuhaitang.mp3", "fltp_40k_16000_2_dayuhaitang.mp3",
-    "fltp_40k_44100_2_dayuhaitang.mp3", "fltp_40k_48000_2_dayuhaitang.mp3"};
+        "fltp_40k_44100_2_dayuhaitang.mp3", "fltp_40k_48000_2_dayuhaitang.mp3" };
 
-    for (int i = 0; i < 4; i++)
-    {
+    for (int i = 0; i < 4; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_5)
-        {
+        if (dest.size() < SIZE_5) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -412,7 +398,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_004, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_005
  * @tc.name      : mp3(different sample format)
@@ -423,13 +408,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_005, TestSize
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     string decoderName = "OH.Media.Codec.Decoder.Audio.Mpeg";
 
-    string fileList[] = { "fltp_128k_48000_2_dayuhaitang.mp3", "s16p_128k_48000_2_dayuhaitang.mp3"};
+    string fileList[] = { "fltp_128k_48000_2_dayuhaitang.mp3", "s16p_128k_48000_2_dayuhaitang.mp3" };
 
-    for (int i = 0; i < 2; i++)
-    {
+    for (int i = 0; i < 2; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_5)
-        {
+        if (dest.size() < SIZE_5) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -457,7 +440,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_005, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_006
  * @tc.name      : mp3(different channel num)
@@ -470,11 +452,9 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_006, TestSize
 
     string fileList[] = { "fltp_128k_44100_1_dayuhaitang.mp3", "fltp_128k_44100_2_dayuhaitang.mp3" };
 
-    for (int i = 0; i < 2; i++)
-    {
+    for (int i = 0; i < 2; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_5)
-        {
+        if (dest.size() < SIZE_5) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -501,7 +481,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_006, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_007
  * @tc.name      : mp3(different bitrate)
@@ -513,13 +492,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_007, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.Mpeg";
 
     string fileList[] = { "fltp_40k_44100_2_dayuhaitang.mp3", "fltp_128k_44100_2_dayuhaitang.mp3",
-    "fltp_320k_44100_2_dayuhaitang.mp3"};
+        "fltp_320k_44100_2_dayuhaitang.mp3" };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_5)
-        {
+        if (dest.size() < SIZE_5) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -546,7 +523,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_007, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_008
  * @tc.name      : flac(different sample rate)
@@ -557,14 +533,12 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_008, TestSize
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     string decoderName = "OH.Media.Codec.Decoder.Audio.Flac";
 
-    string fileList[] = { "s16_8000_2_dayuhaitang.flac", "s16_16000_2_dayuhaitang.flac",
-    "s16_44100_2_dayuhaitang.flac", "s16_48000_2_dayuhaitang.flac"};
+    string fileList[] = { "s16_8000_2_dayuhaitang.flac", "s16_16000_2_dayuhaitang.flac", "s16_44100_2_dayuhaitang.flac",
+        "s16_48000_2_dayuhaitang.flac" };
 
-    for (int i = 0; i < SIZE_4; i++)
-    {
+    for (int i = 0; i < SIZE_4; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < 4)
-        {
+        if (dest.size() < 4) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -592,7 +566,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_008, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_009
  * @tc.name      : flac(different sample format)
@@ -603,13 +576,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_009, TestSize
     AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     string decoderName = "OH.Media.Codec.Decoder.Audio.Flac";
 
-    string fileList[] = { "s16_48000_2_dayuhaitang.flac", "s32_48000_2_dayuhaitang.flac"};
+    string fileList[] = { "s16_48000_2_dayuhaitang.flac", "s32_48000_2_dayuhaitang.flac" };
 
-    for (int i = 0; i < 2; i++)
-    {
+    for (int i = 0; i < 2; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < 4)
-        {
+        if (dest.size() < 4) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -638,7 +609,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_009, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_010
  * @tc.name      : flac(different channel num)
@@ -650,13 +620,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_010, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.Flac";
 
     string fileList[] = { "s16_48000_1_dayuhaitang.flac", "s16_48000_2_dayuhaitang.flac",
-    "s16_48000_8_dayuhaitang.flac"};
+        "s16_48000_8_dayuhaitang.flac" };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < 4)
-        {
+        if (dest.size() < 4) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -684,7 +652,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_010, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_011
  * @tc.name      : vorbis(different sample rate)
@@ -696,14 +663,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_011, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.Vorbis";
 
     string fileList[] = { "fltp_45k_8000_2_dayuhaitang.ogg", "fltp_45k_16000_2_dayuhaitang.ogg",
-    "fltp_45k_44100_2_dayuhaitang.ogg", "fltp_45k_48000_2_dayuhaitang.ogg",
-    "fltp_280k_96000_2_dayuhaitang.ogg"};
+        "fltp_45k_44100_2_dayuhaitang.ogg", "fltp_45k_48000_2_dayuhaitang.ogg", "fltp_280k_96000_2_dayuhaitang.ogg" };
 
-    for (int i = 0; i < 5; i++)
-    {
+    for (int i = 0; i < 5; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < 5)
-        {
+        if (dest.size() < 5) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -730,7 +694,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_011, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_012
  * @tc.name      : vorbis(different channel num)
@@ -742,13 +705,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_012, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.Vorbis";
 
     string fileList[] = { "fltp_128k_48000_1_dayuhaitang.ogg", "fltp_128k_48000_2_dayuhaitang.ogg",
-    "fltp_500k_48000_8_dayuhaitang.ogg"};
+        "fltp_500k_48000_8_dayuhaitang.ogg" };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_5)
-        {
+        if (dest.size() < SIZE_5) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -775,7 +736,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_012, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_013
  * @tc.name      : vorbis(different bitrate)
@@ -787,13 +747,11 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_013, TestSize
     string decoderName = "OH.Media.Codec.Decoder.Audio.Vorbis";
 
     string fileList[] = { "fltp_45k_48000_2_dayuhaitang.ogg", "fltp_128k_48000_2_dayuhaitang.ogg",
-    "fltp_500k_48000_2_dayuhaitang.ogg" };
+        "fltp_500k_48000_2_dayuhaitang.ogg" };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < SIZE_5)
-        {
+        if (dest.size() < SIZE_5) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -820,7 +778,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_013, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_014
  * @tc.name      : Flush(AAC)
@@ -836,8 +793,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_014, TestSize
     string secondOutputFile = "FUNCTION_014_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < SIZE_7)
-    {
+    if (dest.size() < SIZE_7) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -863,7 +819,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_014, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_015
  * @tc.name      : Flush(mp3)
@@ -879,8 +834,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_015, TestSize
     string secondOutputFile = "FUNCTION_015_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < SIZE_5)
-    {
+    if (dest.size() < SIZE_5) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -905,7 +859,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_015, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_016
  * @tc.name      : Flush(flac)
@@ -921,8 +874,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_016, TestSize
     string secondOutputFile = "FUNCTION_016_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 4)
-    {
+    if (dest.size() < 4) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -948,7 +900,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_016, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_017
  * @tc.name      : Flush(vorbis)
@@ -964,8 +915,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_017, TestSize
     string secondOutputFile = "FUNCTION_017_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 5)
-    {
+    if (dest.size() < 5) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -1065,8 +1015,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_018, TestSize
     string secondOutputFile = "FUNCTION_018_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 7)
-    {
+    if (dest.size() < 7) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -1092,7 +1041,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_018, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_019
  * @tc.name      : Reset(mp3)
@@ -1108,8 +1056,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_019, TestSize
     string secondOutputFile = "FUNCTION_019_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 5)
-    {
+    if (dest.size() < 5) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -1134,7 +1081,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_019, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_020
  * @tc.name      : Reset(flac)
@@ -1150,8 +1096,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_020, TestSize
     string secondOutputFile = "FUNCTION_020_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 4)
-    {
+    if (dest.size() < 4) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -1177,7 +1122,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_020, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_021
  * @tc.name      : Reset(vorbis)
@@ -1193,8 +1137,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_021, TestSize
     string secondOutputFile = "FUNCTION_021_2.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 5)
-    {
+    if (dest.size() < 5) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -1287,8 +1230,7 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_022, TestSize
     string outputFile = "FUNCTION_018_1.pcm";
 
     vector<string> dest = SplitStringFully(inputFile, "_");
-    if (dest.size() < 7)
-    {
+    if (dest.size() < 7) {
         cout << "split error !!!" << endl;
         return;
     }
@@ -1305,8 +1247,8 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_022, TestSize
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
 
-    OH_AVFormat* formatGet = decoderDemo->NativeRunCaseGetOutputDescription(inputFile,
-    outputFile, decoderName.c_str(), format);
+    OH_AVFormat* formatGet =
+        decoderDemo->NativeRunCaseGetOutputDescription(inputFile, outputFile, decoderName.c_str(), format);
     ASSERT_NE(nullptr, formatGet);
 
     int32_t channelNum_Get;
@@ -1323,7 +1265,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_022, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_023
  * @tc.name      : AAC(thread)
@@ -1336,21 +1277,17 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_023, TestSize
 
     string inputFile = "fltp_aac_low_128k_16000_1_dayuhaitang.aac";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_023_" + to_string(i) + ".pcm";
         threadVec.push_back(thread(runDecode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_024
@@ -1364,21 +1301,17 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_024, TestSize
 
     string inputFile = "fltp_40k_16000_2_dayuhaitang.mp3";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_024_" + to_string(i) + ".pcm";
         threadVec.push_back(thread(runDecode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_025
@@ -1392,21 +1325,17 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_025, TestSize
 
     string inputFile = "s16_8000_2_dayuhaitang.flac";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_025_" + to_string(i) + ".pcm";
         threadVec.push_back(thread(runDecode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_026
@@ -1420,17 +1349,14 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_026, TestSize
 
     string inputFile = "fltp_45k_48000_2_dayuhaitang.ogg";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_026_" + to_string(i) + ".pcm";
         threadVec.push_back(thread(runDecode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
@@ -1447,17 +1373,14 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_THREAD_AMRWB,
 
     string inputFile = "voice_amrwb_23850.amr";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_THREAD_AMRWB_" + to_string(i) + ".pcm";
         threadVec.push_back(thread(runDecode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
@@ -1474,17 +1397,14 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_THREAD_AMRNB,
 
     string inputFile = "voice_amrnb_12200.amr";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_THREAD_AMRNB_" + to_string(i) + ".pcm";
         threadVec.push_back(thread(runDecode, decoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
@@ -1515,7 +1435,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_100, TestSize
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_200
  * @tc.name      : MP3
@@ -1540,7 +1459,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_200, TestSize
     OH_AVFormat_Destroy(format);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_300
@@ -1567,7 +1485,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_300, TestSize
     OH_AVFormat_Destroy(format);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_301
@@ -1646,7 +1563,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_303, TestSize
     OH_AVFormat_Destroy(format);
     delete decoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUNCTION_400

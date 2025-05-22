@@ -34,10 +34,9 @@ NativeEngineTest::NativeEngineTest()
     engine_ = g_nativeEngine;
 }
 
-NativeEngineTest::~NativeEngineTest()
-{}
+NativeEngineTest::~NativeEngineTest() {}
 
-void *NativeEngineTest::Run(void *args)
+void* NativeEngineTest::Run(void* args)
 {
     ThreadArgs* threadArgs = reinterpret_cast<ThreadArgs*>(args);
     NativeEngine* engine = threadArgs->engine;
@@ -58,7 +57,7 @@ int main(int argc, char** argv)
     // Setup
     RuntimeOption option;
     option.SetGcType(RuntimeOption::GC_TYPE::GEN_GC);
-    const int64_t poolSize = 0x1000000;  // 16M
+    const int64_t poolSize = 0x1000000; // 16M
     option.SetGcPoolSize(poolSize);
     option.SetLogLevel(RuntimeOption::LOG_LEVEL::ERROR);
     option.SetDebuggerLibraryPath("");
@@ -84,7 +83,7 @@ int main(int argc, char** argv)
 HWTEST_F(NativeEngineTest, SuspendVM001, testing::ext::TestSize.Level0)
 {
     pthread_t tids;
-    struct ThreadArgs *args = new ThreadArgs;
+    struct ThreadArgs* args = new ThreadArgs;
     args->engine = engine_;
     int res = pthread_create(&tids, NULL, Run, (void*)args);
     if (res != 0) {
@@ -112,22 +111,25 @@ HWTEST_F(NativeEngineTest, FinalizersCallbackTest001, testing::ext::TestSize.Lev
 {
     ASSERT_NE(engine_, nullptr);
     napi_env env = (napi_env)engine_;
-    const EcmaVM *vm = reinterpret_cast<ArkNativeEngine*>(engine_)->GetEcmaVm();
+    const EcmaVM* vm = reinterpret_cast<ArkNativeEngine*>(engine_)->GetEcmaVm();
 
-    const char *str = "FinalizersCallbackTest001";
+    const char* str = "FinalizersCallbackTest001";
     size_t size = 2 * ArkNativeEngine::FINALIZERS_PACK_PENDING_NATIVE_BINDING_SIZE_THRESHOLD;
-    static bool finalizersCallbackDone[2] = {false, false};
+    static bool finalizersCallbackDone[2] = { false, false };
 
     for (int i = 0; i < 2; ++i) {
         {
             panda::LocalScope scope(vm);
             napi_value object = nullptr;
             napi_create_object(env, &object);
-            napi_wrap_with_size(env, object, (void*)str, [](napi_env env, void *data, void *hint) {
-                bool *result = reinterpret_cast<bool*>(hint);
-                ASSERT_FALSE(*result);
-                *result = true;
-            }, reinterpret_cast<void*>(&finalizersCallbackDone[i]), nullptr, size);
+            napi_wrap_with_size(
+                env, object, (void*)str,
+                [](napi_env env, void* data, void* hint) {
+                    bool* result = reinterpret_cast<bool*>(hint);
+                    ASSERT_FALSE(*result);
+                    *result = true;
+                },
+                reinterpret_cast<void*>(&finalizersCallbackDone[i]), nullptr, size);
         }
         panda::JSNApi::TriggerGC(vm, panda::JSNApi::TRIGGER_GC_TYPE::FULL_GC);
     }

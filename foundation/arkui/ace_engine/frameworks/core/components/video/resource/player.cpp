@@ -81,12 +81,14 @@ void Player::Create(const std::function<void(int64_t)>& onCreate)
 
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate] {
-        auto player = weak.Upgrade();
-        if (player) {
-            player->CreatePlayer(onCreate);
-        }
-    }, "ArkUIVideoCreatePlayer");
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), onCreate] {
+            auto player = weak.Upgrade();
+            if (player) {
+                player->CreatePlayer(onCreate);
+            }
+        },
+        "ArkUIVideoCreatePlayer");
 }
 
 void Player::CreatePlayer(const std::function<void(int64_t)>& onCreate)
@@ -177,8 +179,8 @@ void Player::SetSource(const std::string& src)
         std::stringstream paramStream;
         paramStream << PLAYER_PARAM_SRC << PARAM_EQUALS << src_;
         std::string param = paramStream.str();
-        CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_UPDATERESOURCE), param,
-            [weak = WeakClaim(this)](std::string& result) {
+        CallResRegisterMethod(
+            MakeMethodHash(PLAYER_METHOD_UPDATERESOURCE), param, [weak = WeakClaim(this)](std::string& result) {
                 auto player = weak.Upgrade();
                 if (player) {
                     if (!player->IsResultSuccess(result)) {
@@ -193,8 +195,8 @@ void Player::SetSurfaceId(int64_t id, bool isTexture)
 {
     textureId_ = id;
     std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << textureId_ << PARAM_AND
-        << PLAYER_PARAM_ISTEXTURE << PARAM_EQUALS << (isTexture ? "1" : "0");
+    paramStream << PARAM_VALUE << PARAM_EQUALS << textureId_ << PARAM_AND << PLAYER_PARAM_ISTEXTURE << PARAM_EQUALS
+                << (isTexture ? "1" : "0");
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(PLAYER_METHOD_SETSURFACE), param);
 }
@@ -411,8 +413,7 @@ void Player::SeekTo(uint32_t pos)
 void Player::SeekTo(uint32_t pos, uint32_t mode)
 {
     std::stringstream paramStream;
-    paramStream << PARAM_VALUE << PARAM_EQUALS << pos << PARAM_AND <<
-        PLAYER_PARAM_SEEKMODE << PARAM_EQUALS << mode;
+    paramStream << PARAM_VALUE << PARAM_EQUALS << pos << PARAM_AND << PLAYER_PARAM_SEEKMODE << PARAM_EQUALS << mode;
 
     std::string param = paramStream.str();
     CallResRegisterMethod(seekMethod_, param);

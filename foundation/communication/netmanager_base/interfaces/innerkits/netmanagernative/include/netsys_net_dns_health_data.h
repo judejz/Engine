@@ -24,15 +24,15 @@
 namespace OHOS {
 namespace NetsysNative {
 struct NetDnsHealthReport final : public Parcelable {
-    uint32_t        netid_;
-    uint32_t        uid_;
-    uint32_t        appid_;
-    std::string     host_;
-    uint16_t        type_;
-    bool            result_;
+    uint32_t netid_;
+    uint32_t uid_;
+    uint32_t appid_;
+    std::string host_;
+    uint16_t type_;
+    bool result_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Unmarshalling(Parcel &parcel, NetDnsHealthReport &result);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Unmarshalling(Parcel& parcel, NetDnsHealthReport& result);
 };
 } // namespace NetsysNative
 } // namespace OHOS

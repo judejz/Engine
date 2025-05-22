@@ -28,10 +28,10 @@ namespace OHOS::NetStack::TlsSocket {
 class TLSSetExtraOptionsContext : public BaseContext {
 public:
     TLSSetExtraOptionsContext() = delete;
-    explicit TLSSetExtraOptionsContext(napi_env env, EventManager *manager);
+    explicit TLSSetExtraOptionsContext(napi_env env, EventManager* manager);
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+    void ParseParams(napi_value* params, size_t paramsCount) override;
     [[nodiscard]] int GetSocketFd() const;
 
 public:
@@ -39,7 +39,7 @@ public:
     int32_t errorNumber_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+    bool CheckParamsType(napi_value* params, size_t paramsCount);
 };
 } // namespace OHOS::NetStack::TlsSocket
 #endif // TLS_EXTRA_CONTEXT_H

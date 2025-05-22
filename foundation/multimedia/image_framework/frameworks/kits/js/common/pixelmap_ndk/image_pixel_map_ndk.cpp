@@ -40,8 +40,7 @@ NativePixelMap* OH_PixelMap_InitNativePixelMap(napi_env env, napi_value source)
 }
 
 MIDK_EXPORT
-int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info,
-    void* buf, size_t len, napi_value* res)
+int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, napi_value* res)
 {
     PixelMapNapiArgs args;
     args.createOptions.width = info.width;
@@ -59,8 +58,8 @@ int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info,
 }
 
 MIDK_EXPORT
-int32_t OH_PixelMap_CreatePixelMapWithStride(napi_env env, OhosPixelMapCreateOps info,
-    void* buf, size_t len, int32_t rowStride, napi_value* res)
+int32_t OH_PixelMap_CreatePixelMapWithStride(
+    napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, int32_t rowStride, napi_value* res)
 {
     PixelMapNapiArgs args;
     args.createOptions.width = info.width;
@@ -85,7 +84,6 @@ int32_t OH_PixelMap_CreateAlphaPixelMap(napi_env env, napi_value source, napi_va
     args.outValue = alpha;
     return PixelMapNapiNativeEnvCall(ENV_FUNC_CREATE_ALPHA, env, &args);
 }
-
 
 MIDK_EXPORT
 int32_t OH_PixelMap_GetBytesNumberPerRow(const NativePixelMap* native, int32_t* num)
@@ -178,8 +176,8 @@ int32_t OH_PixelMap_Scale(const NativePixelMap* native, float x, float y)
 }
 
 MIDK_EXPORT
-int32_t OH_PixelMap_ScaleWithAntiAliasing(const NativePixelMap* native, float x, float y,
-    OH_PixelMap_AntiAliasingLevel level)
+int32_t OH_PixelMap_ScaleWithAntiAliasing(
+    const NativePixelMap* native, float x, float y, OH_PixelMap_AntiAliasingLevel level)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -241,7 +239,7 @@ int32_t OH_PixelMap_Crop(const NativePixelMap* native, int32_t x, int32_t y, int
 }
 
 MIDK_EXPORT
-int32_t OH_PixelMap_GetImageInfo(const NativePixelMap* native, OhosPixelMapInfos *info)
+int32_t OH_PixelMap_GetImageInfo(const NativePixelMap* native, OhosPixelMapInfos* info)
 {
     if (native == nullptr || native->napi == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -278,9 +276,9 @@ int32_t OH_PixelMap_UnAccessPixels(const NativePixelMap* native)
 
 namespace OHOS {
 namespace Media {
-PixelMapNapi *OH_PixelMapNative_GetPixelMapNapi(struct NativePixelMap_ *nativePixelMap)
+PixelMapNapi* OH_PixelMapNative_GetPixelMapNapi(struct NativePixelMap_* nativePixelMap)
 {
     return nativePixelMap == nullptr ? nullptr : nativePixelMap->napi;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

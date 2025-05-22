@@ -98,7 +98,7 @@ private:
         const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, const SizeF& titleBarSize, float maxWidth);
 
     float GetTitleWidth(const RefPtr<TitleBarNode>& titleBarNode,
-    const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, const SizeF& titleBarSize);
+        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, const SizeF& titleBarSize);
 
     float WidthAfterAvoidMenubar(const RefPtr<TitleBarNode>& titleBarNode, float width);
 
@@ -106,8 +106,8 @@ private:
         const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty);
 
     void ShowBackButtonLayout(LayoutWrapper* layoutWrapper,
-        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty,
-        RefPtr<GeometryNode>& geometryNode, const RefPtr<LayoutWrapper>& backButtonWrapper);
+        const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, RefPtr<GeometryNode>& geometryNode,
+        const RefPtr<LayoutWrapper>& backButtonWrapper);
 
     void LayoutBackButton(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
         const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty);
@@ -121,8 +121,8 @@ private:
         const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, float titleHeight);
     void LayoutMenu(LayoutWrapper* layoutWrapper, const RefPtr<TitleBarNode>& titleBarNode,
         const RefPtr<TitleBarLayoutProperty>& titleBarLayoutProperty, float subtitleHeight);
-    float ChangeOffsetByDirection(LayoutWrapper* layoutWrapper,
-        const RefPtr<NG::GeometryNode>& childGeometryNode, float offsetX) const;
+    float ChangeOffsetByDirection(
+        LayoutWrapper* layoutWrapper, const RefPtr<NG::GeometryNode>& childGeometryNode, float offsetX) const;
     float ParseCalcDimensionToPx(const std::optional<CalcDimension>& value, const SizeF& titleBarSize);
 
     // set variables from theme

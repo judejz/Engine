@@ -100,7 +100,7 @@ HWTEST_F(SkiaRuntimeShaderBuilderTest, SetUniformVec4002, TestSize.Level1)
         }
     )");
     std::shared_ptr<RuntimeEffect> effect = RuntimeEffect::CreateForShader(shaderString);
-    SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder{effect};
+    SkiaRuntimeShaderBuilder skiaRuntimeShaderBuilder { effect };
     skiaRuntimeShaderBuilder.SetUniformVec4("lightPos", 1.0f, 1.0f, 1.0f, 1.0f);
 }
 } // namespace Drawing

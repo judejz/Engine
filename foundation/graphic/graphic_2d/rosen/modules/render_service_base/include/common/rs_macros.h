@@ -45,18 +45,18 @@
 #endif
 
 #ifdef MODULE_RSB
-#define RSB_EXPORT      RS_EXPORT
-#define RSB_EXPORT_TMP  RS_EXPORT
+#define RSB_EXPORT RS_EXPORT
+#define RSB_EXPORT_TMP RS_EXPORT
 #else
-#define RSB_EXPORT      RS_IMPORT
+#define RSB_EXPORT RS_IMPORT
 #define RSB_EXPORT_TMP
 #endif
 
 #ifdef MODULE_RSC
-#define RSC_EXPORT      RS_EXPORT
-#define RSC_EXPORT_TMP  RS_EXPORT
+#define RSC_EXPORT RS_EXPORT
+#define RSC_EXPORT_TMP RS_EXPORT
 #else
-#define RSC_EXPORT      RS_IMPORT
+#define RSC_EXPORT RS_IMPORT
 #define RSC_EXPORT_TMP
 #endif
 

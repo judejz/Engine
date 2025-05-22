@@ -25,20 +25,18 @@ AudioToneParser::AudioToneParser()
     AUDIO_INFO_LOG("AudioToneParser ctor");
 }
 
-AudioToneParser::~AudioToneParser()
-{
-}
+AudioToneParser::~AudioToneParser() {}
 
-int32_t AudioToneParser::LoadConfig(std::unordered_map<int32_t, std::shared_ptr<ToneInfo>> &toneDescriptorMap)
+int32_t AudioToneParser::LoadConfig(std::unordered_map<int32_t, std::shared_ptr<ToneInfo>>& toneDescriptorMap)
 {
     AUDIO_INFO_LOG("Enter");
-    xmlDoc *doc = nullptr;
-    xmlNode *rootElement = nullptr;
+    xmlDoc* doc = nullptr;
+    xmlNode* rootElement = nullptr;
     AUDIO_ERR_LOG("AudioToneParser::LoadConfig");
     doc = xmlReadFile(AUDIO_TONE_CONFIG_FILE, nullptr, 0);
     CHECK_AND_RETURN_RET_LOG(doc != nullptr, ERROR, "error: could not parse file %s", AUDIO_TONE_CONFIG_FILE);
     rootElement = xmlDocGetRootElement(doc);
-    xmlNode *currNode = rootElement;
+    xmlNode* currNode = rootElement;
     CHECK_AND_RETURN_RET_LOG(currNode != nullptr, ERROR, "root element is null");
     if (xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("DTMF"))) {
         AUDIO_ERR_LOG("Missing tag - DTMF: %s", AUDIO_TONE_CONFIG_FILE);
@@ -58,7 +56,7 @@ int32_t AudioToneParser::LoadConfig(std::unordered_map<int32_t, std::shared_ptr<
             (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("Tones")))) {
             currNode = currNode->xmlChildrenNode;
         } else if ((currNode->type == XML_ELEMENT_NODE) &&
-            (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("ToneInfo")))) {
+                   (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("ToneInfo")))) {
             ParseToneInfo(currNode, toneDescriptorMap);
             break;
         } else {
@@ -73,7 +71,7 @@ int32_t AudioToneParser::LoadConfig(std::unordered_map<int32_t, std::shared_ptr<
     return SUCCESS;
 }
 
-void AudioToneParser::ParseToneInfoAttribute(xmlNode *sNode, std::shared_ptr<ToneInfo> ltoneDesc)
+void AudioToneParser::ParseToneInfoAttribute(xmlNode* sNode, std::shared_ptr<ToneInfo> ltoneDesc)
 {
     int segCnt = 0;
     int segInx = 0;
@@ -82,11 +80,10 @@ void AudioToneParser::ParseToneInfoAttribute(xmlNode *sNode, std::shared_ptr<Ton
             sNode = sNode->next;
             continue;
         }
-        char *pValue = nullptr;
+        char* pValue = nullptr;
         if (!xmlStrcmp(sNode->name, reinterpret_cast<const xmlChar*>("RepeatCount"))) {
             AUDIO_DEBUG_LOG("RepeatCount node type: Element, name: %{public}s", sNode->name);
-            pValue = reinterpret_cast<char*>(xmlGetProp(sNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
+            pValue = reinterpret_cast<char*>(xmlGetProp(sNode, reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
             if (!xmlStrcmp(reinterpret_cast<const xmlChar*>(pValue), reinterpret_cast<const xmlChar*>("INF"))) {
                 ltoneDesc->repeatCnt = TONEINFO_INF;
             } else {
@@ -95,14 +92,12 @@ void AudioToneParser::ParseToneInfoAttribute(xmlNode *sNode, std::shared_ptr<Ton
             AUDIO_DEBUG_LOG("ParseToneInfo repeatCnt %{public}d", ltoneDesc->repeatCnt);
         } else if (!xmlStrcmp(sNode->name, reinterpret_cast<const xmlChar*>("RepeatSegment"))) {
             AUDIO_DEBUG_LOG("RepeatSegment node type: Element, name: %{public}s", sNode->name);
-            pValue = reinterpret_cast<char*>(xmlGetProp(sNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
+            pValue = reinterpret_cast<char*>(xmlGetProp(sNode, reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
             ltoneDesc->repeatSegment = static_cast<uint32_t>(atoi(pValue));
             AUDIO_DEBUG_LOG("ParseToneInfo repeatSegment %{public}d", ltoneDesc->repeatSegment);
         } else if (!xmlStrcmp(sNode->name, reinterpret_cast<const xmlChar*>("SegmentCount"))) {
             AUDIO_DEBUG_LOG("SegmentCount node type: Element, name: %{public}s", sNode->name);
-            pValue = reinterpret_cast<char*>(xmlGetProp(sNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
+            pValue = reinterpret_cast<char*>(xmlGetProp(sNode, reinterpret_cast<xmlChar*>(const_cast<char*>("value"))));
             segCnt = atoi(pValue);
             ltoneDesc->segmentCnt = static_cast<uint32_t>(segCnt);
             AUDIO_DEBUG_LOG("ParseToneInfo segmentCnt %{public}d", ltoneDesc->segmentCnt);
@@ -118,10 +113,10 @@ void AudioToneParser::ParseToneInfoAttribute(xmlNode *sNode, std::shared_ptr<Ton
         sNode = sNode->next;
     }
 }
-void AudioToneParser::ParseToneInfo(xmlNode *node, std::unordered_map<int32_t,
-    std::shared_ptr<ToneInfo>> &toneDescriptorMap)
+void AudioToneParser::ParseToneInfo(
+    xmlNode* node, std::unordered_map<int32_t, std::shared_ptr<ToneInfo>>& toneDescriptorMap)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     while (currNode != nullptr) {
         if (currNode->type != XML_ELEMENT_NODE) {
             currNode = currNode->next;
@@ -130,13 +125,13 @@ void AudioToneParser::ParseToneInfo(xmlNode *node, std::unordered_map<int32_t,
         if (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("ToneInfo"))) {
             std::shared_ptr<ToneInfo> ltoneDesc = std::make_shared<ToneInfo>(); // new ToneInfo();
             AUDIO_DEBUG_LOG("node type: Element, name: %s", currNode->name);
-            char *pToneType = reinterpret_cast<char*>(xmlGetProp(currNode,
-                reinterpret_cast<xmlChar*>(const_cast<char*>("toneType"))));
+            char* pToneType = reinterpret_cast<char*>(
+                xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("toneType"))));
             int toneType = atoi(pToneType);
             AUDIO_DEBUG_LOG("ParseToneInfo toneType %{public}d", toneType);
             xmlFree(pToneType);
             if (currNode->xmlChildrenNode) {
-                xmlNode *sNode = currNode->xmlChildrenNode;
+                xmlNode* sNode = currNode->xmlChildrenNode;
                 ParseToneInfoAttribute(sNode, ltoneDesc);
             }
             toneDescriptorMap[toneType] = ltoneDesc;
@@ -145,16 +140,16 @@ void AudioToneParser::ParseToneInfo(xmlNode *node, std::unordered_map<int32_t,
     }
 }
 
-void AudioToneParser::ParseSegment(xmlNode *node, int SegInx, std::shared_ptr<ToneInfo> ltoneDesc)
+void AudioToneParser::ParseSegment(xmlNode* node, int SegInx, std::shared_ptr<ToneInfo> ltoneDesc)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     for (uint32_t i = 0; i < TONEINFO_MAX_WAVES + 1; i++) {
-        ltoneDesc->segments[SegInx].waveFreq[i]=0;
+        ltoneDesc->segments[SegInx].waveFreq[i] = 0;
     }
-    if ((currNode->type == XML_ELEMENT_NODE) && (!xmlStrcmp(currNode->name,
-        reinterpret_cast<const xmlChar*>("Segment")))) {
-        char *pValue = reinterpret_cast<char*>(xmlGetProp(currNode,
-            reinterpret_cast<xmlChar*>(const_cast<char*>("duration"))));
+    if ((currNode->type == XML_ELEMENT_NODE) &&
+        (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar*>("Segment")))) {
+        char* pValue =
+            reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("duration"))));
         if (!xmlStrcmp(reinterpret_cast<const xmlChar*>(pValue), reinterpret_cast<const xmlChar*>("INF"))) {
             ltoneDesc->segments[SegInx].duration = TONEINFO_INF;
         } else {
@@ -162,24 +157,23 @@ void AudioToneParser::ParseSegment(xmlNode *node, int SegInx, std::shared_ptr<To
         }
         AUDIO_DEBUG_LOG("duration: %{public}d", ltoneDesc->segments[SegInx].duration);
         xmlFree(pValue);
-        pValue = reinterpret_cast<char*>(xmlGetProp(currNode,
-            reinterpret_cast<xmlChar*>(const_cast<char*>("loopCount"))));
+        pValue =
+            reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("loopCount"))));
         ltoneDesc->segments[SegInx].loopCnt = atoi(pValue);
         AUDIO_DEBUG_LOG("loopCnt: %{public}d", ltoneDesc->segments[SegInx].loopCnt);
         xmlFree(pValue);
-        pValue = reinterpret_cast<char*>(xmlGetProp(currNode,
-            reinterpret_cast<xmlChar*>(const_cast<char*>("loopIndex"))));
+        pValue =
+            reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("loopIndex"))));
         ltoneDesc->segments[SegInx].loopIndx = atoi(pValue);
         AUDIO_DEBUG_LOG("loopIndx: %{public}d", ltoneDesc->segments[SegInx].loopIndx);
         xmlFree(pValue);
-        pValue = reinterpret_cast<char*>(xmlGetProp(currNode,
-            reinterpret_cast<xmlChar*>(const_cast<char*>("freq"))));
+        pValue = reinterpret_cast<char*>(xmlGetProp(currNode, reinterpret_cast<xmlChar*>(const_cast<char*>("freq"))));
         ParseFrequency(pValue, ltoneDesc->segments[SegInx]);
         xmlFree(pValue);
     }
 }
 
-void AudioToneParser::ParseFrequency (std::string freqList, ToneSegment &ltonesegment)
+void AudioToneParser::ParseFrequency(std::string freqList, ToneSegment& ltonesegment)
 {
     std::vector<int> vect;
     std::stringstream ss(freqList);

@@ -25,27 +25,27 @@
 namespace DistributedDB {
 class RelationalVirtualDevice final : public GenericVirtualDevice {
 public:
-    explicit RelationalVirtualDevice(const std::string &deviceId);
+    explicit RelationalVirtualDevice(const std::string& deviceId);
     ~RelationalVirtualDevice() override;
 
-    int PutData(const std::string &tableName, const std::vector<VirtualRowData> &dataList);
-    int GetAllSyncData(const std::string &tableName, std::vector<VirtualRowData> &data);
-    int GetSyncData(const std::string &tableName, const std::string &hashKey, VirtualRowData &data);
-    void SetLocalFieldInfo(const std::vector<FieldInfo> &localFieldInfo);
-    void SetTableInfo(const TableInfo &tableInfo);
+    int PutData(const std::string& tableName, const std::vector<VirtualRowData>& dataList);
+    int GetAllSyncData(const std::string& tableName, std::vector<VirtualRowData>& data);
+    int GetSyncData(const std::string& tableName, const std::string& hashKey, VirtualRowData& data);
+    void SetLocalFieldInfo(const std::vector<FieldInfo>& localFieldInfo);
+    void SetTableInfo(const TableInfo& tableInfo);
     int Sync(SyncMode mode, bool wait) override;
-    void EraseSyncData(const std::string &tableName);
+    void EraseSyncData(const std::string& tableName);
 
     template<typename T>
-    void PutDeviceData(const std::string &tableName, const std::vector<T> &data)
+    void PutDeviceData(const std::string& tableName, const std::vector<T>& data)
     {
         std::vector<VirtualRowData> dataList;
-        for (const auto &it : data) {
+        for (const auto& it : data) {
             dataList.emplace_back(it());
         }
         this->PutData(tableName, dataList);
     }
 };
-}
+} // namespace DistributedDB
 #endif
 #endif // RELATIONAL_VIRTUAL_DEVICE_H

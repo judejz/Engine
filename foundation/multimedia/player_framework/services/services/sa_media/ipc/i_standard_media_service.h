@@ -48,8 +48,8 @@ public:
      *
      * @return Returns remote object sptr, nullptr on failure.
      */
-    virtual sptr<IRemoteObject> GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-        const sptr<IRemoteObject> &listener) = 0;
+    virtual sptr<IRemoteObject> GetSubSystemAbility(
+        IStandardMediaService::MediaSystemAbility subSystemId, const sptr<IRemoteObject>& listener) = 0;
 
     /**
      * IPC code ID

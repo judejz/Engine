@@ -35,28 +35,28 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    string g_identifier;
-    IKvDBRawCursor *g_rawCursor = nullptr;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    SQLiteSingleVerNaturalStore *g_store = nullptr;
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *g_connection = nullptr;
-    const string STORE_ID = STORE_ID_SYNC;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
-    const int TIME_LAG = 100;
-    const int INITIAL_POSITION = 0;
-    const int SECOND_POSITION = 1;
-    const int TOTAL_COUNT = 3;
-    const Key KEY_PREFIX = {'K'};
-    const Key LOCAL_KEY_1 = {'K', '1'};
-    const Key LOCAL_KEY_2 = {'K', '2'};
-    const Key LOCAL_KEY_3 = {'K', '3'};
-    const Key LOCAL_KEY_4 = {'K', '4'};
-}
+string g_testDir;
+string g_identifier;
+IKvDBRawCursor* g_rawCursor = nullptr;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+SQLiteSingleVerNaturalStore* g_store = nullptr;
+DistributedDB::SQLiteSingleVerNaturalStoreConnection* g_connection = nullptr;
+const string STORE_ID = STORE_ID_SYNC;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+const int TIME_LAG = 100;
+const int INITIAL_POSITION = 0;
+const int SECOND_POSITION = 1;
+const int TOTAL_COUNT = 3;
+const Key KEY_PREFIX = { 'K' };
+const Key LOCAL_KEY_1 = { 'K', '1' };
+const Key LOCAL_KEY_2 = { 'K', '2' };
+const Key LOCAL_KEY_3 = { 'K', '3' };
+const Key LOCAL_KEY_4 = { 'K', '4' };
+} // namespace
 
 class DistributedDBInterfacesSingleVersionResultSetTest : public testing::Test {
 public:
@@ -75,7 +75,7 @@ void DistributedDBInterfacesSingleVersionResultSetTest::SetUpTestCase(void)
     std::string identifier = DBCommon::TransferHashString(origIdentifier);
     g_identifier = DBCommon::TransferStringToHex(identifier);
     string dir = g_testDir + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR;
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         OS::MakeDBDirectory(dir);
     } else {
@@ -95,7 +95,7 @@ void DistributedDBInterfacesSingleVersionResultSetTest::TearDownTestCase(void)
 void DistributedDBInterfacesSingleVersionResultSetTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
-    KvStoreNbDelegate::Option delegateOption = {true};
+    KvStoreNbDelegate::Option delegateOption = { true };
     g_mgr.GetKvStore(STORE_ID, delegateOption, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -111,7 +111,7 @@ void DistributedDBInterfacesSingleVersionResultSetTest::SetUp(void)
     ASSERT_EQ(g_store->Open(property), E_OK);
 
     int errCode = E_OK;
-    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(errCode));
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(errCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(errCode, E_OK);
@@ -156,12 +156,12 @@ void DistributedDBInterfacesSingleVersionResultSetTest::TearDown(void)
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest001
-  * @tc.desc: CursorWindow Class: Return error when the window size too large.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest001
+ * @tc.desc: CursorWindow Class: Return error when the window size too large.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest001, TestSize.Level1)
 {
     /**
@@ -175,12 +175,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest002
-  * @tc.desc: CursorWindow Class: Return error when the window size is negative.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest002
+ * @tc.desc: CursorWindow Class: Return error when the window size is negative.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest002, TestSize.Level1)
 {
     /**
@@ -194,12 +194,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest003
-  * @tc.desc: CursorWindow Class: Return error when the window size is zero.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest003
+ * @tc.desc: CursorWindow Class: Return error when the window size is zero.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest003, TestSize.Level1)
 {
     /**
@@ -213,12 +213,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest004
-  * @tc.desc: CursorWindow Class: Return OK when the window size is positive.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest004
+ * @tc.desc: CursorWindow Class: Return OK when the window size is positive.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest004, TestSize.Level1)
 {
     /**
@@ -232,12 +232,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest005
-  * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the window scale is negative.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest005
+ * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the window scale is negative.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest005, TestSize.Level1)
 {
     /**
@@ -251,12 +251,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest006
-  * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the window scale is larger than 1.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest006
+ * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the window scale is larger than 1.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest006, TestSize.Level1)
 {
     /**
@@ -270,12 +270,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest007
-  * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the window scale 0.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest007
+ * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the window scale 0.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest007, TestSize.Level1)
 {
     /**
@@ -289,12 +289,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest008
-  * @tc.desc: CursorWindow Class: Return OK when the window scale is between 0 and 1.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest008
+ * @tc.desc: CursorWindow Class: Return OK when the window scale is between 0 and 1.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest008, TestSize.Level1)
 {
     /**
@@ -308,19 +308,19 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest009
-  * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the g_rawCursor is nulSSSlptr.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest009
+ * @tc.desc: CursorWindow Class: Return -E_INVALID_ARGS when the g_rawCursor is nulSSSlptr.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest009, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Let the WindowSize be 100, and window scale to be 1 and resultWindow be null pointer.
      * @tc.expected: step1. Expect return -E_INVALID_ARGS.
      */
-    IKvDBRawCursor *rawCursor = nullptr;
+    IKvDBRawCursor* rawCursor = nullptr;
     ResultEntriesWindow resultWindow;
     double scale = 1;
     int windowSize = 100;
@@ -328,12 +328,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest010
-  * @tc.desc: CursorWindow Class: Check if get total count is feasible.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest010
+ * @tc.desc: CursorWindow Class: Check if get total count is feasible.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest010, TestSize.Level1)
 {
     /**
@@ -353,13 +353,13 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest011
-  * @tc.desc: CursorWindow Class: Check if get total count is feasible and the inserted items after
-  *           creating ResultEntriesWindow have not been counted.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest011
+ * @tc.desc: CursorWindow Class: Check if get total count is feasible and the inserted items after
+ *           creating ResultEntriesWindow have not been counted.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest011, TestSize.Level1)
 {
     /**
@@ -393,12 +393,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest012
-  * @tc.desc: CursorWindow Class: Check if current position after initialization is at 0.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest012
+ * @tc.desc: CursorWindow Class: Check if current position after initialization is at 0.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest012, TestSize.Level1)
 {
     /**
@@ -427,12 +427,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest013
-  * @tc.desc: CursorWindow Class: Check if current position after move is at the right place+.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest013
+ * @tc.desc: CursorWindow Class: Check if current position after move is at the right place+.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest013, TestSize.Level1)
 {
     /**
@@ -462,12 +462,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest014
-  * @tc.desc: CursorWindow Class: Move to negative position and the position bounces back to zero.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest014
+ * @tc.desc: CursorWindow Class: Move to negative position and the position bounces back to zero.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest014, TestSize.Level1)
 {
     /**
@@ -498,12 +498,12 @@ HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultS
 }
 
 /**
-  * @tc.name: SingleVersionResultSetTest015
-  * @tc.desc: CursorWindow Class: Move to position larger than N and the position bounces back to original position.
-  * @tc.type: FUNC
-  * @tc.require: AR000D08KT
-  * @tc.author: maokeheng
-  */
+ * @tc.name: SingleVersionResultSetTest015
+ * @tc.desc: CursorWindow Class: Move to position larger than N and the position bounces back to original position.
+ * @tc.type: FUNC
+ * @tc.require: AR000D08KT
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBInterfacesSingleVersionResultSetTest, SingleVersionResultSetTest015, TestSize.Level1)
 {
     /**

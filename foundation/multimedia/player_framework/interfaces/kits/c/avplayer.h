@@ -45,14 +45,13 @@
 #include "avplayer_base.h"
 #include "native_audiostream_base.h"
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 typedef struct MediaKeySession MediaKeySession;
 typedef struct DRM_MediaKeySystemInfo DRM_MediaKeySystemInfo;
-typedef void (*Player_MediaKeySystemInfoCallback)(OH_AVPlayer *play, DRM_MediaKeySystemInfo* mediaKeySystemInfo);
+typedef void (*Player_MediaKeySystemInfoCallback)(OH_AVPlayer* play, DRM_MediaKeySystemInfo* mediaKeySystemInfo);
 
 /**
  * @brief Create a player
@@ -60,8 +59,8 @@ typedef void (*Player_MediaKeySystemInfoCallback)(OH_AVPlayer *play, DRM_MediaKe
  * @return Returns a pointer to an OH_AVPlayer instance
  * @since 11
  * @version 1.0
-*/
-OH_AVPlayer *OH_AVPlayer_Create(void);
+ */
+OH_AVPlayer* OH_AVPlayer_Create(void);
 
 /**
  * @brief Sets the playback source for the player. The corresponding source can be http url
@@ -73,7 +72,7 @@ OH_AVPlayer *OH_AVPlayer_Create(void);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetURLSource(OH_AVPlayer *player, const char *url);
+OH_AVErrCode OH_AVPlayer_SetURLSource(OH_AVPlayer* player, const char* url);
 
 /**
  * @brief Sets the playback media file descriptor source for the player.
@@ -87,7 +86,7 @@ OH_AVErrCode OH_AVPlayer_SetURLSource(OH_AVPlayer *player, const char *url);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd, int64_t offset, int64_t size);
+OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer* player, int32_t fd, int64_t offset, int64_t size);
 
 /**
  * @brief Prepares the playback environment and buffers media data asynchronous.
@@ -101,7 +100,7 @@ OH_AVErrCode OH_AVPlayer_SetFDSource(OH_AVPlayer *player, int32_t fd, int64_t of
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_Prepare(OH_AVPlayer *player);
+OH_AVErrCode OH_AVPlayer_Prepare(OH_AVPlayer* player);
 
 /**
  * @brief Start playback.
@@ -116,7 +115,7 @@ OH_AVErrCode OH_AVPlayer_Prepare(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer *player);
+OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer* player);
 
 /**
  * @brief Pauses playback.
@@ -127,7 +126,7 @@ OH_AVErrCode OH_AVPlayer_Play(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_Pause(OH_AVPlayer *player);
+OH_AVErrCode OH_AVPlayer_Pause(OH_AVPlayer* player);
 
 /**
  * @brief Stop playback.
@@ -138,7 +137,7 @@ OH_AVErrCode OH_AVPlayer_Pause(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_Stop(OH_AVPlayer *player);
+OH_AVErrCode OH_AVPlayer_Stop(OH_AVPlayer* player);
 
 /**
  * @brief Restores the player to the initial state.
@@ -153,7 +152,7 @@ OH_AVErrCode OH_AVPlayer_Stop(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player);
+OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer* player);
 
 /**
  * @brief Releases player resources async
@@ -169,7 +168,7 @@ OH_AVErrCode OH_AVPlayer_Reset(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer *player);
+OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer* player);
 
 /**
  * @brief Releases player resources sync
@@ -185,7 +184,7 @@ OH_AVErrCode OH_AVPlayer_Release(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer *player);
+OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer* player);
 
 /**
  * @brief Sets the volume of the player.
@@ -205,7 +204,7 @@ OH_AVErrCode OH_AVPlayer_ReleaseSync(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume, float rightVolume);
+OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer* player, float leftVolume, float rightVolume);
 
 /**
  * @brief Changes the playback position.
@@ -220,8 +219,8 @@ OH_AVErrCode OH_AVPlayer_SetVolume(OH_AVPlayer *player, float leftVolume, float 
  * in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
-*/
-OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer *player, int32_t mSeconds, AVPlayerSeekMode mode);
+ */
+OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer* player, int32_t mSeconds, AVPlayerSeekMode mode);
 
 /**
  * @brief Obtains the playback position, accurate to millisecond.
@@ -233,7 +232,7 @@ OH_AVErrCode OH_AVPlayer_Seek(OH_AVPlayer *player, int32_t mSeconds, AVPlayerSee
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer *player, int32_t *currentTime);
+OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer* player, int32_t* currentTime);
 
 /**
  * @brief get the video width.
@@ -245,7 +244,7 @@ OH_AVErrCode OH_AVPlayer_GetCurrentTime(OH_AVPlayer *player, int32_t *currentTim
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetVideoWidth(OH_AVPlayer *player, int32_t *videoWidth);
+OH_AVErrCode OH_AVPlayer_GetVideoWidth(OH_AVPlayer* player, int32_t* videoWidth);
 
 /**
  * @brief get the video height.
@@ -257,7 +256,7 @@ OH_AVErrCode OH_AVPlayer_GetVideoWidth(OH_AVPlayer *player, int32_t *videoWidth)
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetVideoHeight(OH_AVPlayer *player, int32_t *videoHeight);
+OH_AVErrCode OH_AVPlayer_GetVideoHeight(OH_AVPlayer* player, int32_t* videoHeight);
 
 /**
  * @brief set the player playback rate
@@ -269,7 +268,7 @@ OH_AVErrCode OH_AVPlayer_GetVideoHeight(OH_AVPlayer *player, int32_t *videoHeigh
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed speed);
+OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer* player, AVPlaybackSpeed speed);
 
 /**
  * @brief get the current player playback rate
@@ -281,7 +280,7 @@ OH_AVErrCode OH_AVPlayer_SetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed s
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed *speed);
+OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer* player, AVPlaybackSpeed* speed);
 
 /**
  * @brief Set the renderer information of the player's audio renderer
@@ -293,7 +292,7 @@ OH_AVErrCode OH_AVPlayer_GetPlaybackSpeed(OH_AVPlayer *player, AVPlaybackSpeed *
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer *player, OH_AudioStream_Usage streamUsage);
+OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer* player, OH_AudioStream_Usage streamUsage);
 
 /**
  * @brief Set the interruption mode of the player's audio stream
@@ -306,7 +305,7 @@ OH_AVErrCode OH_AVPlayer_SetAudioRendererInfo(OH_AVPlayer *player, OH_AudioStrea
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer *player, OH_AudioInterrupt_Mode interruptMode);
+OH_AVErrCode OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer* player, OH_AudioInterrupt_Mode interruptMode);
 
 /**
  * @brief Set the effect mode of the player's audio stream
@@ -319,7 +318,7 @@ OH_AVErrCode OH_AVPlayer_SetAudioInterruptMode(OH_AVPlayer *player, OH_AudioInte
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer *player, OH_AudioStream_AudioEffectMode effectMode);
+OH_AVErrCode OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer* player, OH_AudioStream_AudioEffectMode effectMode);
 
 /**
  * @brief set the bit rate use for hls player
@@ -339,7 +338,7 @@ OH_AVErrCode OH_AVPlayer_SetAudioEffectMode(OH_AVPlayer *player, OH_AudioStream_
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SelectBitRate(OH_AVPlayer *player, uint32_t bitRate);
+OH_AVErrCode OH_AVPlayer_SelectBitRate(OH_AVPlayer* player, uint32_t bitRate);
 
 /**
  * @brief Method to set the surface.
@@ -351,7 +350,7 @@ OH_AVErrCode OH_AVPlayer_SelectBitRate(OH_AVPlayer *player, uint32_t bitRate);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode  OH_AVPlayer_SetVideoSurface(OH_AVPlayer *player, OHNativeWindow *window);
+OH_AVErrCode OH_AVPlayer_SetVideoSurface(OH_AVPlayer* player, OHNativeWindow* window);
 
 /**
  * @brief Obtains the total duration of media files, accurate to milliseconds.
@@ -363,7 +362,7 @@ OH_AVErrCode  OH_AVPlayer_SetVideoSurface(OH_AVPlayer *player, OHNativeWindow *w
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetDuration(OH_AVPlayer *player, int32_t *duration);
+OH_AVErrCode OH_AVPlayer_GetDuration(OH_AVPlayer* player, int32_t* duration);
 
 /**
  * @brief get current playback state.
@@ -375,7 +374,7 @@ OH_AVErrCode OH_AVPlayer_GetDuration(OH_AVPlayer *player, int32_t *duration);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetState(OH_AVPlayer *player, AVPlayerState *state);
+OH_AVErrCode OH_AVPlayer_GetState(OH_AVPlayer* player, AVPlayerState* state);
 
 /**
  * @brief Checks whether the player is playing.
@@ -385,7 +384,7 @@ OH_AVErrCode OH_AVPlayer_GetState(OH_AVPlayer *player, AVPlayerState *state);
  * @since 11
  * @version 1.0
  */
-bool OH_AVPlayer_IsPlaying(OH_AVPlayer *player);
+bool OH_AVPlayer_IsPlaying(OH_AVPlayer* player);
 
 /**
  * @brief Returns the value whether single looping is enabled or not .
@@ -395,7 +394,7 @@ bool OH_AVPlayer_IsPlaying(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-bool OH_AVPlayer_IsLooping(OH_AVPlayer *player);
+bool OH_AVPlayer_IsLooping(OH_AVPlayer* player);
 
 /**
  * @brief Enables single looping of the media playback.
@@ -407,7 +406,7 @@ bool OH_AVPlayer_IsLooping(OH_AVPlayer *player);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetLooping(OH_AVPlayer *player, bool loop);
+OH_AVErrCode OH_AVPlayer_SetLooping(OH_AVPlayer* player, bool loop);
 
 /**
  * @brief Method to set player callback.
@@ -421,7 +420,7 @@ OH_AVErrCode OH_AVPlayer_SetLooping(OH_AVPlayer *player, bool loop);
  * @useinstead {@link OH_AVPlayer_SetPlayerOnInfoCallback} {@link OH_AVPlayer_SetPlayerOnErrorCallback}
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback callback);
+OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer* player, AVPlayerCallback callback);
 
 /**
  * @brief Select audio or subtitle track.
@@ -437,8 +436,8 @@ OH_AVErrCode OH_AVPlayer_SetPlayerCallback(OH_AVPlayer *player, AVPlayerCallback
  * in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
-*/
-OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer *player, int32_t index);
+ */
+OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer* player, int32_t index);
 
 /**
  * @brief Deselect the current audio or subtitle track.
@@ -454,8 +453,8 @@ OH_AVErrCode OH_AVPlayer_SelectTrack(OH_AVPlayer *player, int32_t index);
  * in {@link native_averrors.h} otherwise.
  * @since 11
  * @version 1.0
-*/
-OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer *player, int32_t index);
+ */
+OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer* player, int32_t index);
 
 /**
  * @brief Obtain the currently effective track index.
@@ -471,7 +470,7 @@ OH_AVErrCode OH_AVPlayer_DeselectTrack(OH_AVPlayer *player, int32_t index);
  * @since 11
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer *player, int32_t trackType, int32_t *index);
+OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer* player, int32_t trackType, int32_t* index);
 
 /**
  * @brief Method to set player media key system info callback.
@@ -483,8 +482,7 @@ OH_AVErrCode OH_AVPlayer_GetCurrentTrack(OH_AVPlayer *player, int32_t trackType,
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(OH_AVPlayer *player,
-    Player_MediaKeySystemInfoCallback callback);
+OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(OH_AVPlayer* player, Player_MediaKeySystemInfoCallback callback);
 
 /**
  * @brief Obtains media key system info to create media key session.
@@ -496,7 +494,7 @@ OH_AVErrCode OH_AVPlayer_SetMediaKeySystemInfoCallback(OH_AVPlayer *player,
  * @since 12
  * @version 1.0
  */
-OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer *player, DRM_MediaKeySystemInfo *mediaKeySystemInfo);
+OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer* player, DRM_MediaKeySystemInfo* mediaKeySystemInfo);
 
 /**
  * @brief Set decryption info.
@@ -509,9 +507,9 @@ OH_AVErrCode OH_AVPlayer_GetMediaKeySystemInfo(OH_AVPlayer *player, DRM_MediaKey
  * otherwise returns a specific error code, refer to {@link OH_AVErrCode}
  * @since 12
  * @version 1.0
-*/
-OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(OH_AVPlayer *player, MediaKeySession *mediaKeySession,
-    bool secureVideoPath);
+ */
+OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(
+    OH_AVPlayer* player, MediaKeySession* mediaKeySession, bool secureVideoPath);
 
 /**
  * @brief Method to set player information notify callback.
@@ -524,7 +522,7 @@ OH_AVErrCode OH_AVPlayer_SetDecryptionConfig(OH_AVPlayer *player, MediaKeySessio
  *         {@link AV_ERR_INVALID_VAL} if input player is null or player SetOnInfoCallback failed.
  * @since 12
  */
-OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer *player, OH_AVPlayerOnInfoCallback callback, void *userData);
+OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer* player, OH_AVPlayerOnInfoCallback callback, void* userData);
 
 /**
  * @brief Method to set player error callback.
@@ -537,7 +535,7 @@ OH_AVErrCode OH_AVPlayer_SetOnInfoCallback(OH_AVPlayer *player, OH_AVPlayerOnInf
  *         {@link AV_ERR_INVALID_VAL} if input player is null or player SetOnErrorCallback failed.
  * @since 12
  */
-OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer *player, OH_AVPlayerOnErrorCallback callback, void *userData);
+OH_AVErrCode OH_AVPlayer_SetOnErrorCallback(OH_AVPlayer* player, OH_AVPlayerOnErrorCallback callback, void* userData);
 
 #ifdef __cplusplus
 }

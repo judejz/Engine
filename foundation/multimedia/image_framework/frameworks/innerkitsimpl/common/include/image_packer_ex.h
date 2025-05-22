@@ -26,7 +26,7 @@ public:
     ImagePackerEx() = default;
     ~ImagePackerEx() = default;
     using ImagePacker::StartPacking;
-    uint32_t StartPacking(PackerStream &outputStream, const PackOption &option);
+    uint32_t StartPacking(PackerStream& outputStream, const PackOption& option);
 
 private:
     DISALLOW_COPY_AND_MOVE(ImagePackerEx);

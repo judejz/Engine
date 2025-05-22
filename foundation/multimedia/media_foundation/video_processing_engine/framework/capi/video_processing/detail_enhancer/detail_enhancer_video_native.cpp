@@ -24,10 +24,10 @@ using namespace OHOS::Media::VideoProcessingEngine;
 
 namespace {
 const std::unordered_map<int, int> LEVEL_MAP = {
-    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE,     DetailEnhancer::LEVEL_NONE },
-    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW,      DetailEnhancer::LEVEL_LOW },
-    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM,   DetailEnhancer::LEVEL_MEDIUM },
-    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH,     DetailEnhancer::LEVEL_HIGH },
+    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE, DetailEnhancer::LEVEL_NONE },
+    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW, DetailEnhancer::LEVEL_LOW },
+    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM, DetailEnhancer::LEVEL_MEDIUM },
+    { VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH, DetailEnhancer::LEVEL_HIGH },
 };
 }
 
@@ -71,22 +71,22 @@ VideoProcessing_ErrorCode DetailEnhancerVideoNative::GetParameter(OHOS::Media::F
     return VIDEO_PROCESSING_SUCCESS;
 }
 
-VideoProcessing_ErrorCode DetailEnhancerVideoNative::SetProducerSurface(const OHNativeWindow& window,
-    BufferRequestConfig& requestCfg)
+VideoProcessing_ErrorCode DetailEnhancerVideoNative::SetProducerSurface(
+    const OHNativeWindow& window, BufferRequestConfig& requestCfg)
 {
     requestCfg.width = window.surface->GetRequestWidth();
     requestCfg.height = window.surface->GetRequestHeight();
     return VIDEO_PROCESSING_SUCCESS;
 }
 
-VideoProcessing_ErrorCode DetailEnhancerVideoNative::Process(const sptr<SurfaceBuffer>& sourceImage,
-    sptr<SurfaceBuffer>& destinationImage)
+VideoProcessing_ErrorCode DetailEnhancerVideoNative::Process(
+    const sptr<SurfaceBuffer>& sourceImage, sptr<SurfaceBuffer>& destinationImage)
 {
     return AlgoErrorToNdk(detailEnhancer_.Process(sourceImage, destinationImage));
 }
 
-void DetailEnhancerVideoNative::UpdateRequestCfg(const sptr<SurfaceBuffer>& consumerBuffer,
-    BufferRequestConfig& requestCfg)
+void DetailEnhancerVideoNative::UpdateRequestCfg(
+    const sptr<SurfaceBuffer>& consumerBuffer, BufferRequestConfig& requestCfg)
 {
     if (requestCfg.width == 0 || requestCfg.height == 0) {
         requestCfg.width = consumerBuffer->GetWidth();

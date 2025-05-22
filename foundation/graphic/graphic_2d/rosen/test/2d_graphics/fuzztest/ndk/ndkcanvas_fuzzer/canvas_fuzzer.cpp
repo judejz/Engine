@@ -90,7 +90,7 @@ void CanvasFuzzTest008(const uint8_t* data, size_t size)
     for (uint32_t i = 0; i < size_pix; ++i) {
         pixels[i] = GetObject<uint32_t>();
     }
-    OH_Drawing_Image_Info imageInfo = {width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL};
+    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, width * WIDTH_FACTOR);
 
     OH_Drawing_CanvasBind(canvas, bitmap);
@@ -132,8 +132,8 @@ void CanvasFuzzTest007(const uint8_t* data, size_t size)
 
     OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
 
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(),
-        GetObject<float>());
+    OH_Drawing_Rect* rect =
+        OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
     OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, GetObject<float>(), GetObject<float>());
     uint32_t width = GetObject<uint32_t>() % MAX_ARRAY_MAX;
     uint32_t height = GetObject<uint32_t>() % MAX_ARRAY_MAX;
@@ -142,19 +142,19 @@ void CanvasFuzzTest007(const uint8_t* data, size_t size)
     for (uint32_t i = 0; i < size_pix; ++i) {
         pixels[i] = GetObject<uint32_t>();
     }
-    OH_Drawing_Image_Info imageInfo = {width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL};
+    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, width * WIDTH_FACTOR);
 
     OH_Drawing_CanvasDrawRoundRect(canvas, roundRect);
     OH_Drawing_CanvasDrawRoundRect(nullptr, roundRect);
     OH_Drawing_CanvasDrawRoundRect(canvas, nullptr);
 
-    OH_Drawing_CanvasClipRoundRect(canvas, roundRect, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
-    OH_Drawing_CanvasClipRoundRect(nullptr, roundRect, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
-    OH_Drawing_CanvasClipRoundRect(canvas, nullptr, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipRoundRect(canvas, roundRect,
+        static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipRoundRect(nullptr, roundRect,
+        static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipRoundRect(canvas, nullptr,
+        static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
 
     OH_Drawing_CanvasDestroy(canvas);
     OH_Drawing_BitmapDestroy(bitmap);
@@ -176,13 +176,13 @@ void CanvasFuzzTest006(const uint8_t* data, size_t size)
     g_pos = 0;
 
     OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(),
-        GetObject<float>());
-    OH_Drawing_Rect* rect2 = OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(),
-        GetObject<float>());
-    OH_Drawing_SamplingOptions* samplingOptions = OH_Drawing_SamplingOptionsCreate(
-        static_cast<OH_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
-        static_cast<OH_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
+    OH_Drawing_Rect* rect =
+        OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
+    OH_Drawing_Rect* rect2 =
+        OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
+    OH_Drawing_SamplingOptions* samplingOptions =
+        OH_Drawing_SamplingOptionsCreate(static_cast<OH_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
+            static_cast<OH_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
     uint32_t width = GetObject<uint32_t>() % MAX_ARRAY_MAX;
     uint32_t height = GetObject<uint32_t>() % MAX_ARRAY_MAX;
     uint32_t size_pix = width * height;
@@ -190,11 +190,11 @@ void CanvasFuzzTest006(const uint8_t* data, size_t size)
     for (uint32_t i = 0; i < size_pix; ++i) {
         pixels[i] = GetObject<uint32_t>();
     }
-    OH_Drawing_Image_Info imageInfo = {width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL};
+    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_UNPREMUL };
     OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreateFromPixels(&imageInfo, pixels, width * WIDTH_FACTOR);
 
-    OH_Drawing_BitmapFormat cFormat{static_cast<OH_Drawing_ColorFormat>(GetObject<uint32_t>() % ENUM_RANGE_FIVE),
-        static_cast<OH_Drawing_AlphaFormat>(GetObject<uint32_t>() % ENUM_RANGE_THREE)};
+    OH_Drawing_BitmapFormat cFormat { static_cast<OH_Drawing_ColorFormat>(GetObject<uint32_t>() % ENUM_RANGE_FIVE),
+        static_cast<OH_Drawing_AlphaFormat>(GetObject<uint32_t>() % ENUM_RANGE_THREE) };
     OH_Drawing_BitmapBuild(bitmap, width, height, &cFormat);
     void* dstPixels = OH_Drawing_BitmapGetPixels(bitmap);
     if (width != 0 && height != 0) {
@@ -208,7 +208,7 @@ void CanvasFuzzTest006(const uint8_t* data, size_t size)
     OH_Drawing_CanvasDrawBitmapRect(nullptr, bitmap, rect, rect2, samplingOptions);
     OH_Drawing_CanvasDrawBitmapRect(canvas, nullptr, rect, rect2, samplingOptions);
     OH_Drawing_CanvasDrawBitmapRect(canvas, bitmap, nullptr, rect2, samplingOptions);
-    
+
     OH_Drawing_CanvasDestroy(canvas);
     OH_Drawing_RectDestroy(rect);
     OH_Drawing_RectDestroy(rect2);
@@ -231,13 +231,13 @@ void CanvasFuzzTest005(const uint8_t* data, size_t size)
 
     OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
     OH_Drawing_Image* image = OH_Drawing_ImageCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(),
-        GetObject<float>());
-    OH_Drawing_Rect* rect2 = OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(),
-        GetObject<float>());
-    OH_Drawing_SamplingOptions* samplingOptions = OH_Drawing_SamplingOptionsCreate(
-        static_cast<OH_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
-        static_cast<OH_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
+    OH_Drawing_Rect* rect =
+        OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
+    OH_Drawing_Rect* rect2 =
+        OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
+    OH_Drawing_SamplingOptions* samplingOptions =
+        OH_Drawing_SamplingOptionsCreate(static_cast<OH_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_ONE),
+            static_cast<OH_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO));
 
     OH_Drawing_CanvasDrawOval(canvas, rect);
     OH_Drawing_CanvasDrawOval(nullptr, rect);
@@ -255,12 +255,12 @@ void CanvasFuzzTest005(const uint8_t* data, size_t size)
     OH_Drawing_CanvasDrawImageRect(canvas, image, rect, samplingOptions);
     OH_Drawing_CanvasDrawImageRect(nullptr, image, rect, samplingOptions);
 
-    OH_Drawing_CanvasClipRect(canvas, rect, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
-    OH_Drawing_CanvasClipRect(nullptr, rect, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
-    OH_Drawing_CanvasClipRect(canvas, nullptr, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipRect(
+        canvas, rect, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipRect(
+        nullptr, rect, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipRect(canvas, nullptr,
+        static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
 
     OH_Drawing_CanvasDestroy(canvas);
     OH_Drawing_RectDestroy(rect);
@@ -280,8 +280,8 @@ void CanvasFuzzTest004(const uint8_t* data, size_t size)
 
     OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
     OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(),
-        GetObject<float>());
+    OH_Drawing_Rect* rect =
+        OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
 
     OH_Drawing_CanvasRotate(canvas, GetObject<float>(), GetObject<float>(), GetObject<float>());
     OH_Drawing_CanvasRotate(nullptr, GetObject<float>(), GetObject<float>(), GetObject<float>());
@@ -341,11 +341,11 @@ void CanvasFuzzTest003(const uint8_t* data, size_t size)
     uint32_t vertexCount = GetObject<uint32_t>() % MAX_ARRAY_MAX;
     OH_Drawing_Point2D* pts = new OH_Drawing_Point2D[vertexCount];
     for (size_t i = 0; i < vertexCount; i++) {
-        pts[i] = {GetObject<float>(), GetObject<float>()};
+        pts[i] = { GetObject<float>(), GetObject<float>() };
     }
     OH_Drawing_Point2D* texs = new OH_Drawing_Point2D[vertexCount];
     for (size_t i = 0; i < vertexCount; i++) {
-        texs[i] = {GetObject<float>(), GetObject<float>()};
+        texs[i] = { GetObject<float>(), GetObject<float>() };
     }
     uint32_t* colors = new uint32_t[vertexCount];
     for (size_t i = 0; i < vertexCount; i++) {
@@ -405,15 +405,15 @@ void CanvasFuzzTest002(const uint8_t* data, size_t size)
     OH_Drawing_CanvasDrawPath(nullptr, path);
     OH_Drawing_CanvasDrawPath(canvas, nullptr);
 
-    OH_Drawing_CanvasClipPath(canvas, path, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
-    OH_Drawing_CanvasClipPath(nullptr, path, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
-    OH_Drawing_CanvasClipPath(canvas, nullptr, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() %
-        ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipPath(
+        canvas, path, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipPath(
+        nullptr, path, static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
+    OH_Drawing_CanvasClipPath(canvas, nullptr,
+        static_cast<OH_Drawing_CanvasClipOp>(GetObject<uint32_t>() % ENUM_RANGE_ONE), GetObject<bool>());
 
-    OH_Drawing_Point3D planeParams = {GetObject<float>(), GetObject<float>(), GetObject<float>()};
-    OH_Drawing_Point3D devLightPos = {GetObject<float>(), GetObject<float>(), GetObject<float>()};
+    OH_Drawing_Point3D planeParams = { GetObject<float>(), GetObject<float>(), GetObject<float>() };
+    OH_Drawing_Point3D devLightPos = { GetObject<float>(), GetObject<float>(), GetObject<float>() };
     OH_Drawing_CanvasDrawShadow(canvas, path, planeParams, devLightPos, GetObject<float>(), GetObject<uint32_t>(),
         GetObject<uint32_t>(), static_cast<OH_Drawing_CanvasShadowFlags>(GetObject<uint32_t>() % ENUM_RANGE_THREE));
     OH_Drawing_CanvasDrawShadow(nullptr, path, planeParams, devLightPos, GetObject<float>(), GetObject<uint32_t>(),
@@ -468,14 +468,14 @@ void CanvasFuzzTest001(const uint8_t* data, size_t size)
     uint32_t count = GetObject<uint32_t>() % MAX_ARRAY_MAX;
     OH_Drawing_Point2D* pts = new OH_Drawing_Point2D[count];
     for (size_t i = 0; i < count; i++) {
-        pts[i] = {GetObject<float>(), GetObject<float>()};
+        pts[i] = { GetObject<float>(), GetObject<float>() };
     }
-    OH_Drawing_CanvasDrawPoints(canvas, static_cast<OH_Drawing_PointMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-        count, pts);
-    OH_Drawing_CanvasDrawPoints(nullptr, static_cast<OH_Drawing_PointMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-        count, pts);
-    OH_Drawing_CanvasDrawPoints(canvas, static_cast<OH_Drawing_PointMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-        count, nullptr);
+    OH_Drawing_CanvasDrawPoints(
+        canvas, static_cast<OH_Drawing_PointMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO), count, pts);
+    OH_Drawing_CanvasDrawPoints(
+        nullptr, static_cast<OH_Drawing_PointMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO), count, pts);
+    OH_Drawing_CanvasDrawPoints(
+        canvas, static_cast<OH_Drawing_PointMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO), count, nullptr);
     if (pts != nullptr) {
         delete[] pts;
         pts = nullptr;
@@ -495,8 +495,8 @@ void CanvasFuzzTest010(const uint8_t* data, size_t size)
 
     OH_Drawing_Canvas* canvas = OH_Drawing_CanvasCreate();
 
-    OH_Pixelmap_InitializationOptions *options = nullptr;
-    OH_PixelmapNative *pixelMap = nullptr;
+    OH_Pixelmap_InitializationOptions* options = nullptr;
+    OH_PixelmapNative* pixelMap = nullptr;
     size_t width = GetObject<size_t>() % MAX_ARRAY_MAX;
     size_t height = GetObject<size_t>() % MAX_ARRAY_MAX;
     OH_PixelmapInitializationOptions_Create(&options);
@@ -509,16 +509,16 @@ void CanvasFuzzTest010(const uint8_t* data, size_t size)
     for (size_t i = 0; i < width * height; i++) {
         colorData[i] = GetObject<uint8_t>();
     }
-    
+
     OH_PixelmapNative_CreatePixelmap(colorData, dataLength, options, &pixelMap);
-    OH_Drawing_PixelMap *drPixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
+    OH_Drawing_PixelMap* drPixelMap = OH_Drawing_PixelMapGetFromOhPixelMapNative(pixelMap);
     OH_Drawing_Rect* srcRect =
         OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
     OH_Drawing_Rect* dstRect =
         OH_Drawing_RectCreate(GetObject<float>(), GetObject<float>(), GetObject<float>(), GetObject<float>());
-    OH_Drawing_SamplingOptions* samplingOptions = OH_Drawing_SamplingOptionsCreate(
-        static_cast<OH_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
-        static_cast<OH_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_THREE));
+    OH_Drawing_SamplingOptions* samplingOptions =
+        OH_Drawing_SamplingOptionsCreate(static_cast<OH_Drawing_FilterMode>(GetObject<uint32_t>() % ENUM_RANGE_TWO),
+            static_cast<OH_Drawing_MipmapMode>(GetObject<uint32_t>() % ENUM_RANGE_THREE));
     OH_Drawing_CanvasDrawPixelMapRect(canvas, drPixelMap, srcRect, dstRect, samplingOptions);
     OH_Drawing_CanvasDrawPixelMapRect(canvas, drPixelMap, srcRect, dstRect, nullptr);
     OH_Drawing_CanvasDrawPixelMapRect(canvas, drPixelMap, srcRect, nullptr, nullptr);

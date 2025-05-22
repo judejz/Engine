@@ -25,15 +25,11 @@
 #endif
 
 namespace OHOS::Ace {
-APngImagePlayer::APngImagePlayer(
-    ImageSourceInfo source,
-    UploadSuccessCallback successCallback,
-    const WeakPtr<PipelineBase>& weakContext,
-    const RefPtr<PNGImageDecoder>& decoder,
-    int32_t dstWidth,
+APngImagePlayer::APngImagePlayer(ImageSourceInfo source, UploadSuccessCallback successCallback,
+    const WeakPtr<PipelineBase>& weakContext, const RefPtr<PNGImageDecoder>& decoder, int32_t dstWidth,
     int32_t dstHeight)
-    : imageSource_(source), successCallback_(successCallback), context_(weakContext),
-      apngDecoder_(decoder), dstWidth_(dstWidth), dstHeight_(dstHeight)
+    : imageSource_(source), successCallback_(successCallback), context_(weakContext), apngDecoder_(decoder),
+      dstWidth_(dstWidth), dstHeight_(dstHeight)
 {
     auto context = context_.Upgrade();
     if (context) {
@@ -65,7 +61,7 @@ APngImagePlayer::APngImagePlayer(
             pictureAnimation->AddPicture(frameInfos_[index].duration, index);
         }
 
-        pictureAnimation->AddListener([weak = WeakClaim(this)](const int32_t &index) {
+        pictureAnimation->AddListener([weak = WeakClaim(this)](const int32_t& index) {
             auto player = weak.Upgrade();
             if (player) {
                 player->RenderFrame(index);
@@ -74,7 +70,7 @@ APngImagePlayer::APngImagePlayer(
 
         pictureAnimation_ = pictureAnimation;
 
-        auto &&callback = [weak = AceType::WeakClaim(this)](uint64_t duration) {
+        auto&& callback = [weak = AceType::WeakClaim(this)](uint64_t duration) {
             auto controller = weak.Upgrade();
             if (!controller) {
                 LOGE("controller is nullptr, skip frame callback.");
@@ -136,7 +132,7 @@ bool APngImagePlayer::GetApngAllFrames()
 
     for (uint32_t i = 0; i < pngInfo->apngFrameNum; i++) {
         APngAnimatedFrameInfo frame;
-        PngFrameInfo *frameInfo = pngInfo->apngFrames + i;
+        PngFrameInfo* frameInfo = pngInfo->apngFrames + i;
         frame.index = i;
         frame.duration = DelayToSeconds(frameInfo->frameControl.delayNum, frameInfo->frameControl.delayDen);
         frame.width = frameInfo->frameControl.width;
@@ -278,15 +274,15 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const int32_t& index, bool extendToCanv
         return nullptr;
     }
 
-    uint8_t *frameData = apngDecoder_->GetFrameData(index, &size);
+    uint8_t* frameData = apngDecoder_->GetFrameData(index, &size);
     if (!frameData || size <= 0) {
         return nullptr;
     }
 
-    APngAnimatedFrameInfo *frameInfo = &frameInfos_[index];
-    SkData::ReleaseProc releaseProc = [](const void *ptr, void *context) -> void {
+    APngAnimatedFrameInfo* frameInfo = &frameInfos_[index];
+    SkData::ReleaseProc releaseProc = [](const void* ptr, void* context) -> void {
         if (ptr) {
-            free((void *) ptr);
+            free((void*)ptr);
         }
     };
 
@@ -299,39 +295,33 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const int32_t& index, bool extendToCanv
     // if extendToCanvas then draw the image to canvas with offset info
     if (extendToCanvas && rawImage) {
         SkPictureRecorder recorder;
-        SkCanvas *canvas = recorder.beginRecording(width_, height_);
+        SkCanvas* canvas = recorder.beginRecording(width_, height_);
         canvas->drawImage(rawImage, frameInfo->offsetX, frameInfo->offsetY, nullptr);
-        rawImage = SkImage::MakeFromPicture(recorder.finishRecordingAsPicture(),
-                                            SkISize::Make(width_, height_), nullptr, nullptr,
-                                            SkImage::BitDepth::kU8,
-                                            SkColorSpace::MakeSRGB());
+        rawImage = SkImage::MakeFromPicture(recorder.finishRecordingAsPicture(), SkISize::Make(width_, height_),
+            nullptr, nullptr, SkImage::BitDepth::kU8, SkColorSpace::MakeSRGB());
     }
 
     return rawImage;
 }
 #else
-    // Drawing : SkData::MakeWithProc
+// Drawing : SkData::MakeWithProc
 #endif
-void APngImagePlayer::ClearCanvasRect(const APngAnimatedFrameInfo *frameInfo)
+void APngImagePlayer::ClearCanvasRect(const APngAnimatedFrameInfo* frameInfo)
 {
     if (!frameInfo || !blendCanvas_) {
         return;
     }
 
 #ifndef USE_ROSEN_DRAWING
-    SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX,
-                                          frameInfo->offsetY,
-                                          frameInfo->width,
-                                          frameInfo->height);
+    SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width, frameInfo->height);
 
     SkPaint paint;
     paint.setStyle(SkPaint::kFill_Style);
     paint.setColor(SK_ColorTRANSPARENT);
     blendCanvas_->drawRect(unBlendRect, paint);
 #else
-    RSRect unBlendRect =
-        RSRect(frameInfo->offsetX, frameInfo->offsetY,
-            frameInfo->width + frameInfo->offsetX, frameInfo->height + frameInfo->offsetY);
+    RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width + frameInfo->offsetX,
+        frameInfo->height + frameInfo->offsetY);
 
     RSBrush brush;
     brush.SetColor(RSColor::COLOR_TRANSPARENT);
@@ -341,7 +331,7 @@ void APngImagePlayer::ClearCanvasRect(const APngAnimatedFrameInfo *frameInfo)
 #endif
 }
 
-void APngImagePlayer::BlendImage(const APngAnimatedFrameInfo *frameInfo)
+void APngImagePlayer::BlendImage(const APngAnimatedFrameInfo* frameInfo)
 {
 #ifndef USE_ROSEN_DRAWING
     sk_sp<SkImage> image = nullptr;
@@ -350,10 +340,7 @@ void APngImagePlayer::BlendImage(const APngAnimatedFrameInfo *frameInfo)
         return;
     }
 
-    SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX,
-                                          frameInfo->offsetY,
-                                          frameInfo->width,
-                                          frameInfo->height);
+    SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width, frameInfo->height);
 
     if (frameInfo->dispose == ImageDisposePrevious) {
     } else if (frameInfo->dispose == ImageDisposeBackground) {
@@ -362,17 +349,13 @@ void APngImagePlayer::BlendImage(const APngAnimatedFrameInfo *frameInfo)
         if (frameInfo->blend == ImageBlendOver) {
             sk_sp<SkImage> unblendImage = GetImage(frameInfo->index, false);
             if (unblendImage) {
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
         } else {
             ClearCanvasRect(frameInfo);
             sk_sp<SkImage> unblendImage = GetImage(frameInfo->index, false);
             if (unblendImage) {
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
         }
     }
@@ -381,12 +364,10 @@ void APngImagePlayer::BlendImage(const APngAnimatedFrameInfo *frameInfo)
         return;
     }
 
-    RSRect unBlendRect =
-        RSRect(frameInfo->offsetX, frameInfo->offsetY,
-            frameInfo->width + frameInfo->offsetX, frameInfo->height + frameInfo->offsetY);
+    RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width + frameInfo->offsetX,
+        frameInfo->height + frameInfo->offsetY);
 
-    RSSamplingOptions sampling =
-        RSSamplingOptions(RSFilterMode::NEAREST, RSMipmapMode::NEAREST);
+    RSSamplingOptions sampling = RSSamplingOptions(RSFilterMode::NEAREST, RSMipmapMode::NEAREST);
     if (frameInfo->dispose == ImageDisposePrevious) {
     } else if (frameInfo->dispose == ImageDisposeBackground) {
         ClearCanvasRect(frameInfo);
@@ -455,7 +436,7 @@ void APngImagePlayer::DrawTestBorder(RSRect& rect)
  * @return
  */
 #ifndef USE_ROSEN_DRAWING
-sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
+sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo* frameInfo)
 {
     sk_sp<SkImage> image = nullptr;
 
@@ -464,10 +445,8 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
     }
 
     if (frameInfo->dispose == ImageDisposePrevious) {
-        SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX,
-                                              frameInfo->offsetY,
-                                              frameInfo->width,
-                                              frameInfo->height);
+        SkRect unBlendRect =
+            SkRect::MakeXYWH(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width, frameInfo->height);
 
         SkBitmap bitmap;
         CopyTo(&bitmap, bitmap_);
@@ -476,9 +455,7 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
 
         if (frameInfo->blend == ImageBlendOver) {
             if (unblendImage) {
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
 
             SkBitmap bitmap;
@@ -492,9 +469,7 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
         } else {
             if (unblendImage) {
                 ClearCanvasRect(frameInfo);
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
 
             SkBitmap bitmap;
@@ -507,15 +482,11 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
         }
     } else if (frameInfo->dispose == ImageDisposeBackground) {
         sk_sp<SkImage> unblendImage = GetImage(frameInfo->index, false);
-        SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX,
-                                              frameInfo->offsetY,
-                                              frameInfo->width,
-                                              frameInfo->height);
+        SkRect unBlendRect =
+            SkRect::MakeXYWH(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width, frameInfo->height);
         if (frameInfo->blend == ImageBlendOver) {
             if (unblendImage) {
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
 
             SkBitmap bitmap;
@@ -526,9 +497,7 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
             if (unblendImage) {
                 ClearCanvasRect(frameInfo);
 
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
 
             SkBitmap bitmap;
@@ -538,13 +507,11 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
         }
     } else {
         sk_sp<SkImage> unblendImage = GetImage(frameInfo->index, false);
-        SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width,
-                                              frameInfo->height);
+        SkRect unBlendRect =
+            SkRect::MakeXYWH(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width, frameInfo->height);
         if (frameInfo->blend == ImageBlendOver) {
             if (unblendImage) {
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
 
             SkBitmap bitmap;
@@ -554,9 +521,7 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
             if (unblendImage) {
                 ClearCanvasRect(frameInfo);
 
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
 
             SkBitmap bitmap;
@@ -568,24 +533,22 @@ sk_sp<SkImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
     return image;
 }
 #else
-std::shared_ptr<RSImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *frameInfo)
+std::shared_ptr<RSImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo* frameInfo)
 {
     std::shared_ptr<RSImage> image = nullptr;
-    RSSamplingOptions sampling =
-        RSSamplingOptions(RSFilterMode::NEAREST, RSMipmapMode::NEAREST);
+    RSSamplingOptions sampling = RSSamplingOptions(RSFilterMode::NEAREST, RSMipmapMode::NEAREST);
 
     if (!frameInfo) {
         return nullptr;
     }
 
     if (frameInfo->dispose == ImageDisposePrevious) {
-        RSRect unBlendRect =
-            RSRect(frameInfo->offsetX, frameInfo->offsetY,
-                frameInfo->width + frameInfo->offsetX, frameInfo->height + frameInfo->offsetY);
+        RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width + frameInfo->offsetX,
+            frameInfo->height + frameInfo->offsetY);
 
         RSBitmap bitmap;
         CopyTo(&bitmap, bitmap_);
-        auto previousImage = std::make_shared<RSImage> ();
+        auto previousImage = std::make_shared<RSImage>();
         previousImage->BuildFromBitmap(bitmap);
         std::shared_ptr<RSImage> unblendImage = GetImage(frameInfo->index, false);
 
@@ -618,14 +581,11 @@ std::shared_ptr<RSImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *
         }
     } else if (frameInfo->dispose == ImageDisposeBackground) {
         std::shared_ptr<RSImage> unblendImage = GetImage(frameInfo->index, false);
-        RSRect unBlendRect =
-            RSRect(frameInfo->offsetX, frameInfo->offsetY,
-                frameInfo->width + frameInfo->offsetX, frameInfo->height + frameInfo->offsetY);
+        RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width + frameInfo->offsetX,
+            frameInfo->height + frameInfo->offsetY);
         if (frameInfo->blend == ImageBlendOver) {
             if (unblendImage) {
-                blendCanvas_->DrawImageRect(*unblendImage,
-                                            unBlendRect,
-                                            sampling);
+                blendCanvas_->DrawImageRect(*unblendImage, unBlendRect, sampling);
             }
 
             RSBitmap bitmap;
@@ -646,8 +606,8 @@ std::shared_ptr<RSImage> APngImagePlayer::GetImage(const APngAnimatedFrameInfo *
         }
     } else {
         std::shared_ptr<RSImage> unblendImage = GetImage(frameInfo->index, false);
-        RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY,
-            frameInfo->width + frameInfo->offsetX, frameInfo->height + frameInfo->offsetY);
+        RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width + frameInfo->offsetX,
+            frameInfo->height + frameInfo->offsetY);
         if (frameInfo->blend == ImageBlendOver) {
             if (unblendImage) {
                 blendCanvas_->DrawImageRect(*unblendImage, unBlendRect, sampling);
@@ -679,7 +639,7 @@ bool APngImagePlayer::PreDecodeAllFrames()
 }
 
 #ifndef USE_ROSEN_DRAWING
-SkCanvas *APngImagePlayer::CreateBlendCanvas()
+SkCanvas* APngImagePlayer::CreateBlendCanvas()
 {
     if (!blendCanvas_) {
         blendFrameIndex_ = -1;
@@ -690,7 +650,7 @@ SkCanvas *APngImagePlayer::CreateBlendCanvas()
     return blendCanvas_;
 }
 #else
-RSCanvas *APngImagePlayer::CreateBlendCanvas()
+RSCanvas* APngImagePlayer::CreateBlendCanvas()
 {
     if (!blendCanvas_) {
         blendFrameIndex_ = -1;
@@ -703,19 +663,18 @@ RSCanvas *APngImagePlayer::CreateBlendCanvas()
 }
 #endif
 
-
 /**
  * 解码一帧，并把解码后的图片缓存在内存
  * 注: 所有的帧必须顺序进行，apng图片优化后会存在按帧透明叠加形成新的一帧
  * @param index
  * @return frameInformation
  */
-APngAnimatedFrameInfo *APngImagePlayer::DecodeFrameImage(const int32_t& index)
+APngAnimatedFrameInfo* APngImagePlayer::DecodeFrameImage(const int32_t& index)
 {
     // first seek in cache
     auto iterator = cachedFrame_.find(index);
     if (iterator != cachedFrame_.end() && iterator->second != nullptr) {
-        APngAnimatedFrameInfo *frameInfo = (APngAnimatedFrameInfo *) *iterator->second;
+        APngAnimatedFrameInfo* frameInfo = (APngAnimatedFrameInfo*)*iterator->second;
         return frameInfo;
     }
 
@@ -724,7 +683,7 @@ APngAnimatedFrameInfo *APngImagePlayer::DecodeFrameImage(const int32_t& index)
 #else
     RSBitmap bitmap;
 #endif
-    APngAnimatedFrameInfo *frameInfo = &frameInfos_[index];
+    APngAnimatedFrameInfo* frameInfo = &frameInfos_[index];
     bool extendToCanvas = true;
 
     if (frameInfo->image) {
@@ -772,15 +731,11 @@ APngAnimatedFrameInfo *APngImagePlayer::DecodeFrameImage(const int32_t& index)
 
         if (frameInfo->blendFromIndex == frameInfo->index) {
 #ifndef USE_ROSEN_DRAWING
-            SkRect unBlendRect = SkRect::MakeXYWH(frameInfo->offsetX,
-                                                  frameInfo->offsetY,
-                                                  frameInfo->width,
-                                                  frameInfo->height);
+            SkRect unBlendRect =
+                SkRect::MakeXYWH(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width, frameInfo->height);
             sk_sp<SkImage> unblendImage = GetImage(frameInfo->index, false);
             if (unblendImage) {
-                blendCanvas_->drawImageRect(unblendImage,
-                                            unBlendRect,
-                                            nullptr);
+                blendCanvas_->drawImageRect(unblendImage, unBlendRect, nullptr);
             }
 
             SkBitmap bitmap;
@@ -794,10 +749,9 @@ APngAnimatedFrameInfo *APngImagePlayer::DecodeFrameImage(const int32_t& index)
                 blendCanvas_->drawRect(unBlendRect, paint);
             }
 #else
-            RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY,
-                frameInfo->width + frameInfo->offsetX, frameInfo->height + frameInfo->offsetY);
-            RSSamplingOptions sampling = RSSamplingOptions(
-                RSFilterMode::NEAREST, RSMipmapMode::NEAREST);
+            RSRect unBlendRect = RSRect(frameInfo->offsetX, frameInfo->offsetY, frameInfo->width + frameInfo->offsetX,
+                frameInfo->height + frameInfo->offsetY);
+            RSSamplingOptions sampling = RSSamplingOptions(RSFilterMode::NEAREST, RSMipmapMode::NEAREST);
             std::shared_ptr<RSImage> unblendImage = GetImage(frameInfo->index, false);
             if (unblendImage) {
                 blendCanvas_->DrawImageRect(*unblendImage, unBlendRect, sampling);
@@ -819,7 +773,7 @@ APngAnimatedFrameInfo *APngImagePlayer::DecodeFrameImage(const int32_t& index)
 
             blendFrameIndex_ = index;
         } else { // canvas is not ready
-            for (uint32_t i = (uint32_t) frameInfo->blendFromIndex; i <= (uint32_t) frameInfo->index; i++) {
+            for (uint32_t i = (uint32_t)frameInfo->blendFromIndex; i <= (uint32_t)frameInfo->index; i++) {
                 if (i == frameInfo->index) {
                     if (!image) {
                         image = GetImage(frameInfo);
@@ -860,7 +814,7 @@ APngAnimatedFrameInfo *APngImagePlayer::DecodeFrameImage(const int32_t& index)
  * @return
  */
 #ifndef USE_ROSEN_DRAWING
-bool APngImagePlayer::CopyTo(SkBitmap *dst, const SkBitmap& src)
+bool APngImagePlayer::CopyTo(SkBitmap* dst, const SkBitmap& src)
 {
     SkPixmap srcPixmap;
     if (!src.peekPixels(&srcPixmap)) {
@@ -890,7 +844,7 @@ bool APngImagePlayer::CopyTo(SkBitmap *dst, const SkBitmap& src)
     return true;
 }
 #else
-bool APngImagePlayer::CopyTo(RSBitmap *dst, const RSBitmap &src)
+bool APngImagePlayer::CopyTo(RSBitmap* dst, const RSBitmap& src)
 {
     auto info = src.GetImageInfo();
     dst->Build(info);

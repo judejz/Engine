@@ -52,14 +52,12 @@ using namespace testing::ext;
 static const int SIG_KILL = 9;
 static constexpr int32_t DEFAULT_API_VERSION = 8;
 
-HapInfoParams infoManagerTestInfoParms = {
-    .userID = 1,
+HapInfoParams infoManagerTestInfoParms = { .userID = 1,
     .bundleName = "inputManagerFilterManualTest",
     .instIndex = 0,
     .appIDDesc = "test",
     .apiVersion = DEFAULT_API_VERSION,
-    .isSystemApp = true
-};
+    .isSystemApp = true };
 
 PermissionDef infoManagerTestPermDef = {
     .permissionName = "ohos.permission.test",
@@ -99,12 +97,10 @@ PermissionStateFull infoManagerTestStateDump = {
     .grantFlags = { 1 },
 };
 
-HapPolicyParams infoManagerTestPolicyPrams = {
-    .apl = APL_SYSTEM_CORE,
+HapPolicyParams infoManagerTestPolicyPrams = { .apl = APL_SYSTEM_CORE,
     .domain = "test.domain",
     .permList = { infoManagerTestPermDef, infoManagerTestPermDefDump },
-    .permStateList = { infoManagerTestState, infoManagerTestStateDump }
-};
+    .permStateList = { infoManagerTestState, infoManagerTestStateDump } };
 } // namespace
 
 class AccessToken {
@@ -148,10 +144,10 @@ public:
         }
         return RET_OK;
     }
-    pid_t GetProcessPidByName(const char *procName) const
+    pid_t GetProcessPidByName(const char* procName) const
     {
         pid_t pid = getpid();
-        FILE *fp;
+        FILE* fp;
         int32_t buffSize = 255;
         char buf[buffSize];
         std::string cmd = "pidof " + std::string(procName);
@@ -173,10 +169,10 @@ public:
         }
         return info.size();
     }
-    int32_t GetSelfHidumperFilter(std::set<std::pair<std::string, std::string>> &info) const
+    int32_t GetSelfHidumperFilter(std::set<std::pair<std::string, std::string>>& info) const
     {
-        const char *cmd = "hidumper -s 3101 -a -f";
-        FILE *fp = popen(cmd, "r");
+        const char* cmd = "hidumper -s 3101 -a -f";
+        FILE* fp = popen(cmd, "r");
         if (fp == nullptr) {
             MMI_HILOGE("Call popen fail, cmd:%{public}s", cmd);
             return RET_ERR;
@@ -185,7 +181,7 @@ public:
         std::string strPid = std::to_string(pid);
         MMI_HILOGE("Self pid:%{public}s", strPid.c_str());
         std::regex itemRegex("priority:(\\d+) \\| filterId:(\\d+) \\| Pid:(\\d+)\r?\n?");
-        char *buf = nullptr;
+        char* buf = nullptr;
         size_t bufLen = 0;
         ssize_t nRead = 0;
         uint64_t matchSize = 4;
@@ -235,9 +231,9 @@ public:
 struct PointerFilter : public IInputEventFilter {
     const int32_t exceptX_;
     const int32_t exceptY_;
-    sem_t &sem_;
-    bool &result_;
-    PointerFilter(int32_t exceptX, int32_t exceptY, sem_t &sem, bool &result)
+    sem_t& sem_;
+    bool& result_;
+    PointerFilter(int32_t exceptX, int32_t exceptY, sem_t& sem, bool& result)
         : exceptX_(exceptX), exceptY_(exceptY), sem_(sem), result_(result)
     {}
     virtual bool OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override
@@ -293,7 +289,7 @@ void Simulate(int32_t x, int32_t y)
     InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
     MMI_HILOGI("SimulateInputEvent finished");
 }
-void WaitPointerEnd(sem_t &sem)
+void WaitPointerEnd(sem_t& sem)
 {
     struct timespec ts;
     int ret = clock_gettime(CLOCK_REALTIME, &ts);
@@ -341,15 +337,15 @@ HWTEST_F(InputManagerFilterManualTest, HandlePointerEventFilter_001, TestSize.Le
  */
 struct KeyFilter002 : public IInputEventFilter {
     const int32_t exceptKeyCode_;
-    sem_t &sem_;
-    bool &result_;
-    KeyFilter002(int32_t exceptKeyCode, sem_t &sem, bool &result)
+    sem_t& sem_;
+    bool& result_;
+    KeyFilter002(int32_t exceptKeyCode, sem_t& sem, bool& result)
         : exceptKeyCode_(exceptKeyCode), sem_(sem), result_(result)
     {}
     bool OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override
     {
-        MMI_HILOGI("KeyFilter::OnInputEvent enter, pid: %{public}d, exceptKeyCode:%{public}d", getpid(),
-            exceptKeyCode_);
+        MMI_HILOGI(
+            "KeyFilter::OnInputEvent enter, pid: %{public}d, exceptKeyCode:%{public}d", getpid(), exceptKeyCode_);
         do {
             result_ = false;
             CHKPB(keyEvent);
@@ -369,7 +365,7 @@ struct KeyFilter002 : public IInputEventFilter {
         return false;
     }
 };
-void WaitKeyEnd(sem_t &sem)
+void WaitKeyEnd(sem_t& sem)
 {
     struct timespec ts;
     int ret = clock_gettime(CLOCK_REALTIME, &ts);
@@ -379,7 +375,7 @@ void WaitKeyEnd(sem_t &sem)
     ret = sem_timedwait(&sem, &ts);
     ASSERT_EQ(ret, 0);
 }
-void SimulateKeyEvent(bool &resultA, bool &resultB, const int32_t KEYCODE, bool isKeyAEvent, sem_t &sem)
+void SimulateKeyEvent(bool& resultA, bool& resultB, const int32_t KEYCODE, bool isKeyAEvent, sem_t& sem)
 {
     auto keyEventSample = KeyEvent::Create();
     ASSERT_NE(keyEventSample, nullptr);
@@ -487,7 +483,7 @@ HWTEST_F(InputManagerFilterManualTest, HandleKeyEventFilter_003, TestSize.Level1
     ASSERT_EQ(GetSelfHidumperFilterNum(), singleClientSuportMaxNum);
 
     int32_t cnt = singleClientSuportMaxNum;
-    for (auto &filterId : filterIds) {
+    for (auto& filterId : filterIds) {
         auto retCode = InputManager::GetInstance()->RemoveInputEventFilter(filterId);
         ASSERT_EQ(retCode, RET_OK);
         --cnt;
@@ -597,10 +593,10 @@ int32_t AddFilter()
     const int32_t filterId = InputManager::GetInstance()->AddInputEventFilter(filter, 220, touchTags);
     return filterId;
 }
-void PrintFilter(const std::string title, const std::set<std::pair<std::string, std::string>> &s)
+void PrintFilter(const std::string title, const std::set<std::pair<std::string, std::string>>& s)
 {
     MMI_HILOGI("title:%{public}s, size:%{public}zu", title.c_str(), s.size());
-    for (const auto &[priority, filterId] : s) {
+    for (const auto& [priority, filterId] : s) {
         MMI_HILOGI("priority:%{public}s,filterId:%{pulbic}s", priority.c_str(), filterId.c_str());
     }
 };

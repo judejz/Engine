@@ -99,7 +99,7 @@ struct ParamValueType {
 };
 #pragma pack()
 
-enum ValueType: uint8_t {
+enum ValueType : uint8_t {
     // Unknown value
     UNKNOWN = 0,
 
@@ -140,7 +140,7 @@ enum ValueType: uint8_t {
     STRING,
 };
 
-enum EncodeType: int8_t {
+enum EncodeType : int8_t {
     // Varint encoding
     VARINT = 0,
 

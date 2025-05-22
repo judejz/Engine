@@ -29,10 +29,10 @@ class NapiAudioManagerMicStateChangeCallback : public AudioManagerMicStateChange
 public:
     explicit NapiAudioManagerMicStateChangeCallback(napi_env env);
     virtual ~NapiAudioManagerMicStateChangeCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
     bool IsSameCallback(const napi_value args);
     void RemoveCallbackReference(const napi_value args);
-    void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) override;
+    void OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent) override;
 
 private:
     struct AudioManagerMicStateChangeJsCallback {
@@ -41,8 +41,8 @@ private:
         MicStateChangeEvent micStateChangeEvent;
     };
 
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackMicStateChange(std::unique_ptr<AudioManagerMicStateChangeJsCallback> &jsCb);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
+    void OnJsCallbackMicStateChange(std::unique_ptr<AudioManagerMicStateChangeJsCallback>& jsCb);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;

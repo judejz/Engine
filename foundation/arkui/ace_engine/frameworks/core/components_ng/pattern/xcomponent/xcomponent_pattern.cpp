@@ -62,7 +62,7 @@ constexpr int64_t INCREASE_CPU_TIME_ONCE = 4000000000; // 4s(unit: ns)
 constexpr double INFLEXION = 0.35;
 constexpr double FLING_FRICTION = 0.002;
 constexpr double GRAVITY = 9.8;
-const double DECELERATION  = log(0.78) / log(0.9);
+const double DECELERATION = log(0.78) / log(0.9);
 const double DECEL_MINUS_ONE = DECELERATION - 1.0;
 constexpr int32_t MAX_SLIE_TIME = 5000;
 constexpr int32_t SECOND_UNIT = 1000;
@@ -347,8 +347,7 @@ void XComponentPattern::RegisterRenderContextCallBack()
             transformRelativeOffset.GetY() + xcomponentNodeOffset.GetY(), xcomponentNodeSize.Width(),
             xcomponentNodeSize.Height());
         if (pattern->renderSurface_) {
-            pattern->renderSurface_->SetExtSurfaceBoundsSync(rect.Left(), rect.Top(),
-                rect.Width(), rect.Height());
+            pattern->renderSurface_->SetExtSurfaceBoundsSync(rect.Left(), rect.Top(), rect.Width(), rect.Height());
         }
     };
     renderContextForSurface_->SetSurfaceChangedCallBack(OnAreaChangedCallBack);
@@ -972,24 +971,28 @@ void XComponentPattern::ReportSlideToRss()
     auto* context = host->GetContext();
     CHECK_NULL_VOID(context);
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
-    uiTaskExecutor.PostDelayedTask([weakThis = WeakClaim(this)] {
-        auto self = weakThis.Upgrade();
-        CHECK_NULL_VOID(self);
-        self->slideCount_ ++;
-        ResSchedReport::GetInstance().ResSchedDataReport("slide_on");
-    }, DELAY_TIME, "ArkUIXComponentSlideOn");
-    uiTaskExecutor.PostDelayedTask([weakThis = WeakClaim(this)] {
-        auto self = weakThis.Upgrade();
-        CHECK_NULL_VOID(self);
-        self->slideCount_ --;
-        if (self->slideCount_ == 0) {
-            ResSchedReport::GetInstance().ResSchedDataReport("slide_off");
-        }
-    }, GetFlingDuration(GetUpVelocity(lastTouchInfo_, touchEventPoint_)) + DELAY_TIME, "ArkUIXComponentSlideOff");
+    uiTaskExecutor.PostDelayedTask(
+        [weakThis = WeakClaim(this)] {
+            auto self = weakThis.Upgrade();
+            CHECK_NULL_VOID(self);
+            self->slideCount_++;
+            ResSchedReport::GetInstance().ResSchedDataReport("slide_on");
+        },
+        DELAY_TIME, "ArkUIXComponentSlideOn");
+    uiTaskExecutor.PostDelayedTask(
+        [weakThis = WeakClaim(this)] {
+            auto self = weakThis.Upgrade();
+            CHECK_NULL_VOID(self);
+            self->slideCount_--;
+            if (self->slideCount_ == 0) {
+                ResSchedReport::GetInstance().ResSchedDataReport("slide_off");
+            }
+        },
+        GetFlingDuration(GetUpVelocity(lastTouchInfo_, touchEventPoint_)) + DELAY_TIME, "ArkUIXComponentSlideOff");
 }
 
-float XComponentPattern::GetUpVelocity(OH_NativeXComponent_TouchEvent lastMoveInfo,
-    OH_NativeXComponent_TouchEvent upEventInfo)
+float XComponentPattern::GetUpVelocity(
+    OH_NativeXComponent_TouchEvent lastMoveInfo, OH_NativeXComponent_TouchEvent upEventInfo)
 {
     float distance = sqrt(pow(lastMoveInfo.x - upEventInfo.x, SQUARE) + pow(lastMoveInfo.y - upEventInfo.y, SQUARE));
     int64_t time = abs(lastMoveInfo.timeStamp - upEventInfo.timeStamp);
@@ -998,7 +1001,6 @@ float XComponentPattern::GetUpVelocity(OH_NativeXComponent_TouchEvent lastMoveIn
     }
     return distance * DISTANCE_UNIT / (time / SECOND_UNIT); // unit: pixel/ms
 }
-
 
 int XComponentPattern::GetFlingDuration(float velocity)
 {
@@ -1175,8 +1177,7 @@ std::vector<OH_NativeXComponent_HistoricalPoint> XComponentPattern::SetHistoryPo
 
 void XComponentPattern::FireExternalEvent(
     RefPtr<NG::PipelineContext> context, const std::string& componentId, const uint32_t nodeId, const bool isDestroy)
-{
-}
+{}
 
 ExternalEvent XComponentPattern::CreateExternalEvent()
 {

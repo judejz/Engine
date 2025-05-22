@@ -64,19 +64,19 @@ void VerticesFuzzTest000(const uint8_t* data, size_t size)
     std::shared_ptr<Data> data1 = ver.Serialize();
     ver.Deserialize(data1);
     if (positions != nullptr) {
-        delete [] positions;
+        delete[] positions;
         positions = nullptr;
     }
     if (texs != nullptr) {
-        delete [] texs;
+        delete[] texs;
         texs = nullptr;
     }
     if (colors != nullptr) {
-        delete [] colors;
+        delete[] colors;
         colors = nullptr;
     }
     if (indices != nullptr) {
-        delete [] indices;
+        delete[] indices;
         indices = nullptr;
     }
 }
@@ -92,8 +92,8 @@ void VerticesFuzzTest001(const uint8_t* data, size_t size)
     uint32_t flags = GetObject<uint32_t>() % ARRAY_MAX_SIZE;
     uint32_t mode = GetObject<uint32_t>();
 
-    Vertices::Builder builder = Vertices::Builder(static_cast<VertexMode>(mode % MATH_THREE), vertexCount, indexCount,
-        flags);
+    Vertices::Builder builder =
+        Vertices::Builder(static_cast<VertexMode>(mode % MATH_THREE), vertexCount, indexCount, flags);
     builder.IsValid();
     builder.Positions();
     builder.Indices();

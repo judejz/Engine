@@ -44,9 +44,10 @@
 
 class InputManagerCommand {
 public:
-    int32_t ParseCommand(int32_t argc, char *argv[]);
+    int32_t ParseCommand(int32_t argc, char* argv[]);
     int32_t ConnectService();
     void ShowUsage();
+
 private:
     void InitializeMouseDeathStub();
 };
@@ -72,13 +73,7 @@ constexpr int32_t BUTTON_PARAM_SIZE = 8;
 constexpr int32_t KEY_PARAM_SIZE = 5;
 constexpr int32_t KEY_TIME_PARAM_SIZE = 6;
 constexpr int32_t INTERVAL_TIME_MS = 100;
-enum JoystickEvent {
-    JOYSTICK_BUTTON_UP,
-    JOYSTICK_BUTTON_PRESS,
-    JOYSTICK_MOVE,
-    JOYSTICK_CLICK,
-    JOYSTICK_INTERVAL
-};
+enum JoystickEvent { JOYSTICK_BUTTON_UP, JOYSTICK_BUTTON_PRESS, JOYSTICK_MOVE, JOYSTICK_CLICK, JOYSTICK_INTERVAL };
 struct JoystickInfo {
     int32_t buttonId { -1 };
     int32_t absValue { -1 };
@@ -87,7 +82,7 @@ struct JoystickInfo {
 };
 } // namespace
 
-void InputManagerCommand::SleepAndUpdateTime(int64_t &currentTimeMs)
+void InputManagerCommand::SleepAndUpdateTime(int64_t& currentTimeMs)
 {
     int64_t nowEndSysTimeMs = GetSysClockTime() / TIME_TRANSITION;
     int64_t sleepTimeMs = BLOCK_TIME_MS - (nowEndSysTimeMs - currentTimeMs) % BLOCK_TIME_MS;
@@ -95,8 +90,8 @@ void InputManagerCommand::SleepAndUpdateTime(int64_t &currentTimeMs)
     currentTimeMs = nowEndSysTimeMs + sleepTimeMs;
 }
 
-int32_t InputManagerCommand::NextPos(int64_t begTimeMs, int64_t curtTimeMs, int32_t totalTimeMs,
-    int32_t begPos, int32_t endPos)
+int32_t InputManagerCommand::NextPos(
+    int64_t begTimeMs, int64_t curtTimeMs, int32_t totalTimeMs, int32_t begPos, int32_t endPos)
 {
     int64_t endTimeMs = 0;
     if (!AddInt64(begTimeMs, totalTimeMs, endTimeMs)) {
@@ -126,53 +121,29 @@ int32_t InputManagerCommand::NextPos(int64_t begTimeMs, int64_t curtTimeMs, int3
     return retPos < endPos ? endPos : retPos;
 }
 
-int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
+int32_t InputManagerCommand::ParseCommand(int32_t argc, char* argv[])
 {
-    struct option headOptions[] = {
-        {"mouse", no_argument, nullptr, 'M'},
-        {"keyboard", no_argument, nullptr, 'K'},
-        {"touch", no_argument, nullptr, 'T'},
-        {"joystick", no_argument, nullptr, 'J'},
-        {"help", no_argument, nullptr, '?'},
-        {nullptr, 0, nullptr, 0}
-    };
+    struct option headOptions[] = { { "mouse", no_argument, nullptr, 'M' }, { "keyboard", no_argument, nullptr, 'K' },
+        { "touch", no_argument, nullptr, 'T' }, { "joystick", no_argument, nullptr, 'J' },
+        { "help", no_argument, nullptr, '?' }, { nullptr, 0, nullptr, 0 } };
 
-    struct option mouseSensorOptions[] = {
-        {"move", required_argument, nullptr, 'm'},
-        {"click", required_argument, nullptr, 'c'},
-        {"double_click", required_argument, nullptr, 'b'},
-        {"down", required_argument, nullptr, 'd'},
-        {"up", required_argument, nullptr, 'u'},
-        {"scroll", required_argument, nullptr, 's'},
-        {"drag", required_argument, nullptr, 'g'},
-        {"interval", required_argument, nullptr, 'i'},
-        {nullptr, 0, nullptr, 0}
-    };
-    struct option keyboardSensorOptions[] = {
-        {"down", required_argument, nullptr, 'd'},
-        {"up", required_argument, nullptr, 'u'},
-        {"long_press", required_argument, nullptr, 'l'},
-        {"interval", required_argument, nullptr, 'i'},
-        {nullptr, 0, nullptr, 0}
-    };
-    struct option touchSensorOptions[] = {
-        {"move", required_argument, nullptr, 'm'},
-        {"down", required_argument, nullptr, 'd'},
-        {"up", required_argument, nullptr, 'u'},
-        {"click", required_argument, nullptr, 'c'},
-        {"interval", required_argument, nullptr, 'i'},
-        {"drag", required_argument, nullptr, 'g'},
-        {"knuckle", no_argument, nullptr, 'k'},
-        {nullptr, 0, nullptr, 0}
-    };
-    struct option joystickSensorOptions[] = {
-        {"move", required_argument, nullptr, 'm'},
-        {"down", required_argument, nullptr, 'd'},
-        {"up", required_argument, nullptr, 'u'},
-        {"click", required_argument, nullptr, 'c'},
-        {"interval", required_argument, nullptr, 'i'},
-        {nullptr, 0, nullptr, 0}
-    };
+    struct option mouseSensorOptions[] = { { "move", required_argument, nullptr, 'm' },
+        { "click", required_argument, nullptr, 'c' }, { "double_click", required_argument, nullptr, 'b' },
+        { "down", required_argument, nullptr, 'd' }, { "up", required_argument, nullptr, 'u' },
+        { "scroll", required_argument, nullptr, 's' }, { "drag", required_argument, nullptr, 'g' },
+        { "interval", required_argument, nullptr, 'i' }, { nullptr, 0, nullptr, 0 } };
+    struct option keyboardSensorOptions[] = { { "down", required_argument, nullptr, 'd' },
+        { "up", required_argument, nullptr, 'u' }, { "long_press", required_argument, nullptr, 'l' },
+        { "interval", required_argument, nullptr, 'i' }, { nullptr, 0, nullptr, 0 } };
+    struct option touchSensorOptions[] = { { "move", required_argument, nullptr, 'm' },
+        { "down", required_argument, nullptr, 'd' }, { "up", required_argument, nullptr, 'u' },
+        { "click", required_argument, nullptr, 'c' }, { "interval", required_argument, nullptr, 'i' },
+        { "drag", required_argument, nullptr, 'g' }, { "knuckle", no_argument, nullptr, 'k' },
+        { nullptr, 0, nullptr, 0 } };
+    struct option joystickSensorOptions[] = { { "move", required_argument, nullptr, 'm' },
+        { "down", required_argument, nullptr, 'd' }, { "up", required_argument, nullptr, 'u' },
+        { "click", required_argument, nullptr, 'c' }, { "interval", required_argument, nullptr, 'i' },
+        { nullptr, 0, nullptr, 0 } };
     int32_t c = 0;
     int32_t optionIndex = 0;
     optind = 0;
@@ -190,10 +161,8 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 std::cout << "too few arguments to function" << std::endl;
                                 return RET_ERR;
                             }
-                            auto isTraceOption = [](const std::string &opt1) {
-                                return opt1 == std::string("--trace");
-                            };
-                            auto traceMode = [isTraceOption](int32_t argCount, char *argvOffset[]) -> bool {
+                            auto isTraceOption = [](const std::string& opt1) { return opt1 == std::string("--trace"); };
+                            auto traceMode = [isTraceOption](int32_t argCount, char* argvOffset[]) -> bool {
                                 if (argCount <= 3) {
                                     return false;
                                 }
@@ -239,12 +208,10 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 int32_t totalTimeMs = 1000;
                                 bool foundTraceOption = false;
                                 if (argc - optind >= 3) {
-                                    if ((!StrToInt(optarg, px1)) ||
-                                        (!StrToInt(argv[optind], py1)) ||
-                                        (!StrToInt(argv[optind + 1], px2)) ||
-                                        (!StrToInt(argv[optind + 2], py2))) {
-                                            std::cout << "invalid coordinate value" << std::endl;
-                                            return RET_ERR;
+                                    if ((!StrToInt(optarg, px1)) || (!StrToInt(argv[optind], py1)) ||
+                                        (!StrToInt(argv[optind + 1], px2)) || (!StrToInt(argv[optind + 2], py2))) {
+                                        std::cout << "invalid coordinate value" << std::endl;
+                                        return RET_ERR;
                                     }
                                     optind += 3;
                                 }
@@ -259,7 +226,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                             foundTraceOption = true;
                                         } else {
                                             std::cout << "invalid option, the 5th position parameter must be --trace"
-                                                << std::endl;
+                                                      << std::endl;
                                             return RET_ERR;
                                         }
                                     } else if (!StrToInt(arg5, totalTimeMs)) {
@@ -276,7 +243,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                     std::string arg6 = argv[optind];
                                     if (!isTraceOption(arg6)) {
                                         std::cout << "invalid option, the 6th position parameter must be --trace"
-                                            << std::endl;
+                                                  << std::endl;
                                         return RET_ERR;
                                     }
                                     optind++;
@@ -285,14 +252,13 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 static const int64_t minTotalTimeMs = 1;
                                 static const int64_t maxTotalTimeMs = 15000;
                                 if ((totalTimeMs < minTotalTimeMs) || (totalTimeMs > maxTotalTimeMs)) {
-                                    std::cout << "total time is out of range:"
-                                        << minTotalTimeMs << " <= " << totalTimeMs << " <= " << maxTotalTimeMs
-                                        << std::endl;
+                                    std::cout << "total time is out of range:" << minTotalTimeMs
+                                              << " <= " << totalTimeMs << " <= " << maxTotalTimeMs << std::endl;
                                     return RET_ERR;
                                 }
                                 std::cout << "start coordinate: (" << px1 << ", " << py1 << ")" << std::endl;
                                 std::cout << "  end coordinate: (" << px2 << ", " << py2 << ")" << std::endl;
-                                std::cout << "     total times: "  << totalTimeMs << " ms"      << std::endl;
+                                std::cout << "     total times: " << totalTimeMs << " ms" << std::endl;
                                 std::cout << "      trace mode: " << std::boolalpha << foundTraceOption << std::endl;
                                 auto pointerEvent = PointerEvent::Create();
                                 CHKPR(pointerEvent, ERROR_NULL_POINTER);
@@ -408,8 +374,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             pointerEvent->AddPointerItem(item);
                             pointerEvent->SetButtonPressed(buttonId);
                             pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_AXIS_BEGIN);
-                            pointerEvent->SetAxisValue(PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL,
-                                scrollValue);
+                            pointerEvent->SetAxisValue(PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL, scrollValue);
                             pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
                             InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
 
@@ -419,8 +384,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             pointerEvent->AddPointerItem(item);
                             pointerEvent->SetButtonPressed(buttonId);
                             pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_AXIS_UPDATE);
-                            pointerEvent->SetAxisValue(PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL,
-                                scrollValue);
+                            pointerEvent->SetAxisValue(PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL, scrollValue);
                             pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
                             InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
 
@@ -430,8 +394,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             pointerEvent->AddPointerItem(item);
                             pointerEvent->SetButtonPressed(buttonId);
                             pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_AXIS_END);
-                            pointerEvent->SetAxisValue(PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL,
-                                scrollValue);
+                            pointerEvent->SetAxisValue(PointerEvent::AxisType::AXIS_TYPE_SCROLL_VERTICAL, scrollValue);
                             pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
                             InputManager::GetInstance()->SimulateInputEvent(pointerEvent);
                             break;
@@ -486,8 +449,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 std::cout << "wrong number of parameters" << std::endl;
                                 return RET_ERR;
                             }
-                            if (!StrToInt(optarg, px) ||
-                                !StrToInt(argv[optind], py)) {
+                            if (!StrToInt(optarg, px) || !StrToInt(argv[optind], py)) {
                                 std::cout << "invalid coordinate value" << std::endl;
                                 return RET_ERR;
                             }
@@ -513,25 +475,27 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             }
                             if ((buttonId < minButtonId) || (buttonId > maxButtonId)) {
                                 std::cout << "button is out of range:" << minButtonId << " < " << buttonId << " < "
-                                    << maxButtonId << std::endl;
+                                          << maxButtonId << std::endl;
                                 return RET_ERR;
                             }
                             if ((pressTimeMs < minPressTimeMs) || (pressTimeMs > maxPressTimeMs)) {
-                                std::cout << "press time is out of range:" << minPressTimeMs << " ms" << " < "
-                                    << pressTimeMs << " < " << maxPressTimeMs << " ms" << std::endl;
+                                std::cout << "press time is out of range:" << minPressTimeMs << " ms"
+                                          << " < " << pressTimeMs << " < " << maxPressTimeMs << " ms" << std::endl;
                                 return RET_ERR;
                             }
                             if ((clickIntervalTimeMs < minClickIntervalTimeMs) ||
                                 (clickIntervalTimeMs > maxClickIntervalTimeMs)) {
-                                std::cout << "click interval time is out of range:" << minClickIntervalTimeMs << " ms"
-                                    " < " << clickIntervalTimeMs << " < " << maxClickIntervalTimeMs << " ms"
-                                    << std::endl;
+                                std::cout << "click interval time is out of range:" << minClickIntervalTimeMs
+                                          << " ms"
+                                             " < "
+                                          << clickIntervalTimeMs << " < " << maxClickIntervalTimeMs << " ms"
+                                          << std::endl;
                                 return RET_ERR;
                             }
-                            std::cout << "   coordinate: ("<< px << ", "  << py << ")" << std::endl;
-                            std::cout << "    button id: " << buttonId    << std::endl;
+                            std::cout << "   coordinate: (" << px << ", " << py << ")" << std::endl;
+                            std::cout << "    button id: " << buttonId << std::endl;
                             std::cout << "   press time: " << pressTimeMs << " ms" << std::endl;
-                            std::cout << "interval time: " << clickIntervalTimeMs  << " ms" << std::endl;
+                            std::cout << "interval time: " << clickIntervalTimeMs << " ms" << std::endl;
                             auto pointerEvent = PointerEvent::Create();
                             CHKPR(pointerEvent, ERROR_NULL_POINTER);
                             pointerEvent->SetSourceType(PointerEvent::SOURCE_TYPE_MOUSE);
@@ -577,12 +541,10 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 return RET_ERR;
                             }
                             if (argc >= 7) {
-                                if ((!StrToInt(optarg, px1)) ||
-                                    (!StrToInt(argv[optind], py1)) ||
-                                    (!StrToInt(argv[optind + 1], px2)) ||
-                                    (!StrToInt(argv[optind + 2], py2))) {
-                                        std::cout << "Invalid coordinate value" << std::endl;
-                                        return RET_ERR;
+                                if ((!StrToInt(optarg, px1)) || (!StrToInt(argv[optind], py1)) ||
+                                    (!StrToInt(argv[optind + 1], px2)) || (!StrToInt(argv[optind + 2], py2))) {
+                                    std::cout << "Invalid coordinate value" << std::endl;
+                                    return RET_ERR;
                                 }
                             }
                             if ((px1 < 0) || (py1 < 0) || (px2 < 0) || (py2 < 0)) {
@@ -598,14 +560,14 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             static const int64_t minTotalTimeMs = 1;
                             static const int64_t maxTotalTimeMs = 15000;
                             if ((totalTimeMs < minTotalTimeMs) || (totalTimeMs > maxTotalTimeMs)) {
-                                std::cout << "Total time is out of range:"
-                                    << minTotalTimeMs << "ms" << " <= " << totalTimeMs << "ms" << " <= "
-                                    << maxTotalTimeMs << "ms" << std::endl;
+                                std::cout << "Total time is out of range:" << minTotalTimeMs << "ms"
+                                          << " <= " << totalTimeMs << "ms"
+                                          << " <= " << maxTotalTimeMs << "ms" << std::endl;
                                 return RET_ERR;
                             }
-                            std::cout << "start coordinate: (" << px1 << ", "  << py1 << ")" << std::endl;
-                            std::cout << "  end coordinate: (" << px2 << ", "  << py2 << ")" << std::endl;
-                            std::cout << "      total time: "  << totalTimeMs  << "ms"       << std::endl;
+                            std::cout << "start coordinate: (" << px1 << ", " << py1 << ")" << std::endl;
+                            std::cout << "  end coordinate: (" << px2 << ", " << py2 << ")" << std::endl;
+                            std::cout << "      total time: " << totalTimeMs << "ms" << std::endl;
                             auto pointerEvent = PointerEvent::Create();
                             CHKPR(pointerEvent, ERROR_NULL_POINTER);
                             PointerEvent::PointerItem item;
@@ -752,7 +714,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 iter = downKey.erase(iter);
                                 break;
                             } else {
-                                std::cout << "please press the " << keyCode << " key first "<< std::endl;
+                                std::cout << "please press the " << keyCode << " key first " << std::endl;
                                 return EVENT_REG_FAIL;
                             }
                         }
@@ -778,19 +740,19 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             static constexpr int32_t minKeyCode = 0;
                             static constexpr int32_t maxKeyCode = 5000;
                             if ((keyCode < minKeyCode) || (keyCode > maxKeyCode)) {
-                                std::cout << "key code is out of range:" << minKeyCode << " <= "
-                                    << keyCode << " <= " << maxKeyCode << std::endl;
+                                std::cout << "key code is out of range:" << minKeyCode << " <= " << keyCode
+                                          << " <= " << maxKeyCode << std::endl;
                                 return RET_ERR;
                             }
                             static constexpr int32_t minPressTimeMs = 3000;
                             static constexpr int32_t maxPressTimeMs = 15000;
                             if ((pressTimeMs < minPressTimeMs) || (pressTimeMs > maxPressTimeMs)) {
-                                std::cout << "press time is out of range:" << minPressTimeMs << " ms" << " <= "
-                                    << pressTimeMs << " <= " << maxPressTimeMs << " ms" << std::endl;
+                                std::cout << "press time is out of range:" << minPressTimeMs << " ms"
+                                          << " <= " << pressTimeMs << " <= " << maxPressTimeMs << " ms" << std::endl;
                                 return RET_ERR;
                             }
                             std::cout << " key code: " << keyCode << std::endl
-                                << "long press time: " << pressTimeMs << " ms" << std::endl;
+                                      << "long press time: " << pressTimeMs << " ms" << std::endl;
                             auto keyEvent = KeyEvent::Create();
                             if (keyEvent == nullptr) {
                                 std::cout << "failed to create input event object" << std::endl;
@@ -863,21 +825,17 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             }
                             if (argv[optind + 3] == nullptr || argv[optind + 3][0] == '-') {
                                 totalTimeMs = TOTAL_TIME_MS;
-                                if ((!StrToInt(optarg, px1)) ||
-                                    (!StrToInt(argv[optind], py1)) ||
-                                    (!StrToInt(argv[optind + 1], px2)) ||
-                                    (!StrToInt(argv[optind + 2], py2))) {
-                                        std::cout << "invalid coordinate value" << std::endl;
-                                        return EVENT_REG_FAIL;
+                                if ((!StrToInt(optarg, px1)) || (!StrToInt(argv[optind], py1)) ||
+                                    (!StrToInt(argv[optind + 1], px2)) || (!StrToInt(argv[optind + 2], py2))) {
+                                    std::cout << "invalid coordinate value" << std::endl;
+                                    return EVENT_REG_FAIL;
                                 }
                             } else {
-                                if ((!StrToInt(optarg, px1)) ||
-                                    (!StrToInt(argv[optind], py1)) ||
-                                    (!StrToInt(argv[optind + 1], px2)) ||
-                                    (!StrToInt(argv[optind + 2], py2)) ||
+                                if ((!StrToInt(optarg, px1)) || (!StrToInt(argv[optind], py1)) ||
+                                    (!StrToInt(argv[optind + 1], px2)) || (!StrToInt(argv[optind + 2], py2)) ||
                                     (!StrToInt(argv[optind + 3], totalTimeMs))) {
-                                        std::cout << "invalid coordinate value or total times" << std::endl;
-                                        return EVENT_REG_FAIL;
+                                    std::cout << "invalid coordinate value or total times" << std::endl;
+                                    return EVENT_REG_FAIL;
                                 }
                             }
                             if ((px1 < 0) || (py1 < 0) || (px2 < 0) || (py2 < 0)) {
@@ -888,12 +846,14 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             const int64_t maxTotalTimeMs = 15000;
                             if ((totalTimeMs < minTotalTimeMs) || (totalTimeMs > maxTotalTimeMs)) {
                                 std::cout << "total time is out of range:" << std::endl;
-                                std::cout << minTotalTimeMs << " <= " << "total times" << " <= " << maxTotalTimeMs;
+                                std::cout << minTotalTimeMs << " <= "
+                                          << "total times"
+                                          << " <= " << maxTotalTimeMs;
                                 std::cout << std::endl;
                                 return EVENT_REG_FAIL;
                             }
-                            std::cout << "start coordinate: ("<< px1 << ", "  << py1 << ")" << std::endl;
-                            std::cout << "  end coordinate: ("<< px2 << ", "  << py2 << ")" << std::endl;
+                            std::cout << "start coordinate: (" << px1 << ", " << py1 << ")" << std::endl;
+                            std::cout << "  end coordinate: (" << px2 << ", " << py2 << ")" << std::endl;
                             std::cout << "     total times: " << totalTimeMs << " ms" << std::endl;
                             auto pointerEvent = PointerEvent::Create();
                             CHKPR(pointerEvent, ERROR_NULL_POINTER);
@@ -1008,15 +968,13 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                         case 'c': {
                             int32_t intervalTimeMs = 0;
                             if (argc == KEY_PARAM_SIZE) {
-                                if (!StrToInt(optarg, px1) ||
-                                    !StrToInt(argv[optind], py1)) {
+                                if (!StrToInt(optarg, px1) || !StrToInt(argv[optind], py1)) {
                                     std::cout << "input coordinate error" << std::endl;
                                     return RET_ERR;
                                 }
                                 intervalTimeMs = INTERVAL_TIME_MS;
                             } else if (argc == KEY_TIME_PARAM_SIZE) {
-                                if (!StrToInt(optarg, px1) ||
-                                    !StrToInt(argv[optind], py1) ||
+                                if (!StrToInt(optarg, px1) || !StrToInt(argv[optind], py1) ||
                                     !StrToInt(argv[optind + 1], intervalTimeMs)) {
                                     std::cout << "input coordinate or time error" << std::endl;
                                     return RET_ERR;
@@ -1036,8 +994,8 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 std::cout << "Coordinate value must be greater than 0" << std::endl;
                                 return RET_ERR;
                             }
-                            std::cout << "   click coordinate: ("<< px1 << ", "  << py1 << ")" << std::endl;
-                            std::cout << "click interval time: " << intervalTimeMs      << "ms" << std::endl;
+                            std::cout << "   click coordinate: (" << px1 << ", " << py1 << ")" << std::endl;
+                            std::cout << "click interval time: " << intervalTimeMs << "ms" << std::endl;
                             auto pointerEvent = PointerEvent::Create();
                             CHKPR(pointerEvent, ERROR_NULL_POINTER);
                             PointerEvent::PointerItem item;
@@ -1088,22 +1046,18 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                             totalTimeMs = TOTAL_TIME_MS;
                             int32_t pressTimems = 500;
                             if (argc == moveArgcSeven) {
-                                if ((!StrToInt(optarg, px1)) ||
-                                    (!StrToInt(argv[optind], py1)) ||
-                                    (!StrToInt(argv[optind + 1], px2)) ||
-                                    (!StrToInt(argv[optind + 2], py2))) {
-                                        std::cout << "invalid coordinate value" << std::endl;
-                                        return RET_ERR;
+                                if ((!StrToInt(optarg, px1)) || (!StrToInt(argv[optind], py1)) ||
+                                    (!StrToInt(argv[optind + 1], px2)) || (!StrToInt(argv[optind + 2], py2))) {
+                                    std::cout << "invalid coordinate value" << std::endl;
+                                    return RET_ERR;
                                 }
                             } else {
-                                if ((!StrToInt(optarg, px1)) ||
-                                    (!StrToInt(argv[optind], py1)) ||
-                                    (!StrToInt(argv[optind + 1], px2)) ||
-                                    (!StrToInt(argv[optind + 2], py2)) ||
+                                if ((!StrToInt(optarg, px1)) || (!StrToInt(argv[optind], py1)) ||
+                                    (!StrToInt(argv[optind + 1], px2)) || (!StrToInt(argv[optind + 2], py2)) ||
                                     (!StrToInt(argv[optind + 3], pressTimems)) ||
                                     (!StrToInt(argv[optind + 4], totalTimeMs))) {
-                                        std::cout << "invalid input coordinate or time" << std::endl;
-                                        return RET_ERR;
+                                    std::cout << "invalid input coordinate or time" << std::endl;
+                                    return RET_ERR;
                                 }
                             }
                             if ((px1 < 0) || (py1 < 0) || (px2 < 0) || (py2 < 0)) {
@@ -1123,7 +1077,7 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                                 return RET_ERR;
                             }
                             const int32_t minMoveTimeMs = 500;
-                            if ((totalTimeMs -  pressTimems) <  minMoveTimeMs) {
+                            if ((totalTimeMs - pressTimems) < minMoveTimeMs) {
                                 std::cout << "move time is out of range" << std::endl;
                                 return RET_ERR;
                             }
@@ -1293,9 +1247,9 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
                         std::cout << "Injection failed" << std::endl;
                         return EVENT_REG_FAIL;
                     }
-                    for (const auto &it : state) {
+                    for (const auto& it : state) {
                         if (it.first == JOYSTICK_BUTTON_PRESS) {
-                            std::cout << "Press down " << it.second.buttonId <<std::endl;
+                            std::cout << "Press down " << it.second.buttonId << std::endl;
                             pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_BUTTON_DOWN);
                             pointerEvent->SetButtonId(it.second.buttonId);
                             pointerEvent->SetButtonPressed(it.second.buttonId);
@@ -1353,13 +1307,10 @@ int32_t InputManagerCommand::ParseCommand(int32_t argc, char *argv[])
     return ERR_OK;
 }
 
-int32_t InputManagerCommand::KnuckleGestureInputProcess(int32_t argc, char *argv[], int32_t c, int32_t optionIndex)
+int32_t InputManagerCommand::KnuckleGestureInputProcess(int32_t argc, char* argv[], int32_t c, int32_t optionIndex)
 {
-    struct option knuckleGestureSensorOptions[] = {
-        {"single_finger_double_click", required_argument, nullptr, 's'},
-        {"double_finger_double_click", required_argument, nullptr, 'd'},
-        {nullptr, 0, nullptr, 0}
-    };
+    struct option knuckleGestureSensorOptions[] = { { "single_finger_double_click", required_argument, nullptr, 's' },
+        { "double_finger_double_click", required_argument, nullptr, 'd' }, { nullptr, 0, nullptr, 0 } };
 
     while ((c = getopt_long(argc, argv, "s:d:", knuckleGestureSensorOptions, &optionIndex)) != -1) {
         switch (c) {
@@ -1381,7 +1332,7 @@ int32_t InputManagerCommand::KnuckleGestureInputProcess(int32_t argc, char *argv
     return ERR_OK;
 }
 
-int32_t InputManagerCommand::SingleKnuckleGestureProcesser(int32_t argc, char *argv[])
+int32_t InputManagerCommand::SingleKnuckleGestureProcesser(int32_t argc, char* argv[])
 {
     int32_t knuckleUinputArgc = 8;
     int32_t intervalTimeMs = 0;
@@ -1422,8 +1373,8 @@ int32_t InputManagerCommand::SingleKnuckleGestureProcesser(int32_t argc, char *a
         std::cout << "Coordinate value must be greater than 0" << std::endl;
         return RET_ERR;
     }
-    std::cout << "single knuckle first down coordinate: ("<< firstDownX << ", " << firstDownY << ")" << std::endl;
-    std::cout << "single knuckle second down coordinate: ("<< secondDownX << ", "  << secondDownY << ")" << std::endl;
+    std::cout << "single knuckle first down coordinate: (" << firstDownX << ", " << firstDownY << ")" << std::endl;
+    std::cout << "single knuckle second down coordinate: (" << secondDownX << ", " << secondDownY << ")" << std::endl;
     std::cout << "single knuckle interval time: " << intervalTimeMs << "ms" << std::endl;
     SingleKnuckleClickEvent(firstDownX, firstDownY);
     std::this_thread::sleep_for(std::chrono::milliseconds(intervalTimeMs));
@@ -1431,7 +1382,7 @@ int32_t InputManagerCommand::SingleKnuckleGestureProcesser(int32_t argc, char *a
     return ERR_OK;
 }
 
-int32_t InputManagerCommand::DoubleKnuckleGestureProcesser(int32_t argc, char *argv[])
+int32_t InputManagerCommand::DoubleKnuckleGestureProcesser(int32_t argc, char* argv[])
 {
     int32_t knuckleUinputArgc = 8;
     int32_t intervalTimeMs = 0;
@@ -1472,8 +1423,8 @@ int32_t InputManagerCommand::DoubleKnuckleGestureProcesser(int32_t argc, char *a
         std::cout << "Coordinate value must be greater than 0" << std::endl;
         return RET_ERR;
     }
-    std::cout << "double knukle first click coordinate: ("<< firstDownX << ", "  << firstDownY << ")" << std::endl;
-    std::cout << "double knukle second click coordinate: ("<< secondDownX << ", "  << secondDownY << ")" << std::endl;
+    std::cout << "double knukle first click coordinate: (" << firstDownX << ", " << firstDownY << ")" << std::endl;
+    std::cout << "double knukle second click coordinate: (" << secondDownX << ", " << secondDownY << ")" << std::endl;
     std::cout << "double knuckle interval time: " << intervalTimeMs << "ms" << std::endl;
 
     DoubleKnuckleClickEvent(firstDownX, firstDownY);
@@ -1482,8 +1433,8 @@ int32_t InputManagerCommand::DoubleKnuckleGestureProcesser(int32_t argc, char *a
     return ERR_OK;
 }
 
-bool InputManagerCommand::IsCoordinateInvalid(int32_t firstDownX, int32_t firstDownY, int32_t secondDownX,
-    int32_t secondDownY)
+bool InputManagerCommand::IsCoordinateInvalid(
+    int32_t firstDownX, int32_t firstDownY, int32_t secondDownX, int32_t secondDownY)
 {
     return firstDownX < 0 || firstDownY < 0 || secondDownX < 0 || secondDownY < 0;
 }
@@ -1556,33 +1507,33 @@ int32_t InputManagerCommand::DoubleKnuckleClickEvent(int32_t downX, int32_t down
 
 void InputManagerCommand::PrintMouseUsage()
 {
-    std::cout << "-m <dx> <dy>              --move   <dx> <dy>  -move to relative position (dx,dy),"    << std::endl;
+    std::cout << "-m <dx> <dy>              --move   <dx> <dy>  -move to relative position (dx,dy)," << std::endl;
     std::cout << "   <dx1> <dy1> <dx2> <dy2> [smooth time] --trace -dx1 dy1 to dx2 dy2 smooth movement" << std::endl;
-    std::cout << "-d <key>                  --down   key        -press down a button, "                 << std::endl;
+    std::cout << "-d <key>                  --down   key        -press down a button, " << std::endl;
     std::cout << "                                               0 is the left button, 1 is the right," << std::endl;
-    std::cout << "                                               2 is the middle"   << std::endl;
+    std::cout << "                                               2 is the middle" << std::endl;
     std::cout << "-u <key>                  --up     <key>      -release a button " << std::endl;
     std::cout << "-c <key>                  --click  <key>      -press the left button down,then raise" << std::endl;
     std::cout << "-b <dx1> <dy1> <id> [press time] [click interval time]                --double click" << std::endl;
-    std::cout << "  [press time] the time range is more than 1ms but less than 300ms, "       << std::endl;
+    std::cout << "  [press time] the time range is more than 1ms but less than 300ms, " << std::endl;
     std::cout << "  [click interval time] the time range is more than 1ms but less than 450ms, " << std::endl;
-    std::cout << "  Otherwise the operation result may produce error or invalid operation"       << std::endl;
+    std::cout << "  Otherwise the operation result may produce error or invalid operation" << std::endl;
     std::cout << " -press the left button down,then raise" << std::endl;
-    std::cout << "   key value:0 - button left"     << std::endl;
-    std::cout << "   key value:1 - button right"    << std::endl;
-    std::cout << "   key value:2 - button middle"   << std::endl;
-    std::cout << "   key value:3 - button side"     << std::endl;
-    std::cout << "   key value:4 - button extra"    << std::endl;
-    std::cout << "   key value:5 - button forward"  << std::endl;
-    std::cout << "   key value:6 - button back"     << std::endl;
-    std::cout << "   key value:7 - button task"     << std::endl;
+    std::cout << "   key value:0 - button left" << std::endl;
+    std::cout << "   key value:1 - button right" << std::endl;
+    std::cout << "   key value:2 - button middle" << std::endl;
+    std::cout << "   key value:3 - button side" << std::endl;
+    std::cout << "   key value:4 - button extra" << std::endl;
+    std::cout << "   key value:5 - button forward" << std::endl;
+    std::cout << "   key value:6 - button back" << std::endl;
+    std::cout << "   key value:7 - button task" << std::endl;
     std::cout << "-s <key>                  --scroll <key>      -positive values are sliding backwards" << std::endl;
     std::cout << "-g <dx1> <dy1> <dx2> <dy2> [total time]       --drag <dx1> <dy1> <dx2> <dy2> [total time],";
     std::cout << std::endl;
-    std::cout << "                                              dx1 dy1 to dx2 dy2 smooth drag"         << std::endl;
+    std::cout << "                                              dx1 dy1 to dx2 dy2 smooth drag" << std::endl;
     std::cout << "-i <time>                 --interval <time>   -the program interval for the (time) milliseconds";
     std::cout << std::endl;
-    std::cout << "                                               negative values are sliding forwards"  << std::endl;
+    std::cout << "                                               negative values are sliding forwards" << std::endl;
 }
 
 void InputManagerCommand::PrintKeyboardUsage()
@@ -1598,11 +1549,11 @@ void InputManagerCommand::PrintKeyboardUsage()
 void InputManagerCommand::PrintTouchUsage()
 {
     std::cout << "-d <dx1> <dy1>             --down   <dx1> <dy1> -press down a position  dx1 dy1, " << std::endl;
-    std::cout << "-u <dx1> <dy1>             --up     <dx1> <dy1> -release a position dx1 dy1, "     << std::endl;
-    std::cout << "-m <dx1> <dy1> <dx2> <dy2> [smooth time]      --smooth movement"   << std::endl;
-    std::cout << "   <dx1> <dy1> <dx2> <dy2> [smooth time]      -smooth movement, "  << std::endl;
-    std::cout << "                                              dx1 dy1 to dx2 dy2 smooth movement"  << std::endl;
-    std::cout << "-c <dx1> <dy1> [click interval]               -touch screen click dx1 dy1"         << std::endl;
+    std::cout << "-u <dx1> <dy1>             --up     <dx1> <dy1> -release a position dx1 dy1, " << std::endl;
+    std::cout << "-m <dx1> <dy1> <dx2> <dy2> [smooth time]      --smooth movement" << std::endl;
+    std::cout << "   <dx1> <dy1> <dx2> <dy2> [smooth time]      -smooth movement, " << std::endl;
+    std::cout << "                                              dx1 dy1 to dx2 dy2 smooth movement" << std::endl;
+    std::cout << "-c <dx1> <dy1> [click interval]               -touch screen click dx1 dy1" << std::endl;
 }
 
 void InputManagerCommand::PrintKnuckleUsage()
@@ -1631,9 +1582,9 @@ void InputManagerCommand::ShowUsage()
     std::cout << "commands for knucle:                                          " << std::endl;
     PrintKnuckleUsage();
     std::cout << std::endl;
-    std::cout << "-g <dx1> <dy1> <dx2> <dy2> [press time] [total time]     -drag, "                       << std::endl;
+    std::cout << "-g <dx1> <dy1> <dx2> <dy2> [press time] [total time]     -drag, " << std::endl;
     std::cout << "  [Press time] not less than 500ms and [total time] - [Press time] not less than 500ms" << std::endl;
-    std::cout << "  Otherwise the operation result may produce error or invalid operation"                << std::endl;
+    std::cout << "  Otherwise the operation result may produce error or invalid operation" << std::endl;
     std::cout << "                                                              " << std::endl;
     std::cout << "-?  --help                                                    " << std::endl;
 }

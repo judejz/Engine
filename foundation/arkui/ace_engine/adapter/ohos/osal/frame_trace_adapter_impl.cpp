@@ -35,21 +35,21 @@ bool FrameTraceAdapterImpl::AccessFrameTrace()
 #endif
 }
 
-void FrameTraceAdapterImpl::QuickExecute(std::function<void()> && func)
+void FrameTraceAdapterImpl::QuickExecute(std::function<void()>&& func)
 {
     if (AccessFrameTrace()) {
         FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::QUICK_TRACE);
     }
 }
 
-void FrameTraceAdapterImpl::SlowExecute(std::function<void()> && func)
+void FrameTraceAdapterImpl::SlowExecute(std::function<void()>&& func)
 {
     if (AccessFrameTrace()) {
         FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::SLOW_TRACE);
     }
 }
 
-bool FrameTraceAdapterImpl::EnableFrameTrace(const std::string &traceTag)
+bool FrameTraceAdapterImpl::EnableFrameTrace(const std::string& traceTag)
 {
     if (AccessFrameTrace()) {
         return FRAME_TRACE::FrameAwareTraceEnable(traceTag);
@@ -79,4 +79,4 @@ void FrameTraceAdapterImpl::SetFrameTraceLimit()
         OHOS::system::SetParameter(INTERVAL_LIMIT, "true");
     }
 }
-}
+} // namespace OHOS::Ace

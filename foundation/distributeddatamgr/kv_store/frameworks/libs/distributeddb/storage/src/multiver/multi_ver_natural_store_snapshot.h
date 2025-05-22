@@ -23,23 +23,23 @@
 namespace DistributedDB {
 class MultiVerNaturalStoreSnapshot : public IKvDBSnapshot {
 public:
-    explicit MultiVerNaturalStoreSnapshot(StorageExecutor *handle);
+    explicit MultiVerNaturalStoreSnapshot(StorageExecutor* handle);
     ~MultiVerNaturalStoreSnapshot() override;
 
     DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreSnapshot);
 
     // Get the value according the key in the snapshot
-    int Get(const Key &key, Value &value) const override;
+    int Get(const Key& key, Value& value) const override;
 
     // Get the data according the prefix key in the snapshot
-    int GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const override;
+    int GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const override;
 
     void Close();
 
 private:
-    StorageExecutor *databaseHandle_;
+    StorageExecutor* databaseHandle_;
 };
 } // namespace DistributedDB
 
-#endif  // MULTI_VER_NATURAL_STORE_SNAPSHOT_H
+#endif // MULTI_VER_NATURAL_STORE_SNAPSHOT_H
 #endif

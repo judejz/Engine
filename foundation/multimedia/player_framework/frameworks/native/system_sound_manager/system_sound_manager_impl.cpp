@@ -32,7 +32,7 @@ using namespace OHOS::AbilityRuntime;
 using namespace OHOS::DataShare;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemSoundManagerImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemSoundManagerImpl" };
 }
 
 namespace OHOS {
@@ -56,15 +56,15 @@ std::unordered_map<int32_t, ToneCustomizedType> sourceTypeMap_;
 std::unordered_map<SystemToneType, int32_t> systemTypeMap_;
 std::unordered_map<SystemToneType, ShotToneType> shotToneTypeMap_;
 Uri RINGTONEURI(RINGTONE_PATH_URI);
-vector<string> COLUMNS = {{RINGTONE_COLUMN_TONE_ID}, {RINGTONE_COLUMN_DATA}, {RINGTONE_COLUMN_DISPLAY_NAME},
-    {RINGTONE_COLUMN_TITLE}, {RINGTONE_COLUMN_TONE_TYPE}, {RINGTONE_COLUMN_SOURCE_TYPE},
-    {RINGTONE_COLUMN_SHOT_TONE_TYPE}, {RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE}, {RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE},
-    {RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE}, {RINGTONE_COLUMN_RING_TONE_TYPE},
-    {RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE}, {RINGTONE_COLUMN_ALARM_TONE_TYPE},
-    {RINGTONE_COLUMN_ALARM_TONE_SOURCE_TYPE}};
-std::vector<std::string> RINGTONETYPE = {{RINGTONE_CONTAINER_TYPE_MP3}, {RINGTONE_CONTAINER_TYPE_OGG},
-    {RINGTONE_CONTAINER_TYPE_AC3}, {RINGTONE_CONTAINER_TYPE_AAC}, {RINGTONE_CONTAINER_TYPE_FLAC},
-    {RINGTONE_CONTAINER_TYPE_WAV}};
+vector<string> COLUMNS = { { RINGTONE_COLUMN_TONE_ID }, { RINGTONE_COLUMN_DATA }, { RINGTONE_COLUMN_DISPLAY_NAME },
+    { RINGTONE_COLUMN_TITLE }, { RINGTONE_COLUMN_TONE_TYPE }, { RINGTONE_COLUMN_SOURCE_TYPE },
+    { RINGTONE_COLUMN_SHOT_TONE_TYPE }, { RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE },
+    { RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE }, { RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE },
+    { RINGTONE_COLUMN_RING_TONE_TYPE }, { RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE }, { RINGTONE_COLUMN_ALARM_TONE_TYPE },
+    { RINGTONE_COLUMN_ALARM_TONE_SOURCE_TYPE } };
+std::vector<std::string> RINGTONETYPE = { { RINGTONE_CONTAINER_TYPE_MP3 }, { RINGTONE_CONTAINER_TYPE_OGG },
+    { RINGTONE_CONTAINER_TYPE_AC3 }, { RINGTONE_CONTAINER_TYPE_AAC }, { RINGTONE_CONTAINER_TYPE_FLAC },
+    { RINGTONE_CONTAINER_TYPE_WAV } };
 
 std::shared_ptr<SystemSoundManager> SystemSoundManagerFactory::CreateSystemSoundManager()
 {
@@ -122,8 +122,8 @@ void SystemSoundManagerImpl::InitMap(void)
 
 void SystemSoundManagerImpl::InitRingerMode(void)
 {
-    audioGroupManager_ = AudioStandard::AudioSystemManager::GetInstance()->
-        GetGroupManager(AudioStandard::DEFAULT_VOLUME_GROUP_ID);
+    audioGroupManager_ =
+        AudioStandard::AudioSystemManager::GetInstance()->GetGroupManager(AudioStandard::DEFAULT_VOLUME_GROUP_ID);
     if (audioGroupManager_ == nullptr) {
         MEDIA_LOGE("InitRingerMode: audioGroupManager_ is nullptr");
         return;
@@ -170,7 +170,7 @@ void SystemSoundManagerImpl::InitDefaultUriMap()
     InitDefaultSystemToneUriMap(systemToneJsonPath);
 }
 
-void SystemSoundManagerImpl::InitDefaultRingtoneUriMap(const std::string &ringtoneJsonPath)
+void SystemSoundManagerImpl::InitDefaultRingtoneUriMap(const std::string& ringtoneJsonPath)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
 
@@ -220,7 +220,7 @@ std::string SystemSoundManagerImpl::GetDefaultSystemToneUri(SystemToneType syste
     return defaultSystemToneUriMap_[systemToneType];
 }
 
-void SystemSoundManagerImpl::InitDefaultSystemToneUriMap(const std::string &systemToneJsonPath)
+void SystemSoundManagerImpl::InitDefaultSystemToneUriMap(const std::string& systemToneJsonPath)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
 
@@ -236,8 +236,8 @@ void SystemSoundManagerImpl::InitDefaultSystemToneUriMap(const std::string &syst
             systemSoundPath_ + DEFAULT_SYSTEM_TONE_PATH + defaultSystemToneName + ".ogg";
         defaultSystemToneUriMap_[SYSTEM_TONE_TYPE_SIM_CARD_1] =
             systemSoundPath_ + DEFAULT_SYSTEM_TONE_PATH + defaultSystemToneName + ".ogg";
-        MEDIA_LOGI("preset_ringtone_sms is [%{public}s]",
-            defaultSystemToneUriMap_[SYSTEM_TONE_TYPE_SIM_CARD_0].c_str());
+        MEDIA_LOGI(
+            "preset_ringtone_sms is [%{public}s]", defaultSystemToneUriMap_[SYSTEM_TONE_TYPE_SIM_CARD_0].c_str());
     } else {
         defaultSystemToneUriMap_[SYSTEM_TONE_TYPE_SIM_CARD_0] = "";
         defaultSystemToneUriMap_[SYSTEM_TONE_TYPE_SIM_CARD_1] = "";
@@ -256,10 +256,10 @@ void SystemSoundManagerImpl::InitDefaultSystemToneUriMap(const std::string &syst
     }
 }
 
-std::string SystemSoundManagerImpl::GetFullPath(const std::string &originalUri)
+std::string SystemSoundManagerImpl::GetFullPath(const std::string& originalUri)
 {
     char buf[MAX_PATH_LEN];
-    char *path = GetOneCfgFile(originalUri.c_str(), buf, MAX_PATH_LEN);
+    char* path = GetOneCfgFile(originalUri.c_str(), buf, MAX_PATH_LEN);
     if (path == nullptr || *path == '\0') {
         MEDIA_LOGE("GetOneCfgFile for %{public}s failed.", originalUri.c_str());
         return "";
@@ -269,7 +269,7 @@ std::string SystemSoundManagerImpl::GetFullPath(const std::string &originalUri)
     return filePath;
 }
 
-std::string SystemSoundManagerImpl::GetJsonValue(const std::string &jsonPath)
+std::string SystemSoundManagerImpl::GetJsonValue(const std::string& jsonPath)
 {
     std::string jsonValue = "";
     ifstream file(jsonPath.c_str());
@@ -296,15 +296,15 @@ std::string SystemSoundManagerImpl::GetJsonValue(const std::string &jsonPath)
     return jsonValue;
 }
 
-int32_t SystemSoundManagerImpl::WriteUriToDatabase(const std::string &key, const std::string &uri)
+int32_t SystemSoundManagerImpl::WriteUriToDatabase(const std::string& key, const std::string& uri)
 {
     int32_t result = AudioStandard::AudioSystemManager::GetInstance()->SetSystemSoundUri(key, uri);
-    MEDIA_LOGI("WriteUriToDatabase: key: %{public}s, uri: %{public}s, result: %{public}d",
-        key.c_str(), uri.c_str(), result);
+    MEDIA_LOGI(
+        "WriteUriToDatabase: key: %{public}s, uri: %{public}s, result: %{public}d", key.c_str(), uri.c_str(), result);
     return result;
 }
 
-std::string SystemSoundManagerImpl::GetUriFromDatabase(const std::string &key)
+std::string SystemSoundManagerImpl::GetUriFromDatabase(const std::string& key)
 {
     std::string uri = AudioStandard::AudioSystemManager::GetInstance()->GetSystemSoundUri(key);
 
@@ -312,7 +312,7 @@ std::string SystemSoundManagerImpl::GetUriFromDatabase(const std::string &key)
     return uri;
 }
 
-std::string SystemSoundManagerImpl::GetKeyForDatabase(const std::string &systemSoundType, int32_t type)
+std::string SystemSoundManagerImpl::GetKeyForDatabase(const std::string& systemSoundType, int32_t type)
 {
     if (systemSoundType == RING_TONE) {
         switch (static_cast<RingtoneType>(type)) {
@@ -343,15 +343,14 @@ std::string SystemSoundManagerImpl::GetKeyForDatabase(const std::string &systemS
 }
 
 int32_t SystemSoundManagerImpl::UpdateRingtoneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-    const int32_t &toneId, RingtoneType ringtoneType, const int32_t &num)
+    const int32_t& toneId, RingtoneType ringtoneType, const int32_t& num)
 {
     RingToneType type = RING_TONE_TYPE_SIM_CARD_1;
     DataSharePredicates updateOnlyPredicates;
     DataShareValuesBucket updateOnlyValuesBucket;
-    updateOnlyPredicates.SetWhereClause(RINGTONE_COLUMN_RING_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE + " = ? ");
-    updateOnlyPredicates.SetWhereArgs({to_string(ringtoneTypeMap_[ringtoneType]),
-        to_string(SOURCE_TYPE_CUSTOMISED)});
+    updateOnlyPredicates.SetWhereClause(
+        RINGTONE_COLUMN_RING_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE + " = ? ");
+    updateOnlyPredicates.SetWhereArgs({ to_string(ringtoneTypeMap_[ringtoneType]), to_string(SOURCE_TYPE_CUSTOMISED) });
     updateOnlyValuesBucket.Put(RINGTONE_COLUMN_RING_TONE_TYPE, RING_TONE_TYPE_NOT);
     updateOnlyValuesBucket.Put(RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE, SOURCE_TYPE_INVALID);
     dataShareHelper->Update(RINGTONEURI, updateOnlyPredicates, updateOnlyValuesBucket);
@@ -361,40 +360,39 @@ int32_t SystemSoundManagerImpl::UpdateRingtoneUri(std::shared_ptr<DataShare::Dat
     if (ringtoneTypeMap_[ringtoneType] == RING_TONE_TYPE_SIM_CARD_1) {
         type = RING_TONE_TYPE_SIM_CARD_2;
     }
-    updateBothPredicates.SetWhereClause(RINGTONE_COLUMN_RING_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE + " = ? ");
-    updateBothPredicates.SetWhereArgs({to_string(RING_TONE_TYPE_SIM_CARD_BOTH),
-        to_string(SOURCE_TYPE_CUSTOMISED)});
+    updateBothPredicates.SetWhereClause(
+        RINGTONE_COLUMN_RING_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE + " = ? ");
+    updateBothPredicates.SetWhereArgs({ to_string(RING_TONE_TYPE_SIM_CARD_BOTH), to_string(SOURCE_TYPE_CUSTOMISED) });
     updateBothValuesBucket.Put(RINGTONE_COLUMN_RING_TONE_TYPE, type);
     dataShareHelper->Update(RINGTONEURI, updateBothPredicates, updateBothValuesBucket);
 
     DataSharePredicates updatePredicates;
     DataShareValuesBucket updateValuesBucket;
     if (((num == RING_TONE_TYPE_SIM_CARD_1 || num == RING_TONE_TYPE_SIM_CARD_BOTH) &&
-        (ringtoneTypeMap_[ringtoneType] == RING_TONE_TYPE_SIM_CARD_2)) ||
+            (ringtoneTypeMap_[ringtoneType] == RING_TONE_TYPE_SIM_CARD_2)) ||
         ((num == RING_TONE_TYPE_SIM_CARD_2 || num == RING_TONE_TYPE_SIM_CARD_BOTH) &&
-        (ringtoneTypeMap_[ringtoneType] == RING_TONE_TYPE_SIM_CARD_1))) {
+            (ringtoneTypeMap_[ringtoneType] == RING_TONE_TYPE_SIM_CARD_1))) {
         type = RING_TONE_TYPE_SIM_CARD_BOTH;
     } else {
         type = ringtoneTypeMap_[ringtoneType];
     }
     updatePredicates.SetWhereClause(RINGTONE_COLUMN_TONE_ID + " = ? ");
-    updatePredicates.SetWhereArgs({to_string(toneId)});
+    updatePredicates.SetWhereArgs({ to_string(toneId) });
     updateValuesBucket.Put(RINGTONE_COLUMN_RING_TONE_TYPE, type);
     updateValuesBucket.Put(RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE, SOURCE_TYPE_CUSTOMISED);
     return dataShareHelper->Update(RINGTONEURI, updatePredicates, updateValuesBucket);
 }
 
-int32_t SystemSoundManagerImpl::SetRingtoneUri(const shared_ptr<Context> &context, const string &uri,
-    RingtoneType ringtoneType)
+int32_t SystemSoundManagerImpl::SetRingtoneUri(
+    const shared_ptr<Context>& context, const string& uri, RingtoneType ringtoneType)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     CHECK_AND_RETURN_RET_LOG(isRingtoneTypeValid(ringtoneType), MSERR_INVALID_VAL, "Invalid ringtone type");
 
     MEDIA_LOGI("SetRingtoneUri: ringtoneType %{public}d, uri %{public}s", ringtoneType, uri.c_str());
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, ERROR,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, ERROR, "Create dataShare failed, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     DataShare::DataSharePredicates queryPredicatesByUri;
@@ -403,11 +401,11 @@ int32_t SystemSoundManagerImpl::SetRingtoneUri(const shared_ptr<Context> &contex
     auto resultsByUri = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSetByUri));
     unique_ptr<RingtoneAsset> ringtoneAssetByUri = resultsByUri->GetFirstObject();
     if (ringtoneAssetByUri == nullptr) {
-        resultSetByUri == nullptr ? : resultSetByUri->Close();
+        resultSetByUri == nullptr ?: resultSetByUri->Close();
         dataShareHelper->Release();
         return ERROR;
     }
-    resultSetByUri == nullptr ? : resultSetByUri->Close();
+    resultSetByUri == nullptr ?: resultSetByUri->Close();
     queryPredicates.EqualTo(RINGTONE_COLUMN_TONE_TYPE, TONE_TYPE_RINGTONE);
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
@@ -416,43 +414,43 @@ int32_t SystemSoundManagerImpl::SetRingtoneUri(const shared_ptr<Context> &contex
         ringtoneAsset = results->GetNextObject();
     }
     if (ringtoneAsset != nullptr) {
-        int32_t changedRows = UpdateRingtoneUri(dataShareHelper, ringtoneAsset->GetId(),
-            ringtoneType, ringtoneAsset->GetRingtoneType());
-        resultSet == nullptr ? : resultSet->Close();
+        int32_t changedRows =
+            UpdateRingtoneUri(dataShareHelper, ringtoneAsset->GetId(), ringtoneType, ringtoneAsset->GetRingtoneType());
+        resultSet == nullptr ?: resultSet->Close();
         return changedRows > 0 ? SUCCESS : ERROR;
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return TYPEERROR;
 }
 
-std::string SystemSoundManagerImpl::GetRingtoneUriByType(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-    const std::string &type)
+std::string SystemSoundManagerImpl::GetRingtoneUriByType(
+    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const std::string& type)
 {
     std::string uri = "";
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
-    queryPredicates.SetWhereClause(RINGTONE_COLUMN_RING_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE + " = ? ");
-    queryPredicates.SetWhereArgs({type, to_string(SOURCE_TYPE_CUSTOMISED)});
+    queryPredicates.SetWhereClause(
+        RINGTONE_COLUMN_RING_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_RING_TONE_SOURCE_TYPE + " = ? ");
+    queryPredicates.SetWhereArgs({ type, to_string(SOURCE_TYPE_CUSTOMISED) });
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
     if (ringtoneAsset != nullptr) {
         uri = ringtoneAsset->GetPath();
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     return uri;
 }
 
-std::string SystemSoundManagerImpl::GetRingtoneUri(const shared_ptr<Context> &context, RingtoneType ringtoneType)
+std::string SystemSoundManagerImpl::GetRingtoneUri(const shared_ptr<Context>& context, RingtoneType ringtoneType)
 {
     CHECK_AND_RETURN_RET_LOG(isRingtoneTypeValid(ringtoneType), "", "Invalid ringtone type");
     std::string ringtoneUri = "";
     MEDIA_LOGI("GetRingtoneUri: ringtoneType %{public}d", ringtoneType);
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, "",
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, "", "Create dataShare failed, datashare or ringtone library error.");
     ringtoneUri = GetRingtoneUriByType(dataShareHelper, to_string(ringtoneTypeMap_[ringtoneType]));
     if (ringtoneUri.empty()) {
         ringtoneUri = GetRingtoneUriByType(dataShareHelper, to_string(RING_TONE_TYPE_SIM_CARD_BOTH));
@@ -460,7 +458,7 @@ std::string SystemSoundManagerImpl::GetRingtoneUri(const shared_ptr<Context> &co
     if (ringtoneUri.empty()) {
         std::shared_ptr<ToneAttrs> ringtoneAttrs = GetDefaultRingtoneAttrs(context, ringtoneType);
         if (ringtoneAttrs != nullptr) {
-            ringtoneUri = ringtoneAttrs ->GetUri();
+            ringtoneUri = ringtoneAttrs->GetUri();
         } else {
             MEDIA_LOGE("GetRingtoneUri: no ringtone in the ringtone library!");
         }
@@ -472,13 +470,13 @@ std::string SystemSoundManagerImpl::GetRingtoneUri(const shared_ptr<Context> &co
     return ringtoneUri;
 }
 
-std::string SystemSoundManagerImpl::GetRingtoneTitle(const std::string &ringtoneUri)
+std::string SystemSoundManagerImpl::GetRingtoneTitle(const std::string& ringtoneUri)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     std::string ringtoneTitle = "";
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, ringtoneUri,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, ringtoneUri, "Create dataShare failed, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicatesByUri;
     queryPredicatesByUri.EqualTo(RINGTONE_COLUMN_DATA, ringtoneUri);
@@ -488,26 +486,25 @@ std::string SystemSoundManagerImpl::GetRingtoneTitle(const std::string &ringtone
     if (ringtoneAssetByUri != nullptr) {
         ringtoneTitle = ringtoneAssetByUri->GetTitle();
     }
-    resultSetByUri == nullptr ? : resultSetByUri->Close();
+    resultSetByUri == nullptr ?: resultSetByUri->Close();
     dataShareHelper->Release();
     return ringtoneTitle;
 }
 
-std::shared_ptr<RingtonePlayer> SystemSoundManagerImpl::GetRingtonePlayer(const shared_ptr<Context> &context,
-    RingtoneType ringtoneType)
+std::shared_ptr<RingtonePlayer> SystemSoundManagerImpl::GetRingtonePlayer(
+    const shared_ptr<Context>& context, RingtoneType ringtoneType)
 {
     std::lock_guard<std::mutex> lock(playerMutex_);
     CHECK_AND_RETURN_RET_LOG(isRingtoneTypeValid(ringtoneType), nullptr, "invalid ringtone type");
     MEDIA_LOGI("GetRingtonePlayer: for ringtoneType %{public}d", ringtoneType);
 
     std::shared_ptr<RingtonePlayer> ringtonePlayer = std::make_shared<RingtonePlayerImpl>(context, *this, ringtoneType);
-    CHECK_AND_RETURN_RET_LOG(ringtonePlayer != nullptr, nullptr,
-        "Failed to create ringtone player object");
+    CHECK_AND_RETURN_RET_LOG(ringtonePlayer != nullptr, nullptr, "Failed to create ringtone player object");
     return ringtonePlayer;
 }
 
 std::shared_ptr<SystemTonePlayer> SystemSoundManagerImpl::GetSystemTonePlayer(
-    const std::shared_ptr<AbilityRuntime::Context> &context, SystemToneType systemToneType)
+    const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType)
 {
     std::lock_guard<std::mutex> lock(playerMutex_);
     CHECK_AND_RETURN_RET_LOG(isSystemToneTypeValid(systemToneType), nullptr, "invalid system tone type");
@@ -515,21 +512,19 @@ std::shared_ptr<SystemTonePlayer> SystemSoundManagerImpl::GetSystemTonePlayer(
 
     std::shared_ptr<SystemTonePlayer> systemTonePlayer =
         std::make_shared<SystemTonePlayerImpl>(context, *this, systemToneType);
-    CHECK_AND_RETURN_RET_LOG(systemTonePlayer != nullptr, nullptr,
-        "Failed to create system tone player object");
+    CHECK_AND_RETURN_RET_LOG(systemTonePlayer != nullptr, nullptr, "Failed to create system tone player object");
     return systemTonePlayer;
 }
 
 int32_t SystemSoundManagerImpl::UpdateShotToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-    const int32_t &toneId, SystemToneType systemToneType, const int32_t &num)
+    const int32_t& toneId, SystemToneType systemToneType, const int32_t& num)
 {
     ShotToneType type = SHOT_TONE_TYPE_SIM_CARD_1;
     DataSharePredicates updateOnlyPredicates;
     DataShareValuesBucket updateOnlyValuesBucket;
-    updateOnlyPredicates.SetWhereClause(RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
-    updateOnlyPredicates.SetWhereArgs({to_string(systemTypeMap_[systemToneType]),
-        to_string(SOURCE_TYPE_CUSTOMISED)});
+    updateOnlyPredicates.SetWhereClause(
+        RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
+    updateOnlyPredicates.SetWhereArgs({ to_string(systemTypeMap_[systemToneType]), to_string(SOURCE_TYPE_CUSTOMISED) });
     updateOnlyValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_TYPE, RING_TONE_TYPE_NOT);
     updateOnlyValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE, SOURCE_TYPE_INVALID);
     dataShareHelper->Update(RINGTONEURI, updateOnlyPredicates, updateOnlyValuesBucket);
@@ -539,38 +534,37 @@ int32_t SystemSoundManagerImpl::UpdateShotToneUri(std::shared_ptr<DataShare::Dat
     if (systemTypeMap_[systemToneType] == SHOT_TONE_TYPE_SIM_CARD_1) {
         type = SHOT_TONE_TYPE_SIM_CARD_2;
     }
-    updateBothPredicates.SetWhereClause(RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
-    updateBothPredicates.SetWhereArgs({to_string(SHOT_TONE_TYPE_SIM_CARD_BOTH),
-        to_string(SOURCE_TYPE_CUSTOMISED)});
+    updateBothPredicates.SetWhereClause(
+        RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
+    updateBothPredicates.SetWhereArgs({ to_string(SHOT_TONE_TYPE_SIM_CARD_BOTH), to_string(SOURCE_TYPE_CUSTOMISED) });
     updateBothValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_TYPE, type);
     dataShareHelper->Update(RINGTONEURI, updateBothPredicates, updateBothValuesBucket);
 
     DataSharePredicates updatePredicates;
     DataShareValuesBucket updateValuesBucket;
     if (((num == SHOT_TONE_TYPE_SIM_CARD_1 || num == RING_TONE_TYPE_SIM_CARD_BOTH) &&
-        (systemTypeMap_[systemToneType] == SHOT_TONE_TYPE_SIM_CARD_2)) ||
+            (systemTypeMap_[systemToneType] == SHOT_TONE_TYPE_SIM_CARD_2)) ||
         ((num == SHOT_TONE_TYPE_SIM_CARD_2 || num == RING_TONE_TYPE_SIM_CARD_BOTH) &&
-        (systemTypeMap_[systemToneType] == SHOT_TONE_TYPE_SIM_CARD_1))) {
+            (systemTypeMap_[systemToneType] == SHOT_TONE_TYPE_SIM_CARD_1))) {
         type = SHOT_TONE_TYPE_SIM_CARD_BOTH;
     } else {
         type = shotToneTypeMap_[systemToneType];
     }
     updatePredicates.SetWhereClause(RINGTONE_COLUMN_TONE_ID + " = ? ");
-    updatePredicates.SetWhereArgs({to_string(toneId)});
+    updatePredicates.SetWhereArgs({ to_string(toneId) });
     updateValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_TYPE, type);
     updateValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE, SOURCE_TYPE_CUSTOMISED);
     return dataShareHelper->Update(RINGTONEURI, updatePredicates, updateValuesBucket);
 }
 
-int32_t SystemSoundManagerImpl::UpdateNotificatioToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-    const int32_t &toneId)
+int32_t SystemSoundManagerImpl::UpdateNotificatioToneUri(
+    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const int32_t& toneId)
 {
     DataSharePredicates updateOldPredicates;
     DataShareValuesBucket updateOldValuesBucket;
-    updateOldPredicates.SetWhereClause(RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
-    updateOldPredicates.SetWhereArgs({to_string(NOTIFICATION_TONE_TYPE), to_string(SOURCE_TYPE_CUSTOMISED)});
+    updateOldPredicates.SetWhereClause(
+        RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
+    updateOldPredicates.SetWhereArgs({ to_string(NOTIFICATION_TONE_TYPE), to_string(SOURCE_TYPE_CUSTOMISED) });
     updateOldValuesBucket.Put(RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE, NOTIFICATION_TONE_TYPE_NOT);
     updateOldValuesBucket.Put(RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE, SOURCE_TYPE_INVALID);
     dataShareHelper->Update(RINGTONEURI, updateOldPredicates, updateOldValuesBucket);
@@ -578,14 +572,14 @@ int32_t SystemSoundManagerImpl::UpdateNotificatioToneUri(std::shared_ptr<DataSha
     DataSharePredicates updatePredicates;
     DataShareValuesBucket updateValuesBucket;
     updatePredicates.SetWhereClause(RINGTONE_COLUMN_TONE_ID + " = ? ");
-    updatePredicates.SetWhereArgs({to_string(toneId)});
+    updatePredicates.SetWhereArgs({ to_string(toneId) });
     updateValuesBucket.Put(RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE, NOTIFICATION_TONE_TYPE);
     updateValuesBucket.Put(RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE, SOURCE_TYPE_CUSTOMISED);
     return dataShareHelper->Update(RINGTONEURI, updatePredicates, updateValuesBucket);
 }
 
-int32_t SystemSoundManagerImpl::SetNoSystemToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-    SystemToneType systemToneType)
+int32_t SystemSoundManagerImpl::SetNoSystemToneUri(
+    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, SystemToneType systemToneType)
 {
     MEDIA_LOGI("Set no audio uri for system tone type %{public}d", systemToneType);
     int32_t result = 0;
@@ -606,9 +600,9 @@ int32_t SystemSoundManagerImpl::RemoveSourceTypeForSystemTone(
             // SIM_CARD_0 or SIM_CARD_1
             DataSharePredicates updateOnlyPredicates;
             DataShareValuesBucket updateOnlyValuesBucket;
-            updateOnlyPredicates.SetWhereClause(RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " +
-                RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
-            updateOnlyPredicates.SetWhereArgs({to_string(systemTypeMap_[systemToneType]), to_string(sourceType)});
+            updateOnlyPredicates.SetWhereClause(
+                RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
+            updateOnlyPredicates.SetWhereArgs({ to_string(systemTypeMap_[systemToneType]), to_string(sourceType) });
             updateOnlyValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_TYPE, RING_TONE_TYPE_NOT);
             updateOnlyValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE, SOURCE_TYPE_INVALID);
             result += dataShareHelper->Update(RINGTONEURI, updateOnlyPredicates, updateOnlyValuesBucket);
@@ -619,9 +613,9 @@ int32_t SystemSoundManagerImpl::RemoveSourceTypeForSystemTone(
             if (systemTypeMap_[systemToneType] == SHOT_TONE_TYPE_SIM_CARD_1) {
                 type = SHOT_TONE_TYPE_SIM_CARD_2;
             }
-            updateBothPredicates.SetWhereClause(RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " +
-                RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
-            updateBothPredicates.SetWhereArgs({to_string(SHOT_TONE_TYPE_SIM_CARD_BOTH), to_string(sourceType)});
+            updateBothPredicates.SetWhereClause(
+                RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
+            updateBothPredicates.SetWhereArgs({ to_string(SHOT_TONE_TYPE_SIM_CARD_BOTH), to_string(sourceType) });
             updateBothValuesBucket.Put(RINGTONE_COLUMN_SHOT_TONE_TYPE, type);
             result += dataShareHelper->Update(RINGTONEURI, updateBothPredicates, updateBothValuesBucket);
             break;
@@ -630,8 +624,8 @@ int32_t SystemSoundManagerImpl::RemoveSourceTypeForSystemTone(
             DataSharePredicates updateOldPredicates;
             DataShareValuesBucket updateOldValuesBucket;
             updateOldPredicates.SetWhereClause(RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE + " = ? AND " +
-                RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
-            updateOldPredicates.SetWhereArgs({to_string(NOTIFICATION_TONE_TYPE), to_string(sourceType)});
+                                               RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
+            updateOldPredicates.SetWhereArgs({ to_string(NOTIFICATION_TONE_TYPE), to_string(sourceType) });
             updateOldValuesBucket.Put(RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE, NOTIFICATION_TONE_TYPE_NOT);
             updateOldValuesBucket.Put(RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE, SOURCE_TYPE_INVALID);
             result += dataShareHelper->Update(RINGTONEURI, updateOldPredicates, updateOldValuesBucket);
@@ -644,16 +638,16 @@ int32_t SystemSoundManagerImpl::RemoveSourceTypeForSystemTone(
     return result;
 }
 
-int32_t SystemSoundManagerImpl::SetSystemToneUri(const shared_ptr<Context> &context, const string &uri,
-    SystemToneType systemToneType)
+int32_t SystemSoundManagerImpl::SetSystemToneUri(
+    const shared_ptr<Context>& context, const string& uri, SystemToneType systemToneType)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     CHECK_AND_RETURN_RET_LOG(isSystemToneTypeValid(systemToneType), MSERR_INVALID_VAL, "Invalid system tone type");
 
     MEDIA_LOGI("SetSystemToneUri: systemToneType %{public}d, uri %{public}s", systemToneType, uri.c_str());
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, ERROR,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, ERROR, "Create dataShare failed, datashare or ringtone library error.");
 
     if (uri == NO_SYSTEM_SOUND) {
         int32_t changedRows = SetNoSystemToneUri(dataShareHelper, systemToneType);
@@ -669,12 +663,12 @@ int32_t SystemSoundManagerImpl::SetSystemToneUri(const shared_ptr<Context> &cont
     auto resultsByUri = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSetByUri));
     unique_ptr<RingtoneAsset> ringtoneAssetByUri = resultsByUri->GetFirstObject();
     if (ringtoneAssetByUri == nullptr) {
-        resultSetByUri == nullptr ? : resultSetByUri->Close();
+        resultSetByUri == nullptr ?: resultSetByUri->Close();
         dataShareHelper->Release();
         MEDIA_LOGE("Failed to find the uri in ringtone library!");
         return ERROR;
     }
-    resultSetByUri == nullptr ? : resultSetByUri->Close();
+    resultSetByUri == nullptr ?: resultSetByUri->Close();
     queryPredicates.EqualTo(RINGTONE_COLUMN_TONE_TYPE, TONE_TYPE_NOTIFICATION);
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
@@ -687,47 +681,47 @@ int32_t SystemSoundManagerImpl::SetSystemToneUri(const shared_ptr<Context> &cont
         if (systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION) {
             changedRows = UpdateNotificatioToneUri(dataShareHelper, ringtoneAsset->GetId());
         } else {
-            changedRows = UpdateShotToneUri(dataShareHelper, ringtoneAsset->GetId(),
-                systemToneType, ringtoneAsset->GetShottoneType());
+            changedRows = UpdateShotToneUri(
+                dataShareHelper, ringtoneAsset->GetId(), systemToneType, ringtoneAsset->GetShottoneType());
         }
-        resultSet == nullptr ? : resultSet->Close();
+        resultSet == nullptr ?: resultSet->Close();
         return changedRows > 0 ? SUCCESS : ERROR;
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return TYPEERROR;
 }
 
-std::string SystemSoundManagerImpl::GetShotToneUriByType(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-    const std::string &type)
+std::string SystemSoundManagerImpl::GetShotToneUriByType(
+    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const std::string& type)
 {
     std::string uri = "";
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
-    queryPredicates.SetWhereClause(RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
-    queryPredicates.SetWhereArgs({type, to_string(SOURCE_TYPE_CUSTOMISED)});
+    queryPredicates.SetWhereClause(
+        RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
+    queryPredicates.SetWhereArgs({ type, to_string(SOURCE_TYPE_CUSTOMISED) });
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
     if (ringtoneAsset != nullptr) {
         uri = ringtoneAsset->GetPath();
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     return uri;
 }
 
 std::string SystemSoundManagerImpl::GetPresetShotToneUriByType(
-    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const std::string &type)
+    std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const std::string& type)
 {
     std::string uri = "";
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, uri,
-        "Invalid dataShare, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, uri, "Invalid dataShare, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
-    queryPredicates.SetWhereClause(RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
-    queryPredicates.SetWhereArgs({type, to_string(SOURCE_TYPE_PRESET)});
+    queryPredicates.SetWhereClause(
+        RINGTONE_COLUMN_SHOT_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_SHOT_TONE_SOURCE_TYPE + " = ? ");
+    queryPredicates.SetWhereArgs({ type, to_string(SOURCE_TYPE_PRESET) });
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     CHECK_AND_RETURN_RET_LOG(results != nullptr, uri, "query failed, ringtone library error.");
@@ -735,7 +729,7 @@ std::string SystemSoundManagerImpl::GetPresetShotToneUriByType(
     if (ringtoneAsset != nullptr) {
         uri = ringtoneAsset->GetPath();
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     return uri;
 }
 
@@ -745,16 +739,16 @@ std::string SystemSoundManagerImpl::GetNotificationToneUriByType(
     std::string uri = "";
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
-    queryPredicates.SetWhereClause(RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
-    queryPredicates.SetWhereArgs({to_string(NOTIFICATION_TONE_TYPE), to_string(SOURCE_TYPE_CUSTOMISED)});
+    queryPredicates.SetWhereClause(
+        RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
+    queryPredicates.SetWhereArgs({ to_string(NOTIFICATION_TONE_TYPE), to_string(SOURCE_TYPE_CUSTOMISED) });
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
     if (ringtoneAsset != nullptr) {
         uri = ringtoneAsset->GetPath();
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     return uri;
 }
 
@@ -762,13 +756,13 @@ std::string SystemSoundManagerImpl::GetPresetNotificationToneUri(
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper)
 {
     std::string uri = "";
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, uri,
-        "Invalid dataShare, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, uri, "Invalid dataShare, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
-    queryPredicates.SetWhereClause(RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE + " = ? AND " +
-        RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
-    queryPredicates.SetWhereArgs({to_string(NOTIFICATION_TONE_TYPE), to_string(SOURCE_TYPE_PRESET)});
+    queryPredicates.SetWhereClause(
+        RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE + " = ? AND " + RINGTONE_COLUMN_NOTIFICATION_TONE_SOURCE_TYPE + " = ? ");
+    queryPredicates.SetWhereArgs({ to_string(NOTIFICATION_TONE_TYPE), to_string(SOURCE_TYPE_PRESET) });
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     CHECK_AND_RETURN_RET_LOG(results != nullptr, uri, "query failed, ringtone library error.");
@@ -776,18 +770,18 @@ std::string SystemSoundManagerImpl::GetPresetNotificationToneUri(
     if (ringtoneAsset != nullptr) {
         uri = ringtoneAsset->GetPath();
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     return uri;
 }
 
-std::string SystemSoundManagerImpl::GetSystemToneUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-    SystemToneType systemToneType)
+std::string SystemSoundManagerImpl::GetSystemToneUri(
+    const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType)
 {
     CHECK_AND_RETURN_RET_LOG(isSystemToneTypeValid(systemToneType), "", "Invalid system tone type");
     std::string systemToneUri = "";
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, "",
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, "", "Create dataShare failed, datashare or ringtone library error.");
     switch (systemToneType) {
         case SYSTEM_TONE_TYPE_SIM_CARD_0:
         case SYSTEM_TONE_TYPE_SIM_CARD_1:
@@ -821,13 +815,13 @@ std::string SystemSoundManagerImpl::GetSystemToneUri(const std::shared_ptr<Abili
 }
 
 std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultRingtoneAttrs(
-    const shared_ptr<Context> &context, RingtoneType ringtoneType)
+    const shared_ptr<Context>& context, RingtoneType ringtoneType)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
-    CHECK_AND_RETURN_RET_LOG(isRingtoneTypeValid(ringtoneType),  nullptr, "Invalid ringtone type");
+    CHECK_AND_RETURN_RET_LOG(isRingtoneTypeValid(ringtoneType), nullptr, "Invalid ringtone type");
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, nullptr,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, nullptr, "Create dataShare failed, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     ringtoneAttrs_ = nullptr;
@@ -839,9 +833,8 @@ std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultRingtoneAttrs(
         ringtoneAsset = results->GetNextObject();
     }
     if (ringtoneAsset != nullptr) {
-        ringtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(),
-            ringtoneAsset->GetDisplayName(), ringtoneAsset->GetPath(),
-            sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_RINGTONE);
+        ringtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(), ringtoneAsset->GetDisplayName(),
+            ringtoneAsset->GetPath(), sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_RINGTONE);
     } else {
         MEDIA_LOGE("GetDefaultRingtoneAttrs: no single card default ringtone in the ringtone library!");
     }
@@ -850,8 +843,7 @@ std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultRingtoneAttrs(
     resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicatesBothCard, COLUMNS, &businessError);
     results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAssetBothCard = results->GetFirstObject();
-    while ((ringtoneAssetBothCard != nullptr) &&
-        (SOURCE_TYPE_PRESET != ringtoneAssetBothCard->GetSourceType())) {
+    while ((ringtoneAssetBothCard != nullptr) && (SOURCE_TYPE_PRESET != ringtoneAssetBothCard->GetSourceType())) {
         ringtoneAssetBothCard = results->GetNextObject();
     }
     if (ringtoneAssetBothCard != nullptr) {
@@ -861,13 +853,13 @@ std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultRingtoneAttrs(
     } else {
         MEDIA_LOGE("GetDefaultRingtoneAttrs: no both card default ringtone in the ringtone library!");
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return ringtoneAttrs_;
 }
 
 std::vector<std::shared_ptr<ToneAttrs>> SystemSoundManagerImpl::GetRingtoneAttrList(
-    const std::shared_ptr<AbilityRuntime::Context> &context, RingtoneType ringtoneType)
+    const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     ringtoneAttrsArray_.clear();
@@ -882,34 +874,33 @@ std::vector<std::shared_ptr<ToneAttrs>> SystemSoundManagerImpl::GetRingtoneAttrL
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
     while (ringtoneAsset != nullptr) {
-        ringtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(),
-            ringtoneAsset->GetDisplayName(), ringtoneAsset->GetPath(),
-            sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_RINGTONE);
+        ringtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(), ringtoneAsset->GetDisplayName(),
+            ringtoneAsset->GetPath(), sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_RINGTONE);
         ringtoneAttrsArray_.push_back(ringtoneAttrs_);
         ringtoneAsset = results->GetNextObject();
     }
     if (ringtoneAttrsArray_.empty()) {
         MEDIA_LOGE("GetRingtoneAttrList: no ringtone in the ringtone library!");
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return ringtoneAttrsArray_;
 }
 
 std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultSystemToneAttrs(
-    const std::shared_ptr<AbilityRuntime::Context> &context, SystemToneType systemToneType)
+    const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
-    CHECK_AND_RETURN_RET_LOG(isSystemToneTypeValid(systemToneType),  nullptr, "Invalid systemtone type");
+    CHECK_AND_RETURN_RET_LOG(isSystemToneTypeValid(systemToneType), nullptr, "Invalid systemtone type");
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, nullptr,
-        "Create dataShare failed, datashare or ringtone library error.");
-    std::string ringToneType = systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ?
-        RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE : RINGTONE_COLUMN_SHOT_TONE_TYPE;
-    int32_t category = systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ?
-        TONE_CATEGORY_NOTIFICATION : TONE_CATEGORY_TEXT_MESSAGE;
-    int32_t valueOfRingToneType = systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ?
-        NOTIFICATION_TONE_TYPE : SHOT_TONE_TYPE_SIM_CARD_BOTH;
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, nullptr, "Create dataShare failed, datashare or ringtone library error.");
+    std::string ringToneType = systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ? RINGTONE_COLUMN_NOTIFICATION_TONE_TYPE
+                                                                               : RINGTONE_COLUMN_SHOT_TONE_TYPE;
+    int32_t category =
+        systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ? TONE_CATEGORY_NOTIFICATION : TONE_CATEGORY_TEXT_MESSAGE;
+    int32_t valueOfRingToneType =
+        systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ? NOTIFICATION_TONE_TYPE : SHOT_TONE_TYPE_SIM_CARD_BOTH;
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     systemtoneAttrs_ = nullptr;
@@ -921,9 +912,8 @@ std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultSystemToneAttrs(
         ringtoneAsset = results->GetNextObject();
     }
     if (ringtoneAsset != nullptr) {
-        systemtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(),
-            ringtoneAsset->GetDisplayName(), ringtoneAsset->GetPath(),
-            sourceTypeMap_[ringtoneAsset->GetSourceType()], category);
+        systemtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(), ringtoneAsset->GetDisplayName(),
+            ringtoneAsset->GetPath(), sourceTypeMap_[ringtoneAsset->GetSourceType()], category);
     } else {
         MEDIA_LOGE("GetDefaultSystemToneAttrs: no single default systemtone in the ringtone library!");
     }
@@ -932,30 +922,29 @@ std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultSystemToneAttrs(
     resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicatesBothCard, COLUMNS, &businessError);
     results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAssetBothCard = results->GetFirstObject();
-    while ((ringtoneAssetBothCard != nullptr) &&
-        (SOURCE_TYPE_PRESET != ringtoneAssetBothCard->GetSourceType())) {
+    while ((ringtoneAssetBothCard != nullptr) && (SOURCE_TYPE_PRESET != ringtoneAssetBothCard->GetSourceType())) {
         ringtoneAssetBothCard = results->GetNextObject();
     }
     if (ringtoneAssetBothCard != nullptr) {
-        systemtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAssetBothCard->GetTitle(),
-            ringtoneAssetBothCard->GetDisplayName(), ringtoneAssetBothCard->GetPath(),
-            sourceTypeMap_[ringtoneAssetBothCard->GetSourceType()], category);
+        systemtoneAttrs_ =
+            std::make_shared<ToneAttrs>(ringtoneAssetBothCard->GetTitle(), ringtoneAssetBothCard->GetDisplayName(),
+                ringtoneAssetBothCard->GetPath(), sourceTypeMap_[ringtoneAssetBothCard->GetSourceType()], category);
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return systemtoneAttrs_;
 }
 
 std::vector<std::shared_ptr<ToneAttrs>> SystemSoundManagerImpl::GetSystemToneAttrList(
-    const std::shared_ptr<AbilityRuntime::Context> &context, SystemToneType systemToneType)
+    const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     systemtoneAttrsArray_.clear();
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
     CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, systemtoneAttrsArray_,
         "Create dataShare failed, datashare or ringtone library error.");
-    int32_t category = systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ?
-        TONE_CATEGORY_NOTIFICATION : TONE_CATEGORY_TEXT_MESSAGE;
+    int32_t category =
+        systemToneType == SYSTEM_TONE_TYPE_NOTIFICATION ? TONE_CATEGORY_NOTIFICATION : TONE_CATEGORY_TEXT_MESSAGE;
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     queryPredicates.EqualTo(RINGTONE_COLUMN_TONE_TYPE, to_string(TONE_TYPE_NOTIFICATION));
@@ -964,27 +953,26 @@ std::vector<std::shared_ptr<ToneAttrs>> SystemSoundManagerImpl::GetSystemToneAtt
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
     while (ringtoneAsset != nullptr) {
-        systemtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(),
-            ringtoneAsset->GetDisplayName(), ringtoneAsset->GetPath(),
-            sourceTypeMap_[ringtoneAsset->GetSourceType()], category);
+        systemtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(), ringtoneAsset->GetDisplayName(),
+            ringtoneAsset->GetPath(), sourceTypeMap_[ringtoneAsset->GetSourceType()], category);
         systemtoneAttrsArray_.push_back(systemtoneAttrs_);
         ringtoneAsset = results->GetNextObject();
     }
     if (systemtoneAttrsArray_.empty()) {
         MEDIA_LOGE("GetSystemToneAttrList: no systemtone in the ringtone library!");
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return systemtoneAttrsArray_;
 }
 
-int32_t SystemSoundManagerImpl::SetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-    const std::string &uri)
+int32_t SystemSoundManagerImpl::SetAlarmToneUri(
+    const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, ERROR,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, ERROR, "Create dataShare failed, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     DataShare::DataSharePredicates queryPredicatesByUri;
@@ -993,11 +981,11 @@ int32_t SystemSoundManagerImpl::SetAlarmToneUri(const std::shared_ptr<AbilityRun
     auto resultsByUri = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSetByUri));
     unique_ptr<RingtoneAsset> ringtoneAssetByUri = resultsByUri->GetFirstObject();
     if (ringtoneAssetByUri == nullptr) {
-        resultSetByUri == nullptr ? : resultSetByUri->Close();
+        resultSetByUri == nullptr ?: resultSetByUri->Close();
         dataShareHelper->Release();
         return ERROR;
     }
-    resultSetByUri == nullptr ? : resultSetByUri->Close();
+    resultSetByUri == nullptr ?: resultSetByUri->Close();
     queryPredicates.EqualTo(RINGTONE_COLUMN_TONE_TYPE, TONE_TYPE_ALARM);
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
@@ -1009,42 +997,42 @@ int32_t SystemSoundManagerImpl::SetAlarmToneUri(const std::shared_ptr<AbilityRun
         DataSharePredicates updateOldPredicates;
         DataShareValuesBucket updateOldValuesBucket;
         updateOldPredicates.SetWhereClause(RINGTONE_COLUMN_ALARM_TONE_SOURCE_TYPE + " = ? ");
-        updateOldPredicates.SetWhereArgs({to_string(SOURCE_TYPE_CUSTOMISED)});
+        updateOldPredicates.SetWhereArgs({ to_string(SOURCE_TYPE_CUSTOMISED) });
         updateOldValuesBucket.Put(RINGTONE_COLUMN_ALARM_TONE_TYPE, ALARM_TONE_TYPE_NOT);
         updateOldValuesBucket.Put(RINGTONE_COLUMN_ALARM_TONE_SOURCE_TYPE, SOURCE_TYPE_INVALID);
         dataShareHelper->Update(RINGTONEURI, updateOldPredicates, updateOldValuesBucket);
         DataSharePredicates updatePredicates;
         DataShareValuesBucket updateValuesBucket;
         updatePredicates.SetWhereClause(RINGTONE_COLUMN_TONE_ID + " = ? ");
-        updatePredicates.SetWhereArgs({to_string(ringtoneAsset->GetId())});
+        updatePredicates.SetWhereArgs({ to_string(ringtoneAsset->GetId()) });
         updateValuesBucket.Put(RINGTONE_COLUMN_ALARM_TONE_TYPE, ALARM_TONE_TYPE);
         updateValuesBucket.Put(RINGTONE_COLUMN_ALARM_TONE_SOURCE_TYPE, SOURCE_TYPE_CUSTOMISED);
         int32_t changedRows = dataShareHelper->Update(RINGTONEURI, updatePredicates, updateValuesBucket);
-        resultSet == nullptr ? : resultSet->Close();
+        resultSet == nullptr ?: resultSet->Close();
         dataShareHelper->Release();
         return changedRows > 0 ? SUCCESS : ERROR;
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return TYPEERROR;
 }
 
-std::string SystemSoundManagerImpl::GetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context> &context)
+std::string SystemSoundManagerImpl::GetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context>& context)
 {
     int32_t count = 2;
     std::string alarmToneUri = "";
     std::lock_guard<std::mutex> lock(uriMutex_);
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, alarmToneUri,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, alarmToneUri, "Create dataShare failed, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     queryPredicates.EqualTo(RINGTONE_COLUMN_ALARM_TONE_TYPE, to_string(ALARM_TONE_TYPE));
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
-    while ((ringtoneAsset != nullptr) && (SOURCE_TYPE_CUSTOMISED !=
-        ringtoneAsset->GetAlarmtoneSourceType()) && (results->GetCount() == count)) {
+    while ((ringtoneAsset != nullptr) && (SOURCE_TYPE_CUSTOMISED != ringtoneAsset->GetAlarmtoneSourceType()) &&
+           (results->GetCount() == count)) {
         ringtoneAsset = results->GetNextObject();
     }
     if (ringtoneAsset != nullptr) {
@@ -1052,18 +1040,18 @@ std::string SystemSoundManagerImpl::GetAlarmToneUri(const std::shared_ptr<Abilit
     } else {
         MEDIA_LOGE("GetAlarmToneUri: no alarmtone in the ringtone library!");
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return alarmToneUri;
 }
 
 std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultAlarmToneAttrs(
-    const std::shared_ptr<AbilityRuntime::Context> &context)
+    const std::shared_ptr<AbilityRuntime::Context>& context)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, nullptr,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, nullptr, "Create dataShare failed, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     alarmtoneAttrs_ = nullptr;
@@ -1075,19 +1063,18 @@ std::shared_ptr<ToneAttrs> SystemSoundManagerImpl::GetDefaultAlarmToneAttrs(
         ringtoneAsset = results->GetNextObject();
     }
     if (ringtoneAsset != nullptr) {
-        alarmtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(),
-            ringtoneAsset->GetDisplayName(), ringtoneAsset->GetPath(),
-            sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_ALARM);
+        alarmtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(), ringtoneAsset->GetDisplayName(),
+            ringtoneAsset->GetPath(), sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_ALARM);
     } else {
         MEDIA_LOGE("GetDefaultAlarmToneAttrs: no default alarmtone in the ringtone library!");
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return alarmtoneAttrs_;
 }
 
-std::vector<std::shared_ptr<ToneAttrs>> SystemSoundManagerImpl::GetAlarmToneAttrList
-    (const std::shared_ptr<AbilityRuntime::Context> &context)
+std::vector<std::shared_ptr<ToneAttrs>> SystemSoundManagerImpl::GetAlarmToneAttrList(
+    const std::shared_ptr<AbilityRuntime::Context>& context)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     alarmtoneAttrsArray_.clear();
@@ -1102,27 +1089,26 @@ std::vector<std::shared_ptr<ToneAttrs>> SystemSoundManagerImpl::GetAlarmToneAttr
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
     while (ringtoneAsset != nullptr) {
-        alarmtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(),
-            ringtoneAsset->GetDisplayName(), ringtoneAsset->GetPath(),
-            sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_ALARM);
+        alarmtoneAttrs_ = std::make_shared<ToneAttrs>(ringtoneAsset->GetTitle(), ringtoneAsset->GetDisplayName(),
+            ringtoneAsset->GetPath(), sourceTypeMap_[ringtoneAsset->GetSourceType()], TONE_CATEGORY_ALARM);
         alarmtoneAttrsArray_.push_back(alarmtoneAttrs_);
         ringtoneAsset = results->GetNextObject();
     }
     if (alarmtoneAttrsArray_.empty()) {
         MEDIA_LOGE("GetAlarmToneAttrList: no alarmtone in the ringtone library!");
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return alarmtoneAttrsArray_;
 }
 
-int32_t SystemSoundManagerImpl::OpenAlarmTone(const std::shared_ptr<AbilityRuntime::Context> &context,
-    const std::string &uri)
+int32_t SystemSoundManagerImpl::OpenAlarmTone(
+    const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, ERROR,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, ERROR, "Create dataShare failed, datashare or ringtone library error.");
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
     DataShare::DataSharePredicates queryPredicatesByUri;
@@ -1132,11 +1118,11 @@ int32_t SystemSoundManagerImpl::OpenAlarmTone(const std::shared_ptr<AbilityRunti
     unique_ptr<RingtoneAsset> ringtoneAssetByUri = resultsByUri->GetFirstObject();
     if (ringtoneAssetByUri == nullptr) {
         MEDIA_LOGE("OpenAlarmTone: tone of uri is not in the ringtone library!");
-        resultSetByUri == nullptr ? : resultSetByUri->Close();
+        resultSetByUri == nullptr ?: resultSetByUri->Close();
         dataShareHelper->Release();
         return ERROR;
     }
-    resultSetByUri == nullptr ? : resultSetByUri->Close();
+    resultSetByUri == nullptr ?: resultSetByUri->Close();
     queryPredicates.EqualTo(RINGTONE_COLUMN_TONE_TYPE, TONE_TYPE_ALARM);
     auto resultSet = dataShareHelper->Query(RINGTONEURI, queryPredicates, COLUMNS, &businessError);
     auto results = make_unique<RingtoneFetchResult<RingtoneAsset>>(move(resultSet));
@@ -1148,25 +1134,25 @@ int32_t SystemSoundManagerImpl::OpenAlarmTone(const std::shared_ptr<AbilityRunti
         string uriStr = RINGTONE_PATH_URI + RINGTONE_SLASH_CHAR + to_string(ringtoneAsset->GetId());
         Uri ofUri(uriStr);
         int32_t fd = dataShareHelper->OpenFile(ofUri, "r");
-        resultSet == nullptr ? : resultSet->Close();
+        resultSet == nullptr ?: resultSet->Close();
         dataShareHelper->Release();
         return fd > 0 ? fd : ERROR;
     }
     MEDIA_LOGE("OpenAlarmTone: tone of uri is not alarm!");
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return TYPEERROR;
 }
 
-int32_t SystemSoundManagerImpl::Close(const int32_t &fd)
+int32_t SystemSoundManagerImpl::Close(const int32_t& fd)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     return close(fd);
 }
 
 std::string SystemSoundManagerImpl::AddCustomizedToneByExternalUri(
-    const std::shared_ptr<AbilityRuntime::Context> &context, const std::shared_ptr<ToneAttrs> &toneAttrs,
-    const std::string &externalUri)
+    const std::shared_ptr<AbilityRuntime::Context>& context, const std::shared_ptr<ToneAttrs>& toneAttrs,
+    const std::string& externalUri)
 {
     std::string fdHead = "fd://";
     std::string srcPath = externalUri;
@@ -1184,13 +1170,13 @@ std::string SystemSoundManagerImpl::AddCustomizedToneByExternalUri(
     return AddCustomizedToneByFd(context, toneAttrs, srcFd);
 }
 
-std::string SystemSoundManagerImpl::AddCustomizedToneByFd(const std::shared_ptr<AbilityRuntime::Context> &context,
-    const std::shared_ptr<ToneAttrs> &toneAttrs, const int32_t &fd)
+std::string SystemSoundManagerImpl::AddCustomizedToneByFd(const std::shared_ptr<AbilityRuntime::Context>& context,
+    const std::shared_ptr<ToneAttrs>& toneAttrs, const int32_t& fd)
 {
     return AddCustomizedToneByFdAndOffset(context, toneAttrs, fd, 0, INT_MAX);
 }
 
-void SystemSoundManagerImpl::GetCustomizedTone(const std::shared_ptr<ToneAttrs> &toneAttrs)
+void SystemSoundManagerImpl::GetCustomizedTone(const std::shared_ptr<ToneAttrs>& toneAttrs)
 {
     displayName_ = toneAttrs->GetFileName();
     mimeType_ = "";
@@ -1206,8 +1192,8 @@ void SystemSoundManagerImpl::GetCustomizedTone(const std::shared_ptr<ToneAttrs> 
     }
 }
 
-int32_t SystemSoundManagerImpl::AddCustomizedTone(const std::shared_ptr<DataShare::DataShareHelper> &dataShareHelper,
-    const std::shared_ptr<ToneAttrs> &toneAttrs)
+int32_t SystemSoundManagerImpl::AddCustomizedTone(
+    const std::shared_ptr<DataShare::DataShareHelper>& dataShareHelper, const std::shared_ptr<ToneAttrs>& toneAttrs)
 {
     CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, ERROR, "Invalid dataShareHelper.");
     int32_t category = -1;
@@ -1243,8 +1229,8 @@ int32_t SystemSoundManagerImpl::AddCustomizedTone(const std::shared_ptr<DataShar
 }
 
 std::string SystemSoundManagerImpl::AddCustomizedToneByFdAndOffset(
-    const std::shared_ptr<AbilityRuntime::Context> &context, const std::shared_ptr<ToneAttrs> &toneAttrs,
-    const int32_t &fd, const int32_t &offset, const int32_t &length)
+    const std::shared_ptr<AbilityRuntime::Context>& context, const std::shared_ptr<ToneAttrs>& toneAttrs,
+    const int32_t& fd, const int32_t& offset, const int32_t& length)
 {
     std::string result = "TYPEERROR";
     if (toneAttrs->GetCustomizedType() != CUSTOMISED) {
@@ -1294,12 +1280,12 @@ std::string SystemSoundManagerImpl::AddCustomizedToneByFdAndOffset(
 }
 
 int32_t SystemSoundManagerImpl::RemoveCustomizedTone(
-    const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri)
+    const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri)
 {
     std::lock_guard<std::mutex> lock(uriMutex_);
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper(STORAGE_MANAGER_MANAGER_ID);
-    CHECK_AND_RETURN_RET_LOG(dataShareHelper != nullptr, ERROR,
-        "Create dataShare failed, datashare or ringtone library error.");
+    CHECK_AND_RETURN_RET_LOG(
+        dataShareHelper != nullptr, ERROR, "Create dataShare failed, datashare or ringtone library error.");
     int32_t changedRows = TYPEERROR;
     DataShare::DatashareBusinessError businessError;
     DataShare::DataSharePredicates queryPredicates;
@@ -1309,28 +1295,27 @@ int32_t SystemSoundManagerImpl::RemoveCustomizedTone(
     unique_ptr<RingtoneAsset> ringtoneAsset = results->GetFirstObject();
     if (ringtoneAsset == nullptr) {
         MEDIA_LOGE("RemoveCustomizedTone: tone of uri is not in the ringtone library!");
-        resultSet == nullptr ? : resultSet->Close();
+        resultSet == nullptr ?: resultSet->Close();
         dataShareHelper->Release();
         return ERROR;
     }
-    while ((ringtoneAsset != nullptr) &&
-        (SOURCE_TYPE_CUSTOMISED != ringtoneAsset->GetSourceType())) {
+    while ((ringtoneAsset != nullptr) && (SOURCE_TYPE_CUSTOMISED != ringtoneAsset->GetSourceType())) {
         ringtoneAsset = results->GetNextObject();
     }
     if (ringtoneAsset != nullptr) {
         DataShare::DataSharePredicates deletePredicates;
         deletePredicates.SetWhereClause(RINGTONE_COLUMN_TONE_ID + " = ? ");
-        deletePredicates.SetWhereArgs({to_string(ringtoneAsset->GetId())});
+        deletePredicates.SetWhereArgs({ to_string(ringtoneAsset->GetId()) });
         changedRows = dataShareHelper->Delete(RINGTONEURI, deletePredicates);
     } else {
         MEDIA_LOGE("RemoveCustomizedTone: the ringtone is not customized!");
     }
-    resultSet == nullptr ? : resultSet->Close();
+    resultSet == nullptr ?: resultSet->Close();
     dataShareHelper->Release();
     return changedRows;
 }
 
-int32_t SystemSoundManagerImpl::SetRingerMode(const AudioStandard::AudioRingerMode &ringerMode)
+int32_t SystemSoundManagerImpl::SetRingerMode(const AudioStandard::AudioRingerMode& ringerMode)
 {
     ringerMode_.store(ringerMode);
     return MSERR_OK;
@@ -1342,10 +1327,11 @@ AudioStandard::AudioRingerMode SystemSoundManagerImpl::GetRingerMode() const
 }
 
 // Ringer mode callback class symbols
-RingerModeCallbackImpl::RingerModeCallbackImpl(SystemSoundManagerImpl &systemSoundManagerImpl)
-    : sysSoundMgr_(systemSoundManagerImpl) {}
+RingerModeCallbackImpl::RingerModeCallbackImpl(SystemSoundManagerImpl& systemSoundManagerImpl)
+    : sysSoundMgr_(systemSoundManagerImpl)
+{}
 
-void RingerModeCallbackImpl::OnRingerModeUpdated(const AudioStandard::AudioRingerMode &ringerMode)
+void RingerModeCallbackImpl::OnRingerModeUpdated(const AudioStandard::AudioRingerMode& ringerMode)
 {
     ringerMode_ = ringerMode;
     int32_t result = sysSoundMgr_.SetRingerMode(ringerMode_);
@@ -1353,5 +1339,5 @@ void RingerModeCallbackImpl::OnRingerModeUpdated(const AudioStandard::AudioRinge
         SystemSoundVibrator::StopVibrator();
     }
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

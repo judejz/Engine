@@ -37,19 +37,19 @@ JsInputMonitorManager& JsInputMonitorManager::GetInstance()
     return instance;
 }
 
-void JsInputMonitorManager::AddMonitor(napi_env jsEnv, const std::string &typeName,
-    std::vector<Rect> hotRectArea, int32_t rectTotal, napi_value callback, const int32_t fingers)
+void JsInputMonitorManager::AddMonitor(napi_env jsEnv, const std::string& typeName, std::vector<Rect> hotRectArea,
+    int32_t rectTotal, napi_value callback, const int32_t fingers)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
-    for (const auto &item : monitors_) {
+    for (const auto& item : monitors_) {
         if ((item != nullptr) && (item->IsMatch(jsEnv, callback) != RET_ERR)) {
             MMI_HILOGW("Add js monitor failed");
             return;
         }
     }
-    auto monitor = std::make_shared<JsInputMonitor>(jsEnv, typeName, hotRectArea,
-        rectTotal, callback, nextId_++, fingers);
+    auto monitor =
+        std::make_shared<JsInputMonitor>(jsEnv, typeName, hotRectArea, rectTotal, callback, nextId_++, fingers);
     int32_t ret = monitor->Start();
     if (ret < 0) {
         MMI_HILOGE("Js monitor startup failed");
@@ -59,12 +59,12 @@ void JsInputMonitorManager::AddMonitor(napi_env jsEnv, const std::string &typeNa
     monitors_.push_back(monitor);
 }
 
-void JsInputMonitorManager::AddMonitor(napi_env jsEnv, const std::string &typeName,
-    napi_value callback, const int32_t fingers)
+void JsInputMonitorManager::AddMonitor(
+    napi_env jsEnv, const std::string& typeName, napi_value callback, const int32_t fingers)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
-    for (const auto &item : monitors_) {
+    for (const auto& item : monitors_) {
         if ((item != nullptr) && (item->IsMatch(jsEnv, callback) != RET_ERR)) {
             MMI_HILOGW("Add js monitor failed");
             return;
@@ -80,8 +80,8 @@ void JsInputMonitorManager::AddMonitor(napi_env jsEnv, const std::string &typeNa
     monitors_.push_back(monitor);
 }
 
-void JsInputMonitorManager::RemoveMonitor(napi_env jsEnv, const std::string &typeName, napi_value callback,
-    const int32_t fingers)
+void JsInputMonitorManager::RemoveMonitor(
+    napi_env jsEnv, const std::string& typeName, napi_value callback, const int32_t fingers)
 {
     CALL_DEBUG_ENTER;
     std::shared_ptr<JsInputMonitor> monitor = nullptr;
@@ -106,7 +106,7 @@ void JsInputMonitorManager::RemoveMonitor(napi_env jsEnv, const std::string &typ
     }
 }
 
-void JsInputMonitorManager::RemoveMonitor(napi_env jsEnv, const std::string &typeName, const int32_t fingers)
+void JsInputMonitorManager::RemoveMonitor(napi_env jsEnv, const std::string& typeName, const int32_t fingers)
 {
     CALL_DEBUG_ENTER;
     std::list<std::shared_ptr<JsInputMonitor>> monitors;
@@ -126,7 +126,7 @@ void JsInputMonitorManager::RemoveMonitor(napi_env jsEnv, const std::string &typ
         }
     } while (0);
 
-    for (const auto &item : monitors) {
+    for (const auto& item : monitors) {
         if (item != nullptr) {
             item->Stop();
         }
@@ -153,19 +153,19 @@ void JsInputMonitorManager::RemoveMonitor(napi_env jsEnv)
         }
     } while (0);
 
-    for (const auto &item : monitors) {
+    for (const auto& item : monitors) {
         if (item != nullptr) {
             item->Stop();
         }
     }
 }
 
-void JsInputMonitorManager::OnPointerEventByMonitorId(int32_t id, int32_t fingers,
-    std::shared_ptr<PointerEvent> pointEvent)
+void JsInputMonitorManager::OnPointerEventByMonitorId(
+    int32_t id, int32_t fingers, std::shared_ptr<PointerEvent> pointEvent)
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
-    for (const auto &item : monitors_) {
+    for (const auto& item : monitors_) {
         if ((item != nullptr) && (item->GetId() == id && item->GetFingers() == fingers)) {
             item->OnPointerEvent(pointEvent);
         }
@@ -176,7 +176,7 @@ const std::shared_ptr<JsInputMonitor> JsInputMonitorManager::GetMonitor(int32_t 
 {
     CALL_DEBUG_ENTER;
     std::lock_guard<std::mutex> guard(mutex_);
-    for (const auto &item : monitors_) {
+    for (const auto& item : monitors_) {
         if ((item != nullptr) && (item->GetId() == id && item->GetFingers() == fingers)) {
             return item;
         }
@@ -193,8 +193,8 @@ bool JsInputMonitorManager::AddEnv(napi_env env, napi_callback_info cbInfo)
         return true;
     }
     napi_value thisVar = nullptr;
-    void *data = nullptr;
-    int32_t *id = new (std::nothrow) int32_t;
+    void* data = nullptr;
+    int32_t* id = new (std::nothrow) int32_t;
     CHKPF(id);
     *id = 0;
     if (napi_get_cb_info(env, cbInfo, nullptr, nullptr, &thisVar, &data) != napi_ok) {
@@ -204,16 +204,18 @@ bool JsInputMonitorManager::AddEnv(napi_env env, napi_callback_info cbInfo)
         delete id;
         return false;
     }
-    auto status = napi_wrap(env, thisVar, static_cast<void*>(id),
-                            [](napi_env env, void *data, void *hint) {
-                                MMI_HILOGD("napi_wrap enter");
-                                int32_t *id = static_cast<int32_t *>(data);
-                                delete id;
-                                id = nullptr;
-                                JS_INPUT_MONITOR_MGR.RemoveMonitor(env);
-                                JS_INPUT_MONITOR_MGR.RemoveEnv(env);
-                                MMI_HILOGD("napi_wrap leave");
-                                }, nullptr, nullptr);
+    auto status = napi_wrap(
+        env, thisVar, static_cast<void*>(id),
+        [](napi_env env, void* data, void* hint) {
+            MMI_HILOGD("napi_wrap enter");
+            int32_t* id = static_cast<int32_t*>(data);
+            delete id;
+            id = nullptr;
+            JS_INPUT_MONITOR_MGR.RemoveMonitor(env);
+            JS_INPUT_MONITOR_MGR.RemoveEnv(env);
+            MMI_HILOGD("napi_wrap leave");
+        },
+        nullptr, nullptr);
     if (status != napi_ok) {
         MMI_HILOGE("napi_wrap failed");
         delete id;
@@ -284,8 +286,8 @@ void JsInputMonitorManager::ThrowError(napi_env env, int32_t code)
     }
 }
 
-std::vector<Rect> JsInputMonitorManager::GetHotRectAreaList(napi_env env,
-    napi_value rectNapiValue, uint32_t rectListLength)
+std::vector<Rect> JsInputMonitorManager::GetHotRectAreaList(
+    napi_env env, napi_value rectNapiValue, uint32_t rectListLength)
 {
     std::vector<Rect> hotRectAreaList;
     for (uint32_t i = 0; i < rectListLength; i++) {
@@ -337,8 +339,8 @@ std::vector<Rect> JsInputMonitorManager::GetHotRectAreaList(napi_env env,
     return hotRectAreaList;
 }
 
-bool JsInputMonitorManager::IsFindJsInputMonitor(const std::shared_ptr<JsInputMonitor> monitor,
-    napi_env jsEnv, const std::string &typeName, napi_value callback, const int32_t fingers)
+bool JsInputMonitorManager::IsFindJsInputMonitor(const std::shared_ptr<JsInputMonitor> monitor, napi_env jsEnv,
+    const std::string& typeName, napi_value callback, const int32_t fingers)
 {
     if ((monitor->GetTypeName() == typeName) && (monitor->GetFingers() == fingers)) {
         if (monitor->IsMatch(jsEnv, callback) == RET_OK) {
@@ -348,8 +350,8 @@ bool JsInputMonitorManager::IsFindJsInputMonitor(const std::shared_ptr<JsInputMo
     return false;
 }
 
-bool JsInputMonitorManager::IsFindJsInputMonitor(const std::shared_ptr<JsInputMonitor> monitor,
-    napi_env jsEnv, const std::string &typeName, const int32_t fingers)
+bool JsInputMonitorManager::IsFindJsInputMonitor(
+    const std::shared_ptr<JsInputMonitor> monitor, napi_env jsEnv, const std::string& typeName, const int32_t fingers)
 {
     if ((monitor->GetTypeName() == typeName) && (monitor->GetFingers() == fingers)) {
         if (monitor->IsMatch(jsEnv) == RET_OK) {

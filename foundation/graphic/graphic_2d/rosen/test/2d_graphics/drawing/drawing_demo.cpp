@@ -145,7 +145,7 @@ int DrawingDemo::CreateWindow()
         TestCommon::Log("Failed to create window, rect is 0!");
         return RET_FAILED;
     }
-    
+
     int ret = InitWindow();
     if (ret != RET_OK) {
         return ret;
@@ -221,7 +221,7 @@ int DrawingDemo::TestFunction(int type)
             (void)TestCommon::PackingPixmap(window_->Snapshot(), iter.first);
         }
     }
-    
+
     int time = (caseName_ != ALL_TAST_CASE ? displayTime_ : 1);
     std::ostringstream stream;
     stream << "wait: " << time << "s";
@@ -256,7 +256,7 @@ int DrawingDemo::GetPerformanceParam(std::shared_ptr<TestBase>& testCase)
 
     std::string testCountStr = argv_[INDEX_COUNT];
     testCount_ = std::stoi(testCountStr);
-    
+
     if (argc_ > INDEX_PERFORMANCE_TIME) {
         std::string displayTimeStr = argv_[INDEX_PERFORMANCE_TIME];
         displayTime_ = std::stoi(displayTimeStr);

@@ -39,16 +39,8 @@ enum AVC_NAL_SIZE_LEN : int32_t {
 };
 
 AVCConfigDataParser::AVCConfigDataParser(const uint8_t* cfgData, const size_t cfgDataSize)
-    : bitReader_(cfgData, cfgDataSize),
-      cfgData_(cfgData),
-      cfgDataSize_(cfgDataSize),
-      nalUnitLen_(AVC_NAL_SIZE_LEN_4),
-      version_(1),
-      profile_(0),
-      profile_compat_(0),
-      level_(0),
-      needAddFrameHeader_(false),
-      newCfgData_(nullptr),
+    : bitReader_(cfgData, cfgDataSize), cfgData_(cfgData), cfgDataSize_(cfgDataSize), nalUnitLen_(AVC_NAL_SIZE_LEN_4),
+      version_(1), profile_(0), profile_compat_(0), level_(0), needAddFrameHeader_(false), newCfgData_(nullptr),
       newCfgDataSize_(0)
 {
     cfgSet.count = 0;
@@ -65,7 +57,7 @@ AVCConfigDataParser::~AVCConfigDataParser()
 bool AVCConfigDataParser::ParseConfigData()
 {
     if (!ParseNal()) {
-        if ((cfgDataSize_ < 3) || !((version_ == 0) && (profile_ == 0) && (profile_compat_ <= 1))) {  // 3
+        if ((cfgDataSize_ < 3) || !((version_ == 0) && (profile_ == 0) && (profile_compat_ <= 1))) { // 3
             needAddFrameHeader_ = true;
         }
         if (cfgDataSize_ == 0) {
@@ -95,8 +87,8 @@ bool AVCConfigDataParser::ParseConfigData()
     }
     uint32_t usedLen = 0;
     for (uint32_t i = 0; i < cfgSet.count; ++i) {
-        (void)memcpy_s(newCfgData_.get() + usedLen, cfgSet.items[i]->len, cfgSet.items[i]->SpsOrPps,
-                       cfgSet.items[i]->len);
+        (void)memcpy_s(
+            newCfgData_.get() + usedLen, cfgSet.items[i]->len, cfgSet.items[i]->SpsOrPps, cfgSet.items[i]->len);
         usedLen += cfgSet.items[i]->len;
     }
     return true;
@@ -151,7 +143,7 @@ bool AVCConfigDataParser::GetSpsOrPpsLen(uint32_t& len)
     if (!bitReader_.ReadBits(1, tmp1) || !bitReader_.ReadBits(1, tmp2)) {
         return false;
     }
-    len = ((tmp1 << 8) | tmp2) & 0xFFFF;  // 8
+    len = ((tmp1 << 8) | tmp2) & 0xFFFF; // 8
     if (len > bitReader_.GetAvailableBits()) {
         MEDIA_LOG_E("len: " PUBLIC_LOG_U32 " is too large", len);
         return false;
@@ -162,8 +154,8 @@ bool AVCConfigDataParser::GetSpsOrPpsLen(uint32_t& len)
 bool AVCConfigDataParser::ParseNalHeader()
 {
     if (bitReader_.GetAvailableBits() < AVC_MIN_CONFIG_DATA_SIZE) {
-        MEDIA_LOG_E("Config data size is smaller than MIN: " PUBLIC_LOG_D32,
-                    static_cast<int32_t>(AVC_MIN_CONFIG_DATA_SIZE));
+        MEDIA_LOG_E(
+            "Config data size is smaller than MIN: " PUBLIC_LOG_D32, static_cast<int32_t>(AVC_MIN_CONFIG_DATA_SIZE));
         return false;
     }
     auto ret = bitReader_.ReadBits(1, version_); // configurationVersion = 1
@@ -199,8 +191,8 @@ bool AVCConfigDataParser::CreateConfigSetItem(const uint32_t len)
     // Add start code: 0x00000001
     item->SpsOrPps[0] = 0;
     item->SpsOrPps[1] = 0;
-    item->SpsOrPps[2] = 0;  // 2
-    item->SpsOrPps[3] = 1;  // 3
+    item->SpsOrPps[2] = 0; // 2
+    item->SpsOrPps[3] = 1; // 3
     item->len = AVC_NAL_HEADER_LEN + len;
     return true;
 }
@@ -223,8 +215,7 @@ bool AVCConfigDataParser::ParseSpsOrPps(const uint32_t mask)
             return false;
         }
         if (cfgSet.count >= AVC_MAX_CONFIG_ITEM) {
-            MEDIA_LOG_E("config set count is larger than: " PUBLIC_LOG_D32,
-                        static_cast<int32_t>(AVC_MAX_CONFIG_ITEM));
+            MEDIA_LOG_E("config set count is larger than: " PUBLIC_LOG_D32, static_cast<int32_t>(AVC_MAX_CONFIG_ITEM));
             return false;
         }
         if (!CreateConfigSetItem(len)) {
@@ -232,7 +223,7 @@ bool AVCConfigDataParser::ParseSpsOrPps(const uint32_t mask)
             return false;
         }
         (void)memcpy_s(&cfgSet.items[cfgSet.count]->SpsOrPps[AVC_NAL_HEADER_LEN], static_cast<size_t>(len),
-                       bitReader_.GetCurrentPtr(), static_cast<size_t>(len));
+            bitReader_.GetCurrentPtr(), static_cast<size_t>(len));
         cfgSet.count++;
         bitReader_.SkipBits(len);
     }

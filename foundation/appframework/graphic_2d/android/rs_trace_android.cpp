@@ -36,7 +36,7 @@ void RosenTraceEnd()
     ATrace_endSection();
 }
 
-ScopedTrace::ScopedTrace(const char *name)
+ScopedTrace::ScopedTrace(const char* name)
 {
     if (name != nullptr) {
         ATrace_beginSection(name);

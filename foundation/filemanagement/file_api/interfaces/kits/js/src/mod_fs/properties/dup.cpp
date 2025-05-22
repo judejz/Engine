@@ -47,8 +47,8 @@ napi_value Dup::Sync(napi_env env, napi_callback_info info)
         NError(errno).ThrowErr(env);
         return nullptr;
     }
-    unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> readlink_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> readlink_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!readlink_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -61,6 +61,6 @@ napi_value Dup::Sync(napi_env env, napi_callback_info info)
         NError(ret).ThrowErr(env);
         return nullptr;
     }
-    return CommonFunc::InstantiateFile(env, dstFd, string(static_cast<const char *>(readlink_req->ptr)), false).val_;
+    return CommonFunc::InstantiateFile(env, dstFd, string(static_cast<const char*>(readlink_req->ptr)), false).val_;
 }
 } // namespace OHOS::FileManagement::ModuleFileIO

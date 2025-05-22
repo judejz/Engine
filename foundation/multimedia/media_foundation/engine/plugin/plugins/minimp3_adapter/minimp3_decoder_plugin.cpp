@@ -29,18 +29,15 @@ namespace Media {
 namespace Plugin {
 namespace Minimp3 {
 namespace {
-    constexpr uint32_t MP3_384_SAMPLES_PER_FRAME  = 384;  // 384
-    constexpr uint32_t MP3_576_SAMPLES_PER_FRAME  = 576;  // 576
-    constexpr uint32_t MP3_MAX_SAMPLES_PER_FRAME  = 1152; // 1152
-    constexpr uint32_t BUFFER_ITEM_CNT            = 6;    // 6
-    constexpr uint32_t MAX_RANK                   = 100;  // 100
-}
+constexpr uint32_t MP3_384_SAMPLES_PER_FRAME = 384;  // 384
+constexpr uint32_t MP3_576_SAMPLES_PER_FRAME = 576;  // 576
+constexpr uint32_t MP3_MAX_SAMPLES_PER_FRAME = 1152; // 1152
+constexpr uint32_t BUFFER_ITEM_CNT = 6;              // 6
+constexpr uint32_t MAX_RANK = 100;                   // 100
+} // namespace
 
 Minimp3DecoderPlugin::Minimp3DecoderPlugin(std::string name)
-    : CodecPlugin(std::move(name)),
-      samplesPerFrame_(0),
-      channels_(0),
-      mp3Parameter_()
+    : CodecPlugin(std::move(name)), samplesPerFrame_(0), channels_(0), mp3Parameter_()
 {
     FALSE_LOG(memset_s(&mp3DecoderAttr_, sizeof(mp3DecoderAttr_), 0x00, sizeof(AudioDecoderMp3Attr)) == 0);
     FALSE_LOG(memset_s(&minimp3DecoderImpl_, sizeof(minimp3DecoderImpl_), 0x00, sizeof(Minimp3DemuxerOp)) == 0);
@@ -125,8 +122,8 @@ Status Minimp3DecoderPlugin::SetCallback(Callback* cb)
     return Status::OK;
 }
 
-Status Minimp3DecoderPlugin::GetPcmDataProcess(const std::shared_ptr<Buffer>& inputBuffer,
-                                               std::shared_ptr<Buffer>& outputBuffer)
+Status Minimp3DecoderPlugin::GetPcmDataProcess(
+    const std::shared_ptr<Buffer>& inputBuffer, std::shared_ptr<Buffer>& outputBuffer)
 {
     if (inputBuffer == nullptr) {
         return Status::ERROR_NOT_ENOUGH_DATA;
@@ -206,7 +203,7 @@ int Minimp3DecoderPlugin::AudioDecoderMp3Close()
 
 Status Minimp3DecoderPlugin::AudioDecoderMp3Process(std::shared_ptr<Buffer> inBuffer, std::shared_ptr<Buffer> outBuffer)
 {
-    auto inData  = inBuffer->GetMemory();
+    auto inData = inBuffer->GetMemory();
     auto outData = outBuffer->GetMemory();
     Minimp3WrapperMp3decFrameInfo frameInfo;
 
@@ -214,9 +211,9 @@ Status Minimp3DecoderPlugin::AudioDecoderMp3Process(std::shared_ptr<Buffer> inBu
     if (outData->GetCapacity() < probePcmLength) {
         return Status::ERROR_UNKNOWN;
     }
-    int16_t *pcmPtr = static_cast<int16_t*>(outData->GetWritableAddr(probePcmLength, 0));
-    int sampleCount = minimp3DecoderImpl_.decoderFrame(&mp3DecoderAttr_.mp3DecoderHandle, inData->GetReadOnlyData(),
-                                                       inData->GetSize(), pcmPtr, &frameInfo);
+    int16_t* pcmPtr = static_cast<int16_t*>(outData->GetWritableAddr(probePcmLength, 0));
+    int sampleCount = minimp3DecoderImpl_.decoderFrame(
+        &mp3DecoderAttr_.mp3DecoderHandle, inData->GetReadOnlyData(), inData->GetSize(), pcmPtr, &frameInfo);
     outBuffer->pts = inBuffer->pts;
     if (sampleCount > 0) {
         if (frameInfo.frame_bytes) {
@@ -244,10 +241,10 @@ Status RegisterDecoderPlugin(const std::shared_ptr<Register>& reg)
     }
 
     CodecPluginDef definition;
-    definition.name      = "Minimp3DecoderPlugin";
+    definition.name = "Minimp3DecoderPlugin";
     definition.pluginType = PluginType::AUDIO_DECODER;
-    definition.rank      = MAX_RANK;
-    definition.creator   = Minimp3DecoderCreator;
+    definition.rank = MAX_RANK;
+    definition.creator = Minimp3DecoderCreator;
     UpdatePluginDefinition(definition);
     if (reg->AddPlugin(definition) != Status::OK) {
         MEDIA_LOG_W("register minimp3 decoder plugin failed");
@@ -258,13 +255,11 @@ Status RegisterDecoderPlugin(const std::shared_ptr<Register>& reg)
 void UpdateInCaps(CodecPluginDef& definition)
 {
     CapabilityBuilder capBuilder;
-    capBuilder.SetMime(OHOS::Media::MEDIA_MIME_AUDIO_MPEG)
-        .SetAudioMpegVersion(1)
-        .SetAudioMpegLayerRange(1, 3); // 3
-    DiscreteCapability<uint32_t> values = {8000, 16000, 22050, 44100, 48000, 32000}; // 8000, 16000 etc. sample rates
+    capBuilder.SetMime(OHOS::Media::MEDIA_MIME_AUDIO_MPEG).SetAudioMpegVersion(1).SetAudioMpegLayerRange(1, 3); // 3
+    DiscreteCapability<uint32_t> values = { 8000, 16000, 22050, 44100, 48000, 32000 }; // 8000, 16000 etc. sample rates
     capBuilder.SetAudioSampleRateList(values);
-    DiscreteCapability<AudioChannelLayout> channelLayoutValues = {
-        AudioChannelLayout::MONO, AudioChannelLayout::STEREO};
+    DiscreteCapability<AudioChannelLayout> channelLayoutValues = { AudioChannelLayout::MONO,
+        AudioChannelLayout::STEREO };
     capBuilder.SetAudioChannelLayoutList(channelLayoutValues);
     definition.inCaps.push_back(capBuilder.Build());
 }
@@ -273,7 +268,7 @@ void UpdateOutCaps(CodecPluginDef& definition)
 {
     CapabilityBuilder capBuilder;
     capBuilder.SetMime(OHOS::Media::MEDIA_MIME_AUDIO_RAW);
-    capBuilder.SetAudioSampleFormatList({AudioSampleFormat::S16});
+    capBuilder.SetAudioSampleFormatList({ AudioSampleFormat::S16 });
     definition.outCaps.emplace_back(capBuilder.Build());
 }
 
@@ -282,7 +277,7 @@ void UpdatePluginDefinition(CodecPluginDef& definition)
     UpdateInCaps(definition);
     UpdateOutCaps(definition);
 }
-}
+} // namespace
 
 PLUGIN_DEFINITION(Minimp3Decoder, LicenseType::CC0, RegisterDecoderPlugin, [] {});
 } // namespace Minimp3

@@ -26,7 +26,8 @@
 #include <thread>
 
 namespace OHOS::NetManagerStandard {
-template <typename T, size_t ARRAY_SIZE, size_t DELAYED_COUNT> class DelayedQueue {
+template<typename T, size_t ARRAY_SIZE, size_t DELAYED_COUNT>
+class DelayedQueue {
 public:
     DelayedQueue() : index_(0), needRun_(true)
     {
@@ -34,7 +35,7 @@ public:
             while (needRun_) {
                 {
                     std::lock_guard<std::mutex> guard(mutex_);
-                    for (const auto &elem : elems_[index_]) {
+                    for (const auto& elem : elems_[index_]) {
                         auto sharedElem = elem.lock();
                         if (sharedElem) {
                             sharedElem->Execute();
@@ -63,7 +64,7 @@ public:
         }
     }
 
-    void Put(const std::weak_ptr<T> &elem)
+    void Put(const std::weak_ptr<T>& elem)
     {
         std::lock_guard<std::mutex> guard(mutex_);
         if (indexMap_.find(elem) != indexMap_.end()) {

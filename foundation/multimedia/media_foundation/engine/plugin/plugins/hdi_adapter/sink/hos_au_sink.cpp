@@ -72,7 +72,7 @@ Status LoadAndInitAdapter(AudioManager* audioManager, AudioAdapterDescriptor* de
     } while (++retryCnt < MAX_RETRY_CNT);
     if (retryCnt >= MAX_RETRY_CNT) {
         MEDIA_LOG_W("cannot init port on adapter " PUBLIC_LOG_S " after retry " PUBLIC_LOG_D32 " times",
-                    descriptor->adapterName, retryCnt);
+            descriptor->adapterName, retryCnt);
         audioManager->UnloadAdapter(audioManager, *adapter);
         *adapter = nullptr;
         return Status::ERROR_UNKNOWN;
@@ -118,8 +118,8 @@ std::shared_ptr<AudioSinkPlugin> AudioSinkPluginCreator(const std::string& name)
     return std::make_shared<OHOS::Media::Plugin::HosLite::HdiSink>(name);
 }
 
-void RegisterOutportOnAdapter(const std::shared_ptr<Register>& reg, const AudioAdapterDescriptor& desc,
-                              AudioAdapter* adapter)
+void RegisterOutportOnAdapter(
+    const std::shared_ptr<Register>& reg, const AudioAdapterDescriptor& desc, AudioAdapter* adapter)
 {
     CapabilitySet adapterCapabilities;
     bool usingDefaultCaps = false;
@@ -129,15 +129,15 @@ void RegisterOutportOnAdapter(const std::shared_ptr<Register>& reg, const AudioA
             continue;
         }
         Capability capability(OHOS::Media::MEDIA_MIME_AUDIO_RAW);
-        AudioPortCapability portCap{0};
+        AudioPortCapability portCap { 0 };
         if (adapter->GetPortCapability != nullptr &&
             adapter->GetPortCapability(adapter, &desc.ports[portIndex], &portCap) == 0) {
             UpdatePluginCapWithPortCap(portCap, capability);
             usingDefaultCaps = false;
         } else {
             MEDIA_LOG_W("query port capability failed when registering plugin, set audio sample format as S16/S16P");
-            capability.AppendDiscreteKeys<PluginSampleFmt>(Capability::Key::AUDIO_SAMPLE_FORMAT,
-                                                           {PluginSampleFmt::S16, PluginSampleFmt::S16P});
+            capability.AppendDiscreteKeys<PluginSampleFmt>(
+                Capability::Key::AUDIO_SAMPLE_FORMAT, { PluginSampleFmt::S16, PluginSampleFmt::S16P });
             usingDefaultCaps = true;
         }
         adapterCapabilities.emplace_back(capability);
@@ -191,7 +191,7 @@ void UnRegisterAudioDecoderPlugin()
     g_sinkInfos.clear();
 }
 
-template <typename T>
+template<typename T>
 inline Status AssignIfCastSuccess(T& lvalue, const Any& anyValue, const char* tagName)
 {
     if (Any::IsSameTypeWith<T>(anyValue)) {
@@ -391,16 +391,15 @@ Status HdiSink::Prepare()
                 "s,\nchannels " PUBLIC_LOG_D32 ", sampleRate " PUBLIC_LOG_D32 ",\n"
                 " audioChannelMask " PUBLIC_LOG "x, format " PUBLIC_LOG_D32 ",\nisSignedData " PUBLIC_LOG
                 "d, interleaved " PUBLIC_LOG_D32 ",\nperiod " PUBLIC_LOG_U32 ", frameSize " PUBLIC_LOG_U32,
-                adapterDescriptor_.adapterName, deviceDescriptor_.portId,
-                (sampleAttributes_.type == AUDIO_IN_MEDIA) ? "media" : "communication", sampleAttributes_.channelCount,
-                sampleAttributes_.sampleRate, channelMask_, sampleAttributes_.format, sampleAttributes_.isSignedData,
-                sampleAttributes_.interleaved, sampleAttributes_.period, sampleAttributes_.frameSize);
+        adapterDescriptor_.adapterName, deviceDescriptor_.portId,
+        (sampleAttributes_.type == AUDIO_IN_MEDIA) ? "media" : "communication", sampleAttributes_.channelCount,
+        sampleAttributes_.sampleRate, channelMask_, sampleAttributes_.format, sampleAttributes_.isSignedData,
+        sampleAttributes_.interleaved, sampleAttributes_.period, sampleAttributes_.frameSize);
     {
         OSAL::ScopedLock lock(renderMutex_);
         auto ret = audioAdapter_->CreateRender(audioAdapter_, &deviceDescriptor_, &sampleAttributes_, &audioRender_);
         if (ret != 0) {
-            MEDIA_LOG_E("cannot create render with error code " PUBLIC_LOG_U64 "x",
-                        static_cast<uint64_t>(ret));
+            MEDIA_LOG_E("cannot create render with error code " PUBLIC_LOG_U64 "x", static_cast<uint64_t>(ret));
             audioRender_ = nullptr;
             return Status::ERROR_UNKNOWN;
         }
@@ -657,7 +656,7 @@ Status HdiSink::Drain()
     return Status::OK;
 }
 
-template <typename T>
+template<typename T>
 static void Deinterleave(T inData, T outData, int32_t frameCnt)
 {
     int32_t frameSize = frameCnt / PCM_CHAN_CNT;

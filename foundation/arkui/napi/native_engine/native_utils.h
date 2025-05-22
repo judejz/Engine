@@ -38,7 +38,7 @@ inline panda::Local<panda::JSValueRef> LocalValueFromJsValue(napi_value v)
 
 inline bool NapiStatusValidationCheck(panda::JSValueRef* value)
 {
-    if ((value != nullptr) && (*(panda::JSTaggedType *)(value) == NAPI_SPECIAL_STATUS)) {
+    if ((value != nullptr) && (*(panda::JSTaggedType*)(value) == NAPI_SPECIAL_STATUS)) {
         return false;
     }
     return true;
@@ -51,4 +51,4 @@ inline bool NapiStatusValidationCheck(panda::Local<panda::JSValueRef> value)
     // Here we use JSTaggedValue::Hole(0x5) as the special value.
     return NapiStatusValidationCheck(*value);
 }
-#endif  // FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_UTILS_H
+#endif // FOUNDATION_ACE_NAPI_NATIVE_ENGINE_NATIVE_UTILS_H

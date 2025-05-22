@@ -28,8 +28,7 @@ class GridItemComponent : public SoleChildComponent {
 
 public:
     GridItemComponent() = default;
-    explicit GridItemComponent(const RefPtr<Component>& child)
-        : SoleChildComponent(child) {}
+    explicit GridItemComponent(const RefPtr<Component>& child) : SoleChildComponent(child) {}
     ~GridItemComponent() override = default;
 
     RefPtr<RenderNode> CreateRenderNode() override;

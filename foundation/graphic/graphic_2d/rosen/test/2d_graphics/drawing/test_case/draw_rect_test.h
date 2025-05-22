@@ -22,6 +22,7 @@ class DrawRectTest : public TestBase {
 public:
     DrawRectTest() : TestBase() {}
     ~DrawRectTest() override = default;
+
 protected:
     void OnTestFunction(Drawing::Canvas* canvas) override;
     void OnTestPerformance(Drawing::Canvas* canvas) override;

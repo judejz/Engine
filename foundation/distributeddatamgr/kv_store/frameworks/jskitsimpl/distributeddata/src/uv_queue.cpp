@@ -19,8 +19,7 @@
 #include "napi_queue.h"
 
 namespace OHOS::DistributedData {
-UvQueue::UvQueue(napi_env env)
-    : env_(env)
+UvQueue::UvQueue(napi_env env) : env_(env)
 {
     if (env != nullptr) {
         napi_get_uv_event_loop(env, &loop_);
@@ -45,7 +44,7 @@ void UvQueue::AsyncCall(NapiCallbackGetter getter, NapiArgsGenerator genArgs)
         ZLOGE("no memory for uv_work_t");
         return;
     }
-    work->data = new UvEntry{ env_, getter, std::move(genArgs) };
+    work->data = new UvEntry { env_, getter, std::move(genArgs) };
     if (work->data == nullptr) {
         ZLOGE("no memory for UvEntry");
         delete work;
@@ -53,9 +52,7 @@ void UvQueue::AsyncCall(NapiCallbackGetter getter, NapiArgsGenerator genArgs)
         return;
     }
     int retVal = uv_queue_work(
-        loop_, work, [](uv_work_t* work) {
-            ZLOGD("AsyncCall callback");
-        }, UvQueue::Work);
+        loop_, work, [](uv_work_t* work) { ZLOGD("AsyncCall callback"); }, UvQueue::Work);
     if (retVal != 0) {
         delete (reinterpret_cast<UvEntry*>(work->data));
         work->data = nullptr;

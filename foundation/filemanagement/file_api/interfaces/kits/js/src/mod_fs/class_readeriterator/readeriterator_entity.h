@@ -24,7 +24,7 @@ namespace FileManagement {
 namespace ModuleFileIO {
 
 struct ReaderIteratorEntity {
-    void *iterator = nullptr;
+    void* iterator = nullptr;
     int64_t offset = 0;
     ~ReaderIteratorEntity()
     {

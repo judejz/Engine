@@ -40,8 +40,7 @@ static const string TEST_FILE_PATH = "/data/test/media/";
 static const string TEST_URI_PATH = "http://127.0.0.1:46666/";
 int32_t g_width = 3840;
 int32_t g_height = 2160;
-list<SeekMode> seekModes = {SeekMode::SEEK_NEXT_SYNC, SeekMode::SEEK_PREVIOUS_SYNC,
-    SeekMode::SEEK_CLOSEST_SYNC};
+list<SeekMode> seekModes = { SeekMode::SEEK_NEXT_SYNC, SeekMode::SEEK_PREVIOUS_SYNC, SeekMode::SEEK_CLOSEST_SYNC };
 
 string g_mp4Path = TEST_FILE_PATH + string("test_264_B_Gop25_4sec_cover.mp4");
 string g_mp4Path2 = TEST_FILE_PATH + string("test_mpeg2_B_Gop25_4sec.mp4");
@@ -122,7 +121,7 @@ void DemuxerUnitTest::TearDown(void)
     selectedTrackIds_.clear();
 }
 
-int64_t DemuxerUnitTest::GetFileSize(const string &fileName)
+int64_t DemuxerUnitTest::GetFileSize(const string& fileName)
 {
     int64_t fileSize = 0;
     if (!fileName.empty()) {
@@ -134,7 +133,7 @@ int64_t DemuxerUnitTest::GetFileSize(const string &fileName)
     return fileSize;
 }
 
-int32_t DemuxerUnitTest::OpenFile(const string &fileName)
+int32_t DemuxerUnitTest::OpenFile(const string& fileName)
 {
     int32_t fd = open(fileName.c_str(), O_RDONLY);
     return fd;
@@ -230,7 +229,7 @@ void DemuxerUnitTest::ReadData()
     }
 }
 
-void DemuxerUnitTest::ReadData(int readNum, int64_t &seekTime)
+void DemuxerUnitTest::ReadData(int readNum, int64_t& seekTime)
 {
     int num = 0;
     SetInitValue();
@@ -961,7 +960,6 @@ HWTEST_F(DemuxerUnitTest, Demuxer_ReadSample_1180, TestSize.Level1)
     RemoveValue();
 }
 
-
 /**
  * @tc.name: Demuxer_SeekToTime_1000
  * @tc.desc: seek to the specified time
@@ -975,11 +973,11 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1000, TestSize.Level1)
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
     ASSERT_EQ(demuxer_->SelectTrackByID(1), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 2000, 1920, 2160, 2200, 2440, 2600, 2700, 4080, 4100}; // ms
-    vector<int32_t> audioVals = {174, 174, 174, 90, 91, 91, 90, 134, 90, 47, 91, 91, 47, 91, 91, 47, 91, 47, 47, 91, 47,
-        47, 91, 47, 5, 5, 5, 5};
-    vector<int32_t> videoVals = {103, 103, 103, 53, 53, 53, 53, 78, 53, 28, 53, 53, 28, 53, 53, 28, 53, 28, 28, 53, 28,
-        28, 53, 28, 3, 3, 3, 3};
+    list<int64_t> toPtsList = { 0, 2000, 1920, 2160, 2200, 2440, 2600, 2700, 4080, 4100 }; // ms
+    vector<int32_t> audioVals = { 174, 174, 174, 90, 91, 91, 90, 134, 90, 47, 91, 91, 47, 91, 91, 47, 91, 47, 47, 91,
+        47, 47, 91, 47, 5, 5, 5, 5 };
+    vector<int32_t> videoVals = { 103, 103, 103, 53, 53, 53, 53, 78, 53, 28, 53, 53, 28, 53, 53, 28, 53, 28, 28, 53, 28,
+        28, 53, 28, 3, 3, 3, 3 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1014,7 +1012,7 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1001, TestSize.Level1)
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
     ASSERT_EQ(demuxer_->SelectTrackByID(1), AV_ERR_OK);
-    list<int64_t> toPtsList = {-100, 1000000}; // ms
+    list<int64_t> toPtsList = { -100, 1000000 }; // ms
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1064,11 +1062,11 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1010, TestSize.Level1)
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
     ASSERT_EQ(demuxer_->SelectTrackByID(1), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 3000, 2040, 1880, 1960, 2400, 2720, 2830, 4040, 4100}; // ms
-    vector<int32_t> audioVals = {174, 174, 174, 7, 49, 49, 48, 91, 91, 90, 132, 90, 90, 91, 91, 48, 91, 91, 48, 91, 48,
-        48, 91, 48, 8, 8, 8, 8};
-    vector<int32_t> videoVals = {103, 103, 103, 6, 30, 30, 30, 54, 54, 54, 78, 54, 54, 54, 54, 30, 54, 54, 30, 54, 30,
-        30, 54, 30, 6, 6, 6, 6};
+    list<int64_t> toPtsList = { 0, 3000, 2040, 1880, 1960, 2400, 2720, 2830, 4040, 4100 }; // ms
+    vector<int32_t> audioVals = { 174, 174, 174, 7, 49, 49, 48, 91, 91, 90, 132, 90, 90, 91, 91, 48, 91, 91, 48, 91, 48,
+        48, 91, 48, 8, 8, 8, 8 };
+    vector<int32_t> videoVals = { 103, 103, 103, 6, 30, 30, 30, 54, 54, 54, 78, 54, 54, 54, 54, 30, 54, 54, 30, 54, 30,
+        30, 54, 30, 6, 6, 6, 6 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1103,11 +1101,11 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1040, TestSize.Level1)
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
     ASSERT_EQ(demuxer_->SelectTrackByID(1), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 1000, 1017, 1500, 1700, 1940, 3983, 1983, 3990}; // ms
-    vector<int32_t> audioVals = {199, 199, 199, 149, 149, 149, 99, 149, 149, 99, 149, 149, 99, 149, 99, 99, 149, 99,
-        49, 49, 99, 149, 99, 49, 49};
-    vector<int32_t> videoVals = {240, 240, 240, 180, 180, 180, 120, 180, 180, 120, 180, 180, 120, 180, 120, 120, 180,
-        120, 60, 60, 120, 180, 120, 60, 60};
+    list<int64_t> toPtsList = { 0, 1000, 1017, 1500, 1700, 1940, 3983, 1983, 3990 }; // ms
+    vector<int32_t> audioVals = { 199, 199, 199, 149, 149, 149, 99, 149, 149, 99, 149, 149, 99, 149, 99, 99, 149, 99,
+        49, 49, 99, 149, 99, 49, 49 };
+    vector<int32_t> videoVals = { 240, 240, 240, 180, 180, 180, 120, 180, 180, 120, 180, 180, 120, 180, 120, 120, 180,
+        120, 60, 60, 120, 180, 120, 60, 60 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1142,8 +1140,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1060, TestSize.Level1)
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
     ASSERT_EQ(demuxer_->SelectTrackByID(1), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 3480, 3640, 3320, 3000, 3100, 4120, 5520}; // ms
-    vector<int32_t> videoVals = {102, 102, 102, 15, 15, 15, 11, 11, 11, 19, 19, 19, 27, 27, 27, 24, 25, 25, 1, 1, 1};
+    list<int64_t> toPtsList = { 0, 3480, 3640, 3320, 3000, 3100, 4120, 5520 }; // ms
+    vector<int32_t> videoVals = { 102, 102, 102, 15, 15, 15, 11, 11, 11, 19, 19, 19, 27, 27, 27, 24, 25, 25, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1175,8 +1173,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1070, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 10240, 10230, 10220, 30000, 30010}; // ms
-    vector<int32_t> audioVals = {1293, 1293, 1293, 852, 852, 852, 853, 853, 853, 853, 853, 853, 2, 2, 2, 1, 1, 1};
+    list<int64_t> toPtsList = { 0, 10240, 10230, 10220, 30000, 30010 }; // ms
+    vector<int32_t> audioVals = { 1293, 1293, 1293, 852, 852, 852, 853, 853, 853, 853, 853, 853, 2, 2, 2, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1208,8 +1206,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1080, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 3072, 4031, 4035, 29952, 29953}; // ms
-    vector<int32_t> audioVals = {313, 313, 313, 281, 281, 281, 272, 272, 272, 271, 271, 271, 1, 1, 1, 2, 2, 2};
+    list<int64_t> toPtsList = { 0, 3072, 4031, 4035, 29952, 29953 }; // ms
+    vector<int32_t> audioVals = { 313, 313, 313, 281, 281, 281, 272, 272, 272, 271, 271, 271, 1, 1, 1, 2, 2, 2 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1241,8 +1239,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1090, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 14592, 15297, 15290, 29994, 29998}; // ms
-    vector<int32_t> audioVals = {1407, 1407, 1407, 723, 723, 723, 690, 690, 690, 691, 691, 691, 2, 2, 2, 1, 1, 1};
+    list<int64_t> toPtsList = { 0, 14592, 15297, 15290, 29994, 29998 }; // ms
+    vector<int32_t> audioVals = { 1407, 1407, 1407, 723, 723, 723, 690, 690, 690, 691, 691, 691, 2, 2, 2, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1274,8 +1272,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1100, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 4128, 11980, 11990, 30000, 30010}; // ms
-    vector<int32_t> audioVals = {1251, 1251, 1251, 1079, 1079, 1079, 752, 752, 752, 752, 752, 752, 1, 1, 1, 1, 1, 1};
+    list<int64_t> toPtsList = { 0, 4128, 11980, 11990, 30000, 30010 }; // ms
+    vector<int32_t> audioVals = { 1251, 1251, 1251, 1079, 1079, 1079, 752, 752, 752, 752, 752, 752, 1, 1, 1, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1307,9 +1305,9 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1110, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 5868, 5548, 5292, 29992, 29999}; // ms
-    vector<int32_t> audioVals = {1598, 1598, 1598, 1357, 1357, 1357, 1357, 1357, 1357, 1357, 1357, 1357, 46, 46,
-        46, 46, 46, 46};
+    list<int64_t> toPtsList = { 0, 5868, 5548, 5292, 29992, 29999 }; // ms
+    vector<int32_t> audioVals = { 1598, 1598, 1598, 1357, 1357, 1357, 1357, 1357, 1357, 1357, 1357, 1357, 46, 46, 46,
+        46, 46, 46 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1341,8 +1339,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1120, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 8576, 8566, 8578, 29994, 30000}; // ms
-    vector<int32_t> audioVals = {704, 704, 704, 503, 503, 503, 504, 504, 504, 503, 503, 503, 2, 2, 2, 1, 1, 1};
+    list<int64_t> toPtsList = { 0, 8576, 8566, 8578, 29994, 30000 }; // ms
+    vector<int32_t> audioVals = { 704, 704, 704, 503, 503, 503, 504, 504, 504, 503, 503, 503, 2, 2, 2, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1374,9 +1372,9 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1130, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 8560, 8550, 8570, 30000, 30900}; // ms
-    vector<int32_t> audioVals = {1501, 1501, 1501, 1073, 1073, 1073, 1074, 1074, 1074, 1073, 1073, 1073,
-        1, 1, 1, 1, 1, 1};
+    list<int64_t> toPtsList = { 0, 8560, 8550, 8570, 30000, 30900 }; // ms
+    vector<int32_t> audioVals = { 1501, 1501, 1501, 1073, 1073, 1073, 1074, 1074, 1074, 1073, 1073, 1073, 1, 1, 1, 1, 1,
+        1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1408,9 +1406,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1140, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 11920, 11910, 11930, 29980, 30800}; // ms
-    vector<int32_t> audioVals = {1500, 1500, 1500, 904, 904, 904, 905, 905, 905, 904, 904, 904,
-        1, 1, 1, 1, 1, 1};
+    list<int64_t> toPtsList = { 0, 11920, 11910, 11930, 29980, 30800 }; // ms
+    vector<int32_t> audioVals = { 1500, 1500, 1500, 904, 904, 904, 905, 905, 905, 904, 904, 904, 1, 1, 1, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1442,9 +1439,9 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1150, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 10000, 8000, 12300, 25000, 29000, 30800, 33000}; // ms
-    vector<int32_t> audioVals = {1380, 1380, 1380, 950, 950, 950, 1036, 1036, 1036, 851, 851, 851, 304, 304, 304,
-        132, 132, 132, 54, 54, 54};
+    list<int64_t> toPtsList = { 0, 10000, 8000, 12300, 25000, 29000, 30800, 33000 }; // ms
+    vector<int32_t> audioVals = { 1380, 1380, 1380, 950, 950, 950, 1036, 1036, 1036, 851, 851, 851, 304, 304, 304, 132,
+        132, 132, 54, 54, 54 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1481,8 +1478,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1160, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 10000, 8000, 12300, 25000, 29000, 30800, 32000}; // ms
-    vector<int32_t> audioVals = {92, 92, 92, 68, 68, 68, 74, 74, 74, 61, 61, 61, 25, 25, 25, 13, 13, 13, 8, 8, 8};
+    list<int64_t> toPtsList = { 0, 10000, 8000, 12300, 25000, 29000, 30800, 32000 }; // ms
+    vector<int32_t> audioVals = { 92, 92, 92, 68, 68, 68, 74, 74, 74, 61, 61, 61, 25, 25, 25, 13, 13, 13, 8, 8, 8 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1669,10 +1666,10 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1194, TestSize.Level1)
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
     ASSERT_EQ(demuxer_->SelectTrackByID(1), AV_ERR_OK);
     ASSERT_EQ(demuxer_->SelectTrackByID(2), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 4500, 7000, 2000, 10000}; // ms
-    vector<int32_t> videoVals = {602, 602, 602, 102, 352, 352, 102, 352, 102, 352, 602, 602, 102, 102};
-    vector<int32_t> audioVals = {433, 433, 433, 74, 254, 254, 74, 254, 74, 253, 433, 433, 75, 75};
-    vector<int32_t> audioVals2 = {417, 417, 417, 71, 245, 245, 71, 245, 71, 244, 417, 417, 72, 72};
+    list<int64_t> toPtsList = { 0, 4500, 7000, 2000, 10000 }; // ms
+    vector<int32_t> videoVals = { 602, 602, 602, 102, 352, 352, 102, 352, 102, 352, 602, 602, 102, 102 };
+    vector<int32_t> audioVals = { 433, 433, 433, 74, 254, 254, 74, 254, 74, 253, 433, 433, 75, 75 };
+    vector<int32_t> audioVals2 = { 417, 417, 417, 71, 245, 245, 71, 245, 71, 244, 417, 417, 72, 72 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1736,8 +1733,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1224, TestSize.Level1)
     ASSERT_NE(format_, nullptr);
     ASSERT_NE(demuxer_, nullptr);
     ASSERT_EQ(demuxer_->SelectTrackByID(0), AV_ERR_OK);
-    list<int64_t> toPtsList = {0, 4500, 7000, 2000, 10000}; // ms
-    vector<int32_t> audioVals = {7, 7, 7, 5, 5, 5, 3, 3, 3, 6, 6, 6, 2, 2, 2};
+    list<int64_t> toPtsList = { 0, 4500, 7000, 2000, 10000 }; // ms
+    vector<int32_t> audioVals = { 7, 7, 7, 5, 5, 5, 3, 3, 3, 6, 6, 6, 2, 2, 2 };
 
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
@@ -1803,9 +1800,9 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1206, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {0, 1500, 1000, 1740, 1970, 2100}; // ms
-    vector<int32_t> videoVals = {76, 76, 76, 0, 76, 0, 0, 76, 76, 0, 76, 0, 0, 76, 0, 0, 76, 0};
-    vector<int32_t> audioVals = {107, 107, 107, 0, 107, 0, 0, 107, 107, 0, 107, 0, 0, 107, 0, 0, 107, 0};
+    list<int64_t> toPtsList = { 0, 1500, 1000, 1740, 1970, 2100 }; // ms
+    vector<int32_t> videoVals = { 76, 76, 76, 0, 76, 0, 0, 76, 76, 0, 76, 0, 0, 76, 0, 0, 76, 0 };
+    vector<int32_t> audioVals = { 107, 107, 107, 0, 107, 0, 0, 107, 107, 0, 107, 0, 0, 107, 0, 0, 107, 0 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1841,9 +1838,9 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1229, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {0, 4500, 7000, 2000}; // ms
-    vector<int32_t> videoVals = {602, 602, 602, 102, 352, 352, 102, 352, 102, 352, 602, 602};
-    vector<int32_t> audioVals = {433, 433, 433, 74, 254, 254, 74, 254, 74, 253, 433, 433};
+    list<int64_t> toPtsList = { 0, 4500, 7000, 2000 }; // ms
+    vector<int32_t> videoVals = { 602, 602, 602, 102, 352, 352, 102, 352, 102, 352, 602, 602 };
+    vector<int32_t> audioVals = { 433, 433, 433, 74, 254, 254, 74, 254, 74, 253, 433, 433 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1879,8 +1876,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1238, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {0, 4500, 7000, 2000}; // ms
-    vector<int32_t> videoVals = {602, 602, 602, 102, 352, 352, 102, 352, 102, 352, 602, 602};
+    list<int64_t> toPtsList = { 0, 4500, 7000, 2000 }; // ms
+    vector<int32_t> videoVals = { 602, 602, 602, 102, 352, 352, 102, 352, 102, 352, 602, 602 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1914,8 +1911,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1239, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {0, 4500, 7000, 2000}; // ms
-    vector<int32_t> audioVals = {433, 433, 433, 240, 240, 240, 132, 132, 132, 348, 348, 348};
+    list<int64_t> toPtsList = { 0, 4500, 7000, 2000 }; // ms
+    vector<int32_t> audioVals = { 433, 433, 433, 240, 240, 240, 132, 132, 132, 348, 348, 348 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -1985,7 +1982,7 @@ HWTEST_F(DemuxerUnitTest, Demuxer_ReadSample_3002, TestSize.Level1)
     while (!isEOS(eosFlag_)) {
         for (auto idx : selectedTrackIds_) {
             ASSERT_EQ(demuxer_->ReadSample(idx, sharedMem_, &info_, flag_), AV_ERR_OK);
-            char *vttStr = static_cast<char *>(malloc(info_.size * sizeof(char) + 1));
+            char* vttStr = static_cast<char*>(malloc(info_.size * sizeof(char) + 1));
             memcpy_s(vttStr, info_.size, sharedMem_->GetAddr(), info_.size);
             *(vttStr + info_.size) = '\0';
             switch (vttIndex) {
@@ -2042,7 +2039,7 @@ HWTEST_F(DemuxerUnitTest, Demuxer_ReadSample_3003, TestSize.Level1)
     while (!isEOS(eosFlag_)) {
         for (auto idx : selectedTrackIds_) {
             ASSERT_EQ(demuxer_->ReadSample(idx, sharedMem_, &info_, flag_), AV_ERR_OK);
-            char *vttStr = static_cast<char *>(malloc(info_.size * sizeof(char) + 1));
+            char* vttStr = static_cast<char*>(malloc(info_.size * sizeof(char) + 1));
             memcpy_s(vttStr, info_.size, sharedMem_->GetAddr(), info_.size);
             *(vttStr + info_.size) = '\0';
             switch (vttIndex) {
@@ -2093,8 +2090,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_3000, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {0, 160, 2000, 4000, 7000}; // ms
-    vector<int32_t> subVals = {5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 2, 2, 2};
+    list<int64_t> toPtsList = { 0, 160, 2000, 4000, 7000 }; // ms
+    vector<int32_t> subVals = { 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 2, 2, 2 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -2127,8 +2124,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_3002, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {500, 1000, 2000, 3000}; // ms
-    vector<int32_t> subVals = {4, 4, 4, 4, 4, 4, 3, 3, 3, 1, 1, 1};
+    list<int64_t> toPtsList = { 500, 1000, 2000, 3000 }; // ms
+    vector<int32_t> subVals = { 4, 4, 4, 4, 4, 4, 3, 3, 3, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -2160,8 +2157,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_3003, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {100, 1000, 1200, 61000, 65000}; // ms
-    vector<int32_t> subVals = {10, 10, 10, 10, 10, 10, 9, 9, 9, 1, 1, 1, 1, 1, 1};
+    list<int64_t> toPtsList = { 100, 1000, 1200, 61000, 65000 }; // ms
+    vector<int32_t> subVals = { 10, 10, 10, 10, 10, 10, 9, 9, 9, 1, 1, 1, 1, 1, 1 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {
@@ -2559,8 +2556,8 @@ HWTEST_F(DemuxerUnitTest, Demuxer_SeekToTime_1601, TestSize.Level1)
     for (auto idx : selectedTrackIds_) {
         ASSERT_EQ(demuxer_->SelectTrackByID(idx), AV_ERR_OK);
     }
-    list<int64_t> toPtsList = {0, 4500, 7000, 2000}; // ms
-    vector<int32_t> audioVals = {433, 433, 433, 240, 240, 240, 132, 132, 132, 348, 348, 348};
+    list<int64_t> toPtsList = { 0, 4500, 7000, 2000 }; // ms
+    vector<int32_t> audioVals = { 433, 433, 433, 240, 240, 240, 132, 132, 132, 348, 348, 348 };
     sharedMem_ = AVMemoryMockFactory::CreateAVMemoryMock(bufferSize_);
     ASSERT_NE(sharedMem_, nullptr);
     for (auto toPts = toPtsList.begin(); toPts != toPtsList.end(); toPts++) {

@@ -68,16 +68,16 @@ public:
         }
     }
 
-    OpenCallback(const OpenCallback &obj) = delete;
+    OpenCallback(const OpenCallback& obj) = delete;
 
-    OpenCallback &operator=(const OpenCallback &obj) = delete;
+    OpenCallback& operator=(const OpenCallback& obj) = delete;
 
-    OpenCallback(OpenCallback &&obj) noexcept
+    OpenCallback(OpenCallback&& obj) noexcept
     {
         operator=(std::move(obj));
     }
 
-    OpenCallback &operator=(OpenCallback &&obj) noexcept
+    OpenCallback& operator=(OpenCallback&& obj) noexcept
     {
         if (this == &obj) {
             return *this;
@@ -101,7 +101,7 @@ public:
         return *this;
     }
 
-    int OnCreate(OHOS::NativeRdb::RdbStore &rdbStore) override
+    int OnCreate(OHOS::NativeRdb::RdbStore& rdbStore) override
     {
         LOG_DEBUG("OnCreate Callback.");
         callbacks_.emplace_back([this]() -> int {
@@ -128,7 +128,7 @@ public:
         return E_OK;
     }
 
-    int OnUpgrade(OHOS::NativeRdb::RdbStore &rdbStore, int oldVersion, int newVersion) override
+    int OnUpgrade(OHOS::NativeRdb::RdbStore& rdbStore, int oldVersion, int newVersion) override
     {
         LOG_DEBUG("OnUpgrade Callback.");
         callbacks_.emplace_back([this, oldVersion, newVersion]() -> int {
@@ -163,7 +163,7 @@ public:
         return E_OK;
     }
 
-    int OnDowngrade(OHOS::NativeRdb::RdbStore &rdbStore, int oldVersion, int newVersion) override
+    int OnDowngrade(OHOS::NativeRdb::RdbStore& rdbStore, int oldVersion, int newVersion) override
     {
         LOG_DEBUG("OnDowngrade Callback.");
         callbacks_.emplace_back([this, oldVersion, newVersion]() -> int {
@@ -198,7 +198,7 @@ public:
         return E_OK;
     }
 
-    int OnOpen(OHOS::NativeRdb::RdbStore &rdbStore) override
+    int OnOpen(OHOS::NativeRdb::RdbStore& rdbStore) override
     {
         LOG_DEBUG("OnOpen Callback.");
         callbacks_.emplace_back([this]() -> int {
@@ -227,7 +227,7 @@ public:
 
     void DelayNotify()
     {
-        for (auto &callback : callbacks_) {
+        for (auto& callback : callbacks_) {
             callback();
         }
     }
@@ -250,21 +250,19 @@ struct HelperRdbContext : public BaseContext {
     std::shared_ptr<RdbStore> proxy;
     std::shared_ptr<OHOS::AppDataMgrJsKit::Context> abilitycontext;
 
-    HelperRdbContext() : config(""), version(0), iscontext(false), openCallback(), proxy(nullptr)
-    {
-    }
-    virtual ~HelperRdbContext(){};
+    HelperRdbContext() : config(""), version(0), iscontext(false), openCallback(), proxy(nullptr) {}
+    virtual ~HelperRdbContext() {};
 };
 
 using ParseStoreConfigFunction = int (*)(
-    const napi_env &env, const napi_value &object, std::shared_ptr<HelperRdbContext> context);
+    const napi_env& env, const napi_value& object, std::shared_ptr<HelperRdbContext> context);
 
-void ParserThis(const napi_env &env, const napi_value &self, std::shared_ptr<HelperRdbContext> context)
+void ParserThis(const napi_env& env, const napi_value& self, std::shared_ptr<HelperRdbContext> context)
 {
     napi_unwrap(env, self, &context->boundObj);
 }
 
-int ParseContext(const napi_env &env, const napi_value &object, std::shared_ptr<HelperRdbContext> context)
+int ParseContext(const napi_env& env, const napi_value& object, std::shared_ptr<HelperRdbContext> context)
 {
     auto abilitycontext = JSAbility::GetContext(env, object);
     std::shared_ptr<Error> paramError = std::make_shared<ParamTypeError>("context", "a Context.");
@@ -273,7 +271,7 @@ int ParseContext(const napi_env &env, const napi_value &object, std::shared_ptr<
     return OK;
 }
 
-int ParseDatabaseName(const napi_env &env, const napi_value &object, std::shared_ptr<HelperRdbContext> context)
+int ParseDatabaseName(const napi_env& env, const napi_value& object, std::shared_ptr<HelperRdbContext> context)
 {
     napi_value value = nullptr;
     napi_get_named_property(env, object, "name", &value);
@@ -291,7 +289,7 @@ int ParseDatabaseName(const napi_env &env, const napi_value &object, std::shared
     return OK;
 }
 
-int ParseIsEncrypt(const napi_env &env, const napi_value &object, std::shared_ptr<HelperRdbContext> context)
+int ParseIsEncrypt(const napi_env& env, const napi_value& object, std::shared_ptr<HelperRdbContext> context)
 {
     napi_value value = nullptr;
     napi_status status = napi_get_named_property(env, object, "encrypt", &value);
@@ -303,7 +301,7 @@ int ParseIsEncrypt(const napi_env &env, const napi_value &object, std::shared_pt
     return OK;
 }
 
-int ParseContextProperty(const napi_env &env, std::shared_ptr<HelperRdbContext> context)
+int ParseContextProperty(const napi_env& env, std::shared_ptr<HelperRdbContext> context)
 {
     if (context->abilitycontext == nullptr) {
         int status = ParseContext(env, nullptr, context); // when no context as arg got from application.
@@ -316,7 +314,7 @@ int ParseContextProperty(const napi_env &env, std::shared_ptr<HelperRdbContext> 
     return OK;
 }
 
-int ParseDatabaseDir(const napi_env &env, std::shared_ptr<HelperRdbContext> context)
+int ParseDatabaseDir(const napi_env& env, std::shared_ptr<HelperRdbContext> context)
 {
     std::shared_ptr<Error> paramError = std::make_shared<ParamTypeError>("context", "a Context.");
     RDB_CHECK_RETURN_CALL_RESULT(context->abilitycontext != nullptr, context->SetError(paramError));
@@ -330,7 +328,7 @@ int ParseDatabaseDir(const napi_env &env, std::shared_ptr<HelperRdbContext> cont
     return OK;
 }
 
-int ParseSecurityLevel(const napi_env &env, const napi_value &object, std::shared_ptr<HelperRdbContext> context)
+int ParseSecurityLevel(const napi_env& env, const napi_value& object, std::shared_ptr<HelperRdbContext> context)
 {
     napi_value value = nullptr;
     bool hasProp = false;
@@ -362,7 +360,7 @@ int ParseSecurityLevel(const napi_env &env, const napi_value &object, std::share
     return OK;
 }
 
-int ParseStoreConfig(const napi_env &env, const napi_value &object, std::shared_ptr<HelperRdbContext> context)
+int ParseStoreConfig(const napi_env& env, const napi_value& object, std::shared_ptr<HelperRdbContext> context)
 {
     RDB_ASYNC_PARAM_CHECK_FUNCTION(ParseDatabaseName(env, object, context));
     RDB_ASYNC_PARAM_CHECK_FUNCTION(ParseIsEncrypt(env, object, context));
@@ -371,7 +369,7 @@ int ParseStoreConfig(const napi_env &env, const napi_value &object, std::shared_
     return OK;
 }
 
-int ParseStoreConfigV9(const napi_env &env, const napi_value &object, std::shared_ptr<HelperRdbContext> context)
+int ParseStoreConfigV9(const napi_env& env, const napi_value& object, std::shared_ptr<HelperRdbContext> context)
 {
     RDB_ASYNC_PARAM_CHECK_FUNCTION(ParseDatabaseName(env, object, context));
     RDB_ASYNC_PARAM_CHECK_FUNCTION(ParseIsEncrypt(env, object, context));
@@ -413,11 +411,11 @@ int ParseVersion(const napi_env env, const napi_value arg, std::shared_ptr<Helpe
 
 class DefaultOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &rdbStore) override
+    int OnCreate(RdbStore& rdbStore) override
     {
         return E_OK;
     }
-    int OnUpgrade(RdbStore &rdbStore, int oldVersion, int newVersion) override
+    int OnUpgrade(RdbStore& rdbStore, int oldVersion, int newVersion) override
     {
         return E_OK;
     }
@@ -430,7 +428,7 @@ napi_value InnerGetRdbStore(napi_env env, napi_callback_info info, std::shared_p
     LOG_DEBUG("RdbJsKit::GetRdbStore start.");
     context->iscontext = JSAbility::CheckContext(env, info);
     // context: Context, config: StoreConfig, version: number
-    auto input = [context, parseStoreConfig](napi_env env, size_t argc, napi_value *argv, napi_value self) -> int {
+    auto input = [context, parseStoreConfig](napi_env env, size_t argc, napi_value* argv, napi_value self) -> int {
         if (context->iscontext || context->apiversion > APIVERSION_8) {
             std::shared_ptr<Error> paramNumError = std::make_shared<ParamNumError>("3 or 4");
             RDB_CHECK_RETURN_CALL_RESULT(argc == 3 || argc == 4, context->SetError(paramNumError));
@@ -455,7 +453,7 @@ napi_value InnerGetRdbStore(napi_env env, napi_callback_info info, std::shared_p
         RDB_CHECK_RETURN_CALL_RESULT(errCode == E_OK && context->proxy != nullptr, context->SetError(dbInvalidError));
         return (errCode == E_OK) ? OK : ERR;
     };
-    auto output = [context](napi_env env, napi_value &result) -> int {
+    auto output = [context](napi_env env, napi_value& result) -> int {
         result = RdbStoreProxy::NewInstance(env, context->proxy, context->apiversion);
         context->openCallback.DelayNotify();
         LOG_DEBUG("RdbJsKit::GetRdbStore end.");
@@ -463,8 +461,8 @@ napi_value InnerGetRdbStore(napi_env env, napi_callback_info info, std::shared_p
     };
     context->SetAction(env, info, input, exec, output);
 
-    RDB_CHECK_RETURN_NULLPTR(context->error == nullptr || context->error->GetCode() == OK,
-        "RdbJsKit::GetRdbStore end with err");
+    RDB_CHECK_RETURN_NULLPTR(
+        context->error == nullptr || context->error->GetCode() == OK, "RdbJsKit::GetRdbStore end with err");
     return AsyncCall::Call(env, context);
 }
 
@@ -490,7 +488,7 @@ napi_value InnerDeleteRdbStore(napi_env env, napi_callback_info info, std::share
     LOG_DEBUG("RdbJsKit::DeleteRdbStore start.");
     context->iscontext = JSAbility::CheckContext(env, info);
     // context: Context, config: StoreConfig, version: number
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) -> int {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) -> int {
         if (context->iscontext || context->apiversion > APIVERSION_8) {
             std::shared_ptr<Error> paramNumError = std::make_shared<ParamNumError>("2 or 3");
             RDB_CHECK_RETURN_CALL_RESULT(argc == 2 || argc == 3, context->SetError(paramNumError));
@@ -510,15 +508,15 @@ napi_value InnerDeleteRdbStore(napi_env env, napi_callback_info info, std::share
         RDB_CHECK_RETURN_CALL_RESULT(errCode != E_INVALID_FILE_PATH, context->SetError(dbInvalidError));
         return (errCode == E_OK) ? OK : ERR;
     };
-    auto output = [context](napi_env env, napi_value &result) -> int {
+    auto output = [context](napi_env env, napi_value& result) -> int {
         napi_status status = napi_create_int64(env, OK, &result);
         LOG_DEBUG("RdbJsKit::DeleteRdbStore end.");
         return (status == napi_ok) ? OK : ERR;
     };
     context->SetAction(env, info, input, exec, output);
 
-    RDB_CHECK_RETURN_NULLPTR(context->error == nullptr || context->error->GetCode() == OK,
-        "RdbJsKit::DeleteRdbStore end with err");
+    RDB_CHECK_RETURN_NULLPTR(
+        context->error == nullptr || context->error->GetCode() == OK, "RdbJsKit::DeleteRdbStore end with err");
     return AsyncCall::Call(env, context);
 }
 

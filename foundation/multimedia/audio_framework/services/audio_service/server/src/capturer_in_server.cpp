@@ -31,11 +31,11 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    static constexpr int32_t VOLUME_SHIFT_NUMBER = 16; // 1 >> 16 = 65536, max volume
-    static const size_t CAPTURER_BUFFER_DEFAULT_NUM = 4;
-    static const size_t CAPTURER_BUFFER_WAKE_UP_NUM = 100;
-    static const uint32_t OVERFLOW_LOG_LOOP_COUNT = 100;
-}
+static constexpr int32_t VOLUME_SHIFT_NUMBER = 16; // 1 >> 16 = 65536, max volume
+static const size_t CAPTURER_BUFFER_DEFAULT_NUM = 4;
+static const size_t CAPTURER_BUFFER_WAKE_UP_NUM = 100;
+static const uint32_t OVERFLOW_LOG_LOOP_COUNT = 100;
+} // namespace
 
 CapturerInServer::CapturerInServer(AudioProcessConfig processConfig, std::weak_ptr<IStreamListener> streamListener)
 {
@@ -59,14 +59,15 @@ int32_t CapturerInServer::ConfigServerBuffer()
     }
 
     stream_->GetSpanSizePerFrame(spanSizeInFrame_);
-    const size_t bufferNum = ((processConfig_.capturerInfo.sourceType == SOURCE_TYPE_WAKEUP)
-        ? CAPTURER_BUFFER_WAKE_UP_NUM : CAPTURER_BUFFER_DEFAULT_NUM);
+    const size_t bufferNum =
+        ((processConfig_.capturerInfo.sourceType == SOURCE_TYPE_WAKEUP) ? CAPTURER_BUFFER_WAKE_UP_NUM
+                                                                        : CAPTURER_BUFFER_DEFAULT_NUM);
     totalSizeInFrame_ = spanSizeInFrame_ * bufferNum;
     stream_->GetByteSizePerFrame(byteSizePerFrame_);
     spanSizeInBytes_ = byteSizePerFrame_ * spanSizeInFrame_;
     AUDIO_INFO_LOG("ConfigProcessBuffer: totalSizeInFrame_: %{public}zu, spanSizeInFrame_: %{public}zu,"
-        "byteSizePerFrame_: %{public}zu, spanSizeInBytes_ %{public}zu", totalSizeInFrame_, spanSizeInFrame_,
-        byteSizePerFrame_, spanSizeInBytes_);
+                   "byteSizePerFrame_: %{public}zu, spanSizeInBytes_ %{public}zu",
+        totalSizeInFrame_, spanSizeInFrame_, byteSizePerFrame_, spanSizeInBytes_);
     if (totalSizeInFrame_ == 0 || spanSizeInFrame_ == 0 || totalSizeInFrame_ % spanSizeInFrame_ != 0) {
         AUDIO_ERR_LOG("ConfigProcessBuffer: ERR_INVALID_PARAM");
         return ERR_INVALID_PARAM;
@@ -80,8 +81,8 @@ int32_t CapturerInServer::ConfigServerBuffer()
     CHECK_AND_RETURN_RET_LOG(audioServerBuffer_ != nullptr, ERR_OPERATION_FAILED, "Create oh audio buffer failed");
 
     // we need to clear data buffer to avoid dirty data.
-    memset_s(audioServerBuffer_->GetDataBase(), audioServerBuffer_->GetDataSize(), 0,
-        audioServerBuffer_->GetDataSize());
+    memset_s(
+        audioServerBuffer_->GetDataBase(), audioServerBuffer_->GetDataSize(), 0, audioServerBuffer_->GetDataSize());
     ret = InitBufferStatus();
     AUDIO_DEBUG_LOG("Clear data buffer, ret:%{public}d", ret);
     isBufferConfiged_ = true;
@@ -99,7 +100,7 @@ int32_t CapturerInServer::InitBufferStatus()
     uint32_t spanCount = audioServerBuffer_->GetSpanCount();
     AUDIO_INFO_LOG("InitBufferStatus: spanCount %{public}u", spanCount);
     for (uint32_t i = 0; i < spanCount; i++) {
-        SpanInfo *spanInfo = audioServerBuffer_->GetSpanInfoByIndex(i);
+        SpanInfo* spanInfo = audioServerBuffer_->GetSpanInfoByIndex(i);
         if (spanInfo == nullptr) {
             AUDIO_ERR_LOG("InitBufferStatus failed, null spaninfo");
             return ERR_ILLEGAL_STATE;
@@ -114,7 +115,7 @@ int32_t CapturerInServer::InitBufferStatus()
         spanInfo->readDoneTime = 0;
 
         spanInfo->volumeStart = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
-        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
+        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER;   // 65536 for initialize
         spanInfo->isMute = false;
     }
     return SUCCESS;
@@ -133,9 +134,9 @@ int32_t CapturerInServer::Init()
 
     // eg: /data/data/.pulse_dir/10000_100009_capturer_server_out_48000_2_1.pcm
     AudioStreamInfo tempInfo = processConfig_.streamInfo;
-    dumpFileName_ = std::to_string(processConfig_.appInfo.appPid) + std::to_string(streamIndex_)
-        + "_capturer_server_out_" + std::to_string(tempInfo.samplingRate) + "_"
-        + std::to_string(tempInfo.channels) + "_" + std::to_string(tempInfo.format) + ".pcm";
+    dumpFileName_ = std::to_string(processConfig_.appInfo.appPid) + std::to_string(streamIndex_) +
+                    "_capturer_server_out_" + std::to_string(tempInfo.samplingRate) + "_" +
+                    std::to_string(tempInfo.channels) + "_" + std::to_string(tempInfo.format) + ".pcm";
     DumpFileUtil::OpenDumpFile(DUMP_SERVER_PARA, dumpFileName_, &dumpS2C_);
 
     return SUCCESS;
@@ -194,8 +195,8 @@ BufferDesc CapturerInServer::DequeueBuffer(size_t length)
 
 void CapturerInServer::ReadData(size_t length)
 {
-    CHECK_AND_RETURN_LOG(length >= spanSizeInBytes_,
-        "Length %{public}zu is less than spanSizeInBytes %{public}zu", length, spanSizeInBytes_);
+    CHECK_AND_RETURN_LOG(length >= spanSizeInBytes_, "Length %{public}zu is less than spanSizeInBytes %{public}zu",
+        length, spanSizeInBytes_);
     std::shared_ptr<IStreamListener> stateListener = streamListener_.lock();
     CHECK_AND_RETURN_LOG(stateListener != nullptr, "IStreamListener is nullptr");
 
@@ -218,27 +219,27 @@ void CapturerInServer::ReadData(size_t length)
     OptResult result = ringCache_->GetWritableSize();
     CHECK_AND_RETURN_LOG(result.ret == OPERATION_SUCCESS, "RingCache write invalid size %{public}zu", result.size);
     BufferDesc srcBuffer = stream_->DequeueBuffer(result.size);
-    ringCache_->Enqueue({srcBuffer.buffer, srcBuffer.bufLength});
+    ringCache_->Enqueue({ srcBuffer.buffer, srcBuffer.bufLength });
     result = ringCache_->GetReadableSize();
     if (result.ret != OPERATION_SUCCESS || result.size < spanSizeInBytes_) {
         stream_->EnqueueBuffer(srcBuffer);
         return;
     }
 
-    BufferDesc dstBuffer = {nullptr, 0, 0};
+    BufferDesc dstBuffer = { nullptr, 0, 0 };
     uint64_t curWritePos = audioServerBuffer_->GetCurWriteFrame();
     if (audioServerBuffer_->GetWriteBuffer(curWritePos, dstBuffer) < 0) {
         return;
     }
-    if (processConfig_.capturerInfo.sourceType == SOURCE_TYPE_PLAYBACK_CAPTURE && processConfig_.innerCapMode ==
-        LEGACY_MUTE_CAP) {
+    if (processConfig_.capturerInfo.sourceType == SOURCE_TYPE_PLAYBACK_CAPTURE &&
+        processConfig_.innerCapMode == LEGACY_MUTE_CAP) {
         dstBuffer.buffer = dischargeBuffer_.get(); // discharge valid data.
     }
-    ringCache_->Dequeue({dstBuffer.buffer, dstBuffer.bufLength});
-    DumpFileUtil::WriteDumpFile(dumpS2C_, static_cast<void *>(dstBuffer.buffer), dstBuffer.bufLength);
+    ringCache_->Dequeue({ dstBuffer.buffer, dstBuffer.bufLength });
+    DumpFileUtil::WriteDumpFile(dumpS2C_, static_cast<void*>(dstBuffer.buffer), dstBuffer.bufLength);
     if (AudioDump::GetInstance().GetVersionType() == BETA_VERSION) {
-        Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(dumpFileName_,
-            static_cast<void *>(dstBuffer.buffer), dstBuffer.bufLength);
+        Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteAudioBuffer(
+            dumpFileName_, static_cast<void*>(dstBuffer.buffer), dstBuffer.bufLength);
     }
 
     uint64_t nextWriteFrame = currentWriteFrame + spanSizeInFrame_;
@@ -263,18 +264,18 @@ int32_t CapturerInServer::UpdateReadIndex()
     return SUCCESS;
 }
 
-int32_t CapturerInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t CapturerInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer)
 {
     buffer = audioServerBuffer_;
     return SUCCESS;
 }
 
-int32_t CapturerInServer::GetSessionId(uint32_t &sessionId)
+int32_t CapturerInServer::GetSessionId(uint32_t& sessionId)
 {
     CHECK_AND_RETURN_RET_LOG(stream_ != nullptr, ERR_OPERATION_FAILED, "GetSessionId failed, stream_ is null");
     sessionId = streamIndex_;
-    CHECK_AND_RETURN_RET_LOG(sessionId < INT32_MAX, ERR_OPERATION_FAILED, "GetSessionId failed, sessionId:%{public}d",
-        sessionId);
+    CHECK_AND_RETURN_RET_LOG(
+        sessionId < INT32_MAX, ERR_OPERATION_FAILED, "GetSessionId failed, sessionId:%{public}d", sessionId);
 
     return SUCCESS;
 }
@@ -289,8 +290,8 @@ int32_t CapturerInServer::Start()
         return ERR_ILLEGAL_STATE;
     }
 
-    if (!needCheckBackground_ && PermissionUtil::NeedVerifyBackgroundCapture(processConfig_.callerUid,
-        processConfig_.capturerInfo.sourceType)) {
+    if (!needCheckBackground_ &&
+        PermissionUtil::NeedVerifyBackgroundCapture(processConfig_.callerUid, processConfig_.capturerInfo.sourceType)) {
         AUDIO_INFO_LOG("set needCheckBackground_: true");
         needCheckBackground_ = true;
     }
@@ -348,7 +349,7 @@ int32_t CapturerInServer::Flush()
     uint64_t readFrame = audioServerBuffer_->GetCurReadFrame();
 
     while (readFrame < writeFrame) {
-        BufferDesc bufferDesc = {nullptr, 0, 0};
+        BufferDesc bufferDesc = { nullptr, 0, 0 };
         int32_t readResult = audioServerBuffer_->GetReadbuffer(readFrame, bufferDesc);
         if (readResult != 0) {
             return ERR_OPERATION_FAILED;
@@ -356,7 +357,8 @@ int32_t CapturerInServer::Flush()
         memset_s(bufferDesc.buffer, bufferDesc.bufLength, 0, bufferDesc.bufLength);
         readFrame += spanSizeInFrame_;
         AUDIO_INFO_LOG("On flush, write frame: %{public}" PRIu64 ", nextReadFrame: %{public}zu,"
-            "readFrame: %{public}" PRIu64 "", writeFrame, spanSizeInFrame_, readFrame);
+                       "readFrame: %{public}" PRIu64 "",
+            writeFrame, spanSizeInFrame_, readFrame);
         audioServerBuffer_->SetCurReadFrame(readFrame);
     }
 
@@ -421,7 +423,7 @@ int32_t CapturerInServer::Release()
     return SUCCESS;
 }
 
-int32_t CapturerInServer::UpdatePlaybackCaptureConfigInLegacy(const AudioPlaybackCaptureConfig &config)
+int32_t CapturerInServer::UpdatePlaybackCaptureConfigInLegacy(const AudioPlaybackCaptureConfig& config)
 {
     Trace trace("UpdatePlaybackCaptureConfigInLegacy");
     // Legacy mode, only usage filter works.
@@ -437,7 +439,7 @@ int32_t CapturerInServer::UpdatePlaybackCaptureConfigInLegacy(const AudioPlaybac
     return SUCCESS;
 }
 
-int32_t CapturerInServer::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config)
+int32_t CapturerInServer::UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config)
 {
     Trace trace("UpdatePlaybackCaptureConfig:" + ProcessConfig::DumpInnerCapConfig(config));
     CHECK_AND_RETURN_RET_LOG(processConfig_.capturerInfo.sourceType == SOURCE_TYPE_PLAYBACK_CAPTURE,
@@ -445,7 +447,7 @@ int32_t CapturerInServer::UpdatePlaybackCaptureConfig(const AudioPlaybackCapture
 
     AUDIO_INFO_LOG("Client using config: %{public}s", ProcessConfig::DumpInnerCapConfig(config).c_str());
 
-    for (auto &usg : config.filterOptions.usages) {
+    for (auto& usg : config.filterOptions.usages) {
         if (usg != STREAM_USAGE_VOICE_COMMUNICATION) {
             continue;
         }
@@ -475,7 +477,7 @@ int32_t CapturerInServer::UpdatePlaybackCaptureConfig(const AudioPlaybackCapture
     return SUCCESS;
 }
 
-int32_t CapturerInServer::GetAudioTime(uint64_t &framePos, uint64_t &timestamp)
+int32_t CapturerInServer::GetAudioTime(uint64_t& framePos, uint64_t& timestamp)
 {
     if (status_ == I_STATUS_STOPPED) {
         AUDIO_WARNING_LOG("Current status is stopped");
@@ -490,7 +492,7 @@ int32_t CapturerInServer::GetAudioTime(uint64_t &framePos, uint64_t &timestamp)
     return SUCCESS;
 }
 
-int32_t CapturerInServer::GetLatency(uint64_t &latency)
+int32_t CapturerInServer::GetLatency(uint64_t& latency)
 {
     return stream_->GetLatency(latency);
 }
@@ -512,9 +514,9 @@ int32_t CapturerInServer::InitCacheBuffer(size_t targetSize)
         }
     }
 
-    if (processConfig_.capturerInfo.sourceType == SOURCE_TYPE_PLAYBACK_CAPTURE && processConfig_.innerCapMode ==
-        LEGACY_MUTE_CAP) {
-        dischargeBuffer_ = std::make_unique<uint8_t []>(cacheSizeInBytes_);
+    if (processConfig_.capturerInfo.sourceType == SOURCE_TYPE_PLAYBACK_CAPTURE &&
+        processConfig_.innerCapMode == LEGACY_MUTE_CAP) {
+        dischargeBuffer_ = std::make_unique<uint8_t[]>(cacheSizeInBytes_);
     }
 
     return SUCCESS;

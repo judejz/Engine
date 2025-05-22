@@ -24,10 +24,10 @@ constexpr float MOUSE_RECT_HOT_VP = 4.0f;
 constexpr float TOUCH_RECT_HOT_VP = 20.0f;
 constexpr double DEFAULT_HOT_DENSITY = 1.5f;
 std::map<int32_t, WeakPtr<WindowNode>> g_windowNodeMap;
-}
+} // namespace
 
-WindowNode::WindowNode(const std::string& tag,
-    int32_t nodeId, int32_t sessionId, const RefPtr<Pattern>& pattern, bool isRoot)
+WindowNode::WindowNode(
+    const std::string& tag, int32_t nodeId, int32_t sessionId, const RefPtr<Pattern>& pattern, bool isRoot)
     : FrameNode(tag, nodeId, pattern, isRoot)
 {
     sessionId_ = sessionId;
@@ -38,8 +38,8 @@ WindowNode::~WindowNode()
     g_windowNodeMap.erase(sessionId_);
 }
 
-RefPtr<WindowNode> WindowNode::GetOrCreateWindowNode(const std::string& tag,
-    int32_t nodeId, int32_t sessionId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
+RefPtr<WindowNode> WindowNode::GetOrCreateWindowNode(const std::string& tag, int32_t nodeId, int32_t sessionId,
+    const std::function<RefPtr<Pattern>(void)>& patternCreator)
 {
     auto windowNode = ElementRegister::GetInstance()->GetSpecificItemById<WindowNode>(nodeId);
     if (windowNode) {
@@ -134,11 +134,11 @@ RectF WindowNode::ConvertHotRect(const RectF& rect, int32_t sourceType)
     auto pattern = GetPattern<WindowPattern>();
     if (pattern != nullptr && pattern->GetSession() != nullptr &&
         (pattern->GetSession()->GetWindowType() != Rosen::WindowType::WINDOW_TYPE_APP_MAIN_WINDOW &&
-        pattern->GetSession()->GetWindowType() != Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW)) {
+            pattern->GetSession()->GetWindowType() != Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW)) {
         return rect;
     }
-    float hotOffsetVp = (sourceType == static_cast<int32_t>(Ace::SourceType::MOUSE)) ?
-        MOUSE_RECT_HOT_VP : TOUCH_RECT_HOT_VP;
+    float hotOffsetVp =
+        (sourceType == static_cast<int32_t>(Ace::SourceType::MOUSE)) ? MOUSE_RECT_HOT_VP : TOUCH_RECT_HOT_VP;
     auto context = PipelineContext::GetCurrentContext();
     double density = (context != nullptr) ? context->GetDensity() : DEFAULT_HOT_DENSITY;
     float hotOffset = static_cast<float>(hotOffsetVp * density);

@@ -26,9 +26,11 @@
 namespace OHOS::Ace {
 class ACE_EXPORT PlatformViewDelegate : public PlatformViewResource {
     DECLARE_ACE_TYPE(PlatformViewDelegate, PlatformViewResource);
+
 public:
     PlatformViewDelegate(const WeakPtr<PipelineBase>& context, ErrorCallback&& onError)
-        : PlatformViewResource("platformview", context, std::move(onError)) {}
+        : PlatformViewResource("platformview", context, std::move(onError))
+    {}
     ~PlatformViewDelegate() override;
 
     void Create(const std::string& viewTag);

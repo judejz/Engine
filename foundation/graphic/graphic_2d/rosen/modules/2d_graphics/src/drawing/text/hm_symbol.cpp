@@ -25,8 +25,8 @@ void DrawingHMSymbol::PathOutlineDecompose(const Path& path, std::vector<Path>& 
     StaticFactory::PathOutlineDecompose(path, paths);
 }
 
-void DrawingHMSymbol::MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-    const std::vector<Path>& paths, std::vector<Path>& multPaths)
+void DrawingHMSymbol::MultilayerPath(
+    const std::vector<std::vector<size_t>>& multMap, const std::vector<Path>& paths, std::vector<Path>& multPaths)
 {
     StaticFactory::MultilayerPath(multMap, paths, multPaths);
 }

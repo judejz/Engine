@@ -22,7 +22,7 @@
 namespace OHOS {
 namespace NativePreferences {
 
-void *PreferenceDbAdapter::gLibrary_ = NULL;
+void* PreferenceDbAdapter::gLibrary_ = NULL;
 
 std::mutex PreferenceDbAdapter::apiMutex_;
 
@@ -34,22 +34,22 @@ std::atomic<bool> PreferenceDbAdapter::isInit_ = false;
 static const std::chrono::milliseconds WAIT_REPAIRE_TIMEOUT(5);
 #endif
 
-const char * const TABLENAME = "preferences_data";
-const char * const TABLE_MODE = "{\"mode\" : \"kv\", \"indextype\" : \"hash\"}";
-const char * const CONFIG_STR =
+const char* const TABLENAME = "preferences_data";
+const char* const TABLE_MODE = "{\"mode\" : \"kv\", \"indextype\" : \"hash\"}";
+const char* const CONFIG_STR =
     "{\"pageSize\": 4, \"redoFlushByTrx\": 2, \"redoPubBufSize\": 256, \"maxConnNum\": 100, "
     "\"bufferPoolSize\": 1024, \"crcCheckEnable\": 0, \"bufferPoolPolicy\" : \"BUF_PRIORITY_INDEX\", "
     "\"sharedModeEnable\" : 1, \"MetaInfoBak\": 1}";
 const int CREATE_COLLECTION_RETRY_TIMES = 2;
 const int DB_REPAIR_RETRY_TIMES = 3;
 
-void GRDDBApiInitEnhance(GRD_APIInfo &GRD_DBApiInfo)
+void GRDDBApiInitEnhance(GRD_APIInfo& GRD_DBApiInfo)
 {
 #ifndef _WIN32
     GRD_DBApiInfo.DbOpenApi = (DBOpen)dlsym(PreferenceDbAdapter::gLibrary_, "GRD_DBOpen");
     GRD_DBApiInfo.DbCloseApi = (DBClose)dlsym(PreferenceDbAdapter::gLibrary_, "GRD_DBClose");
-    GRD_DBApiInfo.DbCreateCollectionApi = (DBCreateCollection)dlsym(PreferenceDbAdapter::gLibrary_,
-        "GRD_CreateCollection");
+    GRD_DBApiInfo.DbCreateCollectionApi =
+        (DBCreateCollection)dlsym(PreferenceDbAdapter::gLibrary_, "GRD_CreateCollection");
     GRD_DBApiInfo.DbDropCollectionApi = (DBDropCollection)dlsym(PreferenceDbAdapter::gLibrary_, "GRD_DropCollection");
     GRD_DBApiInfo.DbIndexPreloadApi = (DBIndexPreload)dlsym(PreferenceDbAdapter::gLibrary_, "GRD_IndexPreload");
     GRD_DBApiInfo.DbKvPutApi = (DBKvPut)dlsym(PreferenceDbAdapter::gLibrary_, "GRD_KVPut");
@@ -67,15 +67,10 @@ void GRDDBApiInitEnhance(GRD_APIInfo &GRD_DBApiInfo)
 #endif
 }
 
-const std::map<int, int> GRDErrnoMap = {
-    { GRD_OK, E_OK },
-    { GRD_NOT_SUPPORT, E_NOT_SUPPORTED },
-    { GRD_OVER_LIMIT, E_DEFAULT_EXCEED_LENGTH_LIMIT },
-    { GRD_INVALID_ARGS, E_INVALID_ARGS },
-    { GRD_FAILED_MEMORY_ALLOCATE, E_OUT_OF_MEMORY },
-    { GRD_FAILED_MEMORY_RELEASE, E_OUT_OF_MEMORY },
-    { GRD_PERMISSION_DENIED, PERMISSION_DENIED }
-};
+const std::map<int, int> GRDErrnoMap = { { GRD_OK, E_OK }, { GRD_NOT_SUPPORT, E_NOT_SUPPORTED },
+    { GRD_OVER_LIMIT, E_DEFAULT_EXCEED_LENGTH_LIMIT }, { GRD_INVALID_ARGS, E_INVALID_ARGS },
+    { GRD_FAILED_MEMORY_ALLOCATE, E_OUT_OF_MEMORY }, { GRD_FAILED_MEMORY_RELEASE, E_OUT_OF_MEMORY },
+    { GRD_PERMISSION_DENIED, PERMISSION_DENIED } };
 
 int TransferGrdErrno(int err)
 {
@@ -124,9 +119,7 @@ void PreferenceDbAdapter::ApiInit()
     return;
 }
 
-PreferencesDb::PreferencesDb()
-{
-}
+PreferencesDb::PreferencesDb() {}
 
 PreferencesDb::~PreferencesDb()
 {
@@ -135,20 +128,14 @@ PreferencesDb::~PreferencesDb()
         db_ = nullptr;
         LOG_DEBUG("destructor: calling close db.");
     } else {
-        LOG_DEBUG("destructor: db closed before or dbClose api not loaded, db closed before ? %{public}d.",
-            db_ == nullptr);
+        LOG_DEBUG(
+            "destructor: db closed before or dbClose api not loaded, db closed before ? %{public}d.", db_ == nullptr);
     }
 }
 
-ReportParam PreferencesDb::GetReportParam(const std::string &info, uint32_t errCode)
+ReportParam PreferencesDb::GetReportParam(const std::string& info, uint32_t errCode)
 {
-    ReportParam reportParam = {
-        bundleName_,
-        ENHANCE_DB,
-        ExtractFileName(dbPath_),
-        errCode,
-        errno,
-        info};
+    ReportParam reportParam = { bundleName_, ENHANCE_DB, ExtractFileName(dbPath_), errCode, errno, info };
     return reportParam;
 }
 
@@ -161,8 +148,8 @@ int PreferencesDb::CloseDb()
         }
         int errCode = PreferenceDbAdapter::GetApiInstance().DbCloseApi(db_, GRD_DB_CLOSE_IGNORE_ERROR);
         if (errCode != E_OK) {
-            LOG_ERROR("close db failed, errcode=%{public}d, file: %{public}s", errCode,
-                ExtractFileName(dbPath_).c_str());
+            LOG_ERROR(
+                "close db failed, errcode=%{public}d, file: %{public}s", errCode, ExtractFileName(dbPath_).c_str());
             PreferencesDfxManager::ReportDbFault(GetReportParam("close db failed", errCode));
             return TransferGrdErrno(errCode);
         }
@@ -180,8 +167,7 @@ int PreferencesDb::CreateCollection()
         LOG_ERROR("api load failed: DbCreateCollectionApi");
         return E_ERROR;
     }
-    int errCode = PreferenceDbAdapter::GetApiInstance().DbCreateCollectionApi(db_, TABLENAME,
-        TABLE_MODE, 0);
+    int errCode = PreferenceDbAdapter::GetApiInstance().DbCreateCollectionApi(db_, TABLENAME, TABLE_MODE, 0);
     if (errCode != GRD_OK) {
         LOG_ERROR("rd create table failed:%{public}d", errCode);
         PreferencesDfxManager::ReportDbFault(GetReportParam("create table failed", errCode));
@@ -202,8 +188,8 @@ int PreferencesDb::OpenDb(bool isNeedRebuild)
     int errCode = PreferenceDbAdapter::GetApiInstance().DbOpenApi(dbPath_.c_str(), CONFIG_STR, flag, &db_);
     if (errCode != GRD_OK) {
         // log outside
-        std::string errMsg = isNeedRebuild ? "open db failed with open_create | open_check" :
-                "open db failed with open_create";
+        std::string errMsg =
+            isNeedRebuild ? "open db failed with open_create | open_check" : "open db failed with open_create";
         LOG_ERROR("%{public}s, errCode: %{public}d, isRebuild:%{public}d", errMsg.c_str(), errCode, isNeedRebuild);
         PreferencesDfxManager::ReportDbFault(GetReportParam(errMsg, errCode));
     }
@@ -259,7 +245,7 @@ int PreferencesDb::TryRepairAndRebuild(int openCode)
     return innerErr;
 }
 
-int PreferencesDb::Init(const std::string &dbPath, const std::string &bundleName)
+int PreferencesDb::Init(const std::string& dbPath, const std::string& bundleName)
 {
     if (db_ != nullptr) {
         LOG_DEBUG("Init: already init.");
@@ -297,7 +283,7 @@ int PreferencesDb::Init(const std::string &dbPath, const std::string &bundleName
     return errCode;
 }
 
-int PreferencesDb::Put(const std::vector<uint8_t> &key, const std::vector<uint8_t> &value)
+int PreferencesDb::Put(const std::vector<uint8_t>& key, const std::vector<uint8_t>& value)
 {
     if (db_ == nullptr) {
         LOG_ERROR("Put failed, db has been closed.");
@@ -333,7 +319,7 @@ int PreferencesDb::Put(const std::vector<uint8_t> &key, const std::vector<uint8_
     return TransferGrdErrno(ret);
 }
 
-int PreferencesDb::Delete(const std::vector<uint8_t> &key)
+int PreferencesDb::Delete(const std::vector<uint8_t>& key)
 {
     if (db_ == nullptr) {
         LOG_ERROR("Delete failed, db has been closed.");
@@ -368,13 +354,13 @@ int PreferencesDb::Delete(const std::vector<uint8_t> &key)
     return TransferGrdErrno(ret);
 }
 
-int PreferencesDb::Get(const std::vector<uint8_t> &key, std::vector<uint8_t> &value)
+int PreferencesDb::Get(const std::vector<uint8_t>& key, std::vector<uint8_t>& value)
 {
     if (db_ == nullptr) {
         LOG_ERROR("Get failed, db has been closed.");
         return E_ALREADY_CLOSED;
     } else if (PreferenceDbAdapter::GetApiInstance().DbKvGetApi == nullptr ||
-        PreferenceDbAdapter::GetApiInstance().FreeItemApi == nullptr) {
+               PreferenceDbAdapter::GetApiInstance().FreeItemApi == nullptr) {
         LOG_ERROR("api load failed: DbKvGetApi or FreeItemApi");
         return E_ERROR;
     }
@@ -410,8 +396,8 @@ int PreferencesDb::Get(const std::vector<uint8_t> &key, std::vector<uint8_t> &va
     return TransferGrdErrno(ret);
 }
 
-int PreferencesDb::GetAllInner(std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>> &data,
-    GRD_ResultSet *resultSet)
+int PreferencesDb::GetAllInner(
+    std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>>& data, GRD_ResultSet* resultSet)
 {
     if (PreferenceDbAdapter::GetApiInstance().NextApi == nullptr ||
         PreferenceDbAdapter::GetApiInstance().GetItemSizeApi == nullptr ||
@@ -433,8 +419,8 @@ int PreferencesDb::GetAllInner(std::list<std::pair<std::vector<uint8_t>, std::ve
         }
         dataItem.first.resize(keySize);
         dataItem.second.resize(valueSize);
-        ret = PreferenceDbAdapter::GetApiInstance().GetItemApi(resultSet, dataItem.first.data(),
-            dataItem.second.data());
+        ret =
+            PreferenceDbAdapter::GetApiInstance().GetItemApi(resultSet, dataItem.first.data(), dataItem.second.data());
         if (ret != E_OK) {
             LOG_ERROR("ger reulstSet failed %{public}d", ret);
             PreferenceDbAdapter::GetApiInstance().FreeResultSetApi(resultSet);
@@ -445,7 +431,7 @@ int PreferencesDb::GetAllInner(std::list<std::pair<std::vector<uint8_t>, std::ve
     return TransferGrdErrno(ret);
 }
 
-int PreferencesDb::GetAll(std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>> &data)
+int PreferencesDb::GetAll(std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>>& data)
 {
     if (db_ == nullptr) {
         LOG_ERROR("GetAll failed, db has been closed.");
@@ -457,7 +443,7 @@ int PreferencesDb::GetAll(std::list<std::pair<std::vector<uint8_t>, std::vector<
 
     GRD_FilterOptionT param;
     param.mode = KV_SCAN_ALL;
-    GRD_ResultSet *resultSet = nullptr;
+    GRD_ResultSet* resultSet = nullptr;
 
     int retryTimes = CREATE_COLLECTION_RETRY_TIMES;
     int ret = E_OK;
@@ -503,18 +489,14 @@ int PreferencesDb::DropCollection()
     return TransferGrdErrno(errCode);
 }
 
-GRD_KVItemT PreferencesDb::BlobToKvItem(const std::vector<uint8_t> &blob)
+GRD_KVItemT PreferencesDb::BlobToKvItem(const std::vector<uint8_t>& blob)
 {
-    return {
-        .data = (void *)&blob[0],
-        .dataLen = (uint32_t)blob.size()
-    };
+    return { .data = (void*)&blob[0], .dataLen = (uint32_t)blob.size() };
 }
 
-std::vector<uint8_t> PreferencesDb::KvItemToBlob(GRD_KVItemT &item)
+std::vector<uint8_t> PreferencesDb::KvItemToBlob(GRD_KVItemT& item)
 {
-    return std::vector<uint8_t>(static_cast<uint8_t *>(item.data),
-        static_cast<uint8_t *>(item.data) + item.dataLen);
+    return std::vector<uint8_t>(static_cast<uint8_t*>(item.data), static_cast<uint8_t*>(item.data) + item.dataLen);
 }
 } // End of namespace NativePreferences
 } // End of namespace OHOS

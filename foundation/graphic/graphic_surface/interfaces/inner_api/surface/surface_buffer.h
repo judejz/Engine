@@ -34,7 +34,7 @@ class MessageParcel;
 class SyncFence;
 class SurfaceBuffer : public RefBase {
 public:
-    virtual BufferHandle *GetBufferHandle() const = 0;
+    virtual BufferHandle* GetBufferHandle() const = 0;
     virtual int32_t GetWidth() const = 0;
     virtual int32_t GetHeight() const = 0;
     virtual int32_t GetStride() const = 0;
@@ -63,15 +63,15 @@ public:
 
     virtual void SetExtraData(sptr<BufferExtraData> bedata) = 0;
     virtual sptr<BufferExtraData> GetExtraData() const = 0;
-    virtual GSError WriteToMessageParcel(MessageParcel &parcel) = 0;
-    virtual GSError ReadFromMessageParcel(MessageParcel &parcel) = 0;
-    virtual void SetBufferHandle(BufferHandle *handle) = 0;
+    virtual GSError WriteToMessageParcel(MessageParcel& parcel) = 0;
+    virtual GSError ReadFromMessageParcel(MessageParcel& parcel) = 0;
+    virtual void SetBufferHandle(BufferHandle* handle) = 0;
 
     virtual BufferWrapper GetBufferWrapper() = 0;
     virtual void SetBufferWrapper(BufferWrapper wrapper) = 0;
 
     // gralloc
-    virtual GSError Alloc(const BufferRequestConfig &config) = 0;
+    virtual GSError Alloc(const BufferRequestConfig& config) = 0;
     virtual GSError Map() = 0;
     virtual GSError Unmap() = 0;
     virtual GSError FlushCache() = 0;
@@ -85,7 +85,7 @@ public:
 
     static SurfaceBuffer* NativeBufferToSurfaceBuffer(OH_NativeBuffer* buffer)
     {
-        return reinterpret_cast<SurfaceBuffer *>(buffer);
+        return reinterpret_cast<SurfaceBuffer*>(buffer);
     };
 
     static const SurfaceBuffer* NativeBufferToSurfaceBuffer(OH_NativeBuffer const* buffer)
@@ -97,12 +97,12 @@ public:
 
     static sptr<SurfaceBuffer> Create();
 
-    virtual GSError WriteBufferRequestConfig(MessageParcel &parcel)
+    virtual GSError WriteBufferRequestConfig(MessageParcel& parcel)
     {
         (void)parcel;
         return GSERROR_OK;
     };
-    virtual GSError ReadBufferRequestConfig(MessageParcel &parcel)
+    virtual GSError ReadBufferRequestConfig(MessageParcel& parcel)
     {
         (void)parcel;
         return GSERROR_OK;
@@ -111,7 +111,7 @@ public:
     {
         return {};
     }
-    virtual void SetBufferRequestConfig(const BufferRequestConfig &config)
+    virtual void SetBufferRequestConfig(const BufferRequestConfig& config)
     {
         (void)config;
     };
@@ -123,7 +123,7 @@ public:
     {
         return false;
     };
-    virtual GSError GetPlanesInfo(void **planesInfo)
+    virtual GSError GetPlanesInfo(void** planesInfo)
     {
         (void)planesInfo;
         return GSERROR_OK;
@@ -136,7 +136,7 @@ protected:
     virtual ~SurfaceBuffer() {}
 };
 
-using OnReleaseFunc = std::function<GSError(sptr<SurfaceBuffer> &)>;
+using OnReleaseFunc = std::function<GSError(sptr<SurfaceBuffer>&)>;
 using OnDeleteBufferFunc = std::function<void(int32_t)>;
 using OnReleaseFuncWithFence = std::function<GSError(const sptr<SurfaceBuffer>&, const sptr<SyncFence>&)>;
 using OnUserDataChangeFunc = std::function<void(const std::string& key, const std::string& value)>;

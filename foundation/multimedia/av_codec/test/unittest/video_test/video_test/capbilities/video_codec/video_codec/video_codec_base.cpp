@@ -21,7 +21,7 @@
 #include "video_encoder.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "VideoCodecBase"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "VideoCodecBase" };
 }
 
 namespace OHOS {
@@ -89,12 +89,12 @@ std::shared_ptr<VideoCodecBase> VideoCodecFactory::CreateVideoEncoder(CodecRunMo
     return codec;
 }
 
-std::string VideoCodecBase::GetCodecName(const std::string &codecMime, bool isEncoder, bool isSoftware)
+std::string VideoCodecBase::GetCodecName(const std::string& codecMime, bool isEncoder, bool isSoftware)
 {
-    auto capability = OH_AVCodec_GetCapabilityByCategory(codecMime.c_str(), isEncoder,
-        isSoftware ? OH_AVCodecCategory::SOFTWARE : OH_AVCodecCategory::HARDWARE);
+    auto capability = OH_AVCodec_GetCapabilityByCategory(
+        codecMime.c_str(), isEncoder, isSoftware ? OH_AVCodecCategory::SOFTWARE : OH_AVCodecCategory::HARDWARE);
     return OH_AVCapability_GetName(capability);
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

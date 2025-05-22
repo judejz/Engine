@@ -100,16 +100,10 @@ struct SymbolSpanStyle {
 
     bool operator==(const SymbolSpanStyle& rhs) const
     {
-        return fontSize == rhs.fontSize
-            && lineHeight == rhs.lineHeight
-            && letterSpacing == rhs.letterSpacing
-            && lineSpacing == rhs.lineSpacing
-            && symbolColor == rhs.symbolColor
-            && fontFeature == rhs.fontFeature
-            && fontFeature == rhs.fontFeature
-            && fontWeight == rhs.fontWeight
-            && renderingStrategy == rhs.renderingStrategy
-            && effectStrategy == rhs.effectStrategy;
+        return fontSize == rhs.fontSize && lineHeight == rhs.lineHeight && letterSpacing == rhs.letterSpacing &&
+               lineSpacing == rhs.lineSpacing && symbolColor == rhs.symbolColor && fontFeature == rhs.fontFeature &&
+               fontFeature == rhs.fontFeature && fontWeight == rhs.fontWeight &&
+               renderingStrategy == rhs.renderingStrategy && effectStrategy == rhs.effectStrategy;
     }
 
     bool operator!=(const SymbolSpanStyle& rhs) const

@@ -30,12 +30,10 @@ std::unordered_map<std::string, std::list<std::shared_ptr<UIObserverListener>>>
 
 std::unordered_map<napi_ref, std::list<std::shared_ptr<UIObserverListener>>>
     UIObserver::abilityContextRouterPageListeners_;
-std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-    UIObserver::specifiedRouterPageListeners_;
+std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> UIObserver::specifiedRouterPageListeners_;
 std::unordered_map<napi_ref, NG::AbilityContextInfo> UIObserver::infosForRouterPage_;
 
-std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-    UIObserver::specifiedDensityListeners_;
+std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> UIObserver::specifiedDensityListeners_;
 std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> UIObserver::specifiedDrawListeners_;
 std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> UIObserver::specifiedLayoutListeners_;
 
@@ -45,14 +43,12 @@ std::unordered_map<napi_ref, NG::AbilityContextInfo> UIObserver::infosForNavDesS
 
 std::unordered_map<napi_ref, std::list<std::shared_ptr<UIObserverListener>>>
     UIObserver::abilityContextWillClickListeners_;
-std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-    UIObserver::specifiedWillClickListeners_;
+std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> UIObserver::specifiedWillClickListeners_;
 std::unordered_map<napi_ref, NG::AbilityContextInfo> UIObserver::willClickInfos_;
- 
+
 std::unordered_map<napi_ref, std::list<std::shared_ptr<UIObserverListener>>>
     UIObserver::abilityContextDidClickListeners_;
-std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>>
-    UIObserver::specifiedDidClickListeners_;
+std::unordered_map<int32_t, std::list<std::shared_ptr<UIObserverListener>>> UIObserver::specifiedDidClickListeners_;
 std::unordered_map<napi_ref, NG::AbilityContextInfo> UIObserver::didClickInfos_;
 
 std::list<std::shared_ptr<UIObserverListener>> UIObserver::tabContentStateListeners_;
@@ -97,15 +93,11 @@ void UIObserver::UnRegisterNavigationCallback(napi_value cb)
     }
 
     unspecifiedNavigationListeners_.erase(
-        std::remove_if(
-            unspecifiedNavigationListeners_.begin(),
-            unspecifiedNavigationListeners_.end(),
+        std::remove_if(unspecifiedNavigationListeners_.begin(), unspecifiedNavigationListeners_.end(),
             [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
                 return registeredListener->NapiEqual(cb);
-            }
-        ),
-        unspecifiedNavigationListeners_.end()
-    );
+            }),
+        unspecifiedNavigationListeners_.end());
 }
 
 // UIObserver.off(type: "navDestinationUpdate", options, callback)
@@ -120,16 +112,11 @@ void UIObserver::UnRegisterNavigationCallback(std::string navigationId, napi_val
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(cb);
-            }
-        ),
-        holder.end()
-    );
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(cb);
+                     }),
+        holder.end());
 }
 
 void UIObserver::HandleNavigationStateChange(const NG::NavDestinationInfo& info)
@@ -163,8 +150,7 @@ void UIObserver::RegisterScrollEventCallback(const std::shared_ptr<UIObserverLis
 
 // UIObserver.on(type: "scrollEvent", options, callback)
 // register a listener on a specified scrollEvent
-void UIObserver::RegisterScrollEventCallback(
-    const std::string& id, const std::shared_ptr<UIObserverListener>& listener)
+void UIObserver::RegisterScrollEventCallback(const std::string& id, const std::shared_ptr<UIObserverListener>& listener)
 {
     if (specifiedScrollEventListeners_.find(id) == specifiedScrollEventListeners_.end()) {
         specifiedScrollEventListeners_[id] = std::list<std::shared_ptr<UIObserverListener>>({ listener });
@@ -185,15 +171,11 @@ void UIObserver::UnRegisterScrollEventCallback(napi_value cb)
         return;
     }
 
-    scrollEventListeners_.erase(
-        std::remove_if(
-            scrollEventListeners_.begin(),
-            scrollEventListeners_.end(),
-            [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(cb);
-            }),
-        scrollEventListeners_.end()
-    );
+    scrollEventListeners_.erase(std::remove_if(scrollEventListeners_.begin(), scrollEventListeners_.end(),
+                                    [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                                        return registeredListener->NapiEqual(cb);
+                                    }),
+        scrollEventListeners_.end());
 }
 
 // UIObserver.off(type: "scrollEvent", options, callback)
@@ -208,19 +190,15 @@ void UIObserver::UnRegisterScrollEventCallback(const std::string& id, napi_value
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(cb);
-            }),
-        holder.end()
-    );
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(cb);
+                     }),
+        holder.end());
 }
 
-void UIObserver::HandleScrollEventStateChange(const std::string& id, int32_t uniqueId,
-    NG::ScrollEventType eventType, float offset)
+void UIObserver::HandleScrollEventStateChange(
+    const std::string& id, int32_t uniqueId, NG::ScrollEventType eventType, float offset)
 {
     for (const auto& listener : scrollEventListeners_) {
         listener->OnScrollEventStateChange(id, uniqueId, eventType, offset);
@@ -297,13 +275,10 @@ void UIObserver::UnRegisterRouterPageCallback(napi_env env, napi_value uiAbility
             if (callback == nullptr) {
                 holder.clear();
             } else {
-                holder.erase(
-                    std::remove_if(
-                        holder.begin(),
-                        holder.end(),
-                        [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                            return registeredListener->NapiEqual(callback);
-                        }),
+                holder.erase(std::remove_if(holder.begin(), holder.end(),
+                                 [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                                     return registeredListener->NapiEqual(callback);
+                                 }),
                     holder.end());
             }
             if (holder.empty()) {
@@ -331,13 +306,10 @@ void UIObserver::UnRegisterRouterPageCallback(int32_t uiContextInstanceId, napi_
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(callback);
-            }),
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(callback);
+                     }),
         holder.end());
 }
 
@@ -373,13 +345,10 @@ void UIObserver::UnRegisterDrawCallback(int32_t uiContextInstanceId, napi_value 
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(callback);
-            }),
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(callback);
+                     }),
         holder.end());
 }
 
@@ -416,13 +385,10 @@ void UIObserver::UnRegisterLayoutCallback(int32_t uiContextInstanceId, napi_valu
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(callback);
-            }),
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(callback);
+                     }),
         holder.end());
 }
 
@@ -466,8 +432,7 @@ void UIObserver::RegisterDensityCallback(
         uiContextInstanceId = Container::CurrentId();
     }
     if (specifiedDensityListeners_.find(uiContextInstanceId) == specifiedDensityListeners_.end()) {
-        specifiedDensityListeners_[uiContextInstanceId] =
-            std::list<std::shared_ptr<UIObserverListener>>({ listener });
+        specifiedDensityListeners_[uiContextInstanceId] = std::list<std::shared_ptr<UIObserverListener>>({ listener });
         return;
     }
     auto& holder = specifiedDensityListeners_[uiContextInstanceId];
@@ -491,13 +456,10 @@ void UIObserver::UnRegisterDensityCallback(int32_t uiContextInstanceId, napi_val
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(callback);
-            }),
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(callback);
+                     }),
         holder.end());
 }
 
@@ -556,7 +518,7 @@ void UIObserver::RegisterNavDestinationSwitchCallback(napi_env env, napi_value u
         auto& listenersMap = listenerPair.second;
         auto it = listenersMap.find(navigationId);
         if (it == listenersMap.end()) {
-            listenersMap[navigationId] = std::list<std::shared_ptr<UIObserverListener>>({listener});
+            listenersMap[navigationId] = std::list<std::shared_ptr<UIObserverListener>>({ listener });
             return;
         }
         if (std::find(it->second.begin(), it->second.end(), listener) == it->second.end()) {
@@ -594,7 +556,7 @@ void UIObserver::RegisterNavDestinationSwitchCallback(int32_t uiContextInstanceI
     auto& listenersMap = listenersMapIter->second;
     auto it = listenersMap.find(navigationId);
     if (it == listenersMap.end()) {
-        listenersMap[navigationId] = std::list<std::shared_ptr<UIObserverListener>>({listener});
+        listenersMap[navigationId] = std::list<std::shared_ptr<UIObserverListener>>({ listener });
         return;
     }
 
@@ -609,8 +571,8 @@ void UIObserver::RegisterNavDestinationSwitchCallback(int32_t uiContextInstanceI
  * observer.off('navDestinationSwitch', context: AbilityUIContext, { navigationId: navId } })
  * observer.off('navDestinationSwitch', context: AbilityUIContext, { navigationId: navId }, callback })
  */
-void UIObserver::UnRegisterNavDestinationSwitchCallback(napi_env env, napi_value uiAbilityContext,
-    const std::optional<std::string>& navigationId, napi_value callback)
+void UIObserver::UnRegisterNavDestinationSwitchCallback(
+    napi_env env, napi_value uiAbilityContext, const std::optional<std::string>& navigationId, napi_value callback)
 {
     NG::AbilityContextInfo info;
     GetAbilityInfos(env, uiAbilityContext, info);
@@ -631,9 +593,10 @@ void UIObserver::UnRegisterNavDestinationSwitchCallback(napi_env env, napi_value
             listeners.clear();
         } else {
             listeners.erase(std::remove_if(listeners.begin(), listeners.end(),
-                [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                    return registeredListener->NapiEqual(callback);
-                }), listeners.end());
+                                [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                                    return registeredListener->NapiEqual(callback);
+                                }),
+                listeners.end());
         }
         if (listeners.empty()) {
             listenersMap.erase(it);
@@ -657,8 +620,8 @@ void UIObserver::UnRegisterNavDestinationSwitchCallback(napi_env env, napi_value
  * UIObserver.off('navDestinationSwitch', { navigationId: navId })
  * UIObserver.off('navDestinationSwitch', { navigationId: navId }, callback )
  */
-void UIObserver::UnRegisterNavDestinationSwitchCallback(int32_t uiContextInstanceId,
-    const std::optional<std::string>& navigationId, napi_value callback)
+void UIObserver::UnRegisterNavDestinationSwitchCallback(
+    int32_t uiContextInstanceId, const std::optional<std::string>& navigationId, napi_value callback)
 {
     if (uiContextInstanceId == 0) {
         uiContextInstanceId = Container::CurrentId();
@@ -677,9 +640,10 @@ void UIObserver::UnRegisterNavDestinationSwitchCallback(int32_t uiContextInstanc
         listeners.clear();
     } else {
         listeners.erase(std::remove_if(listeners.begin(), listeners.end(),
-            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(callback);
-            }), listeners.end());
+                            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                                return registeredListener->NapiEqual(callback);
+                            }),
+            listeners.end());
     }
     if (listeners.empty()) {
         listenersMap.erase(it);
@@ -755,7 +719,7 @@ void UIObserver::HandleListenersWithSpecifiedNavigationId(
         navigationId = switchInfo.to.value().navigationId;
     }
     if (!navigationId.empty()) {
-        std::optional<std::string> navId{navigationId};
+        std::optional<std::string> navId { navigationId };
         auto it = listenersMap.find(navId);
         if (it != listenersMap.end()) {
             const auto listeners = it->second;
@@ -796,7 +760,7 @@ void UIObserver::RegisterWillClickCallback(
     willClickInfos_[newRef] = info;
     napi_close_handle_scope(env, scope);
 }
- 
+
 void UIObserver::RegisterWillClickCallback(
     int32_t uiContextInstanceId, const std::shared_ptr<UIObserverListener>& listener)
 {
@@ -815,7 +779,7 @@ void UIObserver::RegisterWillClickCallback(
     }
     holder.emplace_back(listener);
 }
- 
+
 void UIObserver::UnRegisterWillClickCallback(napi_env env, napi_value uiAbilityContext, napi_value callback)
 {
     napi_handle_scope scope = nullptr;
@@ -835,13 +799,10 @@ void UIObserver::UnRegisterWillClickCallback(napi_env env, napi_value uiAbilityC
         if (callback == nullptr) {
             holder.clear();
         } else {
-            holder.erase(
-                std::remove_if(
-                    holder.begin(),
-                    holder.end(),
-                    [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                        return registeredListener->NapiEqual(callback);
-                    }),
+            holder.erase(std::remove_if(holder.begin(), holder.end(),
+                             [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                                 return registeredListener->NapiEqual(callback);
+                             }),
                 holder.end());
         }
         if (holder.empty()) {
@@ -852,7 +813,7 @@ void UIObserver::UnRegisterWillClickCallback(napi_env env, napi_value uiAbilityC
     }
     napi_close_handle_scope(env, scope);
 }
- 
+
 void UIObserver::UnRegisterWillClickCallback(int32_t uiContextInstanceId, napi_value callback)
 {
     if (uiContextInstanceId == 0) {
@@ -867,16 +828,13 @@ void UIObserver::UnRegisterWillClickCallback(int32_t uiContextInstanceId, napi_v
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(callback);
-            }),
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(callback);
+                     }),
         holder.end());
 }
- 
+
 void UIObserver::HandleWillClick(NG::AbilityContextInfo& info, const GestureEvent& gestureEventInfo,
     const ClickInfo& clickInfo, const RefPtr<NG::FrameNode>& frameNode)
 {
@@ -892,7 +850,7 @@ void UIObserver::HandleWillClick(NG::AbilityContextInfo& info, const GestureEven
         if (info.IsEqual(localInfo)) {
             napi_value abilityContext = nullptr;
             napi_get_reference_value(env, ref, &abilityContext);
- 
+
             auto& holder = abilityContextWillClickListeners_[ref];
             for (const auto& listener : holder) {
                 listener->OnWillClick(gestureEventInfo, clickInfo, frameNode);
@@ -900,7 +858,7 @@ void UIObserver::HandleWillClick(NG::AbilityContextInfo& info, const GestureEven
             break;
         }
     }
- 
+
     auto currentId = Container::CurrentId();
     auto iter = specifiedWillClickListeners_.find(currentId);
     if (iter == specifiedWillClickListeners_.end()) {
@@ -913,7 +871,7 @@ void UIObserver::HandleWillClick(NG::AbilityContextInfo& info, const GestureEven
     }
     napi_close_handle_scope(env, scope);
 }
- 
+
 void UIObserver::RegisterDidClickCallback(
     napi_env env, napi_value uiAbilityContext, const std::shared_ptr<UIObserverListener>& listener)
 {
@@ -944,7 +902,7 @@ void UIObserver::RegisterDidClickCallback(
     didClickInfos_[newRef] = info;
     napi_close_handle_scope(env, scope);
 }
- 
+
 void UIObserver::RegisterDidClickCallback(
     int32_t uiContextInstanceId, const std::shared_ptr<UIObserverListener>& listener)
 {
@@ -963,7 +921,7 @@ void UIObserver::RegisterDidClickCallback(
     }
     holder.emplace_back(listener);
 }
- 
+
 void UIObserver::UnRegisterDidClickCallback(napi_env env, napi_value uiAbilityContext, napi_value callback)
 {
     napi_handle_scope scope = nullptr;
@@ -983,13 +941,10 @@ void UIObserver::UnRegisterDidClickCallback(napi_env env, napi_value uiAbilityCo
         if (callback == nullptr) {
             holder.clear();
         } else {
-            holder.erase(
-                std::remove_if(
-                    holder.begin(),
-                    holder.end(),
-                    [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                        return registeredListener->NapiEqual(callback);
-                    }),
+            holder.erase(std::remove_if(holder.begin(), holder.end(),
+                             [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                                 return registeredListener->NapiEqual(callback);
+                             }),
                 holder.end());
         }
         if (holder.empty()) {
@@ -1000,7 +955,7 @@ void UIObserver::UnRegisterDidClickCallback(napi_env env, napi_value uiAbilityCo
     }
     napi_close_handle_scope(env, scope);
 }
- 
+
 void UIObserver::UnRegisterDidClickCallback(int32_t uiContextInstanceId, napi_value callback)
 {
     if (uiContextInstanceId == 0) {
@@ -1015,16 +970,13 @@ void UIObserver::UnRegisterDidClickCallback(int32_t uiContextInstanceId, napi_va
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(callback);
-            }),
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [callback](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(callback);
+                     }),
         holder.end());
 }
- 
+
 void UIObserver::HandleDidClick(NG::AbilityContextInfo& info, const GestureEvent& gestureEventInfo,
     const ClickInfo& clickInfo, const RefPtr<NG::FrameNode>& frameNode)
 {
@@ -1040,7 +992,7 @@ void UIObserver::HandleDidClick(NG::AbilityContextInfo& info, const GestureEvent
         if (info.IsEqual(localInfo)) {
             napi_value abilityContext = nullptr;
             napi_get_reference_value(env, ref, &abilityContext);
- 
+
             auto& holder = abilityContextDidClickListeners_[ref];
             for (const auto& listener : holder) {
                 listener->OnDidClick(gestureEventInfo, clickInfo, frameNode);
@@ -1048,7 +1000,7 @@ void UIObserver::HandleDidClick(NG::AbilityContextInfo& info, const GestureEvent
             break;
         }
     }
- 
+
     auto currentId = Container::CurrentId();
     auto iter = specifiedDidClickListeners_.find(currentId);
     if (iter == specifiedDidClickListeners_.end()) {
@@ -1098,15 +1050,11 @@ void UIObserver::UnRegisterTabContentStateCallback(napi_value cb)
         return;
     }
 
-    tabContentStateListeners_.erase(
-        std::remove_if(
-            tabContentStateListeners_.begin(),
-            tabContentStateListeners_.end(),
-            [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(cb);
-            }),
-        tabContentStateListeners_.end()
-    );
+    tabContentStateListeners_.erase(std::remove_if(tabContentStateListeners_.begin(), tabContentStateListeners_.end(),
+                                        [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                                            return registeredListener->NapiEqual(cb);
+                                        }),
+        tabContentStateListeners_.end());
 }
 
 // UIObserver.off(type: "tabContentState", options, callback)
@@ -1121,15 +1069,11 @@ void UIObserver::UnRegisterTabContentStateCallback(const std::string& id, napi_v
         holder.clear();
         return;
     }
-    holder.erase(
-        std::remove_if(
-            holder.begin(),
-            holder.end(),
-            [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
-                return registeredListener->NapiEqual(cb);
-            }),
-        holder.end()
-    );
+    holder.erase(std::remove_if(holder.begin(), holder.end(),
+                     [cb](const std::shared_ptr<UIObserverListener>& registeredListener) {
+                         return registeredListener->NapiEqual(cb);
+                     }),
+        holder.end());
 }
 
 void UIObserver::HandleTabContentStateChange(const NG::TabContentInfo& tabContentInfo)

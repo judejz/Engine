@@ -26,11 +26,11 @@ public:
     NetHttpProxyTracker() = default;
     ~NetHttpProxyTracker() = default;
 
-    void ReadFromSettingsData(HttpProxy &httpProxy);
-    bool WriteToSettingsData(HttpProxy &httpProxy);
+    void ReadFromSettingsData(HttpProxy& httpProxy);
+    bool WriteToSettingsData(HttpProxy& httpProxy);
 
-    void ReadFromSettingsDataUser(HttpProxy &httpProxy, int32_t userId);
-    bool WriteToSettingsDataUser(HttpProxy &httpProxy, int32_t userId);
+    void ReadFromSettingsDataUser(HttpProxy& httpProxy, int32_t userId);
+    bool WriteToSettingsDataUser(HttpProxy& httpProxy, int32_t userId);
 
 private:
     struct KeyUri {
@@ -40,10 +40,10 @@ private:
     };
 
 private:
-    std::list<std::string> ParseExclusionList(const std::string &exclusions) const;
-    std::string GetExclusionsAsString(const std::list<std::string> &exclusionList) const;
-    void ReadFromSettingsData(HttpProxy &httpProxy, KeyUri keyUri);
-    bool WriteToSettingsData(HttpProxy &httpProxy, KeyUri keyUri);
+    std::list<std::string> ParseExclusionList(const std::string& exclusions) const;
+    std::string GetExclusionsAsString(const std::list<std::string>& exclusionList) const;
+    void ReadFromSettingsData(HttpProxy& httpProxy, KeyUri keyUri);
+    bool WriteToSettingsData(HttpProxy& httpProxy, KeyUri keyUri);
     std::string ReplaceUserIdForUri(const char* uri, int32_t userId);
 };
 } // namespace NetManagerStandard

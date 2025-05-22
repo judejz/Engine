@@ -37,16 +37,15 @@ using std::make_pair;
 using std::stack;
 
 namespace {
-    const size_t MAX_COMMIT_ST_LENGTH = 4096;
-    const Version VERSION_MAX = 0xFFFFFFFFFFFFFFFF;
-    const string MULTI_VER_COMMIT_DB_NAME = "commit_logs.db";
-}
+const size_t MAX_COMMIT_ST_LENGTH = 4096;
+const Version VERSION_MAX = 0xFFFFFFFFFFFFFFFF;
+const string MULTI_VER_COMMIT_DB_NAME = "commit_logs.db";
+} // namespace
 
 const string MultiVerNaturalStoreCommitStorage::HEADER_KEY = "header commit";
 
 MultiVerNaturalStoreCommitStorage::MultiVerNaturalStoreCommitStorage()
-    : commitStorageDatabase_(nullptr),
-      commitStorageDBConnection_(nullptr)
+    : commitStorageDatabase_(nullptr), commitStorageDBConnection_(nullptr)
 {}
 
 MultiVerNaturalStoreCommitStorage::~MultiVerNaturalStoreCommitStorage()
@@ -54,7 +53,7 @@ MultiVerNaturalStoreCommitStorage::~MultiVerNaturalStoreCommitStorage()
     Close();
 }
 
-int MultiVerNaturalStoreCommitStorage::CheckVersion(const Property &property, bool &isDbExist) const
+int MultiVerNaturalStoreCommitStorage::CheckVersion(const Property& property, bool& isDbExist) const
 {
     int dbVer = 0;
     int errCode = GetVersion(property, dbVer, isDbExist);
@@ -73,10 +72,10 @@ int MultiVerNaturalStoreCommitStorage::CheckVersion(const Property &property, bo
     return E_OK;
 }
 
-int MultiVerNaturalStoreCommitStorage::GetVersion(const IKvDBCommitStorage::Property &property,
-    int &version, bool &isDbExisted)
+int MultiVerNaturalStoreCommitStorage::GetVersion(
+    const IKvDBCommitStorage::Property& property, int& version, bool& isDbExisted)
 {
-    SQLiteLocalKvDB *localKvdb = new (std::nothrow) SQLiteLocalKvDB();
+    SQLiteLocalKvDB* localKvdb = new (std::nothrow) SQLiteLocalKvDB();
     if (localKvdb == nullptr) {
         return -E_INVALID_DB;
     }
@@ -95,12 +94,12 @@ int MultiVerNaturalStoreCommitStorage::GetVersion(const IKvDBCommitStorage::Prop
     return errCode;
 }
 
-int MultiVerNaturalStoreCommitStorage::Open(const IKvDBCommitStorage::Property &property)
+int MultiVerNaturalStoreCommitStorage::Open(const IKvDBCommitStorage::Property& property)
 {
     if (commitStorageDatabase_ != nullptr && commitStorageDBConnection_ != nullptr) {
         return E_OK;
     }
-    IKvDBFactory *factory = IKvDBFactory::GetCurrent();
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
     if (factory == nullptr) {
         LOGE("Failed to open IKvDB! Get factory failed.");
         return -E_INVALID_DB;
@@ -135,8 +134,8 @@ int MultiVerNaturalStoreCommitStorage::Open(const IKvDBCommitStorage::Property &
         return errCode;
     }
     // Need to refactor in the future
-    errCode = static_cast<SQLiteLocalKvDB *>(commitStorageDatabase_)->SetVersion(dbProperties,
-        MULTI_VER_COMMIT_STORAGE_VERSION_CURRENT);
+    errCode = static_cast<SQLiteLocalKvDB*>(commitStorageDatabase_)
+                  ->SetVersion(dbProperties, MULTI_VER_COMMIT_STORAGE_VERSION_CURRENT);
     if (errCode != E_OK) {
         LOGE("[CommitStorage][Open] SetVersion fail, errCode=%d.", errCode);
         Close();
@@ -157,7 +156,7 @@ void MultiVerNaturalStoreCommitStorage::Close()
     }
 }
 
-int MultiVerNaturalStoreCommitStorage::Remove(const IKvDBCommitStorage::Property &property)
+int MultiVerNaturalStoreCommitStorage::Remove(const IKvDBCommitStorage::Property& property)
 {
     if (commitStorageDatabase_ != nullptr && commitStorageDBConnection_ != nullptr) {
         commitStorageDBConnection_->Close();
@@ -175,7 +174,7 @@ int MultiVerNaturalStoreCommitStorage::Remove(const IKvDBCommitStorage::Property
     return E_OK;
 }
 
-IKvDBCommit *MultiVerNaturalStoreCommitStorage::AllocCommit(int &errCode) const
+IKvDBCommit* MultiVerNaturalStoreCommitStorage::AllocCommit(int& errCode) const
 {
     auto commit = new (std::nothrow) MultiVerCommit();
     if (commit != nullptr) {
@@ -187,7 +186,7 @@ IKvDBCommit *MultiVerNaturalStoreCommitStorage::AllocCommit(int &errCode) const
     return commit;
 }
 
-IKvDBCommit *MultiVerNaturalStoreCommitStorage::GetCommit(const CommitID &commitId, int &errCode) const
+IKvDBCommit* MultiVerNaturalStoreCommitStorage::GetCommit(const CommitID& commitId, int& errCode) const
 {
     if (commitStorageDatabase_ == nullptr || commitStorageDBConnection_ == nullptr) {
         LOGE("Failed to get commit! Commit storage do not open.");
@@ -206,7 +205,7 @@ IKvDBCommit *MultiVerNaturalStoreCommitStorage::GetCommit(const CommitID &commit
         return nullptr;
     }
 
-    IKvDBCommit *commit = AllocCommit(errCode);
+    IKvDBCommit* commit = AllocCommit(errCode);
     if (commit == nullptr) {
         return nullptr;
     }
@@ -246,9 +245,9 @@ int MultiVerNaturalStoreCommitStorage::FinishVacuum()
     return commitStorageDBConnection_->Commit();
 }
 
-int MultiVerNaturalStoreCommitStorage::GetAllCommitsInTree(std::list<MultiVerCommitNode> &commits) const
+int MultiVerNaturalStoreCommitStorage::GetAllCommitsInTree(std::list<MultiVerCommitNode>& commits) const
 {
-    std::map<CommitID, IKvDBCommit *> commitsTable;
+    std::map<CommitID, IKvDBCommit*> commitsTable;
     CommitID headerId;
     int errCode = GetAllCommits(commitsTable, headerId);
     if (errCode != E_OK || commitsTable.empty()) { // error or no commit.
@@ -277,8 +276,8 @@ int MultiVerNaturalStoreCommitStorage::GetAllCommitsInTree(std::list<MultiVerCom
         // Get the current commit info
         commitNode.commitId = currentCommitIter->first;
         commitNode.deviceInfo = currentCommitIter->second->GetDeviceInfo();
-        commitNode.isLocal = (currentCommitIter->second->GetLocalFlag() ?
-            MultiVerCommitNode::LOCAL_FLAG : MultiVerCommitNode::NON_LOCAL_FLAG);
+        commitNode.isLocal = (currentCommitIter->second->GetLocalFlag() ? MultiVerCommitNode::LOCAL_FLAG
+                                                                        : MultiVerCommitNode::NON_LOCAL_FLAG);
         commitNode.leftParent = currentCommitIter->second->GetLeftParentId();
         commitNode.rightParent = currentCommitIter->second->GetRightParentId();
         commitNode.timestamp = currentCommitIter->second->GetTimestamp();
@@ -289,7 +288,7 @@ int MultiVerNaturalStoreCommitStorage::GetAllCommitsInTree(std::list<MultiVerCom
         currentCommitIter->second = nullptr; // has been traveled, set to nullptr.
     }
 
-    commits.sort([] (const MultiVerCommitNode &thisNode, const MultiVerCommitNode &thatNode) {
+    commits.sort([](const MultiVerCommitNode& thisNode, const MultiVerCommitNode& thatNode) {
         return (thisNode.version > thatNode.version);
     });
     ReleaseUnusedCommits(commitsTable);
@@ -297,7 +296,7 @@ int MultiVerNaturalStoreCommitStorage::GetAllCommitsInTree(std::list<MultiVerCom
     return errCode;
 }
 
-int MultiVerNaturalStoreCommitStorage::AddCommit(const IKvDBCommit &commitEntry, bool isHeader)
+int MultiVerNaturalStoreCommitStorage::AddCommit(const IKvDBCommit& commitEntry, bool isHeader)
 {
     int errCode = CheckAddedCommit(commitEntry);
     if (errCode != E_OK) {
@@ -335,7 +334,7 @@ END:
     return errCode;
 }
 
-int MultiVerNaturalStoreCommitStorage::RemoveCommit(const CommitID &commitId)
+int MultiVerNaturalStoreCommitStorage::RemoveCommit(const CommitID& commitId)
 {
     if (commitStorageDatabase_ == nullptr || commitStorageDBConnection_ == nullptr) {
         LOGE("Failed to get commit! Commit storage do not open.");
@@ -350,7 +349,7 @@ int MultiVerNaturalStoreCommitStorage::RemoveCommit(const CommitID &commitId)
     IOption option;
     CommitID header = GetHeader(errCode);
     if (header == commitId) {
-        IKvDBCommit *commit = GetCommit(commitId, errCode);
+        IKvDBCommit* commit = GetCommit(commitId, errCode);
         if (commit == nullptr) {
             LOGE("Failed to remove commit when get header commit! err:%d", errCode);
             goto ERROR;
@@ -384,7 +383,7 @@ ERROR:
     return errCode;
 }
 
-void MultiVerNaturalStoreCommitStorage::ReleaseCommit(const IKvDBCommit *commit) const
+void MultiVerNaturalStoreCommitStorage::ReleaseCommit(const IKvDBCommit* commit) const
 {
     if (commit != nullptr) {
         delete commit;
@@ -392,7 +391,7 @@ void MultiVerNaturalStoreCommitStorage::ReleaseCommit(const IKvDBCommit *commit)
     }
 }
 
-int MultiVerNaturalStoreCommitStorage::SetHeader(const CommitID &commitId)
+int MultiVerNaturalStoreCommitStorage::SetHeader(const CommitID& commitId)
 {
     if (commitStorageDatabase_ == nullptr || commitStorageDBConnection_ == nullptr) {
         LOGE("Failed to get commit! Commit storage do not open.");
@@ -410,7 +409,7 @@ int MultiVerNaturalStoreCommitStorage::SetHeader(const CommitID &commitId)
     return SetHeaderInner(commitId);
 }
 
-CommitID MultiVerNaturalStoreCommitStorage::GetHeader(int &errCode) const
+CommitID MultiVerNaturalStoreCommitStorage::GetHeader(int& errCode) const
 {
     CommitID headerCommitID;
     if (commitStorageDatabase_ == nullptr || commitStorageDBConnection_ == nullptr) {
@@ -436,9 +435,9 @@ CommitID MultiVerNaturalStoreCommitStorage::GetHeader(int &errCode) const
     return headerCommitID;
 }
 
-bool MultiVerNaturalStoreCommitStorage::CommitExist(const CommitID &commitId, int &errCode) const
+bool MultiVerNaturalStoreCommitStorage::CommitExist(const CommitID& commitId, int& errCode) const
 {
-    IKvDBCommit *commit = GetCommit(commitId, errCode);
+    IKvDBCommit* commit = GetCommit(commitId, errCode);
     if (commit == nullptr) {
         return false;
     } else {
@@ -448,11 +447,10 @@ bool MultiVerNaturalStoreCommitStorage::CommitExist(const CommitID &commitId, in
     }
 }
 
-void MultiVerNaturalStoreCommitStorage::ReleaseUnusedCommits(
-    std::map<CommitID, IKvDBCommit *> &commits) const
+void MultiVerNaturalStoreCommitStorage::ReleaseUnusedCommits(std::map<CommitID, IKvDBCommit*>& commits) const
 {
     // need release the unmerged commits
-    for (auto &item : commits) {
+    for (auto& item : commits) {
         if (item.second != nullptr) {
             ReleaseCommit(item.second);
             item.second = nullptr;
@@ -461,11 +459,10 @@ void MultiVerNaturalStoreCommitStorage::ReleaseUnusedCommits(
     commits.clear();
 }
 
-void MultiVerNaturalStoreCommitStorage::ReleaseLatestCommits(
-    std::map<DeviceID, IKvDBCommit *> &latestCommits) const
+void MultiVerNaturalStoreCommitStorage::ReleaseLatestCommits(std::map<DeviceID, IKvDBCommit*>& latestCommits) const
 {
     // need release the commits for exception.
-    for (auto &item : latestCommits) {
+    for (auto& item : latestCommits) {
         if (item.second != nullptr) {
             ReleaseCommit(item.second);
             item.second = nullptr;
@@ -474,9 +471,9 @@ void MultiVerNaturalStoreCommitStorage::ReleaseLatestCommits(
     latestCommits.clear();
 }
 
-void MultiVerNaturalStoreCommitStorage::ReleaseCommitList(list<IKvDBCommit *> &commits) const
+void MultiVerNaturalStoreCommitStorage::ReleaseCommitList(list<IKvDBCommit*>& commits) const
 {
-    for (auto &item : commits) {
+    for (auto& item : commits) {
         if (item != nullptr) {
             ReleaseCommit(item);
             item = nullptr;
@@ -485,10 +482,10 @@ void MultiVerNaturalStoreCommitStorage::ReleaseCommitList(list<IKvDBCommit *> &c
     commits.clear();
 }
 
-int MultiVerNaturalStoreCommitStorage::GetLatestCommits(std::map<DeviceID, IKvDBCommit *> &latestCommits) const
+int MultiVerNaturalStoreCommitStorage::GetLatestCommits(std::map<DeviceID, IKvDBCommit*>& latestCommits) const
 {
     latestCommits.clear();
-    map<CommitID, IKvDBCommit *> commits;
+    map<CommitID, IKvDBCommit*> commits;
     CommitID headerId;
     int errCode = GetAllCommits(commits, headerId);
     if (errCode != E_OK || commits.empty()) { // error or no commit.
@@ -537,10 +534,10 @@ int MultiVerNaturalStoreCommitStorage::GetLatestCommits(std::map<DeviceID, IKvDB
 }
 
 void MultiVerNaturalStoreCommitStorage::GetLocalVersionThredForLatestCommits(
-    const map<CommitID, IKvDBCommit *> &allCommits, const map<DeviceID, CommitID> &latestCommits,
-    map<DeviceID, Version> &latestCommitVersions)
+    const map<CommitID, IKvDBCommit*>& allCommits, const map<DeviceID, CommitID>& latestCommits,
+    map<DeviceID, Version>& latestCommitVersions)
 {
-    for (const auto &latestCommit : latestCommits) {
+    for (const auto& latestCommit : latestCommits) {
         auto commitIter = allCommits.find(latestCommit.second);
         if (commitIter != allCommits.end()) {
             // found in the local store, just set the threshold.
@@ -552,8 +549,8 @@ void MultiVerNaturalStoreCommitStorage::GetLocalVersionThredForLatestCommits(
     }
 }
 
-void MultiVerNaturalStoreCommitStorage::AddParentsToStack(const IKvDBCommit *commit,
-    const std::map<CommitID, IKvDBCommit *> &allCommits, std::stack<CommitID> &commitStack)
+void MultiVerNaturalStoreCommitStorage::AddParentsToStack(
+    const IKvDBCommit* commit, const std::map<CommitID, IKvDBCommit*>& allCommits, std::stack<CommitID>& commitStack)
 {
     if (commit == nullptr) {
         return;
@@ -577,12 +574,12 @@ void MultiVerNaturalStoreCommitStorage::AddParentsToStack(const IKvDBCommit *com
     }
 }
 
-int MultiVerNaturalStoreCommitStorage::GetCommitTree(const map<DeviceID, CommitID> &latestCommits,
-    list<IKvDBCommit *> &commits) const
+int MultiVerNaturalStoreCommitStorage::GetCommitTree(
+    const map<DeviceID, CommitID>& latestCommits, list<IKvDBCommit*>& commits) const
 {
     commits.clear();
     CommitID header;
-    map<CommitID, IKvDBCommit *> allCommits;
+    map<CommitID, IKvDBCommit*> allCommits;
     int errCode = GetAllCommits(allCommits, header);
     // error or no commit.
     if (errCode != E_OK || allCommits.empty()) {
@@ -628,45 +625,46 @@ int MultiVerNaturalStoreCommitStorage::GetCommitTree(const map<DeviceID, CommitI
     return errCode;
 }
 
-int MultiVerNaturalStoreCommitStorage::RunRekeyLogic(CipherType type, const CipherPassword &passwd)
+int MultiVerNaturalStoreCommitStorage::RunRekeyLogic(CipherType type, const CipherPassword& passwd)
 {
-    int errCode = static_cast<SQLiteLocalKvDB *>(commitStorageDatabase_)->RunRekeyLogic(type, passwd);
+    int errCode = static_cast<SQLiteLocalKvDB*>(commitStorageDatabase_)->RunRekeyLogic(type, passwd);
     if (errCode != E_OK) {
         LOGE("commit logs rekey failed:%d", errCode);
     }
     return errCode;
 }
 
-int MultiVerNaturalStoreCommitStorage::RunExportLogic(CipherType type, const CipherPassword &passwd,
-    const std::string &dbDir)
+int MultiVerNaturalStoreCommitStorage::RunExportLogic(
+    CipherType type, const CipherPassword& passwd, const std::string& dbDir)
 {
     // execute export
     std::string newDbName = dbDir + "/" + MULTI_VER_COMMIT_DB_NAME;
-    int errCode = static_cast<SQLiteLocalKvDB *>(commitStorageDatabase_)->RunExportLogic(type, passwd, newDbName);
+    int errCode = static_cast<SQLiteLocalKvDB*>(commitStorageDatabase_)->RunExportLogic(type, passwd, newDbName);
     if (errCode != E_OK) {
         LOGE("commit logs export failed:%d", errCode);
     }
     return errCode;
 }
 
-void MultiVerNaturalStoreCommitStorage::TransferCommitIDToKey(const CommitID &commitID, Key &key)
+void MultiVerNaturalStoreCommitStorage::TransferCommitIDToKey(const CommitID& commitID, Key& key)
 {
     key = commitID;
 }
 
-int MultiVerNaturalStoreCommitStorage::TransferCommitToValue(const IKvDBCommit &commit, Value &value)
+int MultiVerNaturalStoreCommitStorage::TransferCommitToValue(const IKvDBCommit& commit, Value& value)
 {
     // 3 uint64_t members.
     uint32_t totalLength = Parcel::GetUInt64Len() * 3 + Parcel::GetVectorCharLen(commit.GetCommitId()) +
-        Parcel::GetVectorCharLen(commit.GetLeftParentId()) + Parcel::GetVectorCharLen(commit.GetRightParentId()) +
-        Parcel::GetStringLen(commit.GetDeviceInfo());
+                           Parcel::GetVectorCharLen(commit.GetLeftParentId()) +
+                           Parcel::GetVectorCharLen(commit.GetRightParentId()) +
+                           Parcel::GetStringLen(commit.GetDeviceInfo());
     if (totalLength > MAX_COMMIT_ST_LENGTH) {
         LOGE("The commit length is over the max threshold");
         return -E_UNEXPECTED_DATA;
     }
 
     value.resize(totalLength);
-    Parcel parcel(const_cast<uint8_t *>(value.data()), totalLength);
+    Parcel parcel(const_cast<uint8_t*>(value.data()), totalLength);
 
     int errCode = parcel.WriteUInt64(commit.GetTimestamp());
     if (errCode != E_OK) {
@@ -702,7 +700,7 @@ int MultiVerNaturalStoreCommitStorage::TransferCommitToValue(const IKvDBCommit &
     return parcel.WriteString(commit.GetDeviceInfo());
 }
 
-int MultiVerNaturalStoreCommitStorage::TransferValueToCommit(const Value &value, IKvDBCommit &commit)
+int MultiVerNaturalStoreCommitStorage::TransferValueToCommit(const Value& value, IKvDBCommit& commit)
 {
     size_t valueLength = value.size();
     if (valueLength == 0 || valueLength >= MAX_COMMIT_ST_LENGTH) {
@@ -719,7 +717,7 @@ int MultiVerNaturalStoreCommitStorage::TransferValueToCommit(const Value &value,
     CommitID rightParentID;
     DeviceID deviceInfo;
 
-    Parcel parcel(const_cast<uint8_t *>(value.data()), valueLength);
+    Parcel parcel(const_cast<uint8_t*>(value.data()), valueLength);
     parcel.ReadUInt64(timestamp);
     parcel.ReadUInt64(localFlag);
     parcel.ReadUInt64(versionInfo);
@@ -742,23 +740,22 @@ int MultiVerNaturalStoreCommitStorage::TransferValueToCommit(const Value &value,
     return E_OK;
 }
 
-void MultiVerNaturalStoreCommitStorage::TransferStringToKey(const string &str, Key &key)
+void MultiVerNaturalStoreCommitStorage::TransferStringToKey(const string& str, Key& key)
 {
     key.assign(str.begin(), str.end());
 }
 
-void MultiVerNaturalStoreCommitStorage::TransferCommitIDToValue(const CommitID &commitID, Value &value)
+void MultiVerNaturalStoreCommitStorage::TransferCommitIDToValue(const CommitID& commitID, Value& value)
 {
     value = commitID;
 }
 
-void MultiVerNaturalStoreCommitStorage::TransferValueToCommitID(const Value &value, CommitID &commitID)
+void MultiVerNaturalStoreCommitStorage::TransferValueToCommitID(const Value& value, CommitID& commitID)
 {
     commitID = value;
 }
 
-bool MultiVerNaturalStoreCommitStorage::CompareCommit(const IKvDBCommit *first,
-    const IKvDBCommit *second)
+bool MultiVerNaturalStoreCommitStorage::CompareCommit(const IKvDBCommit* first, const IKvDBCommit* second)
 {
     if (first == nullptr || second == nullptr) {
         return false;
@@ -766,8 +763,7 @@ bool MultiVerNaturalStoreCommitStorage::CompareCommit(const IKvDBCommit *first,
     return first->GetCommitVersion() < second->GetCommitVersion();
 }
 
-int MultiVerNaturalStoreCommitStorage::GetAllCommits(map<CommitID, IKvDBCommit *> &commits,
-    CommitID &headerId) const
+int MultiVerNaturalStoreCommitStorage::GetAllCommits(map<CommitID, IKvDBCommit*>& commits, CommitID& headerId) const
 {
     if (commitStorageDatabase_ == nullptr || commitStorageDBConnection_ == nullptr) {
         LOGE("Failed to get all commits for uninitialized store");
@@ -790,12 +786,12 @@ int MultiVerNaturalStoreCommitStorage::GetAllCommits(map<CommitID, IKvDBCommit *
     Key header;
     TransferStringToKey(HEADER_KEY, header);
 
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         if (entry.key == header) {
             headerId = entry.value; // get the header.
             continue;
         }
-        IKvDBCommit *commit = new (std::nothrow) MultiVerCommit();
+        IKvDBCommit* commit = new (std::nothrow) MultiVerCommit();
         if (commit == nullptr) {
             ReleaseUnusedCommits(commits);
             LOGE("Failed to alloc commit! Bad alloc.");
@@ -813,7 +809,7 @@ int MultiVerNaturalStoreCommitStorage::GetAllCommits(map<CommitID, IKvDBCommit *
     return E_OK;
 }
 
-int MultiVerNaturalStoreCommitStorage::SetHeaderInner(const CommitID &commitId)
+int MultiVerNaturalStoreCommitStorage::SetHeaderInner(const CommitID& commitId)
 {
     Key key;
     Value value;
@@ -827,7 +823,7 @@ int MultiVerNaturalStoreCommitStorage::SetHeaderInner(const CommitID &commitId)
     return errCode;
 }
 
-int MultiVerNaturalStoreCommitStorage::CheckAddedCommit(const IKvDBCommit &commitEntry) const
+int MultiVerNaturalStoreCommitStorage::CheckAddedCommit(const IKvDBCommit& commitEntry) const
 {
     if (commitStorageDatabase_ == nullptr || commitStorageDBConnection_ == nullptr) {
         LOGE("Failed to get commit! Commit storage do not open.");
@@ -855,7 +851,7 @@ int MultiVerNaturalStoreCommitStorage::CheckAddedCommit(const IKvDBCommit &commi
     return E_OK;
 }
 
-void MultiVerNaturalStoreCommitStorage::RefreshCommitTree(std::list<IKvDBCommit *> &commits)
+void MultiVerNaturalStoreCommitStorage::RefreshCommitTree(std::list<IKvDBCommit*>& commits)
 {
     if (commits.empty()) {
         return;
@@ -863,9 +859,9 @@ void MultiVerNaturalStoreCommitStorage::RefreshCommitTree(std::list<IKvDBCommit 
     commits.sort(CompareCommit);
 }
 
-Version MultiVerNaturalStoreCommitStorage::GetMaxCommitVersion(int &errCode) const
+Version MultiVerNaturalStoreCommitStorage::GetMaxCommitVersion(int& errCode) const
 {
-    std::map<CommitID, IKvDBCommit *> commits;
+    std::map<CommitID, IKvDBCommit*> commits;
     CommitID headerId;
     errCode = GetAllCommits(commits, headerId);
     if (errCode != E_OK || commits.empty()) { // means no commit or error.
@@ -873,7 +869,7 @@ Version MultiVerNaturalStoreCommitStorage::GetMaxCommitVersion(int &errCode) con
     }
 
     Version maxVersion = 0;
-    for (const auto &item : commits) {
+    for (const auto& item : commits) {
         if (item.second != nullptr) {
             Version itemVersion = item.second->GetCommitVersion();
             maxVersion = (maxVersion < itemVersion) ? itemVersion : maxVersion;
@@ -884,7 +880,7 @@ Version MultiVerNaturalStoreCommitStorage::GetMaxCommitVersion(int &errCode) con
     return maxVersion;
 }
 
-int MultiVerNaturalStoreCommitStorage::BackupCurrentDatabase(const Property &property, const std::string &dir)
+int MultiVerNaturalStoreCommitStorage::BackupCurrentDatabase(const Property& property, const std::string& dir)
 {
     KvDBProperties dbProperties;
     dbProperties.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
@@ -897,8 +893,8 @@ int MultiVerNaturalStoreCommitStorage::BackupCurrentDatabase(const Property &pro
     return errCode;
 }
 
-int MultiVerNaturalStoreCommitStorage::ImportDatabase(const Property &property, const std::string &dir,
-    const CipherPassword &passwd)
+int MultiVerNaturalStoreCommitStorage::ImportDatabase(
+    const Property& property, const std::string& dir, const CipherPassword& passwd)
 {
     KvDBProperties dbProperties;
     dbProperties.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
@@ -910,5 +906,5 @@ int MultiVerNaturalStoreCommitStorage::ImportDatabase(const Property &property, 
     int errCode = SQLiteLocalKvDB::ImportDatabase(dbProperties, dir, passwd);
     return errCode;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif

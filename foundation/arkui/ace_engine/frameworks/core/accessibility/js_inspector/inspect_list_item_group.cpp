@@ -18,8 +18,8 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectListItemGroup::InspectListItemGroup(NodeId nodeId, const std::string& nodeName)
-    : InspectNode(nodeId, nodeName) {}
+InspectListItemGroup::InspectListItemGroup(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName)
+{}
 
 void InspectListItemGroup::PackAttrAndStyle()
 {

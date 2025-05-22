@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "plugin/core/plugin_wrapper.h"
 #include <set>
 
@@ -66,8 +65,7 @@ namespace Media {
 namespace Plugin {
 DataSourceWrapper::DataSourceWrapper(uint32_t pkgVersion, std::shared_ptr<DataSourceHelper> dataSource)
     : version(pkgVersion), helper(std::move(dataSource))
-{
-}
+{}
 
 Status DataSourceWrapper::ReadAt(int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
@@ -85,7 +83,8 @@ Seekable DataSourceWrapper::GetSeekable()
 }
 
 DataSinkWrapper::DataSinkWrapper(uint32_t pkgVersion, std::shared_ptr<DataSinkHelper> dataSink)
-    : version(pkgVersion), helper(std::move(dataSink)) {}
+    : version(pkgVersion), helper(std::move(dataSink))
+{}
 
 Status DataSinkWrapper::WriteAt(int64_t offset, const std::shared_ptr<Buffer>& buffer)
 {

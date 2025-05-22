@@ -40,8 +40,7 @@ bool NapiAudioManagerCallback::IsSameCallback(napi_env env, napi_value callback,
     return isEquals;
 }
 
-NapiAudioManagerCallback::NapiAudioManagerCallback(napi_env env)
-    : env_(env)
+NapiAudioManagerCallback::NapiAudioManagerCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioManagerCallback: instance create");
 }
@@ -51,14 +50,14 @@ NapiAudioManagerCallback::~NapiAudioManagerCallback()
     AUDIO_DEBUG_LOG("NapiAudioManagerCallback: instance destroy");
 }
 
-void NapiAudioManagerCallback::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void NapiAudioManagerCallback::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
     const int32_t refCount = ARGS_ONE;
     napi_status status = napi_create_reference(env_, args, refCount, &callback);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-                         "NapiAudioManagerCallback: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "NapiAudioManagerCallback: creating reference for callback fail");
 
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callback);
     if (callbackName == DEVICE_CHANGE_CALLBACK_NAME) {
@@ -86,11 +85,11 @@ void NapiAudioManagerCallback::SaveRoutingManagerDeviceChangeCbRef(DeviceFlag de
     }
 
     napi_status status = napi_create_reference(env_, callback, refCount, &callbackRef);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "SaveCallbackReference: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "SaveCallbackReference: creating reference for callback fail");
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callbackRef);
 
-    routingManagerDeviceChangeCbList_.push_back({cb, deviceFlag});
+    routingManagerDeviceChangeCbList_.push_back({ cb, deviceFlag });
     AUDIO_INFO_LOG("Save routing device change callback ref success, deviceFlag [%{public}d], list size [%{public}zu]",
         deviceFlag, routingManagerDeviceChangeCbList_.size());
 }
@@ -129,11 +128,11 @@ int32_t NapiAudioManagerCallback::GetRoutingManagerDeviceChangeCbListSize()
     return routingManagerDeviceChangeCbList_.size();
 }
 
-void NapiAudioManagerCallback::OnDeviceChange(const DeviceChangeAction &deviceChangeAction)
+void NapiAudioManagerCallback::OnDeviceChange(const DeviceChangeAction& deviceChangeAction)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    AUDIO_DEBUG_LOG("OnDeviceChange: type[%{public}d], flag [%{public}d]",
-        deviceChangeAction.type, deviceChangeAction.flag);
+    AUDIO_DEBUG_LOG(
+        "OnDeviceChange: type[%{public}d], flag [%{public}d]", deviceChangeAction.type, deviceChangeAction.flag);
 
     for (auto it = audioManagerDeviceChangeCbList_.begin(); it != audioManagerDeviceChangeCbList_.end(); it++) {
         if (deviceChangeAction.flag == (*it).second) {
@@ -169,10 +168,10 @@ void NapiAudioManagerCallback::SaveAudioManagerDeviceChangeCbRef(DeviceFlag devi
     }
 
     napi_status status = napi_create_reference(env_, callback, refCount, &callbackRef);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "SaveCallbackReference: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "SaveCallbackReference: creating reference for callback fail");
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callbackRef);
-    audioManagerDeviceChangeCbList_.push_back({cb, deviceFlag});
+    audioManagerDeviceChangeCbList_.push_back({ cb, deviceFlag });
     AUDIO_INFO_LOG("Save manager device change callback ref success, deviceFlag [%{public}d], list size [%{public}zu]",
         deviceFlag, audioManagerDeviceChangeCbList_.size());
 }
@@ -205,16 +204,15 @@ void NapiAudioManagerCallback::RemoveAllAudioManagerDeviceChangeCb()
     AUDIO_INFO_LOG("RemoveAllCallbacks: remove all js callbacks success");
 }
 
-void NapiAudioManagerCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioManagerCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioManagerJsCallback> context(
-        static_cast<AudioManagerJsCallback*>(work->data),
-        [work](AudioManagerJsCallback* ptr) {
+        static_cast<AudioManagerJsCallback*>(work->data), [work](AudioManagerJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioManagerJsCallback *event = reinterpret_cast<AudioManagerJsCallback *>(work->data);
+    AudioManagerJsCallback* event = reinterpret_cast<AudioManagerJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
@@ -228,28 +226,27 @@ void NapiAudioManagerCallback::WorkCallbackInterruptDone(uv_work_t *work, int st
         CHECK_AND_BREAK_LOG(status != UV_ECANCELED, "%{public}s canceled", request.c_str());
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
         napi_value args[ARGS_ONE] = { nullptr };
         NapiParamUtils::SetValueDeviceChangeAction(env, event->deviceChangeAction, args[PARAM0]);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr,
-            "%{public}s fail to create DeviceChange callback", request.c_str());
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok && args[0] != nullptr, "%{public}s fail to create DeviceChange callback",
+            request.c_str());
         const size_t argCount = ARGS_ONE;
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call DeviceChange callback",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call DeviceChange callback", request.c_str());
     } while (0);
     napi_close_handle_scope(env, scope);
 }
 
-void NapiAudioManagerCallback::OnJsCallbackDeviceChange(std::unique_ptr<AudioManagerJsCallback> &jsCb)
+void NapiAudioManagerCallback::OnJsCallbackDeviceChange(std::unique_ptr<AudioManagerJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackDeviceChange: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -258,9 +255,9 @@ void NapiAudioManagerCallback::OnJsCallbackDeviceChange(std::unique_ptr<AudioMan
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -268,5 +265,5 @@ void NapiAudioManagerCallback::OnJsCallbackDeviceChange(std::unique_ptr<AudioMan
         jsCb.release();
     }
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

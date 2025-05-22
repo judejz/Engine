@@ -21,30 +21,28 @@ namespace OHOS {
 namespace FileManagement {
 namespace LibN {
 using namespace std;
-NClass &NClass::GetInstance()
+NClass& NClass::GetInstance()
 {
     static thread_local NClass nClass;
     return nClass;
 }
 
-tuple<bool, napi_value> NClass::DefineClass(napi_env env,
-                                            string className,
-                                            napi_callback constructor,
-                                            vector<napi_property_descriptor> &&properties)
+tuple<bool, napi_value> NClass::DefineClass(
+    napi_env env, string className, napi_callback constructor, vector<napi_property_descriptor>&& properties)
 {
     napi_value classVal = nullptr;
     napi_status stat = napi_define_class(env, className.c_str(), className.length(), constructor, nullptr,
-                                         properties.size(), properties.data(), &classVal);
+        properties.size(), properties.data(), &classVal);
     if (stat != napi_ok) {
         HILOGE("INNER BUG. Cannot define class %{public}s because of %{public}d", className.c_str(), stat);
     }
 
-    return {stat == napi_ok, classVal};
+    return { stat == napi_ok, classVal };
 }
 
 bool NClass::SaveClass(napi_env env, string className, napi_value exClass)
 {
-    NClass &nClass = NClass::GetInstance();
+    NClass& nClass = NClass::GetInstance();
     lock_guard<std::mutex>(nClass.exClassMapLock);
 
     if (nClass.exClassMap.find(className) != nClass.exClassMap.end()) {
@@ -54,7 +52,7 @@ bool NClass::SaveClass(napi_env env, string className, napi_value exClass)
     napi_ref constructor;
     napi_status res = napi_create_reference(env, exClass, 1, &constructor);
     if (res == napi_ok) {
-        nClass.exClassMap.insert({className, constructor});
+        nClass.exClassMap.insert({ className, constructor });
     } else {
         HILOGE("INNER BUG. Cannot ref class constructor %{public}s because of %{public}d", className.c_str(), res);
     }
@@ -64,7 +62,7 @@ bool NClass::SaveClass(napi_env env, string className, napi_value exClass)
 
 napi_value NClass::InstantiateClass(napi_env env, const string& className, const vector<napi_value>& args)
 {
-    NClass &nClass = NClass::GetInstance();
+    NClass& nClass = NClass::GetInstance();
     lock_guard<std::mutex>(nClass.exClassMapLock);
 
     auto it = nClass.exClassMap.find(className);

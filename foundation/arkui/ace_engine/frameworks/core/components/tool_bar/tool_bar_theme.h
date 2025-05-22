@@ -65,8 +65,8 @@ public:
             theme->toolBarBgColor_ = toolbarPattern->GetAttr<Color>(PATTERN_BG_COLOR, Color());
             theme->toolBarItemBgColor_ = toolbarPattern->GetAttr<Color>("item_bg_color", Color());
             theme->textStyle_.SetFontSize(toolbarPattern->GetAttr<Dimension>("text_fontsize", 10.0_fp));
-            theme->textStyle_.SetFontFamilies({ toolbarPattern->GetAttr<std::string>("text_font_family_medium",
-                "HwChinese-medium") });
+            theme->textStyle_.SetFontFamilies(
+                { toolbarPattern->GetAttr<std::string>("text_font_family_medium", "HwChinese-medium") });
             theme->textStyle_.SetAdaptTextSize(toolbarPattern->GetAttr<Dimension>("text_fontsize", 10.0_fp),
                 toolbarPattern->GetAttr<Dimension>("text_min_fontsize", 9.0_vp));
             theme->iconSize_ = Size(toolbarPattern->GetAttr<Dimension>("item_icon_width", 24.0_vp).Value(),

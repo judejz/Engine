@@ -41,13 +41,13 @@ class PreferencesProxy : public JSProxy<Preferences> {
 public:
     static void Init(napi_env env, napi_value exports);
     static napi_value New(napi_env env, napi_callback_info info);
-    static napi_status NewInstance(napi_env env, std::shared_ptr<Preferences> value, napi_value *instance);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static napi_status NewInstance(napi_env env, std::shared_ptr<Preferences> value, napi_value* instance);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
 
 private:
     static constexpr char STR_CHANGE[] = "change";
     static constexpr char STR_MULTI_PRECESS_CHANGE[] = "multiProcessChange";
-    static constexpr const char*  STR_DATA_CHANGE = "dataChange";
+    static constexpr const char* STR_DATA_CHANGE = "dataChange";
     explicit PreferencesProxy();
     ~PreferencesProxy();
 
@@ -61,16 +61,16 @@ private:
     static napi_value UnRegisterObserver(napi_env env, napi_callback_info info);
     static napi_value GetAll(napi_env env, napi_callback_info info);
 
-    static std::pair<PreferencesProxy *, std::weak_ptr<Preferences>> GetSelfInstance(napi_env env, napi_value self);
-    static RegisterMode ConvertToRegisterMode(const std::string &mode);
-    static napi_value RegisterDataObserver(napi_env env, size_t argc, napi_value *argv, napi_value self);
-    static napi_value UnRegisterDataObserver(napi_env env, size_t argc, napi_value *argv, napi_value self);
+    static std::pair<PreferencesProxy*, std::weak_ptr<Preferences>> GetSelfInstance(napi_env env, napi_value self);
+    static RegisterMode ConvertToRegisterMode(const std::string& mode);
+    static napi_value RegisterDataObserver(napi_env env, size_t argc, napi_value* argv, napi_value self);
+    static napi_value UnRegisterDataObserver(napi_env env, size_t argc, napi_value* argv, napi_value self);
     bool HasRegisteredObserver(napi_value callback, RegisterMode mode);
     int RegisteredObserver(napi_value callback, RegisterMode mode);
     int UnRegisteredObserver(napi_value callback, RegisterMode mode);
-    int UnRegisteredAllObservers(RegisterMode mode, const std::vector<std::string> &keys = {});
-    int RegisteredDataObserver(const std::vector<std::string> &keys, napi_value callback);
-    int UnRegisteredDataObserver(const std::vector<std::string> &keys, napi_value callback);
+    int UnRegisteredAllObservers(RegisterMode mode, const std::vector<std::string>& keys = {});
+    int RegisteredDataObserver(const std::vector<std::string>& keys, napi_value callback);
+    int UnRegisteredDataObserver(const std::vector<std::string>& keys, napi_value callback);
     napi_env env_;
 
     std::mutex listMutex_ {};

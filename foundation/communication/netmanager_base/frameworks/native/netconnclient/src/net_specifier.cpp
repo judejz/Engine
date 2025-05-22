@@ -33,7 +33,7 @@ bool NetSpecifier::SpecifierIsValid() const
     return netCapabilities_.CapsIsValid();
 }
 
-void NetSpecifier::SetCapabilities(const std::set<NetCap> &netCaps)
+void NetSpecifier::SetCapabilities(const std::set<NetCap>& netCaps)
 {
     netCapabilities_.netCaps_ = netCaps;
 }
@@ -44,7 +44,7 @@ void NetSpecifier::SetCapability(NetCap netCap)
     netCapabilities_.netCaps_.insert(netCap);
 }
 
-void NetSpecifier::SetTypes(const std::set<NetBearType> &bearerTypes)
+void NetSpecifier::SetTypes(const std::set<NetBearType>& bearerTypes)
 {
     netCapabilities_.bearerTypes_ = bearerTypes;
 }
@@ -55,7 +55,7 @@ void NetSpecifier::SetType(NetBearType bearerType)
     netCapabilities_.bearerTypes_.insert(bearerType);
 }
 
-bool NetSpecifier::Marshalling(Parcel &parcel) const
+bool NetSpecifier::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(ident_)) {
         return false;
@@ -63,7 +63,7 @@ bool NetSpecifier::Marshalling(Parcel &parcel) const
     return netCapabilities_.Marshalling(parcel);
 }
 
-sptr<NetSpecifier> NetSpecifier::Unmarshalling(Parcel &parcel)
+sptr<NetSpecifier> NetSpecifier::Unmarshalling(Parcel& parcel)
 {
     sptr<NetSpecifier> ptr = new (std::nothrow) NetSpecifier();
     if (ptr == nullptr) {
@@ -79,7 +79,7 @@ sptr<NetSpecifier> NetSpecifier::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-bool NetSpecifier::Marshalling(Parcel &parcel, const sptr<NetSpecifier> &object)
+bool NetSpecifier::Marshalling(Parcel& parcel, const sptr<NetSpecifier>& object)
 {
     if (object == nullptr) {
         NETMGR_LOG_E("NetSpecifier object ptr is nullptr");
@@ -91,7 +91,7 @@ bool NetSpecifier::Marshalling(Parcel &parcel, const sptr<NetSpecifier> &object)
     return object->netCapabilities_.Marshalling(parcel);
 }
 
-std::string NetSpecifier::ToString(const std::string &tab) const
+std::string NetSpecifier::ToString(const std::string& tab) const
 {
     std::string str;
     str.append(tab);

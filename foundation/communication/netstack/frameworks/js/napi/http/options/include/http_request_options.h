@@ -61,13 +61,13 @@ class HttpRequestOptions final {
 public:
     HttpRequestOptions();
 
-    void SetUrl(const std::string &url);
+    void SetUrl(const std::string& url);
 
-    void SetMethod(const std::string &method);
+    void SetMethod(const std::string& method);
 
-    void SetBody(const void *data, size_t length);
+    void SetBody(const void* data, size_t length);
 
-    void SetHeader(const std::string &key, const std::string &val);
+    void SetHeader(const std::string& key, const std::string& val);
 
     void SetReadTimeout(uint32_t readTimeout);
 
@@ -81,31 +81,31 @@ public:
 
     void SetUsingHttpProxyType(UsingHttpProxyType type);
 
-    void SetSpecifiedHttpProxy(const std::string &host, int32_t port, const std::string &exclusionList);
+    void SetSpecifiedHttpProxy(const std::string& host, int32_t port, const std::string& exclusionList);
 
-    void SetCaPath(const std::string &SetCaPath);
+    void SetCaPath(const std::string& SetCaPath);
 
-    void SetDnsServers(const std::vector<std::string> &dnsServers);
+    void SetDnsServers(const std::vector<std::string>& dnsServers);
 
-    void SetDohUrl(const std::string &SetDohUrl);
+    void SetDohUrl(const std::string& SetDohUrl);
 
     void SetRangeNumber(int64_t resumeFromNumber, int64_t resumeToNumber);
 
-    void SetClientCert(std::string &cert, std::string &certType, std::string &key, Secure::SecureChar &keyPasswd);
+    void SetClientCert(std::string& cert, std::string& certType, std::string& key, Secure::SecureChar& keyPasswd);
 
-    void AddMultiFormData(const MultiFormData &multiFormData);
+    void AddMultiFormData(const MultiFormData& multiFormData);
 
     void SetCertificatePinning(std::string certPIN);
 
     [[nodiscard]] std::string GetCertificatePinning() const;
 
-    [[nodiscard]] const std::string &GetUrl() const;
+    [[nodiscard]] const std::string& GetUrl() const;
 
-    [[nodiscard]] const std::string &GetMethod() const;
+    [[nodiscard]] const std::string& GetMethod() const;
 
-    [[nodiscard]] const std::string &GetBody() const;
+    [[nodiscard]] const std::string& GetBody() const;
 
-    [[nodiscard]] const std::map<std::string, std::string> &GetHeader() const;
+    [[nodiscard]] const std::map<std::string, std::string>& GetHeader() const;
 
     [[nodiscard]] uint32_t GetReadTimeout() const;
 
@@ -115,9 +115,9 @@ public:
 
     [[nodiscard]] uint32_t GetHttpVersion() const;
 
-    void SetRequestTime(const std::string &time);
+    void SetRequestTime(const std::string& time);
 
-    [[nodiscard]] const std::string &GetRequestTime() const;
+    [[nodiscard]] const std::string& GetRequestTime() const;
 
     [[nodiscard]] HttpDataType GetHttpDataType() const;
 
@@ -127,19 +127,20 @@ public:
 
     [[nodiscard]] UsingHttpProxyType GetUsingHttpProxyType() const;
 
-    void GetSpecifiedHttpProxy(std::string &host, int32_t &port, std::string &exclusionList);
+    void GetSpecifiedHttpProxy(std::string& host, int32_t& port, std::string& exclusionList);
 
-    [[nodiscard]] const std::string &GetCaPath() const;
+    [[nodiscard]] const std::string& GetCaPath() const;
 
-    [[nodiscard]] const std::string &GetDohUrl() const;
+    [[nodiscard]] const std::string& GetDohUrl() const;
 
     [[nodiscard]] std::string GetRangeString() const;
 
-    [[nodiscard]] const std::vector<std::string> &GetDnsServers() const;
+    [[nodiscard]] const std::vector<std::string>& GetDnsServers() const;
 
-    void GetClientCert(std::string &cert, std::string &certType, std::string &key, Secure::SecureChar &keyPasswd);
+    void GetClientCert(std::string& cert, std::string& certType, std::string& key, Secure::SecureChar& keyPasswd);
 
     std::vector<MultiFormData> GetMultiPartDataList();
+
 private:
     std::string url_;
 

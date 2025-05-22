@@ -20,7 +20,6 @@
 #include "text/hm_symbol.h"
 #include "common/rs_vector4.h"
 
-
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
@@ -47,9 +46,8 @@ struct SymbolAnimationConfig {
     bool animationStart = false;
     Drawing::DrawingCommonSubType commonSubType = Drawing::DrawingCommonSubType::DOWN;
 };
-}
-}
-}
-
+} // namespace TextEngine
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

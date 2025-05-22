@@ -36,8 +36,8 @@ struct ContextInfo {
 };
 static CONTEXT_MODE gContextNode = INIT;
 CONTEXT_MODE GetContextMode(napi_env env, napi_value value);
-std::shared_ptr<JSError> GetContextInfo(napi_env env, napi_value value,
-    const std::string &dataGroupId, ContextInfo &contextInfo);
+std::shared_ptr<JSError> GetContextInfo(
+    napi_env env, napi_value value, const std::string& dataGroupId, ContextInfo& contextInfo);
 } // namespace JSAbility
 } // namespace PreferencesJsKit
 } // namespace OHOS

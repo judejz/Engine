@@ -38,12 +38,7 @@
 namespace OHOS {
 namespace Rosen {
 
-
-enum class RCDSurfaceType : uint32_t {
-    BOTTOM,
-    TOP,
-    INVALID
-};
+enum class RCDSurfaceType : uint32_t { BOTTOM, TOP, INVALID };
 
 struct RcdExtInfo {
     bool surfaceCreated = false;
@@ -139,7 +134,7 @@ public:
 private:
     float GetSurfaceWidth() const;
     float GetSurfaceHeight() const;
-    bool FillHardwareResource(HardwareLayerInfo &cldLayerInfo, int height, int width, int stride, uint8_t *img);
+    bool FillHardwareResource(HardwareLayerInfo& cldLayerInfo, int height, int width, int stride, uint8_t* img);
     HardwareLayerInfo cldLayerInfo;
     Drawing::Bitmap layerBitmap;
 

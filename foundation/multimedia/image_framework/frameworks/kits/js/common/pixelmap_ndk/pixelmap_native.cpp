@@ -132,10 +132,10 @@ static bool IsMatchType(IMAGE_FORMAT type, PixelFormat format)
     if (type == IMAGE_FORMAT::IMAGE_FORMAT_YUV_TYPE) {
         switch (format) {
             case PixelFormat::NV12:
-            case PixelFormat::NV21:{
+            case PixelFormat::NV21: {
                 return true;
             }
-            default:{
+            default: {
                 return false;
             }
         }
@@ -145,10 +145,10 @@ static bool IsMatchType(IMAGE_FORMAT type, PixelFormat format)
             case PixelFormat::RGBA_8888:
             case PixelFormat::BGRA_8888:
             case PixelFormat::RGB_888:
-            case PixelFormat::RGBA_F16:{
+            case PixelFormat::RGBA_F16: {
                 return true;
             }
-            default:{
+            default: {
                 return false;
             }
         }
@@ -158,7 +158,7 @@ static bool IsMatchType(IMAGE_FORMAT type, PixelFormat format)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_InitializationOptions **ops)
+Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_InitializationOptions** ops)
 {
     if (ops == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -171,8 +171,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_Create(OH_Pixelmap_Initializati
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_InitializationOptions *ops,
-    uint32_t *width)
+Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_InitializationOptions* ops, uint32_t* width)
 {
     if (ops == nullptr || width == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -182,8 +181,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetWidth(OH_Pixelmap_Initializa
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_InitializationOptions *ops,
-    uint32_t width)
+Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_InitializationOptions* ops, uint32_t width)
 {
     if (ops == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -193,8 +191,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetWidth(OH_Pixelmap_Initializa
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_InitializationOptions *ops,
-    uint32_t *height)
+Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_InitializationOptions* ops, uint32_t* height)
 {
     if (ops == nullptr || height == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -204,8 +201,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_Initializ
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_InitializationOptions *ops,
-    uint32_t height)
+Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_InitializationOptions* ops, uint32_t height)
 {
     if (ops == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -215,8 +211,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_Initializ
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(OH_Pixelmap_InitializationOptions *ops,
-    int32_t *pixelFormat)
+Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(
+    OH_Pixelmap_InitializationOptions* ops, int32_t* pixelFormat)
 {
     if (ops == nullptr || pixelFormat == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -226,8 +222,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(OH_Pixelmap_Init
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions *ops,
-    int32_t pixelFormat)
+Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(
+    OH_Pixelmap_InitializationOptions* ops, int32_t pixelFormat)
 {
     if (ops == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -237,8 +233,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_Init
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(OH_Pixelmap_InitializationOptions *ops,
-    int32_t *srcpixelFormat)
+Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(
+    OH_Pixelmap_InitializationOptions* ops, int32_t* srcpixelFormat)
 {
     if (ops == nullptr || srcpixelFormat == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -248,8 +244,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(OH_Pixelmap_I
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions *ops,
-    int32_t srcpixelFormat)
+Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(
+    OH_Pixelmap_InitializationOptions* ops, int32_t srcpixelFormat)
 {
     if (ops == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -259,8 +255,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_I
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(OH_Pixelmap_InitializationOptions *ops,
-    int32_t *alphaType)
+Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(
+    OH_Pixelmap_InitializationOptions* ops, int32_t* alphaType)
 {
     if (ops == nullptr || alphaType == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -270,8 +266,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(OH_Pixelmap_Initia
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(OH_Pixelmap_InitializationOptions *ops,
-    int32_t alphaType)
+Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(OH_Pixelmap_InitializationOptions* ops, int32_t alphaType)
 {
     if (ops == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -281,8 +276,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetAlphaType(OH_Pixelmap_Initia
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(OH_Pixelmap_InitializationOptions *options,
-    int32_t *rowStride)
+Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(
+    OH_Pixelmap_InitializationOptions* options, int32_t* rowStride)
 {
     if (options == nullptr || rowStride == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -292,8 +287,8 @@ Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(OH_Pixelmap_Initia
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(OH_Pixelmap_InitializationOptions *options,
-    int32_t rowStride)
+Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(
+    OH_Pixelmap_InitializationOptions* options, int32_t rowStride)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -303,7 +298,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(OH_Pixelmap_Initia
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapInitializationOptions_Release(OH_Pixelmap_InitializationOptions *ops)
+Image_ErrorCode OH_PixelmapInitializationOptions_Release(OH_Pixelmap_InitializationOptions* ops)
 {
     if (ops == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -313,7 +308,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_Release(OH_Pixelmap_Initializat
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo **info)
+Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo** info)
 {
     if (info == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -326,47 +321,47 @@ Image_ErrorCode OH_PixelmapImageInfo_Create(OH_Pixelmap_ImageInfo **info)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_GetWidth(OH_Pixelmap_ImageInfo *info, uint32_t *width)
+Image_ErrorCode OH_PixelmapImageInfo_GetWidth(OH_Pixelmap_ImageInfo* info, uint32_t* width)
 {
     if (info == nullptr || width == nullptr) {
         return IMAGE_BAD_PARAMETER;
     }
-    *width =  info->width;
+    *width = info->width;
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_GetHeight(OH_Pixelmap_ImageInfo *info, uint32_t *height)
+Image_ErrorCode OH_PixelmapImageInfo_GetHeight(OH_Pixelmap_ImageInfo* info, uint32_t* height)
 {
     if (info == nullptr || height == nullptr) {
         return IMAGE_BAD_PARAMETER;
     }
-    *height =  info->height;
+    *height = info->height;
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_GetRowStride(OH_Pixelmap_ImageInfo *info, uint32_t *rowStride)
+Image_ErrorCode OH_PixelmapImageInfo_GetRowStride(OH_Pixelmap_ImageInfo* info, uint32_t* rowStride)
 {
     if (info == nullptr || rowStride == nullptr) {
         return IMAGE_BAD_PARAMETER;
     }
-    *rowStride =  info->rowStride;
+    *rowStride = info->rowStride;
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_GetPixelFormat(OH_Pixelmap_ImageInfo *info, int32_t *pixelFormat)
+Image_ErrorCode OH_PixelmapImageInfo_GetPixelFormat(OH_Pixelmap_ImageInfo* info, int32_t* pixelFormat)
 {
     if (info == nullptr || pixelFormat == nullptr) {
         return IMAGE_BAD_PARAMETER;
     }
-    *pixelFormat =  info->pixelFormat;
+    *pixelFormat = info->pixelFormat;
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo *info, int32_t *alphaType)
+Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo* info, int32_t* alphaType)
 {
     if (info == nullptr || alphaType == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -376,7 +371,7 @@ Image_ErrorCode OH_PixelmapImageInfo_GetAlphaType(OH_Pixelmap_ImageInfo *info, i
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo *info, bool *isHdr)
+Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo* info, bool* isHdr)
 {
     if (info == nullptr || isHdr == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -386,18 +381,18 @@ Image_ErrorCode OH_PixelmapImageInfo_GetDynamicRange(OH_Pixelmap_ImageInfo *info
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo *info)
+Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo* info)
 {
     if (info == nullptr) {
         return IMAGE_BAD_PARAMETER;
     }
-    delete  info;
+    delete info;
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t *data, size_t dataLength,
-    OH_Pixelmap_InitializationOptions *options, OH_PixelmapNative **pixelmap)
+Image_ErrorCode OH_PixelmapNative_CreatePixelmap(
+    uint8_t* data, size_t dataLength, OH_Pixelmap_InitializationOptions* options, OH_PixelmapNative** pixelmap)
 {
     if (data == nullptr || options == nullptr || pixelmap == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -424,7 +419,7 @@ Image_ErrorCode OH_PixelmapNative_CreatePixelmap(uint8_t *data, size_t dataLengt
 
 MIDK_EXPORT
 Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(
-    OH_Pixelmap_InitializationOptions *options, OH_PixelmapNative **pixelmap)
+    OH_Pixelmap_InitializationOptions* options, OH_PixelmapNative** pixelmap)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -449,8 +444,8 @@ Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(napi_env env, OH_PixelmapNative *pixelmapNative,
-    napi_value *pixelmapNapi)
+Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(
+    napi_env env, OH_PixelmapNative* pixelmapNative, napi_value* pixelmapNapi)
 {
     if (pixelmapNative == nullptr || pixelmapNative->GetInnerPixelmap() == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -463,8 +458,8 @@ Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(napi_env env, OH_P
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(napi_env env, napi_value pixelmapNapi,
-    OH_PixelmapNative **pixelmapNative)
+Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(
+    napi_env env, napi_value pixelmapNapi, OH_PixelmapNative** pixelmapNative)
 {
     PixelMapNapi* napi = PixelMapNapi_Unwrap(env, pixelmapNapi);
     if (napi == nullptr || napi->GetPixelNapiInner() == nullptr) {
@@ -482,7 +477,7 @@ Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(napi_env env, na
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_t *destination, size_t *bufferSize)
+Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative* pixelmap, uint8_t* destination, size_t* bufferSize)
 {
     if (pixelmap == nullptr || destination == nullptr || bufferSize == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -491,7 +486,7 @@ Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize)
+Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative* pixelmap, uint8_t* source, size_t bufferSize)
 {
     if (pixelmap == nullptr || source == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -500,7 +495,7 @@ Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative *pixelmap)
+Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative* pixelmap)
 {
     if (pixelmap == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -512,7 +507,7 @@ Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative *pixelmap)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative *pixelmap, OH_Pixelmap_ImageInfo *imageInfo)
+Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative* pixelmap, OH_Pixelmap_ImageInfo* imageInfo)
 {
     if (pixelmap == nullptr || imageInfo == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -528,7 +523,7 @@ Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative *pixelmap, OH_P
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rate)
+Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative* pixelmap, float rate)
 {
     if (pixelmap == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -538,7 +533,7 @@ Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative *pixelmap, float rat
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scaleX, float scaleY)
+Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative* pixelmap, float scaleX, float scaleY)
 {
     if (pixelmap == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -548,8 +543,8 @@ Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative *pixelmap, float scale
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixelmap, float scaleX, float scaleY,
-    OH_PixelmapNative_AntiAliasingLevel level)
+Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(
+    OH_PixelmapNative* pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level)
 {
     if (pixelmap == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -559,7 +554,7 @@ Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(OH_PixelmapNative *pixel
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y)
+Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative* pixelmap, float x, float y)
 {
     if (pixelmap == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -569,7 +564,7 @@ Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)
+Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative* pixelmap, float angle)
 {
     if (pixelmap == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -579,8 +574,8 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angl
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldFilpHorizontally,
-    bool shouldFilpVertically)
+Image_ErrorCode OH_PixelmapNative_Flip(
+    OH_PixelmapNative* pixelmap, bool shouldFilpHorizontally, bool shouldFilpVertically)
 {
     if (pixelmap == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -590,7 +585,7 @@ Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldF
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative *pixelmap, Image_Region *region)
+Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative* pixelmap, Image_Region* region)
 {
     if (pixelmap == nullptr || region == nullptr || !pixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
@@ -605,7 +600,7 @@ Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative *pixelmap, Image_Region
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative *pixelmap)
+Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative* pixelmap)
 {
     if (pixelmap == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -615,19 +610,19 @@ Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative *pixelmap)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(OH_PixelmapNative* srcpixelmap,
-    OH_PixelmapNative* dstpixelmap, const bool isPremul)
+Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(
+    OH_PixelmapNative* srcpixelmap, OH_PixelmapNative* dstpixelmap, const bool isPremul)
 {
-    if (srcpixelmap == nullptr || dstpixelmap == nullptr ||
-        !srcpixelmap->GetInnerPixelmap() || !dstpixelmap->GetInnerPixelmap()) {
+    if (srcpixelmap == nullptr || dstpixelmap == nullptr || !srcpixelmap->GetInnerPixelmap() ||
+        !dstpixelmap->GetInnerPixelmap()) {
         return IMAGE_BAD_PARAMETER;
     }
     srcpixelmap->GetInnerPixelmap()->ConvertAlphaFormat(*(dstpixelmap->GetInnerPixelmap()), isPremul);
     return IMAGE_SUCCESS;
 }
 
-static uint32_t ImageConvert_YuvToRgb(OH_PixelmapNative *srcPixelMap, OH_PixelmapNative **destPixelMap,
-                                      int32_t destPixelFormat)
+static uint32_t ImageConvert_YuvToRgb(
+    OH_PixelmapNative* srcPixelMap, OH_PixelmapNative** destPixelMap, int32_t destPixelFormat)
 {
     if (srcPixelMap == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -647,8 +642,8 @@ static uint32_t ImageConvert_YuvToRgb(OH_PixelmapNative *srcPixelMap, OH_Pixelma
     return ret;
 }
 
-static uint32_t ImageConvert_RgbToYuv(OH_PixelmapNative *srcPixelMap, OH_PixelmapNative **destPixelMap,
-                                      int32_t destPixelFormat)
+static uint32_t ImageConvert_RgbToYuv(
+    OH_PixelmapNative* srcPixelMap, OH_PixelmapNative** destPixelMap, int32_t destPixelFormat)
 {
     if (srcPixelMap == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -669,8 +664,8 @@ static uint32_t ImageConvert_RgbToYuv(OH_PixelmapNative *srcPixelMap, OH_Pixelma
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelMapNative_ConvertPixelFormat(OH_PixelmapNative *srcPixelMap, OH_PixelmapNative **destPixelMap,
-                                                     int32_t destPixelFormat)
+Image_ErrorCode OH_PixelMapNative_ConvertPixelFormat(
+    OH_PixelmapNative* srcPixelMap, OH_PixelmapNative** destPixelMap, int32_t destPixelFormat)
 {
     if (srcPixelMap == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -696,26 +691,26 @@ constexpr uint8_t INDEX_ONE = 1;
 constexpr uint8_t INDEX_TWO = 2;
 using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
 static std::map<OH_Pixelmap_HdrMetadataType, const CM_HDR_Metadata_Type> NdkMetadataTypeMap = {
-    {HDR_METADATA_TYPE_NONE, CM_METADATA_NONE},
-    {HDR_METADATA_TYPE_BASE, CM_IMAGE_HDR_VIVID_DUAL},
-    {HDR_METADATA_TYPE_GAINMAP, CM_METADATA_NONE},
-    {HDR_METADATA_TYPE_ALTERNATE, CM_IMAGE_HDR_VIVID_SINGLE},
+    { HDR_METADATA_TYPE_NONE, CM_METADATA_NONE },
+    { HDR_METADATA_TYPE_BASE, CM_IMAGE_HDR_VIVID_DUAL },
+    { HDR_METADATA_TYPE_GAINMAP, CM_METADATA_NONE },
+    { HDR_METADATA_TYPE_ALTERNATE, CM_IMAGE_HDR_VIVID_SINGLE },
 };
 
 static std::map<CM_HDR_Metadata_Type, OH_Pixelmap_HdrMetadataType> MetadataNdkTypeMap = {
-    {CM_METADATA_NONE, HDR_METADATA_TYPE_NONE},
-    {CM_IMAGE_HDR_VIVID_DUAL, HDR_METADATA_TYPE_BASE},
-    {CM_METADATA_NONE, HDR_METADATA_TYPE_GAINMAP},
-    {CM_IMAGE_HDR_VIVID_SINGLE, HDR_METADATA_TYPE_ALTERNATE},
+    { CM_METADATA_NONE, HDR_METADATA_TYPE_NONE },
+    { CM_IMAGE_HDR_VIVID_DUAL, HDR_METADATA_TYPE_BASE },
+    { CM_METADATA_NONE, HDR_METADATA_TYPE_GAINMAP },
+    { CM_IMAGE_HDR_VIVID_SINGLE, HDR_METADATA_TYPE_ALTERNATE },
 };
 
-static bool ConvertStaticMetadata(const OH_Pixelmap_HdrStaticMetadata &metadata,
-    std::vector<uint8_t> &staticMetadataVec)
+static bool ConvertStaticMetadata(
+    const OH_Pixelmap_HdrStaticMetadata& metadata, std::vector<uint8_t>& staticMetadataVec)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
     return {};
 #else
-    HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata staticMetadata{};
+    HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata staticMetadata {};
     staticMetadata.smpte2086.displayPrimaryRed.x = metadata.displayPrimariesX[INDEX_ZERO];
     staticMetadata.smpte2086.displayPrimaryRed.y = metadata.displayPrimariesY[INDEX_ZERO];
     staticMetadata.smpte2086.displayPrimaryGreen.x = metadata.displayPrimariesX[INDEX_ONE];
@@ -736,7 +731,7 @@ static bool ConvertStaticMetadata(const OH_Pixelmap_HdrStaticMetadata &metadata,
 #endif
 }
 
-static void ConvertGainmapMetadata(OH_Pixelmap_HdrGainmapMetadata &metadata, HDRVividExtendMetadata &extendMetadata)
+static void ConvertGainmapMetadata(OH_Pixelmap_HdrGainmapMetadata& metadata, HDRVividExtendMetadata& extendMetadata)
 {
     extendMetadata.metaISO.writeVersion = metadata.writerVersion;
     extendMetadata.metaISO.miniVersion = metadata.minVersion;
@@ -766,19 +761,20 @@ static void ConvertGainmapMetadata(OH_Pixelmap_HdrGainmapMetadata &metadata, HDR
     extendMetadata.metaISO.enhanceMappingAlternateOffset[INDEX_TWO] = metadata.alternateOffset[INDEX_TWO];
 }
 
-static bool BuildGainmapMetadata(OHOS::Media::PixelMap &pixelmap, OH_Pixelmap_HdrGainmapMetadata &metadata,
-    std::vector<uint8_t> &extendMetadataVec)
+static bool BuildGainmapMetadata(
+    OHOS::Media::PixelMap& pixelmap, OH_Pixelmap_HdrGainmapMetadata& metadata, std::vector<uint8_t>& extendMetadataVec)
 {
     HDRVividExtendMetadata extendMetadata;
-    #ifdef IMAGE_COLORSPACE_FLAG
+#ifdef IMAGE_COLORSPACE_FLAG
     OHOS::ColorManager::ColorSpace colorSpace = pixelmap.InnerGetGrColorSpace();
     uint16_t SS = ColorUtils::GetPrimaries(colorSpace.GetColorSpaceName());
-    #else
+#else
     uint16_t SS = 0;
-    #endif
+#endif
     extendMetadata.baseColorMeta.baseColorPrimary = SS;
-    extendMetadata.gainmapColorMeta.combineColorPrimary = metadata.useBaseColorFlag ? SS: (uint8_t)CM_BT2020_HLG_FULL;
-    extendMetadata.gainmapColorMeta.enhanceDataColorModel = metadata.useBaseColorFlag ? SS: (uint8_t)CM_BT2020_HLG_FULL;
+    extendMetadata.gainmapColorMeta.combineColorPrimary = metadata.useBaseColorFlag ? SS : (uint8_t)CM_BT2020_HLG_FULL;
+    extendMetadata.gainmapColorMeta.enhanceDataColorModel =
+        metadata.useBaseColorFlag ? SS : (uint8_t)CM_BT2020_HLG_FULL;
     extendMetadata.gainmapColorMeta.alternateColorPrimary = (uint8_t)CM_BT2020_HLG_FULL;
     ConvertGainmapMetadata(metadata, extendMetadata);
     uint32_t vecSize = sizeof(HDRVividExtendMetadata);
@@ -788,8 +784,8 @@ static bool BuildGainmapMetadata(OHOS::Media::PixelMap &pixelmap, OH_Pixelmap_Hd
     return true;
 }
 
-static bool SetHdrMetadata(OHOS::Media::PixelMap &pixelmap, OHOS::sptr<OHOS::SurfaceBuffer> &buffer,
-    OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue &value)
+static bool SetHdrMetadata(OHOS::Media::PixelMap& pixelmap, OHOS::sptr<OHOS::SurfaceBuffer>& buffer,
+    OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue& value)
 {
     switch (key) {
         case OH_Pixelmap_HdrMetadataKey::HDR_METADATA_TYPE:
@@ -797,42 +793,36 @@ static bool SetHdrMetadata(OHOS::Media::PixelMap &pixelmap, OHOS::sptr<OHOS::Sur
                 VpeUtils::SetSbMetadataType(buffer, NdkMetadataTypeMap[value.type]);
             }
             break;
-        case OH_Pixelmap_HdrMetadataKey::HDR_STATIC_METADATA:
-            {
-                OH_Pixelmap_HdrStaticMetadata &staticMetadata = value.staticMetadata;
-                uint32_t vecSize = sizeof(HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata);
-                std::vector<uint8_t> metadataVec(vecSize);
-                if (!ConvertStaticMetadata(staticMetadata, metadataVec)) {
-                    return false;
-                }
-                if (!VpeUtils::SetSbStaticMetadata(buffer, metadataVec)) {
-                    return false;
-                }
+        case OH_Pixelmap_HdrMetadataKey::HDR_STATIC_METADATA: {
+            OH_Pixelmap_HdrStaticMetadata& staticMetadata = value.staticMetadata;
+            uint32_t vecSize = sizeof(HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata);
+            std::vector<uint8_t> metadataVec(vecSize);
+            if (!ConvertStaticMetadata(staticMetadata, metadataVec)) {
+                return false;
             }
-            break;
-        case OH_Pixelmap_HdrMetadataKey::HDR_DYNAMIC_METADATA:
-            {
-                std::vector<uint8_t> metadataVec(value.dynamicMetadata.length);
-                if (memcpy_s(metadataVec.data(), value.dynamicMetadata.length, value.dynamicMetadata.data,
+            if (!VpeUtils::SetSbStaticMetadata(buffer, metadataVec)) {
+                return false;
+            }
+        } break;
+        case OH_Pixelmap_HdrMetadataKey::HDR_DYNAMIC_METADATA: {
+            std::vector<uint8_t> metadataVec(value.dynamicMetadata.length);
+            if (memcpy_s(metadataVec.data(), value.dynamicMetadata.length, value.dynamicMetadata.data,
                     value.dynamicMetadata.length) != EOK) {
-                    return false;
-                }
-                if (!VpeUtils::SetSbDynamicMetadata(buffer, metadataVec)) {
-                    return false;
-                }
+                return false;
             }
-            break;
-        case OH_Pixelmap_HdrMetadataKey::HDR_GAINMAP_METADATA:
-            {
-                std::vector<uint8_t> extendMetadataVec(sizeof(HDRVividExtendMetadata));
-                if (!BuildGainmapMetadata(pixelmap, value.gainmapMetadata, extendMetadataVec)) {
-                    return false;
-                }
-                if (!VpeUtils::SetSbDynamicMetadata(buffer, extendMetadataVec)) {
-                    return false;
-                }
+            if (!VpeUtils::SetSbDynamicMetadata(buffer, metadataVec)) {
+                return false;
             }
-            break;
+        } break;
+        case OH_Pixelmap_HdrMetadataKey::HDR_GAINMAP_METADATA: {
+            std::vector<uint8_t> extendMetadataVec(sizeof(HDRVividExtendMetadata));
+            if (!BuildGainmapMetadata(pixelmap, value.gainmapMetadata, extendMetadataVec)) {
+                return false;
+            }
+            if (!VpeUtils::SetSbDynamicMetadata(buffer, extendMetadataVec)) {
+                return false;
+            }
+        } break;
         default:
             break;
     }
@@ -841,8 +831,8 @@ static bool SetHdrMetadata(OHOS::Media::PixelMap &pixelmap, OHOS::sptr<OHOS::Sur
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key,
-    OH_Pixelmap_HdrMetadataValue *value)
+Image_ErrorCode OH_PixelmapNative_SetMetadata(
+    OH_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue* value)
 {
     if (pixelmap == nullptr || pixelmap->GetInnerPixelmap() == nullptr || value == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -861,7 +851,7 @@ Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
     return IMAGE_SUCCESS;
 }
 
-static void ConvertToOHGainmapMetadata(HDRVividExtendMetadata &src, OH_Pixelmap_HdrGainmapMetadata &dst)
+static void ConvertToOHGainmapMetadata(HDRVividExtendMetadata& src, OH_Pixelmap_HdrGainmapMetadata& dst)
 {
     dst.writerVersion = src.metaISO.writeVersion;
     dst.minVersion = src.metaISO.miniVersion;
@@ -891,8 +881,7 @@ static void ConvertToOHGainmapMetadata(HDRVividExtendMetadata &src, OH_Pixelmap_
     dst.alternateOffset[INDEX_TWO] = src.metaISO.enhanceMappingAlternateOffset[INDEX_TWO];
 }
 
-static bool ConvertTONdkStaticMetadata(HdrStaticMetadata &src,
-    OH_Pixelmap_HdrStaticMetadata &dst)
+static bool ConvertTONdkStaticMetadata(HdrStaticMetadata& src, OH_Pixelmap_HdrStaticMetadata& dst)
 {
     dst.displayPrimariesX[INDEX_ZERO] = src.smpte2086.displayPrimaryRed.x;
     dst.displayPrimariesY[INDEX_ZERO] = src.smpte2086.displayPrimaryRed.y;
@@ -909,67 +898,61 @@ static bool ConvertTONdkStaticMetadata(HdrStaticMetadata &src,
     return true;
 }
 
-static bool GetStaticMetadata(const OHOS::sptr<OHOS::SurfaceBuffer> &buffer,
-    OH_Pixelmap_HdrMetadataValue *metadataValue)
+static bool GetStaticMetadata(
+    const OHOS::sptr<OHOS::SurfaceBuffer>& buffer, OH_Pixelmap_HdrMetadataValue* metadataValue)
 {
     std::vector<uint8_t> staticData;
     uint32_t vecSize = sizeof(HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata);
-    if (VpeUtils::GetSbStaticMetadata(buffer, staticData) &&
-        (staticData.size() == vecSize)) {
-        OH_Pixelmap_HdrStaticMetadata &dst = metadataValue->staticMetadata;
-        HdrStaticMetadata &src = *(reinterpret_cast<HdrStaticMetadata*>(staticData.data()));
+    if (VpeUtils::GetSbStaticMetadata(buffer, staticData) && (staticData.size() == vecSize)) {
+        OH_Pixelmap_HdrStaticMetadata& dst = metadataValue->staticMetadata;
+        HdrStaticMetadata& src = *(reinterpret_cast<HdrStaticMetadata*>(staticData.data()));
         return ConvertTONdkStaticMetadata(src, dst);
     }
     return false;
 }
 
-static bool GetHdrMetadata(const OHOS::sptr<OHOS::SurfaceBuffer> &buffer,
-    OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue *metadataValue)
+static bool GetHdrMetadata(const OHOS::sptr<OHOS::SurfaceBuffer>& buffer, OH_Pixelmap_HdrMetadataKey key,
+    OH_Pixelmap_HdrMetadataValue* metadataValue)
 {
     if (buffer == nullptr || metadataValue == nullptr) {
         IMAGE_LOGE("GetHdrMetadata buffer is nullptr");
         return false;
     }
     switch (key) {
-        case OH_Pixelmap_HdrMetadataKey::HDR_METADATA_TYPE:
-            {
-                CM_HDR_Metadata_Type type;
-                VpeUtils::GetSbMetadataType(buffer, type);
-                if (MetadataNdkTypeMap.find(type) != MetadataNdkTypeMap.end()) {
-                    metadataValue->type = MetadataNdkTypeMap[type];
-                    return true;
-                }
+        case OH_Pixelmap_HdrMetadataKey::HDR_METADATA_TYPE: {
+            CM_HDR_Metadata_Type type;
+            VpeUtils::GetSbMetadataType(buffer, type);
+            if (MetadataNdkTypeMap.find(type) != MetadataNdkTypeMap.end()) {
+                metadataValue->type = MetadataNdkTypeMap[type];
+                return true;
             }
-            break;
+        } break;
         case OH_Pixelmap_HdrMetadataKey::HDR_STATIC_METADATA:
             return GetStaticMetadata(buffer, metadataValue);
             break;
-        case OH_Pixelmap_HdrMetadataKey::HDR_DYNAMIC_METADATA:
-            {
-                std::vector<uint8_t> dynamicData;
-                if (VpeUtils::GetSbDynamicMetadata(buffer, dynamicData) && (dynamicData.size() > 0)) {
-                    metadataValue->dynamicMetadata.data = (uint8_t*)malloc(dynamicData.size());
-                    if (metadataValue->dynamicMetadata.data == nullptr || memcpy_s(metadataValue->dynamicMetadata.data,
-                        dynamicData.size(), dynamicData.data(), dynamicData.size()) != EOK) {
-                        return false;
-                    }
-                    metadataValue->dynamicMetadata.length = dynamicData.size();
-                    return true;
+        case OH_Pixelmap_HdrMetadataKey::HDR_DYNAMIC_METADATA: {
+            std::vector<uint8_t> dynamicData;
+            if (VpeUtils::GetSbDynamicMetadata(buffer, dynamicData) && (dynamicData.size() > 0)) {
+                metadataValue->dynamicMetadata.data = (uint8_t*)malloc(dynamicData.size());
+                if (metadataValue->dynamicMetadata.data == nullptr ||
+                    memcpy_s(metadataValue->dynamicMetadata.data, dynamicData.size(), dynamicData.data(),
+                        dynamicData.size()) != EOK) {
+                    return false;
                 }
+                metadataValue->dynamicMetadata.length = dynamicData.size();
+                return true;
             }
-            break;
-        case OH_Pixelmap_HdrMetadataKey::HDR_GAINMAP_METADATA:
-            {
-                std::vector<uint8_t> gainmapData;
-                if (VpeUtils::GetSbDynamicMetadata(buffer, gainmapData) &&
-                    (gainmapData.size() == sizeof(HDRVividExtendMetadata))) {
-                    OH_Pixelmap_HdrGainmapMetadata &dst = metadataValue->gainmapMetadata;
-                    HDRVividExtendMetadata &src = *(reinterpret_cast<HDRVividExtendMetadata*>(gainmapData.data()));
-                    ConvertToOHGainmapMetadata(src, dst);
-                    return true;
-                }
+        } break;
+        case OH_Pixelmap_HdrMetadataKey::HDR_GAINMAP_METADATA: {
+            std::vector<uint8_t> gainmapData;
+            if (VpeUtils::GetSbDynamicMetadata(buffer, gainmapData) &&
+                (gainmapData.size() == sizeof(HDRVividExtendMetadata))) {
+                OH_Pixelmap_HdrGainmapMetadata& dst = metadataValue->gainmapMetadata;
+                HDRVividExtendMetadata& src = *(reinterpret_cast<HDRVividExtendMetadata*>(gainmapData.data()));
+                ConvertToOHGainmapMetadata(src, dst);
+                return true;
             }
-            break;
+        } break;
         default:
             break;
     }
@@ -978,8 +961,8 @@ static bool GetHdrMetadata(const OHOS::sptr<OHOS::SurfaceBuffer> &buffer,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key,
-    OH_Pixelmap_HdrMetadataValue **value)
+Image_ErrorCode OH_PixelmapNative_GetMetadata(
+    OH_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue** value)
 {
     if (pixelmap == nullptr || pixelmap->GetInnerPixelmap() == nullptr || value == nullptr || *value == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -998,7 +981,7 @@ Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pi
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, OH_NativeBuffer **nativeBuffer)
+Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative* pixelmap, OH_NativeBuffer** nativeBuffer)
 {
     if (pixelmap == nullptr || pixelmap->GetInnerPixelmap() == nullptr || nativeBuffer == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -1008,7 +991,7 @@ Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, O
         return IMAGE_DMA_NOT_EXIST;
     }
 
-    OHOS::SurfaceBuffer *buffer = reinterpret_cast<OHOS::SurfaceBuffer*>(pixelmap->GetInnerPixelmap()->GetFd());
+    OHOS::SurfaceBuffer* buffer = reinterpret_cast<OHOS::SurfaceBuffer*>(pixelmap->GetInnerPixelmap()->GetFd());
     if (buffer == nullptr) {
         return IMAGE_BAD_PARAMETER;
     }

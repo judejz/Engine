@@ -15,13 +15,13 @@
 
 #include "native_implement_eventhandler.h"
 
-#include <cstdint>                         // for int32_t, uint32_t
-#include <memory>                           // for shared_ptr, operator!=
+#include <cstdint> // for int32_t, uint32_t
+#include <memory>  // for shared_ptr, operator!=
 
 #include "event_runner.h"
-#include "errors.h"                         // for ErrCode
-#include "event_handler_errors.h"           // for EVENT_HANDLER_ERR_NO_EVEN...
-#include "event_queue.h"                    // for EventQueue
+#include "errors.h"               // for ErrCode
+#include "event_handler_errors.h" // for EVENT_HANDLER_ERR_NO_EVEN...
+#include "event_queue.h"          // for EventQueue
 #include "file_descriptor_listener.h"
 
 struct FileDescriptorCallbacks {
@@ -33,7 +33,7 @@ struct FileDescriptorCallbacks {
 
 class NativeFileDescriptorListener : public OHOS::AppExecFwk::FileDescriptorListener {
 public:
-    explicit NativeFileDescriptorListener(const struct FileDescriptorCallbacks *fileDescriptorCallbacks)
+    explicit NativeFileDescriptorListener(const struct FileDescriptorCallbacks* fileDescriptorCallbacks)
     {
         if (fileDescriptorCallbacks->readableCallback_ != nullptr) {
             onReadableCallback_ = fileDescriptorCallbacks->readableCallback_;
@@ -49,8 +49,7 @@ public:
         }
     }
 
-    ~NativeFileDescriptorListener()
-    {}
+    ~NativeFileDescriptorListener() {}
 
     /**
      * Called while file descriptor is readable.
@@ -100,10 +99,10 @@ public:
         }
     }
 
-    NativeFileDescriptorListener(const NativeFileDescriptorListener &) = delete;
-    NativeFileDescriptorListener &operator=(const NativeFileDescriptorListener &) = delete;
-    NativeFileDescriptorListener(NativeFileDescriptorListener &&) = delete;
-    NativeFileDescriptorListener &operator=(NativeFileDescriptorListener &&) = delete;
+    NativeFileDescriptorListener(const NativeFileDescriptorListener&) = delete;
+    NativeFileDescriptorListener& operator=(const NativeFileDescriptorListener&) = delete;
+    NativeFileDescriptorListener(NativeFileDescriptorListener&&) = delete;
+    NativeFileDescriptorListener& operator=(NativeFileDescriptorListener&&) = delete;
 
 private:
     FileFDCallback onReadableCallback_ = nullptr;
@@ -126,12 +125,12 @@ EventRunnerNativeImplement::~EventRunnerNativeImplement()
     eventRunner_ = nullptr;
 }
 
-const EventRunnerNativeImplement *EventRunnerNativeImplement::GetEventRunnerNativeObj()
+const EventRunnerNativeImplement* EventRunnerNativeImplement::GetEventRunnerNativeObj()
 {
     return new EventRunnerNativeImplement(true);
 }
 
-const EventRunnerNativeImplement *EventRunnerNativeImplement::CreateEventRunnerNativeObj()
+const EventRunnerNativeImplement* EventRunnerNativeImplement::CreateEventRunnerNativeObj()
 {
     return new EventRunnerNativeImplement(false);
 }
@@ -153,7 +152,7 @@ ErrCode EventRunnerNativeImplement::StopEventRunnerNativeObj() const
 }
 
 ErrCode EventRunnerNativeImplement::AddFileDescriptorListener(
-    int32_t fileDescriptor, uint32_t events, const FileDescriptorCallbacks *fdCallbacks) const
+    int32_t fileDescriptor, uint32_t events, const FileDescriptorCallbacks* fdCallbacks) const
 {
     auto nativeFileDescriptorListener = std::make_shared<NativeFileDescriptorListener>(fdCallbacks);
     return eventRunner_->GetEventQueue()->AddFileDescriptorListener(

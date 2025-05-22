@@ -26,7 +26,7 @@
 namespace OHOS {
 namespace MMI {
 template<class T>
-size_t GetObject(const uint8_t *data, size_t size, T &object)
+size_t GetObject(const uint8_t* data, size_t size, T& object)
 {
     size_t objectSize = sizeof(object);
     if (objectSize > size) {

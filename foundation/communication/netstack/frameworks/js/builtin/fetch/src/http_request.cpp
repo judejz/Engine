@@ -24,7 +24,7 @@
     do {                                                                   \
         CURLcode result = curl_easy_setopt(handle, opt, data);             \
         if (result != CURLE_OK) {                                          \
-            const char *err = curl_easy_strerror(result);                  \
+            const char* err = curl_easy_strerror(result);                  \
             HTTP_REQUEST_ERROR("Failed to set option: %s, %s", #opt, err); \
             (respData)->SetErrString(err);                                 \
             (respData)->SetCode(result);                                   \
@@ -32,23 +32,23 @@
         }                                                                  \
     } while (0)
 
-#define ACE_CURL_EASY_PERFORM(handle, reqData, respData)                                         \
-    do {                                                                                         \
-        CURLcode result = curl_easy_perform(handle);                                             \
-        if (result != CURLE_OK) {                                                                \
-            const char *err = curl_easy_strerror(result);                                        \
-            HTTP_REQUEST_ERROR("Failed to fetch, err: %s", err);                                 \
-            (respData)->SetErrString(err);                                                       \
-            (respData)->SetCode(result);                                                         \
-            return false;                                                                        \
-        }                                                                                        \
+#define ACE_CURL_EASY_PERFORM(handle, reqData, respData)         \
+    do {                                                         \
+        CURLcode result = curl_easy_perform(handle);             \
+        if (result != CURLE_OK) {                                \
+            const char* err = curl_easy_strerror(result);        \
+            HTTP_REQUEST_ERROR("Failed to fetch, err: %s", err); \
+            (respData)->SetErrString(err);                       \
+            (respData)->SetCode(result);                         \
+            return false;                                        \
+        }                                                        \
     } while (0)
 
 #define ACE_CURL_EASY_GET_INFO(handle, opt, data, respData)              \
     do {                                                                 \
         CURLcode result = curl_easy_getinfo(handle, opt, data);          \
         if (result != CURLE_OK) {                                        \
-            const char *err = curl_easy_strerror(result);                \
+            const char* err = curl_easy_strerror(result);                \
             HTTP_REQUEST_ERROR("Failed to get info: %s, %s", #opt, err); \
             (respData)->SetErrString(err);                               \
             (respData)->SetCode(result);                                 \
@@ -77,7 +77,7 @@ bool HttpRequest::Initialize()
     return true;
 }
 
-bool HttpRequest::Request(RequestData *requestData, ResponseData *responseData)
+bool HttpRequest::Request(RequestData* requestData, ResponseData* responseData)
 {
     if (!Initialize()) {
         return false;
@@ -109,7 +109,7 @@ bool HttpRequest::Request(RequestData *requestData, ResponseData *responseData)
     }
 
     std::vector<std::string> vec(responseData->GetHeaders().size());
-    for (const auto &p : requestData->GetHeader()) {
+    for (const auto& p : requestData->GetHeader()) {
         vec.emplace_back(p.first + HttpConstant::HTTP_HEADER_SEPARATOR + p.second);
     }
     std::unique_ptr<struct curl_slist, decltype(&curl_slist_free_all)> header(MakeHeaders(vec), curl_slist_free_all);
@@ -128,9 +128,9 @@ bool HttpRequest::Request(RequestData *requestData, ResponseData *responseData)
     return true;
 }
 
-bool HttpRequest::SetOption(RequestData *requestData, CURL *curl, ResponseData *responseData)
+bool HttpRequest::SetOption(RequestData* requestData, CURL* curl, ResponseData* responseData)
 {
-    const std::string &method = requestData->GetMethod();
+    const std::string& method = requestData->GetMethod();
     if (!MethodForGet(method) && !MethodForPost(method)) {
         HTTP_REQUEST_ERROR("method %s not supported", method.c_str());
         return false;
@@ -146,7 +146,7 @@ bool HttpRequest::SetOption(RequestData *requestData, CURL *curl, ResponseData *
         ACE_CURL_EASY_SET_OPTION(curl, CURLOPT_POSTFIELDSIZE, requestData->GetBody().size(), responseData);
     }
 
-    if (EncodeUrlParam(curl, const_cast<std::string &>(requestData->GetUrl())) && MethodForGet(method)) {
+    if (EncodeUrlParam(curl, const_cast<std::string&>(requestData->GetUrl())) && MethodForGet(method)) {
         requestData->SetHeader(HttpConstant::HTTP_HEADER_KEY_CONTENT_TYPE, HttpConstant::HTTP_CONTENT_TYPE_URL_ENCODE);
     }
 
@@ -155,22 +155,22 @@ bool HttpRequest::SetOption(RequestData *requestData, CURL *curl, ResponseData *
     return true;
 }
 
-size_t HttpRequest::OnWritingMemoryBody(const void *data, size_t size, size_t memBytes, void *userData)
+size_t HttpRequest::OnWritingMemoryBody(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    static_cast<ResponseData *>(userData)->AppendData(static_cast<const char *>(data), size * memBytes);
+    static_cast<ResponseData*>(userData)->AppendData(static_cast<const char*>(data), size * memBytes);
     return size * memBytes;
 }
 
-size_t HttpRequest::OnWritingMemoryHeader(const void *data, size_t size, size_t memBytes, void *userData)
+size_t HttpRequest::OnWritingMemoryHeader(const void* data, size_t size, size_t memBytes, void* userData)
 {
-    static_cast<std::string *>(userData)->append(static_cast<const char *>(data), size * memBytes);
+    static_cast<std::string*>(userData)->append(static_cast<const char*>(data), size * memBytes);
     return size * memBytes;
 }
 
-struct curl_slist *HttpRequest::MakeHeaders(const std::vector<std::string> &vec)
+struct curl_slist* HttpRequest::MakeHeaders(const std::vector<std::string>& vec)
 {
-    struct curl_slist *header = nullptr;
-    for (const auto &s : vec) {
+    struct curl_slist* header = nullptr;
+    for (const auto& s : vec) {
         header = curl_slist_append(header, s.c_str());
     }
     return header;

@@ -28,6 +28,7 @@ class WebPattern;
 }; // namespace NG
 class WebDelegateInterface : public virtual AceType {
     DECLARE_ACE_TYPE(WebDelegateInterface, AceType);
+
 public:
     using CreatedCallback = std::function<void()>;
     using ReleasedCallback = std::function<void(bool)>;
@@ -44,8 +45,8 @@ public:
     WebDelegateInterface() = default;
     virtual ~WebDelegateInterface() = default;
 
-    virtual void CreatePlatformResource(const Size& size,
-        const Offset& position, const WeakPtr<NG::PipelineContext>& context) = 0;
+    virtual void CreatePlatformResource(
+        const Size& size, const Offset& position, const WeakPtr<NG::PipelineContext>& context) = 0;
     virtual void ShowWebView() = 0;
     virtual void HideWebView() = 0;
     virtual void UpdateUserAgent(const std::string& userAgent) = 0;
@@ -113,5 +114,5 @@ public:
     virtual void SetBoundsOrResize(const Size& drawSize, const Offset& offset) = 0;
     virtual int GetWebId() = 0;
 };
-}
+} // namespace OHOS::Ace
 #endif

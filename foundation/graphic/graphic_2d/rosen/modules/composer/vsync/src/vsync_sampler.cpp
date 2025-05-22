@@ -35,9 +35,9 @@ constexpr double ERROR_THRESHOLD = 160000000000.0; // 400 usec squared
 constexpr int32_t INVALID_TIMESTAMP = -1;
 constexpr uint32_t MINES_SAMPLE_NUMS = 3;
 constexpr uint32_t SAMPLES_INTERVAL_DIFF_NUMS = 2;
-constexpr int64_t MAX_IDLE_TIME_THRESHOLD = 900000000; // 900000000ns == 900ms
+constexpr int64_t MAX_IDLE_TIME_THRESHOLD = 900000000;       // 900000000ns == 900ms
 constexpr double SAMPLE_VARIANCE_THRESHOLD = 250000000000.0; // 500 usec squared
-}
+} // namespace
 sptr<OHOS::Rosen::VSyncSampler> VSyncSampler::GetInstance() noexcept
 {
     std::call_once(createFlag_, []() {
@@ -49,11 +49,8 @@ sptr<OHOS::Rosen::VSyncSampler> VSyncSampler::GetInstance() noexcept
 }
 
 VSyncSampler::VSyncSampler()
-    : period_(0), phase_(0), referenceTime_(0),
-    error_(0), firstSampleIndex_(0), numSamples_(0),
-    modeUpdated_(false)
-{
-}
+    : period_(0), phase_(0), referenceTime_(0), error_(0), firstSampleIndex_(0), numSamples_(0), modeUpdated_(false)
+{}
 
 void VSyncSampler::Reset()
 {
@@ -132,7 +129,7 @@ bool VSyncSampler::AddSample(int64_t timeStamp)
         uint32_t index = (firstSampleIndex_ + numSamples_ - 1) % MAX_SAMPLES;
         samples_[index] = timeStamp;
     }
-    
+
     UpdateReferenceTimeLocked();
     UpdateModeLocked();
 
@@ -161,7 +158,7 @@ void VSyncSampler::UpdateReferenceTimeLocked()
         referenceTime_ = samples_[firstSampleIndex_];
         CheckIfFirstRefreshAfterIdleLocked();
         CreateVSyncGenerator()->UpdateMode(0, phase_, referenceTime_);
-    } else if (isFrameRateChanging && (numSamples_ >= 2)) { // at least 2 samples
+    } else if (isFrameRateChanging && (numSamples_ >= 2)) {                                 // at least 2 samples
         int64_t prevSample = samples_[(firstSampleIndex_ + numSamples_ - 2) % MAX_SAMPLES]; // at least 2 samples
         int64_t latestSample = samples_[(firstSampleIndex_ + numSamples_ - 1) % MAX_SAMPLES];
         CheckIfFirstRefreshAfterIdleLocked();
@@ -339,7 +336,7 @@ void VSyncSampler::SetPendingPeriod(int64_t period)
     CreateVSyncGenerator()->SetFrameRateChangingStatus(true);
 }
 
-void VSyncSampler::Dump(std::string &result)
+void VSyncSampler::Dump(std::string& result)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     result.append("\n-- VSyncSampler --");
@@ -362,14 +359,12 @@ void VSyncSampler::Dump(std::string &result)
     result += "\npresentFenceTimeOffset:" + std::to_string(presentFenceTimeOffset_);
 }
 
-VSyncSampler::~VSyncSampler()
-{
-}
+VSyncSampler::~VSyncSampler() {}
 } // namespace impl
 
 sptr<VSyncSampler> CreateVSyncSampler()
 {
     return impl::VSyncSampler::GetInstance();
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

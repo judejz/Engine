@@ -41,21 +41,21 @@ namespace {
 constexpr int32_t WORKER_ERROR = 10002;
 constexpr char PARAM_NAME_RESTRICTED_WORKER_ERROR[] = "restrictedWorkerError";
 constexpr char PARAM_MSG_RESTRICTED_WORKER_ERROR[] = "Run not in restricted worker thread";
-}
+} // namespace
 
 void ApplyAccessibilityElementInfoOffset(Accessibility::AccessibilityElementInfo& output, const OffsetF& offset)
 {
     auto& rect = output.GetRectInScreen();
     Accessibility::Rect bounds;
-    bounds.SetLeftTopScreenPostion(rect.GetLeftTopXScreenPostion() + offset.GetX(),
-        rect.GetLeftTopYScreenPostion() + offset.GetY());
-    bounds.SetRightBottomScreenPostion(rect.GetRightBottomXScreenPostion() + offset.GetX(),
-        rect.GetRightBottomYScreenPostion() + offset.GetY());
+    bounds.SetLeftTopScreenPostion(
+        rect.GetLeftTopXScreenPostion() + offset.GetX(), rect.GetLeftTopYScreenPostion() + offset.GetY());
+    bounds.SetRightBottomScreenPostion(
+        rect.GetRightBottomXScreenPostion() + offset.GetX(), rect.GetRightBottomYScreenPostion() + offset.GetY());
     output.SetRectInScreen(bounds);
 }
 
-void ApplyAccessibilityElementInfoOffset(std::list<Accessibility::AccessibilityElementInfo>& output, size_t index,
-    const OffsetF& offset)
+void ApplyAccessibilityElementInfoOffset(
+    std::list<Accessibility::AccessibilityElementInfo>& output, size_t index, const OffsetF& offset)
 {
     auto iterator = output.begin();
     if (index > 0) {
@@ -92,10 +92,8 @@ void DynamicComponentRendererImpl::CreateContent()
 
     CHECK_NULL_VOID(runtime_);
     if (!runtime_->IsRestrictedWorkerThread()) {
-        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT,
-            "DynamicComponent should run in restricted worker thread");
-        FireOnErrorCallback(
-            WORKER_ERROR, PARAM_NAME_RESTRICTED_WORKER_ERROR, PARAM_MSG_RESTRICTED_WORKER_ERROR);
+        TAG_LOGW(AceLogTag::ACE_ISOLATED_COMPONENT, "DynamicComponent should run in restricted worker thread");
+        FireOnErrorCallback(WORKER_ERROR, PARAM_NAME_RESTRICTED_WORKER_ERROR, PARAM_MSG_RESTRICTED_WORKER_ERROR);
         return;
     }
 
@@ -153,8 +151,7 @@ void DynamicComponentRendererImpl::RegisterErrorEventHandler()
     uiContent_->SetErrorEventHandler(errorEventHandler);
 }
 
-void DynamicComponentRendererImpl::FireOnErrorCallback(
-    int32_t code, const std::string& name, const std::string& msg)
+void DynamicComponentRendererImpl::FireOnErrorCallback(int32_t code, const std::string& name, const std::string& msg)
 {
     auto isolatedHost = host_.Upgrade();
     CHECK_NULL_VOID(isolatedHost);
@@ -219,8 +216,8 @@ void DynamicComponentRendererImpl::HandleCardSizeChangeEvent(const SizeF& size)
         return;
     }
     TAG_LOGI(AceLogTag::ACE_ISOLATED_COMPONENT,
-        "[%{public}d] update component size: [%{public}f x %{public}f] -> [%{public}f x %{public}f]",
-        instanceId, rect.Width(), rect.Height(), width, height);
+        "[%{public}d] update component size: [%{public}f x %{public}f] -> [%{public}f x %{public}f]", instanceId,
+        rect.Width(), rect.Height(), width, height);
     std::optional<CalcLength> calcWidth = adaptiveWidth_ ? std::optional<CalcLength>(CalcLength(width)) : std::nullopt;
     std::optional<CalcLength> calcHeight =
         adaptiveHeight_ ? std::optional<CalcLength>(CalcLength(height)) : std::nullopt;
@@ -422,8 +419,8 @@ void DynamicComponentRendererImpl::UpdateViewportConfig(const SizeF& size, float
         }
         renderer->viewport_.SetWidth(config.Width());
         renderer->viewport_.SetHeight(config.Height());
-        TAG_LOGI(AceLogTag::ACE_ISOLATED_COMPONENT, "update card viewport: [%{public}d x %{public}d]",
-            config.Width(), config.Height());
+        TAG_LOGI(AceLogTag::ACE_ISOLATED_COMPONENT, "update card viewport: [%{public}d x %{public}d]", config.Width(),
+            config.Height());
         uiContent->UpdateViewportConfig(config, Rosen::WindowSizeChangeReason::UNDEFINED, nullptr);
     };
     bool contentReady = false;
@@ -455,8 +452,8 @@ void DynamicComponentRendererImpl::DestroyContent()
         TaskExecutor::TaskType::UI, "ArkUIDynamicComponentDestroy");
 }
 
-void DynamicComponentRendererImpl::SearchElementInfoByAccessibilityId(int64_t elementId, int32_t mode,
-    int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output)
+void DynamicComponentRendererImpl::SearchElementInfoByAccessibilityId(
+    int64_t elementId, int32_t mode, int64_t baseParent, std::list<Accessibility::AccessibilityElementInfo>& output)
 {
     CHECK_NULL_VOID(uiContent_);
     auto size = output.size();
@@ -483,8 +480,8 @@ void DynamicComponentRendererImpl::SearchElementInfosByText(int64_t elementId, c
     }
 }
 
-void DynamicComponentRendererImpl::FindFocusedElementInfo(int64_t elementId, int32_t focusType, int64_t baseParent,
-    Accessibility::AccessibilityElementInfo& output)
+void DynamicComponentRendererImpl::FindFocusedElementInfo(
+    int64_t elementId, int32_t focusType, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
 {
     CHECK_NULL_VOID(uiContent_);
     uiContent_->FindFocusedElementInfo(elementId, focusType, baseParent, output);
@@ -494,8 +491,8 @@ void DynamicComponentRendererImpl::FindFocusedElementInfo(int64_t elementId, int
     ApplyAccessibilityElementInfoOffset(output, offset);
 }
 
-void DynamicComponentRendererImpl::FocusMoveSearch(int64_t elementId, int32_t direction, int64_t baseParent,
-    Accessibility::AccessibilityElementInfo& output)
+void DynamicComponentRendererImpl::FocusMoveSearch(
+    int64_t elementId, int32_t direction, int64_t baseParent, Accessibility::AccessibilityElementInfo& output)
 {
     CHECK_NULL_VOID(uiContent_);
     uiContent_->FocusMoveSearch(elementId, direction, baseParent, output);
@@ -505,15 +502,15 @@ void DynamicComponentRendererImpl::FocusMoveSearch(int64_t elementId, int32_t di
     ApplyAccessibilityElementInfoOffset(output, offset);
 }
 
-bool DynamicComponentRendererImpl::NotifyExecuteAction(int64_t elementId, const std::map<std::string,
-    std::string>& actionArguments, int32_t action, int64_t offset)
+bool DynamicComponentRendererImpl::NotifyExecuteAction(
+    int64_t elementId, const std::map<std::string, std::string>& actionArguments, int32_t action, int64_t offset)
 {
     CHECK_NULL_RETURN(uiContent_, false);
     return uiContent_->NotifyExecuteAction(elementId, actionArguments, action, offset);
 }
 
-void DynamicComponentRendererImpl::TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
+void DynamicComponentRendererImpl::TransferAccessibilityHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
     CHECK_NULL_VOID(uiContent_);
     uiContent_->HandleAccessibilityHoverEvent(pointX, pointY, sourceType, eventType, timeMs);
@@ -534,7 +531,7 @@ RefPtr<TaskExecutor> DynamicComponentRendererImpl::GetHostTaskExecutor()
     return container->GetTaskExecutor();
 }
 
-void DynamicComponentRendererImpl::Dump(RendererDumpInfo &rendererDumpInfo)
+void DynamicComponentRendererImpl::Dump(RendererDumpInfo& rendererDumpInfo)
 {
     rendererDumpInfo = rendererDumpInfo_;
 }

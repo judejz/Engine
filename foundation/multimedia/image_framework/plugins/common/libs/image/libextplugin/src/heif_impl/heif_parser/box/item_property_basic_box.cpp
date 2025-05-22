@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-heif_error HeifIspeBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIspeBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     width_ = reader.Read32();
@@ -25,7 +25,7 @@ heif_error HeifIspeBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifIspeBox::Write(HeifStreamWriter &writer) const
+heif_error HeifIspeBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
@@ -36,7 +36,7 @@ heif_error HeifIspeBox::Write(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-heif_error HeifPixiBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifPixiBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     uint8_t channelNum = reader.Read8();
@@ -50,11 +50,11 @@ heif_error HeifPixiBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifPixiBox::Write(HeifStreamWriter &writer) const
+heif_error HeifPixiBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
-    writer.Write8((uint8_t) (bitNums_.size()));
+    writer.Write8((uint8_t)(bitNums_.size()));
     for (uint8_t bitNum : bitNums_) {
         writer.Write8(bitNum);
     }

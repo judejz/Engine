@@ -27,8 +27,8 @@ class INetStatsCallback : public IRemoteBroker {
 public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetManagerStandard.INetStatsCallback");
     virtual ~INetStatsCallback() = default;
-    virtual int32_t NetIfaceStatsChanged(const std::string &iface) = 0;
-    virtual int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) = 0;
+    virtual int32_t NetIfaceStatsChanged(const std::string& iface) = 0;
+    virtual int32_t NetUidStatsChanged(const std::string& iface, uint32_t uid) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -59,11 +59,10 @@ WebpEncoder::~WebpEncoder()
     IMAGE_LOGD("release OUT");
 }
 
-uint32_t WebpEncoder::StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option)
+uint32_t WebpEncoder::StartEncode(OutputDataStream& outputStream, PlEncodeOptions& option)
 {
     ImageTrace imageTrace("WebpEncoder::StartEncode");
-    IMAGE_LOGD("StartEncode IN, quality=%{public}u, numberHint=%{public}u",
-        option.quality, option.numberHint);
+    IMAGE_LOGD("StartEncode IN, quality=%{public}u, numberHint=%{public}u", option.quality, option.numberHint);
 
     pixelMaps_.clear();
 
@@ -74,7 +73,7 @@ uint32_t WebpEncoder::StartEncode(OutputDataStream &outputStream, PlEncodeOption
     return SUCCESS;
 }
 
-uint32_t WebpEncoder::AddImage(Media::PixelMap &pixelMap)
+uint32_t WebpEncoder::AddImage(Media::PixelMap& pixelMap)
 {
     ImageTrace imageTrace("WebpEncoder::AddImage");
     IMAGE_LOGD("AddImage IN");
@@ -100,12 +99,12 @@ uint32_t WebpEncoder::FinalizeEncode()
         return ERR_IMAGE_INVALID_PARAMETER;
     }
 
-    IMAGE_LOGD("FinalizeEncode, quality=%{public}u, numberHint=%{public}u",
-        encodeOpts_.quality, encodeOpts_.numberHint);
+    IMAGE_LOGD(
+        "FinalizeEncode, quality=%{public}u, numberHint=%{public}u", encodeOpts_.quality, encodeOpts_.numberHint);
 
     uint32_t errorCode = ERROR;
 
-    Media::PixelMap &pixelMap = *(pixelMaps_[0]);
+    Media::PixelMap& pixelMap = *(pixelMaps_[0]);
     WebPConfig webpConfig;
     WebPPicture webpPicture;
     WebPPictureInit(&webpPicture);
@@ -142,7 +141,7 @@ bool WebpEncoder::Write(const uint8_t* data, size_t data_size)
     return outputStream_->Write(data, data_size);
 }
 
-bool WebpEncoder::CheckEncodeFormat(Media::PixelMap &pixelMap)
+bool WebpEncoder::CheckEncodeFormat(Media::PixelMap& pixelMap)
 {
     PixelFormat pixelFormat = GetPixelFormat(pixelMap);
     IMAGE_LOGD("CheckEncodeFormat, pixelFormat=%{public}u", pixelFormat);
@@ -184,14 +183,14 @@ bool WebpEncoder::CheckEncodeFormat(Media::PixelMap &pixelMap)
     }
 }
 
-bool WebpEncoder::DoTransform(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransform(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransform IN");
 
     PixelFormat pixelFormat = GetPixelFormat(pixelMap);
     AlphaType alphaType = GetAlphaType(pixelMap);
-    IMAGE_LOGD("DoTransform, pixelFormat=%{public}u, alphaType=%{public}d, componentsNum=%{public}d",
-        pixelFormat, alphaType, componentsNum);
+    IMAGE_LOGD("DoTransform, pixelFormat=%{public}u, alphaType=%{public}d, componentsNum=%{public}d", pixelFormat,
+        alphaType, componentsNum);
 
     if ((pixelFormat == PixelFormat::RGBA_8888) && (alphaType == AlphaType::IMAGE_ALPHA_TYPE_OPAQUE)) {
         return DoTransformRGBX(pixelMap, dst, componentsNum);
@@ -231,7 +230,7 @@ bool WebpEncoder::DoTransform(Media::PixelMap &pixelMap, char* dst, int componen
     return false;
 }
 
-uint32_t WebpEncoder::SetEncodeConfig(Media::PixelMap &pixelMap, WebPConfig &webpConfig, WebPPicture &webpPicture)
+uint32_t WebpEncoder::SetEncodeConfig(Media::PixelMap& pixelMap, WebPConfig& webpConfig, WebPPicture& webpPicture)
 {
     IMAGE_LOGD("SetEncodeConfig IN");
 
@@ -259,25 +258,25 @@ uint32_t WebpEncoder::SetEncodeConfig(Media::PixelMap &pixelMap, WebPConfig &web
 
     GetIcc(pixelMap);
 
-    webpConfig.lossless = 1; // Lossless encoding (0=lossy(default), 1=lossless).
-    webpConfig.method = 0; // quality/speed trade-off (0=fast, 6=slower-better)
+    webpConfig.lossless = 1;  // Lossless encoding (0=lossy(default), 1=lossless).
+    webpConfig.method = 0;    // quality/speed trade-off (0=fast, 6=slower-better)
     webpPicture.use_argb = 1; // Main flag for encoder selecting between ARGB or YUV input.
 
-    webpPicture.width = pixelMap.GetWidth(); // dimensions (less or equal to WEBP_MAX_DIMENSION)
+    webpPicture.width = pixelMap.GetWidth();   // dimensions (less or equal to WEBP_MAX_DIMENSION)
     webpPicture.height = pixelMap.GetHeight(); // dimensions (less or equal to WEBP_MAX_DIMENSION)
     webpPicture.writer = StreamWriter;
     webpPicture.custom_ptr = static_cast<void*>(this);
 
     auto colorSpace = GetColorSpace(pixelMap);
     IMAGE_LOGD("SetEncodeConfig, "
-        "width=%{public}u, height=%{public}u, colorspace=%{public}d, componentsNum=%{public}d.",
+               "width=%{public}u, height=%{public}u, colorspace=%{public}d, componentsNum=%{public}d.",
         webpPicture.width, webpPicture.height, colorSpace, componentsNum_);
 
     IMAGE_LOGD("SetEncodeConfig OUT");
     return SUCCESS;
 }
 
-uint32_t WebpEncoder::DoEncode(Media::PixelMap &pixelMap, WebPConfig &webpConfig, WebPPicture &webpPicture)
+uint32_t WebpEncoder::DoEncode(Media::PixelMap& pixelMap, WebPConfig& webpConfig, WebPPicture& webpPicture)
     __attribute__((no_sanitize("cfi")))
 {
     IMAGE_LOGD("DoEncode IN");
@@ -287,7 +286,8 @@ uint32_t WebpEncoder::DoEncode(Media::PixelMap &pixelMap, WebPConfig &webpConfig
     const int rgbStride = width * componentsNum_;
     const int rgbSize = rgbStride * height;
     IMAGE_LOGD("DoEncode, width=%{public}d, height=%{public}d, componentsNum=%{public}d,"
-        " rgbStride=%{public}d, rgbSize=%{public}d", width, height, componentsNum_, rgbStride, rgbSize);
+               " rgbStride=%{public}d, rgbSize=%{public}d",
+        width, height, componentsNum_, rgbStride, rgbSize);
 
     std::unique_ptr<uint8_t[]> rgb = std::make_unique<uint8_t[]>(rgbSize);
     if (!DoTransform(pixelMap, reinterpret_cast<char*>(&rgb[0]), componentsNum_)) {
@@ -325,7 +325,7 @@ uint32_t WebpEncoder::DoEncode(Media::PixelMap &pixelMap, WebPConfig &webpConfig
     return SUCCESS;
 }
 
-uint32_t WebpEncoder::DoEncodeForICC(Media::PixelMap &pixelMap)
+uint32_t WebpEncoder::DoEncodeForICC(Media::PixelMap& pixelMap)
 {
     IMAGE_LOGD("DoEncodeForICC IN");
 
@@ -366,32 +366,32 @@ uint32_t WebpEncoder::DoEncodeForICC(Media::PixelMap &pixelMap)
     return SUCCESS;
 }
 
-ColorSpace WebpEncoder::GetColorSpace(Media::PixelMap &pixelMap)
+ColorSpace WebpEncoder::GetColorSpace(Media::PixelMap& pixelMap)
 {
     return pixelMap.GetColorSpace();
 }
 
-PixelFormat WebpEncoder::GetPixelFormat(Media::PixelMap &pixelMap)
+PixelFormat WebpEncoder::GetPixelFormat(Media::PixelMap& pixelMap)
 {
     return pixelMap.GetPixelFormat();
 }
 
-AlphaType WebpEncoder::GetAlphaType(Media::PixelMap &pixelMap)
+AlphaType WebpEncoder::GetAlphaType(Media::PixelMap& pixelMap)
 {
     return pixelMap.GetAlphaType();
 }
 
-bool WebpEncoder::GetIcc(Media::PixelMap &pixelMap)
+bool WebpEncoder::GetIcc(Media::PixelMap& pixelMap)
 {
     return iccValid_;
 }
 
-bool WebpEncoder::IsOpaque(Media::PixelMap &pixelMap)
+bool WebpEncoder::IsOpaque(Media::PixelMap& pixelMap)
 {
     return (GetAlphaType(pixelMap) == AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 }
 
-bool WebpEncoder::DoTransformMemcpy(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformMemcpy(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformMemcpy IN");
 
@@ -411,27 +411,26 @@ bool WebpEncoder::DoTransformMemcpy(Media::PixelMap &pixelMap, char* dst, int co
 
     for (int32_t h = 0; h < height; h++) {
         transform_scanline_memcpy(reinterpret_cast<char*>(&dst[h * stride]),
-            reinterpret_cast<const char*>(&src[h * rowBytes]),
-            width, componentsNum);
+            reinterpret_cast<const char*>(&src[h * rowBytes]), width, componentsNum);
     }
 
     IMAGE_LOGD("DoTransformMemcpy OUT");
     return true;
 }
 
-bool WebpEncoder::DoTransformRGBX(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformRGBX(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformRGBX IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -441,8 +440,8 @@ bool WebpEncoder::DoTransformRGBX(Media::PixelMap &pixelMap, char* dst, int comp
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformRGBX, pixel convert in adapter failed.");
         return false;
     }
@@ -451,19 +450,19 @@ bool WebpEncoder::DoTransformRGBX(Media::PixelMap &pixelMap, char* dst, int comp
     return true;
 }
 
-bool WebpEncoder::DoTransformRgbA(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformRgbA(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformRgbA IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -473,8 +472,8 @@ bool WebpEncoder::DoTransformRgbA(Media::PixelMap &pixelMap, char* dst, int comp
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformRgbA, pixel convert in adapter failed.");
         return false;
     }
@@ -483,19 +482,19 @@ bool WebpEncoder::DoTransformRgbA(Media::PixelMap &pixelMap, char* dst, int comp
     return true;
 }
 
-bool WebpEncoder::DoTransformBGRX(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformBGRX(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformBGRX IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -505,8 +504,8 @@ bool WebpEncoder::DoTransformBGRX(Media::PixelMap &pixelMap, char* dst, int comp
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformBGRX, pixel convert in adapter failed.");
         return false;
     }
@@ -515,19 +514,19 @@ bool WebpEncoder::DoTransformBGRX(Media::PixelMap &pixelMap, char* dst, int comp
     return true;
 }
 
-bool WebpEncoder::DoTransformBGRA(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformBGRA(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformBGRA IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -537,8 +536,8 @@ bool WebpEncoder::DoTransformBGRA(Media::PixelMap &pixelMap, char* dst, int comp
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformBGRA, pixel convert in adapter failed.");
         return false;
     }
@@ -547,19 +546,19 @@ bool WebpEncoder::DoTransformBGRA(Media::PixelMap &pixelMap, char* dst, int comp
     return true;
 }
 
-bool WebpEncoder::DoTransformBgrA(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformBgrA(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformBgrA IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -569,8 +568,8 @@ bool WebpEncoder::DoTransformBgrA(Media::PixelMap &pixelMap, char* dst, int comp
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformBgrA, pixel convert in adapter failed.");
         return false;
     }
@@ -579,19 +578,19 @@ bool WebpEncoder::DoTransformBgrA(Media::PixelMap &pixelMap, char* dst, int comp
     return true;
 }
 
-bool WebpEncoder::DoTransformF16To8888(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformF16To8888(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformF16To8888 IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -601,8 +600,8 @@ bool WebpEncoder::DoTransformF16To8888(Media::PixelMap &pixelMap, char* dst, int
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformF16To8888, pixel convert in adapter failed.");
         return false;
     }
@@ -611,19 +610,19 @@ bool WebpEncoder::DoTransformF16To8888(Media::PixelMap &pixelMap, char* dst, int
     return true;
 }
 
-bool WebpEncoder::DoTransformF16pTo8888(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformF16pTo8888(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformF16pTo8888 IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -633,8 +632,8 @@ bool WebpEncoder::DoTransformF16pTo8888(Media::PixelMap &pixelMap, char* dst, in
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformF16pTo8888, pixel convert in adapter failed.");
         return false;
     }
@@ -643,19 +642,19 @@ bool WebpEncoder::DoTransformF16pTo8888(Media::PixelMap &pixelMap, char* dst, in
     return true;
 }
 
-bool WebpEncoder::DoTransformArgbToRgb(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformArgbToRgb(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformArgbToRgb IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::ARGB_8888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::ARGB_8888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -665,8 +664,8 @@ bool WebpEncoder::DoTransformArgbToRgb(Media::PixelMap &pixelMap, char* dst, int
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformArgbToRgb, pixel convert in adapter failed.");
         return false;
     }
@@ -675,19 +674,19 @@ bool WebpEncoder::DoTransformArgbToRgb(Media::PixelMap &pixelMap, char* dst, int
     return true;
 }
 
-bool WebpEncoder::DoTransformArgbToRgba(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformArgbToRgba(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformArgbToRgba IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::ARGB_8888, pixelMap.GetAlphaType());
+    const ImageInfo srcInfo =
+        MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::ARGB_8888, pixelMap.GetAlphaType());
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, pixelMap.GetAlphaType());
+    const ImageInfo dstInfo =
+        MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, pixelMap.GetAlphaType());
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -697,8 +696,8 @@ bool WebpEncoder::DoTransformArgbToRgba(Media::PixelMap &pixelMap, char* dst, in
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformArgbToRgba, pixel convert in adapter failed.");
         return false;
     }
@@ -707,19 +706,19 @@ bool WebpEncoder::DoTransformArgbToRgba(Media::PixelMap &pixelMap, char* dst, in
     return true;
 }
 
-bool WebpEncoder::DoTransformRGB565(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformRGB565(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformRGB565 IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGB_565, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGB_565, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -729,8 +728,8 @@ bool WebpEncoder::DoTransformRGB565(Media::PixelMap &pixelMap, char* dst, int co
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformRGB565, pixel convert in adapter failed.");
         return false;
     }
@@ -739,19 +738,19 @@ bool WebpEncoder::DoTransformRGB565(Media::PixelMap &pixelMap, char* dst, int co
     return true;
 }
 
-bool WebpEncoder::DoTransformGray(Media::PixelMap &pixelMap, char* dst, int componentsNum)
+bool WebpEncoder::DoTransformGray(Media::PixelMap& pixelMap, char* dst, int componentsNum)
 {
     IMAGE_LOGD("DoTransformGray IN");
 
-    const void *srcPixels = pixelMap.GetPixels();
+    const void* srcPixels = pixelMap.GetPixels();
     uint32_t srcRowBytes = pixelMap.GetRowBytes();
-    const ImageInfo srcInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo srcInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
-    void *dstPixels = dst;
+    void* dstPixels = dst;
     uint32_t dstRowBytes = pixelMap.GetWidth() * componentsNum;
-    const ImageInfo dstInfo = MakeImageInfo(pixelMap.GetWidth(), pixelMap.GetHeight(),
-        PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
+    const ImageInfo dstInfo = MakeImageInfo(
+        pixelMap.GetWidth(), pixelMap.GetHeight(), PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
 
     ShowTransformParam(srcInfo, srcRowBytes, dstInfo, dstRowBytes, componentsNum);
 
@@ -761,8 +760,8 @@ bool WebpEncoder::DoTransformGray(Media::PixelMap &pixelMap, char* dst, int comp
     }
 
     const Position dstPos;
-    if (!PixelConvertAdapter::WritePixelsConvert(srcPixels, srcRowBytes, srcInfo,
-        dstPixels, dstPos, dstRowBytes, dstInfo)) {
+    if (!PixelConvertAdapter::WritePixelsConvert(
+            srcPixels, srcRowBytes, srcInfo, dstPixels, dstPos, dstRowBytes, dstInfo)) {
         IMAGE_LOGE("DoTransformGray, pixel convert in adapter failed.");
         return false;
     }
@@ -774,31 +773,23 @@ bool WebpEncoder::DoTransformGray(Media::PixelMap &pixelMap, char* dst, int comp
 ImageInfo WebpEncoder::MakeImageInfo(int width, int height, PixelFormat pf, AlphaType at, ColorSpace cs)
 {
     ImageInfo info = {
-        .size = {
-            .width = width,
-            .height = height
-        },
-        .pixelFormat = pf,
-        .colorSpace = cs,
-        .alphaType = at
+        .size = { .width = width, .height = height }, .pixelFormat = pf, .colorSpace = cs, .alphaType = at
     };
 
     return info;
 }
 
-void WebpEncoder::ShowTransformParam(const ImageInfo &srcInfo, const uint32_t &srcRowBytes,
-    const ImageInfo &dstInfo, const uint32_t &dstRowBytes, const int &componentsNum)
+void WebpEncoder::ShowTransformParam(const ImageInfo& srcInfo, const uint32_t& srcRowBytes, const ImageInfo& dstInfo,
+    const uint32_t& dstRowBytes, const int& componentsNum)
 {
     IMAGE_LOGD("src(width=%{public}u, height=%{public}u, rowBytes=%{public}u,"
-        " pixelFormat=%{public}u, colorspace=%{public}d, alphaType=%{public}d, baseDensity=%{public}d), "
-        "dst(width=%{public}u, height=%{public}u, rowBytes=%{public}u,"
-        " pixelFormat=%{public}u, colorspace=%{public}d, alphaType=%{public}d, baseDensity=%{public}d), "
-        "componentsNum=%{public}d",
-        srcInfo.size.width, srcInfo.size.height, srcRowBytes,
-        srcInfo.pixelFormat, srcInfo.colorSpace, srcInfo.alphaType, srcInfo.baseDensity,
-        dstInfo.size.width, dstInfo.size.height, dstRowBytes,
-        dstInfo.pixelFormat, dstInfo.colorSpace, dstInfo.alphaType, dstInfo.baseDensity,
-        componentsNum);
+               " pixelFormat=%{public}u, colorspace=%{public}d, alphaType=%{public}d, baseDensity=%{public}d), "
+               "dst(width=%{public}u, height=%{public}u, rowBytes=%{public}u,"
+               " pixelFormat=%{public}u, colorspace=%{public}d, alphaType=%{public}d, baseDensity=%{public}d), "
+               "componentsNum=%{public}d",
+        srcInfo.size.width, srcInfo.size.height, srcRowBytes, srcInfo.pixelFormat, srcInfo.colorSpace,
+        srcInfo.alphaType, srcInfo.baseDensity, dstInfo.size.width, dstInfo.size.height, dstRowBytes,
+        dstInfo.pixelFormat, dstInfo.colorSpace, dstInfo.alphaType, dstInfo.baseDensity, componentsNum);
 }
 } // namespace ImagePlugin
 } // namespace OHOS

@@ -74,7 +74,7 @@ static DecodeDynamicRange ParseImageDynamicRange(int32_t val)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions **options)
+Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions** options)
 {
     *options = new OH_DecodingOptions();
     if (*options == nullptr) {
@@ -84,8 +84,7 @@ Image_ErrorCode OH_DecodingOptions_Create(OH_DecodingOptions **options)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
-    int32_t *pixelFormat)
+Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions* options, int32_t* pixelFormat)
 {
     if (options == nullptr || pixelFormat == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -95,8 +94,7 @@ Image_ErrorCode OH_DecodingOptions_GetPixelFormat(OH_DecodingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
-    int32_t pixelFormat)
+Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions* options, int32_t pixelFormat)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -106,7 +104,7 @@ Image_ErrorCode OH_DecodingOptions_SetPixelFormat(OH_DecodingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_t *index)
+Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions* options, uint32_t* index)
 {
     if (options == nullptr || index == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -116,7 +114,7 @@ Image_ErrorCode OH_DecodingOptions_GetIndex(OH_DecodingOptions *options, uint32_
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_t index)
+Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions* options, uint32_t index)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -126,7 +124,7 @@ Image_ErrorCode OH_DecodingOptions_SetIndex(OH_DecodingOptions *options, uint32_
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float *rotate)
+Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions* options, float* rotate)
 {
     if (options == nullptr || rotate == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -136,7 +134,7 @@ Image_ErrorCode OH_DecodingOptions_GetRotate(OH_DecodingOptions *options, float 
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float rotate)
+Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions* options, float rotate)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -146,8 +144,7 @@ Image_ErrorCode OH_DecodingOptions_SetRotate(OH_DecodingOptions *options, float 
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
-    Image_Size *desiredSize)
+Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions* options, Image_Size* desiredSize)
 {
     if (options == nullptr || desiredSize == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -158,8 +155,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredSize(OH_DecodingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
-    Image_Size *desiredSize)
+Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions* options, Image_Size* desiredSize)
 {
     if (options == nullptr || desiredSize == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -170,8 +166,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredSize(OH_DecodingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
-    Image_Region *desiredRegion)
+Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions* options, Image_Region* desiredRegion)
 {
     if (options == nullptr || desiredRegion == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -184,8 +179,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredRegion(OH_DecodingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
-    Image_Region *desiredRegion)
+Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions* options, Image_Region* desiredRegion)
 {
     if (options == nullptr || desiredRegion == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -198,8 +192,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredRegion(OH_DecodingOptions *options,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *options,
-    int32_t *desiredDynamicRange)
+Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions* options, int32_t* desiredDynamicRange)
 {
     if (options == nullptr || desiredDynamicRange == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -209,8 +202,7 @@ Image_ErrorCode OH_DecodingOptions_GetDesiredDynamicRange(OH_DecodingOptions *op
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *options,
-    int32_t desiredDynamicRange)
+Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions* options, int32_t desiredDynamicRange)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -220,7 +212,7 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *op
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions *options)
+Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions* options)
 {
     if (options == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -230,7 +222,7 @@ Image_ErrorCode OH_DecodingOptions_Release(OH_DecodingOptions *options)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info **info)
+Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info** info)
 {
     *info = new OH_ImageSource_Info();
     if (*info == nullptr) {
@@ -240,7 +232,7 @@ Image_ErrorCode OH_ImageSourceInfo_Create(OH_ImageSource_Info **info)
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t *width)
+Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info* info, uint32_t* width)
 {
     if (info == nullptr || width == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -250,7 +242,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetWidth(OH_ImageSource_Info *info, uint32_t 
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t *height)
+Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info* info, uint32_t* height)
 {
     if (info == nullptr || height == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -260,7 +252,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetHeight(OH_ImageSource_Info *info, uint32_t
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bool *isHdr)
+Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info* info, bool* isHdr)
 {
     if (info == nullptr || isHdr == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -270,7 +262,7 @@ Image_ErrorCode OH_ImageSourceInfo_GetDynamicRange(OH_ImageSource_Info *info, bo
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceInfo_Release(OH_ImageSource_Info *info)
+Image_ErrorCode OH_ImageSourceInfo_Release(OH_ImageSource_Info* info)
 {
     if (info == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -279,18 +271,16 @@ Image_ErrorCode OH_ImageSourceInfo_Release(OH_ImageSource_Info *info)
     return IMAGE_SUCCESS;
 }
 
-
-std::string OH_ImageSourceNative::UrlToPath(const std::string &path)
+std::string OH_ImageSourceNative::UrlToPath(const std::string& path)
 {
     const std::string filePrefix = "file://";
-    if (path.size() > filePrefix.size() &&
-        (path.compare(0, filePrefix.size(), filePrefix) == 0)) {
+    if (path.size() > filePrefix.size() && (path.compare(0, filePrefix.size(), filePrefix) == 0)) {
         return path.substr(filePrefix.size());
     }
     return path;
 }
 
-static void ParseDecodingOps(DecodeOptions &decOps, struct OH_DecodingOptions *ops)
+static void ParseDecodingOps(DecodeOptions& decOps, struct OH_DecodingOptions* ops)
 {
     if (ops->sampleSize != INVALID_SAMPLE_SIZE) {
         decOps.sampleSize = ops->sampleSize;
@@ -320,14 +310,14 @@ static void ParseDecodingOps(DecodeOptions &decOps, struct OH_DecodingOptions *o
     }
 }
 
-static void ParseImageSourceInfo(struct OH_ImageSource_Info *source, const ImageInfo &info)
+static void ParseImageSourceInfo(struct OH_ImageSource_Info* source, const ImageInfo& info)
 {
     source->width = info.size.width;
     source->height = info.size.height;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char *uri, size_t uriSize, OH_ImageSourceNative **res)
+Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char* uri, size_t uriSize, OH_ImageSourceNative** res)
 {
     if (uri == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -352,7 +342,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromUri(char *uri, size_t uriSize, OH
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNative **res)
+Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNative** res)
 {
     SourceOptions options;
     auto imageSource = new OH_ImageSourceNative(fd, options);
@@ -369,7 +359,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromFd(int32_t fd, OH_ImageSourceNati
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t *data, size_t dataSize, OH_ImageSourceNative **res)
+Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t* data, size_t dataSize, OH_ImageSourceNative** res)
 {
     if (data == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -390,7 +380,7 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromData(uint8_t *data, size_t dataSi
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor *rawFile, OH_ImageSourceNative **res)
+Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor* rawFile, OH_ImageSourceNative** res)
 {
     if (rawFile == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -409,8 +399,8 @@ Image_ErrorCode OH_ImageSourceNative_CreateFromRawFile(RawFileDescriptor *rawFil
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source, OH_DecodingOptions *ops,
-    OH_PixelmapNative **pixelmap)
+Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(
+    OH_ImageSourceNative* source, OH_DecodingOptions* ops, OH_PixelmapNative** pixelmap)
 {
     if (source == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -422,7 +412,7 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source
         ParseDecodingOps(decOps, ops);
         index = ops->index;
     } else {
-        OH_DecodingOptions localOps{};
+        OH_DecodingOptions localOps {};
         ParseDecodingOps(decOps, &localOps);
     }
     std::unique_ptr<PixelMap> tmpPixelmap = source->GetInnerImageSource()->CreatePixelMapEx(index, decOps, errorCode);
@@ -430,14 +420,14 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmap(OH_ImageSourceNative *source
         return IMAGE_UNSUPPORTED_OPERATION;
     }
     std::shared_ptr<PixelMap> nativePixelmap = std::move(tmpPixelmap);
-    OH_PixelmapNative *stPixMap = new OH_PixelmapNative(nativePixelmap);
+    OH_PixelmapNative* stPixMap = new OH_PixelmapNative(nativePixelmap);
     *pixelmap = stPixMap;
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative *source, OH_DecodingOptions *ops,
-    OH_PixelmapNative *resVecPixMap[], size_t outSize)
+Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(
+    OH_ImageSourceNative* source, OH_DecodingOptions* ops, OH_PixelmapNative* resVecPixMap[], size_t outSize)
 {
     if (source == nullptr || ops == nullptr || resVecPixMap == nullptr || outSize == SIZE_ZERO) {
         return IMAGE_BAD_PARAMETER;
@@ -454,17 +444,17 @@ Image_ErrorCode OH_ImageSourceNative_CreatePixelmapList(OH_ImageSourceNative *so
         return IMAGE_BAD_PARAMETER;
     }
     size_t index = 0;
-    for (auto &item : *pixelmapList) {
+    for (auto& item : *pixelmapList) {
         std::shared_ptr<PixelMap> tempPixMap = std::move(item);
-        OH_PixelmapNative *stPixMap = new OH_PixelmapNative(tempPixMap);
+        OH_PixelmapNative* stPixMap = new OH_PixelmapNative(tempPixMap);
         resVecPixMap[index] = stPixMap;
-        index ++;
+        index++;
     }
     return IMAGE_SUCCESS;
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *source, int32_t *delayTimeList, size_t size)
+Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative* source, int32_t* delayTimeList, size_t size)
 {
     if (source == nullptr || delayTimeList == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -485,8 +475,8 @@ Image_ErrorCode OH_ImageSourceNative_GetDelayTimeList(OH_ImageSourceNative *sour
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative *source, int32_t index,
-    struct OH_ImageSource_Info *info)
+Image_ErrorCode OH_ImageSourceNative_GetImageInfo(
+    OH_ImageSourceNative* source, int32_t index, struct OH_ImageSource_Info* info)
 {
     if (source == nullptr || info == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -502,8 +492,8 @@ Image_ErrorCode OH_ImageSourceNative_GetImageInfo(OH_ImageSourceNative *source, 
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *source, Image_String *key,
-    Image_String *value)
+Image_ErrorCode OH_ImageSourceNative_GetImageProperty(
+    OH_ImageSourceNative* source, Image_String* key, Image_String* value)
 {
     if (source == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -528,7 +518,7 @@ Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *sour
         return IMAGE_BAD_PARAMETER;
     }
     value->size = (value->size == SIZE_ZERO) ? val.size() : value->size;
-    value->data = static_cast<char *>(malloc(value->size));
+    value->data = static_cast<char*>(malloc(value->size));
     if (value->data == nullptr) {
         return IMAGE_ALLOC_FAILED;
     }
@@ -539,8 +529,8 @@ Image_ErrorCode OH_ImageSourceNative_GetImageProperty(OH_ImageSourceNative *sour
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *source, Image_String *key,
-    Image_String *value)
+Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(
+    OH_ImageSourceNative* source, Image_String* key, Image_String* value)
 {
     if (source == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -564,11 +554,11 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *s
     if (!(source->filePath_.empty())) {
         errorCode = source->GetInnerImageSource()->ModifyImageProperty(DEFAULT_INDEX, keyStr, val, source->filePath_);
     } else if (source->fileDescriptor_ != INVALID_FD) {
-        errorCode = source->GetInnerImageSource()->ModifyImageProperty(DEFAULT_INDEX, keyStr, val,
-            source->fileDescriptor_);
+        errorCode =
+            source->GetInnerImageSource()->ModifyImageProperty(DEFAULT_INDEX, keyStr, val, source->fileDescriptor_);
     } else if (source->fileBuffer_ != nullptr && source->fileBufferSize_ != 0) {
-        errorCode = source->GetInnerImageSource()->ModifyImageProperty(DEFAULT_INDEX, keyStr, val,
-            static_cast<uint8_t *>(source->fileBuffer_), source->fileBufferSize_);
+        errorCode = source->GetInnerImageSource()->ModifyImageProperty(
+            DEFAULT_INDEX, keyStr, val, static_cast<uint8_t*>(source->fileBuffer_), source->fileBufferSize_);
     } else {
         return IMAGE_BAD_PARAMETER;
     }
@@ -579,7 +569,7 @@ Image_ErrorCode OH_ImageSourceNative_ModifyImageProperty(OH_ImageSourceNative *s
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative *source, uint32_t *frameCount)
+Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative* source, uint32_t* frameCount)
 {
     if (source == nullptr || frameCount == nullptr) {
         return IMAGE_BAD_PARAMETER;
@@ -593,7 +583,7 @@ Image_ErrorCode OH_ImageSourceNative_GetFrameCount(OH_ImageSourceNative *source,
 }
 
 MIDK_EXPORT
-Image_ErrorCode OH_ImageSourceNative_Release(OH_ImageSourceNative *source)
+Image_ErrorCode OH_ImageSourceNative_Release(OH_ImageSourceNative* source)
 {
     if (source == nullptr) {
         return IMAGE_BAD_PARAMETER;

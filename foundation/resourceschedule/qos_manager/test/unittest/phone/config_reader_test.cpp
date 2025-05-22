@@ -31,29 +31,19 @@ public:
     void TearDown();
 };
 
-void ConfigReaderTest::SetUpTestCase()
-{
-}
+void ConfigReaderTest::SetUpTestCase() {}
 
-void ConfigReaderTest::TearDownTestCase()
-{
-}
+void ConfigReaderTest::TearDownTestCase() {}
 
-void ConfigReaderTest::SetUp()
-{
-}
+void ConfigReaderTest::SetUp() {}
 
-void ConfigReaderTest::TearDown()
-{
-}
+void ConfigReaderTest::TearDown() {}
 
 /**
  * @tc.name: ConfigReaderTest
  * @tc.desc: Test whether the ConfigReader interface are normal.
  * @tc.type: FUNC
  */
-HWTEST_F(ConfigReaderTest, ConfigReaderTest, TestSize.Level1)
-{
-}
-}
-}
+HWTEST_F(ConfigReaderTest, ConfigReaderTest, TestSize.Level1) {}
+} // namespace FFRT_TEST
+} // namespace OHOS

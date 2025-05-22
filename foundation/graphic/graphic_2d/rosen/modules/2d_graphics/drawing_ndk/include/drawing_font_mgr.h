@@ -144,8 +144,8 @@ OH_Drawing_FontStyleSet* OH_Drawing_FontMgrMatchFamily(OH_Drawing_FontMgr*, cons
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyle(OH_Drawing_FontMgr*,
-    const char* familyName, OH_Drawing_FontStyleStruct fontStyle);
+OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyle(
+    OH_Drawing_FontMgr*, const char* familyName, OH_Drawing_FontStyleStruct fontStyle);
 
 /**
  * @brief Get the pointer to an <b>OH_Drawing_Typeface</b> object for the given character.
@@ -176,7 +176,7 @@ OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyleCharacter(OH_Drawing_Font
  */
 OH_Drawing_Typeface* OH_Drawing_FontStyleSetCreateTypeface(OH_Drawing_FontStyleSet*, int index);
 
- /**
+/**
  * @brief Get font style for the specified typeface.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
@@ -187,10 +187,9 @@ OH_Drawing_Typeface* OH_Drawing_FontStyleSetCreateTypeface(OH_Drawing_FontStyleS
  * @since 12
  * @version 1.0
  */
-OH_Drawing_FontStyleStruct OH_Drawing_FontStyleSetGetStyle(OH_Drawing_FontStyleSet*, int32_t index,
-    char** styleName);
+OH_Drawing_FontStyleStruct OH_Drawing_FontStyleSetGetStyle(OH_Drawing_FontStyleSet*, int32_t index, char** styleName);
 
- /**
+/**
  * @brief Releases the memory styleName string.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
@@ -210,8 +209,8 @@ void OH_Drawing_FontStyleSetFreeStyleName(char** styleName);
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_FontStyleSetMatchStyle(OH_Drawing_FontStyleSet*,
-    OH_Drawing_FontStyleStruct fontStyleStruct);
+OH_Drawing_Typeface* OH_Drawing_FontStyleSetMatchStyle(
+    OH_Drawing_FontStyleSet*, OH_Drawing_FontStyleStruct fontStyleStruct);
 
 /**
  * @brief Get the count of typeface.

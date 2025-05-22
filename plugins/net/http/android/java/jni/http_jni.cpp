@@ -83,4 +83,4 @@ std::string HttpJni::GetCacheDirJni()
     }
     return cacheDir;
 }
-} // OHOS::NetStack::Http
+} // namespace OHOS::NetStack::Http

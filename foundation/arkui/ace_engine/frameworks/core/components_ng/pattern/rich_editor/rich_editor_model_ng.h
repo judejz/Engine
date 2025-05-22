@@ -34,8 +34,8 @@ public:
     void SetOnDeleteComplete(std::function<void()>&& func) override;
     void SetCustomKeyboard(std::function<void()>&& func, bool supportAvoidance) override;
     void SetCopyOption(CopyOptions& copyOptions) override;
-    void BindSelectionMenu(TextSpanType& editorType, TextResponseType& responseType,
-        std::function<void()>& buildFunc, SelectMenuParam& menuParam) override;
+    void BindSelectionMenu(TextSpanType& editorType, TextResponseType& responseType, std::function<void()>& buildFunc,
+        SelectMenuParam& menuParam) override;
     void SetOnPaste(std::function<void(NG::TextCommonEvent&)>&& func) override;
     void SetPlaceholder(PlaceholderOptions& options) override;
     void SetTextDetectEnable(bool value) override;
@@ -48,14 +48,14 @@ public:
     void SetOnDidChange(std::function<void(const RichEditorChangeValue&)>&& func) override;
     void SetOnCut(std::function<void(NG::TextCommonEvent&)>&& func) override;
     void SetOnCopy(std::function<void(NG::TextCommonEvent&)>&& func) override;
-    void SetSelectionMenuOptions(const OnCreateMenuCallback&& onCreateMenuCallback,
-        const OnMenuItemClickCallback&& onMenuItemClick) override;
+    void SetSelectionMenuOptions(
+        const OnCreateMenuCallback&& onCreateMenuCallback, const OnMenuItemClickCallback&& onMenuItemClick) override;
     void SetRequestKeyboardOnFocus(bool needToRequest) override;
 
     static void SetTextDetectEnable(FrameNode* frameNode, bool value);
     static void SetTextDetectConfig(FrameNode* frameNode, const TextDetectConfig& textDetectConfig);
-    static void SetOnIMEInputComplete(FrameNode* frameNode,
-        std::function<void(const RichEditorAbstractSpanResult&)>&& callback);
+    static void SetOnIMEInputComplete(
+        FrameNode* frameNode, std::function<void(const RichEditorAbstractSpanResult&)>&& callback);
     static void SetOnDidIMEInput(FrameNode* frameNode, std::function<void(const TextRange&)>&& callback);
     static void SetCopyOption(FrameNode* frameNode, CopyOptions& copyOptions);
     static void SetOnSelectionChange(FrameNode* frameNode, std::function<void(const BaseEventInfo*)>&& callback);

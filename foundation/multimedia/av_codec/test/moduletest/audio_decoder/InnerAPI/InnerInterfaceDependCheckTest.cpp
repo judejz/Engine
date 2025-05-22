@@ -47,17 +47,17 @@ constexpr int64_t BITS_RATE = 320000;
 constexpr int32_t BITS_PER_CODED_SAMPLE = 24;
 constexpr int32_t DEFAULT_SIZE = 100;
 
-int32_t Create(AudioDecoderDemo *decoderDemo)
+int32_t Create(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->InnerCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
 }
 
-int32_t SetCallback(AudioDecoderDemo *decoderDemo, std::shared_ptr<InnerADecDemoCallback> cb_)
+int32_t SetCallback(AudioDecoderDemo* decoderDemo, std::shared_ptr<InnerADecDemoCallback> cb_)
 {
     return decoderDemo->InnerSetCallback(cb_);
 }
 
-int32_t Configure(AudioDecoderDemo *decoderDemo)
+int32_t Configure(AudioDecoderDemo* decoderDemo)
 {
     Format format;
     format.PutLongValue(MediaDescriptionKey::MD_KEY_BITRATE, BITS_RATE);
@@ -68,32 +68,32 @@ int32_t Configure(AudioDecoderDemo *decoderDemo)
     return decoderDemo->InnerConfigure(format);
 }
 
-int32_t Prepare(AudioDecoderDemo *decoderDemo)
+int32_t Prepare(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->InnerPrepare();
 }
 
-int32_t Start(AudioDecoderDemo *decoderDemo)
+int32_t Start(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->InnerStart();
 }
 
-int32_t Flush(AudioDecoderDemo *decoderDemo)
+int32_t Flush(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->InnerFlush();
 }
 
-int32_t Reset(AudioDecoderDemo *decoderDemo)
+int32_t Reset(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->InnerReset();
 }
 
-uint32_t GetInputIndex(AudioDecoderDemo *decoderDemo)
+uint32_t GetInputIndex(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->NativeGetInputIndex();
 }
 
-int32_t QueueInputBuffer(AudioDecoderDemo *decoderDemo, uint32_t index)
+int32_t QueueInputBuffer(AudioDecoderDemo* decoderDemo, uint32_t index)
 {
     AVCodecBufferInfo info;
     AVCodecBufferFlag flag;
@@ -106,12 +106,12 @@ int32_t QueueInputBuffer(AudioDecoderDemo *decoderDemo, uint32_t index)
     return decoderDemo->InnerQueueInputBuffer(index, info, flag);
 }
 
-int32_t Stop(AudioDecoderDemo *decoderDemo)
+int32_t Stop(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->InnerStop();
 }
 
-int32_t Destroy(AudioDecoderDemo *decoderDemo)
+int32_t Destroy(AudioDecoderDemo* decoderDemo)
 {
     return decoderDemo->InnerDestroy();
 }
@@ -124,7 +124,7 @@ int32_t Destroy(AudioDecoderDemo *decoderDemo)
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_001, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -149,7 +149,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_002, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -177,7 +177,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_003, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -208,7 +208,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_004, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -242,7 +242,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_005, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -280,7 +280,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_006, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -317,7 +317,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_007, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -354,7 +354,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_008, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -394,7 +394,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_009, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -419,7 +419,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_010, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -450,7 +450,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_011, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -484,7 +484,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_012, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -522,7 +522,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_013, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -559,7 +559,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_014, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -596,7 +596,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_015, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -636,7 +636,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_016, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -661,7 +661,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_017, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -692,7 +692,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_018, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -730,7 +730,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_019, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -767,7 +767,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_020, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -804,7 +804,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_021, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -844,7 +844,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_022, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -869,7 +869,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_023, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -900,7 +900,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_024, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -938,7 +938,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_025, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -975,7 +975,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_026, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1012,7 +1012,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_027, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1052,7 +1052,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_028, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1077,7 +1077,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_029, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1109,7 +1109,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_030, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1143,7 +1143,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_031, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1180,7 +1180,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_032, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1219,7 +1219,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_033, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1256,7 +1256,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_034, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1296,7 +1296,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_035, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1320,7 +1320,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_036, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1350,7 +1350,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_037, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1382,7 +1382,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_038, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1419,7 +1419,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_039, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1454,7 +1454,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_040, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1489,7 +1489,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_041, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1527,7 +1527,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_042, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1552,7 +1552,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_043, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1584,7 +1584,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_044, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1619,7 +1619,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_045, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1658,7 +1658,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_046, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1696,7 +1696,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_047, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1737,7 +1737,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_048, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1775,7 +1775,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_049, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1816,7 +1816,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_050, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1855,7 +1855,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_051, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1891,7 +1891,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_052, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1929,7 +1929,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_053, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -1970,7 +1970,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_054, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 
@@ -2008,7 +2008,7 @@ HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_D
  */
 HWTEST_F(InnerInterfaceDependCheckTest, SUB_MULTIMEDIA_AUDIO_DECODER_INTERFACE_DEPEND_CHECK_055, TestSize.Level2)
 {
-    AudioDecoderDemo *decoderDemo = new AudioDecoderDemo();
+    AudioDecoderDemo* decoderDemo = new AudioDecoderDemo();
     int32_t ret = Create(decoderDemo);
     ASSERT_EQ(AVCS_ERR_OK, ret);
 

@@ -25,7 +25,7 @@
 #include "ffmpeg_converter.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegVorbisEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioFFMpegVorbisEncoderPlugin" };
 constexpr uint8_t EXTRADATA_FIRST_CHAR = 2;
 constexpr int COMMENT_HEADER_LENGTH = 16;
 constexpr int COMMENT_HEADER_PADDING_LENGTH = 8;
@@ -42,14 +42,15 @@ constexpr int32_t MAX_CHANNELS = 8;
 constexpr int32_t MIN_SAMPLE_RATE = 8000;
 constexpr int32_t MAX_SAMPLE_RATE = 192000;
 static std::set<OHOS::MediaAVCodec::AudioSampleFormat> supportedSampleFormats = {
-    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE,
-    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_F32LE};
-}
+    OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_S16LE, OHOS::MediaAVCodec::AudioSampleFormat::SAMPLE_F32LE
+};
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 AudioFFMpegVorbisDecoderPlugin::AudioFFMpegVorbisDecoderPlugin()
-    : basePlugin(std::make_unique<AudioFfmpegDecoderPlugin>()), channels_(0) {}
+    : basePlugin(std::make_unique<AudioFfmpegDecoderPlugin>()), channels_(0)
+{}
 
 AudioFFMpegVorbisDecoderPlugin::~AudioFFMpegVorbisDecoderPlugin()
 {
@@ -59,7 +60,7 @@ AudioFFMpegVorbisDecoderPlugin::~AudioFFMpegVorbisDecoderPlugin()
     }
 }
 
-bool AudioFFMpegVorbisDecoderPlugin::CheckSampleFormat(const Format &format)
+bool AudioFFMpegVorbisDecoderPlugin::CheckSampleFormat(const Format& format)
 {
     int32_t sampleFormat;
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, sampleFormat)) {
@@ -85,7 +86,7 @@ bool AudioFFMpegVorbisDecoderPlugin::CheckSampleFormat(const Format &format)
     return true;
 }
 
-bool AudioFFMpegVorbisDecoderPlugin::CheckChannelCount(const Format &format)
+bool AudioFFMpegVorbisDecoderPlugin::CheckChannelCount(const Format& format)
 {
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, channels_)) {
         AVCODEC_LOGE("parameter channel_count missing");
@@ -98,7 +99,7 @@ bool AudioFFMpegVorbisDecoderPlugin::CheckChannelCount(const Format &format)
     return true;
 }
 
-bool AudioFFMpegVorbisDecoderPlugin::CheckSampleRate(const Format &format) const
+bool AudioFFMpegVorbisDecoderPlugin::CheckSampleRate(const Format& format) const
 {
     int32_t sampleRate;
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, sampleRate)) {
@@ -112,7 +113,7 @@ bool AudioFFMpegVorbisDecoderPlugin::CheckSampleRate(const Format &format) const
     return true;
 }
 
-bool AudioFFMpegVorbisDecoderPlugin::CheckFormat(const Format &format)
+bool AudioFFMpegVorbisDecoderPlugin::CheckFormat(const Format& format)
 {
     if (!CheckChannelCount(format) || !CheckSampleFormat(format) || !CheckSampleRate(format)) {
         return false;
@@ -123,12 +124,12 @@ bool AudioFFMpegVorbisDecoderPlugin::CheckFormat(const Format &format)
 void AudioFFMpegVorbisDecoderPlugin::GetExtradataSize(size_t idSize, size_t setupSize) const
 {
     auto codecCtx = basePlugin->GetCodecContext();
-    auto extradata_size = 1 + (1 + idSize/NUMBER_PER_BYTES + idSize) +
-                            (1 + COMMENT_HEADER_LENGTH / NUMBER_PER_BYTES + COMMENT_HEADER_LENGTH) + setupSize;
+    auto extradata_size = 1 + (1 + idSize / NUMBER_PER_BYTES + idSize) +
+                          (1 + COMMENT_HEADER_LENGTH / NUMBER_PER_BYTES + COMMENT_HEADER_LENGTH) + setupSize;
     codecCtx->extradata_size = static_cast<int32_t>(extradata_size);
 }
 
-int AudioFFMpegVorbisDecoderPlugin::PutHeaderLength(uint8_t *p, size_t value) const
+int AudioFFMpegVorbisDecoderPlugin::PutHeaderLength(uint8_t* p, size_t value) const
 {
     int n = 0;
     while (value >= 0xff) {
@@ -156,17 +157,17 @@ void AudioFFMpegVorbisDecoderPlugin::PutCommentHeader(int offset) const
     data[pos] = COMMENT_HEADER_LAST_CHAR;
 }
 
-int32_t AudioFFMpegVorbisDecoderPlugin::GenExtradata(const Format &format) const
+int32_t AudioFFMpegVorbisDecoderPlugin::GenExtradata(const Format& format) const
 {
     AVCODEC_LOGD("GenExtradata start");
     size_t idSize;
-    uint8_t *idHeader;
+    uint8_t* idHeader;
     if (!format.GetBuffer(MediaDescriptionKey::MD_KEY_IDENTIFICATION_HEADER.data(), &idHeader, idSize)) {
         AVCODEC_LOGE("identification header not available.");
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL;
     }
     size_t setupSize;
-    uint8_t *setupHeader;
+    uint8_t* setupHeader;
     if (!format.GetBuffer(MediaDescriptionKey::MD_KEY_SETUP_HEADER.data(), &setupHeader, setupSize)) {
         AVCODEC_LOGE("setup header not available.");
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL;
@@ -197,7 +198,7 @@ int32_t AudioFFMpegVorbisDecoderPlugin::GenExtradata(const Format &format) const
     offset += COMMENT_HEADER_LENGTH;
 
     // put setup header
-    ret =memcpy_s(codecCtx->extradata + offset, codecCtx->extradata_size - offset, setupHeader, setupSize);
+    ret = memcpy_s(codecCtx->extradata + offset, codecCtx->extradata_size - offset, setupHeader, setupSize);
     if (ret != 0) {
         AVCODEC_LOGE("memory copy failed: %{public}d", ret);
         return AVCodecServiceErrCode::AVCS_ERR_UNKNOWN;
@@ -211,7 +212,7 @@ int32_t AudioFFMpegVorbisDecoderPlugin::GenExtradata(const Format &format) const
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioFFMpegVorbisDecoderPlugin::Init(const Format &format)
+int32_t AudioFFMpegVorbisDecoderPlugin::Init(const Format& format)
 {
     if (!CheckFormat(format)) {
         return AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL;
@@ -237,12 +238,12 @@ int32_t AudioFFMpegVorbisDecoderPlugin::Init(const Format &format)
     return basePlugin->OpenContext();
 }
 
-int32_t AudioFFMpegVorbisDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioFFMpegVorbisDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     return basePlugin->ProcessSendData(inputBuffer);
 }
 
-int32_t AudioFFMpegVorbisDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioFFMpegVorbisDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     return basePlugin->ProcessRecieveData(outBuffer);
 }

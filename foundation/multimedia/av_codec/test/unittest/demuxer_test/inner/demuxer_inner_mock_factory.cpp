@@ -28,5 +28,5 @@ std::shared_ptr<DemuxerMock> AVDemuxerMockFactory::CreateDemuxer(std::shared_ptr
     }
     return nullptr;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

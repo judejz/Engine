@@ -26,10 +26,10 @@ class OHAudioCapturerModeCallback : public AudioCapturerReadCallback {
 public:
     OHAudioCapturerModeCallback(OH_AudioCapturer_Callbacks callbacks, OH_AudioCapturer* audioCapturer, void* userData)
         : callbacks_(callbacks), ohAudioCapturer_(audioCapturer), userData_(userData)
-    {
-    }
+    {}
 
     void OnReadData(size_t length) override;
+
 private:
     OH_AudioCapturer_Callbacks callbacks_;
     OH_AudioCapturer* ohAudioCapturer_;
@@ -40,10 +40,9 @@ class OHAudioCapturerCallback : public AudioCapturerCallback {
 public:
     OHAudioCapturerCallback(OH_AudioCapturer_Callbacks callbacks, OH_AudioCapturer* audioCapturer, void* userData)
         : callbacks_(callbacks), ohAudioCapturer_(audioCapturer), userData_(userData)
-    {
-    }
+    {}
 
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
+    void OnInterrupt(const InterruptEvent& interruptEvent) override;
 
     void OnStateChange(const CapturerState state) override
     {
@@ -57,37 +56,37 @@ private:
 };
 
 class OHAudioCapturer {
-    public:
-        OHAudioCapturer();
-        ~OHAudioCapturer();
+public:
+    OHAudioCapturer();
+    ~OHAudioCapturer();
 
-        bool Initialize(const AudioCapturerOptions& capturerOptions);
-        bool Start();
-        bool Pause();
-        bool Stop();
-        bool Flush();
-        bool Release();
-        CapturerState GetCurrentState();
-        void GetStreamId(uint32_t& streamId);
-        AudioChannel GetChannelCount();
-        int32_t GetSamplingRate();
-        AudioEncodingType GetEncodingType();
-        AudioSampleFormat GetSampleFormat();
-        void GetCapturerInfo(AudioCapturerInfo& capturerInfo);
-        int64_t GetFramesRead();
-        bool GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base);
-        int32_t GetFrameSizeInCallback();
-        int32_t GetBufferDesc(BufferDesc &bufDesc) const;
-        int32_t Enqueue(const BufferDesc &bufDesc) const;
-        uint32_t GetOverflowCount() const;
+    bool Initialize(const AudioCapturerOptions& capturerOptions);
+    bool Start();
+    bool Pause();
+    bool Stop();
+    bool Flush();
+    bool Release();
+    CapturerState GetCurrentState();
+    void GetStreamId(uint32_t& streamId);
+    AudioChannel GetChannelCount();
+    int32_t GetSamplingRate();
+    AudioEncodingType GetEncodingType();
+    AudioSampleFormat GetSampleFormat();
+    void GetCapturerInfo(AudioCapturerInfo& capturerInfo);
+    int64_t GetFramesRead();
+    bool GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base);
+    int32_t GetFrameSizeInCallback();
+    int32_t GetBufferDesc(BufferDesc& bufDesc) const;
+    int32_t Enqueue(const BufferDesc& bufDesc) const;
+    uint32_t GetOverflowCount() const;
 
-        void SetCapturerCallback(OH_AudioCapturer_Callbacks callbacks, void* userData);
+    void SetCapturerCallback(OH_AudioCapturer_Callbacks callbacks, void* userData);
 
-    private:
-        std::unique_ptr<AudioCapturer> audioCapturer_;
-        std::shared_ptr<AudioCapturerCallback> audioCapturerCallback_;
+private:
+    std::unique_ptr<AudioCapturer> audioCapturer_;
+    std::shared_ptr<AudioCapturerCallback> audioCapturerCallback_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 
 #endif // OH_AUDIO_CAPTURER_H

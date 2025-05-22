@@ -22,7 +22,7 @@
 #include "interfaces/inner_api/ace/ai/image_analyzer_interface.h"
 
 namespace OHOS::Ace {
-using ImageAnalyzerInstance = std::unique_ptr<ImageAnalyzerInterface, std::function<void (ImageAnalyzerInterface*)>>;
+using ImageAnalyzerInstance = std::unique_ptr<ImageAnalyzerInterface, std::function<void(ImageAnalyzerInterface*)>>;
 
 class ImageAnalyzerLoader : public std::enable_shared_from_this<ImageAnalyzerLoader> {
 public:
@@ -39,8 +39,8 @@ public:
 private:
     bool Init();
     void Close();
-    
-    void *libraryHandle_ = nullptr;
+
+    void* libraryHandle_ = nullptr;
     ImageAnalyzerInterface* (*createImageAnalyzerInstance_)(napi_env) = nullptr;
     void (*destroyImageAnalyzerInstance_)(ImageAnalyzerInterface*) = nullptr;
 };

@@ -23,6 +23,7 @@ namespace OHOS {
 namespace MMI {
 class FingersenseWrapper final {
     DECLARE_DELAYED_SINGLETON(FingersenseWrapper);
+
 public:
     DISALLOW_COPY_AND_MOVE(FingersenseWrapper);
     void InitFingerSenseWrapper();
@@ -37,6 +38,7 @@ public:
     ENABLE_FINGERSENSE enableFingersense_ = nullptr;
     DISABLE_FINGERSENSE disableFingerSense_ = nullptr;
     SEND_FINGERSENSE_DISPLAYMODE sendFingerSenseDisplayMode_ = nullptr;
+
 private:
     void* fingerSenseWrapperHandle_ = nullptr;
 };

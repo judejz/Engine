@@ -27,12 +27,12 @@
 
 static constexpr int64_t ONE_DAY_MILLISECONDS = 24 * 60 * 60 * 1000L;
 static constexpr int64_t CONVERT_TO_MILLISECONDS = 1000;
-static constexpr const char *KEY_RANGE = "range";
+static constexpr const char* KEY_RANGE = "range";
 
 // RFC 7234
 
 namespace OHOS::NetStack::Http {
-HttpCacheStrategy::HttpCacheStrategy(HttpRequestOptions &requestOptions) : requestOptions_(requestOptions)
+HttpCacheStrategy::HttpCacheStrategy(HttpRequestOptions& requestOptions) : requestOptions_(requestOptions)
 {
     cacheRequest_.ParseRequestHeader(requestOptions_.GetHeader());
     cacheRequest_.SetRequestTime(requestOptions_.GetRequestTime());
@@ -45,7 +45,7 @@ bool HttpCacheStrategy::CouldUseCache()
            requestOptions_.GetHeader().find(KEY_RANGE) != requestOptions_.GetHeader().end();
 }
 
-CacheStatus HttpCacheStrategy::RunStrategy(HttpResponse &response)
+CacheStatus HttpCacheStrategy::RunStrategy(HttpResponse& response)
 {
     cacheResponse_.ParseCacheResponseHeader(response.GetHeader());
     cacheResponse_.SetRespCode(static_cast<ResponseCode>(response.GetResponseCode()));
@@ -54,7 +54,7 @@ CacheStatus HttpCacheStrategy::RunStrategy(HttpResponse &response)
     return RunStrategyInternal(response);
 }
 
-bool HttpCacheStrategy::IsCacheable(const HttpResponse &response)
+bool HttpCacheStrategy::IsCacheable(const HttpResponse& response)
 {
     if (!CouldUseCache()) {
         return false;
@@ -118,8 +118,8 @@ int64_t HttpCacheStrategy::CacheResponseAgeMillis()
     int64_t responseTime = std::max<int64_t>(0, cacheResponse_.GetResponseTime());
 
     NETSTACK_LOGI("CacheResponseAgeMillis: %{public}lld, %{public}lld, %{public}lld, %{public}lld, %{public}lld",
-                  static_cast<long long>(age), static_cast<long long>(dateTime), static_cast<long long>(nowTime),
-                  static_cast<long long>(requestTime), static_cast<long long>(responseTime));
+        static_cast<long long>(age), static_cast<long long>(dateTime), static_cast<long long>(nowTime),
+        static_cast<long long>(requestTime), static_cast<long long>(responseTime));
 
     int64_t apparentAge = std::max<int64_t>(0, responseTime - dateTime);
     int64_t responseDelay = std::max<int64_t>(0, responseTime - requestTime);
@@ -182,9 +182,8 @@ int64_t HttpCacheStrategy::ComputeFreshnessLifetimeMillis()
     return lifeTime * CONVERT_TO_MILLISECONDS;
 }
 
-void HttpCacheStrategy::UpdateRequestHeader(const std::string &etag,
-                                            const std::string &lastModified,
-                                            const std::string &date)
+void HttpCacheStrategy::UpdateRequestHeader(
+    const std::string& etag, const std::string& lastModified, const std::string& date)
 {
     if (!etag.empty()) {
         requestOptions_.SetHeader(IF_NONE_MATCH, etag);
@@ -195,7 +194,7 @@ void HttpCacheStrategy::UpdateRequestHeader(const std::string &etag,
     }
 }
 
-bool HttpCacheStrategy::IsCacheable(const HttpCacheResponse &cacheResponse)
+bool HttpCacheStrategy::IsCacheable(const HttpCacheResponse& cacheResponse)
 {
     switch (cacheResponse.GetRespCode()) {
         case ResponseCode::OK:
@@ -239,12 +238,12 @@ std::tuple<int64_t, int64_t, int64_t, int64_t> HttpCacheStrategy::GetFreshness()
     }
 
     NETSTACK_LOGI("GetFreshness: %{public}lld, %{public}lld, %{public}lld, %{public}lld",
-                  static_cast<long long>(ageMillis), static_cast<long long>(minFreshMillis),
-                  static_cast<long long>(lifeTime), static_cast<long long>(maxStaleMillis));
-    return {ageMillis, minFreshMillis, lifeTime, maxStaleMillis};
+        static_cast<long long>(ageMillis), static_cast<long long>(minFreshMillis), static_cast<long long>(lifeTime),
+        static_cast<long long>(maxStaleMillis));
+    return { ageMillis, minFreshMillis, lifeTime, maxStaleMillis };
 }
 
-CacheStatus HttpCacheStrategy::RunStrategyInternal(HttpResponse &response)
+CacheStatus HttpCacheStrategy::RunStrategyInternal(HttpResponse& response)
 {
     if (cacheRequest_.IsNoCache()) {
         NETSTACK_LOGI("return DENY");

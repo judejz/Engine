@@ -371,9 +371,9 @@ HWTEST_F(MMIServerTest, OnSupportKeys_001, TestSize.Level1)
     MMIService mmiService;
     int32_t deviceId = 1;
     int32_t return_code = 401;
-    std::vector<int32_t> keys{ 1 };
-    std::vector<bool> keystroke{ true, true };
-    std::vector<bool> keystroke1{ true, true, true, true, true, true };
+    std::vector<int32_t> keys { 1 };
+    std::vector<bool> keystroke { true, true };
+    std::vector<bool> keystroke1 { true, true, true, true, true, true };
     int32_t ret = mmiService.OnSupportKeys(deviceId, keys, keystroke);
     EXPECT_EQ(ret, return_code);
     ret = mmiService.OnSupportKeys(deviceId, keys, keystroke1);
@@ -391,8 +391,8 @@ HWTEST_F(MMIServerTest, SupportKeys_001, TestSize.Level1)
     MMIService mmiService;
     int32_t deviceId = 1;
     int32_t returnCode = 65142804;
-    std::vector<int32_t> keys{ 1 };
-    std::vector<bool> keystroke{ true, true };
+    std::vector<int32_t> keys { 1 };
+    std::vector<bool> keystroke { true, true };
     int32_t ret = mmiService.SupportKeys(deviceId, keys, keystroke);
     EXPECT_EQ(ret, returnCode);
 }
@@ -406,7 +406,7 @@ HWTEST_F(MMIServerTest, SupportKeys_001, TestSize.Level1)
 HWTEST_F(MMIServerTest, OnGetDeviceIds_001, TestSize.Level1)
 {
     MMIService mmiService;
-    std::vector<int32_t> ids{ 1 };
+    std::vector<int32_t> ids { 1 };
     int32_t ret = mmiService.OnGetDeviceIds(ids);
     EXPECT_EQ(ret, RET_OK);
 }
@@ -420,7 +420,7 @@ HWTEST_F(MMIServerTest, OnGetDeviceIds_001, TestSize.Level1)
 HWTEST_F(MMIServerTest, GetDeviceIds_001, TestSize.Level1)
 {
     MMIService mmiService;
-    std::vector<int32_t> ids{ 1 };
+    std::vector<int32_t> ids { 1 };
     int32_t ret = mmiService.GetDeviceIds(ids);
     EXPECT_EQ(ret, RET_ERR);
 }
@@ -664,7 +664,7 @@ HWTEST_F(MMIServerTest, CheckInjectKeyEvent_001, TestSize.Level1)
 {
     MMIService mmiService;
     int32_t returnCode = 65142786;
-    std::shared_ptr<KeyEvent> Event{ nullptr };
+    std::shared_ptr<KeyEvent> Event { nullptr };
     int32_t pid = 1;
     bool isNativeInject = false;
     int32_t ret = mmiService.CheckInjectKeyEvent(Event, pid, isNativeInject);

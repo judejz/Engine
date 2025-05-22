@@ -25,11 +25,9 @@
 namespace OHOS {
 namespace MMI {
 #ifdef OHOS_BUILD_ENABLE_FINGERPRINT
-FingerprintEventProcessor::FingerprintEventProcessor()
-{}
+FingerprintEventProcessor::FingerprintEventProcessor() {}
 
-FingerprintEventProcessor::~FingerprintEventProcessor()
-{}
+FingerprintEventProcessor::~FingerprintEventProcessor() {}
 
 bool FingerprintEventProcessor::IsFingerprintEvent(struct libinput_event* event)
 {
@@ -46,8 +44,8 @@ bool FingerprintEventProcessor::IsFingerprintEvent(struct libinput_event* event)
         struct libinput_event_keyboard* keyBoard = libinput_event_get_keyboard_event(event);
         CHKPR(keyBoard, false);
         auto key = libinput_event_keyboard_get_key(keyBoard);
-        if (key != FINGERPRINT_CODE_DOWN && key != FINGERPRINT_CODE_UP
-            && key != FINGERPRINT_CODE_CLICK && key != FINGERPRINT_CODE_RETOUCH) {
+        if (key != FINGERPRINT_CODE_DOWN && key != FINGERPRINT_CODE_UP && key != FINGERPRINT_CODE_CLICK &&
+            key != FINGERPRINT_CODE_RETOUCH) {
             MMI_HILOGD("not FingerprintEvent event");
             return false;
         }
@@ -72,7 +70,7 @@ int32_t FingerprintEventProcessor::HandleFingerprintEvent(struct libinput_event*
     }
 }
 
-int32_t FingerprintEventProcessor::AnalyseKeyEvent(struct libinput_event *event)
+int32_t FingerprintEventProcessor::AnalyseKeyEvent(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     struct libinput_event_keyboard* keyEvent = libinput_event_get_keyboard_event(event);
@@ -115,7 +113,7 @@ int32_t FingerprintEventProcessor::AnalyseKeyEvent(struct libinput_event *event)
     return RET_OK;
 }
 
-int32_t FingerprintEventProcessor::AnalysePointEvent(libinput_event * event)
+int32_t FingerprintEventProcessor::AnalysePointEvent(libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     struct libinput_event_pointer* rawPointerEvent = libinput_event_get_pointer_event(event);
@@ -135,7 +133,6 @@ int32_t FingerprintEventProcessor::AnalysePointEvent(libinput_event * event)
     InputHandler->GetMonitorHandler()->OnHandleEvent(pointerEvent);
     return RET_OK;
 }
-
 
 #endif // OHOS_BUILD_ENABLE_FINGERPRINT
 } // namespace MMI

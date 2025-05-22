@@ -31,8 +31,8 @@ public:
     explicit HttpAsyncCallback(JSIValue thisValue);
 
 public:
-    static void AsyncExecHttpRequest(void *data);
-    friend JSIValue FetchModule::Fetch(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);
+    static void AsyncExecHttpRequest(void* data);
+    friend JSIValue FetchModule::Fetch(const JSIValue thisVal, const JSIValue* args, uint8_t argsNum);
 
 private:
     RequestData requestData;
@@ -40,11 +40,11 @@ private:
     JSIValue thisVal;
 
 private:
-    static void AsyncCallbackDeleter(HttpAsyncCallback *asyncCallback);
+    static void AsyncCallbackDeleter(HttpAsyncCallback* asyncCallback);
 
-    JSIValue ResponseDataToJsValue(const ResponseData &responseData);
-    void OnSuccess(const ResponseData &responseData);
-    void OnFail(const char *errData, int32_t errCode);
+    JSIValue ResponseDataToJsValue(const ResponseData& responseData);
+    void OnSuccess(const ResponseData& responseData);
+    void OnFail(const char* errData, int32_t errCode);
     void OnComplete();
 };
 } // namespace ACELite

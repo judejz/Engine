@@ -60,7 +60,7 @@ HWTEST_F(HttpClientTaskTest, GetHttpVersionTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     uint32_t httpVersionTest = task->GetHttpVersion(HttpProtocol::HTTP_NONE);
@@ -72,7 +72,7 @@ HWTEST_F(HttpClientTaskTest, GetHttpVersionTest002, TestSize.Level1)
     HttpClientRequest httpReq;
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     uint32_t httpVersionTest = task->GetHttpVersion(HttpProtocol::HTTP1_1);
@@ -84,7 +84,7 @@ HWTEST_F(HttpClientTaskTest, GetHttpVersionTest003, TestSize.Level1)
     HttpClientRequest httpReq;
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     uint32_t httpVersionTest = task->GetHttpVersion(HttpProtocol::HTTP2);
@@ -107,7 +107,7 @@ HWTEST_F(HttpClientTaskTest, SetOtherCurlOptionTest001, TestSize.Level1)
     proxy.tunnel = false;
     httpReq.SetHttpProxy(proxy);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     bool result = task->SetOtherCurlOption(task->curlHandle_);
@@ -127,7 +127,7 @@ HWTEST_F(HttpClientTaskTest, SetOtherCurlOptionTest002, TestSize.Level1)
     proxy.tunnel = false;
     httpReq.SetHttpProxy(proxy);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     EXPECT_TRUE(task->SetOtherCurlOption(task->curlHandle_));
@@ -146,7 +146,7 @@ HWTEST_F(HttpClientTaskTest, SetOtherCurlOptionTest003, TestSize.Level1)
     proxy.tunnel = false;
     httpReq.SetHttpProxy(proxy);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     EXPECT_TRUE(task->SetOtherCurlOption(task->curlHandle_));
@@ -166,7 +166,7 @@ HWTEST_F(HttpClientTaskTest, SetOtherCurlOptionTest004, TestSize.Level1)
     proxy.tunnel = true;
     httpReq.SetHttpProxy(proxy);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     EXPECT_TRUE(task->SetOtherCurlOption(task->curlHandle_));
@@ -188,7 +188,7 @@ HWTEST_F(HttpClientTaskTest, SetOtherCurlOptionTest005, TestSize.Level1)
     proxy.tunnel = true;
     httpReq.SetHttpProxy(proxy);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
     EXPECT_TRUE(task->SetOtherCurlOption(task->curlHandle_));
     curl_easy_cleanup(task->curlHandle_);
@@ -203,7 +203,7 @@ HWTEST_F(HttpClientTaskTest, SetUploadOptionsTest001, TestSize.Level1)
     std::string method = "PUT";
     httpReq.SetMethod(method);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     std::string filePath = "/bin/who";
     auto task = session.CreateTask(httpReq, UPLOAD, filePath);
 
@@ -218,7 +218,7 @@ HWTEST_F(HttpClientTaskTest, SetUploadOptionsTest002, TestSize.Level1)
     std::string method = "PUT";
     httpReq.SetMethod(method);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     std::string filePath = "";
     auto task = session.CreateTask(httpReq, UPLOAD, filePath);
 
@@ -233,7 +233,7 @@ HWTEST_F(HttpClientTaskTest, SetUploadOptionsTest003, TestSize.Level1)
     std::string method = "PUT";
     httpReq.SetMethod(method);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     std::string filePath = "unavailable";
     auto task = session.CreateTask(httpReq, UPLOAD, filePath);
 
@@ -246,7 +246,7 @@ HWTEST_F(HttpClientTaskTest, SetCurlOptionsTest001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     EXPECT_TRUE(task->SetCurlOptions());
@@ -258,7 +258,7 @@ HWTEST_F(HttpClientTaskTest, SetCurlOptionsTest002, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->request_.SetMethod(HttpConstant::HTTP_METHOD_HEAD);
@@ -274,7 +274,7 @@ HWTEST_F(HttpClientTaskTest, SetCurlOptionsTest003, TestSize.Level1)
     std::string method = "PUT";
     httpReq.SetMethod(method);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     std::string filePath = "/bin/who";
     auto task = session.CreateTask(httpReq, UPLOAD, filePath);
 
@@ -288,7 +288,7 @@ HWTEST_F(HttpClientTaskTest, SetCurlOptionsTest004, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->request_.SetMethod(HttpConstant::HTTP_METHOD_POST);
@@ -302,7 +302,7 @@ HWTEST_F(HttpClientTaskTest, SetCurlOptionsTest005, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->curlHandle_ = nullptr;
@@ -316,7 +316,7 @@ HWTEST_F(HttpClientTaskTest, SetCurlOptionsTest006, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->curlHandle_ = nullptr;
@@ -332,7 +332,7 @@ HWTEST_F(HttpClientTaskTest, GetType001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     EXPECT_EQ(TaskType::DEFAULT, task->GetType());
@@ -346,7 +346,7 @@ HWTEST_F(HttpClientTaskTest, GetFilePathTest001, TestSize.Level1)
     std::string method = "PUT";
     httpReq.SetMethod(method);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     std::string filePath = "/bin/who";
     auto task = session.CreateTask(httpReq, UPLOAD, filePath);
 
@@ -358,7 +358,7 @@ HWTEST_F(HttpClientTaskTest, GetTaskIdTest001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     unsigned int taskId = task->GetTaskId();
@@ -371,9 +371,9 @@ HWTEST_F(HttpClientTaskTest, OnSuccessTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
-    task->OnSuccess([task](const HttpClientRequest &request, const HttpClientResponse &response) {});
+    task->OnSuccess([task](const HttpClientRequest& request, const HttpClientResponse& response) {});
 
     EXPECT_TRUE(task->onSucceeded_ != nullptr);
 }
@@ -384,10 +384,10 @@ HWTEST_F(HttpClientTaskTest, OnCancelTest001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    task->OnCancel([](const HttpClientRequest &request, const HttpClientResponse &response) {});
+    task->OnCancel([](const HttpClientRequest& request, const HttpClientResponse& response) {});
 
     EXPECT_TRUE(task->onCanceled_ != nullptr);
 }
@@ -398,11 +398,11 @@ HWTEST_F(HttpClientTaskTest, OnFailTest001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->OnFail(
-        [](const HttpClientRequest &request, const HttpClientResponse &response, const HttpClientError &error) {});
+        [](const HttpClientRequest& request, const HttpClientResponse& response, const HttpClientError& error) {});
 
     EXPECT_TRUE(task->onFailed_ != nullptr);
 }
@@ -413,10 +413,10 @@ HWTEST_F(HttpClientTaskTest, OnDataReceiveTest001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    task->OnDataReceive([](const HttpClientRequest &request, const uint8_t *data, size_t length) {});
+    task->OnDataReceive([](const HttpClientRequest& request, const uint8_t* data, size_t length) {});
 
     EXPECT_TRUE(task->onDataReceive_ != nullptr);
 }
@@ -427,11 +427,11 @@ HWTEST_F(HttpClientTaskTest, OnProgressTest001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->OnProgress(
-        [](const HttpClientRequest &request, u_long dltotal, u_long dlnow, u_long ultotal, u_long ulnow) {});
+        [](const HttpClientRequest& request, u_long dltotal, u_long dlnow, u_long ultotal, u_long ulnow) {});
 
     EXPECT_TRUE(task->onProgress_ != nullptr);
 }
@@ -440,17 +440,17 @@ HWTEST_F(HttpClientTaskTest, DataReceiveCallbackTest001, TestSize.Level1)
 {
     HttpClientRequest httpReq;
     std::string url = "https://www.baidu.com";
-    const char *data = "https://www.baidu.com";
+    const char* data = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
     size_t size = 10;
     size_t memBytes = 1;
 
-    task->OnDataReceive([](const HttpClientRequest &request, const uint8_t *data, size_t length) {});
+    task->OnDataReceive([](const HttpClientRequest& request, const uint8_t* data, size_t length) {});
     size_t result = task->DataReceiveCallback(data, size, memBytes, userData);
 
     EXPECT_EQ(result, size * memBytes);
@@ -460,13 +460,13 @@ HWTEST_F(HttpClientTaskTest, DataReceiveCallbackTest002, TestSize.Level1)
 {
     HttpClientRequest httpReq;
     std::string url = "https://www.baidu.com";
-    const char *data = "https://www.baidu.com";
+    const char* data = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
     size_t size = 10;
     size_t memBytes = 1;
     size_t result = task->DataReceiveCallback(data, size, memBytes, userData);
@@ -478,13 +478,13 @@ HWTEST_F(HttpClientTaskTest, DataReceiveCallbackTest003, TestSize.Level1)
 {
     HttpClientRequest httpReq;
     std::string url = "http://www.httpbin.org/get";
-    const char *data = "http://www.httpbin.org/get";
+    const char* data = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
     size_t size = 10;
     size_t memBytes = 1;
     task->canceled_ = true;
@@ -500,10 +500,10 @@ HWTEST_F(HttpClientTaskTest, ProgressCallbackTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
     curl_off_t dltotal = 100;
     curl_off_t dlnow = 50;
     curl_off_t ultotal = 200;
@@ -520,10 +520,10 @@ HWTEST_F(HttpClientTaskTest, ProgressCallbackTest002, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
     curl_off_t dltotal = 100;
     curl_off_t dlnow = 50;
     curl_off_t ultotal = 200;
@@ -541,10 +541,10 @@ HWTEST_F(HttpClientTaskTest, ProgressCallbackTest003, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
     curl_off_t dltotal = 100;
     curl_off_t dlnow = 50;
     curl_off_t ultotal = 200;
@@ -560,11 +560,11 @@ HWTEST_F(HttpClientTaskTest, HeaderReceiveCallbackTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
-    const char *data = "Test Header";
+    auto* userData = task.get();
+    const char* data = "Test Header";
     size_t size = 5;
     size_t memBytes = 2;
     size_t result = task->HeaderReceiveCallback(data, size, memBytes, userData);
@@ -577,12 +577,12 @@ HWTEST_F(HttpClientTaskTest, HeaderReceiveCallbackTest002, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
 
-    const char *data = "Test Header";
+    const char* data = "Test Header";
     size_t size = HttpConstant::MAX_DATA_LIMIT + 1;
     size_t memBytes = 1;
     size_t result = task->HeaderReceiveCallback(data, size, memBytes, userData);
@@ -595,12 +595,12 @@ HWTEST_F(HttpClientTaskTest, HeaderReceiveCallbackTest003, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
-    auto *userData = task.get();
+    auto* userData = task.get();
 
-    const char *data = "Test Header";
+    const char* data = "Test Header";
     size_t size = 5;
     size_t memBytes = 2;
     size_t result = task->HeaderReceiveCallback(data, size, memBytes, userData);
@@ -613,7 +613,7 @@ HWTEST_F(HttpClientTaskTest, ProcessResponseCodeTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
     task->Start();
 
@@ -629,30 +629,30 @@ HWTEST_F(HttpClientTaskTest, ProcessResponseTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     CURLMsg msg;
     msg.data.result = CURLE_ABORTED_BY_CALLBACK;
-    task->OnCancel([](const HttpClientRequest &request, const HttpClientResponse &response) {});
+    task->OnCancel([](const HttpClientRequest& request, const HttpClientResponse& response) {});
     task->ProcessResponse(&msg);
     EXPECT_TRUE(task->onCanceled_);
 
     msg.data.result = CURLE_FAILED_INIT;
     task->OnFail(
-        [](const HttpClientRequest &request, const HttpClientResponse &response, const HttpClientError &error) {});
+        [](const HttpClientRequest& request, const HttpClientResponse& response, const HttpClientError& error) {});
     task->ProcessResponse(&msg);
     EXPECT_TRUE(task->onFailed_);
 
     msg.data.result = CURLE_OK;
     task->response_.SetResponseCode(ResponseCode::NOT_MODIFIED);
-    task->OnSuccess([task](const HttpClientRequest &request, const HttpClientResponse &response) {});
+    task->OnSuccess([task](const HttpClientRequest& request, const HttpClientResponse& response) {});
     task->ProcessResponse(&msg);
     EXPECT_TRUE(task->onSucceeded_);
 
     task->curlHandle_ = nullptr;
     task->OnFail(
-        [](const HttpClientRequest &request, const HttpClientResponse &response, const HttpClientError &error) {});
+        [](const HttpClientRequest& request, const HttpClientResponse& response, const HttpClientError& error) {});
     task->ProcessResponse(&msg);
     EXPECT_TRUE(task->onFailed_);
 }
@@ -663,7 +663,7 @@ HWTEST_F(HttpClientTaskTest, SetResponseTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     HttpClientResponse resp;
@@ -687,7 +687,7 @@ HWTEST_F(HttpClientTaskTest, GetHttpProxyInfoTest001, TestSize.Level1)
     proxy.tunnel = false;
     httpReq.SetHttpProxy(proxy);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     std::string host;
@@ -716,11 +716,11 @@ HWTEST_F(HttpClientTaskTest, GetHttpProxyInfoTest002, TestSize.Level1)
     proxy.tunnel = false;
     httpReq.SetHttpProxy(proxy);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     std::string host;
-    std::string  exclusions;
+    std::string exclusions;
     int32_t port = 0;
     bool tunnel = false;
     task->GetHttpProxyInfo(host, port, exclusions, tunnel);
@@ -737,7 +737,7 @@ HWTEST_F(HttpClientTaskTest, SetStatus001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->SetStatus(RUNNING);
@@ -750,7 +750,7 @@ HWTEST_F(HttpClientTaskTest, GetStatusTest001, TestSize.Level1)
     std::string url = "http://www.httpbin.org/get";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     EXPECT_EQ(IDLE, task->GetStatus());
@@ -762,7 +762,7 @@ HWTEST_F(HttpClientTaskTest, GetStatusTest002, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->SetStatus(TaskStatus::RUNNING);
@@ -776,7 +776,7 @@ HWTEST_F(HttpClientTaskTest, StartTest001, TestSize.Level1)
     std::string url = "http://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->SetStatus(TaskStatus::RUNNING);
@@ -790,7 +790,7 @@ HWTEST_F(HttpClientTaskTest, StartTest002, TestSize.Level1)
     std::string url = "http://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->error_.SetErrorCode(HttpErrorCode::HTTP_UNSUPPORTED_PROTOCOL);
@@ -804,7 +804,7 @@ HWTEST_F(HttpClientTaskTest, CancelTest001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     task->Cancel();
@@ -817,7 +817,7 @@ HWTEST_F(HttpClientTaskTest, SetServerSSLCertOption001, TestSize.Level1)
     std::string url = "https://www.baidu.com";
     httpReq.SetURL(url);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
 
     bool result = task->SetServerSSLCertOption(task->curlHandle_);
@@ -826,7 +826,7 @@ HWTEST_F(HttpClientTaskTest, SetServerSSLCertOption001, TestSize.Level1)
 
 #if HAS_NETMANAGER_BASE
 HWTEST_F(HttpClientTaskTest, SetServerSSLCertOption_ShouldReturnTrue_WhenGetPinSetForHostNameReturnsZeroAndPinsIsEmpty,
-         TestSize.Level2)
+    TestSize.Level2)
 {
     auto configInstance = OHOS::NetManagerStandard::NetworkSecurityConfig::GetInstance();
     OHOS::NetManagerStandard::DomainConfig config = {};
@@ -842,7 +842,7 @@ HWTEST_F(HttpClientTaskTest, SetServerSSLCertOption_ShouldReturnTrue_WhenGetPinS
     HttpClientRequest httpReq;
     std::string url = "https://www.example.com";
     httpReq.SetURL(url);
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto task = session.CreateTask(httpReq);
     EXPECT_TRUE(task->SetServerSSLCertOption(task->curlHandle_));
 }
@@ -850,7 +850,7 @@ HWTEST_F(HttpClientTaskTest, SetServerSSLCertOption_ShouldReturnTrue_WhenGetPinS
 
 class MockCurl {
 public:
-    MOCK_METHOD0(easy_init, CURL *());
+    MOCK_METHOD0(easy_init, CURL*());
 };
 
 HWTEST_F(HttpClientTaskTest, HttpClientTask_ShouldNotCreate_WhenCurlInitFails, TestSize.Level0)
@@ -864,7 +864,7 @@ HWTEST_F(HttpClientTaskTest, HttpClientTask_ShouldNotCreate_WhenCurlInitFails, T
     ASSERT_EQ(httpClientTask.GetType(), DEFAULT);
     ASSERT_EQ(httpClientTask.canceled_, false);
 
-    HttpSession &session = HttpSession::GetInstance();
+    HttpSession& session = HttpSession::GetInstance();
     auto httpClientTask2 = session.CreateTask(request, UPLOAD, "testFakePath");
     ASSERT_EQ(httpClientTask2->GetType(), UPLOAD);
 }

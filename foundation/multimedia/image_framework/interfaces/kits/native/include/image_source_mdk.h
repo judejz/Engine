@@ -425,8 +425,8 @@ struct OhosImageSourceUpdateData {
  * @useinstead image#OH_ImageSource_CreateFromFd
  * @useinstead image#OH_ImageSource_CreateFromData
  */
-int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src,
-    struct OhosImageSourceOps* ops, napi_value *res);
+int32_t OH_ImageSource_Create(
+    napi_env env, struct OhosImageSource* src, struct OhosImageSourceOps* ops, napi_value* res);
 
 /**
  * @brief Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified
@@ -448,8 +448,8 @@ int32_t OH_ImageSource_Create(napi_env env, struct OhosImageSource* src,
  * @since 11
  * @version 4.1
  */
-int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size,
-    struct OhosImageSourceOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreateFromUri(
+    napi_env env, char* uri, size_t size, struct OhosImageSourceOps* ops, napi_value* res);
 
 /**
  * @brief Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified
@@ -470,8 +470,7 @@ int32_t OH_ImageSource_CreateFromUri(napi_env env, char* uri, size_t size,
  * @since 11
  * @version 4.1
  */
-int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd,
-    struct OhosImageSourceOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd, struct OhosImageSourceOps* ops, napi_value* res);
 
 /**
  * @brief Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified
@@ -493,8 +492,8 @@ int32_t OH_ImageSource_CreateFromFd(napi_env env, int32_t fd,
  * @since 11
  * @version 4.1
  */
-int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSize,
-    struct OhosImageSourceOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreateFromData(
+    napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value* res);
 
 /**
  * @brief Creates an <b>ImageSource</b> object at the JavaScript native layer based on the specified
@@ -515,8 +514,8 @@ int32_t OH_ImageSource_CreateFromData(napi_env env, uint8_t* data, size_t dataSi
  * @since 11
  * @version 4.1
  */
-int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile,
-    struct OhosImageSourceOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreateFromRawFile(
+    napi_env env, RawFileDescriptor rawFile, struct OhosImageSourceOps* ops, napi_value* res);
 
 /**
  * @brief Creates an incremental <b>ImageSource</b> object at the JavaScript native layer based on the specified
@@ -555,8 +554,8 @@ int32_t OH_ImageSource_CreateFromRawFile(napi_env env, RawFileDescriptor rawFile
  * @deprecated since 11
  * @useinstead image#OH_ImageSource_CreateIncrementalFromData
  */
-int32_t OH_ImageSource_CreateIncremental(napi_env env, struct OhosImageSource* source,
-    struct OhosImageSourceOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreateIncremental(
+    napi_env env, struct OhosImageSource* source, struct OhosImageSourceOps* ops, napi_value* res);
 
 /**
  * @brief Creates an incremental <b>ImageSource</b> object at the JavaScript native layer based on the specified
@@ -579,8 +578,8 @@ int32_t OH_ImageSource_CreateIncremental(napi_env env, struct OhosImageSource* s
  * @since 11
  * @version 4.1
  */
-int32_t OH_ImageSource_CreateIncrementalFromData(napi_env env, uint8_t* data, size_t dataSize,
-    struct OhosImageSourceOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreateIncrementalFromData(
+    napi_env env, uint8_t* data, size_t dataSize, struct OhosImageSourceOps* ops, napi_value* res);
 
 /**
  * @brief Obtains all supported decoding formats.
@@ -663,8 +662,8 @@ ImageSourceNative* OH_ImageSource_InitNative(napi_env env, napi_value source);
  * @since 10
  * @version 4.0
  */
-int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native,
-    struct OhosImageDecodingOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreatePixelMap(
+    const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value* res);
 
 /**
  * @brief Decodes an <b>ImageSource</b> to obtain all the <b>PixelMap</b> objects at the JavaScript native layer
@@ -711,8 +710,8 @@ int32_t OH_ImageSource_CreatePixelMap(const ImageSourceNative* native,
  * @since 10
  * @version 4.0
  */
-int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native,
-    struct OhosImageDecodingOps* ops, napi_value *res);
+int32_t OH_ImageSource_CreatePixelMapList(
+    const ImageSourceNative* native, struct OhosImageDecodingOps* ops, napi_value* res);
 
 /**
  * @brief Obtains the delay time list from some <b>ImageSource</b> objects (such as GIF image sources).
@@ -746,8 +745,7 @@ int32_t OH_ImageSource_CreatePixelMapList(const ImageSourceNative* native,
  * @since 10
  * @version 4.0
  */
-int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native,
-    struct OhosImageSourceDelayTimeList* res);
+int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native, struct OhosImageSourceDelayTimeList* res);
 
 /**
  * @brief Obtains the number of frames from an <b>ImageSource</b> object.
@@ -778,7 +776,7 @@ int32_t OH_ImageSource_GetDelayTime(const ImageSourceNative* native,
  * @since 10
  * @version 4.0
  */
-int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *res);
+int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t* res);
 
 /**
  * @brief Obtains image source information from an <b>ImageSource</b> object by index.
@@ -811,8 +809,7 @@ int32_t OH_ImageSource_GetFrameCount(const ImageSourceNative* native, uint32_t *
  * @since 10
  * @version 4.0
  */
-int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t index,
-    struct OhosImageSourceInfo* info);
+int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t index, struct OhosImageSourceInfo* info);
 
 /**
  * @brief Obtains the value of an image property from an <b>ImageSource</b> object.
@@ -847,8 +844,8 @@ int32_t OH_ImageSource_GetImageInfo(const ImageSourceNative* native, int32_t ind
  * @since 10
  * @version 4.0
  */
-int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native,
-    struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value);
+int32_t OH_ImageSource_GetImageProperty(
+    const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value);
 
 /**
  * @brief Modifies the value of an image property of an <b>ImageSource</b> object.
@@ -880,8 +877,8 @@ int32_t OH_ImageSource_GetImageProperty(const ImageSourceNative* native,
  * @since 10
  * @version 4.0
  */
-int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native,
-    struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value);
+int32_t OH_ImageSource_ModifyImageProperty(
+    const ImageSourceNative* native, struct OhosImageSourceProperty* key, struct OhosImageSourceProperty* value);
 
 /**
  * @brief Updates the data of an <b>ImageSource</b> object.
@@ -924,7 +921,6 @@ int32_t OH_ImageSource_ModifyImageProperty(const ImageSourceNative* native,
  * @version 4.0
  */
 int32_t OH_ImageSource_UpdateData(const ImageSourceNative* native, struct OhosImageSourceUpdateData* data);
-
 
 /**
  * @brief Releases an <b>ImageSourceNative</b> object.

@@ -30,27 +30,27 @@ struct GlHookTable;
 
 class EglWrapperDisplay {
 public:
-    EGLBoolean Init(EGLint *major, EGLint *minor);
+    EGLBoolean Init(EGLint* major, EGLint* minor);
     EGLBoolean Terminate();
     EGLBoolean MakeCurrent(EGLSurface draw, EGLSurface read, EGLContext ctx);
 #if USE_IGRAPHICS_EXTENDS_HOOKS
     EGLBoolean MakeCurrentAfterHook(EGLSurface draw, EGLSurface read, EGLContext ctx);
 #endif
-    static EglWrapperDisplay *GetWrapperDisplay(EGLDisplay display);
-    static EGLDisplay GetEglDisplay(EGLenum platform, EGLNativeDisplayType disp, const EGLAttrib *attribList);
-    static EGLDisplay GetEglDisplayExt(EGLenum platform, void *disp, const EGLint *attribList);
+    static EglWrapperDisplay* GetWrapperDisplay(EGLDisplay display);
+    static EGLDisplay GetEglDisplay(EGLenum platform, EGLNativeDisplayType disp, const EGLAttrib* attribList);
+    static EGLDisplay GetEglDisplayExt(EGLenum platform, void* disp, const EGLint* attribList);
     static bool ValidateEglContext(EGLContext ctx);
     static bool ValidateEglSurface(EGLSurface surf);
-    EGLContext CreateEglContext(EGLConfig config, EGLContext shareList, const EGLint *attribList);
-    EGLSurface CreateEglSurface(EGLConfig config, NativeWindowType window, const EGLint *attribList);
+    EGLContext CreateEglContext(EGLConfig config, EGLContext shareList, const EGLint* attribList);
+    EGLSurface CreateEglSurface(EGLConfig config, NativeWindowType window, const EGLint* attribList);
     EGLBoolean DestroyEglContext(EGLContext context);
     EGLBoolean DestroyEglSurface(EGLSurface surf);
 
-    void AddObject(EglWrapperObject *obj);
-    void RemoveObject(EglWrapperObject *obj);
+    void AddObject(EglWrapperObject* obj);
+    void RemoveObject(EglWrapperObject* obj);
 
     EGLBoolean CopyBuffers(EGLSurface surf, NativePixmapType target);
-    EGLSurface CreatePbufferSurface(EGLConfig config, const EGLint *attribList);
+    EGLSurface CreatePbufferSurface(EGLConfig config, const EGLint* attribList);
     EGLSurface CreatePixmapSurface(EGLConfig config, EGLNativePixmapType pixmap, const EGLint* attribList);
     inline bool IsReady() const
     {
@@ -61,81 +61,77 @@ public:
         return disp_;
     };
 
-    inline const char *GetVendorValue() const
+    inline const char* GetVendorValue() const
     {
         return vendorValue_.c_str();
     }
 
-    inline const char *GetVersionValue() const
+    inline const char* GetVersionValue() const
     {
         return versionValue_.c_str();
     }
 
-    inline const char *GetClientApiValue() const
+    inline const char* GetClientApiValue() const
     {
         return clientApiValue_.c_str();
     }
 
-    inline const char *GetExtensionValue() const
+    inline const char* GetExtensionValue() const
     {
         return extensionValue_.c_str();
     }
 
-    EGLBoolean QueryContext(EGLContext ctx, EGLint attribute, EGLint *value);
-    EGLBoolean QuerySurface(EGLSurface surf, EGLint attribute, EGLint *value);
+    EGLBoolean QueryContext(EGLContext ctx, EGLint attribute, EGLint* value);
+    EGLBoolean QuerySurface(EGLSurface surf, EGLint attribute, EGLint* value);
     EGLBoolean SwapBuffers(EGLSurface surf);
     EGLBoolean BindTexImage(EGLSurface surf, EGLint buffer);
     EGLBoolean ReleaseTexImage(EGLSurface surf, EGLint buffer);
     EGLBoolean SurfaceAttrib(EGLSurface surf, EGLint attribute, EGLint value);
-    EGLSurface CreatePbufferFromClientBuffer(EGLenum buftype,
-        EGLClientBuffer buffer, EGLConfig config, const EGLint *attribList);
-    EGLImage CreateImage(EGLContext ctx, EGLenum target,
-        EGLClientBuffer buffer, const EGLAttrib *attribList);
+    EGLSurface CreatePbufferFromClientBuffer(
+        EGLenum buftype, EGLClientBuffer buffer, EGLConfig config, const EGLint* attribList);
+    EGLImage CreateImage(EGLContext ctx, EGLenum target, EGLClientBuffer buffer, const EGLAttrib* attribList);
     EGLBoolean DestroyImage(EGLImage img);
-    EGLSurface CreatePlatformWindowSurface(EGLConfig config,
-        void *nativeWindow, const EGLAttrib *attribList);
-    EGLSurface CreatePlatformPixmapSurface(EGLConfig config,
-        void *nativePixmap, const EGLAttrib *attribList);
-    EGLBoolean LockSurfaceKHR(EGLSurface surf, const EGLint *attribList);
+    EGLSurface CreatePlatformWindowSurface(EGLConfig config, void* nativeWindow, const EGLAttrib* attribList);
+    EGLSurface CreatePlatformPixmapSurface(EGLConfig config, void* nativePixmap, const EGLAttrib* attribList);
+    EGLBoolean LockSurfaceKHR(EGLSurface surf, const EGLint* attribList);
     EGLBoolean UnlockSurfaceKHR(EGLSurface surf);
 
-    EGLImageKHR CreateImageKHR(EGLContext ctx, EGLenum target,
-        EGLClientBuffer buffer, const EGLint *attribList);
+    EGLImageKHR CreateImageKHR(EGLContext ctx, EGLenum target, EGLClientBuffer buffer, const EGLint* attribList);
     EGLBoolean DestroyImageKHR(EGLImageKHR img);
 
-    EGLSurface CreateStreamProducerSurfaceKHR(EGLConfig config,
-        EGLStreamKHR stream, const EGLint *attribList);
+    EGLSurface CreateStreamProducerSurfaceKHR(EGLConfig config, EGLStreamKHR stream, const EGLint* attribList);
 
-    EGLBoolean SwapBuffersWithDamageKHR(EGLSurface draw, EGLint *rects, EGLint nRects);
-    EGLBoolean SetDamageRegionKHR(EGLSurface surf, EGLint *rects, EGLint nRects);
+    EGLBoolean SwapBuffersWithDamageKHR(EGLSurface draw, EGLint* rects, EGLint nRects);
+    EGLBoolean SetDamageRegionKHR(EGLSurface surf, EGLint* rects, EGLint nRects);
     EGLBoolean GetCompositorTimingSupportedANDROID(EGLSurface surface, EGLint name);
     EGLBoolean GetFrameTimestampSupportedANDROID(EGLSurface surface, EGLint timestamp);
     EGLBoolean PresentationTimeANDROID(EGLSurface surface, EGLnsecsANDROID time);
-    EGLSurface CreatePlatformWindowSurfaceEXT(EGLConfig config, void *nativeWindow, const EGLint *attribList);
-    EGLSurface CreatePlatformPixmapSurfaceEXT(EGLConfig config, void *nativePixmap, const EGLint *attribList);
-    EGLBoolean SwapBuffersWithDamageEXT(EGLSurface surface, const EGLint *rects, EGLint nRects);
+    EGLSurface CreatePlatformWindowSurfaceEXT(EGLConfig config, void* nativeWindow, const EGLint* attribList);
+    EGLSurface CreatePlatformPixmapSurfaceEXT(EGLConfig config, void* nativePixmap, const EGLint* attribList);
+    EGLBoolean SwapBuffersWithDamageEXT(EGLSurface surface, const EGLint* rects, EGLint nRects);
+
 private:
     EglWrapperDisplay() noexcept;
     ~EglWrapperDisplay();
-    void UpdateQueryValue(EGLint *major, EGLint *minor);
-    EGLDisplay GetEglNativeDisplay(EGLenum platform, EGLNativeDisplayType disp, const EGLAttrib *attribList);
-    EGLDisplay GetEglNativeDisplayExt(EGLenum platform, void *disp, const EGLint *attribList);
-    bool CheckObject(EglWrapperObject *obj);
+    void UpdateQueryValue(EGLint* major, EGLint* minor);
+    EGLDisplay GetEglNativeDisplay(EGLenum platform, EGLNativeDisplayType disp, const EGLAttrib* attribList);
+    EGLDisplay GetEglNativeDisplayExt(EGLenum platform, void* disp, const EGLint* attribList);
+    bool CheckObject(EglWrapperObject* obj);
     void ClearObjects();
-    EGLBoolean InternalMakeCurrent(EglWrapperSurface *draw, EglWrapperSurface *read, EglWrapperContext *ctx,
-        bool isAfterHook = false, EglWrapperContext *curCtx = nullptr);
+    EGLBoolean InternalMakeCurrent(EglWrapperSurface* draw, EglWrapperSurface* read, EglWrapperContext* ctx,
+        bool isAfterHook = false, EglWrapperContext* curCtx = nullptr);
 
 #if USE_IGRAPHICS_EXTENDS_HOOKS
-    void ChooseHookTable(bool isAfterHook, const EglWrapperContext *ctx, const EglWrapperContext *curCtx,
-        GlHookTable **ppHookTable);
-    static int ChooseGlesVersion(const EGLint *attribList);
+    void ChooseHookTable(
+        bool isAfterHook, const EglWrapperContext* ctx, const EglWrapperContext* curCtx, GlHookTable** ppHookTable);
+    static int ChooseGlesVersion(const EGLint* attribList);
 #endif
 
     static EglWrapperDisplay wrapperDisp_;
-    EGLDisplay  disp_;
-    std::mutex  lockMutex_;
+    EGLDisplay disp_;
+    std::mutex lockMutex_;
     std::recursive_mutex refLockMutex_;
-    std::unordered_set<EglWrapperObject *> objects_;
+    std::unordered_set<EglWrapperObject*> objects_;
     uint32_t refCnt_;
     std::string versionValue_ {};
     std::string vendorValue_ {};

@@ -40,6 +40,6 @@ public:
     }
     bool SendRequest_called = false;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 #endif // MOCK_FROM_RENDERER_DISPATCHER_STUB_H

@@ -23,7 +23,6 @@
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_stack.h"
 
-
 namespace OHOS::Ace::NG {
 void NavigationManager::AddNavigationDumpCallback(int32_t nodeId, int32_t depth, const DumpCallback& callback)
 {
@@ -47,8 +46,9 @@ void NavigationManager::OnDumpInfo()
     DumpLog::GetInstance().Print("Navigation number: " + std::to_string(dumpMap_.size()));
     int navIdx = 0;
     for (auto it = dumpMap_.begin(); it != dumpMap_.end(); ++it) {
-        DumpLog::GetInstance().Print(1, "Navigation[" + std::to_string(navIdx) + "] ID: " +
-            std::to_string(it->first.nodeId) + ", Depth: " + std::to_string(it->first.depth) + ", NavPathStack:");
+        DumpLog::GetInstance().Print(1, "Navigation[" + std::to_string(navIdx) +
+                                            "] ID: " + std::to_string(it->first.nodeId) +
+                                            ", Depth: " + std::to_string(it->first.depth) + ", NavPathStack:");
         if (it->second) {
             it->second(NAVIGATION_DUMP_DEPTH);
         }
@@ -86,7 +86,7 @@ std::shared_ptr<NavigationInfo> NavigationManager::GetNavigationInfo(const RefPt
         TAG_LOGI(AceLogTag::ACE_NAVIGATION, "find parent navigation node failed");
         return nullptr;
     }
-    
+
     auto navigation = AceType::DynamicCast<NavigationGroupNode>(current);
     CHECK_NULL_RETURN(navigation, nullptr);
     auto pattern = navigation->GetPattern<NavigationPattern>();

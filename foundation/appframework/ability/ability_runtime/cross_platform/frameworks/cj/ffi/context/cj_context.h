@@ -30,16 +30,16 @@ using namespace OHOS::AbilityRuntime;
 
 class CJContext : public FFI::FFIData {
 public:
-    explicit CJContext(std::shared_ptr<AbilityRuntime::Context> context)
-        : context_(context) {};
+    explicit CJContext(std::shared_ptr<AbilityRuntime::Context> context) : context_(context) {};
     std::shared_ptr<AbilityRuntime::Context> GetContext()
     {
         return context_;
     }
+
 private:
     std::shared_ptr<AbilityRuntime::Context> context_;
 };
-} // namespace Platform
+} // namespace FfiContext
 } // namespace AbilityRuntime
 } // namespace OHOS
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_FRAMEWORKS_CJ_CONTEXT_H

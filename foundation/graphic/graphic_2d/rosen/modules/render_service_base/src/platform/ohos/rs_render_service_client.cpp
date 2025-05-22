@@ -132,22 +132,22 @@ std::shared_ptr<RSSurface> RSRenderServiceClient::CreateNodeAndSurface(const RSS
 }
 
 #if defined(NEW_RENDER_CONTEXT)
-std::shared_ptr<RSRenderSurface> RSRenderServiceClient::CreateRSSurface(const sptr<Surface> &surface)
+std::shared_ptr<RSRenderSurface> RSRenderServiceClient::CreateRSSurface(const sptr<Surface>& surface)
 {
     std::shared_ptr<RSRenderSurface> producer = RSSurfaceFactory::CreateRSSurface(PlatformName::OHOS, surface);
     return producer;
 }
 #else
-std::shared_ptr<RSSurface> RSRenderServiceClient::CreateRSSurface(const sptr<Surface> &surface)
+std::shared_ptr<RSSurface> RSRenderServiceClient::CreateRSSurface(const sptr<Surface>& surface)
 {
-#if defined (ACE_ENABLE_VK)
+#if defined(ACE_ENABLE_VK)
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
         RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
         return std::make_shared<RSSurfaceOhosVulkan>(surface); // GPU render
     }
 #endif
 
-#if defined (ACE_ENABLE_GL)
+#if defined(ACE_ENABLE_GL)
     if (RSSystemProperties::GetGpuApiType() == Rosen::GpuApiType::OPENGL) {
         return std::make_shared<RSSurfaceOhosGl>(surface); // GPU render
     }
@@ -156,11 +156,8 @@ std::shared_ptr<RSSurface> RSRenderServiceClient::CreateRSSurface(const sptr<Sur
 }
 #endif
 
-std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(
-    const std::string& name,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper,
-    uint64_t id,
-    NodeId windowNodeId)
+std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(const std::string& name,
+    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, uint64_t id, NodeId windowNodeId)
 {
     ROSEN_LOGD("RSRenderServiceClient::CreateVSyncReceiver Start");
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
@@ -176,8 +173,8 @@ std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(
     return std::make_shared<VSyncReceiver>(conn, token->AsObject(), looper, name);
 }
 
-std::shared_ptr<Media::PixelMap> RSRenderServiceClient::CreatePixelMapFromSurfaceId(uint64_t surfaceId,
-    const Rect &srcRect)
+std::shared_ptr<Media::PixelMap> RSRenderServiceClient::CreatePixelMapFromSurfaceId(
+    uint64_t surfaceId, const Rect& srcRect)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -224,8 +221,7 @@ void RSRenderServiceClient::TriggerSurfaceCaptureCallback(NodeId id, std::shared
     }
 }
 
-class SurfaceCaptureCallbackDirector : public RSSurfaceCaptureCallbackStub
-{
+class SurfaceCaptureCallbackDirector : public RSSurfaceCaptureCallbackStub {
 public:
     explicit SurfaceCaptureCallbackDirector(RSRenderServiceClient* client) : client_(client) {}
     ~SurfaceCaptureCallbackDirector() override {};
@@ -239,8 +235,8 @@ private:
     RSRenderServiceClient* client_;
 };
 
-bool RSRenderServiceClient::TakeSurfaceCapture(NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback,
-    const RSSurfaceCaptureConfig& captureConfig)
+bool RSRenderServiceClient::TakeSurfaceCapture(
+    NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -259,7 +255,7 @@ bool RSRenderServiceClient::TakeSurfaceCapture(NodeId id, std::shared_ptr<Surfac
             iter->second.emplace_back(callback);
             return true;
         }
-        std::vector<std::shared_ptr<SurfaceCaptureCallback>> callbackVector = {callback};
+        std::vector<std::shared_ptr<SurfaceCaptureCallback>> callbackVector = { callback };
         surfaceCaptureCbMap_.emplace(id, callbackVector);
     }
 
@@ -271,7 +267,7 @@ bool RSRenderServiceClient::TakeSurfaceCapture(NodeId id, std::shared_ptr<Surfac
 }
 
 int32_t RSRenderServiceClient::SetFocusAppInfo(
-    int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName, uint64_t focusNodeId)
+    int32_t pid, int32_t uid, const std::string& bundleName, const std::string& abilityName, uint64_t focusNodeId)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -311,14 +307,8 @@ std::vector<ScreenId> RSRenderServiceClient::GetAllScreenIds()
     return renderService->GetAllScreenIds();
 }
 
-ScreenId RSRenderServiceClient::CreateVirtualScreen(
-    const std::string &name,
-    uint32_t width,
-    uint32_t height,
-    sptr<Surface> surface,
-    ScreenId mirrorId,
-    int32_t flags,
-    std::vector<NodeId> whiteList)
+ScreenId RSRenderServiceClient::CreateVirtualScreen(const std::string& name, uint32_t width, uint32_t height,
+    sptr<Surface> surface, ScreenId mirrorId, int32_t flags, std::vector<NodeId> whiteList)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -339,8 +329,7 @@ int32_t RSRenderServiceClient::SetVirtualScreenBlackList(ScreenId id, std::vecto
 }
 
 int32_t RSRenderServiceClient::SetVirtualScreenSecurityExemptionList(
-    ScreenId id,
-    const std::vector<NodeId>& securityExemptionList)
+    ScreenId id, const std::vector<NodeId>& securityExemptionList)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -380,10 +369,9 @@ void RSRenderServiceClient::RemoveVirtualScreen(ScreenId id)
     renderService->RemoveVirtualScreen(id);
 }
 
-class CustomScreenChangeCallback : public RSScreenChangeCallbackStub
-{
+class CustomScreenChangeCallback : public RSScreenChangeCallbackStub {
 public:
-    explicit CustomScreenChangeCallback(const ScreenChangeCallback &callback) : cb_(callback) {}
+    explicit CustomScreenChangeCallback(const ScreenChangeCallback& callback) : cb_(callback) {}
     ~CustomScreenChangeCallback() override {};
 
     void OnScreenChanged(ScreenId id, ScreenEvent event) override
@@ -397,7 +385,7 @@ private:
     ScreenChangeCallback cb_;
 };
 
-int32_t RSRenderServiceClient::SetScreenChangeCallback(const ScreenChangeCallback &callback)
+int32_t RSRenderServiceClient::SetScreenChangeCallback(const ScreenChangeCallback& callback)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -440,8 +428,8 @@ void RSRenderServiceClient::SetRefreshRateMode(int32_t refreshRateMode)
     renderService->SetRefreshRateMode(refreshRateMode);
 }
 
-void RSRenderServiceClient::SyncFrameRateRange(FrameRateLinkerId id,
-    const FrameRateRange& range, int32_t animatorExpectedFrameRate)
+void RSRenderServiceClient::SyncFrameRateRange(
+    FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -638,10 +626,9 @@ void RSRenderServiceClient::SetScreenBacklight(ScreenId id, uint32_t level)
     renderService->SetScreenBacklight(id, level);
 }
 
-class CustomBufferAvailableCallback : public RSBufferAvailableCallbackStub
-{
+class CustomBufferAvailableCallback : public RSBufferAvailableCallbackStub {
 public:
-    explicit CustomBufferAvailableCallback(const BufferAvailableCallback &callback) : cb_(callback) {}
+    explicit CustomBufferAvailableCallback(const BufferAvailableCallback& callback) : cb_(callback) {}
     ~CustomBufferAvailableCallback() override {};
 
     void OnBufferAvailable() override
@@ -655,10 +642,9 @@ private:
     BufferAvailableCallback cb_;
 };
 
-class CustomBufferClearCallback : public RSBufferClearCallbackStub
-{
+class CustomBufferClearCallback : public RSBufferClearCallbackStub {
 public:
-    explicit CustomBufferClearCallback(const BufferClearCallback &callback) : cb_(callback) {}
+    explicit CustomBufferClearCallback(const BufferClearCallback& callback) : cb_(callback) {}
     ~CustomBufferClearCallback() override {};
 
     void OnBufferClear() override
@@ -673,7 +659,7 @@ private:
 };
 
 bool RSRenderServiceClient::RegisterBufferAvailableListener(
-    NodeId id, const BufferAvailableCallback &callback, bool isFromRenderThread)
+    NodeId id, const BufferAvailableCallback& callback, bool isFromRenderThread)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -683,12 +669,14 @@ bool RSRenderServiceClient::RegisterBufferAvailableListener(
     auto iter = isFromRenderThread ? bufferAvailableCbRTMap_.find(id) : bufferAvailableCbUIMap_.find(id);
     if (isFromRenderThread && iter != bufferAvailableCbRTMap_.end()) {
         ROSEN_LOGW("RSRenderServiceClient::RegisterBufferAvailableListener "
-                   "Node %{public}" PRIu64 " already, bufferAvailableCbRTMap_", iter->first);
+                   "Node %{public}" PRIu64 " already, bufferAvailableCbRTMap_",
+            iter->first);
     }
 
     if (!isFromRenderThread && iter != bufferAvailableCbUIMap_.end()) {
         ROSEN_LOGW("RSRenderServiceClient::RegisterBufferAvailableListener "
-                   "Node %{public}" PRIu64 " already, bufferAvailableCbUIMap_", iter->first);
+                   "Node %{public}" PRIu64 " already, bufferAvailableCbUIMap_",
+            iter->first);
         bufferAvailableCbUIMap_.erase(iter);
     }
 
@@ -714,7 +702,6 @@ bool RSRenderServiceClient::RegisterBufferClearListener(NodeId id, const BufferC
     return true;
 }
 
-
 bool RSRenderServiceClient::UnregisterBufferAvailableListener(NodeId id)
 {
     auto iter = bufferAvailableCbRTMap_.find(id);
@@ -722,7 +709,8 @@ bool RSRenderServiceClient::UnregisterBufferAvailableListener(NodeId id)
         bufferAvailableCbRTMap_.erase(iter);
     } else {
         ROSEN_LOGD("RSRenderServiceClient::UnregisterBufferAvailableListener "
-                   "Node %{public}" PRIu64 " has not registered RT callback", id);
+                   "Node %{public}" PRIu64 " has not registered RT callback",
+            id);
     }
     std::lock_guard<std::mutex> lock(mapMutex_);
     iter = bufferAvailableCbUIMap_.find(id);
@@ -730,7 +718,8 @@ bool RSRenderServiceClient::UnregisterBufferAvailableListener(NodeId id)
         bufferAvailableCbUIMap_.erase(iter);
     } else {
         ROSEN_LOGD("RSRenderServiceClient::UnregisterBufferAvailableListener "
-                   "Node %{public}" PRIu64 " has not registered UI callback", id);
+                   "Node %{public}" PRIu64 " has not registered UI callback",
+            id);
     }
     return true;
 }
@@ -934,8 +923,8 @@ bool RSRenderServiceClient::GetBitmap(NodeId id, Drawing::Bitmap& bitmap)
     return renderService->GetBitmap(id, bitmap);
 }
 
-bool RSRenderServiceClient::GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap,
-    const Drawing::Rect* rect, std::shared_ptr<Drawing::DrawCmdList> drawCmdList)
+bool RSRenderServiceClient::GetPixelmap(NodeId id, std::shared_ptr<Media::PixelMap> pixelmap, const Drawing::Rect* rect,
+    std::shared_ptr<Drawing::DrawCmdList> drawCmdList)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService == nullptr) {
@@ -980,10 +969,9 @@ int32_t RSRenderServiceClient::SetScreenSkipFrameInterval(ScreenId id, uint32_t 
     return renderService->SetScreenSkipFrameInterval(id, skipFrameInterval);
 }
 
-class CustomOcclusionChangeCallback : public RSOcclusionChangeCallbackStub
-{
+class CustomOcclusionChangeCallback : public RSOcclusionChangeCallbackStub {
 public:
-    explicit CustomOcclusionChangeCallback(const OcclusionChangeCallback &callback) : cb_(callback) {}
+    explicit CustomOcclusionChangeCallback(const OcclusionChangeCallback& callback) : cb_(callback) {}
     ~CustomOcclusionChangeCallback() override {};
 
     void OnOcclusionVisibleChanged(std::shared_ptr<RSOcclusionData> occlusionData) override
@@ -1008,10 +996,9 @@ int32_t RSRenderServiceClient::RegisterOcclusionChangeCallback(const OcclusionCh
     return renderService->RegisterOcclusionChangeCallback(cb);
 }
 
-class CustomSurfaceOcclusionChangeCallback : public RSSurfaceOcclusionChangeCallbackStub
-{
+class CustomSurfaceOcclusionChangeCallback : public RSSurfaceOcclusionChangeCallbackStub {
 public:
-    explicit CustomSurfaceOcclusionChangeCallback(const SurfaceOcclusionChangeCallback &callback) : cb_(callback) {}
+    explicit CustomSurfaceOcclusionChangeCallback(const SurfaceOcclusionChangeCallback& callback) : cb_(callback) {}
     ~CustomSurfaceOcclusionChangeCallback() override {};
 
     void OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio) override
@@ -1047,8 +1034,7 @@ int32_t RSRenderServiceClient::UnRegisterSurfaceOcclusionChangeCallback(NodeId i
     return renderService->UnRegisterSurfaceOcclusionChangeCallback(id);
 }
 
-class CustomHgmConfigChangeCallback : public RSHgmConfigChangeCallbackStub
-{
+class CustomHgmConfigChangeCallback : public RSHgmConfigChangeCallbackStub {
 public:
     explicit CustomHgmConfigChangeCallback(const HgmConfigChangeCallback& callback) : cb_(callback) {}
     ~CustomHgmConfigChangeCallback() override {};
@@ -1060,13 +1046,10 @@ public:
         }
     }
 
-    void OnHgmRefreshRateModeChanged(int32_t refreshRateMode) override
-    {
-    }
+    void OnHgmRefreshRateModeChanged(int32_t refreshRateMode) override {}
 
-    void OnHgmRefreshRateUpdate(int32_t refreshRate) override
-    {
-    }
+    void OnHgmRefreshRateUpdate(int32_t refreshRate) override {}
+
 private:
     HgmConfigChangeCallback cb_;
 };
@@ -1082,8 +1065,7 @@ int32_t RSRenderServiceClient::RegisterHgmConfigChangeCallback(const HgmConfigCh
     return renderService->RegisterHgmConfigChangeCallback(cb);
 }
 
-class CustomHgmRefreshRateModeChangeCallback : public RSHgmConfigChangeCallbackStub
-{
+class CustomHgmRefreshRateModeChangeCallback : public RSHgmConfigChangeCallbackStub {
 public:
     explicit CustomHgmRefreshRateModeChangeCallback(const HgmRefreshRateModeChangeCallback& callback) : cb_(callback) {}
     ~CustomHgmRefreshRateModeChangeCallback() override {};
@@ -1095,13 +1077,10 @@ public:
         }
     }
 
-    void OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) override
-    {
-    }
+    void OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) override {}
 
-    void OnHgmRefreshRateUpdate(int32_t refreshRate) override
-    {
-    }
+    void OnHgmRefreshRateUpdate(int32_t refreshRate) override {}
+
 private:
     HgmRefreshRateModeChangeCallback cb_;
 };
@@ -1118,19 +1097,14 @@ int32_t RSRenderServiceClient::RegisterHgmRefreshRateModeChangeCallback(
     return renderService->RegisterHgmRefreshRateModeChangeCallback(cb);
 }
 
-class CustomHgmRefreshRateUpdateCallback : public RSHgmConfigChangeCallbackStub
-{
+class CustomHgmRefreshRateUpdateCallback : public RSHgmConfigChangeCallbackStub {
 public:
     explicit CustomHgmRefreshRateUpdateCallback(const HgmRefreshRateModeChangeCallback& callback) : cb_(callback) {}
     ~CustomHgmRefreshRateUpdateCallback() override {};
 
-    void OnHgmRefreshRateModeChanged(int32_t refreshRateMode) override
-    {
-    }
+    void OnHgmRefreshRateModeChanged(int32_t refreshRateMode) override {}
 
-    void OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) override
-    {
-    }
+    void OnHgmConfigChanged(std::shared_ptr<RSHgmConfigData> configData) override {}
 
     void OnHgmRefreshRateUpdate(int32_t refreshRate) override
     {
@@ -1144,8 +1118,7 @@ private:
     HgmRefreshRateUpdateCallback cb_;
 };
 
-int32_t RSRenderServiceClient::RegisterHgmRefreshRateUpdateCallback(
-    const HgmRefreshRateUpdateCallback& callback)
+int32_t RSRenderServiceClient::RegisterHgmRefreshRateUpdateCallback(const HgmRefreshRateUpdateCallback& callback)
 {
     sptr<CustomHgmRefreshRateUpdateCallback> cb = nullptr;
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
@@ -1180,7 +1153,7 @@ bool RSRenderServiceClient::SetSystemAnimatedScenes(SystemAnimatedScenes systemA
     return renderService->SetSystemAnimatedScenes(systemAnimatedScenes);
 }
 
-void RSRenderServiceClient::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow)
+void RSRenderServiceClient::ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow)
 {
     auto renderService = RSRenderServiceConnectHub::GetRenderService();
     if (renderService != nullptr) {
@@ -1384,10 +1357,9 @@ void RSRenderServiceClient::SetCurtainScreenUsingStatus(bool isCurtainScreenOn)
     }
 }
 
-class CustomUIExtensionCallback : public RSUIExtensionCallbackStub
-{
+class CustomUIExtensionCallback : public RSUIExtensionCallbackStub {
 public:
-    explicit CustomUIExtensionCallback(const UIExtensionCallback &callback) : cb_(callback) {}
+    explicit CustomUIExtensionCallback(const UIExtensionCallback& callback) : cb_(callback) {}
     ~CustomUIExtensionCallback() override {};
 
     void OnUIExtension(std::shared_ptr<RSUIExtensionData> uiExtensionData, uint64_t userId) override
@@ -1443,7 +1415,8 @@ bool RSRenderServiceClient::RegisterSurfaceBufferCallback(
             surfaceBufferCallbacks_.emplace(uid, callback);
         } else {
             ROSEN_LOGE("RSRenderServiceClient::RegisterSurfaceBufferCallback callback exists"
-                " in uid %{public}s", std::to_string(uid).c_str());
+                       " in uid %{public}s",
+                std::to_string(uid).c_str());
             return false;
         }
         if (surfaceBufferCbDirector_ == nullptr) {
@@ -1474,8 +1447,8 @@ bool RSRenderServiceClient::UnregisterSurfaceBufferCallback(pid_t pid, uint64_t 
     return true;
 }
 
-void RSRenderServiceClient::TriggerSurfaceBufferCallback(uint64_t uid,
-    const std::vector<uint32_t>& surfaceBufferIds) const
+void RSRenderServiceClient::TriggerSurfaceBufferCallback(
+    uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds) const
 {
     std::shared_lock<std::shared_mutex> lock { surfaceBufferCallbackMutex_ };
     if (auto iter = surfaceBufferCallbacks_.find(uid); iter != std::cend(surfaceBufferCallbacks_)) {

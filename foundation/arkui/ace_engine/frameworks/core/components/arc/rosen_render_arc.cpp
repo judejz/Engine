@@ -55,19 +55,14 @@ void RosenRenderArc::Paint(RenderContext& context, const Offset& offset)
             paint.setMaskFilter(
                 SkMaskFilter::MakeBlur(SkBlurStyle::kSolid_SkBlurStyle, static_cast<float>(shadowWidth_)));
         }
-        canvas->drawArc(
-            SkRect::MakeLTRB(
-                offset.GetX() + widthHalf,
-                offset.GetY() + widthHalf,
-                offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER - widthHalf,
-                offset.GetY() + arcRadiusY_ * ARC_RADIUS_TO_DIAMETER - widthHalf),
+        canvas->drawArc(SkRect::MakeLTRB(offset.GetX() + widthHalf, offset.GetY() + widthHalf,
+                            offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER - widthHalf,
+                            offset.GetY() + arcRadiusY_ * ARC_RADIUS_TO_DIAMETER - widthHalf),
             startAngle_ * 180.0 / M_PI, sweepAngle_ * 180.0 / M_PI, false, paint);
     } else {
         paint.setStyle(SkPaint::Style::kFill_Style);
         canvas->drawArc(
-            SkRect::MakeLTRB(
-                offset.GetX(), offset.GetY(),
-                offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER,
+            SkRect::MakeLTRB(offset.GetX(), offset.GetY(), offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER,
                 offset.GetY() + arcRadiusY_ * ARC_RADIUS_TO_DIAMETER),
             startAngle_ * 180.0 / M_PI, sweepAngle_ * 180.0 / M_PI, true, paint);
     }
@@ -81,16 +76,14 @@ void RosenRenderArc::Paint(RenderContext& context, const Offset& offset)
 
         if (!NearZero(shadowWidth_)) {
             RSFilter filter;
-            filter.SetMaskFilter(RSMaskFilter::CreateBlurMaskFilter(
-                RSBlurType::SOLID, static_cast<float>(shadowWidth_)));
+            filter.SetMaskFilter(
+                RSMaskFilter::CreateBlurMaskFilter(RSBlurType::SOLID, static_cast<float>(shadowWidth_)));
             pen.SetFilter(filter);
         }
         canvas->AttachPen(pen);
-        canvas->DrawArc(
-            RSRect(
-                offset.GetX() + widthHalf, offset.GetY() + widthHalf,
-                offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER - widthHalf,
-                offset.GetY() + arcRadiusY_ * ARC_RADIUS_TO_DIAMETER - widthHalf),
+        canvas->DrawArc(RSRect(offset.GetX() + widthHalf, offset.GetY() + widthHalf,
+                            offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER - widthHalf,
+                            offset.GetY() + arcRadiusY_ * ARC_RADIUS_TO_DIAMETER - widthHalf),
             startAngle_ * 180.0 / M_PI, sweepAngle_ * 180.0 / M_PI);
         canvas->DetachPen();
     } else {
@@ -99,10 +92,8 @@ void RosenRenderArc::Paint(RenderContext& context, const Offset& offset)
         brush.SetColor(color_.GetValue());
 
         canvas->AttachBrush(brush);
-        canvas->DrawPie(
-            RSRect(offset.GetX(), offset.GetY(),
-                offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER,
-                offset.GetY() + arcRadiusY_ * ARC_RADIUS_TO_DIAMETER),
+        canvas->DrawPie(RSRect(offset.GetX(), offset.GetY(), offset.GetX() + arcRadiusX_ * ARC_RADIUS_TO_DIAMETER,
+                            offset.GetY() + arcRadiusY_ * ARC_RADIUS_TO_DIAMETER),
             startAngle_ * 180.0 / M_PI, sweepAngle_ * 180.0 / M_PI);
         canvas->DetachBrush();
     }

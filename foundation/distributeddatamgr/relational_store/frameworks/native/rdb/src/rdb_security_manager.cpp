@@ -44,7 +44,7 @@ RdbPassword::~RdbPassword()
     (void)Clear();
 }
 
-bool RdbPassword::operator==(const RdbPassword &input) const
+bool RdbPassword::operator==(const RdbPassword& input) const
 {
     if (size_ != input.GetSize()) {
         return false;
@@ -52,7 +52,7 @@ bool RdbPassword::operator==(const RdbPassword &input) const
     return memcmp(data_, input.GetData(), size_) == 0;
 }
 
-bool RdbPassword::operator!=(const RdbPassword &input) const
+bool RdbPassword::operator!=(const RdbPassword& input) const
 {
     return !(*this == input);
 }
@@ -62,12 +62,12 @@ size_t RdbPassword::GetSize() const
     return size_;
 }
 
-const uint8_t *RdbPassword::GetData() const
+const uint8_t* RdbPassword::GetData() const
 {
     return data_;
 }
 
-int RdbPassword::SetValue(const uint8_t *inputData, size_t inputSize)
+int RdbPassword::SetValue(const uint8_t* inputData, size_t inputSize)
 {
     if (inputSize > MAX_PASSWORD_SIZE) {
         return E_ERROR;
@@ -99,15 +99,15 @@ bool RdbPassword::IsValid() const
     return size_ != 0;
 }
 
-int32_t RdbSecurityManager::HksLoopUpdate(const struct HksBlob *handle, const struct HksParamSet *paramSet,
-    const struct HksBlob *inData, struct HksBlob *outData)
+int32_t RdbSecurityManager::HksLoopUpdate(const struct HksBlob* handle, const struct HksParamSet* paramSet,
+    const struct HksBlob* inData, struct HksBlob* outData)
 {
     if (outData->size < inData->size * TIMES) {
         return HKS_ERROR_INVALID_ARGUMENT;
     }
 
-    struct HksBlob input = {MAX_UPDATE_SIZE, inData->data};
-    uint8_t *end = inData->data + inData->size - 1;
+    struct HksBlob input = { MAX_UPDATE_SIZE, inData->data };
+    uint8_t* end = inData->data + inData->size - 1;
     outData->size = 0;
     struct HksBlob output = { MAX_OUTDATA_SIZE, outData->data };
     while (input.data <= end) {
@@ -134,8 +134,8 @@ int32_t RdbSecurityManager::HksLoopUpdate(const struct HksBlob *handle, const st
     return HKS_SUCCESS;
 }
 
-int32_t RdbSecurityManager::HksEncryptThreeStage(const struct HksBlob *keyAlias, const struct HksParamSet *paramSet,
-    const struct HksBlob *plainText, struct HksBlob *cipherText)
+int32_t RdbSecurityManager::HksEncryptThreeStage(const struct HksBlob* keyAlias, const struct HksParamSet* paramSet,
+    const struct HksBlob* plainText, struct HksBlob* cipherText)
 {
     uint8_t handle[sizeof(uint64_t)] = { 0 };
     struct HksBlob handleBlob = { sizeof(uint64_t), handle };
@@ -147,8 +147,8 @@ int32_t RdbSecurityManager::HksEncryptThreeStage(const struct HksBlob *keyAlias,
     return HksLoopUpdate(&handleBlob, paramSet, plainText, cipherText);
 }
 
-int32_t RdbSecurityManager::HksDecryptThreeStage(const struct HksBlob *keyAlias, const struct HksParamSet *paramSet,
-    const struct HksBlob *cipherText, struct HksBlob *plainText)
+int32_t RdbSecurityManager::HksDecryptThreeStage(const struct HksBlob* keyAlias, const struct HksParamSet* paramSet,
+    const struct HksBlob* cipherText, struct HksBlob* plainText)
 {
     uint8_t handle[sizeof(uint64_t)] = { 0 };
     struct HksBlob handleBlob = { sizeof(uint64_t), handle };
@@ -162,7 +162,7 @@ int32_t RdbSecurityManager::HksDecryptThreeStage(const struct HksBlob *keyAlias,
 
 RdbSecurityManager::RdbSecurityManager()
     : nonce_(RDB_HKS_BLOB_TYPE_NONCE, RDB_HKS_BLOB_TYPE_NONCE + strlen(RDB_HKS_BLOB_TYPE_NONCE)),
-      aad_(RDB_HKS_BLOB_TYPE_AAD, RDB_HKS_BLOB_TYPE_AAD + strlen(RDB_HKS_BLOB_TYPE_AAD)){};
+      aad_(RDB_HKS_BLOB_TYPE_AAD, RDB_HKS_BLOB_TYPE_AAD + strlen(RDB_HKS_BLOB_TYPE_AAD)) {};
 
 RdbSecurityManager::~RdbSecurityManager() = default;
 
@@ -177,7 +177,7 @@ std::vector<uint8_t> RdbSecurityManager::GenerateRandomNum(int32_t len)
     return key;
 }
 
-bool RdbSecurityManager::SaveSecretKeyToFile(const std::string &keyFile, const std::vector<uint8_t> &workey)
+bool RdbSecurityManager::SaveSecretKeyToFile(const std::string& keyFile, const std::vector<uint8_t>& workey)
 {
     LOG_INFO("begin keyFile%{public}s.", SqliteUtils::Anonymous(keyFile).c_str());
     if (!HasRootKey()) {
@@ -200,12 +200,12 @@ bool RdbSecurityManager::SaveSecretKeyToFile(const std::string &keyFile, const s
     return SaveSecretKeyToDisk(keyFile, keyData);
 }
 
-bool RdbSecurityManager::SaveSecretKeyToDisk(const std::string &keyPath, RdbSecretKeyData &keyData)
+bool RdbSecurityManager::SaveSecretKeyToDisk(const std::string& keyPath, RdbSecretKeyData& keyData)
 {
     LOG_INFO("begin keyPath:%{public}s.", SqliteUtils::Anonymous(keyPath).c_str());
     std::vector<uint8_t> distributedInByte = { &keyData.distributed, &keyData.distributed + sizeof(uint8_t) };
-    std::vector<uint8_t> timeInByte = { reinterpret_cast<uint8_t *>(&keyData.timeValue),
-        reinterpret_cast<uint8_t *>(&keyData.timeValue) + sizeof(time_t) };
+    std::vector<uint8_t> timeInByte = { reinterpret_cast<uint8_t*>(&keyData.timeValue),
+        reinterpret_cast<uint8_t*>(&keyData.timeValue) + sizeof(time_t) };
 
     std::vector<char> secretKeyInChar;
     secretKeyInChar.insert(secretKeyInChar.end(), distributedInByte.begin(), distributedInByte.end());
@@ -220,12 +220,12 @@ bool RdbSecurityManager::SaveSecretKeyToDisk(const std::string &keyPath, RdbSecr
     return ret;
 }
 
-int RdbSecurityManager::GenerateRootKey(const std::vector<uint8_t> &rootKeyAlias)
+int RdbSecurityManager::GenerateRootKey(const std::vector<uint8_t>& rootKeyAlias)
 {
     LOG_INFO("RDB GenerateRootKey begin.");
     std::vector<uint8_t> tempRootKeyAlias = rootKeyAlias;
     struct HksBlob rootKeyName = { uint32_t(rootKeyAlias.size()), tempRootKeyAlias.data() };
-    struct HksParamSet *params = nullptr;
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         LOG_ERROR("HksInitParamSet()-client failed with error %{public}d", ret);
@@ -264,13 +264,13 @@ int RdbSecurityManager::GenerateRootKey(const std::vector<uint8_t> &rootKeyAlias
     return ret;
 }
 
-std::vector<uint8_t> RdbSecurityManager::EncryptWorkKey(std::vector<uint8_t> &key)
+std::vector<uint8_t> RdbSecurityManager::EncryptWorkKey(std::vector<uint8_t>& key)
 {
     struct HksBlob blobAad = { uint32_t(aad_.size()), aad_.data() };
     struct HksBlob blobNonce = { uint32_t(nonce_.size()), nonce_.data() };
     struct HksBlob rootKeyName = { uint32_t(rootKeyAlias_.size()), rootKeyAlias_.data() };
     struct HksBlob plainKey = { uint32_t(key.size()), key.data() };
-    struct HksParamSet *params = nullptr;
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         LOG_ERROR("HksInitParamSet() failed with error %{public}d", ret);
@@ -312,14 +312,14 @@ std::vector<uint8_t> RdbSecurityManager::EncryptWorkKey(std::vector<uint8_t> &ke
     return encryptedKey;
 }
 
-bool RdbSecurityManager::DecryptWorkKey(std::vector<uint8_t> &source, std::vector<uint8_t> &key)
+bool RdbSecurityManager::DecryptWorkKey(std::vector<uint8_t>& source, std::vector<uint8_t>& key)
 {
     struct HksBlob blobAad = { uint32_t(aad_.size()), &(aad_[0]) };
     struct HksBlob blobNonce = { uint32_t(nonce_.size()), &(nonce_[0]) };
     struct HksBlob rootKeyName = { uint32_t(rootKeyAlias_.size()), &(rootKeyAlias_[0]) };
     struct HksBlob encryptedKeyBlob = { uint32_t(source.size() - AEAD_LEN), source.data() };
     struct HksBlob blobAead = { AEAD_LEN, source.data() + source.size() - AEAD_LEN };
-    struct HksParamSet *params = nullptr;
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         LOG_ERROR("HksInitParamSet() failed with error %{public}d", ret);
@@ -362,7 +362,7 @@ bool RdbSecurityManager::DecryptWorkKey(std::vector<uint8_t> &source, std::vecto
     return true;
 }
 
-int32_t RdbSecurityManager::Init(const std::string &bundleName)
+int32_t RdbSecurityManager::Init(const std::string& bundleName)
 {
     std::vector<uint8_t> rootKeyAlias = GenerateRootKeyAlias(bundleName);
     constexpr uint32_t RETRY_MAX_TIMES = 5;
@@ -389,11 +389,11 @@ int32_t RdbSecurityManager::Init(const std::string &bundleName)
     return ret;
 }
 
-int32_t RdbSecurityManager::CheckRootKeyExists(std::vector<uint8_t> &rootKeyAlias)
+int32_t RdbSecurityManager::CheckRootKeyExists(std::vector<uint8_t>& rootKeyAlias)
 {
     LOG_DEBUG("RDB checkRootKeyExist begin.");
     struct HksBlob rootKeyName = { uint32_t(rootKeyAlias.size()), rootKeyAlias.data() };
-    struct HksParamSet *params = nullptr;
+    struct HksParamSet* params = nullptr;
     int32_t ret = HksInitParamSet(&params);
     if (ret != HKS_SUCCESS) {
         LOG_ERROR("HksInitParamSet()-client failed with error %{public}d", ret);
@@ -429,7 +429,7 @@ int32_t RdbSecurityManager::CheckRootKeyExists(std::vector<uint8_t> &rootKeyAlia
     return ret;
 }
 
-bool RdbSecurityManager::InitPath(const std::string &fileDir)
+bool RdbSecurityManager::InitPath(const std::string& fileDir)
 {
     constexpr mode_t DEFAULT_UMASK = 0002;
     if (access(fileDir.c_str(), F_OK) == 0) {
@@ -443,7 +443,7 @@ bool RdbSecurityManager::InitPath(const std::string &fileDir)
     return true;
 }
 
-RdbPassword RdbSecurityManager::LoadSecretKeyFromFile(const std::string &keyFile)
+RdbPassword RdbSecurityManager::LoadSecretKeyFromFile(const std::string& keyFile)
 {
     if (access(keyFile.c_str(), F_OK) != 0) {
         LOG_ERROR("Not exists. errno:%{public}d, file:%{public}s", errno, SqliteUtils::Anonymous(keyFile).c_str());
@@ -469,7 +469,7 @@ RdbPassword RdbSecurityManager::LoadSecretKeyFromFile(const std::string &keyFile
     return rdbPasswd;
 }
 
-bool RdbSecurityManager::LoadSecretKeyFromDisk(const std::string &keyPath, RdbSecretKeyData &keyData)
+bool RdbSecurityManager::LoadSecretKeyFromDisk(const std::string& keyPath, RdbSecretKeyData& keyData)
 {
     LOG_DEBUG("begin keyPath:%{public}s.", SqliteUtils::Anonymous(keyPath).c_str());
     std::vector<char> content;
@@ -502,7 +502,7 @@ bool RdbSecurityManager::LoadSecretKeyFromDisk(const std::string &keyPath, RdbSe
     }
 
     if (createTime.size() == sizeof(time_t)) {
-        keyData.timeValue = *reinterpret_cast<time_t *>(&createTime[0]);
+        keyData.timeValue = *reinterpret_cast<time_t*>(&createTime[0]);
     }
 
     if (offset + AEAD_LEN >= size) {
@@ -514,11 +514,11 @@ bool RdbSecurityManager::LoadSecretKeyFromDisk(const std::string &keyPath, RdbSe
     return true;
 }
 
-RdbPassword RdbSecurityManager::GetRdbPassword(const std::string &dbPath, KeyFileType keyFileType)
+RdbPassword RdbSecurityManager::GetRdbPassword(const std::string& dbPath, KeyFileType keyFileType)
 {
     KeyFiles keyFiles(dbPath);
     keyFiles.Lock();
-    auto &keyFile = keyFiles.GetKeyFile(keyFileType);
+    auto& keyFile = keyFiles.GetKeyFile(keyFileType);
     if (IsKeyFileEmpty(keyFile)) {
         if (!SaveSecretKeyToFile(keyFile)) {
             keyFiles.Unlock();
@@ -530,7 +530,7 @@ RdbPassword RdbSecurityManager::GetRdbPassword(const std::string &dbPath, KeyFil
     return LoadSecretKeyFromFile(keyFile);
 }
 
-std::vector<uint8_t> RdbSecurityManager::GenerateRootKeyAlias(const std::string &bundlename)
+std::vector<uint8_t> RdbSecurityManager::GenerateRootKeyAlias(const std::string& bundlename)
 {
     std::vector<uint8_t> rootKeyAlias =
         std::vector<uint8_t>(RDB_ROOT_KEY_ALIAS_PREFIX, RDB_ROOT_KEY_ALIAS_PREFIX + strlen(RDB_ROOT_KEY_ALIAS_PREFIX));
@@ -538,7 +538,7 @@ std::vector<uint8_t> RdbSecurityManager::GenerateRootKeyAlias(const std::string 
     return rootKeyAlias;
 }
 
-void RdbSecurityManager::DelAllKeyFiles(const std::string &dbPath)
+void RdbSecurityManager::DelAllKeyFiles(const std::string& dbPath)
 {
     LOG_INFO("Delete all key files begin.");
     const std::string dbKeyDir = StringUtils::ExtractFilePath(dbPath) + "key/";
@@ -556,7 +556,7 @@ void RdbSecurityManager::DelAllKeyFiles(const std::string &dbPath)
     keyFiles.DestroyLock();
 }
 
-void RdbSecurityManager::DelKeyFile(const std::string &dbPath, KeyFileType keyFileType)
+void RdbSecurityManager::DelKeyFile(const std::string& dbPath, KeyFileType keyFileType)
 {
     KeyFiles keyFiles(dbPath);
     keyFiles.Lock();
@@ -567,19 +567,19 @@ void RdbSecurityManager::DelKeyFile(const std::string &dbPath, KeyFileType keyFi
     keyFiles.Unlock();
 }
 
-bool RdbSecurityManager::IsKeyExpired(const time_t &createTime)
+bool RdbSecurityManager::IsKeyExpired(const time_t& createTime)
 {
     auto timePoint = std::chrono::system_clock::from_time_t(createTime);
     return ((timePoint + std::chrono::hours(HOURS_PER_YEAR)) < std::chrono::system_clock::now());
 }
 
-RdbSecurityManager &RdbSecurityManager::GetInstance()
+RdbSecurityManager& RdbSecurityManager::GetInstance()
 {
     static RdbSecurityManager instance;
     return instance;
 }
 
-static std::string RemoveSuffix(const std::string &name)
+static std::string RemoveSuffix(const std::string& name)
 {
     std::string suffix(".db");
     auto pos = name.rfind(suffix);
@@ -589,18 +589,18 @@ static std::string RemoveSuffix(const std::string &name)
     return { name, 0, pos };
 }
 
-bool RdbSecurityManager::IsKeyFileExists(const std::string &dbPath, KeyFileType keyFileType)
+bool RdbSecurityManager::IsKeyFileExists(const std::string& dbPath, KeyFileType keyFileType)
 {
     KeyFiles keyFiles(dbPath, false);
     return (access(keyFiles.GetKeyFile(keyFileType).c_str(), F_OK) == 0);
 }
 
-void RdbSecurityManager::ChangeKeyFile(const std::string &dbPath)
+void RdbSecurityManager::ChangeKeyFile(const std::string& dbPath)
 {
     KeyFiles keyFiles(dbPath);
     keyFiles.Lock();
-    auto &reKeyFile = keyFiles.GetKeyFile(PUB_KEY_FILE_NEW_KEY);
-    auto &keyFile = keyFiles.GetKeyFile(PUB_KEY_FILE);
+    auto& reKeyFile = keyFiles.GetKeyFile(PUB_KEY_FILE_NEW_KEY);
+    auto& keyFile = keyFiles.GetKeyFile(PUB_KEY_FILE);
     SqliteUtils::RenameFile(reKeyFile, keyFile);
     keyFiles.Unlock();
 }
@@ -610,7 +610,7 @@ bool RdbSecurityManager::HasRootKey()
     return hasRootKey_;
 }
 
-bool RdbSecurityManager::IsKeyFileEmpty(const std::string &keyFile)
+bool RdbSecurityManager::IsKeyFileEmpty(const std::string& keyFile)
 {
     if (access(keyFile.c_str(), F_OK) != 0) {
         return true;
@@ -623,12 +623,12 @@ bool RdbSecurityManager::IsKeyFileEmpty(const std::string &keyFile)
     return false;
 }
 
-int32_t RdbSecurityManager::RestoreKeyFile(const std::string &dbPath, const std::vector<uint8_t> &key)
+int32_t RdbSecurityManager::RestoreKeyFile(const std::string& dbPath, const std::vector<uint8_t>& key)
 {
     KeyFiles keyFiles(dbPath);
     keyFiles.Lock();
-    auto &keyFile = keyFiles.GetKeyFile(PUB_KEY_FILE);
-    auto &reKeyFile = keyFiles.GetKeyFile(PUB_KEY_FILE_NEW_KEY);
+    auto& keyFile = keyFiles.GetKeyFile(PUB_KEY_FILE);
+    auto& reKeyFile = keyFiles.GetKeyFile(PUB_KEY_FILE_NEW_KEY);
     {
         std::lock_guard<std::mutex> lock(mutex_);
         SqliteUtils::DeleteFile(keyFile);
@@ -641,7 +641,7 @@ int32_t RdbSecurityManager::RestoreKeyFile(const std::string &dbPath, const std:
     return E_OK;
 }
 
-RdbSecurityManager::KeyFiles::KeyFiles(const std::string &dbPath, bool openFile)
+RdbSecurityManager::KeyFiles::KeyFiles(const std::string& dbPath, bool openFile)
 {
     const std::string dbKeyDir = StringUtils::ExtractFilePath(dbPath) + "key/";
     if (!InitPath(dbKeyDir)) {
@@ -674,7 +674,7 @@ RdbSecurityManager::KeyFiles::~KeyFiles()
     lockFd_ = -1;
 }
 
-const std::string &RdbSecurityManager::KeyFiles::GetKeyFile(KeyFileType type)
+const std::string& RdbSecurityManager::KeyFiles::GetKeyFile(KeyFileType type)
 {
     if (type == PUB_KEY_FILE) {
         return keys_[PUB_KEY_FILE];

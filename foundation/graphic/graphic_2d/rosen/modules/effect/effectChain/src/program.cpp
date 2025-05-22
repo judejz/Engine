@@ -74,5 +74,5 @@ void Program::CheckProgramLinkErrors(GLuint program)
         LOGE("Program linking error: %{public}s", infoLog);
     }
 }
-} // namespcae Rosen
+} // namespace Rosen
 } // namespace OHOS

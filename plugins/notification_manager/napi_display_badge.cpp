@@ -22,12 +22,12 @@ namespace NotificationNapi {
 const int32_t SET_BADGE_NUMBER_MAX_PARA = 2;
 const int32_t SET_BADGE_NUMBER_MIN_PARA = 1;
 
-napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, SetBadgeNumberParams &params)
+napi_value ParseParameters(const napi_env& env, const napi_callback_info& info, SetBadgeNumberParams& params)
 {
     LOGD("enter");
 
     size_t argc = SET_BADGE_NUMBER_MAX_PARA;
-    napi_value argv[SET_BADGE_NUMBER_MAX_PARA] = {nullptr};
+    napi_value argv[SET_BADGE_NUMBER_MAX_PARA] = { nullptr };
     napi_value thisVar = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, NULL));
     if (argc < SET_BADGE_NUMBER_MIN_PARA) {
@@ -62,14 +62,14 @@ napi_value ParseParameters(const napi_env &env, const napi_callback_info &info, 
     return Common::NapiGetNull(env);
 }
 
-void AsyncCompleteCallbackNapiSetBadgeNumber(napi_env env, napi_status status, void *data)
+void AsyncCompleteCallbackNapiSetBadgeNumber(napi_env env, napi_status status, void* data)
 {
     LOGD("enter");
     if (!data) {
         LOGE("Invalid async callback data");
         return;
     }
-    AsyncCallbackSetBadgeNumber *asynccallbackinfo = static_cast<AsyncCallbackSetBadgeNumber *>(data);
+    AsyncCallbackSetBadgeNumber* asynccallbackinfo = static_cast<AsyncCallbackSetBadgeNumber*>(data);
     Common::CreateReturnValue(env, asynccallbackinfo->info, Common::NapiGetNull(env));
     if (asynccallbackinfo->info.callback != nullptr) {
         napi_delete_reference(env, asynccallbackinfo->info.callback);
@@ -88,8 +88,8 @@ napi_value NapiSetBadgeNumber(napi_env env, napi_callback_info info)
         return Common::NapiGetUndefined(env);
     }
 
-    AsyncCallbackSetBadgeNumber *asynccallbackinfo =
-        new (std::nothrow) AsyncCallbackSetBadgeNumber {.env = env, .asyncWork = nullptr, .params = params};
+    AsyncCallbackSetBadgeNumber* asynccallbackinfo =
+        new (std::nothrow) AsyncCallbackSetBadgeNumber { .env = env, .asyncWork = nullptr, .params = params };
     if (!asynccallbackinfo) {
         Common::NapiThrow(env, ERROR_PARAM_INVALID);
         return Common::NapiGetUndefined(env);
@@ -100,21 +100,18 @@ napi_value NapiSetBadgeNumber(napi_env env, napi_callback_info info)
     napi_value resourceName = nullptr;
     napi_create_string_latin1(env, "setBadgeNumber", NAPI_AUTO_LENGTH, &resourceName);
     // Asynchronous function call
-    napi_create_async_work(env,
-        nullptr,
-        resourceName,
-        [](napi_env env, void *data) {
+    napi_create_async_work(
+        env, nullptr, resourceName,
+        [](napi_env env, void* data) {
             LOGI("NapiSetBadgeNumber work excute.");
-            AsyncCallbackSetBadgeNumber *asynccallbackinfo = static_cast<AsyncCallbackSetBadgeNumber *>(data);
+            AsyncCallbackSetBadgeNumber* asynccallbackinfo = static_cast<AsyncCallbackSetBadgeNumber*>(data);
             if (asynccallbackinfo) {
                 LOGI("option.badgeNumber: %{public}d", asynccallbackinfo->params.badgeNumber);
-                asynccallbackinfo->info.errorCode = NotificationHelper::SetBadgeNumber(
-                    asynccallbackinfo->params.badgeNumber);
+                asynccallbackinfo->info.errorCode =
+                    NotificationHelper::SetBadgeNumber(asynccallbackinfo->params.badgeNumber);
             }
         },
-        AsyncCompleteCallbackNapiSetBadgeNumber,
-        (void *)asynccallbackinfo,
-        &asynccallbackinfo->asyncWork);
+        AsyncCompleteCallbackNapiSetBadgeNumber, (void*)asynccallbackinfo, &asynccallbackinfo->asyncWork);
 
     bool isCallback = asynccallbackinfo->info.isCallback;
     napi_queue_async_work_with_qos(env, asynccallbackinfo->asyncWork, napi_qos_user_initiated);
@@ -126,5 +123,5 @@ napi_value NapiSetBadgeNumber(napi_env env, napi_callback_info info)
         return promise;
     }
 }
-}  // namespace NotificationNapi
-}  // namespace OHOS
+} // namespace NotificationNapi
+} // namespace OHOS

@@ -29,6 +29,7 @@ class JpegMpfParser {
 public:
     bool Parsing(uint8_t* data, uint32_t size);
     std::vector<SingleJpegImage> images_;
+
 private:
     bool ParsingMpIndexIFD(uint8_t* data, uint32_t size, uint32_t dataOffset, bool isBigEndian);
     bool ParsingMpEntry(uint8_t* data, uint32_t size, bool isBigEndian, uint32_t imageNums);

@@ -69,7 +69,7 @@ void RSPointLightManager::ClearDirtyList()
 }
 void RSPointLightManager::PrepareLight()
 {
-    for (auto &[_, weakPtr] : illuminatedNodeMap_) {
+    for (auto& [_, weakPtr] : illuminatedNodeMap_) {
         if (auto node = weakPtr.lock()) {
             node->UpdatePointLightDirtySlot();
         }

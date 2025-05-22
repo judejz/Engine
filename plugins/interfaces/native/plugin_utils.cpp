@@ -41,11 +41,11 @@ void KEELS_Plugin_RunAsyncTask(KEELS_Plugin_Task task, KEELS_Plugin_Thread_Mode 
     auto taskExecutor = OHOS::Ace::Container::CurrentTaskExecutor();
     if (taskExecutor) {
         if (mode == KEELS_PLUGIN_PLATFORM_THREAD) {
-            taskExecutor->PostTask([task]() { task(); },
-                OHOS::Ace::TaskExecutor::TaskType::PLATFORM, "ArkUI-XPluginUtilsRunAsyncTaskPlatform");
+            taskExecutor->PostTask([task]() { task(); }, OHOS::Ace::TaskExecutor::TaskType::PLATFORM,
+                "ArkUI-XPluginUtilsRunAsyncTaskPlatform");
         } else if (mode == KEELS_PLUGIN_JS_THREAD) {
-            taskExecutor->PostTask([task]() { task(); },
-                OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUI-XPluginUtilsRunAsyncTaskJs");
+            taskExecutor->PostTask(
+                [task]() { task(); }, OHOS::Ace::TaskExecutor::TaskType::JS, "ArkUI-XPluginUtilsRunAsyncTaskJs");
         } else {
             LOGE("The mode of thread is not support in the KEELS_Plugin_RunAsyncTask method!");
         }

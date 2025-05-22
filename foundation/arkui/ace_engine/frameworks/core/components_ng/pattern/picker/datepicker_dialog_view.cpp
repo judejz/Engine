@@ -145,7 +145,7 @@ RefPtr<FrameNode> DatePickerDialogView::Show(const DialogProperties& dialogPrope
     // build dialog accept and cancel button
     if (NeedAdaptForAging()) {
         BuildDialogAcceptAndCancelButtonForAging(buttonInfos, settingData, timePickerNode, acceptNode, dateNode,
-                                                 dialogNode, contentColumn, dialogEvent, dialogCancelEvent);
+            dialogNode, contentColumn, dialogEvent, dialogCancelEvent);
     } else {
         BuildDialogAcceptAndCancelButton(
             buttonInfos, settingData, acceptNode, dateNode, dialogNode, contentColumn, dialogEvent, dialogCancelEvent);
@@ -220,8 +220,8 @@ void DatePickerDialogView::SetTimeNodeColumnWeight(
     } else {
         timeLayoutProperty->UpdateUserDefinedIdealSize(
             CalcSize(NG::CalcLength(Dimension(settingData.useMilitary ? TIME_WIDTH_PERCENT_ONE : TIME_WIDTH_PERCENT_TWO,
-                DimensionUnit::PERCENT)),
-            std::nullopt));
+                         DimensionUnit::PERCENT)),
+                std::nullopt));
     }
 }
 
@@ -288,8 +288,8 @@ RefPtr<FrameNode> DatePickerDialogView::CreateTitleButtonNode(const RefPtr<Frame
         margin.bottom = CalcLength(dialogTheme->GetDividerHeight() / MARGIN_HALF);
         buttonTitleNode->GetLayoutProperty()->UpdateMargin(margin);
     } else {
-        buttonTitleNode->GetLayoutProperty()->UpdateUserDefinedIdealSize(CalcSize(
-            CalcLength(Dimension(1.0, DimensionUnit::PERCENT)), CalcLength(TITLE_BUTTON_HEIGHT)));
+        buttonTitleNode->GetLayoutProperty()->UpdateUserDefinedIdealSize(
+            CalcSize(CalcLength(Dimension(1.0, DimensionUnit::PERCENT)), CalcLength(TITLE_BUTTON_HEIGHT)));
     }
     textTitleNode->MountToParent(titleButtonRow);
     titleButtonRow->MountToParent(buttonTitleNode);
@@ -452,8 +452,8 @@ std::function<void()> DatePickerDialogView::CreateAndSetTimePickerSwitchEvent(
     return timePickerSwitchEvent;
 }
 
-void DatePickerDialogView::SwitchTimePickerPage(const RefPtr<FrameNode> &monthAndDayPickerNode,
-    const RefPtr<FrameNode> &timePickerNode, const RefPtr<FrameNode> &contentRow)
+void DatePickerDialogView::SwitchTimePickerPage(const RefPtr<FrameNode>& monthAndDayPickerNode,
+    const RefPtr<FrameNode>& timePickerNode, const RefPtr<FrameNode>& contentRow)
 {
     auto monthAndDayLayoutProperty = monthAndDayPickerNode->GetLayoutProperty<LayoutProperty>();
     CHECK_NULL_VOID(monthAndDayLayoutProperty);
@@ -645,8 +645,7 @@ void DatePickerDialogView::ShowContentRowButton(const RefPtr<FrameNode>& content
 RefPtr<FrameNode> DatePickerDialogView::CreateButtonNodeForAging(const DatePickerSettingData& settingData,
     const RefPtr<FrameNode>& timePickerNode, const RefPtr<FrameNode>& monthAndDayNode,
     const RefPtr<FrameNode>& datePickerNode, const std::vector<ButtonInfo>& buttonInfos,
-    std::map<std::string, NG::DialogEvent> dialogEvent,
-    std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent)
+    std::map<std::string, NG::DialogEvent> dialogEvent, std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent)
 {
     auto acceptEvent = dialogEvent["acceptId"];
     auto dateAcceptEvent = dialogEvent["dateAcceptId"];
@@ -681,10 +680,8 @@ RefPtr<FrameNode> DatePickerDialogView::CreateButtonNodeForAging(const DatePicke
 
     RefPtr<FrameNode> buttonNextPreNode = nullptr;
 
-    auto timePickerSwitchEvent =
-        CreateAndSetTimePickerSwitchEvent(monthAndDayNode, timePickerNode, contentRow);
-    buttonNextPreNode = CreateNextPrevButtonNode(
-        timePickerSwitchEvent, datePickerNode, buttonInfos, contentRow);
+    auto timePickerSwitchEvent = CreateAndSetTimePickerSwitchEvent(monthAndDayNode, timePickerNode, contentRow);
+    buttonNextPreNode = CreateNextPrevButtonNode(timePickerSwitchEvent, datePickerNode, buttonInfos, contentRow);
     CHECK_NULL_RETURN(buttonNextPreNode, nullptr);
     contentRow->AddChild(buttonNextPreNode, 1);
     contentRow->AddChild(cancelNextDividerNode, 1);
@@ -768,8 +765,7 @@ void DatePickerDialogView::UpdateConfirmButtonTextLayoutProperty(
     if (!NeedAdaptForAging()) {
         textLayoutProperty->UpdateMaxFontScale(pickerTheme->GetNormalFontScale());
     }
-    textLayoutProperty->UpdateFontSize(
-        ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
+    textLayoutProperty->UpdateFontSize(ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
     textLayoutProperty->UpdateFontWeight(pickerTheme->GetOptionStyle(true, false).GetFontWeight());
 }
 
@@ -1557,8 +1553,9 @@ RefPtr<FrameNode> DatePickerDialogView::CreateAndMountMonthDaysNode(const DatePi
     } else {
         monthDaysLayoutProperty->UpdateUserDefinedIdealSize(
             CalcSize(NG::CalcLength(
-                Dimension(settingData.useMilitary ? MONTHDAYS_WIDTH_PERCENT_ONE : MONTHDAYS_WIDTH_PERCENT_TWO,
-                DimensionUnit::PERCENT)), std::nullopt));
+                         Dimension(settingData.useMilitary ? MONTHDAYS_WIDTH_PERCENT_ONE : MONTHDAYS_WIDTH_PERCENT_TWO,
+                             DimensionUnit::PERCENT)),
+                std::nullopt));
     }
     monthDaysNode->MarkModifyDone();
     monthDaysNode->MountToParent(pickerRow);
@@ -1624,8 +1621,7 @@ std::function<void()> DatePickerDialogView::CreateAndSetDialogSwitchEvent(const 
 {
     RefPtr<DateTimeAnimationController> animationController = AceType::MakeRefPtr<DateTimeAnimationController>();
     auto titleSwitchEvent = [weakContentColumn = AceType::WeakClaim(AceType::RawPtr(contentColumn)),
-                                weakPickerStack = AceType::WeakClaim(AceType::RawPtr(pickerStack)),
-                                animationController,
+                                weakPickerStack = AceType::WeakClaim(AceType::RawPtr(pickerStack)), animationController,
                                 useMilitary = settingData.useMilitary]() {
         auto contentColumn = weakContentColumn.Upgrade();
         CHECK_NULL_VOID(contentColumn);
@@ -1752,9 +1748,7 @@ void DatePickerDialogView::BuildDialogAcceptAndCancelButton(const std::vector<Bu
     auto contentRow = CreateButtonNode(acceptNode, dateNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent));
     CHECK_NULL_VOID(contentRow);
     auto closeDiaglogEvent = CloseDiaglogEvent(dateNode, dialogNode);
-    auto event = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) {
-        func();
-    };
+    auto event = [func = std::move(closeDiaglogEvent)](const GestureEvent& /* info */) { func(); };
     for (const auto& child : contentRow->GetChildren()) {
         auto firstChild = AceType::DynamicCast<FrameNode>(child);
         auto gesturHub = firstChild->GetOrCreateGestureEventHub();
@@ -1765,12 +1759,12 @@ void DatePickerDialogView::BuildDialogAcceptAndCancelButton(const std::vector<Bu
     contentRow->MountToParent(contentColumn);
 }
 
-std::function<void()> DatePickerDialogView::CloseDiaglogEvent(const RefPtr<FrameNode>& dateNode,
-    const RefPtr<FrameNode>& dialogNode)
+std::function<void()> DatePickerDialogView::CloseDiaglogEvent(
+    const RefPtr<FrameNode>& dateNode, const RefPtr<FrameNode>& dialogNode)
 {
     auto datePickerPattern = dateNode->GetPattern<DatePickerPattern>();
     auto event = [weak = WeakPtr<FrameNode>(dialogNode),
-        weakDatePickerPattern = WeakPtr<DatePickerPattern>(datePickerPattern)]() {
+                     weakDatePickerPattern = WeakPtr<DatePickerPattern>(datePickerPattern)]() {
         auto dialogNode = weak.Upgrade();
         CHECK_NULL_VOID(dialogNode);
         auto dialogPattern = dialogNode->GetPattern<DialogPattern>();
@@ -1806,8 +1800,8 @@ void DatePickerDialogView::BuildDialogAcceptAndCancelButtonForAging(const std::v
     }
     SetDialogChange(dateNode, std::move(changeEvent));
     SetDialogDateChange(dateNode, std::move(dateChangeEvent));
-    auto contentRow = CreateButtonNodeForAging(settingData, timePickerNode, acceptNode,
-        dateNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent));
+    auto contentRow = CreateButtonNodeForAging(
+        settingData, timePickerNode, acceptNode, dateNode, buttonInfos, dialogEvent, std::move(dialogCancelEvent));
     if (!isShowTime_) {
         SwitchDatePickerPage(dateNode, true);
         ShowContentRowButton(contentRow, true);
@@ -1887,8 +1881,7 @@ RefPtr<FrameNode> DatePickerDialogView::CreateNextPrevButtonNode(std::function<v
     CHECK_NULL_RETURN(textLayoutProperty, nullptr);
     textLayoutProperty->UpdateContent(Localization::GetInstance()->GetEntryLetters("common.next"));
     textLayoutProperty->UpdateTextColor(pickerTheme->GetOptionStyle(true, false).GetTextColor());
-    textLayoutProperty->UpdateFontSize(
-        ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
+    textLayoutProperty->UpdateFontSize(ConvertFontScaleValue(pickerTheme->GetOptionStyle(false, false).GetFontSize()));
     textLayoutProperty->UpdateFontWeight(pickerTheme->GetOptionStyle(true, false).GetFontWeight());
     textNextPrevNode->MountToParent(nextPrevButtonNode);
     auto nextPrevEventHub = nextPrevButtonNode->GetEventHub<ButtonEventHub>();
@@ -1911,8 +1904,8 @@ RefPtr<FrameNode> DatePickerDialogView::CreateNextPrevButtonNode(std::function<v
     }
     auto eventNextPrevmHub = nextPrevButtonNode->GetOrCreateGestureEventHub();
     CHECK_NULL_RETURN(eventNextPrevmHub, nullptr);
-    auto onClickCallback = CreateNextPrevClickEvent(textNextPrevNode, nextPrevButtonNode, dialogTheme, dateNode,
-        switchEvent, contentRow);
+    auto onClickCallback =
+        CreateNextPrevClickEvent(textNextPrevNode, nextPrevButtonNode, dialogTheme, dateNode, switchEvent, contentRow);
     eventNextPrevmHub->AddClickEvent(AceType::MakeRefPtr<NG::ClickEvent>(onClickCallback));
     auto buttonNextPrevRenderContext = nextPrevButtonNode->GetRenderContext();
     buttonNextPrevRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
@@ -1924,14 +1917,13 @@ RefPtr<FrameNode> DatePickerDialogView::CreateNextPrevButtonNode(std::function<v
 
 std::function<void(const GestureEvent&)> DatePickerDialogView::CreateNextPrevClickEvent(
     const RefPtr<FrameNode>& textNextPrevNode, const RefPtr<FrameNode>& nextPrevButtonNode,
-    const RefPtr<DialogTheme>& dialogTheme, const RefPtr<FrameNode>& dateNode,
-    std::function<void()>& switchEvent, const RefPtr<FrameNode>& contentRow)
+    const RefPtr<DialogTheme>& dialogTheme, const RefPtr<FrameNode>& dateNode, std::function<void()>& switchEvent,
+    const RefPtr<FrameNode>& contentRow)
 {
     auto onClickCallback = [textWeak = WeakPtr<FrameNode>(textNextPrevNode),
-                            nextPrevButtonNodeWeak = WeakPtr<FrameNode>(nextPrevButtonNode),
-                            dialogThemeWeak = WeakPtr<DialogTheme>(dialogTheme),
-                               dateWeak = WeakPtr<FrameNode>(dateNode),
-                               func = std::move(switchEvent),
+                               nextPrevButtonNodeWeak = WeakPtr<FrameNode>(nextPrevButtonNode),
+                               dialogThemeWeak = WeakPtr<DialogTheme>(dialogTheme),
+                               dateWeak = WeakPtr<FrameNode>(dateNode), func = std::move(switchEvent),
                                contentWeak = WeakPtr<FrameNode>(contentRow)](const GestureEvent& /* info */) {
         auto dateNode = dateWeak.Upgrade();
         CHECK_NULL_VOID(dateNode);
@@ -1945,8 +1937,7 @@ std::function<void(const GestureEvent&)> DatePickerDialogView::CreateNextPrevCli
         CHECK_NULL_VOID(nextPrevButtonNode);
         auto dialogTheme = dialogThemeWeak.Upgrade();
         CHECK_NULL_VOID(dialogTheme);
-        auto buttonNextPrevLayoutProperty
-                                = nextPrevButtonNode->GetLayoutProperty<ButtonLayoutProperty>();
+        auto buttonNextPrevLayoutProperty = nextPrevButtonNode->GetLayoutProperty<ButtonLayoutProperty>();
         if (!switchFlag_ && isShowTime_) {
             func();
         } else {
@@ -2013,8 +2004,7 @@ const Dimension DatePickerDialogView::AdjustFontSizeScale(const Dimension& fontS
     auto pickerTheme = pipeline->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(pickerTheme, fontSizeValue);
 
-    auto adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(),
-        pickerTheme->GetMaxTwoFontScale());
+    auto adjustedScale = std::clamp(fontScale, pickerTheme->GetNormalFontScale(), pickerTheme->GetMaxTwoFontScale());
     return fontSizeValue * adjustedScale;
 }
 

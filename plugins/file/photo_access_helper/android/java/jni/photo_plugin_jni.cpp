@@ -70,16 +70,15 @@ void PhotoPluginJni::NativeInit(JNIEnv* env, jobject jobj)
     jclass cls = env->GetObjectClass(jobj);
     CHECK_NULL_VOID(cls);
 
-    g_pluginClass.startPhotoPicker =
-        env->GetMethodID(cls, METHOD_START_PHOTO_PICKER, SIGNATURE_START_PHOTO_PICKER);
+    g_pluginClass.startPhotoPicker = env->GetMethodID(cls, METHOD_START_PHOTO_PICKER, SIGNATURE_START_PHOTO_PICKER);
     CHECK_NULL_VOID(g_pluginClass.startPhotoPicker);
 
-    g_pluginClass.queryPhoto = env->GetMethodID(cls, "queryPhoto",
-    "(Landroid/os/Bundle;[Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;");
+    g_pluginClass.queryPhoto = env->GetMethodID(
+        cls, "queryPhoto", "(Landroid/os/Bundle;[Ljava/lang/String;[Ljava/lang/String;)Landroid/database/Cursor;");
     CHECK_NULL_VOID(g_pluginClass.queryPhoto);
 
     g_pluginClass.queryAlbum = env->GetMethodID(cls, "queryAlbum",
-    "(Landroid/os/Bundle;[Ljava/lang/String;[Ljava/lang/String;)Lohos/ace/plugin/photoaccesshelper/AlbumValues;");
+        "(Landroid/os/Bundle;[Ljava/lang/String;[Ljava/lang/String;)Lohos/ace/plugin/photoaccesshelper/AlbumValues;");
     CHECK_NULL_VOID(g_pluginClass.queryAlbum);
 
     g_pluginClass.checkPermission = env->GetMethodID(cls, "checkPermission", "()Z");
@@ -90,12 +89,11 @@ void PhotoPluginJni::NativeInit(JNIEnv* env, jobject jobj)
 
 static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
-    std::u16string str =
-        std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
+    std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
     return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
-static std::vector<std::string> jstringListToStdStringVector(JNIEnv *env, jobject list)
+static std::vector<std::string> jstringListToStdStringVector(JNIEnv* env, jobject list)
 {
     std::vector<std::string> result;
     jclass listClass = env->FindClass("java/util/List");
@@ -106,7 +104,7 @@ static std::vector<std::string> jstringListToStdStringVector(JNIEnv *env, jobjec
     for (jsize i = 0; i < listSize; ++i) {
         jobject element = env->CallObjectMethod(list, getMethod, i);
         jstring jstr = (jstring)element;
-        const char *str = env->GetStringUTFChars(jstr, nullptr);
+        const char* str = env->GetStringUTFChars(jstr, nullptr);
         result.push_back(str);
         env->ReleaseStringUTFChars(jstr, str);
     }
@@ -114,7 +112,7 @@ static std::vector<std::string> jstringListToStdStringVector(JNIEnv *env, jobjec
     return result;
 }
 
-void PhotoPluginJni::startPhotoPicker(std::string &type)
+void PhotoPluginJni::startPhotoPicker(std::string& type)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.startPhotoPicker)) {
@@ -134,8 +132,7 @@ void PhotoPluginJni::onPickerResult(JNIEnv* env, jobject thiz, jobject rst, jint
 {
     CHECK_NULL_VOID(env);
     std::vector<std::string> cppStringList = jstringListToStdStringVector(env, rst);
-    std::shared_ptr<OHOS::Media::PickerCallBack> photoPickerCallback
-        = OHOS::Media::PhotoPickerCallback::pickerCallBack;
+    std::shared_ptr<OHOS::Media::PickerCallBack> photoPickerCallback = OHOS::Media::PhotoPickerCallback::pickerCallBack;
     if (photoPickerCallback != nullptr) {
         LOGI("PhotoPluginJni: photoPickerCallback enter");
         photoPickerCallback->resultCode = errorCode;
@@ -147,7 +144,7 @@ void PhotoPluginJni::onPickerResult(JNIEnv* env, jobject thiz, jobject rst, jint
     }
 }
 
-static jobjectArray ListToJavaList(JNIEnv* env, std::vector<std::string> &array)
+static jobjectArray ListToJavaList(JNIEnv* env, std::vector<std::string>& array)
 {
     jclass jclz = env->FindClass("java/lang/String");
     jobjectArray jArray = env->NewObjectArray(array.size(), jclz, NULL);
@@ -158,8 +155,8 @@ static jobjectArray ListToJavaList(JNIEnv* env, std::vector<std::string> &array)
     return jArray;
 }
 
-static jobject getSelectionBundle(JNIEnv* env, const NativeRdb::RdbPredicates &predicates,
-    std::vector<std::string> &selectionArgs)
+static jobject getSelectionBundle(
+    JNIEnv* env, const NativeRdb::RdbPredicates& predicates, std::vector<std::string>& selectionArgs)
 {
     jclass jclazz = env->FindClass("android/os/Bundle");
     jmethodID init = env->GetMethodID(jclazz, "<init>", "()V");
@@ -177,16 +174,18 @@ static jobject getSelectionBundle(JNIEnv* env, const NativeRdb::RdbPredicates &p
         env->CallVoidMethod(bundle, jSetStringID, key, groupBy);
     }
 
-    std::string limitStr = (predicates.GetLimit() == NativeRdb::AbsPredicates::INIT_LIMIT_VALUE) ?
-        "" : std::to_string(predicates.GetLimit());
+    std::string limitStr = (predicates.GetLimit() == NativeRdb::AbsPredicates::INIT_LIMIT_VALUE)
+                               ? ""
+                               : std::to_string(predicates.GetLimit());
     if (!limitStr.empty()) {
         jstring jLimit = StringToJavaString(env, limitStr);
         jstring key = StringToJavaString(env, "android:query-arg-sql-limit");
         env->CallVoidMethod(bundle, jSetStringID, key, jLimit);
     }
 
-    std::string offsetStr = (predicates.GetOffset() == NativeRdb::AbsPredicates::INIT_OFFSET_VALUE) ?
-        "" : std::to_string(predicates.GetOffset());
+    std::string offsetStr = (predicates.GetOffset() == NativeRdb::AbsPredicates::INIT_OFFSET_VALUE)
+                                ? ""
+                                : std::to_string(predicates.GetOffset());
     if (!offsetStr.empty()) {
         jstring jOffset = StringToJavaString(env, offsetStr);
         jstring key = StringToJavaString(env, "android:query-arg-offset");
@@ -200,8 +199,8 @@ static jobject getSelectionBundle(JNIEnv* env, const NativeRdb::RdbPredicates &p
     }
 
     if (!selectionArgs.empty()) {
-        jmethodID jSetStringArrayID = env->GetMethodID(jclazz, "putStringArray",
-            "(Ljava/lang/String;[Ljava/lang/String;)V");
+        jmethodID jSetStringArrayID =
+            env->GetMethodID(jclazz, "putStringArray", "(Ljava/lang/String;[Ljava/lang/String;)V");
         jobject jArgs = ListToJavaList(env, selectionArgs);
         jstring key = StringToJavaString(env, "android:query-arg-sql-selection-args");
         env->CallVoidMethod(bundle, jSetStringArrayID, key, jArgs);
@@ -209,8 +208,8 @@ static jobject getSelectionBundle(JNIEnv* env, const NativeRdb::RdbPredicates &p
     return bundle;
 }
 
-std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryPhoto(const NativeRdb::RdbPredicates &queryArgs,
-    std::vector<std::string> &selectionArgs, std::vector<std::string> &projection)
+std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryPhoto(const NativeRdb::RdbPredicates& queryArgs,
+    std::vector<std::string>& selectionArgs, std::vector<std::string>& projection)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.queryPhoto)) {
@@ -221,10 +220,9 @@ std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryPhoto(const NativeRdb::Rd
     jobjectArray jSelectionArgs = ListToJavaList(env, selectionArgs);
     jobjectArray jProjection = ListToJavaList(env, projection);
 
-    jobject result = env->CallObjectMethod(g_pluginClass.globalRef,
-        g_pluginClass.queryPhoto, jQueryArgs, jSelectionArgs, jProjection);
-    std::shared_ptr<Media::PhotoResultSet> resultSet
-        = std::make_shared<Media::PhotoResultSet>(env, result);
+    jobject result = env->CallObjectMethod(
+        g_pluginClass.globalRef, g_pluginClass.queryPhoto, jQueryArgs, jSelectionArgs, jProjection);
+    std::shared_ptr<Media::PhotoResultSet> resultSet = std::make_shared<Media::PhotoResultSet>(env, result);
     if (env->ExceptionCheck()) {
         LOGE("PhotoPluginJni: call queryPhoto failed");
         env->ExceptionDescribe();
@@ -233,8 +231,8 @@ std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryPhoto(const NativeRdb::Rd
     return resultSet;
 }
 
-std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryAlbum(const NativeRdb::RdbPredicates &queryArgs,
-    std::vector<std::string> &selectionArgs, std::vector<std::string> &projection)
+std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryAlbum(const NativeRdb::RdbPredicates& queryArgs,
+    std::vector<std::string>& selectionArgs, std::vector<std::string>& projection)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.queryAlbum)) {
@@ -245,8 +243,8 @@ std::shared_ptr<Media::ResultSet> PhotoPluginJni::queryAlbum(const NativeRdb::Rd
     jobjectArray jSelectionArgs = ListToJavaList(env, selectionArgs);
     jobjectArray jProjection = ListToJavaList(env, projection);
 
-    jobject result = env->CallObjectMethod(g_pluginClass.globalRef,
-        g_pluginClass.queryAlbum, jQueryArgs, jSelectionArgs, jProjection);
+    jobject result = env->CallObjectMethod(
+        g_pluginClass.globalRef, g_pluginClass.queryAlbum, jQueryArgs, jSelectionArgs, jProjection);
     std::shared_ptr<Media::AlbumResultSet> resultSet = std::make_shared<Media::AlbumResultSet>(env, result);
     if (env->ExceptionCheck()) {
         LOGE("PhotoPluginJni: call queryPhoto failed");

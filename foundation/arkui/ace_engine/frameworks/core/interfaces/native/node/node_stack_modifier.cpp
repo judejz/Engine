@@ -122,5 +122,5 @@ const CJUIStackModifier* GetCJUIStackModifier()
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

@@ -166,8 +166,8 @@ bool NAPIAsyncEvent::IsCallback(void)
     return callback_ != nullptr;
 }
 
-bool NAPIAsyncEvent::CreateAsyncWork(const std::string& asyncWorkName,
-    AsyncWorkExecutor executor, AsyncWorkComplete callback)
+bool NAPIAsyncEvent::CreateAsyncWork(
+    const std::string& asyncWorkName, AsyncWorkExecutor executor, AsyncWorkComplete callback)
 {
     asyncWorkName_ = asyncWorkName;
     napi_value workName = PluginUtilsNApi::CreateStringUtf8(env_, asyncWorkName);
@@ -240,8 +240,8 @@ void NAPIAsyncEvent::AsyncWorkCallMethod(void)
     napi_value methodResultValue = nullptr;
     napi_get_reference_value(env_, callback_, &callback);
     if (methodParameter_.empty()) {
-        methodResultValue = PluginUtilsNApi::CallFunction(
-            env_, PluginUtilsNApi::CreateUndefined(env_), callback, 0, nullptr);
+        methodResultValue =
+            PluginUtilsNApi::CallFunction(env_, PluginUtilsNApi::CreateUndefined(env_), callback, 0, nullptr);
         TriggerEventSuccess(methodResultValue);
     } else {
         size_t argc = PluginUtilsNApi::MAX_ARG_NUM;
@@ -249,8 +249,8 @@ void NAPIAsyncEvent::AsyncWorkCallMethod(void)
 
         bool ret = NAPIUtils::JsonStringToNapiValues(env_, methodParameter_, argc, argv);
         if (ret) {
-            methodResultValue = PluginUtilsNApi::CallFunction(
-                env_, PluginUtilsNApi::CreateUndefined(env_), callback, argc, argv);
+            methodResultValue =
+                PluginUtilsNApi::CallFunction(env_, PluginUtilsNApi::CreateUndefined(env_), callback, argc, argv);
             TriggerEventSuccess(methodResultValue);
         } else {
             TriggerEventError(ErrorCode::BRIDGE_METHOD_PARAM_ERROR);
@@ -275,12 +275,12 @@ void NAPIAsyncEvent::AsyncWorkCallMethod(size_t argc, const napi_value* argv)
     napi_value methodResultValue = nullptr;
     napi_get_reference_value(env_, callback_, &callback);
     if (argc == 0) {
-        methodResultValue = PluginUtilsNApi::CallFunction(
-            env_, PluginUtilsNApi::CreateUndefined(env_), callback, 0, nullptr);
+        methodResultValue =
+            PluginUtilsNApi::CallFunction(env_, PluginUtilsNApi::CreateUndefined(env_), callback, 0, nullptr);
         TriggerEventSuccess(methodResultValue);
     } else {
-        methodResultValue = PluginUtilsNApi::CallFunction(
-            env_, PluginUtilsNApi::CreateUndefined(env_), callback, argc, argv);
+        methodResultValue =
+            PluginUtilsNApi::CallFunction(env_, PluginUtilsNApi::CreateUndefined(env_), callback, argc, argv);
         TriggerEventSuccess(methodResultValue);
     }
 }

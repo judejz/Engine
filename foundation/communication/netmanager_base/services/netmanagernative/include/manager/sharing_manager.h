@@ -38,7 +38,7 @@ public:
      * @param requestor
      * @return NETMANAGER_ERROR code
      */
-    int32_t IpEnableForwarding(const std::string &requestor);
+    int32_t IpEnableForwarding(const std::string& requestor);
 
     /*
      * @brief Disable IP forwarding
@@ -46,7 +46,7 @@ public:
      * @param requestor
      * @return NETMANAGER_ERROR code
      */
-    int32_t IpDisableForwarding(const std::string &requestor);
+    int32_t IpDisableForwarding(const std::string& requestor);
 
     /*
      * @brief Enable network address forwarding
@@ -55,7 +55,7 @@ public:
      * @param upstreamIface
      * @return NETMANAGER_ERROR code
      */
-    int32_t EnableNat(const std::string &downstreamIface, const std::string &upstreamIface);
+    int32_t EnableNat(const std::string& downstreamIface, const std::string& upstreamIface);
 
     /*
      * @brief Disable network address forwarding
@@ -64,7 +64,7 @@ public:
      * @param upstreamIface
      * @return NETMANAGER_ERROR code
      */
-    int32_t DisableNat(const std::string &downstramIface, const std::string &upstreamIface);
+    int32_t DisableNat(const std::string& downstramIface, const std::string& upstreamIface);
 
     /*
      * @brief According to the network cark configuration rules of iptables
@@ -73,7 +73,7 @@ public:
      * @param toIface
      * @return NETMANAGER_ERROR code
      */
-    int32_t IpfwdAddInterfaceForward(const std::string &fromIface, const std::string &toIface);
+    int32_t IpfwdAddInterfaceForward(const std::string& fromIface, const std::string& toIface);
 
     /*
      * @brief According to the network cark configuration rules of iptables
@@ -82,7 +82,7 @@ public:
      * @param toIface
      * @return NETMANAGER_ERROR code
      */
-    int32_t IpfwdRemoveInterfaceForward(const std::string &fromIface, const std::string &toIface);
+    int32_t IpfwdRemoveInterfaceForward(const std::string& fromIface, const std::string& toIface);
 
     /*
      * @brief Get trafic of network sharing
@@ -92,11 +92,12 @@ public:
      * @param traffic
      * @return NETMANAGER_ERROR code
      */
-    int32_t GetNetworkSharingTraffic(const std::string &downIface, const std::string &upIface,
-                                     NetworkSharingTraffic &traffic);
+    int32_t GetNetworkSharingTraffic(
+        const std::string& downIface, const std::string& upIface, NetworkSharingTraffic& traffic);
 
-    int32_t SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on);
-    int32_t SetEnableIpv6(const std::string &interfaceName, const uint32_t on);
+    int32_t SetIpv6PrivacyExtensions(const std::string& interfaceName, const uint32_t on);
+    int32_t SetEnableIpv6(const std::string& interfaceName, const uint32_t on);
+
 private:
     std::set<std::string> forwardingRequests_;
     std::set<std::string> interfaceForwards_;
@@ -108,7 +109,7 @@ private:
     void InitChildChains();
     void CheckInited();
     int32_t SetIpFwdEnable();
-    int32_t SetForwardRules(bool set, const std::string &cmds);
+    int32_t SetForwardRules(bool set, const std::string& cmds);
 };
 } // namespace nmd
 } // namespace OHOS

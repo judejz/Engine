@@ -21,7 +21,7 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticPlayerImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticPlayerImpl" };
 }
 
 namespace OHOS {
@@ -32,7 +32,7 @@ const int32_t LOAD_WAIT_SECONDS_FOR_LOOP = 40;
 std::mutex AudioHapticPlayerFactory::createPlayerMutex_;
 
 std::shared_ptr<AudioHapticPlayer> AudioHapticPlayerFactory::CreateAudioHapticPlayer(
-    const AudioHapticPlayerParam &param)
+    const AudioHapticPlayerParam& param)
 {
     std::lock_guard<std::mutex> lock(createPlayerMutex_);
     // Create audio haptic player using the param.
@@ -44,8 +44,8 @@ std::shared_ptr<AudioHapticPlayer> AudioHapticPlayerFactory::CreateAudioHapticPl
 
 std::mutex AudioHapticSound::createAudioHapticSoundMutex_;
 
-std::shared_ptr<AudioHapticSound> AudioHapticSound::CreateAudioHapticSound(const AudioLatencyMode &latencyMode,
-    const std::string &audioUri, const bool &muteAudio, const AudioStandard::StreamUsage &streamUsage)
+std::shared_ptr<AudioHapticSound> AudioHapticSound::CreateAudioHapticSound(const AudioLatencyMode& latencyMode,
+    const std::string& audioUri, const bool& muteAudio, const AudioStandard::StreamUsage& streamUsage)
 {
     if (latencyMode != AUDIO_LATENCY_MODE_NORMAL && latencyMode != AUDIO_LATENCY_MODE_FAST) {
         MEDIA_LOGE("Invalid param: the latency mode %{public}d is unsupported.", latencyMode);
@@ -69,12 +69,8 @@ std::shared_ptr<AudioHapticSound> AudioHapticSound::CreateAudioHapticSound(const
 }
 
 AudioHapticPlayerImpl::AudioHapticPlayerImpl()
-    : latencyMode_(AUDIO_LATENCY_MODE_NORMAL),
-      muteAudio_(false),
-      muteHaptic_(false),
-      audioUri_("")
-{
-}
+    : latencyMode_(AUDIO_LATENCY_MODE_NORMAL), muteAudio_(false), muteHaptic_(false), audioUri_("")
+{}
 
 AudioHapticPlayerImpl::~AudioHapticPlayerImpl()
 {
@@ -84,7 +80,7 @@ AudioHapticPlayerImpl::~AudioHapticPlayerImpl()
     }
 }
 
-void AudioHapticPlayerImpl::SetPlayerParam(const AudioHapticPlayerParam &param)
+void AudioHapticPlayerImpl::SetPlayerParam(const AudioHapticPlayerParam& param)
 {
     muteAudio_ = param.options.muteAudio;
     muteHaptic_ = param.options.muteHaptics;
@@ -107,7 +103,7 @@ void AudioHapticPlayerImpl::LoadPlayer()
     CHECK_AND_RETURN_LOG(audioHapticVibrator_ != nullptr, "Failed to create audio haptic vibrator instance");
 }
 
-bool AudioHapticPlayerImpl::IsMuted(const AudioHapticType &audioHapticType) const
+bool AudioHapticPlayerImpl::IsMuted(const AudioHapticType& audioHapticType) const
 {
     if (audioHapticType == AUDIO_HAPTIC_TYPE_AUDIO) {
         return muteAudio_;
@@ -123,14 +119,13 @@ int32_t AudioHapticPlayerImpl::Prepare()
     int32_t result = MSERR_OK;
     std::lock_guard<std::mutex> lock(audioHapticPlayerLock_);
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic sound is nullptr");
+    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic sound is nullptr");
     CHECK_AND_RETURN_RET_LOG(audioUri_ != "", MSERR_OPEN_FILE_FAILED, "Invalid val: audio uri is empty");
     result = audioHapticSound_->PrepareSound();
     CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, result, "Failed to load audio file");
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic vibrator is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic vibrator is nullptr");
     result = audioHapticVibrator_->PreLoad(hapticSource_, streamUsage_);
     CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, result, "Failed to load vobration file");
 
@@ -138,14 +133,13 @@ int32_t AudioHapticPlayerImpl::Prepare()
     return MSERR_OK;
 }
 
-
 int32_t AudioHapticPlayerImpl::Start()
 {
     int32_t result = MSERR_OK;
     std::lock_guard<std::mutex> lock(audioHapticPlayerLock_);
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic vibrator is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic vibrator is nullptr");
 
     if (vibrateThread_ != nullptr && vibrateThread_->joinable()) {
         vibrateThread_->join();
@@ -156,8 +150,7 @@ int32_t AudioHapticPlayerImpl::Start()
         vibrateThread_ = std::make_shared<std::thread>([this] { StartVibrate(); });
     }
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic sound is nullptr");
+    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic sound is nullptr");
     result = audioHapticSound_->StartSound();
     CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, result, "Failed to start sound.");
 
@@ -170,12 +163,11 @@ int32_t AudioHapticPlayerImpl::Stop()
     int32_t result = MSERR_OK;
     std::lock_guard<std::mutex> lock(audioHapticPlayerLock_);
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic vibrator is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic vibrator is nullptr");
     StopVibrate();
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic sound is nullptr");
+    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic sound is nullptr");
     result = audioHapticSound_->StopSound();
     CHECK_AND_RETURN_RET_LOG(result == MSERR_OK, result, "Failed to stop sound.");
 
@@ -186,15 +178,14 @@ int32_t AudioHapticPlayerImpl::Stop()
 int32_t AudioHapticPlayerImpl::Release()
 {
     std::lock_guard<std::mutex> lock(audioHapticPlayerLock_);
-    CHECK_AND_RETURN_RET_LOG(playerState_ != AudioHapticPlayerState::STATE_RELEASED, MSERR_OK,
-        "The audio haptic player has been released.");
+    CHECK_AND_RETURN_RET_LOG(
+        playerState_ != AudioHapticPlayerState::STATE_RELEASED, MSERR_OK, "The audio haptic player has been released.");
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic vibrator is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        audioHapticVibrator_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic vibrator is nullptr");
     ReleaseVibrator();
 
-    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION,
-        "Audio haptic sound is nullptr");
+    CHECK_AND_RETURN_RET_LOG(audioHapticSound_ != nullptr, MSERR_INVALID_OPERATION, "Audio haptic sound is nullptr");
     ReleaseSound();
 
     playerState_ = AudioHapticPlayerState::STATE_RELEASED;
@@ -249,7 +240,7 @@ int32_t AudioHapticPlayerImpl::SetVolume(float volume)
 
     if (latencyMode_ == AUDIO_LATENCY_MODE_NORMAL &&
         (streamUsage_ == AudioStandard::StreamUsage::STREAM_USAGE_VOICE_RINGTONE ||
-        streamUsage_ == AudioStandard::StreamUsage::STREAM_USAGE_RINGTONE) &&
+            streamUsage_ == AudioStandard::StreamUsage::STREAM_USAGE_RINGTONE) &&
         playerState_ == AudioHapticPlayerState::STATE_RUNNING &&
         std::abs(volume_ - 0.0f) <= std::numeric_limits<float>::epsilon()) {
         // only for the call manager ringtone
@@ -286,7 +277,7 @@ int32_t AudioHapticPlayerImpl::SetLoop(bool loop)
 }
 
 int32_t AudioHapticPlayerImpl::SetAudioHapticPlayerCallback(
-    const std::shared_ptr<AudioHapticPlayerCallback> &playerCallback)
+    const std::shared_ptr<AudioHapticPlayerCallback>& playerCallback)
 {
     if (playerCallback == nullptr) {
         MEDIA_LOGE("The audio haptic player callback is nullptr.");
@@ -329,10 +320,11 @@ int32_t AudioHapticPlayerImpl::StartVibrate()
         isAudioPlayFirstFrame_ = false; // reset for next time.
 
         int32_t hapticDelay = audioHapticVibrator_->GetDelayTime();
-        int32_t delay = (static_cast<int32_t>(this->audioLatency_) - hapticDelay) > 0 ?
-            static_cast<int32_t>(this->audioLatency_) - hapticDelay : 0;
-        waitResult = condStartVibrate_.wait_for(lockWait, std::chrono::milliseconds(delay),
-            [this]() { return isVibrationStopped_; });
+        int32_t delay = (static_cast<int32_t>(this->audioLatency_) - hapticDelay) > 0
+                            ? static_cast<int32_t>(this->audioLatency_) - hapticDelay
+                            : 0;
+        waitResult = condStartVibrate_.wait_for(
+            lockWait, std::chrono::milliseconds(delay), [this]() { return isVibrationStopped_; });
         if (isVibrationStopped_) {
             MEDIA_LOGI("StartVibrate: audio haptic player has been stopped.");
             return MSERR_OK;
@@ -372,7 +364,7 @@ void AudioHapticPlayerImpl::ResetVibrateState()
     }
 }
 
-void AudioHapticPlayerImpl::NotifyInterruptEvent(const AudioStandard::InterruptEvent &interruptEvent)
+void AudioHapticPlayerImpl::NotifyInterruptEvent(const AudioStandard::InterruptEvent& interruptEvent)
 {
     std::shared_ptr<AudioHapticPlayerCallback> cb = audioHapticPlayerCallback_.lock();
     if (cb != nullptr) {
@@ -386,7 +378,7 @@ void AudioHapticPlayerImpl::NotifyInterruptEvent(const AudioStandard::InterruptE
 void AudioHapticPlayerImpl::NotifyEndOfStreamEvent()
 {
     MEDIA_LOGI("NotifyEndOfStreamEvent");
-    std::thread (HandleEndOfStreamEventThreadFunc, shared_from_this()).detach();
+    std::thread(HandleEndOfStreamEventThreadFunc, shared_from_this()).detach();
     std::shared_ptr<AudioHapticPlayerCallback> cb = audioHapticPlayerCallback_.lock();
     if (cb != nullptr) {
         MEDIA_LOGI("NotifyEndOfStreamEvent for napi object or caller");
@@ -426,7 +418,7 @@ void AudioHapticPlayerImpl::NotifyErrorEvent(int32_t errCode)
     }
 }
 
-void AudioHapticPlayerImpl::NotifyStartVibrate(const uint64_t &latency)
+void AudioHapticPlayerImpl::NotifyStartVibrate(const uint64_t& latency)
 {
     std::lock_guard<std::mutex> lock(this->waitStartVibrateMutex_);
     this->isAudioPlayFirstFrame_ = true;
@@ -436,7 +428,8 @@ void AudioHapticPlayerImpl::NotifyStartVibrate(const uint64_t &latency)
 
 // Callback class symbols
 AudioHapticSoundCallbackImpl::AudioHapticSoundCallbackImpl(std::shared_ptr<AudioHapticPlayerImpl> audioHapticPlayerImpl)
-    : audioHapticPlayerImpl_(audioHapticPlayerImpl) {}
+    : audioHapticPlayerImpl_(audioHapticPlayerImpl)
+{}
 
 void AudioHapticSoundCallbackImpl::OnEndOfStream()
 {
@@ -460,7 +453,7 @@ void AudioHapticSoundCallbackImpl::OnError(int32_t errorCode)
     player->NotifyErrorEvent(errorCode);
 }
 
-void AudioHapticSoundCallbackImpl::OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent)
+void AudioHapticSoundCallbackImpl::OnInterrupt(const AudioStandard::InterruptEvent& interruptEvent)
 {
     MEDIA_LOGI("OnInterrupt from audio haptic sound. hintType: %{public}d", interruptEvent.hintType);
     std::shared_ptr<AudioHapticPlayerImpl> player = audioHapticPlayerImpl_.lock();
@@ -481,5 +474,5 @@ void AudioHapticSoundCallbackImpl::OnFirstFrameWriting(uint64_t latency)
     }
     player->NotifyStartVibrate(latency);
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

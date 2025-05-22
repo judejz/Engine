@@ -63,8 +63,8 @@ void JsCommon::ThrowError(napi_env env, int32_t code)
     }
 }
 
-napi_value GetEventInfoAPI9(napi_env env, napi_callback_info info, KeyEventMonitorInfo* event,
-    std::shared_ptr<KeyOption> keyOption)
+napi_value GetEventInfoAPI9(
+    napi_env env, napi_callback_info info, KeyEventMonitorInfo* event, std::shared_ptr<KeyOption> keyOption)
 {
     CALL_DEBUG_ENTER;
     CHKPP(event);
@@ -111,7 +111,7 @@ napi_value GetEventInfoAPI9(napi_env env, napi_callback_info info, KeyEventMonit
     MMI_HILOGD("PreKeys size:%{public}zu", preKeys.size());
     keyOption->SetPreKeys(preKeys);
     std::string subKeyNames = "";
-    for (const auto &item : preKeys) {
+    for (const auto& item : preKeys) {
         subKeyNames += std::to_string(item);
         subKeyNames += ",";
         MMI_HILOGD("preKeys:%{public}d", item);
@@ -139,8 +139,7 @@ napi_value GetEventInfoAPI9(napi_env env, napi_callback_info info, KeyEventMonit
     subKeyNames += std::to_string(isFinalKeyDown);
     subKeyNames += ",";
     keyOption->SetFinalKeyDown(isFinalKeyDown);
-    MMI_HILOGD("IsFinalKeyDown:%{public}d,map_key:%{public}s",
-        (isFinalKeyDown == true ? 1 : 0), subKeyNames.c_str());
+    MMI_HILOGD("IsFinalKeyDown:%{public}d,map_key:%{public}s", (isFinalKeyDown == true ? 1 : 0), subKeyNames.c_str());
     std::optional<int32_t> tempKeyDownDuration = GetNamedPropertyInt32(env, argv[1], "finalKeyDownDuration");
     if (!tempKeyDownDuration) {
         MMI_HILOGE("GetNamedPropertyInt32 failed");
@@ -211,7 +210,7 @@ static bool MatchCombinationKeys(KeyEventMonitorInfo* monitorInfo, std::shared_p
         }
     }
     int32_t count = 0;
-    for (const auto &item : items) {
+    for (const auto& item : items) {
         if (item.GetKeyCode() == keyEventFinalKey) {
             continue;
         }
@@ -245,7 +244,7 @@ static void SubKeyEventCallback(std::shared_ptr<KeyEvent> keyEvent)
     std::lock_guard guard(sCallBacksMutex);
     auto iter = callbacks.begin();
     while (iter != callbacks.end()) {
-        auto &list = iter->second;
+        auto& list = iter->second;
         ++iter;
         MMI_HILOGD("list size:%{public}zu", list.size());
         auto infoIter = list.begin();
@@ -271,7 +270,7 @@ static napi_value JsOn(napi_env env, napi_callback_info info)
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "parameter number error");
         return nullptr;
     }
-    KeyEventMonitorInfo *event = new (std::nothrow) KeyEventMonitorInfo {
+    KeyEventMonitorInfo* event = new (std::nothrow) KeyEventMonitorInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -325,7 +324,7 @@ static napi_value JsOff(napi_env env, napi_callback_info info)
         THROWERR_CUSTOM(env, COMMON_PARAMETER_ERROR, "parameter number error");
         return nullptr;
     }
-    KeyEventMonitorInfo *event = new (std::nothrow) KeyEventMonitorInfo {
+    KeyEventMonitorInfo* event = new (std::nothrow) KeyEventMonitorInfo {
         .env = env,
         .asyncWork = nullptr,
     };
@@ -439,7 +438,7 @@ static napi_value EnumConstructor(napi_env env, napi_callback_info info)
     size_t argc = 0;
     napi_value args[1] = { 0 };
     napi_value ret = nullptr;
-    void *data = nullptr;
+    void* data = nullptr;
     CHKRP(napi_get_cb_info(env, info, &argc, args, &ret, &data), GET_CB_INFO);
     return ret;
 }
@@ -457,8 +456,9 @@ static napi_value CreateShieldMode(napi_env env, napi_value exports)
         DECLARE_NAPI_STATIC_PROPERTY("OOBE_MODE", oobe_mode),
     };
     napi_value result = nullptr;
-    CHKRP(napi_define_class(env, "ShieldMode", NAPI_AUTO_LENGTH, EnumConstructor, nullptr,
-        sizeof(desc) / sizeof(*desc), desc, &result), DEFINE_CLASS);
+    CHKRP(napi_define_class(env, "ShieldMode", NAPI_AUTO_LENGTH, EnumConstructor, nullptr, sizeof(desc) / sizeof(*desc),
+              desc, &result),
+        DEFINE_CLASS);
     CHKRP(napi_set_named_property(env, exports, "ShieldMode", result), SET_NAMED_PROPERTY);
     return exports;
 }
@@ -467,12 +467,9 @@ EXTERN_C_START
 static napi_value MmiInit(napi_env env, napi_value exports)
 {
     CALL_DEBUG_ENTER;
-    napi_property_descriptor desc[] = {
-        DECLARE_NAPI_FUNCTION("on", JsOn),
-        DECLARE_NAPI_FUNCTION("off", JsOff),
+    napi_property_descriptor desc[] = { DECLARE_NAPI_FUNCTION("on", JsOn), DECLARE_NAPI_FUNCTION("off", JsOff),
         DECLARE_NAPI_FUNCTION("setShieldStatus", SetShieldStatus),
-        DECLARE_NAPI_FUNCTION("getShieldStatus", GetShieldStatus)
-    };
+        DECLARE_NAPI_FUNCTION("getShieldStatus", GetShieldStatus) };
     NAPI_CALL(env, napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc));
     if (CreateShieldMode(env, exports) == nullptr) {
         THROWERR(env, "Failed to create shield mode");

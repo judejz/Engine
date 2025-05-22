@@ -40,8 +40,8 @@ RefPtr<MenuPattern> GetMenuPattern(const RefPtr<FrameNode>& menuWrapper)
     return menuNode->GetPattern<MenuPattern>();
 }
 
-void ShowScaleAnimation(const RefPtr<RenderContext>& context, const RefPtr<MenuTheme>& menuTheme,
-    const RefPtr<MenuPattern>& menuPattern)
+void ShowScaleAnimation(
+    const RefPtr<RenderContext>& context, const RefPtr<MenuTheme>& menuTheme, const RefPtr<MenuPattern>& menuPattern)
 {
     CHECK_NULL_VOID(context);
     CHECK_NULL_VOID(menuTheme);
@@ -91,9 +91,9 @@ void ShowGatherAnimation(const RefPtr<FrameNode>& imageNode, const RefPtr<FrameN
     auto menuPattern = GetMenuPattern(menuNode);
     CHECK_NULL_VOID(menuPattern);
     mainPipeline->AddAfterRenderTask([weakImageNode = AceType::WeakClaim(AceType::RawPtr(imageNode)),
-        weakManager = AceType::WeakClaim(AceType::RawPtr(manager)),
-        weakTextNode = AceType::WeakClaim(AceType::RawPtr(textNode)),
-        weakMenuPattern = AceType::WeakClaim(AceType::RawPtr(menuPattern))]() {
+                                         weakManager = AceType::WeakClaim(AceType::RawPtr(manager)),
+                                         weakTextNode = AceType::WeakClaim(AceType::RawPtr(textNode)),
+                                         weakMenuPattern = AceType::WeakClaim(AceType::RawPtr(menuPattern))]() {
         auto imageNode = weakImageNode.Upgrade();
         auto manager = weakManager.Upgrade();
         auto textNode = weakTextNode.Upgrade();
@@ -200,7 +200,7 @@ void MenuPreviewPattern::InitPanEvent(const RefPtr<GestureEventHub>& gestureHub)
     CHECK_NULL_VOID(targetGestureHub);
     auto dragEventActuator = targetGestureHub->GetDragEventActuator();
     auto actionStartTask = [actuator = AceType::WeakClaim(AceType::RawPtr(dragEventActuator))](
-    const GestureEvent& info) {
+                               const GestureEvent& info) {
         auto dragEventActuator = actuator.Upgrade();
         CHECK_NULL_VOID(dragEventActuator);
         dragEventActuator->RestartDragTask(info);

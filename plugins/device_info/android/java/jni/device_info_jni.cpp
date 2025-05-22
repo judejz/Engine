@@ -72,8 +72,8 @@ void DeviceInfoJni::NativeInit(JNIEnv* env, jobject jobj)
     CHECK_NULL_VOID(cls);
 
     for (size_t i = 0; i < METHOD_ID_getMajorVersion; i++) {
-        g_pluginClass.methodIDs[i] = env->GetMethodID(cls,
-            METHOD_NAMES[i].methodName, "(Ljava/lang/String;)Ljava/lang/String;");
+        g_pluginClass.methodIDs[i] =
+            env->GetMethodID(cls, METHOD_NAMES[i].methodName, "(Ljava/lang/String;)Ljava/lang/String;");
         if (env->ExceptionCheck()) {
             LOGW("DeviceInfoJni JNI: no method for %{public}s id %{public}d", METHOD_NAMES[i].methodName, i);
             env->ExceptionClear();
@@ -89,7 +89,7 @@ void DeviceInfoJni::NativeInit(JNIEnv* env, jobject jobj)
     env->DeleteLocalRef(cls);
 }
 
-std::string DeviceInfoJni::CallMethod(int id, const std::string &defValue)
+std::string DeviceInfoJni::CallMethod(int id, const std::string& defValue)
 {
     if (id >= MAX_METHOD_ID) {
         LOGI("DeviceInfoJni JNI: CallMethod invalid method id %{public}d", id);
@@ -105,8 +105,8 @@ std::string DeviceInfoJni::CallMethod(int id, const std::string &defValue)
     }
 
     jstring jsDef = env->NewStringUTF(defValue.c_str());
-    jstring jResult = static_cast<jstring>(env->CallObjectMethod(
-        g_pluginClass.globalRef, g_pluginClass.methodIDs[id], jsDef));
+    jstring jResult =
+        static_cast<jstring>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.methodIDs[id], jsDef));
     if (env->ExceptionCheck()) {
         LOGE("DeviceInfoJni JNI: call GetDeviceInfo has exception");
         env->ExceptionDescribe();

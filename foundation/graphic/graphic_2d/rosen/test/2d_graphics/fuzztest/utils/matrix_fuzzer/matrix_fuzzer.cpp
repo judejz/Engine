@@ -121,7 +121,8 @@ void MatrixFuzzTest001(const uint8_t* data, size_t size)
     matrix.Reset();
     matrix.HasPerspective();
     matrix.Swap(other);
-    if (other == matrix) {}
+    if (other == matrix) {
+    }
     Matrix other2 = other * other1;
 }
 
@@ -137,11 +138,11 @@ void MatrixFuzzTest002(const uint8_t* data, size_t size)
     uint32_t array_size = GetObject<uint32_t>() % ARRAY_MAX_SIZE;
 
     Matrix matrix;
-    std::vector<Point> dst = { {xRad, yRad} };
-    std::vector<Point> src = { {xRad, yRad} };
+    std::vector<Point> dst = { { xRad, yRad } };
+    std::vector<Point> src = { { xRad, yRad } };
     Point src1[array_size];
     Point dst1[array_size];
-    for (size_t i = 0; i< array_size; i++) {
+    for (size_t i = 0; i < array_size; i++) {
         src1[i].Set(xRad, yRad);
         dst1[i].Set(xRad, yRad);
     }
@@ -154,7 +155,7 @@ void MatrixFuzzTest002(const uint8_t* data, size_t size)
     matrix.SetAll(buffer);
     matrix.GetAll(buffer);
     matrix.GetImpl<SkiaMatrix>();
-    scalar scaleFactors[MATH_TWO] = {xRad, yRad};
+    scalar scaleFactors[MATH_TWO] = { xRad, yRad };
     matrix.GetMinMaxScales(scaleFactors);
 }
 } // namespace Drawing

@@ -190,7 +190,7 @@ public:
     double GetGrayScale() const override;
     double GetHueRotate() const override;
     std::string GetColorBlend() const override;
-    
+
     // shape clip
     std::string GetClip() const override;
     bool GetClipFlag() const;
@@ -288,8 +288,7 @@ protected:
 private:
     RefPtr<PopupElementV2> GetPopupElement() const;
     void ProcessAllVisibleCallback(std::list<VisibleCallbackInfo>& callbackInfoList, double currentVisibleRatio);
-    void OnVisibleAreaChangeCallback(
-        VisibleCallbackInfo& callbackInfo, bool visibleType, double currentVisibleRatio);
+    void OnVisibleAreaChangeCallback(VisibleCallbackInfo& callbackInfo, bool visibleType, double currentVisibleRatio);
     double CalculateCurrentVisibleRatio(const Rect& visibleRect, const Rect& renderRect);
     bool isRectValid_ = false;
     std::string key_;

@@ -43,7 +43,7 @@ public:
 
     void SwitchStateAndStep(uint8_t event);
 
-    void RegisterFunc(CloudSyncState state, const std::function<uint8_t(void)> &function);
+    void RegisterFunc(CloudSyncState state, const std::function<uint8_t(void)>& function);
 
 protected:
     // Step the CloudSyncStateMachine
@@ -54,7 +54,7 @@ private:
     static void InitCloudStateSwitchTables();
 
     // To generate the statemachine switchtable with the given version
-    static void InitCloudStateSwitchTable(const std::vector<std::vector<uint8_t>> &switchTable);
+    static void InitCloudStateSwitchTable(const std::vector<std::vector<uint8_t>>& switchTable);
 
     int SwitchMachineState(uint8_t event);
 

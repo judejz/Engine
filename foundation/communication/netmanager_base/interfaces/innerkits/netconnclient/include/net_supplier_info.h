@@ -30,7 +30,7 @@ enum NetConnState {
     NET_CONN_STATE_DISCONNECTING = 4,
     NET_CONN_STATE_DISCONNECTED = 5,
 };
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 struct NET_SYMBOL_VISIBLE NetSupplierInfo final : public Parcelable {
     bool isAvailable_ = false;
     bool isRoaming_ = false;
@@ -41,10 +41,10 @@ struct NET_SYMBOL_VISIBLE NetSupplierInfo final : public Parcelable {
     int32_t uid_ = 0;
     std::string ident_;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetSupplierInfo> Unmarshalling(Parcel &parcel);
-    static bool Marshalling(Parcel &parcel, const sptr<NetSupplierInfo> &object);
-    std::string ToString(const std::string &tab) const;
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetSupplierInfo> Unmarshalling(Parcel& parcel);
+    static bool Marshalling(Parcel& parcel, const sptr<NetSupplierInfo>& object);
+    std::string ToString(const std::string& tab) const;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

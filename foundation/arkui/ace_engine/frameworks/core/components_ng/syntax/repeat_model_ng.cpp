@@ -23,7 +23,6 @@
 
 namespace OHOS::Ace::NG {
 
-
 void RepeatModelNG::StartRender()
 {
     ACE_SCOPED_TRACE("RepeatModelNG::StartRender");

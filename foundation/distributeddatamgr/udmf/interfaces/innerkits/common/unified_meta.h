@@ -431,15 +431,15 @@ enum UDType : int32_t {
 
 struct UtdType {
     int32_t UtdEnum;
-    const char *UtdEnumName;
-    const char *UtdId;
+    const char* UtdEnumName;
+    const char* UtdId;
 };
 
 namespace UtdUtils {
-    bool API_EXPORT IsValidUtdId(const std::string &utdId);
-    int32_t API_EXPORT GetUtdEnumFromUtdId(const std::string &utdId);
-    std::string API_EXPORT GetUtdIdFromUtdEnum(int32_t utdType);
-    std::vector<UtdType> API_EXPORT GetUtdTypes();
+bool API_EXPORT IsValidUtdId(const std::string& utdId);
+int32_t API_EXPORT GetUtdEnumFromUtdId(const std::string& utdId);
+std::string API_EXPORT GetUtdIdFromUtdEnum(int32_t utdType);
+std::vector<UtdType> API_EXPORT GetUtdTypes();
 } // namespace UtdUtils
 
 /*
@@ -479,25 +479,25 @@ enum ShareOptions : int32_t {
 
 struct AppShareOption {
     int32_t enumNum;
-    const char *enumStr;
+    const char* enumStr;
 };
 
 namespace ShareOptionsUtil {
-    bool API_EXPORT IsValid(int32_t shareOption);
-    int32_t API_EXPORT GetEnumNum(const std::string &shareOption);
-    std::string API_EXPORT GetEnumStr(int32_t shareOption);
+bool API_EXPORT IsValid(int32_t shareOption);
+int32_t API_EXPORT GetEnumNum(const std::string& shareOption);
+std::string API_EXPORT GetEnumStr(int32_t shareOption);
 } // namespace ShareOptionsUtil
 
 class API_EXPORT UnifiedDataUtils {
 public:
     static bool IsValidType(int32_t value);
     static bool IsValidIntention(int32_t value);
-    static size_t GetVariantSize(UDVariant &variant);
-    static size_t GetDetailsSize(UDDetails &details);
-    static bool IsPersist(const Intention &intention);
-    static bool IsPersist(const std::string &intention);
-    static Intention GetIntentionByString(const std::string &intention);
-    static bool IsValidOptions(const std::string &key, std::string &intention);
+    static size_t GetVariantSize(UDVariant& variant);
+    static size_t GetDetailsSize(UDDetails& details);
+    static bool IsPersist(const Intention& intention);
+    static bool IsPersist(const std::string& intention);
+    static Intention GetIntentionByString(const std::string& intention);
+    static bool IsValidOptions(const std::string& key, std::string& intention);
 };
 
 struct Object;
@@ -505,31 +505,31 @@ using ValueType = std::variant<std::monostate, int32_t, int64_t, double, bool, s
     std::shared_ptr<OHOS::AAFwk::Want>, std::shared_ptr<OHOS::Media::PixelMap>, std::shared_ptr<Object>, nullptr_t>;
 
 struct Object {
-    bool GetValue(const std::string &key, std::string &value);
-    bool GetValue(const std::string &key, std::shared_ptr<Object> &value);
+    bool GetValue(const std::string& key, std::string& value);
+    bool GetValue(const std::string& key, std::shared_ptr<Object>& value);
 
     std::map<std::string, ValueType> value_;
 };
 
 namespace ObjectUtils {
-    std::shared_ptr<Object> ConvertToObject(UDDetails &details);
-    UDDetails ConvertToUDDetails(std::shared_ptr<Object> object);
+std::shared_ptr<Object> ConvertToObject(UDDetails& details);
+UDDetails ConvertToUDDetails(std::shared_ptr<Object> object);
 
-    template<typename T, typename... Types>
-    bool ConvertVariant(T &&input, std::variant<Types...> &output)
-    {
-        bool converted = false;
-        std::visit(
-            [&output, &converted](auto &&val) {
-              using BasicType = std::decay_t<decltype(val)>;
-              if constexpr ((std::is_same_v<BasicType, Types> || ...)) {
+template<typename T, typename... Types>
+bool ConvertVariant(T&& input, std::variant<Types...>& output)
+{
+    bool converted = false;
+    std::visit(
+        [&output, &converted](auto&& val) {
+            using BasicType = std::decay_t<decltype(val)>;
+            if constexpr ((std::is_same_v<BasicType, Types> || ...)) {
                 output = std::variant<Types...>(std::move(val));
                 converted = true;
-              }
-            },
-            input);
-        return converted;
-    }
+            }
+        },
+        input);
+    return converted;
+}
 } // namespace ObjectUtils
 } // namespace UDMF
 } // namespace OHOS

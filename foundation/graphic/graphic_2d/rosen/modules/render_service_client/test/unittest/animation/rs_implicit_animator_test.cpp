@@ -32,7 +32,7 @@ public:
     void SetUp() override;
     void TearDown() override;
 
-    const std::string  ANIMATION_PATH = "L350 0 L150 100";
+    const std::string ANIMATION_PATH = "L350 0 L150 100";
     const Vector4f ANIMATION_START_BOUNDS = Vector4f(100.f, 100.f, 200.f, 300.f);
     const Vector4f ANIMATION_END_BOUNDS = Vector4f(100.f, 100.f, 300.f, 300.f);
 };

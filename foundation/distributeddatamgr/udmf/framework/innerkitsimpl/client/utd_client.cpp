@@ -32,11 +32,9 @@ UtdClient::UtdClient()
     LOG_INFO(UDMF_CLIENT, "construct UtdClient sucess.");
 }
 
-UtdClient::~UtdClient()
-{
-}
+UtdClient::~UtdClient() {}
 
-UtdClient &UtdClient::GetInstance()
+UtdClient& UtdClient::GetInstance()
 {
     static auto instance = new UtdClient();
     return *instance;
@@ -47,10 +45,9 @@ void UtdClient::Init()
     descriptorCfgs_ = PresetTypeDescriptors::GetInstance().GetPresetTypes();
     std::string customUtdPath = GetCustomUtdPath();
     if (!customUtdPath.empty()) {
-        std::vector<TypeDescriptorCfg> customTypes =
-            CustomUtdStore::GetInstance().GetTypeCfgs(customUtdPath);
-        LOG_INFO(UDMF_CLIENT, "get customUtd. path:%{public}s, size:%{public}zu",
-                 customUtdPath.c_str(), customTypes.size());
+        std::vector<TypeDescriptorCfg> customTypes = CustomUtdStore::GetInstance().GetTypeCfgs(customUtdPath);
+        LOG_INFO(
+            UDMF_CLIENT, "get customUtd. path:%{public}s, size:%{public}zu", customUtdPath.c_str(), customTypes.size());
         if (!customTypes.empty()) {
             descriptorCfgs_.insert(descriptorCfgs_.end(), customTypes.begin(), customTypes.end());
         }
@@ -58,9 +55,9 @@ void UtdClient::Init()
     UtdGraph::GetInstance().InitUtdGraph(descriptorCfgs_);
 }
 
-Status UtdClient::GetTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor)
+Status UtdClient::GetTypeDescriptor(const std::string& typeId, std::shared_ptr<TypeDescriptor>& descriptor)
 {
-    for (const auto &utdTypeCfg : descriptorCfgs_) {
+    for (const auto& utdTypeCfg : descriptorCfgs_) {
         if (utdTypeCfg.typeId == typeId) {
             descriptor = std::make_shared<TypeDescriptor>(utdTypeCfg);
             LOG_DEBUG(UDMF_CLIENT, "get descriptor success. %{public}s ", typeId.c_str());
@@ -74,7 +71,7 @@ Status UtdClient::GetTypeDescriptor(const std::string &typeId, std::shared_ptr<T
     return Status::E_OK;
 }
 
-bool UtdClient::IsValidFileExtension(const std::string &fileExtension)
+bool UtdClient::IsValidFileExtension(const std::string& fileExtension)
 {
     if (fileExtension.empty()) {
         return false;
@@ -82,25 +79,25 @@ bool UtdClient::IsValidFileExtension(const std::string &fileExtension)
     if (fileExtension[0] != '.' || fileExtension.find("?") != fileExtension.npos ||
         fileExtension.find(":") != fileExtension.npos || fileExtension.find("=") != fileExtension.npos ||
         fileExtension.find("\\") != fileExtension.npos) {
-            return false;
+        return false;
     }
 
     return true;
 }
 
-bool UtdClient::IsValidMimeType(const std::string &mimeType)
+bool UtdClient::IsValidMimeType(const std::string& mimeType)
 {
     if (mimeType.empty()) {
         return false;
     }
     if (mimeType.find("?") != mimeType.npos || mimeType.find(":") != mimeType.npos ||
-        mimeType.find("=") != mimeType.npos ||mimeType.find("\\") != mimeType.npos) {
-            return false;
+        mimeType.find("=") != mimeType.npos || mimeType.find("\\") != mimeType.npos) {
+        return false;
     }
     return true;
 }
 
-Status UtdClient::GetFlexibleTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor)
+Status UtdClient::GetFlexibleTypeDescriptor(const std::string& typeId, std::shared_ptr<TypeDescriptor>& descriptor)
 {
     TypeDescriptorCfg flexibleTypeDescriptorCfg;
     if (!FlexibleType::ParseFlexibleUtd(typeId, flexibleTypeDescriptorCfg)) {
@@ -111,18 +108,18 @@ Status UtdClient::GetFlexibleTypeDescriptor(const std::string &typeId, std::shar
     return Status::E_OK;
 }
 
-Status UtdClient::GetUniformDataTypeByFilenameExtension(const std::string &fileExtension, std::string &typeId,
-                                                        std::string belongsTo)
+Status UtdClient::GetUniformDataTypeByFilenameExtension(
+    const std::string& fileExtension, std::string& typeId, std::string belongsTo)
 {
     std::string lowerFileExtension = fileExtension;
     std::transform(lowerFileExtension.begin(), lowerFileExtension.end(), lowerFileExtension.begin(), ::tolower);
     if (belongsTo != DEFAULT_TYPE_ID && !UtdGraph::GetInstance().IsValidType(belongsTo)) {
         LOG_ERROR(UDMF_CLIENT, "invalid belongsTo. fileExtension:%{public}s, belongsTo:%{public}s ",
-                  fileExtension.c_str(), belongsTo.c_str());
+            fileExtension.c_str(), belongsTo.c_str());
         return Status::E_INVALID_PARAMETERS;
     }
 
-    for (const auto &utdTypeCfg : descriptorCfgs_) {
+    for (const auto& utdTypeCfg : descriptorCfgs_) {
         std::vector<std::string> fileExtensions = utdTypeCfg.filenameExtensions;
         if (find(fileExtensions.begin(), fileExtensions.end(), lowerFileExtension) != fileExtensions.end() ||
             find(fileExtensions.begin(), fileExtensions.end(), fileExtension) != fileExtensions.end()) {
@@ -140,7 +137,7 @@ Status UtdClient::GetUniformDataTypeByFilenameExtension(const std::string &fileE
     if (typeId.empty()) {
         if (!IsValidFileExtension(lowerFileExtension)) {
             LOG_ERROR(UDMF_CLIENT, "invalid fileExtension. fileExtension:%{public}s, belongsTo:%{public}s ",
-                      fileExtension.c_str(), belongsTo.c_str());
+                fileExtension.c_str(), belongsTo.c_str());
             return Status::E_INVALID_PARAMETERS;
         }
         typeId = FlexibleType::GenFlexibleUtd("", lowerFileExtension, belongsTo);
@@ -148,14 +145,13 @@ Status UtdClient::GetUniformDataTypeByFilenameExtension(const std::string &fileE
     return Status::E_OK;
 }
 
-Status UtdClient::GetUniformDataTypeByMIMEType(const std::string &mimeType, std::string &typeId,
-                                               std::string belongsTo)
+Status UtdClient::GetUniformDataTypeByMIMEType(const std::string& mimeType, std::string& typeId, std::string belongsTo)
 {
     std::string lowerMimeType = mimeType;
     std::transform(lowerMimeType.begin(), lowerMimeType.end(), lowerMimeType.begin(), ::tolower);
     if (belongsTo != DEFAULT_TYPE_ID && !UtdGraph::GetInstance().IsValidType(belongsTo)) {
-        LOG_ERROR(UDMF_CLIENT, "invalid belongsTo. mimeType:%{public}s, belongsTo:%{public}s ",
-                  mimeType.c_str(), belongsTo.c_str());
+        LOG_ERROR(UDMF_CLIENT, "invalid belongsTo. mimeType:%{public}s, belongsTo:%{public}s ", mimeType.c_str(),
+            belongsTo.c_str());
         return Status::E_INVALID_PARAMETERS;
     }
     typeId = GetTypeIdFromCfg(lowerMimeType);
@@ -166,8 +162,8 @@ Status UtdClient::GetUniformDataTypeByMIMEType(const std::string &mimeType, std:
     }
     if (typeId.empty()) {
         if (!IsValidMimeType(mimeType)) {
-            LOG_ERROR(UDMF_CLIENT, "invalid mimeType. mimeType:%{public}s, belongsTo:%{public}s ",
-                      mimeType.c_str(), belongsTo.c_str());
+            LOG_ERROR(UDMF_CLIENT, "invalid mimeType. mimeType:%{public}s, belongsTo:%{public}s ", mimeType.c_str(),
+                belongsTo.c_str());
             return Status::E_INVALID_PARAMETERS;
         }
         typeId = FlexibleType::GenFlexibleUtd(lowerMimeType, "", belongsTo);
@@ -175,9 +171,9 @@ Status UtdClient::GetUniformDataTypeByMIMEType(const std::string &mimeType, std:
     return Status::E_OK;
 }
 
-std::string UtdClient::GetTypeIdFromCfg(const std::string &mimeType)
+std::string UtdClient::GetTypeIdFromCfg(const std::string& mimeType)
 {
-    for (const auto &utdTypeCfg : descriptorCfgs_) {
+    for (const auto& utdTypeCfg : descriptorCfgs_) {
         for (auto mime : utdTypeCfg.mimeTypes) {
             std::transform(mime.begin(), mime.end(), mime.begin(), ::tolower);
             if (mime == mimeType) {
@@ -189,7 +185,7 @@ std::string UtdClient::GetTypeIdFromCfg(const std::string &mimeType)
         return "";
     }
     std::string prefixType = mimeType.substr(0, mimeType.length() - 1);
-    for (const auto &utdTypeCfg : descriptorCfgs_) {
+    for (const auto& utdTypeCfg : descriptorCfgs_) {
         for (auto mime : utdTypeCfg.mimeTypes) {
             std::transform(mime.begin(), mime.end(), mime.begin(), ::tolower);
             if (mime.rfind(prefixType, 0) == 0 && utdTypeCfg.belongingToTypes.size() > 0) {
@@ -200,7 +196,7 @@ std::string UtdClient::GetTypeIdFromCfg(const std::string &mimeType)
     return "";
 }
 
-Status UtdClient::IsUtd(std::string typeId, bool &result)
+Status UtdClient::IsUtd(std::string typeId, bool& result)
 {
     try {
         if (typeId.empty()) {
@@ -211,13 +207,13 @@ Status UtdClient::IsUtd(std::string typeId, bool &result)
             result = false;
             return Status::E_OK;
         }
-        constexpr const char *preSetTypeIdRegexRule =
+        constexpr const char* preSetTypeIdRegexRule =
             R"(^(general\.|openharmony\.|org\.|com\.|macos\.|debian\.|io\.|de\.|net\.)[a-z0-9-\.]+(\-[a-z0-9-]+)*$)";
         if (std::regex_match(typeId, std::regex(preSetTypeIdRegexRule))) {
             result = true;
             return Status::E_OK;
         }
-        constexpr const char *customUtdRegexRule =
+        constexpr const char* customUtdRegexRule =
             R"(^([A-Za-z][\w]*[A-Za-z\d])(\.([A-Za-z\d]+_?)+[A-Za-z\d]+){2,}(\.[A-Za-z\d]+[-|\.]?[A-Za-z\d]+)+)";
         if (std::regex_match(typeId, std::regex(customUtdRegexRule))) {
             result = true;
@@ -253,8 +249,8 @@ std::string UtdClient::GetCustomUtdPath()
     if (GetCurrentActiveUserId(userId) != Status::E_OK) {
         return "";
     }
-    std::string customUtdSaPath = std::string(CUSTOM_UTD_SA_DIR) +
-                                  std::to_string(userId) + std::string(CUSTOM_UTD_SA_SUB_DIR);
+    std::string customUtdSaPath =
+        std::string(CUSTOM_UTD_SA_DIR) + std::to_string(userId) + std::string(CUSTOM_UTD_SA_SUB_DIR);
     return customUtdSaPath;
 }
 

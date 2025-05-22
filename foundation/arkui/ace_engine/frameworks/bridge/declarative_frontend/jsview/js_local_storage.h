@@ -25,6 +25,7 @@
 namespace OHOS::Ace::Framework {
 class JSLocalStorage : public AceType {
     DECLARE_ACE_TYPE(JSLocalStorage, AceType);
+
 public:
     JSLocalStorage();
     ~JSLocalStorage();
@@ -37,6 +38,7 @@ public:
 
     static void AddStorage(int32_t key, const JSRef<JSObject>& value);
     static void RemoveStorage(int32_t key);
+
 private:
     static thread_local std::unordered_map<int32_t, JSRef<JSObject>> storages_;
 };

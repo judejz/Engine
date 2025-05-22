@@ -44,36 +44,36 @@ namespace OHOS {
 namespace Media {
 using namespace Pipeline;
 struct PlayStatisticalInfo {
-    int32_t errCode {0};
+    int32_t errCode { 0 };
     std::string errMsg {};
-    int32_t playDuration {0};
-    int32_t sourceType {0};
+    int32_t playDuration { 0 };
+    int32_t sourceType { 0 };
     std::string sourceUrl {};
-    int32_t avgDownloadRate {0};
+    int32_t avgDownloadRate { 0 };
     std::string containerMime {};
     std::string videoMime {};
     std::string videoResolution {};
-    float videoFrameRate {0.0};
-    int8_t videoBitdepth {0};
-    int32_t videoBitrate {0};
-    int8_t hdrType {0};
+    float videoFrameRate { 0.0 };
+    int8_t videoBitdepth { 0 };
+    int32_t videoBitrate { 0 };
+    int8_t hdrType { 0 };
     std::string audioMime {};
-    int32_t audioSampleRate {0};
-    int32_t audioChannelCount {0};
-    int32_t audioBitrate {0};
+    int32_t audioSampleRate { 0 };
+    int32_t audioChannelCount { 0 };
+    int32_t audioBitrate { 0 };
     std::string subtitleMime {};
     std::string subtitleLang {};
-    bool isDrmProtected {false};
-    int32_t startLatency {0};
-    int32_t avgDownloadSpeed {0};
-    int32_t maxSeekLatency {0};
-    int32_t maxAccurateSeekLatency {0};
-    int32_t lagTimes {0};
-    int32_t maxLagDuration {0};
-    int32_t avgLagDuration {0};
-    int32_t maxSurfaceSwapLatency {0};
-    uint64_t totalDownLoadBits {0};
-    bool isTimeOut {false};
+    bool isDrmProtected { false };
+    int32_t startLatency { 0 };
+    int32_t avgDownloadSpeed { 0 };
+    int32_t maxSeekLatency { 0 };
+    int32_t maxAccurateSeekLatency { 0 };
+    int32_t lagTimes { 0 };
+    int32_t maxLagDuration { 0 };
+    int32_t avgLagDuration { 0 };
+    int32_t maxSurfaceSwapLatency { 0 };
+    uint64_t totalDownLoadBits { 0 };
+    bool isTimeOut { false };
 };
 
 enum VideoHdrType : int32_t {
@@ -87,7 +87,6 @@ enum VideoHdrType : int32_t {
     VIDEO_HDR_TYPE_VIVID,
 };
 
-
 class HiPlayerImpl : public IPlayerEngine, public std::enable_shared_from_this<HiPlayerImpl> {
 public:
     HiPlayerImpl(int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId);
@@ -98,7 +97,7 @@ public:
     // interface from PlayerInterface
     int32_t SetSource(const std::string& uri) override;
     int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) override;
-    int32_t AddSubSource(const std::string &url) override;
+    int32_t AddSubSource(const std::string& url) override;
     int32_t Prepare() override;
     int32_t SetRenderFirstFrame(bool display) override;
     int32_t SetPlayRange(int64_t start, int64_t end) override;
@@ -111,21 +110,21 @@ public:
     int32_t Seek(int32_t mSeconds, PlayerSeekMode mode) override;
     int32_t SetVolume(float leftVolume, float rightVolume) override;
     int32_t SetVideoSurface(sptr<Surface> surface) override;
-    int32_t SetDecryptConfig(const sptr<OHOS::DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp) override;
+    int32_t SetDecryptConfig(
+        const sptr<OHOS::DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp) override;
     int32_t SetLooping(bool loop) override;
     int32_t SetParameter(const Format& params) override;
     int32_t SetObs(const std::weak_ptr<IPlayerEngineObs>& obs) override;
     int32_t GetCurrentTime(int32_t& currentPositionMs) override;
     int32_t GetDuration(int32_t& durationMs) override;
     int32_t SetPlaybackSpeed(PlaybackRateMode mode) override;
-    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy) override;
+    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy) override;
     int32_t GetPlaybackSpeed(PlaybackRateMode& mode) override;
     int32_t SelectBitRate(uint32_t bitRate) override;
-    int32_t GetAudioEffectMode(int32_t &effectMode) override;
+    int32_t GetAudioEffectMode(int32_t& effectMode) override;
     int32_t SetAudioEffectMode(int32_t effectMode) override;
 
-    int32_t GetCurrentTrack(int32_t trackType, int32_t &index) override;
+    int32_t GetCurrentTrack(int32_t trackType, int32_t& index) override;
     int32_t SelectTrack(int32_t trackId, PlayerSwitchMode mode) override;
     int32_t DeselectTrack(int32_t trackId) override;
     int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) override;
@@ -135,8 +134,8 @@ public:
     int32_t GetVideoWidth() override;
     int32_t GetVideoHeight() override;
     int32_t SetVideoScaleType(VideoScaleType videoScaleType) override;
-    int32_t SetAudioRendererInfo(const int32_t contentType, const int32_t streamUsage,
-                                 const int32_t rendererFlag) override;
+    int32_t SetAudioRendererInfo(
+        const int32_t contentType, const int32_t streamUsage, const int32_t rendererFlag) override;
     int32_t SetAudioInterruptMode(const int32_t interruptMode) override;
     int32_t SeekToCurrentTime(int32_t mSeconds, PlayerSeekMode mode) override;
     void SetInterruptState(bool isInterruptNeeded) override;
@@ -147,12 +146,11 @@ public:
     int32_t GetPlayRangeSeekMode() override;
 
     // internal interfaces
-    void OnEvent(const Event &event);
-    void OnEventSub(const Event &event);
-    void OnEventSubTrackChange(const Event &event);
+    void OnEvent(const Event& event);
+    void OnEventSub(const Event& event);
+    void OnEventSubTrackChange(const Event& event);
     void OnStateChanged(PlayerStateId state);
-    Status OnCallback(std::shared_ptr<Filter> filter, const FilterCallBackCommand cmd,
-                    StreamType outType);
+    Status OnCallback(std::shared_ptr<Filter> filter, const FilterCallBackCommand cmd, StreamType outType);
     int32_t SeekContinous(int32_t mSeconds, int64_t seekContinousBatchNo) override;
     int32_t ExitSeekContinous(bool align, int64_t seekContinousBatchNo) override;
     int32_t PauseDemuxer() override;
@@ -163,8 +161,8 @@ public:
 private:
     enum HiplayerSvpMode : int32_t {
         SVP_CLEAR = -1, /* it's not a protection video */
-        SVP_FALSE, /* it's a protection video but not need secure decoder */
-        SVP_TRUE, /* it's a protection video and need secure decoder */
+        SVP_FALSE,      /* it's a protection video but not need secure decoder */
+        SVP_TRUE,       /* it's a protection video and need secure decoder */
     };
 
     Status DoSetSource(const std::shared_ptr<MediaSource> source);
@@ -199,9 +197,9 @@ private:
     void NotifySubtitleUpdate(const Event& event);
     void DoInitializeForHttp();
     bool EnableBufferingBySysParam() const;
-    bool IsFileUrl(const std::string &url) const;
+    bool IsFileUrl(const std::string& url) const;
     bool IsValidPlayRange(int64_t start, int64_t end) const;
-    int32_t GetRealPath(const std::string &url, std::string &realUrlPath) const;
+    int32_t GetRealPath(const std::string& url, std::string& realUrlPath) const;
     void SetDefaultAudioRenderInfo();
     void AppendPlayerMediaInfo();
     int64_t GetCurrentMillisecond();
@@ -216,7 +214,7 @@ private:
     bool IsAudioMime(const std::string& mime);
     bool IsSubtitleMime(const std::string& mime);
     Status Seek(int64_t mSeconds, PlayerSeekMode mode, bool notifySeekDone);
-    
+
     Status doPreparedSeek(int64_t seekPos, PlayerSeekMode mode);
     Status doStartedSeek(int64_t seekPos, PlayerSeekMode mode);
     Status doPausedSeek(int64_t seekPos, PlayerSeekMode mode);
@@ -249,21 +247,21 @@ private:
 
     bool isNetWorkPlay_ = false;
     bool isDump_ = false;
-    int32_t appUid_{0};
-    int32_t appPid_{0};
-    int32_t appTokenId_{0};
-    int64_t appFullTokenId_{0};
-    OHOS::Media::Mutex stateMutex_{};
-    OHOS::Media::ConditionVariable cond_{};
-    std::atomic<bool> renderFirstFrame_ {false};
-    std::atomic<bool> singleLoop_ {false};
-    std::atomic<bool> isSeek_ {false};
-    std::atomic<PlaybackRateMode> playbackRateMode_ {PlaybackRateMode::SPEED_FORWARD_1_00_X};
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
+    int32_t appTokenId_ { 0 };
+    int64_t appFullTokenId_ { 0 };
+    OHOS::Media::Mutex stateMutex_ {};
+    OHOS::Media::ConditionVariable cond_ {};
+    std::atomic<bool> renderFirstFrame_ { false };
+    std::atomic<bool> singleLoop_ { false };
+    std::atomic<bool> isSeek_ { false };
+    std::atomic<PlaybackRateMode> playbackRateMode_ { PlaybackRateMode::SPEED_FORWARD_1_00_X };
 
     std::shared_ptr<EventReceiver> playerEventReceiver_;
     std::shared_ptr<FilterCallback> playerFilterCallback_;
-    std::vector<std::weak_ptr<Meta>> streamMeta_{};
-    std::atomic<PlayerStates> pipelineStates_ {PlayerStates::PLAYER_IDLE}; // only update in UpdateStateNoLock()
+    std::vector<std::weak_ptr<Meta>> streamMeta_ {};
+    std::atomic<PlayerStates> pipelineStates_ { PlayerStates::PLAYER_IDLE }; // only update in UpdateStateNoLock()
     std::queue<PlayerStates> pendingStates_ {};
     std::shared_ptr<OHOS::Media::Pipeline::Pipeline> pipeline_;
     std::shared_ptr<DemuxerFilter> demuxer_;
@@ -275,29 +273,29 @@ private:
 #endif
     std::shared_ptr<MediaSyncManager> syncManager_;
     std::atomic<PlayerStateId> curState_;
-    HiPlayerCallbackLooper callbackLooper_{};
-    sptr<Surface> surface_ {nullptr};
+    HiPlayerCallbackLooper callbackLooper_ {};
+    sptr<Surface> surface_ { nullptr };
     std::string url_;
     std::string subUrl_;
-    bool hasExtSub_ {false};
-    std::atomic<int32_t> durationMs_{-1};
-    std::shared_ptr<IMediaDataSource> dataSrc_{nullptr};
-    std::atomic<int32_t> videoWidth_{0};
-    std::atomic<int32_t> videoHeight_{0};
-    std::atomic<bool> needSwapWH_{false};
-    std::atomic<bool> isInterruptNeeded_{false};
+    bool hasExtSub_ { false };
+    std::atomic<int32_t> durationMs_ { -1 };
+    std::shared_ptr<IMediaDataSource> dataSrc_ { nullptr };
+    std::atomic<int32_t> videoWidth_ { 0 };
+    std::atomic<int32_t> videoHeight_ { 0 };
+    std::atomic<bool> needSwapWH_ { false };
+    std::atomic<bool> isInterruptNeeded_ { false };
 
-    std::shared_ptr<Meta> audioRenderInfo_{nullptr};
-    std::shared_ptr<Meta> audioInterruptMode_{nullptr};
+    std::shared_ptr<Meta> audioRenderInfo_ { nullptr };
+    std::shared_ptr<Meta> audioInterruptMode_ { nullptr };
 
-    bool isStreaming_{false};
+    bool isStreaming_ { false };
 
     std::mutex drmMutex_;
     std::condition_variable drmConfigCond_;
     bool isDrmProtected_ = false;
     bool isDrmPrepared_ = false;
     bool stopWaitingDrmConfig_ = false;
-    sptr<DrmStandard::IMediaKeySessionService> keySessionServiceProxy_{nullptr};
+    sptr<DrmStandard::IMediaKeySessionService> keySessionServiceProxy_ { nullptr };
     int32_t svpMode_ = HiplayerSvpMode::SVP_CLEAR;
 
     bool isInitialPlay_ = true;
@@ -337,15 +335,15 @@ private:
     int64_t startTimeWithMode_ = -1;
     int64_t endTimeWithMode_ = -1;
     PlayerSeekMode playRangeSeekMode_ = PlayerSeekMode::SEEK_PREVIOUS_SYNC;
-    std::atomic<bool> isDoCompletedSeek_{false};
-    OHOS::Media::Mutex stateChangeMutex_{};
+    std::atomic<bool> isDoCompletedSeek_ { false };
+    OHOS::Media::Mutex stateChangeMutex_ {};
 
     std::mutex seekContinousMutex_;
-    std::atomic<int64_t> seekContinousBatchNo_ {-1};
-    std::shared_ptr<DraggingPlayerAgent> draggingPlayerAgent_ {nullptr};
-    int64_t lastSeekContinousPos_ {-1};
-    std::atomic<bool> needUpdateSubtitle_ {true};
-    OHOS::Media::Mutex handleCompleteMutex_{};
+    std::atomic<int64_t> seekContinousBatchNo_ { -1 };
+    std::shared_ptr<DraggingPlayerAgent> draggingPlayerAgent_ { nullptr };
+    int64_t lastSeekContinousPos_ { -1 };
+    std::atomic<bool> needUpdateSubtitle_ { true };
+    OHOS::Media::Mutex handleCompleteMutex_ {};
 };
 } // namespace Media
 } // namespace OHOS

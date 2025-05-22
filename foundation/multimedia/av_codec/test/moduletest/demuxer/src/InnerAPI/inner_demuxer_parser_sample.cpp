@@ -55,14 +55,14 @@ using namespace OHOS::Media;
 
 using json = nlohmann::json;
 
-void from_json(const nlohmann::json &j, JsonGopInfo &gop)
+void from_json(const nlohmann::json& j, JsonGopInfo& gop)
 {
     j.at("gopId").get_to(gop.gopId);
     j.at("gopSize").get_to(gop.gopSize);
     j.at("startFrameId").get_to(gop.startFrameId);
 }
 
-void from_json(const nlohmann::json &j, JsonFrameLayerInfo &frame)
+void from_json(const nlohmann::json& j, JsonFrameLayerInfo& frame)
 {
     j.at("frameId").get_to(frame.frameId);
     j.at("dts").get_to(frame.dts);
@@ -73,7 +73,7 @@ void from_json(const nlohmann::json &j, JsonFrameLayerInfo &frame)
 namespace OHOS {
 namespace MediaAVCodec {
 std::random_device rd;
-InnerDemuxerParserSample::InnerDemuxerParserSample(const std::string &filePath)
+InnerDemuxerParserSample::InnerDemuxerParserSample(const std::string& filePath)
 {
     fd = open(filePath.c_str(), O_RDONLY);
     this->avsource_ = AVSourceFactory::CreateWithFD(fd, 0, GetFileSize(filePath));
@@ -358,7 +358,7 @@ bool InnerDemuxerParserSample::RunSpeedScene(WorkPts workPts)
     return checkResult;
 }
 
-bool InnerDemuxerParserSample::CheckFrameLayerResult(FrameLayerInfo &info, int64_t dts, bool speedScene)
+bool InnerDemuxerParserSample::CheckFrameLayerResult(FrameLayerInfo& info, int64_t dts, bool speedScene)
 {
     JsonFrameLayerInfo frame = frameMap_[dts];
     if ((frame.discardable && info.isDiscardable) || (!frame.discardable && !info.isDiscardable)) {
@@ -372,13 +372,13 @@ bool InnerDemuxerParserSample::CheckFrameLayerResult(FrameLayerInfo &info, int64
     return false;
 }
 
-bool InnerDemuxerParserSample::CheckGopLayerResult(GopLayerInfo &info, int32_t gopId)
+bool InnerDemuxerParserSample::CheckGopLayerResult(GopLayerInfo& info, int32_t gopId)
 {
     JsonGopInfo frame = frameGopMap_[gopId];
     bool conditionOne = (frame.gopSize != info.gopSize);
     bool conditionTwo = (frame.layerCount != info.layerCount);
-    bool conditionThree = (!std::equal(frame.layerFrameNum.begin(),
-    frame.layerFrameNum.end(), info.layerFrameNum.begin()));
+    bool conditionThree =
+        (!std::equal(frame.layerFrameNum.begin(), frame.layerFrameNum.end(), info.layerFrameNum.begin()));
     if (conditionOne || conditionTwo || conditionThree) {
         return false;
     }
@@ -421,5 +421,5 @@ int64_t InnerDemuxerParserSample::GetPtsFromWorkPts(WorkPts workPts)
     cout << "GetPtsFromWorkPts pts:" << pts << endl;
     return pts;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

@@ -33,17 +33,17 @@ static tuple<napi_value, int32_t> CreateAndCheckForWatcherEntity(napi_env env)
 {
     if (FileWatcher::GetInstance().GetNotifyId() < 0 && !FileWatcher::GetInstance().InitNotify()) {
         HILOGE("Failed to get notifyId or initnotify fail");
-        return {nullptr, errno};
+        return { nullptr, errno };
     }
     napi_value objWatcher = NClass::InstantiateClass(env, WatcherNExporter::className_, {});
     if (!objWatcher) {
         HILOGE("Failed to instantiate watcher");
-        return {nullptr, EIO};
+        return { nullptr, EIO };
     }
-    return {objWatcher, ERRNO_NOERR};
+    return { objWatcher, ERRNO_NOERR };
 }
 
-shared_ptr<WatcherInfoArg> ParseParam(const napi_env &env, const napi_callback_info &info, int32_t &errCode)
+shared_ptr<WatcherInfoArg> ParseParam(const napi_env& env, const napi_callback_info& info, int32_t& errCode)
 {
     NFuncArg funcArg(env, info);
     if (!funcArg.InitArgs(NARG_CNT::THREE)) {

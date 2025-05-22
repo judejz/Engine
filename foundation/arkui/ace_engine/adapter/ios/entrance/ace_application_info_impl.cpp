@@ -76,7 +76,7 @@ void AceApplicationInfoImpl::SetLocale(const std::string& language, const std::s
     Locale locale(language_.c_str(), countryOrRegion_.c_str());
     UErrorCode status = U_ZERO_ERROR;
     Locale::setDefault(locale, status);
-    
+
     isRightToLeft_ = locale.isRightToLeft();
     auto languageList = Localization::GetLanguageList(language_);
     if (languageList.size() == 1) {

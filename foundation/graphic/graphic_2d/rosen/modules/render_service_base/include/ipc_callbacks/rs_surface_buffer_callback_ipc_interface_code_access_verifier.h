@@ -28,7 +28,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = RSISurfaceBufferCallbackInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"RSISurfaceBufferCallbackInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "RSISurfaceBufferCallbackInterfaceCode" };
 
     /* specify constructor and destructor here */
     RSISurfaceBufferCallbackInterfaceCodeAccessVerifier();

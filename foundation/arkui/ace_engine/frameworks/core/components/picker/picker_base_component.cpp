@@ -108,10 +108,8 @@ void PickerBaseComponent::RemoveColumn(const std::string& tag)
     } else {
         LOGE("accessibility manager is null or can not get the column.");
     }
-    columns_.erase(std::remove_if(
-        columns_.begin(),
-        columns_.end(),
-        [tag](const RefPtr<PickerColumnComponent>& col) { return col->GetColumnTag() == tag; }),
+    columns_.erase(std::remove_if(columns_.begin(), columns_.end(),
+                       [tag](const RefPtr<PickerColumnComponent>& col) { return col->GetColumnTag() == tag; }),
         columns_.end());
 }
 
@@ -264,11 +262,11 @@ void PickerBaseComponent::InitializeTitle(std::list<RefPtr<Component>>& outChild
     if ((isDialog_ || isCreateDialogComponent_) && hasTitle_) {
         auto triangle = AceType::MakeRefPtr<TriangleComponent>();
         triangle->SetPadding(8.0_vp); // all padding
-        triangle->SetWidth(25.0_vp); // left padding + it width + right padding = 8dp + 9dp + 8dp
+        triangle->SetWidth(25.0_vp);  // left padding + it width + right padding = 8dp + 9dp + 8dp
         triangle->SetHeight(22.0_vp); // top padding + it height + bottom padding = 8dp + 6dp + 8dp
         triangle->SetColor(theme_->GetTitleStyle().GetTextColor());
-        RefPtr<RowComponent> row = AceType::MakeRefPtr<RowComponent>(FlexAlign::CENTER,
-            FlexAlign::CENTER, std::list<RefPtr<Component>>());
+        RefPtr<RowComponent> row =
+            AceType::MakeRefPtr<RowComponent>(FlexAlign::CENTER, FlexAlign::CENTER, std::list<RefPtr<Component>>());
         title_->SetTextStyle(theme_->GetTitleStyle());
         RefPtr<BoxComponent> titleBox = AceType::MakeRefPtr<BoxComponent>();
         titleBox->SetChild(title_);
@@ -432,8 +430,7 @@ void PickerBaseComponent::InitializeLunar(
             lunarChildren.emplace_back(lunarBox);
             lunarChildren.emplace_back(lunarText);
         }
-        RefPtr<RowComponent> lunarRow =
-            AceType::MakeRefPtr<RowComponent>(mainAlign, FlexAlign::CENTER, lunarChildren);
+        RefPtr<RowComponent> lunarRow = AceType::MakeRefPtr<RowComponent>(mainAlign, FlexAlign::CENTER, lunarChildren);
         RefPtr<DisplayComponent> display = AceType::MakeRefPtr<DisplayComponent>();
         display->SetChild(lunarRow);
         outChildren.emplace_back(display);
@@ -586,8 +583,8 @@ void PickerBaseComponent::Initialize(
     if (!rootAccessibility_ && isDialog_) {
         rootAccessibilityId_ = accessibilityManager->GenerateNextAccessibilityId();
 #if defined(PREVIEW)
-        rootAccessibility_ = accessibilityManager->CreateAccessibilityNode(
-            "picker-dialog", rootAccessibilityId_, GetPickerBaseId(), -1);
+        rootAccessibility_ =
+            accessibilityManager->CreateAccessibilityNode("picker-dialog", rootAccessibilityId_, GetPickerBaseId(), -1);
 #else
         rootAccessibility_ = accessibilityManager->CreateSpecializedNode("picker-dialog", rootAccessibilityId_, -1);
 #endif

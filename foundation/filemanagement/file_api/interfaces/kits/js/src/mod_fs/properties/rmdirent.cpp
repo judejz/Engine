@@ -34,7 +34,7 @@ using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
 #ifdef __MUSL__
-static NError RmDirent(const string &fpath)
+static NError RmDirent(const string& fpath)
 {
     std::filesystem::path strToPath(fpath);
     std::error_code errCode;
@@ -55,10 +55,10 @@ static NError RmDirent(const string &fpath)
 }
 
 #else
-static NError RmDirent(const string &fpath)
+static NError RmDirent(const string& fpath)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> scandir_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> scandir_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!scandir_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -73,8 +73,8 @@ static NError RmDirent(const string &fpath)
     while (uv_fs_scandir_next(scandir_req.get(), &dent) != UV_EOF) {
         string filePath = fpath + "/" + string(dent.name);
         if (dent.type == UV_DIRENT_FILE) {
-            std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> unlink_req = {
-                new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+            std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> unlink_req = { new (std::nothrow) uv_fs_t,
+                CommonFunc::fs_req_cleanup };
             if (!unlink_req) {
                 HILOGE("Failed to request heap memory.");
                 return NError(ENOMEM);
@@ -91,8 +91,8 @@ static NError RmDirent(const string &fpath)
             }
         }
     }
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> rmdir_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> rmdir_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!rmdir_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -147,9 +147,7 @@ napi_value Rmdirent::Async(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto cbExec = [tmpPath = string(path.get())]() -> NError {
-        return RmDirent(tmpPath);
-    };
+    auto cbExec = [tmpPath = string(path.get())]() -> NError { return RmDirent(tmpPath); };
     auto cbCompl = [](napi_env env, NError err) -> NVal {
         if (err) {
             return { env, err.GetNapiErr(env) };

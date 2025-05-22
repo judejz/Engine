@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioRendererPolicyServiceDiedCallback::NapiAudioRendererPolicyServiceDiedCallback(NapiAudioRenderer *rendererNapi)
+NapiAudioRendererPolicyServiceDiedCallback::NapiAudioRendererPolicyServiceDiedCallback(NapiAudioRenderer* rendererNapi)
     : rendererNapi_(rendererNapi)
 {
     AUDIO_INFO_LOG("instance create");
@@ -36,5 +36,5 @@ void NapiAudioRendererPolicyServiceDiedCallback::OnAudioPolicyServiceDied()
     rendererNapi_->DestroyCallbacks();
     AUDIO_INFO_LOG("AudioRendererNapi::UnegisterRendererDeviceChangeCallback is successful");
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

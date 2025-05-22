@@ -29,11 +29,11 @@ namespace OHOS {
 namespace Media {
 class RecorderSetVideoEncoderFuzzer : public TestRecorder {
 public:
-RecorderSetVideoEncoderFuzzer();
-~RecorderSetVideoEncoderFuzzer();
-bool RecorderSetVideoEncoderFuzz(uint8_t *data, size_t size);
+    RecorderSetVideoEncoderFuzzer();
+    ~RecorderSetVideoEncoderFuzzer();
+    bool RecorderSetVideoEncoderFuzz(uint8_t* data, size_t size);
 };
-}
-bool FuzzTestRecorderSetVideoEncoder(uint8_t *data, size_t size);
-}
+} // namespace Media
+bool FuzzTestRecorderSetVideoEncoder(uint8_t* data, size_t size);
+} // namespace OHOS
 #endif

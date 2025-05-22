@@ -22,10 +22,11 @@ namespace OHOS {
 namespace Rosen {
 
 ExtendRecordingCanvas::ExtendRecordingCanvas(int32_t width, int32_t height, bool addDrawOpImmediate)
-    : Drawing::RecordingCanvas(width, height, addDrawOpImmediate) {}
+    : Drawing::RecordingCanvas(width, height, addDrawOpImmediate)
+{}
 
-std::unique_ptr<ExtendRecordingCanvas> ExtendRecordingCanvas::Obtain(int32_t width, int32_t height,
-    bool addDrawOpImmediate)
+std::unique_ptr<ExtendRecordingCanvas> ExtendRecordingCanvas::Obtain(
+    int32_t width, int32_t height, bool addDrawOpImmediate)
 {
     std::unique_ptr<ExtendRecordingCanvas> canvas = nullptr;
     {
@@ -54,9 +55,9 @@ void ExtendRecordingCanvas::Recycle(std::unique_ptr<ExtendRecordingCanvas>& canv
     canvasPool_.push(std::move(canvas));
 }
 
-void ExtendRecordingCanvas::DrawImageWithParm(
-    const std::shared_ptr<Drawing::Image>& image, const std::shared_ptr<Drawing::Data>& data,
-    const Drawing::AdaptiveImageInfo& rsImageInfo, const Drawing::SamplingOptions& sampling)
+void ExtendRecordingCanvas::DrawImageWithParm(const std::shared_ptr<Drawing::Image>& image,
+    const std::shared_ptr<Drawing::Data>& data, const Drawing::AdaptiveImageInfo& rsImageInfo,
+    const Drawing::SamplingOptions& sampling)
 {
     if (!addDrawOpImmediate_) {
         AddDrawOpDeferred<Drawing::DrawImageWithParmOpItem>(image, data, rsImageInfo, sampling);
@@ -64,8 +65,7 @@ void ExtendRecordingCanvas::DrawImageWithParm(
     }
     auto object = std::make_shared<RSExtendImageObject>(image, data, rsImageInfo);
     auto drawCallList = Drawing::RecordingCanvas::GetDrawCmdList();
-    auto objectHandle =
-        Drawing::CmdListHelper::AddImageObjectToCmdList(*drawCallList, object);
+    auto objectHandle = Drawing::CmdListHelper::AddImageObjectToCmdList(*drawCallList, object);
     AddDrawOpImmediate<Drawing::DrawImageWithParmOpItem::ConstructorHandle>(objectHandle, sampling);
 }
 
@@ -78,14 +78,12 @@ void ExtendRecordingCanvas::DrawPixelMapWithParm(const std::shared_ptr<Media::Pi
     }
     auto object = std::make_shared<RSExtendImageObject>(pixelMap, rsImageInfo);
     auto drawCallList = Drawing::RecordingCanvas::GetDrawCmdList();
-    auto objectHandle =
-        Drawing::CmdListHelper::AddImageObjectToCmdList(*drawCallList, object);
+    auto objectHandle = Drawing::CmdListHelper::AddImageObjectToCmdList(*drawCallList, object);
     AddDrawOpImmediate<Drawing::DrawPixelMapWithParmOpItem::ConstructorHandle>(objectHandle, sampling);
 }
 
 void ExtendRecordingCanvas::DrawPixelMapRect(const std::shared_ptr<Media::PixelMap>& pixelMap, const Drawing::Rect& src,
-    const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling,
-    Drawing::SrcRectConstraint constraint)
+    const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling, Drawing::SrcRectConstraint constraint)
 {
     if (!addDrawOpImmediate_) {
         AddDrawOpDeferred<Drawing::DrawPixelMapRectOpItem>(pixelMap, src, dst, sampling);
@@ -93,8 +91,7 @@ void ExtendRecordingCanvas::DrawPixelMapRect(const std::shared_ptr<Media::PixelM
     }
     auto object = std::make_shared<RSExtendImageBaseObj>(pixelMap, src, dst);
     auto drawCallList = Drawing::RecordingCanvas::GetDrawCmdList();
-    auto objectHandle =
-        Drawing::CmdListHelper::AddImageBaseObjToCmdList(*drawCallList, object);
+    auto objectHandle = Drawing::CmdListHelper::AddImageBaseObjToCmdList(*drawCallList, object);
     AddDrawOpImmediate<Drawing::DrawPixelMapRectOpItem::ConstructorHandle>(objectHandle, sampling);
 }
 
@@ -106,8 +103,7 @@ void ExtendRecordingCanvas::DrawDrawFunc(Drawing::RecordingCanvas::DrawFunc&& dr
     }
     auto object = std::make_shared<RSExtendDrawFuncObj>(std::move(drawFunc));
     auto drawCallList = Drawing::RecordingCanvas::GetDrawCmdList();
-    auto objectHandle =
-        Drawing::CmdListHelper::AddDrawFuncObjToCmdList(*drawCallList, object);
+    auto objectHandle = Drawing::CmdListHelper::AddDrawFuncObjToCmdList(*drawCallList, object);
     cmdList_->AddOp<Drawing::DrawFuncOpItem::ConstructorHandle>(objectHandle);
 }
 
@@ -120,8 +116,8 @@ void ExtendRecordingCanvas::DrawSurfaceBuffer(const DrawingSurfaceBufferInfo& su
     }
     AddDrawOpImmediate<Drawing::DrawSurfaceBufferOpItem::ConstructorHandle>(
         Drawing::CmdListHelper::AddSurfaceBufferToCmdList(*cmdList_, surfaceBufferInfo.surfaceBuffer_),
-        surfaceBufferInfo.offSetX_, surfaceBufferInfo.offSetY_,
-        surfaceBufferInfo.width_, surfaceBufferInfo.height_, surfaceBufferInfo.pid_, surfaceBufferInfo.uid_);
+        surfaceBufferInfo.offSetX_, surfaceBufferInfo.offSetY_, surfaceBufferInfo.width_, surfaceBufferInfo.height_,
+        surfaceBufferInfo.pid_, surfaceBufferInfo.uid_);
 }
 #endif
 

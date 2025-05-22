@@ -40,7 +40,7 @@ const uint32_t LIMIT_TWO = 30;
 const uint32_t LIMIT_THREE = 60;
 const uint32_t LIMIT_FOUR = 80;
 
-uint32_t Convert2Uint32(const uint8_t *ptr)
+uint32_t Convert2Uint32(const uint8_t* ptr)
 {
     if (ptr == nullptr) {
         return 0;
@@ -55,7 +55,7 @@ void AudioFuzzTestGetPermission()
     if (!g_hasPermission) {
         uint64_t tokenId;
         constexpr int perNum = 10;
-        const char *perms[perNum] = {
+        const char* perms[perNum] = {
             "ohos.permission.MICROPHONE",
             "ohos.permission.MANAGE_INTELLIGENT_VOICE",
             "ohos.permission.MANAGE_AUDIO_CONFIG",
@@ -85,12 +85,12 @@ void AudioFuzzTestGetPermission()
     }
 }
 
-void AudioPolicyFuzzFirstLimitTest(const uint8_t *rawData, size_t size)
+void AudioPolicyFuzzFirstLimitTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
-    uint32_t code =  Convert2Uint32(rawData) % (LIMIT_TWO - LIMIT_ONE + 1) + LIMIT_ONE;
+    uint32_t code = Convert2Uint32(rawData) % (LIMIT_TWO - LIMIT_ONE + 1) + LIMIT_ONE;
 
     rawData = rawData + OFFSET;
     size = size - OFFSET;
@@ -104,16 +104,16 @@ void AudioPolicyFuzzFirstLimitTest(const uint8_t *rawData, size_t size)
     MessageOption option;
     std::shared_ptr<AudioPolicyServer> AudioPolicyServerPtr =
         std::make_shared<AudioPolicyServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-        
+
     AudioPolicyServerPtr->OnRemoteRequest(code, data, reply, option);
 }
 
-void AudioPolicyFuzzSecondLimitTest(const uint8_t *rawData, size_t size)
+void AudioPolicyFuzzSecondLimitTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
-    uint32_t code =  Convert2Uint32(rawData) % (LIMIT_THREE - LIMIT_TWO + 1) + LIMIT_TWO;
+    uint32_t code = Convert2Uint32(rawData) % (LIMIT_THREE - LIMIT_TWO + 1) + LIMIT_TWO;
 
     rawData = rawData + OFFSET;
     size = size - OFFSET;
@@ -127,16 +127,16 @@ void AudioPolicyFuzzSecondLimitTest(const uint8_t *rawData, size_t size)
     MessageOption option;
     std::shared_ptr<AudioPolicyServer> AudioPolicyServerPtr =
         std::make_shared<AudioPolicyServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-        
+
     AudioPolicyServerPtr->OnRemoteRequest(code, data, reply, option);
 }
 
-void AudioPolicyFuzzThirdLimitTest(const uint8_t *rawData, size_t size)
+void AudioPolicyFuzzThirdLimitTest(const uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < LIMITSIZE) {
         return;
     }
-    uint32_t code =  Convert2Uint32(rawData) % (LIMIT_FOUR - LIMIT_THREE + 1) + LIMIT_THREE;
+    uint32_t code = Convert2Uint32(rawData) % (LIMIT_FOUR - LIMIT_THREE + 1) + LIMIT_THREE;
 
     rawData = rawData + OFFSET;
     size = size - OFFSET;
@@ -150,20 +150,20 @@ void AudioPolicyFuzzThirdLimitTest(const uint8_t *rawData, size_t size)
     MessageOption option;
     std::shared_ptr<AudioPolicyServer> AudioPolicyServerPtr =
         std::make_shared<AudioPolicyServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-        
+
     AudioPolicyServerPtr->OnRemoteRequest(code, data, reply, option);
 }
 } // namespace AudioStandard
-} // namesapce OHOS
+} // namespace OHOS
 
-extern "C" int LLVMFuzzerInitialize(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerInitialize(const uint8_t* data, size_t size)
 {
     OHOS::AudioStandard::AudioFuzzTestGetPermission();
     return 0;
 }
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::AudioStandard::AudioPolicyFuzzFirstLimitTest(data, size);

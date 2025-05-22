@@ -19,7 +19,7 @@
 #include "monitor_error.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorStub" };
 }
 
 namespace OHOS {
@@ -27,7 +27,7 @@ namespace Media {
 namespace MediaMonitor {
 
 int32_t MediaMonitorStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     FALSE_RETURN_V_MSG_E(data.ReadInterfaceToken() == GetDescriptor(), -1, "ReadInterfaceToken failed");
     if (code <= static_cast<uint32_t>(MediaMonitorInterfaceCode ::MEDIA_MONITOR_CODE_MAX)) {
@@ -38,14 +38,14 @@ int32_t MediaMonitorStub::OnRemoteRequest(
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-void MediaMonitorStub::HandleWriteLogMsg(MessageParcel &data, MessageParcel &reply)
+void MediaMonitorStub::HandleWriteLogMsg(MessageParcel& data, MessageParcel& reply)
 {
     std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>();
     eventBean->ReadFromParcel(data);
     WriteLogMsg(eventBean);
 }
 
-void MediaMonitorStub::HandleGetAudioRouteMsg(MessageParcel &data, MessageParcel &reply)
+void MediaMonitorStub::HandleGetAudioRouteMsg(MessageParcel& data, MessageParcel& reply)
 {
     MEDIA_LOG_I("HandleGetAudioRouteMsg in");
     std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> perferredDevices;
@@ -54,7 +54,7 @@ void MediaMonitorStub::HandleGetAudioRouteMsg(MessageParcel &data, MessageParcel
 
     int32_t mapSize = static_cast<int32_t>(perferredDevices.size());
     reply.WriteInt32(mapSize);
-    for (auto &it : perferredDevices) {
+    for (auto& it : perferredDevices) {
         reply.WriteInt32(static_cast<int32_t>(it.first));
         reply.WriteInt32(it.second->deviceType_);
         reply.WriteString(it.second->deviceName_);
@@ -66,7 +66,7 @@ void MediaMonitorStub::HandleGetAudioRouteMsg(MessageParcel &data, MessageParcel
     MEDIA_LOG_I("MediaMonitorStub::HandleGetAudioRouteMsg out");
 }
 
-void MediaMonitorStub::HandleSetMediaParams(MessageParcel &data, MessageParcel &reply)
+void MediaMonitorStub::HandleSetMediaParams(MessageParcel& data, MessageParcel& reply)
 {
     std::string dumpType;
     std::string dumpEnable;
@@ -84,7 +84,7 @@ void MediaMonitorStub::HandleSetMediaParams(MessageParcel &data, MessageParcel &
     reply.WriteInt32(ret);
 }
 
-void MediaMonitorStub::HandleSendPcmBuffer(MessageParcel &data, MessageParcel &reply)
+void MediaMonitorStub::HandleSendPcmBuffer(MessageParcel& data, MessageParcel& reply)
 {
     std::shared_ptr<AVBuffer> buffer = AVBuffer::CreateAVBuffer();
     std::string fileName;
@@ -102,7 +102,7 @@ void MediaMonitorStub::HandleSendPcmBuffer(MessageParcel &data, MessageParcel &r
     reply.WriteInt32(ret);
 }
 
-void MediaMonitorStub::HandleGetInputBuffer(MessageParcel &data, MessageParcel &reply)
+void MediaMonitorStub::HandleGetInputBuffer(MessageParcel& data, MessageParcel& reply)
 {
     int32_t size;
     std::shared_ptr<AVBuffer> buffer = nullptr;
@@ -125,7 +125,7 @@ void MediaMonitorStub::HandleGetInputBuffer(MessageParcel &data, MessageParcel &
     reply.WriteInt32(ret);
 }
 
-void MediaMonitorStub::HandleInputBufferFilled(MessageParcel &data, MessageParcel &reply)
+void MediaMonitorStub::HandleInputBufferFilled(MessageParcel& data, MessageParcel& reply)
 {
     std::string fileName;
     uint64_t bufferId;

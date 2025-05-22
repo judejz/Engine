@@ -26,52 +26,52 @@ RequestData::RequestData()
     header[HttpConstant::HTTP_HEADER_KEY_CONTENT_TYPE] = HttpConstant::HTTP_DEFAULT_CONTENT_TYPE;
 }
 
-void RequestData::SetUrl(const std::string &urlPara)
+void RequestData::SetUrl(const std::string& urlPara)
 {
     url = urlPara;
 }
 
-void RequestData::SetMethod(const std::string &methodPara)
+void RequestData::SetMethod(const std::string& methodPara)
 {
     method = methodPara;
 }
 
-void RequestData::SetHeader(const std::string &key, const std::string &val)
+void RequestData::SetHeader(const std::string& key, const std::string& val)
 {
     header[key] = val;
 }
 
-void RequestData::SetBody(const std::string &bodyPara)
+void RequestData::SetBody(const std::string& bodyPara)
 {
     body = bodyPara;
 }
 
-void RequestData::SetResponseType(const std::string &respType)
+void RequestData::SetResponseType(const std::string& respType)
 {
     responseType = respType;
 }
 
-const std::string &RequestData::GetUrl() const
+const std::string& RequestData::GetUrl() const
 {
     return url;
 }
 
-const std::map<std::string, std::string> &RequestData::GetHeader() const
+const std::map<std::string, std::string>& RequestData::GetHeader() const
 {
     return header;
 }
 
-const std::string &RequestData::GetMethod() const
+const std::string& RequestData::GetMethod() const
 {
     return method;
 }
 
-const std::string &RequestData::GetBody() const
+const std::string& RequestData::GetBody() const
 {
     return body;
 }
 
-const std::string &RequestData::GetResponseType() const
+const std::string& RequestData::GetResponseType() const
 {
     return responseType;
 }

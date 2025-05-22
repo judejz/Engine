@@ -28,7 +28,7 @@ struct ImagePacker_Native_ {
 };
 
 MIDK_EXPORT
-int32_t OH_ImagePacker_Create(napi_env env, napi_value *res)
+int32_t OH_ImagePacker_Create(napi_env env, napi_value* res)
 {
     ImagePackerArgs args;
     args.inEnv = env;
@@ -49,8 +49,8 @@ ImagePacker_Native* OH_ImagePacker_InitNative(napi_env env, napi_value packer)
 }
 
 MIDK_EXPORT
-int32_t OH_ImagePacker_PackToData(ImagePacker_Native* native, napi_value source,
-    ImagePacker_Opts* opts, uint8_t* outData, size_t* size)
+int32_t OH_ImagePacker_PackToData(
+    ImagePacker_Native* native, napi_value source, ImagePacker_Opts* opts, uint8_t* outData, size_t* size)
 {
     if (native == nullptr || native->napi == nullptr || native->env == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;
@@ -66,8 +66,7 @@ int32_t OH_ImagePacker_PackToData(ImagePacker_Native* native, napi_value source,
 }
 
 MIDK_EXPORT
-int32_t OH_ImagePacker_PackToFile(ImagePacker_Native* native, napi_value source,
-    ImagePacker_Opts* opts, int fd)
+int32_t OH_ImagePacker_PackToFile(ImagePacker_Native* native, napi_value source, ImagePacker_Opts* opts, int fd)
 {
     if (native == nullptr || native->napi == nullptr || native->env == nullptr) {
         return IMAGE_RESULT_BAD_PARAMETER;

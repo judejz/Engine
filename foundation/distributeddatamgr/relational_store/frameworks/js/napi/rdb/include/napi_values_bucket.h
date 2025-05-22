@@ -23,8 +23,8 @@
 
 EXTERN_C_START
 __attribute__((visibility("default"))) napi_value NAPI_OHOS_Data_RdbJsKit_ValuesBucketProxy_NewInstance(
-    napi_env env, OHOS::NativeRdb::ValuesBucket &valuesBucket);
-__attribute__((visibility("default"))) OHOS::NativeRdb::ValuesBucket *
-NAPI_OHOS_Data_RdbJsKit_ValuesBucketProxy_GetNativeObject(napi_env env, napi_value &value);
+    napi_env env, OHOS::NativeRdb::ValuesBucket& valuesBucket);
+__attribute__((visibility("default"))) OHOS::NativeRdb::ValuesBucket*
+NAPI_OHOS_Data_RdbJsKit_ValuesBucketProxy_GetNativeObject(napi_env env, napi_value& value);
 EXTERN_C_END
 #endif // APPDATAMGR_NAPI_VALUES_BUCKET_H

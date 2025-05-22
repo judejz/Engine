@@ -33,4 +33,3 @@ void SetInnerCapturerState(bool state);
 }
 #endif
 #endif // PLAYBACK_CAPTURER_ADAPTER_H
-

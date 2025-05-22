@@ -30,21 +30,10 @@ namespace OHOS::Ace::NG {
 namespace {
 
 constexpr int32_t ANIMATION_DURATION_DEFAULT = 200;
-const std::string BAR_BLURSTYLE[] = {
-    "BlurStyle.NONE",
-    "BlurStyle.Thin",
-    "BlurStyle.Regular",
-    "BlurStyle.Thick",
-    "BlurStyle.BACKGROUND_THIN",
-    "BlurStyle.BACKGROUND_REGULAR",
-    "BlurStyle.BACKGROUND_THICK",
-    "BlurStyle.BACKGROUND_ULTRA_THICK",
-    "BlurStyle.COMPONENT_ULTRA_THIN",
-    "BlurStyle.COMPONENT_THIN",
-    "BlurStyle.COMPONENT_REGULAR",
-    "BlurStyle.COMPONENT_THICK",
-    "BlurStyle.COMPONENT_ULTRA_THICK"
-};
+const std::string BAR_BLURSTYLE[] = { "BlurStyle.NONE", "BlurStyle.Thin", "BlurStyle.Regular", "BlurStyle.Thick",
+    "BlurStyle.BACKGROUND_THIN", "BlurStyle.BACKGROUND_REGULAR", "BlurStyle.BACKGROUND_THICK",
+    "BlurStyle.BACKGROUND_ULTRA_THICK", "BlurStyle.COMPONENT_ULTRA_THIN", "BlurStyle.COMPONENT_THIN",
+    "BlurStyle.COMPONENT_REGULAR", "BlurStyle.COMPONENT_THICK", "BlurStyle.COMPONENT_ULTRA_THICK" };
 
 } // namespace
 
@@ -88,12 +77,12 @@ void TabsNode::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilt
         json->PutExtAttr("barMode", "BarMode.Fixed", filter);
     }
     json->PutExtAttr("barWidth", std::to_string(GetBarWidth().Value()).c_str(), filter);
-    json->PutExtAttr("barHeight",
-        GetBarAdaptiveHeight() ? "auto" : std::to_string(GetBarHeight().Value()).c_str(), filter);
+    json->PutExtAttr(
+        "barHeight", GetBarAdaptiveHeight() ? "auto" : std::to_string(GetBarHeight().Value()).c_str(), filter);
     json->PutExtAttr("fadingEdge", GetFadingEdge() ? "true" : "false", filter);
     json->PutExtAttr("barBackgroundColor", GetBarBackgroundColor().ColorToString().c_str(), filter);
-    json->PutExtAttr("barBackgroundBlurStyle",
-        BAR_BLURSTYLE[static_cast<int32_t>(GetBarBackgroundBlurStyle())].c_str(), filter);
+    json->PutExtAttr(
+        "barBackgroundBlurStyle", BAR_BLURSTYLE[static_cast<int32_t>(GetBarBackgroundBlurStyle())].c_str(), filter);
     json->PutExtAttr("animationMode", GetAnimationMode().c_str(), filter);
     json->PutExtAttr("edgeEffect", GetEdgeEffect().c_str(), filter);
 

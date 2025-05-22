@@ -21,10 +21,7 @@
 #include "common_func.h"
 #include "uv.h"
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-enum Location {
-    LOCAL = 1 << 0,
-    CLOUD = 1 << 1
-};
+enum Location { LOCAL = 1 << 0, CLOUD = 1 << 1 };
 #endif
 namespace OHOS::FileManagement::ModuleFileIO {
 struct StatEntity {

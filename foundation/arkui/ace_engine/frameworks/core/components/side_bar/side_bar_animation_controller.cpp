@@ -46,12 +46,10 @@ void UpdateSideBarPosition(const WeakPtr<SideBarAnimationController>& weak, doub
     renderSideBarContainer->UpdateElementPosition(curValue);
 }
 
-}
+} // namespace
 
-SideBarAnimation::SideBarAnimation(const WeakPtr<PipelineContext>& context, double start,
-                                   double end, int delay,
-                                   int duration, const RefPtr<Curve>& curve,
-                                   AnimationCallback&& callback)
+SideBarAnimation::SideBarAnimation(const WeakPtr<PipelineContext>& context, double start, double end, int delay,
+    int duration, const RefPtr<Curve>& curve, AnimationCallback&& callback)
     : start_(start), end_(end), delay_(delay), duration_(duration)
 {
     curve_ = curve;
@@ -134,15 +132,11 @@ void SideBarAnimationController::CreateAnimation()
 {
     auto weak = AceType::WeakClaim(this);
 
-    leftToRightAnimation_ = AceType::MakeRefPtr<SideBarAnimation>(context_, RATIO_NEGATIVE,
-        RATIO_ZERO, 0, SLIDE_TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) {
-            UpdateSideBarPosition(weak, value);
-        });
+    leftToRightAnimation_ = AceType::MakeRefPtr<SideBarAnimation>(context_, RATIO_NEGATIVE, RATIO_ZERO, 0,
+        SLIDE_TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) { UpdateSideBarPosition(weak, value); });
 
-    rightToLeftAnimation_ = AceType::MakeRefPtr<SideBarAnimation>(context_, RATIO_ZERO,
-        RATIO_NEGATIVE, 0, SLIDE_TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) {
-            UpdateSideBarPosition(weak, value);
-        });
+    rightToLeftAnimation_ = AceType::MakeRefPtr<SideBarAnimation>(context_, RATIO_ZERO, RATIO_NEGATIVE, 0,
+        SLIDE_TRANSLATE_DURATION, Curves::FRICTION, [weak](double value) { UpdateSideBarPosition(weak, value); });
 
     isAnimationCreated_ = true;
 }

@@ -19,12 +19,12 @@ using namespace OHOS::Media::Plugin;
 
 bool UtSourceTest2::available = true;
 
-static std::shared_ptr<SourcePlugin> PluginCreator(const std::string &name)
+static std::shared_ptr<SourcePlugin> PluginCreator(const std::string& name)
 {
     return std::make_shared<UtSourceTest2>(name);
 }
 
-static Status SourceRegister(const std::shared_ptr<Register> &reg)
+static Status SourceRegister(const std::shared_ptr<Register>& reg)
 {
     if (UtSourceTest2::available) {
         SourcePluginDef definition;
@@ -46,12 +46,12 @@ Status UtSourceTest2::SetSource(std::shared_ptr<MediaSource> source)
     return Status::OK;
 }
 
-Status UtSourceTest2::Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen)
+Status UtSourceTest2::Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
     return Status::OK;
 }
 
-Status UtSourceTest2::GetSize(uint64_t &size)
+Status UtSourceTest2::GetSize(uint64_t& size)
 {
     return Status::OK;
 }

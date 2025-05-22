@@ -18,7 +18,7 @@
 
 namespace DistributedDB {
 SQLiteSingleVerRelationalContinueToken::SQLiteSingleVerRelationalContinueToken(
-    const SyncTimeRange &timeRange, const QueryObject &object)
+    const SyncTimeRange& timeRange, const QueryObject& object)
     : isGettingDeletedData_(false), queryObj_(object), tableName_(queryObj_.GetTableName()), timeRange_(timeRange)
 {}
 
@@ -31,8 +31,8 @@ bool SQLiteSingleVerRelationalContinueToken::CheckValid() const
     return isValid;
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetStatement(sqlite3 *db, sqlite3_stmt *&queryStmt, sqlite3_stmt *&fullStmt,
-    bool &isGettingDeletedData)
+int SQLiteSingleVerRelationalContinueToken::GetStatement(
+    sqlite3* db, sqlite3_stmt*& queryStmt, sqlite3_stmt*& fullStmt, bool& isGettingDeletedData)
 {
     isGettingDeletedData = isGettingDeletedData_;
     if (isGettingDeletedData) {
@@ -55,7 +55,7 @@ int SQLiteSingleVerRelationalContinueToken::GetStatement(sqlite3 *db, sqlite3_st
     return errCode;
 }
 
-void SQLiteSingleVerRelationalContinueToken::SetNextBeginTime(const DataItem &theLastItem)
+void SQLiteSingleVerRelationalContinueToken::SetNextBeginTime(const DataItem& theLastItem)
 {
     Timestamp nextBeginTime = theLastItem.timestamp + 1;
     if (nextBeginTime > INT64_MAX) {
@@ -66,7 +66,7 @@ void SQLiteSingleVerRelationalContinueToken::SetNextBeginTime(const DataItem &th
         timeRange_.lastQueryTime = std::max(nextBeginTime, timeRange_.lastQueryTime);
         return;
     }
-    if ((theLastItem.flag & DataItem::DELETE_FLAG) != 0) {  // The last one could be non-deleted.
+    if ((theLastItem.flag & DataItem::DELETE_FLAG) != 0) { // The last one could be non-deleted.
         timeRange_.deleteBeginTime = nextBeginTime;
     }
 }
@@ -87,7 +87,7 @@ bool SQLiteSingleVerRelationalContinueToken::IsGetAllDataFinished() const
     return timeRange_.beginTime >= timeRange_.endTime && timeRange_.deleteBeginTime >= timeRange_.deleteEndTime;
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetQuerySyncStatement(sqlite3 *db, sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalContinueToken::GetQuerySyncStatement(sqlite3* db, sqlite3_stmt*& stmt)
 {
     int errCode = E_OK;
     SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
@@ -101,7 +101,7 @@ int SQLiteSingleVerRelationalContinueToken::GetQuerySyncStatement(sqlite3 *db, s
     return helper.GetRelationalQueryStatement(db, timeRange_.beginTime, timeRange_.endTime, fieldNames_, stmt);
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetMissQueryStatement(sqlite3 *db, sqlite3_stmt *&stmt)
+int SQLiteSingleVerRelationalContinueToken::GetMissQueryStatement(sqlite3* db, sqlite3_stmt*& stmt)
 {
     int errCode = E_OK;
     SqliteQueryHelper helper = queryObj_.GetQueryHelper(errCode);
@@ -111,7 +111,7 @@ int SQLiteSingleVerRelationalContinueToken::GetMissQueryStatement(sqlite3 *db, s
     return helper.GetRelationalMissQueryStatement(db, timeRange_.lastQueryTime + 1, INT64_MAX, fieldNames_, stmt);
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetDeletedDataStmt(sqlite3 *db, sqlite3_stmt *&stmt) const
+int SQLiteSingleVerRelationalContinueToken::GetDeletedDataStmt(sqlite3* db, sqlite3_stmt*& stmt) const
 {
     // get stmt
     const std::string sql = GetDeletedDataSQL();
@@ -136,7 +136,7 @@ ERROR:
     return errCode;
 }
 
-const QueryObject &SQLiteSingleVerRelationalContinueToken::GetQuery() const
+const QueryObject& SQLiteSingleVerRelationalContinueToken::GetQuery() const
 {
     return queryObj_;
 }
@@ -145,10 +145,10 @@ std::string SQLiteSingleVerRelationalContinueToken::GetDeletedDataSQL() const
 {
     std::string tableName = DBConstant::RELATIONAL_PREFIX + tableName_ + "_log";
     return "SELECT * FROM " + tableName +
-        " WHERE timestamp >= ? AND timestamp < ? AND (flag&0x03 = 0x03) ORDER BY timestamp ASC;";
+           " WHERE timestamp >= ? AND timestamp < ? AND (flag&0x03 = 0x03) ORDER BY timestamp ASC;";
 }
 
-void SQLiteSingleVerRelationalContinueToken::SetFieldNames(const std::vector<std::string> &fieldNames)
+void SQLiteSingleVerRelationalContinueToken::SetFieldNames(const std::vector<std::string>& fieldNames)
 {
     fieldNames_ = fieldNames;
 }
@@ -168,13 +168,13 @@ void SQLiteSingleVerRelationalContinueToken::UpdateNextSyncOffset(int addOffset)
     queryObj_.SetLimit(limit - addOffset, offset + addOffset);
 }
 
-void SQLiteSingleVerRelationalContinueToken::SetCloudTableSchema(const TableSchema &schema)
+void SQLiteSingleVerRelationalContinueToken::SetCloudTableSchema(const TableSchema& schema)
 {
     tableSchema_ = schema;
 }
 
-int SQLiteSingleVerRelationalContinueToken::GetCloudStatement(sqlite3 *db, CloudSyncData &cloudDataResult,
-    sqlite3_stmt *&queryStmt, bool &isFirstTime)
+int SQLiteSingleVerRelationalContinueToken::GetCloudStatement(
+    sqlite3* db, CloudSyncData& cloudDataResult, sqlite3_stmt*& queryStmt, bool& isFirstTime)
 {
     if (queryStmt_ != nullptr) {
         queryStmt = queryStmt_;
@@ -196,7 +196,7 @@ int SQLiteSingleVerRelationalContinueToken::GetCloudStatement(sqlite3 *db, Cloud
     return errCode;
 }
 
-void SQLiteSingleVerRelationalContinueToken::GetCloudTableSchema(TableSchema &tableSchema) const
+void SQLiteSingleVerRelationalContinueToken::GetCloudTableSchema(TableSchema& tableSchema) const
 {
     tableSchema = tableSchema_;
 }
@@ -211,5 +211,5 @@ int SQLiteSingleVerRelationalContinueToken::ReleaseCloudStatement()
     queryStmt_ = nullptr;
     return errCode;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif

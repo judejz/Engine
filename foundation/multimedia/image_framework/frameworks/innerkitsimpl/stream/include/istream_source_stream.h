@@ -29,26 +29,26 @@ public:
     static std::unique_ptr<IstreamSourceStream> CreateSourceStream(std::unique_ptr<std::istream> inputStream);
     IstreamSourceStream(std::unique_ptr<std::istream> inputStream, size_t size, size_t original, size_t offset);
     ~IstreamSourceStream() override;
-    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
-    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
+    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
+    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
     uint32_t Tell() override;
     bool Seek(uint32_t position) override;
     size_t GetStreamSize() override;
-    uint8_t *GetDataPtr() override;
+    uint8_t* GetDataPtr() override;
     uint32_t GetStreamType() override;
 
 private:
     DISALLOW_COPY_AND_MOVE(IstreamSourceStream);
-    bool GetData(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize);
-    bool GetData(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData);
+    bool GetData(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize);
+    bool GetData(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData);
     void ResetReadBuffer();
     std::unique_ptr<std::istream> inputStream_;
     size_t streamSize_ = 0;
     size_t streamOriginalOffset_ = 0;
     size_t streamOffset_ = 0;
-    uint8_t *databuffer_ = nullptr;
+    uint8_t* databuffer_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

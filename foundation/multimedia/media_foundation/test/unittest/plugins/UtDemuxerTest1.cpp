@@ -45,12 +45,12 @@ static Status RegisterPlugins(const std::shared_ptr<Register>& reg)
 
 PLUGIN_DEFINITION(UtDemuxerTest1, LicenseType::LGPL, RegisterPlugins, [] {});
 
-Status UtDemuxerTest1::SetDataSource(const std::shared_ptr<DataSource> &source)
+Status UtDemuxerTest1::SetDataSource(const std::shared_ptr<DataSource>& source)
 {
     return Status::OK;
 }
 
-Status UtDemuxerTest1::GetMediaInfo(MediaInfo &mediaInfo)
+Status UtDemuxerTest1::GetMediaInfo(MediaInfo& mediaInfo)
 {
     return Status::OK;
 }
@@ -70,12 +70,12 @@ Status UtDemuxerTest1::UnselectTrack(int32_t trackId)
     return Status::OK;
 }
 
-Status UtDemuxerTest1::GetSelectedTracks(std::vector<int32_t> &trackIds)
+Status UtDemuxerTest1::GetSelectedTracks(std::vector<int32_t>& trackIds)
 {
     return Status::OK;
 }
 
-Status UtDemuxerTest1::ReadFrame(Buffer &buffer, int32_t timeOutMs)
+Status UtDemuxerTest1::ReadFrame(Buffer& buffer, int32_t timeOutMs)
 {
     return Status::OK;
 }
@@ -98,4 +98,3 @@ Status UtDemuxerTest1::SetCallback(Callback* cb)
 {
     return Status::OK;
 }
-

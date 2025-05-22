@@ -166,11 +166,8 @@ bool GetParameOfGet(napi_env env, size_t argc, napi_value* argv, StorageAsyncCon
     return true;
 }
 
-bool JSStorageGetParameterFromArg(napi_env env,
-                                  size_t argc,
-                                  napi_value* argv,
-                                  StorageAsyncContext* asyncContext,
-                                  GetParaType paraType)
+bool JSStorageGetParameterFromArg(
+    napi_env env, size_t argc, napi_value* argv, StorageAsyncContext* asyncContext, GetParaType paraType)
 {
     if (paraType == GetParaType::GET) {
         return GetParameOfGet(env, argc, argv, asyncContext);
@@ -193,8 +190,8 @@ bool JSStorageGetParameterFromArg(napi_env env,
                 napi_create_reference(env, argv[i], 1, &asyncContext->callbackRef);
                 return true;
             } else if (valueType == napi_string) {
-                napi_get_value_string_utf8(env, argv[i], asyncContext->value, VALUE_BUFFER_SIZE,
-                                           &asyncContext->valueLen);
+                napi_get_value_string_utf8(
+                    env, argv[i], asyncContext->value, VALUE_BUFFER_SIZE, &asyncContext->valueLen);
                 continue;
             }
             return false;
@@ -808,7 +805,7 @@ static napi_value StorageExport(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("off", JSStorageOff),
     };
     napi_define_class(env, storageClassName, strlen(storageClassName), JSStorageConstructor, nullptr,
-                      sizeof(storageDesc) / sizeof(storageDesc[0]), storageDesc, &storageClass);
+        sizeof(storageDesc) / sizeof(storageDesc[0]), storageDesc, &storageClass);
 
     static napi_property_descriptor desc[] = {
         DECLARE_NAPI_PROPERTY("Storage", storageClass),

@@ -30,8 +30,8 @@
 
 namespace OHOS {
 namespace RelationalStoreJsKit {
-using InputAction = std::function<void(napi_env, size_t, napi_value *, napi_value)>;
-using OutputAction = std::function<void(napi_env, napi_value &)>;
+using InputAction = std::function<void(napi_env, size_t, napi_value*, napi_value)>;
+using OutputAction = std::function<void(napi_env, napi_value&)>;
 using ExecuteAction = std::function<int()>;
 extern bool g_async;
 extern bool g_sync;
@@ -42,15 +42,15 @@ extern bool g_sync;
 class ContextBase {
 public:
     struct RecordData {
-        std::atomic_uint64_t times_{0};
+        std::atomic_uint64_t times_ { 0 };
         int64_t lastTime_ = 0;
         RecordData() = default;
-        RecordData(const RecordData &record)
+        RecordData(const RecordData& record)
         {
             times_.store(record.times_);
             lastTime_ = record.lastTime_;
         }
-        RecordData& operator= (const RecordData &record)
+        RecordData& operator=(const RecordData& record)
         {
             times_.store(record.times_);
             lastTime_ = record.lastTime_;
@@ -64,10 +64,10 @@ public:
 
     napi_env env_ = nullptr;
     bool isAsync_ = true;
-    void *boundObj = nullptr;
+    void* boundObj = nullptr;
     std::shared_ptr<Error> error;
     std::shared_ptr<RecordData> executed_;
-    const char *fun = nullptr;
+    const char* fun = nullptr;
 
     napi_ref self_ = nullptr;
     napi_ref callback_ = nullptr;
@@ -83,7 +83,7 @@ public:
 
 class AsyncCall final {
 public:
-    static napi_value Call(napi_env env, std::shared_ptr<ContextBase> context, const char *fun);
+    static napi_value Call(napi_env env, std::shared_ptr<ContextBase> context, const char* fun);
 
 private:
     enum { ARG_ERROR, ARG_DATA, ARG_BUTT };
@@ -96,11 +96,11 @@ private:
         std::shared_ptr<RecordData> executed_ = std::make_shared<RecordData>();
     };
     static constexpr uint64_t EXCEPT_DELTA = 20;
-    static void OnExecute(napi_env env, void *data);
-    static void OnComplete(napi_env env, void *data);
-    static void OnReturn(napi_env env, napi_status status, void *data);
-    static void OnComplete(napi_env env, napi_status status, void *data);
-    static void SetBusinessError(napi_env env, std::shared_ptr<Error> error, napi_value *businessError);
+    static void OnExecute(napi_env env, void* data);
+    static void OnComplete(napi_env env, void* data);
+    static void OnReturn(napi_env env, napi_status status, void* data);
+    static void OnComplete(napi_env env, napi_status status, void* data);
+    static void SetBusinessError(napi_env env, std::shared_ptr<Error> error, napi_value* businessError);
     static napi_value Async(napi_env env, std::shared_ptr<ContextBase> context);
     static napi_value Sync(napi_env env, std::shared_ptr<ContextBase> context);
     static thread_local Record record_;

@@ -22,17 +22,17 @@ namespace OHOS {
 namespace MediaAVCodec {
 namespace {
 using FCodec = Codec::FCodec;
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "FCodecLoader"};
-const char *FCODEC_LIB_PATH = "libfcodec.z.so";
-const char *FCODEC_CREATE_FUNC_NAME = "CreateFCodecByName";
-const char *FCODEC_GETCAPS_FUNC_NAME = "GetFCodecCapabilityList";
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "FCodecLoader" };
+const char* FCODEC_LIB_PATH = "libfcodec.z.so";
+const char* FCODEC_CREATE_FUNC_NAME = "CreateFCodecByName";
+const char* FCODEC_GETCAPS_FUNC_NAME = "GetFCodecCapabilityList";
 
 } // namespace
-std::shared_ptr<CodecBase> FCodecLoader::CreateByName(const std::string &name)
+std::shared_ptr<CodecBase> FCodecLoader::CreateByName(const std::string& name)
 {
-    FCodecLoader &loader = GetInstance();
+    FCodecLoader& loader = GetInstance();
 
-    CodecBase *noDeleterPtr = nullptr;
+    CodecBase* noDeleterPtr = nullptr;
     {
         std::lock_guard<std::mutex> lock(loader.mutex_);
         CHECK_AND_RETURN_RET_LOG(loader.Init() == AVCS_ERR_OK, nullptr, "Create codec by name failed: init error");
@@ -40,9 +40,9 @@ std::shared_ptr<CodecBase> FCodecLoader::CreateByName(const std::string &name)
         CHECK_AND_RETURN_RET_LOG(noDeleterPtr != nullptr, nullptr, "Create fcodec by name failed: no memory");
         ++(loader.fcodecCount_);
     }
-    auto deleter = [&loader](CodecBase *ptr) {
+    auto deleter = [&loader](CodecBase* ptr) {
         std::lock_guard<std::mutex> lock(loader.mutex_);
-        FCodec *codec = reinterpret_cast<FCodec*>(ptr);
+        FCodec* codec = reinterpret_cast<FCodec*>(ptr);
         codec->DecStrongRef(codec);
         --(loader.fcodecCount_);
         loader.CloseLibrary();
@@ -50,9 +50,9 @@ std::shared_ptr<CodecBase> FCodecLoader::CreateByName(const std::string &name)
     return std::shared_ptr<CodecBase>(noDeleterPtr, deleter);
 }
 
-int32_t FCodecLoader::GetCapabilityList(std::vector<CapabilityData> &caps)
+int32_t FCodecLoader::GetCapabilityList(std::vector<CapabilityData>& caps)
 {
-    FCodecLoader &loader = GetInstance();
+    FCodecLoader& loader = GetInstance();
 
     std::lock_guard<std::mutex> lock(loader.mutex_);
     CHECK_AND_RETURN_RET_LOG(loader.Init() == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Get capability failed: init error");
@@ -71,7 +71,7 @@ void FCodecLoader::CloseLibrary()
     Close();
 }
 
-FCodecLoader &FCodecLoader::GetInstance()
+FCodecLoader& FCodecLoader::GetInstance()
 {
     static FCodecLoader loader;
     return loader;

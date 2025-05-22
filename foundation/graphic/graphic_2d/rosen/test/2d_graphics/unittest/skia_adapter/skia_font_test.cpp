@@ -162,7 +162,7 @@ HWTEST_F(SkiaFontTest, GetWidths001, TestSize.Level1)
     auto skiaFont = std::make_shared<SkiaFont>(typeface, 1, 1, 1);
     uint16_t glyphs[] = { 0, 0 };
     scalar widths[] = { 0, 0 };
-    skiaFont->GetWidths(glyphs, 2, widths); // 2:count
+    skiaFont->GetWidths(glyphs, 2, widths);          // 2:count
     skiaFont->GetWidths(glyphs, 2, widths, nullptr); // 2:count
     Rect rect1;
     Rect rect2;

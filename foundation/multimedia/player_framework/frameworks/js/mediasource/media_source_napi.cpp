@@ -17,7 +17,7 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaSourceNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaSourceNapi" };
 }
 
 namespace OHOS {
@@ -53,8 +53,8 @@ napi_value MediaSourceNapi::Init(napi_env env, napi_value exports)
 
 std::shared_ptr<AVMediaSourceTmp> MediaSourceNapi::GetMediaSource(napi_env env, napi_value jsMediaSource)
 {
-    MediaSourceNapi *mediaSource = nullptr;
-    napi_status status = napi_unwrap(env, jsMediaSource, reinterpret_cast<void **>(&mediaSource));
+    MediaSourceNapi* mediaSource = nullptr;
+    napi_status status = napi_unwrap(env, jsMediaSource, reinterpret_cast<void**>(&mediaSource));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && mediaSource != nullptr, nullptr, "failed to napi_unwrap");
 
     return mediaSource->mediaSource_;
@@ -70,7 +70,7 @@ napi_value MediaSourceNapi::Constructor(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "failed to napi_get_cb_info");
 
-    MediaSourceNapi *jsMediaSource = new(std::nothrow) MediaSourceNapi();
+    MediaSourceNapi* jsMediaSource = new (std::nothrow) MediaSourceNapi();
     CHECK_AND_RETURN_RET_LOG(jsMediaSource != nullptr, result, "failed to new MediaSourceNapi");
 
     jsMediaSource->env_ = env;
@@ -81,8 +81,8 @@ napi_value MediaSourceNapi::Constructor(napi_env env, napi_callback_info info)
         return result;
     }
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(jsMediaSource),
-        MediaSourceNapi::Destructor, nullptr, nullptr);
+    status =
+        napi_wrap(env, jsThis, reinterpret_cast<void*>(jsMediaSource), MediaSourceNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete jsMediaSource;
         MEDIA_LOGE("Failed to wrap native instance");
@@ -93,12 +93,12 @@ napi_value MediaSourceNapi::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void MediaSourceNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void MediaSourceNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)env;
     (void)finalize;
     if (nativeObject != nullptr) {
-        MediaSourceNapi *jsMediaSource = reinterpret_cast<MediaSourceNapi *>(nativeObject);
+        MediaSourceNapi* jsMediaSource = reinterpret_cast<MediaSourceNapi*>(nativeObject);
         jsMediaSource->mediaSource_ = nullptr;
         delete jsMediaSource;
     }
@@ -144,7 +144,7 @@ napi_value MediaSourceNapi::JsSetMimeType(napi_env env, napi_callback_info info)
     napi_value undefinedResult = nullptr;
     napi_get_undefined(env, &undefinedResult);
     size_t argCount = 1;
-    napi_value args[1] = {nullptr};
+    napi_value args[1] = { nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, undefinedResult, "failed to napi_get_cb_info");
@@ -170,5 +170,5 @@ napi_value MediaSourceNapi::JsSetMimeType(napi_env env, napi_callback_info info)
 
     return undefinedResult;
 }
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS

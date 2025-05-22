@@ -261,10 +261,10 @@ BackgroundImagePosition BackgroundImagePosition::operator*(double value) const
 
 bool BackgroundImagePosition::operator==(const BackgroundImagePosition& backgroundImagePosition) const
 {
-    bool isXAxisEqual = (GetSizeX() == backgroundImagePosition.GetSizeX()) &&
-                        GetSizeTypeX() == backgroundImagePosition.GetSizeTypeX();
-    bool isYAxisEqual = (GetSizeY() == backgroundImagePosition.GetSizeY()) &&
-                        GetSizeTypeY() == backgroundImagePosition.GetSizeTypeY();
+    bool isXAxisEqual =
+        (GetSizeX() == backgroundImagePosition.GetSizeX()) && GetSizeTypeX() == backgroundImagePosition.GetSizeTypeX();
+    bool isYAxisEqual =
+        (GetSizeY() == backgroundImagePosition.GetSizeY()) && GetSizeTypeY() == backgroundImagePosition.GetSizeTypeY();
     return isXAxisEqual && isYAxisEqual;
 }
 

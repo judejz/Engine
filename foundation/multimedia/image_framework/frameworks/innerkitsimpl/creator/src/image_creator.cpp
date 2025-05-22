@@ -44,7 +44,7 @@ ImageCreator::~ImageCreator()
     surfaceBufferAvaliableListener_ = nullptr;
 }
 
-GSError ImageCreator::OnBufferRelease(sptr<SurfaceBuffer> &buffer)
+GSError ImageCreator::OnBufferRelease(sptr<SurfaceBuffer>& buffer)
 {
     IMAGE_LOGI("OnBufferRelease");
     if (buffer == nullptr) {
@@ -79,8 +79,8 @@ void ImageCreatorSurfaceListener ::OnBufferAvailable()
     }
 }
 
-std::shared_ptr<ImageCreator> ImageCreator::CreateImageCreator(int32_t width,
-    int32_t height, int32_t format, int32_t capicity)
+std::shared_ptr<ImageCreator> ImageCreator::CreateImageCreator(
+    int32_t width, int32_t height, int32_t format, int32_t capicity)
 {
     std::shared_ptr<ImageCreator> iva = std::make_shared<ImageCreator>();
     iva->iraContext_ = ImageCreatorContext::CreateImageCreatorContext();
@@ -93,8 +93,7 @@ std::shared_ptr<ImageCreator> ImageCreator::CreateImageCreator(int32_t width,
     iva->creatorConsumerSurface_->SetQueueSize(capicity);
     sptr<ImageCreatorSurfaceListener> listener = new ImageCreatorSurfaceListener();
     listener->ic_ = iva;
-    iva->creatorConsumerSurface_->
-    RegisterConsumerListener((sptr<IBufferConsumerListener> &)listener);
+    iva->creatorConsumerSurface_->RegisterConsumerListener((sptr<IBufferConsumerListener>&)listener);
     auto p = iva->creatorConsumerSurface_->GetProducer();
     iva->creatorProducerSurface_ = Surface::CreateSurfaceAsProducer(p);
     if (iva->creatorProducerSurface_ == nullptr) {
@@ -111,12 +110,11 @@ std::shared_ptr<ImageCreator> ImageCreator::CreateImageCreator(int32_t width,
     ImageCreatorManager& imageCreatorManager = ImageCreatorManager::getInstance();
     std::string creatorKey = imageCreatorManager.SaveImageCreator(iva);
     iva->iraContext_->SetCreatorKey(creatorKey);
-    iva->creatorProducerSurface_->
-    RegisterReleaseListener(OnBufferRelease);
+    iva->creatorProducerSurface_->RegisterReleaseListener(OnBufferRelease);
     return iva;
 }
 
-int64_t CreatorPackImage(uint8_t *tempBuffer, uint32_t bufferSize, std::unique_ptr<PixelMap> pixelMap)
+int64_t CreatorPackImage(uint8_t* tempBuffer, uint32_t bufferSize, std::unique_ptr<PixelMap> pixelMap)
 {
     IMAGE_LOGD("PackImage");
     ImagePacker imagePacker;
@@ -149,8 +147,8 @@ static void dumpBuffer(const uint8_t* tempBuffer, int64_t size)
     std::vector<char> ss;
     char xx[] = "0123456789ABCDEF";
     for (int i = 0; i < size; i++) {
-        ss.push_back(xx[(tempBuffer[i]>>BIT4)&BIT4_MASK]);
-        ss.push_back(xx[tempBuffer[i]&BIT4_MASK]);
+        ss.push_back(xx[(tempBuffer[i] >> BIT4) & BIT4_MASK]);
+        ss.push_back(xx[tempBuffer[i] & BIT4_MASK]);
         if (i % PRINT_WIDTH == PRINT_WIDTH_MOD) {
             ss.push_back('\0');
             IMAGE_LOGI("buffer[%{public}d] = [%{public}s]", i, ss.data());
@@ -164,16 +162,15 @@ static void dumpBuffer(const uint8_t* tempBuffer, int64_t size)
     ss.resize(0);
 }
 
-int32_t ImageCreator::SaveSTP(uint32_t *buffer,
-    uint8_t *tempBuffer, uint32_t bufferSize, InitializationOptions initializationOpts)
+int32_t ImageCreator::SaveSTP(
+    uint32_t* buffer, uint8_t* tempBuffer, uint32_t bufferSize, InitializationOptions initializationOpts)
 {
     int64_t errorCode = -1;
     std::unique_ptr<PixelMap> pixelMap = PixelMap::Create(buffer, bufferSize, initializationOpts);
     if (pixelMap.get() != nullptr) {
         ImageInfo imageInfo;
         pixelMap->GetImageInfo(imageInfo);
-        IMAGE_LOGD("create pixel map imageInfo.size.width=%{public}u.",
-            imageInfo.size.width);
+        IMAGE_LOGD("create pixel map imageInfo.size.width=%{public}u.", imageInfo.size.width);
     } else {
         IMAGE_LOGE("pixelMap.get() == nullptr");
         return ERR_MEDIA_INVALID_VALUE;
@@ -190,7 +187,7 @@ int32_t ImageCreator::SaveSTP(uint32_t *buffer,
     return errorCode;
 }
 
-static void ReleaseBuffer(AllocatorType allocatorType, uint8_t **buffer)
+static void ReleaseBuffer(AllocatorType allocatorType, uint8_t** buffer)
 {
     if (allocatorType == AllocatorType::HEAP_ALLOC) {
         if (*buffer != nullptr) {
@@ -201,13 +198,13 @@ static void ReleaseBuffer(AllocatorType allocatorType, uint8_t **buffer)
     }
 }
 
-static bool AllocHeapBuffer(uint64_t bufferSize, uint8_t **buffer)
+static bool AllocHeapBuffer(uint64_t bufferSize, uint8_t** buffer)
 {
     if (bufferSize == 0 || bufferSize > MALLOC_MAX_LENTH) {
         IMAGE_LOGE("[PostProc]Invalid value of bufferSize");
         return false;
     }
-    *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    *buffer = static_cast<uint8_t*>(malloc(bufferSize));
     if (*buffer == nullptr) {
         IMAGE_LOGE("[PostProc]alloc covert color buffersize[%{public}llu] failed.",
             static_cast<unsigned long long>(bufferSize));
@@ -222,13 +219,13 @@ static bool AllocHeapBuffer(uint64_t bufferSize, uint8_t **buffer)
     return true;
 }
 
-int32_t ImageCreator::SaveSenderBufferAsImage(OHOS::sptr<OHOS::SurfaceBuffer> buffer,
-    InitializationOptions initializationOpts)
+int32_t ImageCreator::SaveSenderBufferAsImage(
+    OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts)
 {
     int32_t errorcode = 0;
     if (buffer != nullptr) {
-        uint32_t *addr = static_cast<uint32_t *>(buffer->GetVirAddr());
-        uint8_t *addr2 = nullptr;
+        uint32_t* addr = static_cast<uint32_t*>(buffer->GetVirAddr());
+        uint8_t* addr2 = nullptr;
         uint32_t size = buffer->GetSize();
         if (!AllocHeapBuffer(size, &addr2)) {
             IMAGE_LOGE("AllocHeapBuffer failed");
@@ -270,7 +267,7 @@ OHOS::sptr<OHOS::SurfaceBuffer> ImageCreator::DequeueImage()
     return iraContext_->currentCreatorBuffer_;
 }
 
-void ImageCreator::QueueImage(OHOS::sptr<OHOS::SurfaceBuffer> &buffer)
+void ImageCreator::QueueImage(OHOS::sptr<OHOS::SurfaceBuffer>& buffer)
 {
     IMAGE_LOGI("start Queue Image");
     int32_t flushFence = -1;

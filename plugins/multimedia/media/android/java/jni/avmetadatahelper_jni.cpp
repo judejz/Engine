@@ -32,9 +32,9 @@ namespace OHOS::Plugin {
 namespace {
 const char AVMetadataHelper_CLASS_NAME[] = "ohos/ace/plugin/avmetadatahelperplugin/AVMetadataHelperPlugin";
 static const JNINativeMethod METHODS[] = {
-    {"nativeInit", "()V", reinterpret_cast<void *>(AVMetadataHelperJni::NativeInit)},
-    {"nativeReadAt", "(JJ[BII)I", reinterpret_cast<void *>(AVMetadataHelperJni::NativeReadAt)},
-    {"nativeOnStateChanged", "(JI)V", reinterpret_cast<void *>(AVMetadataHelperJni::NativeOnStateChanged)},
+    { "nativeInit", "()V", reinterpret_cast<void*>(AVMetadataHelperJni::NativeInit) },
+    { "nativeReadAt", "(JJ[BII)I", reinterpret_cast<void*>(AVMetadataHelperJni::NativeReadAt) },
+    { "nativeOnStateChanged", "(JI)V", reinterpret_cast<void*>(AVMetadataHelperJni::NativeOnStateChanged) },
 };
 
 static const char METHOD_SET_DATA_SOURCE_WITH_FD[] = "setDataSource";
@@ -70,20 +70,20 @@ struct {
     jobject globalRef;
 } g_avmetadataHelperPluginClass;
 
-static jstring StringToJavaString(JNIEnv* env, const std::string &string)
+static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
     std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
-    return env->NewString(reinterpret_cast<const jchar *>(str.data()), str.length());
+    return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
-}  // namespace
+} // namespace
 
 std::map<long, std::shared_ptr<Media::IMediaDataSource>> AVMetadataHelperJni::mediaDataSources_;
 std::map<long, std::shared_ptr<Media::HelperCallback>> AVMetadataHelperJni::callbacks_;
 
-bool AVMetadataHelperJni::Register(void *env)
+bool AVMetadataHelperJni::Register(void* env)
 {
     LOGD("AVMetadataHelperJni::Register");
-    auto *jniEnv = static_cast<JNIEnv *>(env);
+    auto* jniEnv = static_cast<JNIEnv*>(env);
     CHECK_NULL_RETURN(jniEnv, false);
     jclass cls = jniEnv->FindClass(AVMetadataHelper_CLASS_NAME);
     CHECK_NULL_RETURN(cls, false);
@@ -97,7 +97,7 @@ bool AVMetadataHelperJni::Register(void *env)
     return true;
 }
 
-void AVMetadataHelperJni::NativeInit(JNIEnv *env, jobject jobj)
+void AVMetadataHelperJni::NativeInit(JNIEnv* env, jobject jobj)
 {
     LOGD("AVMetadataHelperJni::NativeInit");
     CHECK_NULL_VOID(env);
@@ -106,36 +106,36 @@ void AVMetadataHelperJni::NativeInit(JNIEnv *env, jobject jobj)
     jclass cls = env->GetObjectClass(jobj);
     CHECK_NULL_VOID(cls);
 
-    g_avmetadataHelperPluginClass.setDataSourceWithFd = env->GetMethodID(
-        cls, METHOD_SET_DATA_SOURCE_WITH_FD, SIGNATURE_SET_DATA_SOURCE_WITH_FD);
+    g_avmetadataHelperPluginClass.setDataSourceWithFd =
+        env->GetMethodID(cls, METHOD_SET_DATA_SOURCE_WITH_FD, SIGNATURE_SET_DATA_SOURCE_WITH_FD);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.setDataSourceWithFd);
 
-    g_avmetadataHelperPluginClass.setDataSourceWithDataSource = env->GetMethodID(
-        cls, METHOD_SET_DATA_SOURCE_WITH_DATA_SOURCE, SIGNATURE_SET_DATA_SOURCE_WITH_DATA_SOURCE);
+    g_avmetadataHelperPluginClass.setDataSourceWithDataSource =
+        env->GetMethodID(cls, METHOD_SET_DATA_SOURCE_WITH_DATA_SOURCE, SIGNATURE_SET_DATA_SOURCE_WITH_DATA_SOURCE);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.setDataSourceWithDataSource);
 
-    g_avmetadataHelperPluginClass.extractMetadata = env->GetMethodID(
-        cls, METHOD_EXTRACT_METADATA, SIGNATURE_EXTRACT_METADATA);
+    g_avmetadataHelperPluginClass.extractMetadata =
+        env->GetMethodID(cls, METHOD_EXTRACT_METADATA, SIGNATURE_EXTRACT_METADATA);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.extractMetadata);
 
-    g_avmetadataHelperPluginClass.extractMetadataDone = env->GetMethodID(
-        cls, METHOD_EXTRACT_METADATA_DONE, SIGNATURE_EXTRACT_METADATA_DONE);
+    g_avmetadataHelperPluginClass.extractMetadataDone =
+        env->GetMethodID(cls, METHOD_EXTRACT_METADATA_DONE, SIGNATURE_EXTRACT_METADATA_DONE);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.extractMetadataDone);
 
-    g_avmetadataHelperPluginClass.getEmbeddedPicture = env->GetMethodID(
-        cls, METHOD_GET_EMBEDDED_PICTURE, SIGNATURE_GET_EMBEDDED_PICTURE);
+    g_avmetadataHelperPluginClass.getEmbeddedPicture =
+        env->GetMethodID(cls, METHOD_GET_EMBEDDED_PICTURE, SIGNATURE_GET_EMBEDDED_PICTURE);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.getEmbeddedPicture);
 
-    g_avmetadataHelperPluginClass.getEmbeddedPictureSize = env->GetMethodID(
-        cls, METHOD_GET_EMBEDDED_PICTURE_SIZE, SIGNATURE_GET_EMBEDDED_PICTURE_SIZE);
+    g_avmetadataHelperPluginClass.getEmbeddedPictureSize =
+        env->GetMethodID(cls, METHOD_GET_EMBEDDED_PICTURE_SIZE, SIGNATURE_GET_EMBEDDED_PICTURE_SIZE);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.getEmbeddedPictureSize);
 
-    g_avmetadataHelperPluginClass.createMetadataRetriever = env->GetMethodID(
-        cls, METHOD_CREATE_METADATA_RETRIEVER, SIGNATURE_CREATE_METADATA_RETRIEVER);
+    g_avmetadataHelperPluginClass.createMetadataRetriever =
+        env->GetMethodID(cls, METHOD_CREATE_METADATA_RETRIEVER, SIGNATURE_CREATE_METADATA_RETRIEVER);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.createMetadataRetriever);
 
-    g_avmetadataHelperPluginClass.releaseMetadataRetriever = env->GetMethodID(
-        cls, METHOD_RELEASE_METADATA_RETRIEVER, SIGNATURE_RELEASE_METADATA_RETRIEVER);
+    g_avmetadataHelperPluginClass.releaseMetadataRetriever =
+        env->GetMethodID(cls, METHOD_RELEASE_METADATA_RETRIEVER, SIGNATURE_RELEASE_METADATA_RETRIEVER);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.releaseMetadataRetriever);
 
     g_avmetadataHelperPluginClass.release = env->GetMethodID(cls, METHOD_RELEASE, SIGNATURE_RELEASE);
@@ -146,7 +146,7 @@ void AVMetadataHelperJni::NativeInit(JNIEnv *env, jobject jobj)
 }
 
 jint AVMetadataHelperJni::NativeReadAt(
-    JNIEnv *env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size)
+    JNIEnv* env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size)
 {
     CHECK_NULL_RETURN(env, 0);
     auto iter = mediaDataSources_.find((long)key);
@@ -157,7 +157,7 @@ jint AVMetadataHelperJni::NativeReadAt(
     std::shared_ptr<Media::MockAVSharedMemory> dataSrc_ptr =
         std::make_shared<Media::MockAVSharedMemory>((int)size, Media::AVSharedMemory::Flags::FLAGS_READ_WRITE);
     (iter->second)->ReadAt(dataSrc_ptr, (uint32_t)size, (int64_t)position);
-    jbyte *data = (jbyte *)dataSrc_ptr->GetBase();
+    jbyte* data = (jbyte*)dataSrc_ptr->GetBase();
 
     env->SetByteArrayRegion(buffer, 0, (jint)dataSrc_ptr->GetSize(), data);
     return (jint)dataSrc_ptr->GetSize();
@@ -199,7 +199,7 @@ void AVMetadataHelperJni::ReleaseMetadataRetriever(long key)
     callbacks_.erase(key);
 }
 
-int32_t AVMetadataHelperJni::SetHelperCallback(long key, const std::shared_ptr<Media::HelperCallback> &callback)
+int32_t AVMetadataHelperJni::SetHelperCallback(long key, const std::shared_ptr<Media::HelperCallback>& callback)
 {
     auto iter = callbacks_.find(key);
     if (iter != callbacks_.end()) {
@@ -215,12 +215,11 @@ int32_t AVMetadataHelperJni::SetSource(long key, int32_t fd, int64_t offset, int
     LOGD("AVMetadataHelperJni JNI: SetSource in.");
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.setDataSourceWithFd,
-        Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef, Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.setDataSourceWithFd, Media::MSERR_UNKNOWN);
 
-    char filePath[PATH_MAX] = {'\0'};
-    char buf[128] = {'\0'};
+    char filePath[PATH_MAX] = { '\0' };
+    char buf[128] = { '\0' };
 
     snprintf(buf, sizeof(buf), "proc/self/fd/%d", fd);
 
@@ -241,19 +240,17 @@ int32_t AVMetadataHelperJni::SetSource(long key, int32_t fd, int64_t offset, int
     return Media::MSERR_OK;
 }
 
-int32_t AVMetadataHelperJni::SetSource(long key, const std::shared_ptr<Media::IMediaDataSource> &dataSrc)
+int32_t AVMetadataHelperJni::SetSource(long key, const std::shared_ptr<Media::IMediaDataSource>& dataSrc)
 {
     mediaDataSources_[key] = dataSrc;
 
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  Media::MSERR_UNKNOWN);
-    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.setDataSourceWithDataSource,
-        Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef, Media::MSERR_UNKNOWN);
+    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.setDataSourceWithDataSource, Media::MSERR_UNKNOWN);
 
     env->CallVoidMethod(
-        g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.setDataSourceWithDataSource,
-        (jlong)key);
+        g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.setDataSourceWithDataSource, (jlong)key);
     if (env->ExceptionCheck()) {
         LOGE("AVMetadataHelperJni JNI: call setDataSourceWithDatasrc has exception");
         env->ExceptionDescribe();
@@ -269,7 +266,7 @@ std::unordered_map<int32_t, std::string> AVMetadataHelperJni::ResolveMetadata(lo
     std::unordered_map<int32_t, std::string> ret;
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, ret);
-    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  ret);
+    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef, ret);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.extractMetadata, ret);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.extractMetadataDone, ret);
 
@@ -295,9 +292,8 @@ std::unordered_map<int32_t, std::string> AVMetadataHelperJni::ResolveMetadata(lo
     };
     for (int i = 0; i < METADATA_KEY_SUM; i++) {
         int keyCode = ConvertAVKeytoMetadataKey(avKey[i]);
-        jstring value = (jstring)env->CallObjectMethod(
-            g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.extractMetadata,
-            (jlong)key, (jint)keyCode);
+        jstring value = (jstring)env->CallObjectMethod(g_avmetadataHelperPluginClass.globalRef,
+            g_avmetadataHelperPluginClass.extractMetadata, (jlong)key, (jint)keyCode);
         if (env->ExceptionCheck()) {
             LOGE("AVMetadataHelperJni JNI: call ResolveMetadata has exception");
             env->ExceptionDescribe();
@@ -328,13 +324,12 @@ std::shared_ptr<Media::AVSharedMemory> AVMetadataHelperJni::FetchArtPicture(long
 {
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, nullptr);
-    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef,  nullptr);
+    CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.globalRef, nullptr);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.getEmbeddedPicture, nullptr);
     CHECK_NULL_RETURN(g_avmetadataHelperPluginClass.getEmbeddedPictureSize, nullptr);
 
     jint picSize = env->CallIntMethod(
-        g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.getEmbeddedPictureSize,
-        (jlong)key);
+        g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.getEmbeddedPictureSize, (jlong)key);
     if (env->ExceptionCheck()) {
         LOGE("AVMetadataHelperJni JNI: call FetchArtPicture has exception");
         env->ExceptionDescribe();
@@ -342,15 +337,14 @@ std::shared_ptr<Media::AVSharedMemory> AVMetadataHelperJni::FetchArtPicture(long
         return nullptr;
     }
 
-    if ((int) picSize < 0) {
+    if ((int)picSize < 0) {
         LOGE("AVMetadataHelperJni JNI: FetchArtPicture no picture");
         return nullptr;
     }
 
     jbyteArray jarr = env->NewByteArray((jsize)picSize);
     env->CallVoidMethod(
-        g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.getEmbeddedPicture,
-        (jlong)key, jarr);
+        g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.getEmbeddedPicture, (jlong)key, jarr);
     if (env->ExceptionCheck()) {
         LOGE("AVMetadataHelperJni JNI: call FetchArtPicture has exception");
         env->ExceptionDescribe();
@@ -376,8 +370,7 @@ void AVMetadataHelperJni::Release(long key)
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.globalRef);
     CHECK_NULL_VOID(g_avmetadataHelperPluginClass.release);
 
-    env->CallVoidMethod(
-        g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.release, (jlong)key);
+    env->CallVoidMethod(g_avmetadataHelperPluginClass.globalRef, g_avmetadataHelperPluginClass.release, (jlong)key);
     if (env->ExceptionCheck()) {
         LOGE("AVMetadataHelperJni JNI: call Release has exception");
         env->ExceptionDescribe();
@@ -429,7 +422,7 @@ int32_t AVMetadataHelperJni::ConvertAVKeytoMetadataKey(int32_t key)
     }
 }
 
-void AVMetadataHelperJni::NativeOnStateChanged(JNIEnv *env, jobject jthiz, jlong key, jint state)
+void AVMetadataHelperJni::NativeOnStateChanged(JNIEnv* env, jobject jthiz, jlong key, jint state)
 {
     auto iter = callbacks_.find((long)key);
     if (iter == callbacks_.end()) {

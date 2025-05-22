@@ -28,13 +28,12 @@
 
 namespace OHOS {
 namespace Media {
-template <typename T>
+template<typename T>
 class BlockingQueue {
 public:
     explicit BlockingQueue(std::string name, size_t capacity = DEFAULT_QUEUE_SIZE)
         : name_(std::move(name)), capacity_(capacity), isActive(true)
-    {
-    }
+    {}
     ~BlockingQueue() = default;
     size_t Size()
     {
@@ -62,8 +61,8 @@ public:
             cvFull_.Wait(lock, [this] { return !isActive || que_.size() < capacity_; });
         }
         if (!isActive) {
-            MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S ": inactive: " PUBLIC_LOG_D32 ", isFull: " PUBLIC_LOG
-                        "d", name_.c_str(), isActive.load(), que_.size() < capacity_);
+            MEDIA_LOG_D("blocking queue " PUBLIC_LOG_S ": inactive: " PUBLIC_LOG_D32 ", isFull: " PUBLIC_LOG "d",
+                name_.c_str(), isActive.load(), que_.size() < capacity_);
             return false;
         }
         que_.push(value);
@@ -83,8 +82,8 @@ public:
             cvFull_.WaitFor(lock, timeoutMs, [this] { return !isActive || que_.size() < capacity_; });
         }
         if (!isActive || (que_.size() == capacity_)) {
-            MEDIA_LOG_D("blocking queue: inactive: " PUBLIC_LOG_D32 ", isFull: " PUBLIC_LOG_D32,
-                        isActive.load(), que_.size() < capacity_);
+            MEDIA_LOG_D("blocking queue: inactive: " PUBLIC_LOG_D32 ", isFull: " PUBLIC_LOG_D32, isActive.load(),
+                que_.size() < capacity_);
             return false;
         }
         que_.push(value);

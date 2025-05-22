@@ -53,7 +53,8 @@ struct VersionNum {
 
 Plugin::Plugin()
     : platformAdp_(DelayedRefSingleton<PlatformAdp>::GetInstance()),
-      implClassMgr_(DelayedRefSingleton<ImplClassMgr>::GetInstance()) {}
+      implClassMgr_(DelayedRefSingleton<ImplClassMgr>::GetInstance())
+{}
 
 Plugin::~Plugin()
 {
@@ -69,7 +70,7 @@ Plugin::~Plugin()
     FreeLibrary();
 }
 
-uint32_t Plugin::Register(istream &metadata, string &&libraryPath, weak_ptr<Plugin> &plugin)
+uint32_t Plugin::Register(istream& metadata, string&& libraryPath, weak_ptr<Plugin>& plugin)
 {
     std::unique_lock<std::recursive_mutex> guard(dynDataLock_);
     if (state_ != PluginState::PLUGIN_STATE_UNREGISTER) {
@@ -174,12 +175,12 @@ PluginCreateFunc Plugin::GetCreateFunc()
     return createFunc_;
 }
 
-const string &Plugin::GetLibraryPath() const
+const string& Plugin::GetLibraryPath() const
 {
     return libraryPath_;
 }
 
-const string &Plugin::GetPackageName() const
+const string& Plugin::GetPackageName() const
 {
     return packageName_;
 }
@@ -273,7 +274,7 @@ void Plugin::FreeLibrary()
 #endif
 }
 
-uint32_t Plugin::RegisterMetadata(istream &metadata, weak_ptr<Plugin> &plugin)
+uint32_t Plugin::RegisterMetadata(istream& metadata, weak_ptr<Plugin>& plugin)
 {
     json root = nlohmann::json::parse(metadata, nullptr, false); // no callback, no exceptions
     if (root.is_discarded()) {
@@ -315,7 +316,7 @@ uint32_t Plugin::RegisterMetadata(istream &metadata, weak_ptr<Plugin> &plugin)
     }
     IMAGE_LOGD("parse class num: %{public}zu.", classNum);
     for (size_t i = 0; i < classNum; i++) {
-        const json &classInfo = root["classes"][i];
+        const json& classInfo = root["classes"][i];
         if (implClassMgr_.AddClass(plugin, classInfo) != SUCCESS) {
             IMAGE_LOGE("failed to add class, index: %{public}zu.", i);
             continue;
@@ -325,7 +326,7 @@ uint32_t Plugin::RegisterMetadata(istream &metadata, weak_ptr<Plugin> &plugin)
     return SUCCESS;
 }
 
-uint32_t Plugin::CheckTargetVersion(const string &targetVersion)
+uint32_t Plugin::CheckTargetVersion(const string& targetVersion)
 {
     VersionNum versionNum;
     auto ret = AnalyzeVersion(targetVersion, versionNum);
@@ -337,11 +338,11 @@ uint32_t Plugin::CheckTargetVersion(const string &targetVersion)
     return SUCCESS;
 }
 
-uint32_t Plugin::AnalyzeVersion(const string &versionInfo, VersionNum &versionNum)
+uint32_t Plugin::AnalyzeVersion(const string& versionInfo, VersionNum& versionNum)
 {
     VersionParseStep step = VersionParseStep::STEP_MAJOR;
     istringstream versionInput(versionInfo);
-    uint16_t versionArray[VERSION_ARRAY_SIZE] = { 0 };  // major, minor, micro, nano.
+    uint16_t versionArray[VERSION_ARRAY_SIZE] = { 0 }; // major, minor, micro, nano.
     string tmp;
 
     while (getline(versionInput, tmp, '.')) {
@@ -369,14 +370,14 @@ uint32_t Plugin::AnalyzeVersion(const string &versionInfo, VersionNum &versionNu
     versionNum.micro = versionArray[VERSION_MICRO_INDEX];
     versionNum.nano = versionArray[VERSION_NANO_INDEX];
 
-    IMAGE_LOGD("analysis result: %{public}u.%{public}u.%{public}u.%{public}u.", versionNum.major,
-        versionNum.minor, versionNum.micro, versionNum.nano);
+    IMAGE_LOGD("analysis result: %{public}u.%{public}u.%{public}u.%{public}u.", versionNum.major, versionNum.minor,
+        versionNum.micro, versionNum.nano);
 
     return SUCCESS;
 }
 
-uint32_t Plugin::ExecuteVersionAnalysis(const string &input, VersionParseStep &step,
-                                        uint16_t (&versionNum)[VERSION_ARRAY_SIZE])
+uint32_t Plugin::ExecuteVersionAnalysis(
+    const string& input, VersionParseStep& step, uint16_t (&versionNum)[VERSION_ARRAY_SIZE])
 {
     switch (step) {
         case VersionParseStep::STEP_MAJOR: {
@@ -424,7 +425,7 @@ uint32_t Plugin::ExecuteVersionAnalysis(const string &input, VersionParseStep &s
     return SUCCESS;
 }
 
-uint32_t Plugin::GetUint16ValueFromDecimal(const string &source, uint16_t &result)
+uint32_t Plugin::GetUint16ValueFromDecimal(const string& source, uint16_t& result)
 {
     if (source.empty() || source.size() > UINT16_MAX_DECIMAL_DIGITS) {
         IMAGE_LOGE("invalid string of uint16: %{public}s.", source.c_str());
@@ -432,7 +433,7 @@ uint32_t Plugin::GetUint16ValueFromDecimal(const string &source, uint16_t &resul
     }
 
     // determine if all characters are numbers.
-    for (const auto &character : source) {
+    for (const auto& character : source) {
         if (character < '0' || character > '9') {
             IMAGE_LOGE("character out of the range of digital: %{public}s.", source.c_str());
             return ERR_INVALID_PARAMETER;

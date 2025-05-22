@@ -173,7 +173,7 @@ public:
             clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
         }
     }
-    
+
 private:
     WeakPtr<GestureEventHub> gestureEventHub_;
     std::list<RefPtr<ClickEvent>> clickEvents_;

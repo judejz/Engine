@@ -45,7 +45,7 @@ unique_ptr<IncrementalSourceStream> IncrementalSourceStream::CreateSourceStream(
     return make_unique<IncrementalSourceStream>(mode);
 }
 
-bool IncrementalSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outData)
+bool IncrementalSourceStream::Read(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (!Peek(desiredSize, outData)) {
         IMAGE_LOGE("[IncrementalSourceStream]read fail.");
@@ -55,7 +55,7 @@ bool IncrementalSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outDa
     return true;
 }
 
-bool IncrementalSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outData)
+bool IncrementalSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (desiredSize == 0) {
         IMAGE_LOGE("[IncrementalSourceStream]input the parameter exception.");
@@ -63,7 +63,8 @@ bool IncrementalSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outDa
     }
     if (sourceData_.empty() || dataSize_ == 0 || dataOffset_ >= dataSize_) {
         IMAGE_LOGE("[IncrementalSourceStream]source data exception. dataSize_:%{public}zu,"
-            "dataOffset_:%{public}zu.", dataSize_, dataOffset_);
+                   "dataOffset_:%{public}zu.",
+            dataSize_, dataOffset_);
         return false;
     }
     outData.bufferSize = dataSize_ - dataOffset_;
@@ -73,11 +74,12 @@ bool IncrementalSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outDa
     outData.dataSize = desiredSize;
     outData.inputStreamBuffer = sourceData_.data() + dataOffset_;
     IMAGE_LOGD("[IncrementalSourceStream]Peek end. desiredSize:%{public}u, offset:%{public}zu,"
-        "dataSize_:%{public}zu,dataOffset_:%{public}zu.", desiredSize, dataOffset_, dataSize_, dataOffset_);
+               "dataSize_:%{public}zu,dataOffset_:%{public}zu.",
+        desiredSize, dataOffset_, dataSize_, dataOffset_);
     return true;
 }
 
-bool IncrementalSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool IncrementalSourceStream::Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (!Peek(desiredSize, outBuffer, bufferSize, readSize)) {
         IMAGE_LOGE("[IncrementalSourceStream]read fail.");
@@ -87,16 +89,18 @@ bool IncrementalSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uin
     return true;
 }
 
-bool IncrementalSourceStream::Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool IncrementalSourceStream::Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (desiredSize == 0 || outBuffer == nullptr || desiredSize > bufferSize) {
         IMAGE_LOGE("[IncrementalSourceStream]input parameter exception, desiredSize:%{public}u,"
-            "bufferSize:%{public}u.", desiredSize, bufferSize);
+                   "bufferSize:%{public}u.",
+            desiredSize, bufferSize);
         return false;
     }
     if (sourceData_.empty() || dataSize_ == 0 || dataOffset_ >= dataSize_) {
         IMAGE_LOGE("[IncrementalSourceStream]source data exception. dataSize_:%{public}zu,"
-            "dataOffset_:%{public}zu.", dataSize_, dataOffset_);
+                   "dataOffset_:%{public}zu.",
+            dataSize_, dataOffset_);
         return false;
     }
     if (desiredSize > (dataSize_ - dataOffset_)) {
@@ -105,8 +109,8 @@ bool IncrementalSourceStream::Peek(uint32_t desiredSize, uint8_t *outBuffer, uin
     errno_t ret = memcpy_s(outBuffer, bufferSize, sourceData_.data() + dataOffset_, desiredSize);
     if (ret != 0) {
         IMAGE_LOGE("[IncrementalSourceStream]copy data fail, ret:%{public}d, bufferSize:%{public}u,"
-            "offset:%{public}zu, desiredSize:%{public}u, dataSize:%{public}zu.", ret, bufferSize, dataOffset_,
-            desiredSize, dataSize_);
+                   "offset:%{public}zu, desiredSize:%{public}u, dataSize:%{public}zu.",
+            ret, bufferSize, dataOffset_, desiredSize, dataSize_);
         return false;
     }
     readSize = desiredSize;
@@ -128,7 +132,7 @@ bool IncrementalSourceStream::Seek(uint32_t position)
     return true;
 }
 
-uint32_t IncrementalSourceStream::UpdateData(const uint8_t *data, uint32_t size, bool isCompleted)
+uint32_t IncrementalSourceStream::UpdateData(const uint8_t* data, uint32_t size, bool isCompleted)
 {
     if (data == nullptr) {
         IMAGE_LOGE("[IncrementalSourceStream]input the parameter exception.");
@@ -166,7 +170,7 @@ size_t IncrementalSourceStream::GetStreamSize()
     return dataSize_;
 }
 
-uint8_t *IncrementalSourceStream::GetDataPtr()
+uint8_t* IncrementalSourceStream::GetDataPtr()
 {
     return sourceData_.data();
 }

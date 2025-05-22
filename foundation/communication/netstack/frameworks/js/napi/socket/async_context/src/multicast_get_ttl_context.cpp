@@ -22,9 +22,9 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-MulticastGetTTLContext::MulticastGetTTLContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+MulticastGetTTLContext::MulticastGetTTLContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void MulticastGetTTLContext::ParseParams(napi_value *params, size_t paramsCount)
+void MulticastGetTTLContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -37,7 +37,7 @@ void MulticastGetTTLContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool MulticastGetTTLContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool MulticastGetTTLContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_NONE) {
         return true;
@@ -102,7 +102,7 @@ std::string MulticastGetTTLContext::GetErrorMessage() const
     ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
     return errMessage;
 #else
-    char err[MAX_ERR_NUM] = {0};
+    char err[MAX_ERR_NUM] = { 0 };
     (void)strerror_r(errCode, err, MAX_ERR_NUM);
     return err;
 #endif

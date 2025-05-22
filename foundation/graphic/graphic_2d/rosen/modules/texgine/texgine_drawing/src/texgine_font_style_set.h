@@ -29,7 +29,7 @@ namespace Rosen {
 namespace TextEngine {
 class TexgineFontStyleSet {
 public:
-    explicit TexgineFontStyleSet(RSFontStyleSet *set);
+    explicit TexgineFontStyleSet(RSFontStyleSet* set);
     ~TexgineFontStyleSet();
 
     /*
@@ -60,13 +60,13 @@ public:
     /*
      * @brief Returns the SkFontStyleSet in TexgineFontStyleSet
      */
-    RSFontStyleSet *GetFontStyleSet() const
+    RSFontStyleSet* GetFontStyleSet() const
     {
         return set_;
     }
 
 private:
-    RSFontStyleSet *set_ = nullptr;
+    RSFontStyleSet* set_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

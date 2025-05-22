@@ -33,10 +33,7 @@ static std::string SCHEMA_INDEXES = "SCHEMA_INDEXES";
 static std::string SCHEMA_SKIPSIZE = "SCHEMA_SKIPSIZE";
 static std::string DEFAULT_SCHEMA_VERSION = "1.0";
 
-JsSchema::JsSchema(napi_env env)
-    : env_(env)
-{
-}
+JsSchema::JsSchema(napi_env env) : env_(env) {}
 
 JsSchema::~JsSchema()
 {
@@ -49,12 +46,11 @@ JsSchema::~JsSchema()
 napi_value JsSchema::Constructor(napi_env env)
 {
     ZLOGD("Init JsSchema");
-    const napi_property_descriptor properties[] = {
-        DECLARE_NAPI_GETTER_SETTER("root", JsSchema::GetRootNode, JsSchema::SetRootNode),
+    const napi_property_descriptor properties[] = { DECLARE_NAPI_GETTER_SETTER(
+                                                        "root", JsSchema::GetRootNode, JsSchema::SetRootNode),
         DECLARE_NAPI_GETTER_SETTER("indexes", JsSchema::GetIndexes, JsSchema::SetIndexes),
         DECLARE_NAPI_GETTER_SETTER("mode", JsSchema::GetMode, JsSchema::SetMode),
-        DECLARE_NAPI_GETTER_SETTER("skip", JsSchema::GetSkip, JsSchema::SetSkip)
-    };
+        DECLARE_NAPI_GETTER_SETTER("skip", JsSchema::GetSkip, JsSchema::SetSkip) };
     size_t count = sizeof(properties) / sizeof(properties[0]);
     return JSUtil::DefineClass(env, "Schema", properties, count, JsSchema::New);
 }
@@ -67,7 +63,7 @@ napi_value JsSchema::New(napi_env env, napi_callback_info info)
     NAPI_ASSERT(env, ctxt->status == napi_ok, "invalid arguments!");
 
     JsSchema* schema = new (std::nothrow) JsSchema(env);
-    NAPI_ASSERT(env, schema !=nullptr, "no memory for schema");
+    NAPI_ASSERT(env, schema != nullptr, "no memory for schema");
 
     auto finalize = [](napi_env env, void* data, void* hint) {
         ZLOGD("Schema finalize.");
@@ -92,7 +88,7 @@ JsSchema* JsSchema::GetSchema(napi_env env, napi_callback_info info, std::shared
     return reinterpret_cast<JsSchema*>(ctxt->native);
 }
 
-template <typename T>
+template<typename T>
 napi_value JsSchema::GetContextValue(napi_env env, std::shared_ptr<ContextBase>& ctxt, T& value)
 {
     JSUtil::SetValue(env, value, ctxt->output);
@@ -110,8 +106,8 @@ napi_value JsSchema::GetRootNode(napi_env env, napi_callback_info info)
         napi_value argv[1] = { nullptr };
         std::string root(SCHEMA_DEFINE);
         JSUtil::SetValue(env, root, argv[0]);
-        schema->ref_ = JSUtil::NewWithRef(env, argc, argv,
-            reinterpret_cast<void**>(&schema->rootNode_), JsFieldNode::Constructor(env));
+        schema->ref_ = JSUtil::NewWithRef(
+            env, argc, argv, reinterpret_cast<void**>(&schema->rootNode_), JsFieldNode::Constructor(env));
     }
     NAPI_ASSERT(env, schema->ref_ != nullptr, "no root, please set first!");
     NAPI_CALL(env, napi_get_reference_value(env, schema->ref_, &ctxt->output));

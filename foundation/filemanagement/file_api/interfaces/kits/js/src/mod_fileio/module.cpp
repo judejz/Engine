@@ -41,7 +41,7 @@ static napi_value Export(napi_env env, napi_value exports)
     products.emplace_back(make_unique<WatcherNExporter>(env, exports));
     products.emplace_back(make_unique<Constants>(env, exports));
 
-    for (auto &&product : products) {
+    for (auto&& product : products) {
         if (!product->Export()) {
             HILOGE("INNER BUG. Failed to export class %{public}s for module fileio", product->GetClassName().c_str());
             return nullptr;

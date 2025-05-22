@@ -32,8 +32,8 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    void QueryCheck1(std::shared_ptr<RdbStore> &store) const;
-    void QueryCheck2(std::shared_ptr<RdbStore> &store) const;
+    void QueryCheck1(std::shared_ptr<RdbStore>& store) const;
+    void QueryCheck2(std::shared_ptr<RdbStore>& store) const;
 
     static const std::string MAIN_DATABASE_NAME;
     static const std::string MAIN_DATABASE_NAME_RELEASE;
@@ -50,20 +50,20 @@ const std::string RdbGetStoreTest::MAIN_DATABASE_NAME_MINUS = RDB_TEST_PATH + "m
 
 class GetOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
 std::string const GetOpenCallback::CREATE_TABLE_TEST = "CREATE TABLE IF NOT EXISTS test1(id INTEGER PRIMARY KEY "
                                                        "AUTOINCREMENT, name TEXT NOT NULL, age INTEGER)";
 
-int GetOpenCallback::OnCreate(RdbStore &store)
+int GetOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int GetOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int GetOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -81,9 +81,7 @@ void RdbGetStoreTest::TearDownTestCase(void)
     RdbHelper::DeleteRdbStore(MAIN_DATABASE_NAME_MINUS);
 }
 
-void RdbGetStoreTest::SetUp(void)
-{
-}
+void RdbGetStoreTest::SetUp(void) {}
 
 void RdbGetStoreTest::TearDown(void)
 {
@@ -113,7 +111,7 @@ void RdbGetStoreTest::CreateRDB(int version)
     QueryCheck2(store);
 }
 
-void RdbGetStoreTest::QueryCheck1(std::shared_ptr<RdbStore> &store) const
+void RdbGetStoreTest::QueryCheck1(std::shared_ptr<RdbStore>& store) const
 {
     int ret;
     int64_t id;
@@ -139,7 +137,7 @@ void RdbGetStoreTest::QueryCheck1(std::shared_ptr<RdbStore> &store) const
     EXPECT_EQ(strVal, "lisi");
 }
 
-void RdbGetStoreTest::QueryCheck2(std::shared_ptr<RdbStore> &store) const
+void RdbGetStoreTest::QueryCheck2(std::shared_ptr<RdbStore>& store) const
 {
     std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM test1");
     EXPECT_NE(resultSet, nullptr);
@@ -307,11 +305,11 @@ HWTEST_F(RdbGetStoreTest, RdbStore_GetStore_004, TestSize.Level1)
 
     values.Clear();
     values.PutInt("age", 21);
-    ret = store->Update(changedRows, "test1", values, "age = ?", std::vector<std::string>{ "18" });
+    ret = store->Update(changedRows, "test1", values, "age = ?", std::vector<std::string> { "18" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
 
-    ret = store1->Delete(changedRows, "test1", "age = ?", std::vector<std::string>{ "21" });
+    ret = store1->Delete(changedRows, "test1", "age = ?", std::vector<std::string> { "21" });
     EXPECT_EQ(ret, E_OK);
     EXPECT_EQ(1, changedRows);
 }

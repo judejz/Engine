@@ -54,7 +54,7 @@ HWTEST_F(PluginLibJpegTest, exif_info001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: exif_info001 start";
     EXIFInfo exinfo;
-    unsigned char *buf = nullptr;
+    unsigned char* buf = nullptr;
     unsigned len = 1000;
     exinfo.ParseExifData(buf, len);
     GTEST_LOG_(INFO) << "PluginLibJpegTest: exif_info001 end";
@@ -84,7 +84,7 @@ HWTEST_F(PluginLibJpegTest, exif_info001_2, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: exif_info001_2 start";
     EXIFInfo exinfo;
-    unsigned char *buf = nullptr;
+    unsigned char* buf = nullptr;
     unsigned len = 0;
     exinfo.ParseExifData(buf, len);
     GTEST_LOG_(INFO) << "PluginLibJpegTest: exif_info001_2 end";
@@ -227,7 +227,7 @@ HWTEST_F(PluginLibJpegTest, exif_info008, TestSize.Level3)
     GTEST_LOG_(INFO) << "PluginLibJpegTest: exif_info008 start";
     EXIFInfo exinfo;
     ExifTag tag = EXIF_TAG_GPS_LATITUDE;
-    unsigned char *data = nullptr;
+    unsigned char* data = nullptr;
     string value = "111";
     uint32_t size = 0;
     uint32_t ret = exinfo.ModifyExifData(tag, value, data, size);
@@ -332,7 +332,7 @@ HWTEST_F(PluginLibJpegTest, exif_info013, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, exif_info014, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: IsIFDPointerTag start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     bool ret;
     ret = byteorder.IsIFDPointerTag(0x014a);
@@ -358,7 +358,7 @@ HWTEST_F(PluginLibJpegTest, exif_info014, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, exif_info015, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetIFDOfIFDPointerTag start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     ExifIfd ret;
     ret = byteorder.GetIFDOfIFDPointerTag(0x8769);
@@ -401,7 +401,7 @@ HWTEST_F(PluginLibJpegTest, CreateExifData001, TestSize.Level3)
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifData001 start";
     EXIFInfo exinfo;
     unsigned char buf[20] = "ttttttExif";
-    ExifData *ptrData = exif_data_new();
+    ExifData* ptrData = exif_data_new();
     bool isNewExifData = true;
     bool ret = exinfo.CreateExifData(buf, 5, &ptrData, isNewExifData);
     ASSERT_EQ(ret, true);
@@ -422,7 +422,7 @@ HWTEST_F(PluginLibJpegTest, CreateExifData002, TestSize.Level3)
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifData002 start";
     EXIFInfo exinfo;
     unsigned char buf[20] = "tttttttttt";
-    ExifData *ptrData = exif_data_new();
+    ExifData* ptrData = exif_data_new();
     bool isNewExifData = true;
     bool ret = exinfo.CreateExifData(buf, 5, &ptrData, isNewExifData);
     ASSERT_EQ(ret, true);
@@ -442,7 +442,7 @@ HWTEST_F(PluginLibJpegTest, GetExifByteOrder001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetExifByteOrder001 start";
     EXIFInfo exinfo;
-    unsigned char *buf = new unsigned char;
+    unsigned char* buf = new unsigned char;
     ExifByteOrder ret = exinfo.GetExifByteOrder(true, buf);
     ASSERT_EQ(ret, EXIF_BYTE_ORDER_INTEL);
     delete buf;
@@ -503,8 +503,8 @@ HWTEST_F(PluginLibJpegTest, ReleaseSource001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ReleaseSource001 start";
     EXIFInfo exinfo;
-    unsigned char *ptrBuf = new unsigned char;
-    FILE *file = fopen("/data/local/tmp/image/test.txt", "r+");
+    unsigned char* ptrBuf = new unsigned char;
+    FILE* file = fopen("/data/local/tmp/image/test.txt", "r+");
     exinfo.ReleaseSource(&ptrBuf, &file);
     ASSERT_EQ(ptrBuf, nullptr);
     ASSERT_EQ(file, nullptr);
@@ -520,7 +520,7 @@ HWTEST_F(PluginLibJpegTest, UpdateCacheExifData001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: UpdateCacheExifData001 start";
     EXIFInfo exinfo;
-    FILE *file = fopen("/data/local/tmp/image/test.txt", "rb");
+    FILE* file = fopen("/data/local/tmp/image/test.txt", "rb");
     exinfo.UpdateCacheExifData(file);
     fclose(file);
     GTEST_LOG_(INFO) << "PluginLibJpegTest: UpdateCacheExifData001 end";
@@ -535,7 +535,7 @@ HWTEST_F(PluginLibJpegTest, GetAreaFromExifEntries001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetAreaFromExifEntries001 start";
     EXIFInfo exinfo;
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteOrderedBuffer(buf, 10);
     byteOrderedBuffer.GenerateDEArray();
     std::vector<std::pair<uint32_t, uint32_t>> ranges;
@@ -553,7 +553,7 @@ HWTEST_F(PluginLibJpegTest, GetAreaFromExifEntries001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, TransformTiffOffsetToFilePos001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: TransformTiffOffsetToFilePos001 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     uint32_t ret = byteorder.TransformTiffOffsetToFilePos(20);
     ASSERT_EQ(ret, 32);
@@ -570,7 +570,7 @@ HWTEST_F(PluginLibJpegTest, TransformTiffOffsetToFilePos001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, ReadShort001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ReadShort001 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     byteorder.curPosition_ = 5;
     byteorder.bufferLength_ = 1;
@@ -589,7 +589,7 @@ HWTEST_F(PluginLibJpegTest, ReadShort001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, ReadShort002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ReadShort002 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     byteorder.bufferLength_ = 100;
     byteorder.byteOrder_ = EXIF_BYTE_ORDER_MOTOROLA;
@@ -608,7 +608,7 @@ HWTEST_F(PluginLibJpegTest, ReadShort002, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, ReadShort003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ReadShort003 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     byteorder.bufferLength_ = 100;
     byteorder.byteOrder_ = EXIF_BYTE_ORDER_INTEL;
@@ -627,7 +627,7 @@ HWTEST_F(PluginLibJpegTest, ReadShort003, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, GetDataRangeFromIFD001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetDataRangeFromIFD001 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     byteorder.curPosition_ = 0;
     byteorder.bufferLength_ = 20;
@@ -645,7 +645,7 @@ HWTEST_F(PluginLibJpegTest, GetDataRangeFromIFD001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, GetDataRangeFromIFD002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetDataRangeFromIFD002 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     byteorder.bufferLength_ = 8;
     byteorder.GetDataRangeFromIFD(EXIF_IFD_0);
@@ -662,10 +662,11 @@ HWTEST_F(PluginLibJpegTest, GetDataRangeFromIFD002, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, ParseIFDPointerTag001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ParseIFDPointerTag001 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     uint16_t tagNumber = byteorder.ReadUnsignedShort();
-    const ExifIfd ifd = byteorder.GetIFDOfIFDPointerTag(tagNumber);;
+    const ExifIfd ifd = byteorder.GetIFDOfIFDPointerTag(tagNumber);
+    ;
     const uint16_t dataFormat = byteorder.ReadUnsignedShort();
     byteorder.ParseIFDPointerTag(ifd, dataFormat);
     delete buf;
@@ -681,7 +682,7 @@ HWTEST_F(PluginLibJpegTest, ParseIFDPointerTag001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, IsIFDhandled001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: IsIFDhandled001 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     byteorder.handledIfdOffsets_.clear();
     bool ret = byteorder.IsIFDhandled(1);
@@ -699,7 +700,7 @@ HWTEST_F(PluginLibJpegTest, IsIFDhandled001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, IsIFDhandled002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: IsIFDhandled002 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     byteorder.handledIfdOffsets_.push_back(1);
     bool ret = byteorder.IsIFDhandled(1);
@@ -717,7 +718,7 @@ HWTEST_F(PluginLibJpegTest, IsIFDhandled002, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, GetNextIfdFromLinkList001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetNextIfdFromLinkList001 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     ExifIfd ret = byteorder.GetNextIfdFromLinkList(EXIF_IFD_0);
     ASSERT_EQ(ret, EXIF_IFD_1);
@@ -734,7 +735,7 @@ HWTEST_F(PluginLibJpegTest, GetNextIfdFromLinkList001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, GetNextIfdFromLinkList002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetNextIfdFromLinkList002 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     ExifIfd ret = byteorder.GetNextIfdFromLinkList(EXIF_IFD_EXIF);
     ASSERT_EQ(ret, EXIF_IFD_COUNT);
@@ -916,17 +917,17 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry001 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test,test,test,test,test,test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_BITS_PER_SAMPLE, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, false);
-    ExifEntry *ptrEntry = new ExifEntry;
+    ExifEntry* ptrEntry = new ExifEntry;
     ret = exinfo.CreateExifEntry(EXIF_TAG_BITS_PER_SAMPLE, ptrExifData, value, order, &ptrEntry);
     ASSERT_EQ(ret, false);
     ret = exinfo.CreateExifEntry(EXIF_TAG_BITS_PER_SAMPLE, ptrExifData, "test,test", order, &ptrEntry);
@@ -947,13 +948,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry002 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_ORIENTATION, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -971,13 +972,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry003 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_IMAGE_LENGTH, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -995,13 +996,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry004 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_IMAGE_WIDTH, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -1019,13 +1020,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry005 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "1.0";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_COMPRESSED_BITS_PER_PIXEL, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -1043,17 +1044,17 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry006 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test,test,test,test,test,test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_GPS_LATITUDE, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, false);
-    ExifEntry *ptrEntry = new ExifEntry;
+    ExifEntry* ptrEntry = new ExifEntry;
     ret = exinfo.CreateExifEntry(EXIF_TAG_GPS_LATITUDE, ptrExifData, "test,test", order, &ptrEntry);
     ASSERT_EQ(ret, true);
     delete ptrEntry;
@@ -1072,17 +1073,17 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry007, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry007 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test,test,test,test,test,test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_GPS_LONGITUDE, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, false);
-    ExifEntry *ptrEntry = nullptr;
+    ExifEntry* ptrEntry = nullptr;
     ret = exinfo.CreateExifEntry(EXIF_TAG_GPS_LONGITUDE, ptrExifData, "test,test", order, &ptrEntry);
     ASSERT_EQ(ret, true);
     free(fileBuf);
@@ -1099,13 +1100,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry008, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry008 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test,test,test,test,test,test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_GPS_LATITUDE_REF, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -1123,13 +1124,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry009, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry009 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test,test,test,test,test,test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_GPS_LONGITUDE_REF, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -1147,13 +1148,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry0010, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry0010 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test,test,test,test,test,test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_WHITE_BALANCE, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -1175,13 +1176,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry0011, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry0011 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test/test/test/test/test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_APERTURE_VALUE, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, false);
@@ -1205,13 +1206,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry0012, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry0012 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test/test/test/test/test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_EXPOSURE_BIAS_VALUE, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, false);
@@ -1247,13 +1248,13 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry0013, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifEntry0013 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData;
+    ExifData* ptrExifData;
     bool isNewExifData = false;
     unsigned long fileLength = 100;
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     ExifByteOrder order = exinfo.GetExifByteOrder(isNewExifData, fileBuf);
-    ExifEntry *entry = nullptr;
+    ExifEntry* entry = nullptr;
     const std::string value = "test/test/test/test/test";
     bool ret = exinfo.CreateExifEntry(EXIF_TAG_GPS_DATE_STAMP, ptrExifData, value, order, &entry);
     ASSERT_EQ(ret, true);
@@ -1298,7 +1299,7 @@ HWTEST_F(PluginLibJpegTest, CreateExifEntry0013, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, SetDEDataByteCount001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: SetDEDataByteCount001 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     uint16_t dataFormat = byteorder.ReadUnsignedShort();
     int32_t numberOfComponents = byteorder.ReadInt32();
@@ -1322,10 +1323,11 @@ HWTEST_F(PluginLibJpegTest, SetDEDataByteCount001, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, ParseIFDPointerTag002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ParseIFDPointerTag002 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     uint16_t tagNumber = byteorder.ReadUnsignedShort();
-    const ExifIfd ifd = byteorder.GetIFDOfIFDPointerTag(tagNumber);;
+    const ExifIfd ifd = byteorder.GetIFDOfIFDPointerTag(tagNumber);
+    ;
     byteorder.ParseIFDPointerTag(ifd, EXIF_FORMAT_SHORT);
     byteorder.ParseIFDPointerTag(ifd, EXIF_FORMAT_SSHORT);
     byteorder.ParseIFDPointerTag(ifd, EXIF_FORMAT_LONG);
@@ -1361,7 +1363,7 @@ HWTEST_F(PluginLibJpegTest, GenerateDEArray001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GenerateDEArray001 start";
     EXIFInfo exinfo;
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteOrderedBuffer(buf, 10);
     byteOrderedBuffer.bufferLength_ = 0;
     byteOrderedBuffer.GenerateDEArray();
@@ -1379,7 +1381,7 @@ HWTEST_F(PluginLibJpegTest, GenerateDEArray002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GenerateDEArray002 start";
     EXIFInfo exinfo;
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteOrderedBuffer(buf, 10);
     byteOrderedBuffer.bufferLength_ = 21;
     byteOrderedBuffer.GenerateDEArray();
@@ -1397,7 +1399,7 @@ HWTEST_F(PluginLibJpegTest, ReadInt32001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ReadInt32001 start";
     EXIFInfo exinfo;
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteOrderedBuffer(buf, 10);
     byteOrderedBuffer.bufferLength_ = 1;
     int32_t ret = byteOrderedBuffer.ReadInt32();
@@ -1607,12 +1609,12 @@ HWTEST_F(PluginLibJpegTest, WriteExifDataToFile002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: WriteExifDataToFile002 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData = nullptr;
-    FILE *file = fopen("/data/local/tmp/image/test_noexit.jpg", "w+");
+    ExifData* ptrExifData = nullptr;
+    FILE* file = fopen("/data/local/tmp/image/test_noexit.jpg", "w+");
     ASSERT_NE(file, nullptr);
     bool isNewExifData = false;
     unsigned long fileLength = exinfo.GetFileSize(file);
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     exinfo.CreateExifData(fileBuf, fileLength, &ptrExifData, isNewExifData);
     unsigned int orginExifDataLength = exinfo.GetOrginExifDataLength(isNewExifData, fileBuf);
     bool ret = exinfo.WriteExifDataToFile(ptrExifData, orginExifDataLength, fileLength, fileBuf, file);
@@ -1630,7 +1632,7 @@ HWTEST_F(PluginLibJpegTest, GetDataRangeFromDE001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetDataRangeFromDE001 start";
     EXIFInfo exinfo;
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteOrderedBuffer(buf, 10);
     int16_t entryCount = byteOrderedBuffer.ReadShort();
     byteOrderedBuffer.GetDataRangeFromDE(EXIF_IFD_0, entryCount);
@@ -1646,12 +1648,12 @@ HWTEST_F(PluginLibJpegTest, CreateExifTag001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: CreateExifTag001 start";
     EXIFInfo exinfo;
-    ExifEntry *ptrEntry = nullptr;
-    ExifData *data;
-    FILE *file = fopen("/data/local/tmp/image/test_noexit.jpg", "w+");
+    ExifEntry* ptrEntry = nullptr;
+    ExifData* data;
+    FILE* file = fopen("/data/local/tmp/image/test_noexit.jpg", "w+");
     ASSERT_NE(file, nullptr);
     unsigned long fileLength = exinfo.GetFileSize(file);
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     bool isNewExifData = false;
     exinfo.CreateExifData(fileBuf, fileLength, &data, isNewExifData);
     ptrEntry = exinfo.CreateExifTag(data, EXIF_IFD_GPS, EXIF_TAG_GPS_LATITUDE, 20, EXIF_FORMAT_RATIONAL);
@@ -1669,12 +1671,12 @@ HWTEST_F(PluginLibJpegTest, GetExifTag001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetExifTag001 start";
     EXIFInfo exinfo;
-    ExifEntry *ptrEntry = nullptr;
-    ExifData *data;
-    FILE *file = fopen("/data/local/tmp/image/test_noexit.jpg", "rb+");
+    ExifEntry* ptrEntry = nullptr;
+    ExifData* data;
+    FILE* file = fopen("/data/local/tmp/image/test_noexit.jpg", "rb+");
     ASSERT_NE(file, nullptr);
     unsigned long fileLength = exinfo.GetFileSize(file);
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     bool isNewExifData = false;
     exinfo.CreateExifData(fileBuf, fileLength, &data, isNewExifData);
     ptrEntry = exinfo.GetExifTag(data, EXIF_IFD_GPS, EXIF_TAG_GPS_LATITUDE, 20);
@@ -1694,12 +1696,12 @@ HWTEST_F(PluginLibJpegTest, GetExifTag002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetExifTag002 start";
     EXIFInfo exinfo;
-    ExifEntry *ptrEntry = nullptr;
-    ExifData *data;
-    FILE *file = fopen("/data/local/tmp/image/test_exif.jpg", "rb+");
+    ExifEntry* ptrEntry = nullptr;
+    ExifData* data;
+    FILE* file = fopen("/data/local/tmp/image/test_exif.jpg", "rb+");
     ASSERT_NE(file, nullptr);
     unsigned long fileLength = exinfo.GetFileSize(file);
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     bool isNewExifData = false;
     (void)fseek(file, 0L, 0);
     int ret = fread(fileBuf, fileLength, 1, file);
@@ -1722,10 +1724,10 @@ HWTEST_F(PluginLibJpegTest, ParseExifData001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ParseExifData001 start";
     EXIFInfo exinfo;
-    FILE *file = fopen("/data/local/tmp/image/test_noexit.jpg", "w+");
+    FILE* file = fopen("/data/local/tmp/image/test_noexit.jpg", "w+");
     ASSERT_NE(file, nullptr);
     unsigned long fileLength = exinfo.GetFileSize(file);
-    unsigned char *fileBuf = static_cast<unsigned char *>(malloc(fileLength));
+    unsigned char* fileBuf = static_cast<unsigned char*>(malloc(fileLength));
     bool isNewExifData = false;
     exinfo.CreateExifData(fileBuf, fileLength, &exinfo.exifData_, isNewExifData);
     unsigned char buf = 'n';
@@ -1776,7 +1778,7 @@ HWTEST_F(PluginLibJpegTest, ByteOrderedBuffer002, TestSize.Level3)
 HWTEST_F(PluginLibJpegTest, SetDEDataByteCount002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: SetDEDataByteCount002 start";
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteorder(buf, 10);
     uint16_t dataFormat = byteorder.ReadUnsignedShort();
     int32_t numberOfComponents = byteorder.ReadInt32();
@@ -1797,7 +1799,7 @@ HWTEST_F(PluginLibJpegTest, GenerateDEArray003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GenerateDEArray003 start";
     EXIFInfo exinfo;
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteOrderedBuffer(buf, 10);
     byteOrderedBuffer.bufferLength_ = 1;
     byteOrderedBuffer.GenerateDEArray();
@@ -1815,7 +1817,7 @@ HWTEST_F(PluginLibJpegTest, ParseExifData002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: ParseExifData002 start";
     EXIFInfo exinfo;
-    unsigned char *buf = nullptr;
+    unsigned char* buf = nullptr;
     unsigned len = 1000;
     exinfo.exifData_ = exif_data_new();
     exinfo.imageFileDirectory_ = EXIF_IFD_COUNT;
@@ -1834,7 +1836,7 @@ HWTEST_F(PluginLibJpegTest, UpdateCacheExifData002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: UpdateCacheExifData002 start";
     EXIFInfo exinfo;
-    FILE *file = fopen("/data/local/tmp/image/testtest.txt", "w+");
+    FILE* file = fopen("/data/local/tmp/image/testtest.txt", "w+");
     exinfo.UpdateCacheExifData(file);
     GTEST_LOG_(INFO) << "PluginLibJpegTest: UpdateCacheExifData002 end";
 }
@@ -1848,7 +1850,7 @@ HWTEST_F(PluginLibJpegTest, GetAreaFromExifEntries002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: GetAreaFromExifEntries002 start";
     EXIFInfo exinfo;
-    const uint8_t *buf = new uint8_t;
+    const uint8_t* buf = new uint8_t;
     ByteOrderedBuffer byteOrderedBuffer(buf, 10);
     byteOrderedBuffer.GenerateDEArray();
     std::vector<std::pair<uint32_t, uint32_t>> ranges;
@@ -1870,7 +1872,7 @@ HWTEST_F(PluginLibJpegTest, PluginExternalCreateTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginExportTest: PluginExternalCreateTest001 start";
     string className = "";
-    OHOS::MultimediaPlugin::PluginClassBase *result = PluginExternalCreate(className);
+    OHOS::MultimediaPlugin::PluginClassBase* result = PluginExternalCreate(className);
     ASSERT_EQ(result, nullptr);
     className = "#ImplClassType";
     result = PluginExternalCreate(className);
@@ -1918,7 +1920,7 @@ HWTEST_F(PluginLibJpegTest, exif_info017, TestSize.Level3)
     EXIFInfo exinfo;
     ExifTag tag = EXIF_TAG_GPS_LATITUDE;
     std::string value = "111";
-    unsigned char data[3] = {0xFF, 0xD8, 0x12};
+    unsigned char data[3] = { 0xFF, 0xD8, 0x12 };
     uint32_t size = 1;
     uint32_t ret = exinfo.ModifyExifData(tag, value, data, size);
     ASSERT_EQ(ret, ERR_IMAGE_DECODE_EXIF_UNSUPPORT);
@@ -1934,8 +1936,8 @@ HWTEST_F(PluginLibJpegTest, exif_info018, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: exif_info018 start";
     EXIFInfo exinfo;
-    ExifData *data = nullptr;
-    ExifEntry *ptrEntry = nullptr;
+    ExifData* data = nullptr;
+    ExifEntry* ptrEntry = nullptr;
     ExifByteOrder order = EXIF_BYTE_ORDER_INTEL;
     ExifTag tag = EXIF_TAG_GPS_LATITUDE;
     std::vector<ExifRational> exifRationals;
@@ -1973,7 +1975,7 @@ HWTEST_F(PluginLibJpegTest, exif_info020, TestSize.Level3)
     ExifTag tag = EXIF_TAG_GPS_LATITUDE;
     std::string value = "111";
     int fd = open("/data/local/tmp/image/test_test.text", O_RDWR | O_CREAT, 0777);
-    char buffer[3] = {0xFF, 0xD8, 0x11};
+    char buffer[3] = { 0xFF, 0xD8, 0x11 };
     write(fd, buffer, strlen(buffer));
     uint32_t ret = exinfo.ModifyExifData(tag, value, fd);
     ASSERT_EQ(ret, ERR_IMAGE_DECODE_EXIF_UNSUPPORT);
@@ -2095,8 +2097,8 @@ HWTEST_F(PluginLibJpegTest, SetGpsRationals001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: SetGpsRationals001 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData = nullptr;
-    ExifEntry *ptrEntry = nullptr;
+    ExifData* ptrExifData = nullptr;
+    ExifEntry* ptrEntry = nullptr;
     ExifByteOrder order = EXIF_BYTE_ORDER_INTEL;
     ExifTag tag = EXIF_TAG_GPS_LATITUDE;
     std::vector<ExifRational> exifRationals;
@@ -2120,8 +2122,8 @@ HWTEST_F(PluginLibJpegTest, SetGpsDegreeRational001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PluginLibJpegTest: SetGpsDegreeRational001 start";
     EXIFInfo exinfo;
-    ExifData *ptrExifData = nullptr;
-    ExifEntry *ptrEntry = nullptr;
+    ExifData* ptrExifData = nullptr;
+    ExifEntry* ptrEntry = nullptr;
     ExifByteOrder order = EXIF_BYTE_ORDER_INTEL;
     ExifTag tag = EXIF_TAG_GPS_LATITUDE;
     std::vector<std::string> exifRationals;
@@ -2212,9 +2214,9 @@ HWTEST_F(PluginLibJpegTest, Jpeg_EncoderTest006, TestSize.Level3)
     auto Jpegencoder = std::make_shared<JpegEncoder>();
     Media::PixelMap pixelmap;
     Jpegencoder->pixelMaps_.push_back(&pixelmap);
-    uint8_t *uvPlane = nullptr;
-    uint8_t *uPlane = nullptr;
-    uint8_t *vPlane = nullptr;
+    uint8_t* uvPlane = nullptr;
+    uint8_t* uPlane = nullptr;
+    uint8_t* vPlane = nullptr;
     uint32_t curRow = 0;
     uint32_t width = 0;
     uint32_t height = 0;
@@ -2222,5 +2224,5 @@ HWTEST_F(PluginLibJpegTest, Jpeg_EncoderTest006, TestSize.Level3)
     ASSERT_EQ(pixelmap.imageInfo_.pixelFormat, PixelFormat::UNKNOWN);
     GTEST_LOG_(INFO) << "PluginLibJpegTest: Jpeg_EncoderTest006 end";
 }
-} // namespace Multimedia
+} // namespace Media
 } // namespace OHOS

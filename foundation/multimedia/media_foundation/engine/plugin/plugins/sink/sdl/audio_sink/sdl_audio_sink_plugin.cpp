@@ -96,12 +96,11 @@ const Status SdlAudioRegister(const std::shared_ptr<Register>& reg)
     definition.name = "sdl_audio_sink";
     definition.rank = 100; // 100
     Capability cap(OHOS::Media::MEDIA_MIME_AUDIO_RAW);
-    cap.AppendDiscreteKeys<AudioSampleFormat>(
-        Capability::Key::AUDIO_SAMPLE_FORMAT,
-        {AudioSampleFormat::U8, AudioSampleFormat::U8P, AudioSampleFormat::S8, AudioSampleFormat::S8P,
-         AudioSampleFormat::U16, AudioSampleFormat::U16P, AudioSampleFormat::S16, AudioSampleFormat::S16P,
-         AudioSampleFormat::U32, AudioSampleFormat::U32P, AudioSampleFormat::S32, AudioSampleFormat::S32P,
-         AudioSampleFormat::F32, AudioSampleFormat::F32P, AudioSampleFormat::F64, AudioSampleFormat::F64P});
+    cap.AppendDiscreteKeys<AudioSampleFormat>(Capability::Key::AUDIO_SAMPLE_FORMAT,
+        { AudioSampleFormat::U8, AudioSampleFormat::U8P, AudioSampleFormat::S8, AudioSampleFormat::S8P,
+            AudioSampleFormat::U16, AudioSampleFormat::U16P, AudioSampleFormat::S16, AudioSampleFormat::S16P,
+            AudioSampleFormat::U32, AudioSampleFormat::U32P, AudioSampleFormat::S32, AudioSampleFormat::S32P,
+            AudioSampleFormat::F32, AudioSampleFormat::F32P, AudioSampleFormat::F64, AudioSampleFormat::F64P });
     definition.inCaps.emplace_back(cap);
     definition.creator = AudioSinkPluginCreator;
     return reg->AddPlugin(definition);
@@ -114,11 +113,8 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace Sdl {
-SdlAudioSinkPlugin::SdlAudioSinkPlugin(std::string name)
-    : AudioSinkPlugin(std::move(name)),
-      volume_(SDL_MIX_MAXVOLUME)
-{
-}
+SdlAudioSinkPlugin::SdlAudioSinkPlugin(std::string name) : AudioSinkPlugin(std::move(name)), volume_(SDL_MIX_MAXVOLUME)
+{}
 Status SdlAudioSinkPlugin::Init()
 {
     std::weak_ptr<SdlAudioSinkPlugin> weakPtr(shared_from_this());
@@ -228,9 +224,9 @@ Status SdlAudioSinkPlugin::GetParameter(Tag tag, ValueType& value)
 
 Status SdlAudioSinkPlugin::SetParameter(Tag tag, const ValueType& value)
 {
-#define RETURN_ERROR_IF_CHECK_ERROR(typenames)                                                                         \
-    if (!Plugin::Any::IsSameTypeWith<typenames>(value)) {                                                              \
-        return Status::ERROR_MISMATCHED_TYPE;                                                                          \
+#define RETURN_ERROR_IF_CHECK_ERROR(typenames)            \
+    if (!Plugin::Any::IsSameTypeWith<typenames>(value)) { \
+        return Status::ERROR_MISMATCHED_TYPE;             \
     }
     MEDIA_LOG_I("SetParameter entered, key: " PUBLIC_LOG_S, Tag2String(tag));
     switch (tag) {
@@ -389,7 +385,7 @@ Status SdlAudioSinkPlugin::Drain()
 {
     MEDIA_LOG_I("Drain begin");
     while (rb->GetSize()) {
-        OSAL::SleepFor(10);  // 10
+        OSAL::SleepFor(10); // 10
     }
     MEDIA_LOG_I("Drain end");
     return Status::OK;

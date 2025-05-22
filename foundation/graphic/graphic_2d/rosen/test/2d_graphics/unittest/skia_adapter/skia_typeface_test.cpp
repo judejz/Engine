@@ -21,11 +21,12 @@
 
 #include "text/text_blob.h"
 
-
 using namespace testing;
 using namespace testing::ext;
 
-#define HB_TAG(c1,c2,c3,c4) ((uint32_t)((((uint32_t)(c1)&0xFF)<<24)|(((uint32_t)(c2)&0xFF)<<16)|(((uint32_t)(c3)&0xFF)<<8)|((uint32_t)(c4)&0xFF)))
+#define HB_TAG(c1, c2, c3, c4)                                                                                 \
+    ((uint32_t)((((uint32_t)(c1)&0xFF) << 24) | (((uint32_t)(c2)&0xFF) << 16) | (((uint32_t)(c3)&0xFF) << 8) | \
+                ((uint32_t)(c4)&0xFF)))
 
 namespace OHOS {
 namespace Rosen {
@@ -180,7 +181,7 @@ HWTEST_F(SkiaTypefaceTest, MakeFromFile001, TestSize.Level1)
 HWTEST_F(SkiaTypefaceTest, MakeFromFile002, TestSize.Level1)
 {
     auto defaultTypeface = SkiaTypeface::MakeDefault();
-    ASSERT_NE(defaultTypeface, nullptr) ;
+    ASSERT_NE(defaultTypeface, nullptr);
     const char validPath[] = "resources/fonts/Em.ttf";
     auto typefaceInvalidPath = SkiaTypeface::MakeFromFile("invalid/path/to/font.ttf", 0);
     ASSERT_EQ(typefaceInvalidPath, nullptr);

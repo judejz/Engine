@@ -25,27 +25,27 @@ class UnifiedRecord;
 class API_EXPORT UnifiedDataNapi {
 public:
     static napi_value Constructor(napi_env env);
-    static napi_status NewInstance(napi_env env, std::shared_ptr<UnifiedData> in, napi_value &out);
-    UnifiedDataPropertiesNapi *GetPropertiesNapi(napi_env env);
-    
+    static napi_status NewInstance(napi_env env, std::shared_ptr<UnifiedData> in, napi_value& out);
+    UnifiedDataPropertiesNapi* GetPropertiesNapi(napi_env env);
+
     std::shared_ptr<UnifiedData> value_;
     napi_ref propertyRef_ = nullptr;
 
 private:
     static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static UnifiedDataNapi *GetUnifiedData(napi_env env, napi_callback_info info);
+    static void Destructor(napi_env env, void* data, void* hint);
+    static UnifiedDataNapi* GetUnifiedData(napi_env env, napi_callback_info info);
 
     static napi_value AddRecord(napi_env env, napi_callback_info info);
     static napi_value GetRecords(napi_env env, napi_callback_info info);
-    static void GetRecord(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
+    static void GetRecord(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out);
 
     static napi_value GetTypes(napi_env env, napi_callback_info info);
     static napi_value HasType(napi_env env, napi_callback_info info);
     static napi_value GetProperties(napi_env env, napi_callback_info info);
     static napi_value SetProperties(napi_env env, napi_callback_info info);
-    static napi_ref NewWithRef(napi_env env, size_t argc, napi_value *argv, void **out, napi_value constructor);
-    static napi_status Unwrap(napi_env env, napi_value in, void **out, napi_value constructor);
+    static napi_ref NewWithRef(napi_env env, size_t argc, napi_value* argv, void** out, napi_value constructor);
+    static napi_status Unwrap(napi_env env, napi_value in, void** out, napi_value constructor);
 };
 } // namespace UDMF
 } // namespace OHOS

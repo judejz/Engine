@@ -34,9 +34,8 @@ void SvgFeOffset::OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter,
     std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const
 {
     imageFilter = MakeImageFilter(feAttr_.in, imageFilter, resultHash);
-    imageFilter =
-        RSRecordingImageFilter::CreateOffsetImageFilter(feOffsetAttr_.dx.Value(),
-        feOffsetAttr_.dy.Value(), imageFilter);
+    imageFilter = RSRecordingImageFilter::CreateOffsetImageFilter(
+        feOffsetAttr_.dx.Value(), feOffsetAttr_.dy.Value(), imageFilter);
     ConverImageFilterColor(imageFilter, srcColor, currentColor);
     RegisterResult(feAttr_.result, imageFilter, resultHash);
 }
@@ -44,14 +43,10 @@ void SvgFeOffset::OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter,
 bool SvgFeOffset::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgFeOffsetAttribute&)> attrs[] = {
-        { DOM_SVG_DX,
-            [](const std::string& val, SvgFeOffsetAttribute& attr) {
-                attr.dx = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_DY,
-            [](const std::string& val, SvgFeOffsetAttribute& attr) {
-                attr.dy = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_DX, [](const std::string& val,
+                          SvgFeOffsetAttribute& attr) { attr.dx = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_DY, [](const std::string& val,
+                          SvgFeOffsetAttribute& attr) { attr.dy = SvgAttributesParser::ParseDimension(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
     if (attrIter != -1) {

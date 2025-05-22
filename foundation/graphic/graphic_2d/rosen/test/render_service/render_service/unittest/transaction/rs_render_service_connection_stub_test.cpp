@@ -34,7 +34,7 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
-    
+
     static sptr<RSIConnectionToken> token_;
     static sptr<RSRenderServiceConnectionStub> connectionStub_;
 };

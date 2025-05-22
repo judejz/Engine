@@ -61,18 +61,18 @@ public:
     static napi_value RequireSecureDecoderModule(napi_env env, napi_callback_info info);
     static napi_value SetEventCallback(napi_env env, napi_callback_info info);
     static napi_value UnsetEventCallback(napi_env env, napi_callback_info info);
-    static bool SetMediaKeySessionNativeProperty(napi_env env, napi_value obj, const std::string &name,
-        sptr<MediaKeySessionImpl> keySessionImpl);
+    static bool SetMediaKeySessionNativeProperty(
+        napi_env env, napi_value obj, const std::string& name, sptr<MediaKeySessionImpl> keySessionImpl);
     void SetEventCallbackReference(const std::string eventType, std::shared_ptr<AutoRef> callbackPair);
     void ClearEventCallbackReference(const std::string eventType);
     static napi_value Destroy(napi_env env, napi_callback_info info);
-    static bool CheckMediaKeySessionStatus(MediaKeySessionNapi *napi,
-        std::shared_ptr<MediaKeySessionAsyncContext> context);
+    static bool CheckMediaKeySessionStatus(
+        MediaKeySessionNapi* napi, std::shared_ptr<MediaKeySessionAsyncContext> context);
     static bool CheckContextStatus(std::shared_ptr<MediaKeySessionAsyncContext> context);
 
 private:
     static napi_value MediaKeySessionNapiConstructor(napi_env env, napi_callback_info info);
-    static void MediaKeySessionNapiDestructor(napi_env env, void *nativeObject, void *finalize);
+    static void MediaKeySessionNapiDestructor(napi_env env, void* nativeObject, void* finalize);
 
     napi_env env_;
     napi_ref wrapper_;
@@ -82,8 +82,7 @@ private:
     sptr<MediaKeySessionImpl> keySessionImpl_;
     sptr<MediaKeySessionCallbackNapi> keySessionCallbackNapi_;
 };
-} // DrmStandard
-} // OHOS
-
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_KEY_SESSION_H_

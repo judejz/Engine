@@ -53,9 +53,9 @@ constexpr auto READ_WRITE_BLOCK_SIZE = 4096;
 constexpr auto READ_WRITE_BLOCK_SIZE_NUM = 32;
 constexpr auto JPEG_MARKER_HEADER = 0xff;
 constexpr auto JPEG_DATA_MAX_SIZE = 0xffff;
-}
+} // namespace
 
-JpegExifMetadataAccessor::JpegExifMetadataAccessor(std::shared_ptr<MetadataStream> &stream)
+JpegExifMetadataAccessor::JpegExifMetadataAccessor(std::shared_ptr<MetadataStream>& stream)
     : AbstractExifMetadataAccessor(stream)
 {}
 
@@ -69,8 +69,8 @@ uint32_t JpegExifMetadataAccessor::Read()
         return ERR_IMAGE_SOURCE_DATA;
     }
 
-    ExifData *exifData;
-    TiffParser::DecodeJpegExif(reinterpret_cast<const unsigned char *>(dataBuf.CData()), dataBuf.Size(), &exifData);
+    ExifData* exifData;
+    TiffParser::DecodeJpegExif(reinterpret_cast<const unsigned char*>(dataBuf.CData()), dataBuf.Size(), &exifData);
     if (exifData == nullptr) {
         IMAGE_LOGE("Failed to decode EXIF data from image stream.");
         return ERR_EXIF_DECODE_FAILED;
@@ -81,7 +81,7 @@ uint32_t JpegExifMetadataAccessor::Read()
     return SUCCESS;
 }
 
-bool JpegExifMetadataAccessor::ReadBlob(DataBuf &blob)
+bool JpegExifMetadataAccessor::ReadBlob(DataBuf& blob)
 {
     if (!imageStream_->IsOpen()) {
         IMAGE_LOGE("Output image stream is not open.");
@@ -121,7 +121,7 @@ bool JpegExifMetadataAccessor::ReadBlob(DataBuf &blob)
 
 uint32_t JpegExifMetadataAccessor::Write()
 {
-    uint8_t *dataBlob = nullptr;
+    uint8_t* dataBlob = nullptr;
     uint32_t size = 0;
     if (!GetExifEncodeBlob(&dataBlob, size)) {
         IMAGE_LOGE("Failed to encode metadata. Size: %{public}u", size);
@@ -138,9 +138,9 @@ uint32_t JpegExifMetadataAccessor::Write()
     return result;
 }
 
-uint32_t JpegExifMetadataAccessor::WriteBlob(DataBuf &blob)
+uint32_t JpegExifMetadataAccessor::WriteBlob(DataBuf& blob)
 {
-    byte *dataBlob = nullptr;
+    byte* dataBlob = nullptr;
     uint32_t size = 0;
     if (!GetExifBlob(blob, &dataBlob, size)) {
         IMAGE_LOGE("Blob data is empty. Size: %{public}u", size);
@@ -204,14 +204,14 @@ DataBuf JpegExifMetadataAccessor::ReadNextSegment(byte marker)
     return buf;
 }
 
-bool JpegExifMetadataAccessor::GetExifEncodeBlob(uint8_t **dataBlob, uint32_t &size)
+bool JpegExifMetadataAccessor::GetExifEncodeBlob(uint8_t** dataBlob, uint32_t& size)
 {
     if (this->Get() == nullptr) {
         IMAGE_LOGE("EXIF metadata is empty.");
         return false;
     }
 
-    ExifData *exifData = this->Get()->GetExifData();
+    ExifData* exifData = this->Get()->GetExifData();
     TiffParser::EncodeJpegExif(dataBlob, size, exifData);
 
     if (dataBlob == nullptr || *dataBlob == nullptr) {
@@ -222,20 +222,20 @@ bool JpegExifMetadataAccessor::GetExifEncodeBlob(uint8_t **dataBlob, uint32_t &s
     return (size > 0);
 }
 
-bool JpegExifMetadataAccessor::GetExifBlob(const DataBuf &blob, uint8_t **dataBlob, uint32_t &size)
+bool JpegExifMetadataAccessor::GetExifBlob(const DataBuf& blob, uint8_t** dataBlob, uint32_t& size)
 {
     if (blob.Empty()) {
         IMAGE_LOGE("EXIF blob data is empty.");
         return false;
     }
 
-    *dataBlob = const_cast<byte *>(blob.CData());
+    *dataBlob = const_cast<byte*>(blob.CData());
     size = blob.Size();
 
     return true;
 }
 
-bool JpegExifMetadataAccessor::WriteHeader(BufferMetadataStream &bufStream)
+bool JpegExifMetadataAccessor::WriteHeader(BufferMetadataStream& bufStream)
 {
     byte tmpBuf[JPEG_HEADER_LENGTH];
     tmpBuf[0] = JPEG_MARKER_HEADER;
@@ -261,7 +261,7 @@ std::tuple<size_t, size_t> JpegExifMetadataAccessor::GetInsertPosAndMarkerAPP1()
         if (marker == JPEG_MARKER_APP0) {
             insertPos = markerCount + 1;
         } else if ((marker == JPEG_MARKER_APP1) && (buf.Size() >= APP1_EXIF_LENGTH) &&
-            (buf.CmpBytes(EXIF_BLOB_OFFSET, EXIF_ID, EXIF_ID_SIZE) == 0)) {
+                   (buf.CmpBytes(EXIF_BLOB_OFFSET, EXIF_ID, EXIF_ID_SIZE) == 0)) {
             skipExifSeqNum = markerCount;
         }
 
@@ -272,7 +272,7 @@ std::tuple<size_t, size_t> JpegExifMetadataAccessor::GetInsertPosAndMarkerAPP1()
     return std::make_tuple(insertPos, skipExifSeqNum);
 }
 
-bool JpegExifMetadataAccessor::WriteData(BufferMetadataStream &bufStream, uint8_t *dataBlob, uint32_t size)
+bool JpegExifMetadataAccessor::WriteData(BufferMetadataStream& bufStream, uint8_t* dataBlob, uint32_t size)
 {
     std::array<byte, APP1_HEADER_LENGTH> tmpBuf;
     tmpBuf[0] = JPEG_MARKER_HEADER;
@@ -290,7 +290,7 @@ bool JpegExifMetadataAccessor::WriteData(BufferMetadataStream &bufStream, uint8_
         IMAGE_LOGE("Failed to write data blob. dataBlob is nullptr");
         return false;
     }
-    if (memcmp(reinterpret_cast<char *>(dataBlob), EXIF_ID, EXIF_ID_SIZE) != 0) {
+    if (memcmp(reinterpret_cast<char*>(dataBlob), EXIF_ID, EXIF_ID_SIZE) != 0) {
         writeHeaderLength = APP1_HEADER_LENGTH;
         exifHeaderLength = APP1_EXIF_LENGTH;
         std::copy_n(EXIF_ID, EXIF_ID_SIZE, tmpBuf.data() + MARKER_LENGTH_SIZE);
@@ -310,7 +310,7 @@ bool JpegExifMetadataAccessor::WriteData(BufferMetadataStream &bufStream, uint8_
     return true;
 }
 
-bool JpegExifMetadataAccessor::WriteSegment(BufferMetadataStream &bufStream, uint8_t marker, const DataBuf &buf)
+bool JpegExifMetadataAccessor::WriteSegment(BufferMetadataStream& bufStream, uint8_t marker, const DataBuf& buf)
 {
     std::array<byte, SEGMENT_LENGTH_SIZE> tmpBuf;
     tmpBuf[0] = JPEG_MARKER_HEADER;
@@ -319,7 +319,7 @@ bool JpegExifMetadataAccessor::WriteSegment(BufferMetadataStream &bufStream, uin
         IMAGE_LOGE("Failed to write marker and segment. Marker: %{public}u", marker);
         return false;
     }
-    if (bufStream.Write(const_cast<byte *>(buf.CData()), buf.Size()) != static_cast<int>(buf.Size())) {
+    if (bufStream.Write(const_cast<byte*>(buf.CData()), buf.Size()) != static_cast<int>(buf.Size())) {
         IMAGE_LOGE("Failed to write buffer. Buffer size: %{public}zu", buf.Size());
         return false;
     }
@@ -327,26 +327,26 @@ bool JpegExifMetadataAccessor::WriteSegment(BufferMetadataStream &bufStream, uin
     return true;
 }
 
-bool JpegExifMetadataAccessor::WriteTail(BufferMetadataStream &bufStream)
+bool JpegExifMetadataAccessor::WriteTail(BufferMetadataStream& bufStream)
 {
     std::array<byte, SEGMENT_LENGTH_SIZE> tmpBuf;
     tmpBuf[0] = JPEG_MARKER_HEADER;
     tmpBuf[1] = JPEG_MARKER_SOS;
     if (bufStream.Write(tmpBuf.data(), SEGMENT_LENGTH_SIZE) != SEGMENT_LENGTH_SIZE) {
-        IMAGE_LOGE("Failed to write the final marker. Expected length: %{public}d",
-                   static_cast<int>(SEGMENT_LENGTH_SIZE));
+        IMAGE_LOGE(
+            "Failed to write the final marker. Expected length: %{public}d", static_cast<int>(SEGMENT_LENGTH_SIZE));
         return false;
     }
 
     return true;
 }
 
-bool JpegExifMetadataAccessor::CopyRestData(BufferMetadataStream &bufStream)
+bool JpegExifMetadataAccessor::CopyRestData(BufferMetadataStream& bufStream)
 {
     DataBuf buf(READ_WRITE_BLOCK_SIZE * READ_WRITE_BLOCK_SIZE_NUM);
     ssize_t readSize = imageStream_->Read(buf.Data(), buf.Size());
     while (readSize > 0) {
-        if (bufStream.Write(const_cast<byte *>(buf.CData()), readSize) != readSize) {
+        if (bufStream.Write(const_cast<byte*>(buf.CData()), readSize) != readSize) {
             IMAGE_LOGE("Failed to write block data to temporary stream. Expected size: %{public}zd", readSize);
             return false;
         }
@@ -356,7 +356,7 @@ bool JpegExifMetadataAccessor::CopyRestData(BufferMetadataStream &bufStream)
     return true;
 }
 
-bool JpegExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStream, uint8_t *dataBlob, uint32_t size)
+bool JpegExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream& bufStream, uint8_t* dataBlob, uint32_t size)
 {
     size_t markerCount = 0;
     auto [insertPos, skipExifSeqNum] = GetInsertPosAndMarkerAPP1();
@@ -394,7 +394,7 @@ bool JpegExifMetadataAccessor::UpdateExifMetadata(BufferMetadataStream &bufStrea
     return CopyRestData(bufStream);
 }
 
-uint32_t JpegExifMetadataAccessor::UpdateData(uint8_t *dataBlob, uint32_t size)
+uint32_t JpegExifMetadataAccessor::UpdateData(uint8_t* dataBlob, uint32_t size)
 {
     BufferMetadataStream tmpBufStream;
     if (!tmpBufStream.Open(OpenMode::ReadWrite)) {

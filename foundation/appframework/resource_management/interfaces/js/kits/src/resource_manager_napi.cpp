@@ -33,11 +33,11 @@ namespace Global {
 namespace Resource {
 
 #if !defined(__ARKUI_CROSS__)
-#define GET_PARAMS(env, info, num)    \
-    size_t argc = num;                \
-    napi_value argv[num] = {nullptr}; \
-    napi_value thisVar = nullptr;     \
-    void *data = nullptr;             \
+#define GET_PARAMS(env, info, num)      \
+    size_t argc = num;                  \
+    napi_value argv[num] = { nullptr }; \
+    napi_value thisVar = nullptr;       \
+    void* data = nullptr;               \
     napi_get_cb_info(env, info, &argc, argv, &thisVar, &data)
 
 using namespace OHOS::AppExecFwk;
@@ -47,9 +47,9 @@ static void ExecuteGetResMgr(napi_env env, void* data)
     if (data == nullptr) {
         return;
     }
-    ResMgrDataContext *asyncContext = static_cast<ResMgrDataContext*>(data);
+    ResMgrDataContext* asyncContext = static_cast<ResMgrDataContext*>(data);
 
-    asyncContext->createValueFunc_ = [](napi_env env, ResMgrDataContext &context) -> napi_value {
+    asyncContext->createValueFunc_ = [](napi_env env, ResMgrDataContext& context) -> napi_value {
         std::string traceVal = "Create ResourceManager";
         StartTrace(HITRACE_TAG_GLOBAL_RESMGR, traceVal);
         napi_value result = ResourceManagerAddon::Create(env, context.bundleName_, context.resMgr_, nullptr);
@@ -80,7 +80,7 @@ Ability* GetGlobalAbility(napi_env env)
     }
 
     Ability* ability = nullptr;
-    status = napi_get_value_external(env, abilityObj, (void **)&ability);
+    status = napi_get_value_external(env, abilityObj, (void**)&ability);
     if (status == napi_ok && ability != nullptr) {
         return ability;
     }
@@ -88,8 +88,8 @@ Ability* GetGlobalAbility(napi_env env)
     return nullptr;
 }
 
-static bool InitAsyncContext(napi_env env, const std::string &bundleName, Ability* ability,
-    const std::shared_ptr<AbilityRuntime::Context>& context, ResMgrDataContext &asyncContext)
+static bool InitAsyncContext(napi_env env, const std::string& bundleName, Ability* ability,
+    const std::shared_ptr<AbilityRuntime::Context>& context, ResMgrDataContext& asyncContext)
 {
     std::shared_ptr<ResourceManager> resMgr;
     if (ability != nullptr) {
@@ -116,8 +116,8 @@ static bool InitAsyncContext(napi_env env, const std::string &bundleName, Abilit
     return resMgr != nullptr;
 }
 
-static napi_value getResult(napi_env env, std::unique_ptr<ResMgrDataContext> &asyncContext,
-    std::string &bundleName, const std::shared_ptr<AbilityRuntime::Context> &abilityRuntimeContext)
+static napi_value getResult(napi_env env, std::unique_ptr<ResMgrDataContext>& asyncContext, std::string& bundleName,
+    const std::shared_ptr<AbilityRuntime::Context>& abilityRuntimeContext)
 {
     napi_value result = nullptr;
     if (asyncContext->callbackRef_ == nullptr) {
@@ -160,9 +160,9 @@ static napi_value GetResourceManager(napi_env env, napi_callback_info info)
         napi_valuetype valueType;
         napi_typeof(env, argv[i], &valueType);
         if (i == 0 && valueType == napi_object) {
-            using WeakContextPtr = std::weak_ptr<AbilityRuntime::Context> *;
+            using WeakContextPtr = std::weak_ptr<AbilityRuntime::Context>*;
             WeakContextPtr objContext;
-            napi_status status = napi_unwrap(env, argv[0], reinterpret_cast<void **>(&objContext));
+            napi_status status = napi_unwrap(env, argv[0], reinterpret_cast<void**>(&objContext));
             if (status != napi_ok || objContext == nullptr) {
                 HiLog::Error(LABEL, "Failed to get objContext");
                 return nullptr;
@@ -278,15 +278,15 @@ static napi_value ResMgrInit(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("getResourceManager", GetResourceManager),
         DECLARE_NAPI_FUNCTION("getSystemResourceManager", GetSystemResourceManager),
     };
-    napi_status status = napi_define_properties(env, exports, sizeof(creatorProp) / sizeof(creatorProp[0]),
-        creatorProp);
+    napi_status status =
+        napi_define_properties(env, exports, sizeof(creatorProp) / sizeof(creatorProp[0]), creatorProp);
     FinishTrace(HITRACE_TAG_GLOBAL_RESMGR);
 #endif
     napi_property_descriptor creatorProp[] = {
         DECLARE_NAPI_FUNCTION("getSystemResourceManager", GetSystemResourceManager),
     };
-    napi_status status = napi_define_properties(env, exports, sizeof(creatorProp) / sizeof(creatorProp[0]),
-        creatorProp);
+    napi_status status =
+        napi_define_properties(env, exports, sizeof(creatorProp) / sizeof(creatorProp[0]), creatorProp);
     if (status != napi_ok) {
         HiLog::Error(LABEL, "Failed to set getResourceManager at init");
         return nullptr;
@@ -308,15 +308,13 @@ static napi_value ResMgrInit(napi_env env, napi_value exports)
     return exports;
 }
 
-static napi_module g_resourceManagerModule = {
-    .nm_version = 1,
+static napi_module g_resourceManagerModule = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = ResMgrInit,
     .nm_modname = "resourceManager",
     .nm_priv = ((void*)0),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 extern "C" __attribute__((constructor)) void ResMgrRegister()
 {

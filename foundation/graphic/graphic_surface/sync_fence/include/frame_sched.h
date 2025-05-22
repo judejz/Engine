@@ -22,10 +22,10 @@
 namespace OHOS {
 namespace Rosen {
 
-using InitFunc = void(*)();
-using MonitorGpuStartFunc = void(*)();
-using MonitorGpuEndFunc = void(*)();
-using SetFrameParamFunc = void(*)(int, int, int, int);
+using InitFunc = void (*)();
+using MonitorGpuStartFunc = void (*)();
+using MonitorGpuEndFunc = void (*)();
+using SetFrameParamFunc = void (*)(int, int, int, int);
 
 class FrameSched {
 public:

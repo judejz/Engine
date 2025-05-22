@@ -137,34 +137,34 @@ void NativeDrawingPathTest003(const uint8_t* data, size_t size)
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
     OH_Drawing_PathAddRect(path, left, top, right, bottom, static_cast<OH_Drawing_PathDirection>(pathDirection));
     OH_Drawing_PathAddRect(nullptr, left, top, right, bottom,
-                           static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
     OH_Drawing_PathAddRect(path, left, top, right, bottom,
-                           static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
     OH_Drawing_PathAddRectWithInitialCorner(path, rect, static_cast<OH_Drawing_PathDirection>(pathDirection), start);
-    OH_Drawing_PathAddRectWithInitialCorner(nullptr, rect,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
-    OH_Drawing_PathAddRectWithInitialCorner(path, nullptr,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
-    OH_Drawing_PathAddRectWithInitialCorner(path, rect,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
+    OH_Drawing_PathAddRectWithInitialCorner(
+        nullptr, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
+    OH_Drawing_PathAddRectWithInitialCorner(
+        path, nullptr, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
+    OH_Drawing_PathAddRectWithInitialCorner(
+        path, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE), start);
 
     OH_Drawing_RoundRect* roundRect = OH_Drawing_RoundRectCreate(rect, xRad, yRad);
     OH_Drawing_PathAddRoundRect(path, roundRect, static_cast<OH_Drawing_PathDirection>(pathDirection));
-    OH_Drawing_PathAddRoundRect(nullptr, roundRect,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddRoundRect(path, nullptr,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddRoundRect(path, roundRect,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddRoundRect(
+        nullptr, roundRect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddRoundRect(
+        path, nullptr, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddRoundRect(
+        path, roundRect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
-    OH_Drawing_PathAddOvalWithInitialPoint(nullptr, rect, start,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOvalWithInitialPoint(path, nullptr, start,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOvalWithInitialPoint(path, rect, start,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddOvalWithInitialPoint(
+        nullptr, rect, start, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddOvalWithInitialPoint(
+        path, nullptr, start, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddOvalWithInitialPoint(
+        path, rect, start, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
     OH_Drawing_PathDestroy(path);
     OH_Drawing_RectDestroy(rect);
@@ -202,7 +202,7 @@ void NativeDrawingPathTest004(const uint8_t* data, size_t size)
     OH_Drawing_PathAddArc(nullptr, rect, startAngle, sweepAngle);
     OH_Drawing_PathAddArc(path, nullptr, startAngle, sweepAngle);
     OH_Drawing_PathAddArc(path, rect, startAngle, sweepAngle);
-    
+
     OH_Drawing_Path* destPath = OH_Drawing_PathCreate();
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     OH_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
@@ -212,14 +212,14 @@ void NativeDrawingPathTest004(const uint8_t* data, size_t size)
     OH_Drawing_PathAddPath(destPath, path, nullptr);
     OH_Drawing_PathAddPath(destPath, path, matrix);
 
-    OH_Drawing_PathAddPathWithMatrixAndMode(nullptr, path, matrix,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMatrixAndMode(destPath, nullptr, matrix,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMatrixAndMode(destPath, path, nullptr,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMatrixAndMode(destPath, path, matrix,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithMatrixAndMode(
+        nullptr, path, matrix, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithMatrixAndMode(
+        destPath, nullptr, matrix, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithMatrixAndMode(
+        destPath, path, nullptr, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithMatrixAndMode(
+        destPath, path, matrix, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
 
     OH_Drawing_PathDestroy(path);
     OH_Drawing_PathDestroy(destPath);
@@ -249,26 +249,25 @@ void NativeDrawingPathTest005(const uint8_t* data, size_t size)
     OH_Drawing_Path* dstPath = OH_Drawing_PathCreate();
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(left, top, right, bottom);
 
-    OH_Drawing_PathAddOval(nullptr, rect,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOval(path, nullptr,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddOval(path, rect,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddOval(
+        nullptr, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddOval(
+        path, nullptr, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddOval(path, rect, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
-    OH_Drawing_PathAddPathWithMode(nullptr, path,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMode(dstPath, nullptr,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithMode(dstPath, path,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithMode(
+        nullptr, path, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithMode(
+        dstPath, nullptr, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithMode(
+        dstPath, path, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
 
-    OH_Drawing_PathAddPathWithOffsetAndMode(nullptr, path, dx, dy,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithOffsetAndMode(dstPath, nullptr, dx, dy,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
-    OH_Drawing_PathAddPathWithOffsetAndMode(dstPath, path, dx, dy,
-        static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithOffsetAndMode(
+        nullptr, path, dx, dy, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithOffsetAndMode(
+        dstPath, nullptr, dx, dy, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
+    OH_Drawing_PathAddPathWithOffsetAndMode(
+        dstPath, path, dx, dy, static_cast<OH_Drawing_PathAddMode>(pathAddMode % PATH_ADD_MODE_ENUM_SIZE));
 
     OH_Drawing_PathDestroy(path);
     OH_Drawing_PathDestroy(dstPath);
@@ -288,11 +287,11 @@ void NativeDrawingPathTest006(const uint8_t* data, size_t size)
     bool isValue = GetObject<bool>();
     OH_Drawing_Point2D* point = new OH_Drawing_Point2D[count];
     for (size_t i = 0; i < count; i++) {
-        point[i] = {GetObject<float>(), GetObject<float>()};
+        point[i] = { GetObject<float>(), GetObject<float>() };
     }
     char* str = new char[count];
     for (size_t i = 0; i < count; i++) {
-        str[i] =  GetObject<char>();
+        str[i] = GetObject<char>();
     }
     str[count - 1] = '\0';
     float x = GetObject<float>();
@@ -310,12 +309,12 @@ void NativeDrawingPathTest006(const uint8_t* data, size_t size)
         point = nullptr;
     }
 
-    OH_Drawing_PathAddCircle(nullptr, x, y, radius,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddCircle(nullptr, x, y, 0,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
-    OH_Drawing_PathAddCircle(path, x, y, radius,
-        static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddCircle(
+        nullptr, x, y, radius, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddCircle(
+        nullptr, x, y, 0, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
+    OH_Drawing_PathAddCircle(
+        path, x, y, radius, static_cast<OH_Drawing_PathDirection>(pathDirection % PATH_DIRECTION_ENUM_SIZE));
 
     OH_Drawing_PathBuildFromSvgString(nullptr, str);
     OH_Drawing_PathBuildFromSvgString(path, nullptr);
@@ -446,10 +445,10 @@ void NativeDrawingPathTest009(const uint8_t* data, size_t size)
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
     OH_Drawing_MatrixSetMatrix(matrix, scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
 
-    OH_Drawing_PathGetMatrix(nullptr, GetObject<bool>(), GetObject<float>(),
-        matrix, static_cast<OH_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
-    OH_Drawing_PathGetMatrix(pathGetMatrix, GetObject<bool>(), GetObject<float>(),
-        matrix, static_cast<OH_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
+    OH_Drawing_PathGetMatrix(nullptr, GetObject<bool>(), GetObject<float>(), matrix,
+        static_cast<OH_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
+    OH_Drawing_PathGetMatrix(pathGetMatrix, GetObject<bool>(), GetObject<float>(), matrix,
+        static_cast<OH_Drawing_PathMeasureMatrixFlags>(pathMatrixFlags % PATH_MATRIX_FLAGS_ENUM_SIZE));
 
     OH_Drawing_PathDestroy(path);
     OH_Drawing_PathDestroy(srcPath);

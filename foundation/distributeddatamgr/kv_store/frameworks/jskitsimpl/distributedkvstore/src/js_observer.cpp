@@ -20,21 +20,18 @@ void JSObserver::Clear()
 {
     // Clear() run in js main thread, so it serial run with AsyncCall() lambda, so we can use no lock.
     if (callback_ == nullptr) {
-        return ;
+        return;
     }
     napi_delete_reference(uvQueue_->GetEnv(), callback_);
     callback_ = nullptr;
 }
 
-JSObserver::JSObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback)
-    : uvQueue_(uvQueue)
+JSObserver::JSObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback) : uvQueue_(uvQueue)
 {
     napi_create_reference(uvQueue_->GetEnv(), callback, 1, &callback_);
 }
 
-JSObserver::~JSObserver()
-{
-}
+JSObserver::~JSObserver() {}
 
 napi_ref JSObserver::GetCallback()
 {
@@ -47,14 +44,16 @@ void JSObserver::AsyncCall(UvQueue::NapiArgsGenerator genArgs)
         return;
     }
 
-    uvQueue_->AsyncCall([observer = shared_from_this()](napi_env env) -> napi_value {
-        // the lambda run in js main thread, so it serial run with Clear(), so we can use no lock.
-        if (observer->callback_ == nullptr) {
-            return nullptr;
-        }
-        napi_value callback = nullptr;
-        napi_get_reference_value(env, observer->callback_, &callback);
-        return callback;
-        }, genArgs);
+    uvQueue_->AsyncCall(
+        [observer = shared_from_this()](napi_env env) -> napi_value {
+            // the lambda run in js main thread, so it serial run with Clear(), so we can use no lock.
+            if (observer->callback_ == nullptr) {
+                return nullptr;
+            }
+            napi_value callback = nullptr;
+            napi_get_reference_value(env, observer->callback_, &callback);
+            return callback;
+        },
+        genArgs);
 }
 } // namespace OHOS::DistributedKVStore

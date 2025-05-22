@@ -977,10 +977,8 @@ HWTEST_F(CustomTestNg, CustomTest022, TestSize.Level1)
     auto customNode = CustomMeasureLayoutNode::CreateCustomMeasureLayoutNode(
         ElementRegister::GetInstance()->MakeUniqueId(), TEST_TAG);
     auto layoutWrapper = customNode->CreateLayoutWrapper();
-    auto frameChild1 =
-        FrameNode::GetOrCreateFrameNode("Child1", -1, []() { return AceType::MakeRefPtr<Pattern>(); });
-    auto frameChild2 =
-        FrameNode::GetOrCreateFrameNode("Child2", -1, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto frameChild1 = FrameNode::GetOrCreateFrameNode("Child1", -1, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto frameChild2 = FrameNode::GetOrCreateFrameNode("Child2", -1, []() { return AceType::MakeRefPtr<Pattern>(); });
     auto renderfunction = [frameChild1, frameChild2]() -> RefPtr<UINode> {
         ViewStackProcessor::GetInstance()->Push(frameChild1);
         ViewStackProcessor::GetInstance()->Pop();

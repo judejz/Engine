@@ -39,8 +39,8 @@ using NodeId = uint64_t;
 class DRAWING_API ExtendImageObject {
 public:
     virtual ~ExtendImageObject() = default;
-    virtual void Playback(Canvas& canvas, const Rect& rect,
-        const SamplingOptions& sampling, bool isBackground = false) = 0;
+    virtual void Playback(
+        Canvas& canvas, const Rect& rect, const SamplingOptions& sampling, bool isBackground = false) = 0;
     virtual void SetNodeId(NodeId id) {};
     virtual void SetPaint(Paint paint) {};
 };
@@ -48,14 +48,13 @@ public:
 class DRAWING_API ExtendImageBaseObj {
 public:
     virtual ~ExtendImageBaseObj() = default;
-    virtual void Playback(Canvas& canvas, const Rect& rect,
-        const SamplingOptions& sampling) = 0;
+    virtual void Playback(Canvas& canvas, const Rect& rect, const SamplingOptions& sampling) = 0;
     virtual void SetNodeId(NodeId id) {};
 };
 
 class DRAWING_API ExtendDrawFuncObj {
 public:
-    virtual ~ExtendDrawFuncObj () = default;
+    virtual ~ExtendDrawFuncObj() = default;
     virtual void Playback(Canvas* canvas, const Rect* rect) = 0;
 };
 
@@ -173,7 +172,7 @@ public:
      */
     uint32_t SetupObject(const std::vector<std::shared_ptr<ExtendImageObject>>& objectList);
 
-     /*
+    /*
      * @brief  return imageBaseObj index, negative is error.
      */
     uint32_t AddImageBaseObj(const std::shared_ptr<ExtendImageBaseObj>& object);
@@ -193,7 +192,7 @@ public:
      */
     uint32_t SetupBaseObj(const std::vector<std::shared_ptr<ExtendImageBaseObj>>& objectList);
 
-     /*
+    /*
      * @brief  return DrawFuncObj index, negative is error.
      */
     uint32_t AddDrawFuncOjb(const std::shared_ptr<ExtendDrawFuncObj>& object);

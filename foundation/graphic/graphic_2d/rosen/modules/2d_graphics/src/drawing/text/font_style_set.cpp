@@ -22,7 +22,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 FontStyleSet::FontStyleSet(std::shared_ptr<FontStyleSetImpl> fontStyleSetImpl) noexcept
-    : fontStyleSetImpl_(fontStyleSetImpl) {}
+    : fontStyleSetImpl_(fontStyleSetImpl)
+{}
 
 Typeface* FontStyleSet::CreateTypeface(int index)
 {

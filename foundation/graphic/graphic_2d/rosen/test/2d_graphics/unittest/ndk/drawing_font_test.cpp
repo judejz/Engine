@@ -113,7 +113,7 @@ HWTEST_F(NativeFontTest, NativeFontTest_TextToGlyphs004, TestSize.Level1)
     OH_Drawing_Font* font = OH_Drawing_FontCreate();
     OH_Drawing_FontSetTextSize(font, 100); // 100 means font text size
     EXPECT_NE(font, nullptr);
-    const char *str = "hello world";
+    const char* str = "hello world";
     OH_Drawing_FontCountText(nullptr, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_FontCountText(font, nullptr, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
@@ -122,7 +122,7 @@ HWTEST_F(NativeFontTest, NativeFontTest_TextToGlyphs004, TestSize.Level1)
     count = OH_Drawing_FontCountText(font, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
     EXPECT_EQ(11, count); // 11 means str length
 
-    uint16_t glyphs[50] = {0}; // 50 means glyphs array number
+    uint16_t glyphs[50] = { 0 }; // 50 means glyphs array number
     OH_Drawing_FontTextToGlyphs(nullptr, str, 0, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, glyphs, 0);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_FontTextToGlyphs(font, nullptr, 0, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, glyphs, 0);
@@ -132,16 +132,15 @@ HWTEST_F(NativeFontTest, NativeFontTest_TextToGlyphs004, TestSize.Level1)
     OH_Drawing_FontTextToGlyphs(font, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, glyphs, 0);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     int glyphsCount = 0;
-    glyphsCount = OH_Drawing_FontTextToGlyphs(font, str, 0,
-        OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, glyphs, 0);
+    glyphsCount = OH_Drawing_FontTextToGlyphs(font, str, 0, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, glyphs, 0);
     EXPECT_EQ(0, glyphsCount);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
 
-    glyphsCount = OH_Drawing_FontTextToGlyphs(font, str, strlen(str),
-        OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, glyphs, count);
+    glyphsCount =
+        OH_Drawing_FontTextToGlyphs(font, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, glyphs, count);
     EXPECT_EQ(11, glyphsCount); // 11 means glyphsCount
 
-    float widths[50] = {0.f}; // 50 means widths array number
+    float widths[50] = { 0.f }; // 50 means widths array number
     OH_Drawing_FontGetWidths(nullptr, glyphs, glyphsCount, widths);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_FontGetWidths(font, nullptr, glyphsCount, widths);
@@ -364,16 +363,16 @@ HWTEST_F(NativeFontTest, NativeFontTest_FontMeasureText014, TestSize.Level1)
     const char* str = "hello world";
     float textWidth = 0.f;
     OH_Drawing_ErrorCode drawingErrorCode = OH_DRAWING_SUCCESS;
-    drawingErrorCode = OH_Drawing_FontMeasureText(nullptr, str, strlen(str),
-                                                  OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, nullptr, &textWidth);
+    drawingErrorCode = OH_Drawing_FontMeasureText(
+        nullptr, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, nullptr, &textWidth);
     EXPECT_EQ(drawingErrorCode, OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(textWidth, 0.f);
-    drawingErrorCode = OH_Drawing_FontMeasureText(font, str, 0, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8,
-                                                  nullptr, &textWidth);
+    drawingErrorCode =
+        OH_Drawing_FontMeasureText(font, str, 0, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, nullptr, &textWidth);
     EXPECT_EQ(drawingErrorCode, OH_DRAWING_ERROR_INVALID_PARAMETER);
     EXPECT_EQ(textWidth, 0.f);
-    drawingErrorCode = OH_Drawing_FontMeasureText(font, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8,
-                                                  nullptr, &textWidth);
+    drawingErrorCode = OH_Drawing_FontMeasureText(
+        font, str, strlen(str), OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8, nullptr, &textWidth);
     EXPECT_EQ(drawingErrorCode, OH_DRAWING_SUCCESS);
     EXPECT_EQ(textWidth, 254.0); // 254.0 is textWidth
 

@@ -40,7 +40,7 @@ public:
     int32_t SetParameter(std::shared_ptr<FormatMock> format) override;
     int32_t FreeOutputData(uint32_t index) override;
     int32_t NotifyEos() override;
-    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr) override;
+    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr) override;
     int32_t PushInputBuffer(uint32_t index) override;
     int32_t PushInputParameter(uint32_t index) override;
     int32_t FreeOutputBuffer(uint32_t index) override;
@@ -57,10 +57,10 @@ public:
     explicit VideoEncCallbackMock(std::shared_ptr<AVCodecCallbackMock> cb);
     ~VideoEncCallbackMock() = default;
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override;
+        std::shared_ptr<AVSharedMemory> buffer) override;
 
 private:
     std::shared_ptr<AVCodecCallbackMock> mockCb_ = nullptr;
@@ -71,7 +71,7 @@ public:
     explicit VideoEncCallbackExtMock(std::shared_ptr<MediaCodecCallbackMock> cb);
     ~VideoEncCallbackExtMock() = default;
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 
@@ -93,8 +93,8 @@ class VideoEncParamWithAttrCallbackMock : public MediaCodecParameterWithAttrCall
 public:
     explicit VideoEncParamWithAttrCallbackMock(std::shared_ptr<MediaCodecParameterWithAttrCallbackMock> cb);
     ~VideoEncParamWithAttrCallbackMock() = default;
-    void OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<Format> attribute,
-                                           std::shared_ptr<Format> parameter) override;
+    void OnInputParameterWithAttrAvailable(
+        uint32_t index, std::shared_ptr<Format> attribute, std::shared_ptr<Format> parameter) override;
 
 private:
     std::shared_ptr<MediaCodecParameterWithAttrCallbackMock> mockCb_ = nullptr;

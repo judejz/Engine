@@ -31,12 +31,12 @@ void ResponseData::SetCode(int32_t codePara)
     code = codePara;
 }
 
-void ResponseData::SetErrString(const std::string &err)
+void ResponseData::SetErrString(const std::string& err)
 {
     errString = err;
 }
 
-void ResponseData::ParseHeaders(const std::string &headersStr)
+void ResponseData::ParseHeaders(const std::string& headersStr)
 {
     std::vector<std::string> vec = Split(headersStr, "\n");
     for (auto header : vec) {
@@ -58,27 +58,27 @@ int32_t ResponseData::GetCode() const
     return code;
 }
 
-const std::string &ResponseData::GetErrString() const
+const std::string& ResponseData::GetErrString() const
 {
     return errString;
 }
 
-void ResponseData::AppendData(const char *dataPara, size_t size)
+void ResponseData::AppendData(const char* dataPara, size_t size)
 {
     data.append(dataPara, size);
 }
 
-const std::string &ResponseData::GetData() const
+const std::string& ResponseData::GetData() const
 {
     return data;
 }
 
-const std::string &ResponseData::GetStatusLine() const
+const std::string& ResponseData::GetStatusLine() const
 {
     return statusLine;
 }
 
-const std::map<std::string, std::string> &ResponseData::GetHeaders() const
+const std::map<std::string, std::string>& ResponseData::GetHeaders() const
 {
     return headers;
 }

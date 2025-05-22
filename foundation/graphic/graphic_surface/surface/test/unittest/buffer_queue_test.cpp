@@ -40,12 +40,10 @@ public:
         .timeout = 0,
     };
     static inline BufferFlushConfigWithDamages flushConfig = {
-        .damages = {
-            {
-                .w = 0x100,
-                .h = 0x100,
-            }
-        },
+        .damages = { {
+            .w = 0x100,
+            .h = 0x100,
+        } },
     };
     static inline int64_t timestamp = 0;
     static inline std::vector<Rect> damages = {};
@@ -71,11 +69,11 @@ void BufferQueueTest::TearDownTestCase()
 }
 
 /*
-* Function: GetUsedSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetUsedSize and check ret
+ * Function: GetUsedSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetUsedSize and check ret
  */
 HWTEST_F(BufferQueueTest, GetUsedSize001, Function | MediumTest | Level2)
 {
@@ -84,14 +82,14 @@ HWTEST_F(BufferQueueTest, GetUsedSize001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetQueueSize for default
-*                  2. call SetQueueSize
-*                  3. call SetQueueSize again with abnormal input
-*                  4. check ret and call GetQueueSize
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetQueueSize for default
+ *                  2. call SetQueueSize
+ *                  3. call SetQueueSize again with abnormal input
+ *                  4. check ret and call GetQueueSize
  */
 HWTEST_F(BufferQueueTest, QueueSize001, Function | MediumTest | Level2)
 {
@@ -104,20 +102,20 @@ HWTEST_F(BufferQueueTest, QueueSize001, Function | MediumTest | Level2)
     ASSERT_NE(ret, OHOS::GSERROR_OK);
 
     ASSERT_EQ(bq->GetQueueSize(), 2u);
-    BufferQueue *bqTmp = new BufferQueue("testTmp", true);
+    BufferQueue* bqTmp = new BufferQueue("testTmp", true);
     EXPECT_EQ(bqTmp->SetQueueSize(2), GSERROR_INVALID_ARGUMENTS);
     EXPECT_EQ(bqTmp->SetQueueSize(1), GSERROR_OK);
     bqTmp = nullptr;
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetQueueSize 2 times both with abnormal input
-*                  2. call GetQueueSize
-*                  3. check ret
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetQueueSize 2 times both with abnormal input
+ *                  2. call GetQueueSize
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, QueueSize002, Function | MediumTest | Level2)
 {
@@ -131,13 +129,13 @@ HWTEST_F(BufferQueueTest, QueueSize002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer, FlushBuffer, AcquireBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer and FlushBuffer
-*                  2. call AcquireBuffer and ReleaseBuffer
-*                  3. check ret
+ * Function: RequestBuffer, FlushBuffer, AcquireBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer and FlushBuffer
+ *                  2. call AcquireBuffer and ReleaseBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
 {
@@ -153,7 +151,7 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
     cache[retval.sequence] = retval.buffer;
 
     // buffer queue will map
-    uint8_t *addr1 = reinterpret_cast<uint8_t*>(retval.buffer->GetVirAddr());
+    uint8_t* addr1 = reinterpret_cast<uint8_t*>(retval.buffer->GetVirAddr());
     ASSERT_NE(addr1, nullptr);
     addr1[0] = 5;
 
@@ -165,7 +163,7 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
     ASSERT_NE(retval.buffer, nullptr);
 
-    uint8_t *addr2 = reinterpret_cast<uint8_t*>(retval.buffer->GetVirAddr());
+    uint8_t* addr2 = reinterpret_cast<uint8_t*>(retval.buffer->GetVirAddr());
     ASSERT_NE(addr2, nullptr);
     if (addr2 != nullptr) {
         ASSERT_EQ(addr2[0], 5u);
@@ -177,13 +175,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call CancelBuffer
-*                  3. check ret
+ * Function: RequestBuffer and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call CancelBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel002, Function | MediumTest | Level2)
 {
@@ -200,13 +198,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call CancelBuffer 2 times
-*                  3. check ret
+ * Function: RequestBuffer and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call CancelBuffer 2 times
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel003, Function | MediumTest | Level2)
 {
@@ -226,13 +224,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel003, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer and FlushBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call FlushBuffer 2 times
-*                  3. check ret
+ * Function: RequestBuffer and FlushBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call FlushBuffer 2 times
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel004, Function | MediumTest | Level2)
 {
@@ -253,13 +251,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel004, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AcquireBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AcquireBuffer
-*                  2. call ReleaseBuffer 2 times
-*                  3. check ret
+ * Function: AcquireBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AcquireBuffer
+ *                  2. call ReleaseBuffer 2 times
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel005, Function | MediumTest | Level2)
 {
@@ -278,12 +276,12 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel005, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer, and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer and CancelBuffer by different retval
-*                  2. check ret
+ * Function: RequestBuffer, and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer and CancelBuffer by different retval
+ *                  2. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel006, Function | MediumTest | Level2)
 {
@@ -322,14 +320,14 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel006, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer, ReleaseBuffer and FlushBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call ReleaseBuffer
-*                  3. call FlushBuffer
-*                  4. check ret
+ * Function: RequestBuffer, ReleaseBuffer and FlushBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call ReleaseBuffer
+ *                  3. call FlushBuffer
+ *                  4. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel007, Function | MediumTest | Level2)
 {
@@ -353,14 +351,14 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel007, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AcquireBuffer, FlushBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AcquireBuffer
-*                  2. call FlushBuffer
-*                  3. call ReleaseBuffer
-*                  4. check ret
+ * Function: AcquireBuffer, FlushBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AcquireBuffer
+ *                  2. call FlushBuffer
+ *                  3. call ReleaseBuffer
+ *                  4. check ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel008, Function | MediumTest | Level2)
 {
@@ -388,13 +386,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel008, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call CancelBuffer
-*                  3. check retval and ret
+ * Function: RequestBuffer and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call CancelBuffer
+ *                  3. check retval and ret
  */
 HWTEST_F(BufferQueueTest, ReqCanFluAcqRel009, Function | MediumTest | Level2)
 {
@@ -413,13 +411,13 @@ HWTEST_F(BufferQueueTest, ReqCanFluAcqRel009, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. set BufferRequestConfig with abnormal value
-*                  2. call RequestBuffer
-*                  3. check ret
+ * Function: RequestBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. set BufferRequestConfig with abnormal value
+ *                  2. call RequestBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, RequestBuffer001, Function | MediumTest | Level2)
 {
@@ -432,13 +430,13 @@ HWTEST_F(BufferQueueTest, RequestBuffer001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. set BufferRequestConfig with abnormal value
-*                  2. call RequestBuffer
-*                  3. check ret
+ * Function: RequestBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. set BufferRequestConfig with abnormal value
+ *                  2. call RequestBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, RequestBuffer002, Function | MediumTest | Level2)
 {
@@ -450,15 +448,14 @@ HWTEST_F(BufferQueueTest, RequestBuffer002, Function | MediumTest | Level2)
     ASSERT_EQ(ret, OHOS::SURFACE_ERROR_UNKOWN);
 }
 
-
 /*
-* Function: RequestBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. set BufferRequestConfig with abnormal value
-*                  2. call RequestBuffer
-*                  3. check ret
+ * Function: RequestBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. set BufferRequestConfig with abnormal value
+ *                  2. call RequestBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, RequestBuffer003, Function | MediumTest | Level2)
 {
@@ -471,13 +468,13 @@ HWTEST_F(BufferQueueTest, RequestBuffer003, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. set BufferRequestConfig with abnormal value
-*                  2. call RequestBuffer
-*                  3. check ret
+ * Function: RequestBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. set BufferRequestConfig with abnormal value
+ *                  2. call RequestBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, RequestBuffer004, Function | MediumTest | Level2)
 {
@@ -490,13 +487,13 @@ HWTEST_F(BufferQueueTest, RequestBuffer004, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. set BufferRequestConfig with abnormal value
-*                  2. call RequestBuffer
-*                  3. check ret
+ * Function: RequestBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. set BufferRequestConfig with abnormal value
+ *                  2. call RequestBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, RequestBuffer005, Function | MediumTest | Level2)
 {
@@ -509,13 +506,13 @@ HWTEST_F(BufferQueueTest, RequestBuffer005, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RequestBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. set BufferRequestConfig with abnormal value
-*                  2. call RequestBuffer
-*                  3. check ret
+ * Function: RequestBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. set BufferRequestConfig with abnormal value
+ *                  2. call RequestBuffer
+ *                  3. check ret
  */
 HWTEST_F(BufferQueueTest, RequestBuffer006, Function | MediumTest | Level2)
 {
@@ -528,11 +525,11 @@ HWTEST_F(BufferQueueTest, RequestBuffer006, Function | MediumTest | Level2)
 }
 
 /*
-* Function: QueryIfBufferAvailable
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueryIfBufferAvailable and check ret
+ * Function: QueryIfBufferAvailable
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueryIfBufferAvailable and check ret
  */
 HWTEST_F(BufferQueueTest, QueryIfBufferAvailable001, Function | MediumTest | Level2)
 {
@@ -552,11 +549,11 @@ HWTEST_F(BufferQueueTest, QueryIfBufferAvailable001, Function | MediumTest | Lev
 }
 
 /*
-* Function: GetName
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetName and check ret
+ * Function: GetName
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetName and check ret
  */
 HWTEST_F(BufferQueueTest, GetName001, Function | MediumTest | Level2)
 {
@@ -567,11 +564,11 @@ HWTEST_F(BufferQueueTest, GetName001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RegisterConsumerListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterConsumerListener and check ret
+ * Function: RegisterConsumerListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterConsumerListener and check ret
  */
 HWTEST_F(BufferQueueTest, RegisterConsumerListener001, Function | MediumTest | Level2)
 {
@@ -581,11 +578,11 @@ HWTEST_F(BufferQueueTest, RegisterConsumerListener001, Function | MediumTest | L
 }
 
 /*
-* Function: SetDefaultWidthAndHeight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDefaultWidthAndHeight and check ret
+ * Function: SetDefaultWidthAndHeight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDefaultWidthAndHeight and check ret
  */
 HWTEST_F(BufferQueueTest, SetDefaultWidthAndHeight001, Function | MediumTest | Level2)
 {
@@ -605,11 +602,11 @@ HWTEST_F(BufferQueueTest, SetDefaultWidthAndHeight001, Function | MediumTest | L
 }
 
 /*
-* Function: GetDefaultWidth and GetDefaultHeight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetDefaultWidth and check ret
+ * Function: GetDefaultWidth and GetDefaultHeight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetDefaultWidth and check ret
  */
 HWTEST_F(BufferQueueTest, GetDefaultWidth001, Function | MediumTest | Level2)
 {
@@ -623,11 +620,11 @@ HWTEST_F(BufferQueueTest, GetDefaultWidth001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetDefaultUsage and GetDefaultUsage
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDefaultUsage and check ret
+ * Function: SetDefaultUsage and GetDefaultUsage
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDefaultUsage and check ret
  */
 HWTEST_F(BufferQueueTest, SetDefaultUsage001, Function | MediumTest | Level2)
 {
@@ -638,11 +635,11 @@ HWTEST_F(BufferQueueTest, SetDefaultUsage001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: CleanCache
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call CleanCache and check ret
+ * Function: CleanCache
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call CleanCache and check ret
  */
 HWTEST_F(BufferQueueTest, CleanCache001, Function | MediumTest | Level2)
 {
@@ -650,11 +647,11 @@ HWTEST_F(BufferQueueTest, CleanCache001, Function | MediumTest | Level2)
     ASSERT_EQ(ret, GSERROR_OK);
 }
 /*
-* Function: AttachBufferUpdateStatus
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBufferUpdateStatus and check ret
+ * Function: AttachBufferUpdateStatus
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBufferUpdateStatus and check ret
  */
 HWTEST_F(BufferQueueTest, AttachBufferUpdateStatus, Function | MediumTest | Level2)
 {
@@ -667,11 +664,11 @@ HWTEST_F(BufferQueueTest, AttachBufferUpdateStatus, Function | MediumTest | Leve
 }
 
 /*
-* Function: AttachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer, DetachBuffer and check ret
+ * Function: AttachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer, DetachBuffer and check ret
  */
 HWTEST_F(BufferQueueTest, AttachBufferAndDetachBuffer001, Function | MediumTest | Level2)
 {
@@ -683,17 +680,17 @@ HWTEST_F(BufferQueueTest, AttachBufferAndDetachBuffer001, Function | MediumTest 
     EXPECT_EQ(bq->DetachBuffer(retval.buffer), GSERROR_INVALID_ARGUMENTS);
     sptr<SurfaceBuffer> buffer = nullptr;
     EXPECT_EQ(bq->DetachBuffer(buffer), GSERROR_INVALID_ARGUMENTS);
-    BufferQueue *bqTmp = new BufferQueue("testTmp", true);
+    BufferQueue* bqTmp = new BufferQueue("testTmp", true);
     EXPECT_EQ(bqTmp->DetachBuffer(buffer), GSERROR_INVALID_OPERATING);
     bqTmp = nullptr;
 }
 
 /*
-* Function: AttachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer, DetachBuffer and check ret
+ * Function: AttachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer, DetachBuffer and check ret
  */
 HWTEST_F(BufferQueueTest, AttachBufferAndDetachBuffer002, Function | MediumTest | Level2)
 {
@@ -707,7 +704,7 @@ HWTEST_F(BufferQueueTest, AttachBufferAndDetachBuffer002, Function | MediumTest 
     EXPECT_EQ(bq->GetUsedSize(), 1);
     ASSERT_EQ(ret, GSERROR_OK);
     EXPECT_EQ(bq->AttachBuffer(buffer1, timeOut), GSERROR_OK);
-    ret= bq->DetachBuffer(buffer);
+    ret = bq->DetachBuffer(buffer);
     EXPECT_EQ(ret, GSERROR_NO_ENTRY);
     EXPECT_EQ(bq->DetachBuffer(buffer1), GSERROR_NO_ENTRY);
     EXPECT_EQ(bq->AllocBuffer(buffer1, requestConfig), GSERROR_OK);
@@ -715,11 +712,11 @@ HWTEST_F(BufferQueueTest, AttachBufferAndDetachBuffer002, Function | MediumTest 
 }
 
 /*
-* Function: RegisterSurfaceDelegator
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterSurfaceDelegator and check ret
+ * Function: RegisterSurfaceDelegator
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterSurfaceDelegator and check ret
  */
 HWTEST_F(BufferQueueTest, RegisterSurfaceDelegator001, Function | MediumTest | Level2)
 {
@@ -729,11 +726,11 @@ HWTEST_F(BufferQueueTest, RegisterSurfaceDelegator001, Function | MediumTest | L
 }
 
 /*
-* Function: RegisterDeleteBufferListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterDeleteBufferListener and check ret
+ * Function: RegisterDeleteBufferListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterDeleteBufferListener and check ret
  */
 HWTEST_F(BufferQueueTest, RegisterDeleteBufferListener001, Function | MediumTest | Level2)
 {
@@ -743,13 +740,13 @@ HWTEST_F(BufferQueueTest, RegisterDeleteBufferListener001, Function | MediumTest
 }
 
 /*
-* Function: SetSurfaceSourceType and GetSurfaceSourceType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetSurfaceSourceType and check ret
-*                  2. call GetSurfaceSourceType and check the value
-*/
+ * Function: SetSurfaceSourceType and GetSurfaceSourceType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetSurfaceSourceType and check ret
+ *                  2. call GetSurfaceSourceType and check the value
+ */
 HWTEST_F(BufferQueueTest, SurfaceSourceType001, Function | MediumTest | Level2)
 {
     OHSurfaceSource sourceType = OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO;
@@ -759,12 +756,12 @@ HWTEST_F(BufferQueueTest, SurfaceSourceType001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetSurfaceAppFrameworkType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetSurfaceAppFrameworkType and check ret
-*/
+ * Function: SetSurfaceAppFrameworkType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetSurfaceAppFrameworkType and check ret
+ */
 HWTEST_F(BufferQueueTest, SetSurfaceAppFrameworkType001, Function | MediumTest | Level2)
 {
     std::string type = "";
@@ -781,12 +778,12 @@ HWTEST_F(BufferQueueTest, SetSurfaceAppFrameworkType001, Function | MediumTest |
 }
 
 /*
-* Function: GetSurfaceAppFrameworkType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurfaceAppFrameworkType and check value
-*/
+ * Function: GetSurfaceAppFrameworkType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurfaceAppFrameworkType and check value
+ */
 HWTEST_F(BufferQueueTest, GetSurfaceAppFrameworkType001, Function | MediumTest | Level2)
 {
     std::string type = "test";
@@ -794,4 +791,4 @@ HWTEST_F(BufferQueueTest, GetSurfaceAppFrameworkType001, Function | MediumTest |
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
     ASSERT_EQ(bq->GetSurfaceAppFrameworkType(), "test");
 }
-}
+} // namespace OHOS::Rosen

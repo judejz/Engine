@@ -18,14 +18,14 @@
 #include "store_util.h"
 #include "security_manager.h"
 namespace OHOS::DistributedKv {
-SecurityManager &SecurityManager::GetInstance()
+SecurityManager& SecurityManager::GetInstance()
 {
     static SecurityManager instance;
     return instance;
 }
 
-SecurityManager::DBPassword SecurityManager::GetDBPassword(const std::string &name,
-    const std::string &path, bool needCreate)
+SecurityManager::DBPassword SecurityManager::GetDBPassword(
+    const std::string& name, const std::string& path, bool needCreate)
 {
     auto secKey = LoadKeyFromFile(name, path);
     if (secKey.empty()) {
@@ -42,8 +42,8 @@ SecurityManager::DBPassword SecurityManager::GetDBPassword(const std::string &na
     return password;
 }
 
-bool SecurityManager::SaveDBPassword
-    (const std::string &name, const std::string &path, const SecurityManager::DBPassword &key)
+bool SecurityManager::SaveDBPassword(
+    const std::string& name, const std::string& path, const SecurityManager::DBPassword& key)
 {
     std::vector<uint8_t> pwd(key.GetData(), key.GetData() + key.GetSize());
     SaveKeyToFile(name, path, pwd);
@@ -51,7 +51,7 @@ bool SecurityManager::SaveDBPassword
     return true;
 }
 
-void SecurityManager::DelDBPassword(const std::string &name, const std::string &path)
+void SecurityManager::DelDBPassword(const std::string& name, const std::string& path)
 {
     auto keyPath = path + "/key/" + name + ".key";
     StoreUtil::Remove(keyPath);
@@ -68,12 +68,12 @@ std::vector<uint8_t> SecurityManager::Random(int32_t len)
     return key;
 }
 
-std::vector<uint8_t> SecurityManager::LoadKeyFromFile(const std::string &name, const std::string &path)
+std::vector<uint8_t> SecurityManager::LoadKeyFromFile(const std::string& name, const std::string& path)
 {
     return {};
 }
 
-bool SecurityManager::SaveKeyToFile(const std::string &name, const std::string &path, const std::vector<uint8_t> &key)
+bool SecurityManager::SaveKeyToFile(const std::string& name, const std::string& path, const std::vector<uint8_t>& key)
 {
     return 0;
 }

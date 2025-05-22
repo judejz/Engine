@@ -28,7 +28,7 @@ namespace OHOS {
 using namespace DistributedDB;
 using namespace DistributedDBTest;
 
-std::string GetRandomString(const uint8_t* data, size_t size, size_t len, uint32_t &start)
+std::string GetRandomString(const uint8_t* data, size_t size, size_t len, uint32_t& start)
 {
     std::string res;
     if (size == 0) {
@@ -42,7 +42,7 @@ std::string GetRandomString(const uint8_t* data, size_t size, size_t len, uint32
     return res;
 }
 
-void GetRandomAutoLaunchOption(const uint8_t* data, size_t size, AutoLaunchOption &option)
+void GetRandomAutoLaunchOption(const uint8_t* data, size_t size, AutoLaunchOption& option)
 {
     std::string randomStr = size == 0 ? "" : std::string(data, data + size - 1);
     option.schema = randomStr;
@@ -63,21 +63,21 @@ void CombineTest(const uint8_t* data, size_t size)
         std::string userId = GetRandomString(data, size, len, start);
         std::string storeId = GetRandomString(data, size, len, start);
         std::string dir;
-        (void) KvStoreDelegateManager::GetDatabaseDir(storeId, appId, userId, dir);
-        (void) KvStoreDelegateManager::GetDatabaseDir(storeId, dir);
-        (void) KvStoreDelegateManager::SetProcessLabel(appId, userId);
+        (void)KvStoreDelegateManager::GetDatabaseDir(storeId, appId, userId, dir);
+        (void)KvStoreDelegateManager::GetDatabaseDir(storeId, dir);
+        (void)KvStoreDelegateManager::SetProcessLabel(appId, userId);
         bool syncDualTupleMode = static_cast<bool>(*data);
-        (void) KvStoreDelegateManager::GetKvStoreIdentifier(userId, appId, storeId, syncDualTupleMode);
+        (void)KvStoreDelegateManager::GetKvStoreIdentifier(userId, appId, storeId, syncDualTupleMode);
         AutoLaunchOption option;
         GetRandomAutoLaunchOption(data, size, option);
         option.dataDir = path;
-        (void) KvStoreDelegateManager::EnableKvStoreAutoLaunch(userId, appId, storeId, option, nullptr);
-        (void) KvStoreDelegateManager::DisableKvStoreAutoLaunch(userId, appId, storeId);
+        (void)KvStoreDelegateManager::EnableKvStoreAutoLaunch(userId, appId, storeId, option, nullptr);
+        (void)KvStoreDelegateManager::DisableKvStoreAutoLaunch(userId, appId, storeId);
     }
     DistributedDBToolsTest::RemoveTestDbFiles(path);
     LOGD("End KvDelegateManagerFuzzer");
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

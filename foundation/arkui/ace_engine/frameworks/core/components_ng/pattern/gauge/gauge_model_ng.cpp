@@ -180,8 +180,8 @@ void GaugeModelNG::SetIsShowIndicator(FrameNode* frameNode, bool isShowIndicator
     ACE_UPDATE_NODE_PAINT_PROPERTY(GaugePaintProperty, IsShowIndicator, isShowIndicator, frameNode);
 }
 
-void GaugeModelNG::SetIndicatorIconPath(FrameNode* frameNode,
-    const std::string& iconPath, const std::string& bundleName, const std::string& moduleName)
+void GaugeModelNG::SetIndicatorIconPath(
+    FrameNode* frameNode, const std::string& iconPath, const std::string& bundleName, const std::string& moduleName)
 {
     ACE_UPDATE_NODE_PAINT_PROPERTY(
         GaugePaintProperty, IndicatorIconSourceInfo, ImageSourceInfo(iconPath, bundleName, moduleName), frameNode);
@@ -189,8 +189,8 @@ void GaugeModelNG::SetIndicatorIconPath(FrameNode* frameNode,
 
 void GaugeModelNG::ResetIndicatorIconPath(FrameNode* frameNode)
 {
-    ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(GaugePaintProperty, IndicatorIconSourceInfo,
-        PROPERTY_UPDATE_RENDER, frameNode);
+    ACE_RESET_NODE_PAINT_PROPERTY_WITH_FLAG(
+        GaugePaintProperty, IndicatorIconSourceInfo, PROPERTY_UPDATE_RENDER, frameNode);
 }
 
 void GaugeModelNG::SetIndicatorSpace(FrameNode* frameNode, const Dimension& space)

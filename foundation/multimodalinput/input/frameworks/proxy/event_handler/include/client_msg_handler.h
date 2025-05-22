@@ -48,8 +48,8 @@ protected:
 #ifdef OHOS_BUILD_ENABLE_SWITCH
     int32_t OnSubscribeSwitchEventCallback(const UDSClient& client, NetPacket& pkt);
 #endif // OHOS_BUILD_ENABLE_SWITCH
-#if defined(OHOS_BUILD_ENABLE_KEYBOARD) && (defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || \
-    defined(OHOS_BUILD_ENABLE_MONITOR))
+#if defined(OHOS_BUILD_ENABLE_KEYBOARD) && \
+    (defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR))
     int32_t ReportKeyEvent(const UDSClient& client, NetPacket& pkt);
 #endif // OHOS_BUILD_ENABLE_KEYBOARD && OHOS_BUILD_ENABLE_INTERCEPTOR || OHOS_BUILD_ENABLE_MONITOR
 #if (defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)) && \

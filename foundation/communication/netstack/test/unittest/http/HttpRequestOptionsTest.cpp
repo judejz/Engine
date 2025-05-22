@@ -326,20 +326,20 @@ HWTEST_F(HttpRequestOptionsTest, SetCertificatePinningTest, TestSize.Level1)
 
 HWTEST_F(HttpRequestOptionsTest, TlvEncodeDecodeTest001, TestSize.Level1)
 {
-    DfxMessage msg{};
+    DfxMessage msg {};
     msg.requestBeginTime_ = 0;
     msg.requestEndTime_ = 1;
     msg.requestId_ = "1";
     msg.responseStatusCode_ = 200;
     msg.responseHttpVersion_ = "1.1";
     const int bufferMaxSize = 1 * 256 * 1024;
-    void *data = malloc(bufferMaxSize);
+    void* data = malloc(bufferMaxSize);
     EXPECT_TRUE(data != nullptr);
     uint32_t dataSize = 0;
     auto ret = TlvUtils::Encode(msg, data, dataSize);
     EXPECT_EQ(ret, TLV_OK);
     EXPECT_GT(dataSize, 0);
-    DfxMessage result{};
+    DfxMessage result {};
     ret = TlvUtils::Decode(result, data, dataSize);
     EXPECT_EQ(ret, TLV_OK);
     EXPECT_EQ(msg.requestBeginTime_, result.requestBeginTime_);

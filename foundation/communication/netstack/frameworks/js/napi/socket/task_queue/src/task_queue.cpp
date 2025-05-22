@@ -26,21 +26,20 @@ class Task {
 public:
     Task() : executor(nullptr), callback(nullptr), data(nullptr), priority_(TaskPriority::CLOSE) {}
 
-    Task(TaskPriority priority, AsyncWorkExecutor exec, AsyncWorkCallback call, void *d)
+    Task(TaskPriority priority, AsyncWorkExecutor exec, AsyncWorkCallback call, void* d)
         : executor(exec), callback(call), data(d), priority_(priority)
-    {
-    }
+    {}
 
     ~Task() = default;
 
-    bool operator<(const Task &e) const
+    bool operator<(const Task& e) const
     {
         return priority_ < e.priority_;
     }
 
     AsyncWorkExecutor executor;
     AsyncWorkCallback callback;
-    void *data;
+    void* data;
 
 private:
     TaskPriority priority_;
@@ -54,7 +53,7 @@ std::mutex g_execMutex;
 
 std::mutex g_callbackMutex;
 
-void Executor(napi_env env, void *data)
+void Executor(napi_env env, void* data)
 {
     Task task;
     do {
@@ -68,7 +67,7 @@ void Executor(napi_env env, void *data)
         g_taskExecutorQueue.pop();
     } while (false);
 
-    auto context = static_cast<BaseContext *>(data);
+    auto context = static_cast<BaseContext*>(data);
     context->SetExecOK(true);
     if (task.executor && task.data) {
         task.executor(env, task.data);
@@ -78,12 +77,12 @@ void Executor(napi_env env, void *data)
     g_taskCallbackQueue.push(task);
 }
 
-void Callback(napi_env env, napi_status status, void *data)
+void Callback(napi_env env, napi_status status, void* data)
 {
     (void)status;
 
-    auto deleter = [](BaseContext *context) { delete context; };
-    std::unique_ptr<BaseContext, decltype(deleter)> context(static_cast<BaseContext *>(data), deleter);
+    auto deleter = [](BaseContext* context) { delete context; };
+    std::unique_ptr<BaseContext, decltype(deleter)> context(static_cast<BaseContext*>(data), deleter);
 
     if (!context->IsExecOK()) {
         NETSTACK_LOGI("new async work again to read the task queue");
@@ -108,7 +107,7 @@ void Callback(napi_env env, napi_status status, void *data)
     }
 }
 
-void PushTask(TaskPriority priority, AsyncWorkExecutor executor, AsyncWorkCallback callback, void *data)
+void PushTask(TaskPriority priority, AsyncWorkExecutor executor, AsyncWorkCallback callback, void* data)
 {
     std::lock_guard<std::mutex> lock(g_execMutex);
 

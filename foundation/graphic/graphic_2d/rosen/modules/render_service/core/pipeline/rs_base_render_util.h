@@ -62,8 +62,8 @@ struct BufferDrawParam {
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
 
     Drawing::Matrix matrix; // for moving canvas to layer(surface)'s leftTop point.
-    Drawing::Rect srcRect; // surface's bufferSize
-    Drawing::Rect dstRect; // surface's boundsSize
+    Drawing::Rect srcRect;  // surface's bufferSize
+    Drawing::Rect dstRect;  // surface's boundsSize
 
     Vector4f cornerRadius;
     RRect clipRRect;
@@ -81,8 +81,8 @@ struct BufferDrawParam {
     bool useBilinearInterpolation = false;
     ScreenId screenId = INVALID_SCREEN_ID;
     std::vector<GraphicHDRMetaData> metaDatas = {}; // static meta datas for HDR10
-    GraphicHDRMetaDataSet metaDataSet; // dynamic meta datas for HDR10+, HDR VIVID
-    uint32_t threadIndex = UNI_MAIN_THREAD_INDEX; // use to decide eglimage unmap thread index
+    GraphicHDRMetaDataSet metaDataSet;              // dynamic meta datas for HDR10+, HDR VIVID
+    uint32_t threadIndex = UNI_MAIN_THREAD_INDEX;   // use to decide eglimage unmap thread index
 #ifdef USE_VIDEO_PROCESSING_ENGINE
     float screenBrightnessNits = DEFAULT_SCREEN_LIGHT_NITS;
 #endif
@@ -93,7 +93,7 @@ using WriteToPngParam = struct {
     uint32_t height;
     uint32_t stride;
     uint32_t bitDepth;
-    const uint8_t *data;
+    const uint8_t* data;
 };
 
 enum class ColorFilterMode {
@@ -115,14 +115,13 @@ public:
     static void SetNeedClient(bool flag);
     static bool IsBufferValid(const sptr<SurfaceBuffer>& buffer);
     static BufferRequestConfig GetFrameBufferRequestConfig(const ScreenInfo& screenInfo, bool isPhysical = true,
-        bool isProtected = false,
-        GraphicColorGamut colorGamut = GRAPHIC_COLOR_GAMUT_SRGB,
+        bool isProtected = false, GraphicColorGamut colorGamut = GRAPHIC_COLOR_GAMUT_SRGB,
         GraphicPixelFormat pixelFormat = GRAPHIC_PIXEL_FMT_RGBA_8888);
 
     static GraphicTransformType GetSurfaceBufferTransformType(
         const sptr<IConsumerSurface>& consumer, const sptr<SurfaceBuffer>& buffer);
-    static Drawing::Matrix GetSurfaceTransformMatrix(GraphicTransformType rotationTransform, const RectF &bounds,
-        const RectF &bufferBounds = {0.0f, 0.0f, 0.0f, 0.0f}, Gravity gravity = Gravity::RESIZE);
+    static Drawing::Matrix GetSurfaceTransformMatrix(GraphicTransformType rotationTransform, const RectF& bounds,
+        const RectF& bufferBounds = { 0.0f, 0.0f, 0.0f, 0.0f }, Gravity gravity = Gravity::RESIZE);
     static Drawing::Matrix GetGravityMatrix(Gravity gravity, const sptr<SurfaceBuffer>& buffer, const RectF& bounds);
     static void SetPropertiesForCanvas(RSPaintFilterCanvas& canvas, const BufferDrawParam& params);
     static Drawing::ColorType GetColorTypeFromBufferFormat(int32_t pixelFmt);
@@ -152,8 +151,8 @@ public:
     static bool WriteSurfaceBufferToPng(sptr<SurfaceBuffer>& buffer, uint64_t id = 0);
 
     static bool WritePixelMapToPng(Media::PixelMap& pixelMap);
-    static void DealWithSurfaceRotationAndGravity(GraphicTransformType transform, Gravity gravity,
-        RectF& localBounds, BufferDrawParam& params, RSSurfaceRenderParams* nodeParams = nullptr);
+    static void DealWithSurfaceRotationAndGravity(GraphicTransformType transform, Gravity gravity, RectF& localBounds,
+        BufferDrawParam& params, RSSurfaceRenderParams* nodeParams = nullptr);
     static void FlipMatrix(GraphicTransformType transform, BufferDrawParam& params);
 
     // GraphicTransformType has two attributes: rotation and flip, it take out one of the attributes separately
@@ -165,22 +164,23 @@ public:
     static GraphicTransformType ClockwiseToAntiClockwiseTransform(GraphicTransformType transform);
     static int RotateEnumToInt(ScreenRotation rotation);
     static int RotateEnumToInt(GraphicTransformType rotation);
-    static GraphicTransformType RotateEnumToInt(int angle,
-        GraphicTransformType flip = GraphicTransformType::GRAPHIC_ROTATE_NONE);
+    static GraphicTransformType RotateEnumToInt(
+        int angle, GraphicTransformType flip = GraphicTransformType::GRAPHIC_ROTATE_NONE);
     static bool WriteCacheImageRenderNodeToPng(std::shared_ptr<Drawing::Surface> surface, std::string debugInfo);
     static bool WriteCacheImageRenderNodeToPng(std::shared_ptr<Drawing::Image> image, std::string debugInfo);
 
     static int GetAccumulatedBufferCount();
     static void IncAcquiredBufferCount();
     static void DecAcquiredBufferCount();
+
 private:
-    static bool CreateYuvToRGBABitMap(sptr<OHOS::SurfaceBuffer> buffer, std::vector<uint8_t>& newBuffer,
-        Drawing::Bitmap& bitmap);
+    static bool CreateYuvToRGBABitMap(
+        sptr<OHOS::SurfaceBuffer> buffer, std::vector<uint8_t>& newBuffer, Drawing::Bitmap& bitmap);
     static bool CreateNewColorGamutBitmap(sptr<OHOS::SurfaceBuffer> buffer, std::vector<uint8_t>& newBuffer,
         Drawing::Bitmap& bitmap, GraphicColorGamut srcGamut, GraphicColorGamut dstGamut,
         const std::vector<GraphicHDRMetaData>& metaDatas = {});
     static bool CreateBitmap(sptr<OHOS::SurfaceBuffer> buffer, Drawing::Bitmap& bitmap);
-    static bool WriteToPng(const std::string &filename, const WriteToPngParam &param);
+    static bool WriteToPng(const std::string& filename, const WriteToPngParam& param);
 
     static bool enableClient;
 

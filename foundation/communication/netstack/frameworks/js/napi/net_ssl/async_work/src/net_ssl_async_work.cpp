@@ -20,12 +20,12 @@
 #include "net_ssl_exec.h"
 
 namespace OHOS::NetStack::Ssl {
-void NetSslAsyncWork::ExecVerify(napi_env env, void *data)
+void NetSslAsyncWork::ExecVerify(napi_env env, void* data)
 {
     BaseAsyncWork::ExecAsyncWork<CertContext, SslExec::ExecVerify>(env, data);
 }
 
-void NetSslAsyncWork::VerifyCallback(napi_env env, napi_status status, void *data)
+void NetSslAsyncWork::VerifyCallback(napi_env env, napi_status status, void* data)
 {
     BaseAsyncWork::AsyncWorkCallback<CertContext, SslExec::VerifyCallback>(env, status, data);
 }

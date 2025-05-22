@@ -86,8 +86,7 @@ void Matrix2D::Rotate(TransformParam& param, double degree, double rx, double ry
     ConvertToTransformParam(param, skMatrix);
 }
 
-Matrix4 SetMatrixPolyToPoly(
-    const Matrix4& matrix, const std::vector<OHOS::Ace::NG::PointT<int32_t>>& totalPoint)
+Matrix4 SetMatrixPolyToPoly(const Matrix4& matrix, const std::vector<OHOS::Ace::NG::PointT<int32_t>>& totalPoint)
 {
     auto matrix3d = OHOS::Rosen::Drawing::Matrix();
     /**
@@ -96,7 +95,7 @@ Matrix4 SetMatrixPolyToPoly(
      * [d e f] -> [d e 0 f]
      * [g h i]    [0 0 1 0]
      *            [g h 0 i]
-    */
+     */
     matrix3d.SetMatrix(matrix.Get(0, 0), matrix.Get(1, 0), matrix.Get(3, 0), matrix.Get(0, 1), matrix.Get(1, 1),
         matrix.Get(3, 1), matrix.Get(0, 3), matrix.Get(1, 3), matrix.Get(3, 3));
     size_t arrayLength = totalPoint.size() / 2;
@@ -116,4 +115,3 @@ Matrix4 SetMatrixPolyToPoly(
     return retMatrix4;
 }
 } // namespace OHOS::Ace::NG
-

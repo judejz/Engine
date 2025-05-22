@@ -31,28 +31,29 @@ public:
     void LocalDataChanged(int notifyEvent) override;
 
     // Remote data changed callback
-    void RemoteDataChanged(const std::string &device) override;
+    void RemoteDataChanged(const std::string& device) override;
 
-    void TriggerSubscribe(const std::string &device, const QuerySyncObject &query);
+    void TriggerSubscribe(const std::string& device, const QuerySyncObject& query);
 
     SyncerBasicInfo DumpSyncerBasicInfo() override;
 
 protected:
-    int SyncConditionCheck(const SyncParma &param, const ISyncEngine *engine, ISyncInterface *storage) const override;
+    int SyncConditionCheck(const SyncParma& param, const ISyncEngine* engine, ISyncInterface* storage) const override;
 
     // Init the Sync engine
-    int InitSyncEngine(ISyncInterface *syncInterface) override;
+    int InitSyncEngine(ISyncInterface* syncInterface) override;
 
-    void TriggerAddSubscribeAsync(ISyncInterface *syncInterface);
+    void TriggerAddSubscribeAsync(ISyncInterface* syncInterface);
+
 private:
     // if trigger full sync, no need to trigger query sync again
-    bool TryFullSync(const std::vector<std::string> &devices);
+    bool TryFullSync(const std::vector<std::string>& devices);
 
-    void TriggerSubQuerySync(const std::vector<std::string> &devices);
+    void TriggerSubQuerySync(const std::vector<std::string>& devices);
 
     bool autoSyncEnable_;
     std::atomic<bool> triggerSyncTask_;
 };
 } // namespace DistributedDB
 
-#endif  // KV_SYNCER_H
+#endif // KV_SYNCER_H

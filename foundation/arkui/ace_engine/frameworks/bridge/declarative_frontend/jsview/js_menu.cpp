@@ -201,19 +201,16 @@ void JSMenu::SetExpandingMode(const JSCallbackInfo& info)
     }
 
     auto mode = static_cast<SubMenuExpandingMode>(info[0]->ToNumber<int32_t>());
-    auto expandingMode =
-        mode == SubMenuExpandingMode::EMBEDDED
-            ? NG::SubMenuExpandingMode::EMBEDDED
-            : mode == SubMenuExpandingMode::STACK
-                ? NG::SubMenuExpandingMode::STACK
-                : NG::SubMenuExpandingMode::SIDE;
-                
+    auto expandingMode = mode == SubMenuExpandingMode::EMBEDDED ? NG::SubMenuExpandingMode::EMBEDDED
+                         : mode == SubMenuExpandingMode::STACK  ? NG::SubMenuExpandingMode::STACK
+                                                                : NG::SubMenuExpandingMode::SIDE;
+
     MenuModel::GetInstance()->SetExpandingMode(expandingMode);
 }
 
 void JSMenu::SetItemGroupDivider(const JSCallbackInfo& args)
 {
-    auto divider = V2::ItemDivider{
+    auto divider = V2::ItemDivider {
         .strokeWidth = Dimension(0.0f, DimensionUnit::INVALID),
         .color = Color::FOREGROUND,
     };

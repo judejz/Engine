@@ -27,27 +27,27 @@ using namespace OHOS;
 using namespace OHOS::Media;
 using namespace testing::ext;
 namespace {
-OH_AVCodec *venc_ = NULL;
+OH_AVCodec* venc_ = NULL;
 constexpr uint32_t DEFAULT_WIDTH = 1920;
 constexpr uint32_t DEFAULT_HEIGHT = 1080;
 constexpr uint32_t CODEC_NAME_SIZE = 128;
 char g_codecName[CODEC_NAME_SIZE] = {};
-OH_AVCapability *cap = nullptr;
-OHOS::Media::VEncSignal *signal_ = nullptr;
-OH_AVFormat *format;
-void onError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+OH_AVCapability* cap = nullptr;
+OHOS::Media::VEncSignal* signal_ = nullptr;
+OH_AVFormat* format;
+void onError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     cout << "Error errorCode=" << errorCode << endl;
 };
 
-void onStreamChanged(OH_AVCodec *codec, OH_AVFormat *fmt, void *userData)
+void onStreamChanged(OH_AVCodec* codec, OH_AVFormat* fmt, void* userData)
 {
     cout << "stream Changed" << endl;
 };
 
-void onNeedInputData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void onNeedInputData(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
-    VEncSignal *signal = static_cast<VEncSignal *>(userData);
+    VEncSignal* signal = static_cast<VEncSignal*>(userData);
     if (signal == nullptr) {
         return;
     }
@@ -58,10 +58,10 @@ void onNeedInputData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void 
     cout << "need input data" << endl;
 };
 
-void onNewOutputData(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
+void onNewOutputData(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     cout << "output data" << endl;
-    VEncSignal *signal = static_cast<VEncSignal *>(userData);
+    VEncSignal* signal = static_cast<VEncSignal*>(userData);
     if (signal == nullptr) {
         return;
     }
@@ -90,7 +90,7 @@ public:
 void HwEncApiNdkTest::SetUpTestCase()
 {
     cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-    const char *TMP_CODEC_NAME = OH_AVCapability_GetName(cap);
+    const char* TMP_CODEC_NAME = OH_AVCapability_GetName(cap);
     if (memcpy_s(g_codecName, sizeof(g_codecName), TMP_CODEC_NAME, strlen(TMP_CODEC_NAME)) != 0) {
         cout << "memcpy failed" << endl;
     }
@@ -189,7 +189,7 @@ HWTEST_F(HwEncApiNdkTest, VIDEO_ENCODE_ILLEGAL_PARA_0600, TestSize.Level2)
     cb_.onNeedInputData = onNeedInputData;
     cb_.onNeedOutputData = onNewOutputData;
 
-    ASSERT_EQ(AV_ERR_INVALID_VAL, OH_VideoEncoder_SetCallback(NULL, cb_, static_cast<void *>(signal_)));
+    ASSERT_EQ(AV_ERR_INVALID_VAL, OH_VideoEncoder_SetCallback(NULL, cb_, static_cast<void*>(signal_)));
 }
 
 /**
@@ -207,7 +207,7 @@ HWTEST_F(HwEncApiNdkTest, VIDEO_ENCODE_ILLEGAL_PARA_0700, TestSize.Level2)
     cb2_.onStreamChanged = NULL;
     cb2_.onNeedInputData = NULL;
     cb2_.onNeedOutputData = NULL;
-    ASSERT_EQ(AV_ERR_OK, OH_VideoEncoder_SetCallback(venc_, cb2_, static_cast<void *>(signal_)));
+    ASSERT_EQ(AV_ERR_OK, OH_VideoEncoder_SetCallback(venc_, cb2_, static_cast<void*>(signal_)));
 }
 
 /**
@@ -484,7 +484,7 @@ HWTEST_F(HwEncApiNdkTest, VIDEO_ENCODE_API_0100, TestSize.Level2)
 {
     venc_ = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
     ASSERT_NE(venc_, NULL);
-    OH_AVCodec *venc_2 = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+    OH_AVCodec* venc_2 = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
     ASSERT_NE(venc_2, NULL);
     OH_VideoEncoder_Destroy(venc_2);
     venc_2 = nullptr;
@@ -499,7 +499,7 @@ HWTEST_F(HwEncApiNdkTest, VIDEO_ENCODE_API_3100, TestSize.Level2)
 {
     venc_ = OH_VideoEncoder_CreateByName(g_codecName);
     ASSERT_NE(venc_, NULL);
-    OH_AVCodec *venc_2 = OH_VideoEncoder_CreateByName(g_codecName);
+    OH_AVCodec* venc_2 = OH_VideoEncoder_CreateByName(g_codecName);
     ASSERT_NE(venc_2, NULL);
     OH_VideoEncoder_Destroy(venc_2);
     venc_2 = nullptr;
@@ -629,7 +629,7 @@ HWTEST_F(HwEncApiNdkTest, VIDEO_ENCODE_API_0600, TestSize.Level2)
     cb_.onStreamChanged = onStreamChanged;
     cb_.onNeedInputData = onNeedInputData;
     cb_.onNeedOutputData = onNewOutputData;
-    ASSERT_EQ(AV_ERR_OK, OH_VideoEncoder_SetCallback(venc_, cb_, static_cast<void *>(signal_)));
+    ASSERT_EQ(AV_ERR_OK, OH_VideoEncoder_SetCallback(venc_, cb_, static_cast<void*>(signal_)));
 
     ASSERT_EQ(AV_ERR_OK, OH_VideoEncoder_Start(venc_));
     unique_lock<mutex> lock(signal_->inMutex_);
@@ -708,7 +708,7 @@ HWTEST_F(HwEncApiNdkTest, VIDEO_ENCODE_API_0900, TestSize.Level2)
 {
     venc_ = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
     ASSERT_NE(venc_, NULL);
-    OH_AVCodec *venc_2 = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
+    OH_AVCodec* venc_2 = OH_VideoEncoder_CreateByMime(OH_AVCODEC_MIMETYPE_VIDEO_AVC);
     ASSERT_NE(venc_2, NULL);
     ASSERT_EQ(AV_ERR_OK, OH_VideoEncoder_Destroy(venc_2));
     venc_2 = nullptr;

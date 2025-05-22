@@ -36,7 +36,7 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 std::mutex StreamNExporter::mutex;
-std::shared_ptr<FILE> StreamNExporter::GetFilePtr(StreamEntity *streamEntity)
+std::shared_ptr<FILE> StreamNExporter::GetFilePtr(StreamEntity* streamEntity)
 {
     std::lock_guard<std::mutex> lock(mutex);
     if (streamEntity) {
@@ -135,8 +135,7 @@ napi_value StreamNExporter::ReadSync(napi_env env, napi_callback_info cbInfo)
         return nullptr;
     }
 
-    auto [succ, buf, len, offset] =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
+    auto [succ, buf, len, offset] = CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
     if (!succ) {
         HILOGE("Failed to resolve buf and options");
         return nullptr;
@@ -224,7 +223,7 @@ napi_value StreamNExporter::WriteSync(napi_env env, napi_callback_info cbInfo)
     return NVal::CreateInt64(env, static_cast<int64_t>(writeLen)).val_;
 }
 
-static napi_value WriteExec(napi_env env, NFuncArg &funcArg, shared_ptr<FILE> fp)
+static napi_value WriteExec(napi_env env, NFuncArg& funcArg, shared_ptr<FILE> fp)
 {
     auto [succ, bufGuard, buf, len, offset] =
         CommonFunc::GetWriteArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
@@ -266,8 +265,8 @@ static napi_value WriteExec(napi_env env, NFuncArg &funcArg, shared_ptr<FILE> fp
         return { NVal::CreateInt64(env, static_cast<int64_t>(arg->actLen)) };
     };
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_STREAM_WRITE_NAME, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD);
@@ -295,10 +294,9 @@ napi_value StreamNExporter::Write(napi_env env, napi_callback_info cbInfo)
     return WriteExec(env, funcArg, fp);
 }
 
-static napi_value ReadExec(napi_env env, NFuncArg &funcArg, shared_ptr<FILE> fp)
+static napi_value ReadExec(napi_env env, NFuncArg& funcArg, shared_ptr<FILE> fp)
 {
-    auto [succ, buf, len, offset] =
-        CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
+    auto [succ, buf, len, offset] = CommonFunc::GetReadArg(env, funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]);
     if (!succ) {
         HILOGE("Failed to resolve buf and options");
         NError(EINVAL).ThrowErr(env);
@@ -340,8 +338,8 @@ static napi_value ReadExec(napi_env env, NFuncArg &funcArg, shared_ptr<FILE> fp)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_STREAM_READ_NAME, cbExec, cbCompl).val_;
     } else {
         int cbIdx = ((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD);
@@ -392,9 +390,7 @@ napi_value StreamNExporter::Close(napi_env env, napi_callback_info cbInfo)
         NError(EINVAL).ThrowErr(env);
         return nullptr;
     }
-    auto cbExec = []() -> NError {
-        return NError(ERRNO_NOERR);
-    };
+    auto cbExec = []() -> NError { return NError(ERRNO_NOERR); };
 
     auto cbCompl = [](napi_env env, NError err) -> NVal {
         if (err) {

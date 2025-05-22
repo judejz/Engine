@@ -22,11 +22,11 @@
 namespace OHOS {
 namespace NetManagerStandard {
 struct BroadcastInfo {
-    std::string     action;
-    std::string     data;
-    std::string     permission;
-    int32_t         code;
-    bool            ordered;
+    std::string action;
+    std::string data;
+    std::string permission;
+    int32_t code;
+    bool ordered;
     BroadcastInfo() : code(0), ordered(true) {}
 };
 
@@ -35,23 +35,23 @@ class BroadcastManager {
     ~BroadcastManager();
 
 public:
-    static BroadcastManager &GetInstance()
+    static BroadcastManager& GetInstance()
     {
         static BroadcastManager instance;
         return instance;
     }
 
-    bool SendBroadcast(const BroadcastInfo &info, const std::map<std::string, bool> &param);
+    bool SendBroadcast(const BroadcastInfo& info, const std::map<std::string, bool>& param);
 
-    bool SendBroadcast(const BroadcastInfo &info, const std::map<std::string, int32_t> &param);
+    bool SendBroadcast(const BroadcastInfo& info, const std::map<std::string, int32_t>& param);
 
-    bool SendBroadcast(const BroadcastInfo &info, const std::map<std::string, int64_t> &param);
+    bool SendBroadcast(const BroadcastInfo& info, const std::map<std::string, int64_t>& param);
 
-    bool SendBroadcast(const BroadcastInfo &info, const std::map<std::string, std::string> &param);
+    bool SendBroadcast(const BroadcastInfo& info, const std::map<std::string, std::string>& param);
 
 private:
-    template <typename T>
-    bool SendBroadcastEx(const BroadcastInfo &info, const std::map<std::string, T> &param);
+    template<typename T>
+    bool SendBroadcastEx(const BroadcastInfo& info, const std::map<std::string, T>& param);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

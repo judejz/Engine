@@ -70,7 +70,7 @@ struct NetStack_CertBlob {
     /** Certificate content length */
     uint32_t size;
     /** Certificate content */
-    uint8_t *data;
+    uint8_t* data;
 };
 
 typedef enum NetStack_CertificatePinningKind {
@@ -85,12 +85,12 @@ typedef struct NetStack_CertificatePinning {
     NetStack_CertificatePinningKind kind;
     NetStack_HashAlgorithm hashAlgorithm;
     union {
-        char *publicKeyHash;
+        char* publicKeyHash;
     };
 } NetStack_CertificatePinning;
 
 typedef struct NetStack_Certificates {
-    char **content;
+    char** content;
     size_t length;
 } NetStack_Certificates;
 

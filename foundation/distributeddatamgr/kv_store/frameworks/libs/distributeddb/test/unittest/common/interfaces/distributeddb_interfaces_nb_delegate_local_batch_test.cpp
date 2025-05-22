@@ -30,63 +30,61 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    KvStoreConfig g_config;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
+string g_testDir;
+KvStoreConfig g_config;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
 
-    const int OBSERVER_SLEEP_TIME = 100;
-    const int BATCH_PRESET_SIZE_TEST = 10;
-    const int DIVIDE_BATCH_PRESET_SIZE = 5;
-    const int VALUE_OFFSET = 5;
-    const int DEFAULT_KEY_VALUE_SIZE = 10;
+const int OBSERVER_SLEEP_TIME = 100;
+const int BATCH_PRESET_SIZE_TEST = 10;
+const int DIVIDE_BATCH_PRESET_SIZE = 5;
+const int VALUE_OFFSET = 5;
+const int DEFAULT_KEY_VALUE_SIZE = 10;
 
-    const Key KEY1{'k', 'e', 'y', '1'};
-    const Key KEY2{'k', 'e', 'y', '2'};
-    const Value VALUE1{'v', 'a', 'l', 'u', 'e', '1'};
-    const Value VALUE2{'v', 'a', 'l', 'u', 'e', '2'};
+const Key KEY1 { 'k', 'e', 'y', '1' };
+const Key KEY2 { 'k', 'e', 'y', '2' };
+const Value VALUE1 { 'v', 'a', 'l', 'u', 'e', '1' };
+const Value VALUE2 { 'v', 'a', 'l', 'u', 'e', '2' };
 
-    const std::string VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"STRICT\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_name1\":\"BOOL\","
-            "\"field_name2\":\"INTEGER, NOT NULL\""
-        "},"
-        "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
+const std::string VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                               "\"SCHEMA_MODE\":\"STRICT\","
+                                               "\"SCHEMA_DEFINE\":{"
+                                               "\"field_name1\":\"BOOL\","
+                                               "\"field_name2\":\"INTEGER, NOT NULL\""
+                                               "},"
+                                               "\"SCHEMA_INDEXES\":[\"$.field_name1\"]}";
 
-    CipherPassword g_passwd;
-    KvStoreNbDelegate::Option g_strictOpt = {
-        true, false, false, CipherType::DEFAULT, g_passwd,
-        VALID_SCHEMA_STRICT_DEFINE
-    };
+CipherPassword g_passwd;
+KvStoreNbDelegate::Option g_strictOpt = { true, false, false, CipherType::DEFAULT, g_passwd,
+    VALID_SCHEMA_STRICT_DEFINE };
 
-    // the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+// the type of g_kvNbDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
-    static void CreatEntrys(int recordSize, vector<Key> &keys, vector<Value> &values, vector<Entry> &entries)
-    {
-        keys.clear();
-        values.clear();
-        entries.clear();
-        for (int i = 0; i < recordSize; i++) {
-            string temp = to_string(i);
-            Entry entry;
-            Key keyTemp;
-            Value valueTemp;
-            for (auto &iter : temp) {
-                entry.key.push_back(iter);
-                entry.value.push_back(iter);
-                keyTemp.push_back(iter);
-                valueTemp.push_back(iter);
-            }
-            keys.push_back(keyTemp);
-            values.push_back(valueTemp);
-            entries.push_back(entry);
+static void CreatEntrys(int recordSize, vector<Key>& keys, vector<Value>& values, vector<Entry>& entries)
+{
+    keys.clear();
+    values.clear();
+    entries.clear();
+    for (int i = 0; i < recordSize; i++) {
+        string temp = to_string(i);
+        Entry entry;
+        Key keyTemp;
+        Value valueTemp;
+        for (auto& iter : temp) {
+            entry.key.push_back(iter);
+            entry.value.push_back(iter);
+            keyTemp.push_back(iter);
+            valueTemp.push_back(iter);
         }
+        keys.push_back(keyTemp);
+        values.push_back(valueTemp);
+        entries.push_back(entry);
     }
 }
+} // namespace
 
 class DistributedDBInterfacesNBDelegateLocalBatchTest : public testing::Test {
 public:
@@ -126,19 +124,19 @@ void DistributedDBInterfacesNBDelegateLocalBatchTest::TearDown(void)
 }
 
 /**
-  * @tc.name: PutLocalBatch001
-  * @tc.desc: This test case use to verify the PutLocalBatch interface function
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: PutLocalBatch001
+ * @tc.desc: This test case use to verify the PutLocalBatch interface function
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, PutLocalBatch001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Get singleVer kvStore by GetKvStore.
      * @tc.expected: step1. Get database success.
      */
-    const KvStoreNbDelegate::Option option = {true, true};
+    const KvStoreNbDelegate::Option option = { true, true };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_PutLocalBatch_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -171,19 +169,19 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, PutLocalBatch001, Test
 }
 
 /**
-  * @tc.name: PutLocalBatch002
-  * @tc.desc: This testCase use to verify the PutLocalBatch and DeleteLocalBatch function while conn is nullptr
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: caihaoting
-  */
+ * @tc.name: PutLocalBatch002
+ * @tc.desc: This testCase use to verify the PutLocalBatch and DeleteLocalBatch function while conn is nullptr
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: caihaoting
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, PutLocalBatch002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Get singleVer kvStore by GetKvStore.
      * @tc.expected: step1. Get database success.
      */
-    const KvStoreNbDelegate::Option option = {true, true};
+    const KvStoreNbDelegate::Option option = { true, true };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_PutLocalBatch_002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -201,7 +199,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, PutLocalBatch002, Test
         entries.push_back(entry);
     }
 
-    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl *>(g_kvNbDelegatePtr);
+    auto kvStoreImpl = static_cast<KvStoreNbDelegateImpl*>(g_kvNbDelegatePtr);
     EXPECT_EQ(kvStoreImpl->Close(), OK);
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocalBatch(entries), DB_ERROR);
     vector<Key> keys;
@@ -214,12 +212,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, PutLocalBatch002, Test
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatch001
-  * @tc.desc: Check for illegal parameters
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatch001
+ * @tc.desc: Check for illegal parameters
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch001, TestSize.Level1)
 {
     /**
@@ -233,11 +231,11 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
     DistributedDBToolsUnitTest::GetRandomKeyValue(illegalKey, DBConstant::MAX_KEY_SIZE + 1); // 1K + 1
     Value illegalValue;
     DistributedDBToolsUnitTest::GetRandomKeyValue(illegalValue, DBConstant::MAX_VALUE_SIZE + 1); // 4M + 1
-    vector<Entry> entrysKeyIllegal = {KV_ENTRY_1, KV_ENTRY_2, {illegalKey, VALUE_3}};
-    vector<Entry> entrysValueIllegal = {KV_ENTRY_1, KV_ENTRY_2, {KEY_3, illegalValue}};
-    vector<Entry> entrysIllegal = {KV_ENTRY_1, KV_ENTRY_2, {illegalKey, illegalValue}};
+    vector<Entry> entrysKeyIllegal = { KV_ENTRY_1, KV_ENTRY_2, { illegalKey, VALUE_3 } };
+    vector<Entry> entrysValueIllegal = { KV_ENTRY_1, KV_ENTRY_2, { KEY_3, illegalValue } };
+    vector<Entry> entrysIllegal = { KV_ENTRY_1, KV_ENTRY_2, { illegalKey, illegalValue } };
 
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatch_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -256,15 +254,15 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatch002
-  * @tc.desc: PutLocalBatch normal insert function test.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatch002
+ * @tc.desc: PutLocalBatch normal insert function test.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch002, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatch_002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -284,10 +282,10 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
         entry.value.push_back(i);
         entrysMaxNumber.push_back(entry);
     }
-    Key keyTemp = {'1', '1'};
+    Key keyTemp = { '1', '1' };
     Value valueTemp;
-    Entry entryTemp = {keyTemp, VALUE_1};
-    vector<Entry> entrysOneRecord = {entryTemp};
+    Entry entryTemp = { keyTemp, VALUE_1 };
+    vector<Entry> entrysOneRecord = { entryTemp };
     vector<Entry> entrysOverSize = entrysMaxNumber;
     entrysOverSize.push_back(entryTemp);
     /**
@@ -306,7 +304,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
     EXPECT_EQ(g_kvNbDelegatePtr->GetLocal(keyTemp, valueTemp), OK);
     EXPECT_EQ(valueTemp, VALUE_1);
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocalBatch(entrysMaxNumber), OK);
-     /**
+    /**
      * @tc.steps: step4. Use get check the result of Vect3.
      * @tc.expected: step4. Return OK and get the correct value.
      */
@@ -321,15 +319,15 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatch003
-  * @tc.desc: Check interface atomicity
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatch003
+ * @tc.desc: Check interface atomicity
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch003, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatch_003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -364,9 +362,9 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
     g_kvNbDelegatePtr = nullptr;
 }
 
-static void PreparePutLocalBatch004(vector<Entry> &entrys1, vector<Entry> &entrys2, vector<Entry> &entrys3)
+static void PreparePutLocalBatch004(vector<Entry>& entrys1, vector<Entry>& entrys2, vector<Entry>& entrys3)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatch_004", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -395,12 +393,12 @@ static void PreparePutLocalBatch004(vector<Entry> &entrys1, vector<Entry> &entry
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatch004
-  * @tc.desc: Check interface data insertion and update functions.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatch004
+ * @tc.desc: Check interface data insertion and update functions.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch004, TestSize.Level1)
 {
     /**
@@ -485,15 +483,15 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 }
 
 /**
-  * @tc.name: SingleVerDeleteLocalBatch001
-  * @tc.desc: Check for illegal parameters.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerDeleteLocalBatch001
+ * @tc.desc: Check for illegal parameters.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerDeleteLocalBatch001, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_SingleVerDeleteLocalBatch_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -584,15 +582,15 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerDeleteLocalBa
 }
 
 /**
-  * @tc.name: SingleVerDeleteLocalBatch002
-  * @tc.desc: Check normal delete batch ability.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerDeleteLocalBatch002
+ * @tc.desc: Check normal delete batch ability.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerDeleteLocalBatch002, TestSize.Level1)
 {
-    const KvStoreNbDelegate::Option option = {true, false};
+    const KvStoreNbDelegate::Option option = { true, false };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("distributed_SingleVerDeleteLocalBatch_002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -656,24 +654,24 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerDeleteLocalBa
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatchObserver001
-  * @tc.desc: Test the observer function of PutLocalBatch() interface.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatchObserver001
+ * @tc.desc: Test the observer function of PutLocalBatch() interface.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatchObserver001, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Get the nb delegate.
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatchObserver_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -723,24 +721,24 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatchObserver002
-  * @tc.desc: Test the observer function of PutLocalBatch() for invalid input.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatchObserver002
+ * @tc.desc: Test the observer function of PutLocalBatch() for invalid input.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatchObserver002, TestSize.Level4)
 {
     /**
      * @tc.steps:step1. Get the nb delegate.
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatchObserver_002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -759,8 +757,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 
     vector<Entry> entrysInvalid;
     vector<Key> keysInvalid;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrysInvalid, keysInvalid,
-        DBConstant::MAX_KEY_SIZE + 10);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrysInvalid, keysInvalid, DBConstant::MAX_KEY_SIZE + 10);
     EXPECT_EQ(entrysInvalid.size(), 10UL);
     entrys2[0].key = entrysInvalid[0].key;
 
@@ -799,24 +797,24 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatchObserver003
-  * @tc.desc: Test the observer function of PutLocalBatch() update function.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatchObserver003
+ * @tc.desc: Test the observer function of PutLocalBatch() update function.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatchObserver003, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Get the nb delegate.
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatchObserver_003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -842,8 +840,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
      */
     vector<Entry> entrysUpdate;
     vector<Key> keysUpdate;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrysUpdate, keysUpdate, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 10);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrysUpdate, keysUpdate, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 10);
 
     EXPECT_EQ(entrysUpdate.size(), 10UL);
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocalBatch(entrysUpdate), OK);
@@ -867,24 +865,24 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 }
 
 /**
-  * @tc.name: SingleVerPutLocalBatchObserver004
-  * @tc.desc: Test the observer function of PutLocalBatch(), same keys handle.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerPutLocalBatchObserver004
+ * @tc.desc: Test the observer function of PutLocalBatch(), same keys handle.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatchObserver004, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Get the nb delegate.
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("distributed_SingleVerPutLocalBatchObserver_004", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -901,8 +899,8 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
     DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys1, keys1);
     vector<Entry> entrys2;
     vector<Key> keys2;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys2, keys2, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 10);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrys2, keys2, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 10);
     entrys1.insert(entrys1.end(), entrys2.begin(), entrys2.end());
 
     EXPECT_EQ(entrys1.size(), 20UL);
@@ -913,12 +911,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 
     vector<Entry> entrys3;
     vector<Key> keys3;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys3, keys3, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 20);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrys3, keys3, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 20);
     vector<Entry> entrys4;
     vector<Key> keys4;
-    DistributedDBUnitTest::GenerateRecords(BATCH_PRESET_SIZE_TEST, entrys4, keys4, DEFAULT_KEY_VALUE_SIZE,
-        DEFAULT_KEY_VALUE_SIZE + 30);
+    DistributedDBUnitTest::GenerateRecords(
+        BATCH_PRESET_SIZE_TEST, entrys4, keys4, DEFAULT_KEY_VALUE_SIZE, DEFAULT_KEY_VALUE_SIZE + 30);
     entrys3.insert(entrys3.end(), entrys4.begin(), entrys4.end());
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocalBatch(entrys3), OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(OBSERVER_SLEEP_TIME));
@@ -943,24 +941,24 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerPutLocalBatch
 }
 
 /**
-  * @tc.name: SingleVerDeleteLocalBatchObserver001
-  * @tc.desc: Test the observer function of DeleteLocalBatch() interface.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: SingleVerDeleteLocalBatchObserver001
+ * @tc.desc: Test the observer function of DeleteLocalBatch() interface.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerDeleteLocalBatchObserver001, TestSize.Level1)
 {
     /**
      * @tc.steps:step1. Get the nb delegate.
      * @tc.expected: step1. Get results OK and non-null delegate.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("distributed_SingleVerDeleteLocalBatchObserver_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_TRUE(observer != nullptr);
     /**
      * @tc.steps:step2. Register the non-null observer for the special key.
@@ -1005,12 +1003,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, SingleVerDeleteLocalBa
 }
 #ifndef OMIT_JSON
 /**
-  * @tc.name: LocalDataBatchNotCheckSchema001
-  * @tc.desc: Local data does not check schema.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: LocalDataBatchNotCheckSchema001
+ * @tc.desc: Local data does not check schema.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, LocalDataBatchNotCheckSchema001, TestSize.Level1)
 {
     g_mgr.GetKvStore("distributed_LocalDataBatchNotCheckSchema_001", g_strictOpt, g_kvNbDelegateCallback);
@@ -1048,13 +1046,13 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, LocalDataBatchNotCheck
     value.assign(invalidData.begin(), invalidData.end());
     std::vector<Key> keys;
     std::vector<Entry> entries;
-    entries.push_back({key, value});
+    entries.push_back({ key, value });
     keys.push_back(key);
 
     DistributedDBToolsUnitTest::GetRandomKeyValue(key);
     std::string validData = "{\"field_name1\":true, \"field_name2\":0}";
     value.assign(validData.begin(), validData.end());
-    entries.push_back({key, value});
+    entries.push_back({ key, value });
     keys.push_back(key);
 
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocalBatch(entries), OK);
@@ -1078,12 +1076,12 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, LocalDataBatchNotCheck
 }
 
 /**
-  * @tc.name: LocalDataBatchNotCheckReadOnly001
-  * @tc.desc: Local data does not check readOnly.
-  * @tc.type: FUNC
-  * @tc.require: AR000EPAS8
-  * @tc.author: changguicai
-  */
+ * @tc.name: LocalDataBatchNotCheckReadOnly001
+ * @tc.desc: Local data does not check readOnly.
+ * @tc.type: FUNC
+ * @tc.require: AR000EPAS8
+ * @tc.author: changguicai
+ */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, LocalDataBatchNotCheckReadOnly001, TestSize.Level1)
 {
     /**
@@ -1133,13 +1131,13 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, LocalDataBatchNotCheck
     value.assign(invalidData.begin(), invalidData.end());
     std::vector<Key> keys;
     std::vector<Entry> entries;
-    entries.push_back({key, value});
+    entries.push_back({ key, value });
     keys.push_back(key);
 
     DistributedDBToolsUnitTest::GetRandomKeyValue(key);
     std::string validData = "{\"field_name1\":true, \"field_name2\":0}";
     value.assign(validData.begin(), validData.end());
-    entries.push_back({key, value});
+    entries.push_back({ key, value });
     keys.push_back(key);
 
     EXPECT_EQ(g_kvNbDelegatePtr->PutLocalBatch(entries), OK);
@@ -1172,7 +1170,7 @@ HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, LocalDataBatchNotCheck
  */
 HWTEST_F(DistributedDBInterfacesNBDelegateLocalBatchTest, RemoveDeviceDataEx001, TestSize.Level0)
 {
-    const KvStoreNbDelegate::Option option = {true, true};
+    const KvStoreNbDelegate::Option option = { true, true };
     g_mgr.SetKvStoreConfig(g_config);
     g_mgr.GetKvStore("RemoveDeviceDataEx001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);

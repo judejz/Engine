@@ -21,8 +21,7 @@
 namespace OHOS::RelationalStoreJsKit {
 using namespace OHOS::Rdb;
 
-NapiUvQueue::NapiUvQueue(napi_env env, napi_value callback)
-    : env_(env)
+NapiUvQueue::NapiUvQueue(napi_env env, napi_value callback) : env_(env)
 {
     napi_create_reference(env, callback, 1, &callback_);
     napi_get_uv_event_loop(env, &loop_);
@@ -52,7 +51,9 @@ void NapiUvQueue::CallFunction(NapiArgsGenerator genArgs)
     work->data = this;
     this->args = std::move(genArgs);
 
-    int ret = uv_queue_work(loop_, work, [](uv_work_t* work) {}, [](uv_work_t* work, int st) {
+    int ret = uv_queue_work(
+        loop_, work, [](uv_work_t* work) {},
+        [](uv_work_t* work, int st) {
             auto queue = static_cast<NapiUvQueue*>(work->data);
             napi_handle_scope scope = nullptr;
             if (queue == nullptr) {
@@ -83,7 +84,7 @@ void NapiUvQueue::CallFunction(NapiArgsGenerator genArgs)
         });
     if (ret < 0) {
         LOG_ERROR("uv_queue_work failed, errCode:%{public}d", ret);
-        delete static_cast<NapiUvQueue *>(work->data);
+        delete static_cast<NapiUvQueue*>(work->data);
         delete work;
     }
 }

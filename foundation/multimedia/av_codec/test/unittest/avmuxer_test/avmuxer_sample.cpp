@@ -19,13 +19,9 @@ using namespace std;
 
 namespace OHOS {
 namespace MediaAVCodec {
-AVMuxerSample::AVMuxerSample()
-{
-}
+AVMuxerSample::AVMuxerSample() {}
 
-AVMuxerSample::~AVMuxerSample()
-{
-}
+AVMuxerSample::~AVMuxerSample() {}
 
 bool AVMuxerSample::CreateMuxer(int32_t fd, const OH_AVOutputFormat format)
 {
@@ -57,7 +53,7 @@ int32_t AVMuxerSample::Stop()
     return muxer_->Stop();
 }
 
-int32_t AVMuxerSample::AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock> &trackFormat)
+int32_t AVMuxerSample::AddTrack(int32_t& trackIndex, std::shared_ptr<FormatMock>& trackFormat)
 {
     if (muxer_ == nullptr) {
         return AV_ERR_INVALID_VAL;
@@ -65,7 +61,7 @@ int32_t AVMuxerSample::AddTrack(int32_t &trackIndex, std::shared_ptr<FormatMock>
     return muxer_->AddTrack(trackIndex, trackFormat);
 }
 
-int32_t AVMuxerSample::WriteSample(uint32_t trackIndex, const uint8_t *sample, const OH_AVCodecBufferAttr &info)
+int32_t AVMuxerSample::WriteSample(uint32_t trackIndex, const uint8_t* sample, const OH_AVCodecBufferAttr& info)
 {
     if (muxer_ == nullptr) {
         return AV_ERR_INVALID_VAL;
@@ -73,7 +69,7 @@ int32_t AVMuxerSample::WriteSample(uint32_t trackIndex, const uint8_t *sample, c
     return muxer_->WriteSample(trackIndex, sample, info);
 }
 
-int32_t AVMuxerSample::WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer *sample)
+int32_t AVMuxerSample::WriteSampleBuffer(uint32_t trackIndex, const OH_AVBuffer* sample)
 {
     if (muxer_ == nullptr) {
         return AV_ERR_INVALID_VAL;
@@ -96,5 +92,5 @@ int32_t AVMuxerSample::SetRotation(int32_t rotation)
     }
     return muxer_->SetRotation(rotation);
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

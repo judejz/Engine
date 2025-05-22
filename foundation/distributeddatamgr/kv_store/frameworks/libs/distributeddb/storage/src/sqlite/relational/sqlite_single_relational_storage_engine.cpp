@@ -22,24 +22,22 @@
 #include "sqlite_single_ver_relational_storage_executor.h"
 #include "sqlite_relational_utils.h"
 
-
 namespace DistributedDB {
 SQLiteSingleRelationalStorageEngine::SQLiteSingleRelationalStorageEngine(RelationalDBProperties properties)
     : properties_(properties)
 {}
 
-SQLiteSingleRelationalStorageEngine::~SQLiteSingleRelationalStorageEngine()
-{}
+SQLiteSingleRelationalStorageEngine::~SQLiteSingleRelationalStorageEngine() {}
 
-StorageExecutor *SQLiteSingleRelationalStorageEngine::NewSQLiteStorageExecutor(sqlite3 *dbHandle, bool isWrite,
-    bool isMemDb)
+StorageExecutor* SQLiteSingleRelationalStorageEngine::NewSQLiteStorageExecutor(
+    sqlite3* dbHandle, bool isWrite, bool isMemDb)
 {
-    auto mode = static_cast<DistributedTableMode>(properties_.GetIntProp(RelationalDBProperties::DISTRIBUTED_TABLE_MODE,
-        DistributedTableMode::SPLIT_BY_DEVICE));
+    auto mode = static_cast<DistributedTableMode>(
+        properties_.GetIntProp(RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
     return new (std::nothrow) SQLiteSingleVerRelationalStorageExecutor(dbHandle, isWrite, mode);
 }
 
-int SQLiteSingleRelationalStorageEngine::Upgrade(sqlite3 *db)
+int SQLiteSingleRelationalStorageEngine::Upgrade(sqlite3* db)
 {
     int errCode = CreateRelationalMetaTable(db);
     if (errCode != E_OK) {
@@ -51,7 +49,7 @@ int SQLiteSingleRelationalStorageEngine::Upgrade(sqlite3 *db)
     return upgrader->Upgrade();
 }
 
-int SQLiteSingleRelationalStorageEngine::RegisterFunction(sqlite3 *db) const
+int SQLiteSingleRelationalStorageEngine::RegisterFunction(sqlite3* db) const
 {
     int errCode = SQLiteUtils::RegisterCalcHash(db);
     if (errCode != E_OK) {
@@ -90,9 +88,9 @@ int SQLiteSingleRelationalStorageEngine::RegisterFunction(sqlite3 *db) const
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor *&handle)
+int SQLiteSingleRelationalStorageEngine::CreateNewExecutor(bool isWrite, StorageExecutor*& handle)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int errCode = SQLiteUtils::OpenDatabase(option_, db, false);
     if (errCode != E_OK) {
         return errCode;
@@ -122,18 +120,18 @@ int SQLiteSingleRelationalStorageEngine::CreateNewExecutor(bool isWrite, Storage
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::ReleaseExecutor(SQLiteSingleVerRelationalStorageExecutor *&handle)
+int SQLiteSingleRelationalStorageEngine::ReleaseExecutor(SQLiteSingleVerRelationalStorageExecutor*& handle)
 {
     if (handle == nullptr) {
         return E_OK;
     }
-    StorageExecutor *databaseHandle = handle;
+    StorageExecutor* databaseHandle = handle;
     Recycle(databaseHandle);
     handle = nullptr;
     return E_OK;
 }
 
-void SQLiteSingleRelationalStorageEngine::SetSchema(const RelationalSchemaObject &schema)
+void SQLiteSingleRelationalStorageEngine::SetSchema(const RelationalSchemaObject& schema)
 {
     std::lock_guard lock(schemaMutex_);
     schema_ = schema;
@@ -150,7 +148,7 @@ const std::string DEVICE_TYPE = "device";
 const std::string CLOUD_TYPE = "cloud";
 const std::string SYNC_TABLE_TYPE = "sync_table_type_";
 
-int SaveSchemaToMetaTable(SQLiteSingleVerRelationalStorageExecutor *handle, const RelationalSchemaObject &schema)
+int SaveSchemaToMetaTable(SQLiteSingleVerRelationalStorageExecutor* handle, const RelationalSchemaObject& schema)
 {
     const Key schemaKey(DBConstant::RELATIONAL_SCHEMA_KEY.begin(), DBConstant::RELATIONAL_SCHEMA_KEY.end());
     Value schemaVal;
@@ -162,11 +160,10 @@ int SaveSchemaToMetaTable(SQLiteSingleVerRelationalStorageExecutor *handle, cons
     return errCode;
 }
 
-int SaveTrackerSchemaToMetaTable(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const RelationalSchemaObject &schema)
+int SaveTrackerSchemaToMetaTable(SQLiteSingleVerRelationalStorageExecutor* handle, const RelationalSchemaObject& schema)
 {
-    const Key schemaKey(DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.begin(),
-        DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.end());
+    const Key schemaKey(
+        DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.begin(), DBConstant::RELATIONAL_TRACKER_SCHEMA_KEY.end());
     Value schemaVal;
     DBCommon::StringToVector(schema.ToSchemaString(), schemaVal);
     int errCode = handle->PutKvData(schemaKey, schemaVal); // save schema to meta_data
@@ -176,8 +173,8 @@ int SaveTrackerSchemaToMetaTable(SQLiteSingleVerRelationalStorageExecutor *handl
     return errCode;
 }
 
-int SaveSyncTableTypeAndDropFlagToMeta(SQLiteSingleVerRelationalStorageExecutor *handle, const std::string &tableName,
-    TableSyncType syncType)
+int SaveSyncTableTypeAndDropFlagToMeta(
+    SQLiteSingleVerRelationalStorageExecutor* handle, const std::string& tableName, TableSyncType syncType)
 {
     Key key;
     DBCommon::StringToVector(SYNC_TABLE_TYPE + tableName, key);
@@ -196,10 +193,10 @@ int SaveSyncTableTypeAndDropFlagToMeta(SQLiteSingleVerRelationalStorageExecutor 
     }
     return handle->InitCursorToMeta(tableName);
 }
-}
+} // namespace
 
-int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(const std::string &tableName,
-    const std::string &identity, bool &schemaChanged, TableSyncType syncType, bool trackerSchemaChanged)
+int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(const std::string& tableName,
+    const std::string& identity, bool& schemaChanged, TableSyncType syncType, bool trackerSchemaChanged)
 {
     std::lock_guard<std::mutex> autoLock(createDistributedTableMutex_);
     RelationalSchemaObject schema = GetSchema();
@@ -236,9 +233,9 @@ int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(const std::strin
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::CreateDistributedSharedTable(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const std::string &tableName, const std::string &sharedTableName, TableSyncType tableSyncType,
-    RelationalSchemaObject &schema)
+int SQLiteSingleRelationalStorageEngine::CreateDistributedSharedTable(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    const std::string& tableName, const std::string& sharedTableName, TableSyncType tableSyncType,
+    RelationalSchemaObject& schema)
 {
     TableInfo table;
     table.SetTableName(sharedTableName);
@@ -261,13 +258,13 @@ int SQLiteSingleRelationalStorageEngine::CreateDistributedSharedTable(SQLiteSing
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(const std::string &tableName, bool isUpgraded,
-    const std::string &identity, RelationalSchemaObject &schema, TableSyncType tableSyncType)
+int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(const std::string& tableName, bool isUpgraded,
+    const std::string& identity, RelationalSchemaObject& schema, TableSyncType tableSyncType)
 {
     LOGD("Create distributed table.");
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -303,11 +300,11 @@ int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(const std::strin
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    bool isUpgraded, const std::string &identity, TableInfo &table, RelationalSchemaObject &schema)
+int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    bool isUpgraded, const std::string& identity, TableInfo& table, RelationalSchemaObject& schema)
 {
-    auto mode = static_cast<DistributedTableMode>(properties_.GetIntProp(
-        RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
+    auto mode = static_cast<DistributedTableMode>(
+        properties_.GetIntProp(RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
     TableSyncType tableSyncType = table.GetTableSyncType();
     int errCode = handle->CreateDistributedTable(mode, isUpgraded, identity, table, tableSyncType);
     if (errCode != E_OK) {
@@ -333,14 +330,14 @@ int SQLiteSingleRelationalStorageEngine::CreateDistributedTable(SQLiteSingleVerR
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::UpgradeDistributedTable(const std::string &tableName, bool &schemaChanged,
-    TableSyncType syncType)
+int SQLiteSingleRelationalStorageEngine::UpgradeDistributedTable(
+    const std::string& tableName, bool& schemaChanged, TableSyncType syncType)
 {
     LOGD("Upgrade distributed table.");
     RelationalSchemaObject schema = GetSchema();
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -351,8 +348,8 @@ int SQLiteSingleRelationalStorageEngine::UpgradeDistributedTable(const std::stri
         return errCode;
     }
 
-    auto mode = static_cast<DistributedTableMode>(properties_.GetIntProp(
-        RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
+    auto mode = static_cast<DistributedTableMode>(
+        properties_.GetIntProp(RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
     errCode = handle->UpgradeDistributedTable(tableName, mode, schemaChanged, schema, syncType);
     if (errCode != E_OK) {
         LOGE("Upgrade distributed table failed. %d", errCode);
@@ -362,7 +359,7 @@ int SQLiteSingleRelationalStorageEngine::UpgradeDistributedTable(const std::stri
     }
 
     errCode = SaveSchemaToMetaTable(handle, schema);
-        if (errCode != E_OK) {
+    if (errCode != E_OK) {
         LOGE("Save schema to meta table for upgrade distributed table failed. %d", errCode);
         (void)handle->Rollback();
         ReleaseExecutor(handle);
@@ -377,11 +374,11 @@ int SQLiteSingleRelationalStorageEngine::UpgradeDistributedTable(const std::stri
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::CleanDistributedDeviceTable(std::vector<std::string> &missingTables)
+int SQLiteSingleRelationalStorageEngine::CleanDistributedDeviceTable(std::vector<std::string>& missingTables)
 {
     int errCode = E_OK;
-    auto handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -396,7 +393,7 @@ int SQLiteSingleRelationalStorageEngine::CleanDistributedDeviceTable(std::vector
     errCode = handle->CheckAndCleanDistributedTable(schema_.GetTableNames(), missingTables);
     if (errCode == E_OK) {
         // Remove non-existent tables from the schema
-        for (const auto &tableName : missingTables) {
+        for (const auto& tableName : missingTables) {
             schema_.RemoveRelationalTable(tableName);
         }
         errCode = SaveSchemaToMetaTable(handle, schema_); // save schema to meta_data
@@ -414,22 +411,22 @@ int SQLiteSingleRelationalStorageEngine::CleanDistributedDeviceTable(std::vector
     return errCode;
 }
 
-const RelationalDBProperties &SQLiteSingleRelationalStorageEngine::GetProperties() const
+const RelationalDBProperties& SQLiteSingleRelationalStorageEngine::GetProperties() const
 {
     return properties_;
 }
 
-void SQLiteSingleRelationalStorageEngine::SetProperties(const RelationalDBProperties &properties)
+void SQLiteSingleRelationalStorageEngine::SetProperties(const RelationalDBProperties& properties)
 {
     properties_ = properties;
 }
 
-int SQLiteSingleRelationalStorageEngine::CreateRelationalMetaTable(sqlite3 *db)
+int SQLiteSingleRelationalStorageEngine::CreateRelationalMetaTable(sqlite3* db)
 {
-    std::string sql =
-        "CREATE TABLE IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX + "metadata(" \
-        "key    BLOB PRIMARY KEY NOT NULL," \
-        "value  BLOB);";
+    std::string sql = "CREATE TABLE IF NOT EXISTS " + DBConstant::RELATIONAL_PREFIX +
+                      "metadata("
+                      "key    BLOB PRIMARY KEY NOT NULL,"
+                      "value  BLOB);";
     int errCode = SQLiteUtils::ExecuteRawSQL(db, sql);
     if (errCode != E_OK) {
         LOGE("[SQLite] execute create table sql failed, err=%d", errCode);
@@ -437,11 +434,11 @@ int SQLiteSingleRelationalStorageEngine::CreateRelationalMetaTable(sqlite3 *db)
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::SetTrackerTable(const TrackerSchema &schema)
+int SQLiteSingleRelationalStorageEngine::SetTrackerTable(const TrackerSchema& schema)
 {
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -488,15 +485,15 @@ int SQLiteSingleRelationalStorageEngine::SetTrackerTable(const TrackerSchema &sc
     return ret;
 }
 
-int SQLiteSingleRelationalStorageEngine::CheckAndCacheTrackerSchema(const TrackerSchema &schema, TableInfo &tableInfo,
-    bool &isFirstCreate)
+int SQLiteSingleRelationalStorageEngine::CheckAndCacheTrackerSchema(
+    const TrackerSchema& schema, TableInfo& tableInfo, bool& isFirstCreate)
 {
     if (tableInfo.GetTableSyncType() == TableSyncType::DEVICE_COOPERATION) {
         return -E_NOT_SUPPORT;
     }
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true,
-        OperatePerm::NORMAL_PERM, errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -529,8 +526,8 @@ int SQLiteSingleRelationalStorageEngine::GetOrInitTrackerSchemaFromMeta()
 {
     RelationalSchemaObject trackerSchema;
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -540,7 +537,7 @@ int SQLiteSingleRelationalStorageEngine::GetOrInitTrackerSchemaFromMeta()
         return errCode;
     }
     const TableInfoMap tableInfoMap = trackerSchema.GetTrackerTables();
-    for (const auto &iter: tableInfoMap) {
+    for (const auto& iter : tableInfoMap) {
         TableInfo tableInfo;
         errCode = handle->AnalysisTrackerTable(iter.second.GetTrackerTable(), tableInfo);
         if (errCode == -E_NOT_FOUND) {
@@ -562,11 +559,11 @@ int SQLiteSingleRelationalStorageEngine::GetOrInitTrackerSchemaFromMeta()
     return E_OK;
 }
 
-int SQLiteSingleRelationalStorageEngine::SaveTrackerSchema(const std::string &tableName, bool isFirstCreate)
+int SQLiteSingleRelationalStorageEngine::SaveTrackerSchema(const std::string& tableName, bool isFirstCreate)
 {
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -581,11 +578,11 @@ int SQLiteSingleRelationalStorageEngine::SaveTrackerSchema(const std::string &ta
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::ExecuteSql(const SqlCondition &condition, std::vector<VBucket> &records)
+int SQLiteSingleRelationalStorageEngine::ExecuteSql(const SqlCondition& condition, std::vector<VBucket>& records)
 {
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(!condition.readOnly,
-        OperatePerm::NORMAL_PERM, errCode));
+    auto* handle = static_cast<SQLiteSingleVerRelationalStorageExecutor*>(
+        FindExecutor(!condition.readOnly, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -598,10 +595,10 @@ int SQLiteSingleRelationalStorageEngine::ExecuteSql(const SqlCondition &conditio
     return errCode;
 }
 
-static int CheckReference(const std::vector<TableReferenceProperty> &tableReferenceProperty,
-    const RelationalSchemaObject &schema)
+static int CheckReference(
+    const std::vector<TableReferenceProperty>& tableReferenceProperty, const RelationalSchemaObject& schema)
 {
-    for (const auto &reference : tableReferenceProperty) {
+    for (const auto& reference : tableReferenceProperty) {
         TableInfo sourceTableInfo = schema.GetTable(reference.sourceTableName);
         TableInfo targetTableInfo = schema.GetTable(reference.targetTableName);
         if (strcasecmp(sourceTableInfo.GetTableName().c_str(), reference.sourceTableName.c_str()) != 0 ||
@@ -621,7 +618,7 @@ static int CheckReference(const std::vector<TableReferenceProperty> &tableRefere
 
         FieldInfoMap sourceFieldMap = sourceTableInfo.GetFields();
         FieldInfoMap targetFieldMap = targetTableInfo.GetFields();
-        for (const auto &[sourceFieldName, targetFieldName] : reference.columns) {
+        for (const auto& [sourceFieldName, targetFieldName] : reference.columns) {
             if (sourceFieldMap.find(sourceFieldName) == sourceFieldMap.end() ||
                 targetFieldMap.find(targetFieldName) == targetFieldMap.end()) {
                 LOGE("reference field doesn't exists in table.");
@@ -632,9 +629,9 @@ static int CheckReference(const std::vector<TableReferenceProperty> &tableRefere
     return E_OK;
 }
 
-int SQLiteSingleRelationalStorageEngine::SetReference(const std::vector<TableReferenceProperty> &tableReferenceProperty,
-    SQLiteSingleVerRelationalStorageExecutor *handle, std::set<std::string> &clearWaterMarkTables,
-    RelationalSchemaObject &schema)
+int SQLiteSingleRelationalStorageEngine::SetReference(const std::vector<TableReferenceProperty>& tableReferenceProperty,
+    SQLiteSingleVerRelationalStorageExecutor* handle, std::set<std::string>& clearWaterMarkTables,
+    RelationalSchemaObject& schema)
 {
     std::lock_guard lock(schemaMutex_);
     schema = schema_;
@@ -654,9 +651,9 @@ int SQLiteSingleRelationalStorageEngine::SetReference(const std::vector<TableRef
         LOGE("Save schema to meta table for reference failed. %d", errCode);
         return errCode;
     }
-    auto mode = static_cast<DistributedTableMode>(properties_.GetIntProp(
-        RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
-    for (auto &table : schema.GetTables()) {
+    auto mode = static_cast<DistributedTableMode>(
+        properties_.GetIntProp(RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
+    for (auto& table : schema.GetTables()) {
         if (table.second.GetTableSyncType() == TableSyncType::DEVICE_COOPERATION) {
             continue;
         }
@@ -675,11 +672,11 @@ RelationalSchemaObject SQLiteSingleRelationalStorageEngine::GetTrackerSchema() c
     return trackerSchema_;
 }
 
-int SQLiteSingleRelationalStorageEngine::CleanTrackerData(const std::string &tableName, int64_t cursor)
+int SQLiteSingleRelationalStorageEngine::CleanTrackerData(const std::string& tableName, int64_t cursor)
 {
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -688,13 +685,13 @@ int SQLiteSingleRelationalStorageEngine::CleanTrackerData(const std::string &tab
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::UpgradeSharedTable(const DataBaseSchema &cloudSchema,
-    const std::vector<std::string> &deleteTableNames, const std::map<std::string, std::vector<Field>> &updateTableNames,
-    const std::map<std::string, std::string> &alterTableNames)
+int SQLiteSingleRelationalStorageEngine::UpgradeSharedTable(const DataBaseSchema& cloudSchema,
+    const std::vector<std::string>& deleteTableNames, const std::map<std::string, std::vector<Field>>& updateTableNames,
+    const std::map<std::string, std::string>& alterTableNames)
 {
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true, OperatePerm::NORMAL_PERM,
-        errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -719,10 +716,10 @@ int SQLiteSingleRelationalStorageEngine::UpgradeSharedTable(const DataBaseSchema
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::UpgradeSharedTableInner(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const DataBaseSchema &cloudSchema, const std::vector<std::string> &deleteTableNames,
-    const std::map<std::string, std::vector<Field>> &updateTableNames,
-    const std::map<std::string, std::string> &alterTableNames)
+int SQLiteSingleRelationalStorageEngine::UpgradeSharedTableInner(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    const DataBaseSchema& cloudSchema, const std::vector<std::string>& deleteTableNames,
+    const std::map<std::string, std::vector<Field>>& updateTableNames,
+    const std::map<std::string, std::string>& alterTableNames)
 {
     RelationalSchemaObject schema = GetSchema();
     int errCode = DoDeleteSharedTable(handle, deleteTableNames, schema);
@@ -755,8 +752,8 @@ int SQLiteSingleRelationalStorageEngine::UpgradeSharedTableInner(SQLiteSingleVer
     return E_OK;
 }
 
-int SQLiteSingleRelationalStorageEngine::DoDeleteSharedTable(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const std::vector<std::string> &deleteTableNames, RelationalSchemaObject &schema)
+int SQLiteSingleRelationalStorageEngine::DoDeleteSharedTable(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    const std::vector<std::string>& deleteTableNames, RelationalSchemaObject& schema)
 {
     if (deleteTableNames.empty()) {
         return E_OK;
@@ -767,7 +764,7 @@ int SQLiteSingleRelationalStorageEngine::DoDeleteSharedTable(SQLiteSingleVerRela
         return errCode;
     }
     std::vector<Key> keys;
-    for (const auto &tableName : deleteTableNames) {
+    for (const auto& tableName : deleteTableNames) {
         errCode = handle->CleanResourceForDroppedTable(tableName);
         if (errCode != E_OK) {
             LOGE("[RelationalStorageEngine] delete shared distributed table failed. %d", errCode);
@@ -788,9 +785,9 @@ int SQLiteSingleRelationalStorageEngine::DoDeleteSharedTable(SQLiteSingleVerRela
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::DoUpdateSharedTable(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const std::map<std::string, std::vector<Field>> &updateTableNames, const DataBaseSchema &cloudSchema,
-    RelationalSchemaObject &localSchema)
+int SQLiteSingleRelationalStorageEngine::DoUpdateSharedTable(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    const std::map<std::string, std::vector<Field>>& updateTableNames, const DataBaseSchema& cloudSchema,
+    RelationalSchemaObject& localSchema)
 {
     if (updateTableNames.empty()) {
         return E_OK;
@@ -800,10 +797,10 @@ int SQLiteSingleRelationalStorageEngine::DoUpdateSharedTable(SQLiteSingleVerRela
         LOGE("[RelationalStorageEngine] update shared table failed. %d", errCode);
         return errCode;
     }
-    for (const auto &tableSchema : cloudSchema.tables) {
+    for (const auto& tableSchema : cloudSchema.tables) {
         if (updateTableNames.find(tableSchema.sharedTableName) != updateTableNames.end()) {
-            errCode = CreateDistributedSharedTable(handle, tableSchema.name, tableSchema.sharedTableName,
-                TableSyncType::CLOUD_COOPERATION, localSchema);
+            errCode = CreateDistributedSharedTable(
+                handle, tableSchema.name, tableSchema.sharedTableName, TableSyncType::CLOUD_COOPERATION, localSchema);
             if (errCode != E_OK) {
                 LOGE("[RelationalStorageEngine] update shared distributed table failed. %d", errCode);
                 return errCode;
@@ -813,8 +810,8 @@ int SQLiteSingleRelationalStorageEngine::DoUpdateSharedTable(SQLiteSingleVerRela
     return E_OK;
 }
 
-int SQLiteSingleRelationalStorageEngine::DoAlterSharedTableName(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const std::map<std::string, std::string> &alterTableNames, RelationalSchemaObject &schema)
+int SQLiteSingleRelationalStorageEngine::DoAlterSharedTableName(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    const std::map<std::string, std::string>& alterTableNames, RelationalSchemaObject& schema)
 {
     if (alterTableNames.empty()) {
         return E_OK;
@@ -825,7 +822,7 @@ int SQLiteSingleRelationalStorageEngine::DoAlterSharedTableName(SQLiteSingleVerR
         return errCode;
     }
     std::map<std::string, std::string> distributedSharedTableNames;
-    for (const auto &tableName : alterTableNames) {
+    for (const auto& tableName : alterTableNames) {
         errCode = handle->DeleteTableTrigger(tableName.first);
         if (errCode != E_OK) {
             LOGE("[RelationalStorageEngine] delete shared table trigger failed. %d", errCode);
@@ -840,7 +837,7 @@ int SQLiteSingleRelationalStorageEngine::DoAlterSharedTableName(SQLiteSingleVerR
         LOGE("[RelationalStorageEngine] alter distributed shared table failed. %d", errCode);
         return errCode;
     }
-    for (const auto &[oldTableName, newTableName] : alterTableNames) {
+    for (const auto& [oldTableName, newTableName] : alterTableNames) {
         TableInfo tableInfo = schema.GetTable(oldTableName);
         tableInfo.SetTableName(newTableName);
         schema.AddRelationalTable(tableInfo);
@@ -853,11 +850,11 @@ int SQLiteSingleRelationalStorageEngine::DoAlterSharedTableName(SQLiteSingleVerR
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::DoCreateSharedTable(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const DataBaseSchema &cloudSchema, const std::map<std::string, std::vector<Field>> &updateTableNames,
-    const std::map<std::string, std::string> &alterTableNames, RelationalSchemaObject &schema)
+int SQLiteSingleRelationalStorageEngine::DoCreateSharedTable(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    const DataBaseSchema& cloudSchema, const std::map<std::string, std::vector<Field>>& updateTableNames,
+    const std::map<std::string, std::string>& alterTableNames, RelationalSchemaObject& schema)
 {
-    for (auto const &tableSchema : cloudSchema.tables) {
+    for (auto const& tableSchema : cloudSchema.tables) {
         if (tableSchema.sharedTableName.empty()) {
             continue;
         }
@@ -865,7 +862,7 @@ int SQLiteSingleRelationalStorageEngine::DoCreateSharedTable(SQLiteSingleVerRela
             continue;
         }
         bool isUpdated = false;
-        for (const auto &alterTableName : alterTableNames) {
+        for (const auto& alterTableName : alterTableNames) {
             if (alterTableName.second == tableSchema.sharedTableName) {
                 isUpdated = true;
                 break;
@@ -878,8 +875,8 @@ int SQLiteSingleRelationalStorageEngine::DoCreateSharedTable(SQLiteSingleVerRela
         if (errCode != E_OK) {
             return errCode;
         }
-        errCode = CreateDistributedSharedTable(handle, tableSchema.name, tableSchema.sharedTableName,
-            TableSyncType::CLOUD_COOPERATION, schema);
+        errCode = CreateDistributedSharedTable(
+            handle, tableSchema.name, tableSchema.sharedTableName, TableSyncType::CLOUD_COOPERATION, schema);
         if (errCode != E_OK) {
             return errCode;
         }
@@ -887,11 +884,11 @@ int SQLiteSingleRelationalStorageEngine::DoCreateSharedTable(SQLiteSingleVerRela
     return E_OK;
 }
 
-int SQLiteSingleRelationalStorageEngine::UpdateKvData(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const std::map<std::string, std::string> &alterTableNames)
+int SQLiteSingleRelationalStorageEngine::UpdateKvData(
+    SQLiteSingleVerRelationalStorageExecutor*& handle, const std::map<std::string, std::string>& alterTableNames)
 {
     std::vector<Key> keys;
-    for (const auto &tableName : alterTableNames) {
+    for (const auto& tableName : alterTableNames) {
         Key oldKey = DBCommon::GetPrefixTableName(tableName.first);
         Value value;
         int ret = handle->GetKvData(oldKey, value);
@@ -917,11 +914,11 @@ int SQLiteSingleRelationalStorageEngine::UpdateKvData(SQLiteSingleVerRelationalS
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::CheckIfExistUserTable(SQLiteSingleVerRelationalStorageExecutor *&handle,
-    const DataBaseSchema &cloudSchema, const std::map<std::string, std::string> &alterTableNames,
-    const RelationalSchemaObject &schema)
+int SQLiteSingleRelationalStorageEngine::CheckIfExistUserTable(SQLiteSingleVerRelationalStorageExecutor*& handle,
+    const DataBaseSchema& cloudSchema, const std::map<std::string, std::string>& alterTableNames,
+    const RelationalSchemaObject& schema)
 {
-    for (const auto &tableSchema : cloudSchema.tables) {
+    for (const auto& tableSchema : cloudSchema.tables) {
         if (alterTableNames.find(tableSchema.sharedTableName) != alterTableNames.end()) {
             continue;
         }
@@ -939,7 +936,7 @@ int SQLiteSingleRelationalStorageEngine::CheckIfExistUserTable(SQLiteSingleVerRe
 }
 
 std::pair<std::vector<std::string>, int> SQLiteSingleRelationalStorageEngine::CalTableRef(
-    const std::vector<std::string> &tableNames, const std::map<std::string, std::string> &sharedTableOriginNames)
+    const std::vector<std::string>& tableNames, const std::map<std::string, std::string>& sharedTableOriginNames)
 {
     std::pair<std::vector<std::string>, int> res = { tableNames, E_OK };
     std::map<std::string, std::map<std::string, bool>> reachableReference;
@@ -972,8 +969,8 @@ std::pair<std::vector<std::string>, int> SQLiteSingleRelationalStorageEngine::Ca
     return res;
 }
 
-int SQLiteSingleRelationalStorageEngine::CleanTrackerDeviceTable(const std::vector<std::string> &tableNames,
-    RelationalSchemaObject &trackerSchemaObj, SQLiteSingleVerRelationalStorageExecutor *&handle)
+int SQLiteSingleRelationalStorageEngine::CleanTrackerDeviceTable(const std::vector<std::string>& tableNames,
+    RelationalSchemaObject& trackerSchemaObj, SQLiteSingleVerRelationalStorageExecutor*& handle)
 {
     std::vector<std::string> missingTrackerTables;
     int errCode = handle->CheckAndCleanDistributedTable(tableNames, missingTrackerTables);
@@ -984,7 +981,7 @@ int SQLiteSingleRelationalStorageEngine::CleanTrackerDeviceTable(const std::vect
     if (missingTrackerTables.empty()) {
         return E_OK;
     }
-    for (const auto &tableName : missingTrackerTables) {
+    for (const auto& tableName : missingTrackerTables) {
         TrackerSchema schema;
         schema.tableName = tableName;
         trackerSchemaObj.RemoveTrackerSchema(schema);
@@ -996,12 +993,12 @@ int SQLiteSingleRelationalStorageEngine::CleanTrackerDeviceTable(const std::vect
     return errCode;
 }
 
-int SQLiteSingleRelationalStorageEngine::GenLogInfoForUpgrade(const std::string &tableName,
-    RelationalSchemaObject &schema, bool schemaChanged)
+int SQLiteSingleRelationalStorageEngine::GenLogInfoForUpgrade(
+    const std::string& tableName, RelationalSchemaObject& schema, bool schemaChanged)
 {
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(FindExecutor(true,
-        OperatePerm::NORMAL_PERM, errCode));
+    auto* handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         return errCode;
     }
@@ -1023,14 +1020,14 @@ int SQLiteSingleRelationalStorageEngine::GenLogInfoForUpgrade(const std::string 
 }
 
 std::map<std::string, std::map<std::string, bool>> SQLiteSingleRelationalStorageEngine::GetReachableWithShared(
-    const std::map<std::string, std::map<std::string, bool>> &reachableReference,
-    const std::map<std::string, std::string> &tableToShared)
+    const std::map<std::string, std::map<std::string, bool>>& reachableReference,
+    const std::map<std::string, std::string>& tableToShared)
 {
     // we translate all origin table to shared table
     std::map<std::string, std::map<std::string, bool>> reachableWithShared;
-    for (const auto &[source, reach] : reachableReference) {
+    for (const auto& [source, reach] : reachableReference) {
         bool sourceHasNoShared = tableToShared.find(source) == tableToShared.end();
-        for (const auto &[target, isReach] : reach) {
+        for (const auto& [target, isReach] : reach) {
             // merge two reachable reference
             reachableWithShared[source][target] = isReach;
             if (sourceHasNoShared || tableToShared.find(target) == tableToShared.end()) {
@@ -1044,10 +1041,10 @@ std::map<std::string, std::map<std::string, bool>> SQLiteSingleRelationalStorage
 }
 
 std::map<std::string, int> SQLiteSingleRelationalStorageEngine::GetTableWeightWithShared(
-    const std::map<std::string, int> &tableWeight, const std::map<std::string, std::string> &tableToShared)
+    const std::map<std::string, int>& tableWeight, const std::map<std::string, std::string>& tableToShared)
 {
     std::map<std::string, int> res;
-    for (const auto &[table, weight] : tableWeight) {
+    for (const auto& [table, weight] : tableWeight) {
         res[table] = weight;
         if (tableToShared.find(table) == tableToShared.end()) {
             continue;
@@ -1056,5 +1053,5 @@ std::map<std::string, int> SQLiteSingleRelationalStorageEngine::GetTableWeightWi
     }
     return res;
 }
-}
+} // namespace DistributedDB
 #endif

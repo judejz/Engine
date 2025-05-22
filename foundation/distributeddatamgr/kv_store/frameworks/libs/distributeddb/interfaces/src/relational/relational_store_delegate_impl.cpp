@@ -26,9 +26,8 @@
 #include "sync_operation.h"
 
 namespace DistributedDB {
-RelationalStoreDelegateImpl::RelationalStoreDelegateImpl(RelationalStoreConnection *conn, const std::string &path)
-    : conn_(conn),
-      storePath_(path)
+RelationalStoreDelegateImpl::RelationalStoreDelegateImpl(RelationalStoreConnection* conn, const std::string& path)
+    : conn_(conn), storePath_(path)
 {}
 
 RelationalStoreDelegateImpl::~RelationalStoreDelegateImpl()
@@ -41,7 +40,7 @@ RelationalStoreDelegateImpl::~RelationalStoreDelegateImpl()
     conn_ = nullptr;
 }
 
-DBStatus RelationalStoreDelegateImpl::RemoveDeviceDataInner(const std::string &device, ClearMode mode)
+DBStatus RelationalStoreDelegateImpl::RemoveDeviceDataInner(const std::string& device, ClearMode mode)
 {
     if (mode >= BUTT || mode < 0) {
         LOGE("Invalid mode for Remove device data, %d.", INVALID_ARGS);
@@ -76,7 +75,7 @@ int32_t RelationalStoreDelegateImpl::GetCloudSyncTaskCount()
     return count;
 }
 
-DBStatus RelationalStoreDelegateImpl::CreateDistributedTableInner(const std::string &tableName, TableSyncType type)
+DBStatus RelationalStoreDelegateImpl::CreateDistributedTableInner(const std::string& tableName, TableSyncType type)
 {
     if (!ParamCheckUtils::CheckRelationalTableName(tableName)) {
         LOGE("[RelationalStore Delegate] Invalid table name.");
@@ -101,8 +100,8 @@ DBStatus RelationalStoreDelegateImpl::CreateDistributedTableInner(const std::str
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::Sync(const std::vector<std::string> &devices, SyncMode mode,
-    const Query &query, const SyncStatusCallback &onComplete, bool wait)
+DBStatus RelationalStoreDelegateImpl::Sync(const std::vector<std::string>& devices, SyncMode mode, const Query& query,
+    const SyncStatusCallback& onComplete, bool wait)
 {
     if (conn_ == nullptr) {
         LOGE("Invalid connection for operation!");
@@ -118,10 +117,11 @@ DBStatus RelationalStoreDelegateImpl::Sync(const std::vector<std::string> &devic
         LOGE("not support query with tables");
         return NOT_SUPPORT;
     }
-    RelationalStoreConnection::SyncInfo syncInfo{devices, mode,
-        [this, onComplete](const std::map<std::string, std::vector<TableStatus>> &devicesStatus) {
+    RelationalStoreConnection::SyncInfo syncInfo { devices, mode,
+        [this, onComplete](const std::map<std::string, std::vector<TableStatus>>& devicesStatus) {
             OnSyncComplete(devicesStatus, onComplete);
-        }, query, wait};
+        },
+        query, wait };
     int errCode = conn_->SyncToDevice(syncInfo);
     if (errCode != E_OK) {
         LOGW("[RelationalStore Delegate] sync data to device failed:%d", errCode);
@@ -130,7 +130,7 @@ DBStatus RelationalStoreDelegateImpl::Sync(const std::vector<std::string> &devic
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::RemoveDeviceData(const std::string &device, const std::string &tableName)
+DBStatus RelationalStoreDelegateImpl::RemoveDeviceData(const std::string& device, const std::string& tableName)
 {
     if (conn_ == nullptr) {
         LOGE("Invalid connection for operation!");
@@ -177,12 +177,12 @@ void RelationalStoreDelegateImpl::SetReleaseFlag(bool flag)
     releaseFlag_ = flag;
 }
 
-void RelationalStoreDelegateImpl::OnSyncComplete(const std::map<std::string, std::vector<TableStatus>> &devicesStatus,
-    const SyncStatusCallback &onComplete)
+void RelationalStoreDelegateImpl::OnSyncComplete(
+    const std::map<std::string, std::vector<TableStatus>>& devicesStatus, const SyncStatusCallback& onComplete)
 {
     std::map<std::string, std::vector<TableStatus>> res;
-    for (const auto &[device, tablesStatus] : devicesStatus) {
-        for (const auto &tableStatus : tablesStatus) {
+    for (const auto& [device, tablesStatus] : devicesStatus) {
+        for (const auto& tableStatus : tablesStatus) {
             TableStatus table;
             table.tableName = tableStatus.tableName;
             table.status = SyncOperation::DBStatusTrans(tableStatus.status);
@@ -194,8 +194,8 @@ void RelationalStoreDelegateImpl::OnSyncComplete(const std::map<std::string, std
     }
 }
 
-DBStatus RelationalStoreDelegateImpl::RemoteQuery(const std::string &device, const RemoteCondition &condition,
-    uint64_t timeout, std::shared_ptr<ResultSet> &result)
+DBStatus RelationalStoreDelegateImpl::RemoteQuery(
+    const std::string& device, const RemoteCondition& condition, uint64_t timeout, std::shared_ptr<ResultSet>& result)
 {
     if (conn_ == nullptr) {
         LOGE("Invalid connection for operation!");
@@ -225,8 +225,8 @@ DBStatus RelationalStoreDelegateImpl::RemoveDeviceData()
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::Sync(const std::vector<std::string> &devices, SyncMode mode, const Query &query,
-    const SyncProcessCallback &onProcess, int64_t waitTime)
+DBStatus RelationalStoreDelegateImpl::Sync(const std::vector<std::string>& devices, SyncMode mode, const Query& query,
+    const SyncProcessCallback& onProcess, int64_t waitTime)
 {
     CloudSyncOption option;
     option.devices = devices;
@@ -236,7 +236,7 @@ DBStatus RelationalStoreDelegateImpl::Sync(const std::vector<std::string> &devic
     return Sync(option, onProcess);
 }
 
-DBStatus RelationalStoreDelegateImpl::SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDb)
+DBStatus RelationalStoreDelegateImpl::SetCloudDB(const std::shared_ptr<ICloudDb>& cloudDb)
 {
     if (conn_ == nullptr || conn_->SetCloudDB(cloudDb) != E_OK) {
         return DB_ERROR;
@@ -244,7 +244,7 @@ DBStatus RelationalStoreDelegateImpl::SetCloudDB(const std::shared_ptr<ICloudDb>
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::SetCloudDbSchema(const DataBaseSchema &schema)
+DBStatus RelationalStoreDelegateImpl::SetCloudDbSchema(const DataBaseSchema& schema)
 {
     DataBaseSchema cloudSchema = schema;
     if (!ParamCheckUtils::CheckSharedTableName(cloudSchema)) {
@@ -262,7 +262,7 @@ DBStatus RelationalStoreDelegateImpl::SetCloudDbSchema(const DataBaseSchema &sch
     return TransferDBErrno(errorCode);
 }
 
-DBStatus RelationalStoreDelegateImpl::RegisterObserver(StoreObserver *observer)
+DBStatus RelationalStoreDelegateImpl::RegisterObserver(StoreObserver* observer)
 {
     if (observer == nullptr) {
         return INVALID_ARGS;
@@ -277,24 +277,25 @@ DBStatus RelationalStoreDelegateImpl::RegisterObserver(StoreObserver *observer)
     if (errCode != E_OK) {
         return DB_ERROR;
     }
-    errCode = conn_->RegisterObserverAction(observer, [observer, userId, appId, storeId](
-        const std::string &changedDevice, ChangedData &&changedData, bool isChangedData) {
-        if (isChangedData && observer != nullptr) {
-            observer->OnChange(Origin::ORIGIN_CLOUD, changedDevice, std::move(changedData));
-            LOGD("begin to observer on changed data");
-            return;
-        }
-        RelationalStoreChangedDataImpl data(changedDevice);
-        data.SetStoreProperty({userId, appId, storeId});
-        if (observer != nullptr) {
-            LOGD("begin to observer on changed, changedDevice=%s", STR_MASK(changedDevice));
-            observer->OnChange(data);
-        }
-    });
+    errCode =
+        conn_->RegisterObserverAction(observer, [observer, userId, appId, storeId](const std::string& changedDevice,
+                                                    ChangedData&& changedData, bool isChangedData) {
+            if (isChangedData && observer != nullptr) {
+                observer->OnChange(Origin::ORIGIN_CLOUD, changedDevice, std::move(changedData));
+                LOGD("begin to observer on changed data");
+                return;
+            }
+            RelationalStoreChangedDataImpl data(changedDevice);
+            data.SetStoreProperty({ userId, appId, storeId });
+            if (observer != nullptr) {
+                LOGD("begin to observer on changed, changedDevice=%s", STR_MASK(changedDevice));
+                observer->OnChange(data);
+            }
+        });
     return TransferDBErrno(errCode);
 }
 
-DBStatus RelationalStoreDelegateImpl::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
+DBStatus RelationalStoreDelegateImpl::SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader)
 {
     if (conn_ == nullptr || conn_->SetIAssetLoader(loader) != E_OK) {
         return DB_ERROR;
@@ -311,7 +312,7 @@ DBStatus RelationalStoreDelegateImpl::UnRegisterObserver()
     return TransferDBErrno(conn_->UnRegisterObserverAction(nullptr));
 }
 
-DBStatus RelationalStoreDelegateImpl::UnRegisterObserver(StoreObserver *observer)
+DBStatus RelationalStoreDelegateImpl::UnRegisterObserver(StoreObserver* observer)
 {
     if (observer == nullptr) {
         return INVALID_ARGS;
@@ -322,13 +323,13 @@ DBStatus RelationalStoreDelegateImpl::UnRegisterObserver(StoreObserver *observer
     return TransferDBErrno(conn_->UnRegisterObserverAction(observer));
 }
 
-DBStatus RelationalStoreDelegateImpl::Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess)
+DBStatus RelationalStoreDelegateImpl::Sync(const CloudSyncOption& option, const SyncProcessCallback& onProcess)
 {
     uint64_t taskId = 0;
     return Sync(option, onProcess, taskId);
 }
 
-DBStatus RelationalStoreDelegateImpl::SetTrackerTable(const TrackerSchema &schema)
+DBStatus RelationalStoreDelegateImpl::SetTrackerTable(const TrackerSchema& schema)
 {
     if (conn_ == nullptr) {
         LOGE("[RelationalStore Delegate] Invalid connection for operation!");
@@ -354,7 +355,7 @@ DBStatus RelationalStoreDelegateImpl::SetTrackerTable(const TrackerSchema &schem
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::ExecuteSql(const SqlCondition &condition, std::vector<VBucket> &records)
+DBStatus RelationalStoreDelegateImpl::ExecuteSql(const SqlCondition& condition, std::vector<VBucket>& records)
 {
     if (conn_ == nullptr) {
         LOGE("[RelationalStore Delegate] Invalid connection for operation!");
@@ -368,7 +369,7 @@ DBStatus RelationalStoreDelegateImpl::ExecuteSql(const SqlCondition &condition, 
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::SetReference(const std::vector<TableReferenceProperty> &tableReferenceProperty)
+DBStatus RelationalStoreDelegateImpl::SetReference(const std::vector<TableReferenceProperty>& tableReferenceProperty)
 {
     if (conn_ == nullptr) {
         LOGE("[RelationalStore SetReference] Invalid connection for operation!");
@@ -390,7 +391,7 @@ DBStatus RelationalStoreDelegateImpl::SetReference(const std::vector<TableRefere
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::CleanTrackerData(const std::string &tableName, int64_t cursor)
+DBStatus RelationalStoreDelegateImpl::CleanTrackerData(const std::string& tableName, int64_t cursor)
 {
     if (conn_ == nullptr) {
         LOGE("[RelationalStore Delegate] Invalid connection for operation!");
@@ -405,7 +406,7 @@ DBStatus RelationalStoreDelegateImpl::CleanTrackerData(const std::string &tableN
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::Pragma(PragmaCmd cmd, PragmaData &pragmaData)
+DBStatus RelationalStoreDelegateImpl::Pragma(PragmaCmd cmd, PragmaData& pragmaData)
 {
     if (cmd != PragmaCmd::LOGIC_DELETE_SYNC_DATA) {
         return NOT_SUPPORT;
@@ -423,8 +424,8 @@ DBStatus RelationalStoreDelegateImpl::Pragma(PragmaCmd cmd, PragmaData &pragmaDa
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::UpsertData(const std::string &tableName, const std::vector<VBucket> &records,
-    RecordStatus status)
+DBStatus RelationalStoreDelegateImpl::UpsertData(
+    const std::string& tableName, const std::vector<VBucket>& records, RecordStatus status)
 {
     if (conn_ == nullptr) {
         LOGE("[RelationalStore Delegate] Invalid connection for operation!");
@@ -439,7 +440,7 @@ DBStatus RelationalStoreDelegateImpl::UpsertData(const std::string &tableName, c
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::SetCloudSyncConfig(const CloudSyncConfig &config)
+DBStatus RelationalStoreDelegateImpl::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
     if (conn_ == nullptr) {
         LOGE("[RelationalStore Delegate] Invalid connection for SetCloudSyncConfig!");
@@ -457,8 +458,8 @@ DBStatus RelationalStoreDelegateImpl::SetCloudSyncConfig(const CloudSyncConfig &
     return OK;
 }
 
-DBStatus RelationalStoreDelegateImpl::Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess,
-    uint64_t taskId)
+DBStatus RelationalStoreDelegateImpl::Sync(
+    const CloudSyncOption& option, const SyncProcessCallback& onProcess, uint64_t taskId)
 {
     if (conn_ == nullptr) {
         LOGE("[RelationalStore Delegate] Invalid connection for sync!");

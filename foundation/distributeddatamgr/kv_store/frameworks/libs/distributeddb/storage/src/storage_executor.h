@@ -81,7 +81,7 @@ struct LocalDataItem {
 };
 
 struct NotifyConflictAndObserverData {
-    SingleVerNaturalStoreCommitNotifyData *committedData = nullptr;
+    SingleVerNaturalStoreCommitNotifyData* committedData = nullptr;
     DataItem getData;
     Key hashKey;
     DataOperStatus dataStatus;
@@ -91,8 +91,8 @@ struct NotifyMigrateSyncData {
     bool isRemote = false;
     bool isRemoveDeviceData = false;
     bool isPermitForceWrite = true;
-    SingleVerNaturalStoreCommitNotifyData *committedData = nullptr;
-    std::vector<Entry> entries{};
+    SingleVerNaturalStoreCommitNotifyData* committedData = nullptr;
+    std::vector<Entry> entries {};
 };
 
 struct SyncDataDevices {

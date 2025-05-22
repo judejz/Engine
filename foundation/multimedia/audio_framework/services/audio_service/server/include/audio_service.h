@@ -31,36 +31,32 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-enum InnerCapFilterPolicy : uint32_t {
-    POLICY_INVALID = 0,
-    POLICY_USAGES_ONLY,
-    POLICY_USAGES_AND_PIDS
-};
+enum InnerCapFilterPolicy : uint32_t { POLICY_INVALID = 0, POLICY_USAGES_ONLY, POLICY_USAGES_AND_PIDS };
 } // anonymous namespace
 
 class AudioService : public ProcessReleaseCallback, public ICapturerFilterListener {
 public:
-    static AudioService *GetInstance();
+    static AudioService* GetInstance();
     ~AudioService();
 
     // override for ICapturerFilterListener
-    int32_t OnCapturerFilterChange(uint32_t sessionId, const AudioPlaybackCaptureConfig &newConfig) override;
+    int32_t OnCapturerFilterChange(uint32_t sessionId, const AudioPlaybackCaptureConfig& newConfig) override;
     int32_t OnCapturerFilterRemove(uint32_t sessionId) override;
 
-    sptr<IpcStreamInServer> GetIpcStream(const AudioProcessConfig &config, int32_t &ret);
+    sptr<IpcStreamInServer> GetIpcStream(const AudioProcessConfig& config, int32_t& ret);
 
-    sptr<AudioProcessInServer> GetAudioProcess(const AudioProcessConfig &config);
+    sptr<AudioProcessInServer> GetAudioProcess(const AudioProcessConfig& config);
     // override for ProcessReleaseCallback, do release process work.
-    int32_t OnProcessRelease(IAudioProcessStream *process) override;
+    int32_t OnProcessRelease(IAudioProcessStream* process) override;
 
-    DeviceInfo GetDeviceInfoForProcess(const AudioProcessConfig &config);
-    std::shared_ptr<AudioEndpoint> GetAudioEndpointForDevice(DeviceInfo &deviceInfo,
-        const AudioProcessConfig &clientConfig, bool isVoipStream);
+    DeviceInfo GetDeviceInfoForProcess(const AudioProcessConfig& config);
+    std::shared_ptr<AudioEndpoint> GetAudioEndpointForDevice(
+        DeviceInfo& deviceInfo, const AudioProcessConfig& clientConfig, bool isVoipStream);
     int32_t NotifyStreamVolumeChanged(AudioStreamType streamType, float volume);
 
     int32_t LinkProcessToEndpoint(sptr<AudioProcessInServer> process, std::shared_ptr<AudioEndpoint> endpoint);
     int32_t UnlinkProcessToEndpoint(sptr<AudioProcessInServer> process, std::shared_ptr<AudioEndpoint> endpoint);
-    void Dump(std::string &dumpString);
+    void Dump(std::string& dumpString);
     float GetMaxAmplitude(bool isOutputDevice);
     void ResetAudioEndpoint();
 
@@ -79,11 +75,11 @@ private:
     void CheckInnerCapForProcess(sptr<AudioProcessInServer> process, std::shared_ptr<AudioEndpoint> endpoint);
     void FilterAllFastProcess();
     InnerCapFilterPolicy GetInnerCapFilterPolicy();
-    bool ShouldBeInnerCap(const AudioProcessConfig &rendererConfig);
-    bool ShouldBeDualTone(const AudioProcessConfig &config);
-    int32_t OnInitInnerCapList(); // for first InnerCap filter take effect.
+    bool ShouldBeInnerCap(const AudioProcessConfig& rendererConfig);
+    bool ShouldBeDualTone(const AudioProcessConfig& config);
+    int32_t OnInitInnerCapList();   // for first InnerCap filter take effect.
     int32_t OnUpdateInnerCapList(); // for some InnerCap filter has already take effect.
-    bool IsEndpointTypeVoip(const AudioProcessConfig &config, DeviceInfo &deviceInfo);
+    bool IsEndpointTypeVoip(const AudioProcessConfig& config, DeviceInfo& deviceInfo);
 
 private:
     std::mutex processListMutex_;
@@ -95,7 +91,7 @@ private:
     std::map<std::string, std::shared_ptr<AudioEndpoint>> endpointList_;
 
     // for inner-capturer
-    PlaybackCapturerManager *innerCapturerMgr_ = nullptr;
+    PlaybackCapturerManager* innerCapturerMgr_ = nullptr;
     uint32_t workingInnerCapId_ = 0; // invalid sessionId
     uint32_t workingDualToneId_ = 0; // invalid sessionId
     AudioPlaybackCaptureConfig workingConfig_;

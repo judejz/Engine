@@ -134,13 +134,13 @@ HWTEST_F(UtNetPolicyRule, NetPolicyRule004, TestSize.Level1)
 
     bool result5 = false;
     bool result6 = false;
-    for (const auto &i : uids) {
+    for (const auto& i : uids) {
         if (i == 16000) {
             result5 = true;
         }
     }
 
-    for (const auto &i : uids) {
+    for (const auto& i : uids) {
         if (i == 17000) {
             result6 = true;
         }
@@ -149,13 +149,13 @@ HWTEST_F(UtNetPolicyRule, NetPolicyRule004, TestSize.Level1)
     result5 = false;
     result6 = false;
     g_netPolicyRule->GetUidsByPolicy(NetUidPolicy::NET_POLICY_REJECT_METERED_BACKGROUND, uids);
-    for (const auto &i : uids) {
+    for (const auto& i : uids) {
         if (i == 18000) {
             result5 = true;
         }
     }
 
-    for (const auto &i : uids) {
+    for (const auto& i : uids) {
         if (i == 19000) {
             result6 = true;
         }
@@ -229,7 +229,7 @@ void SendMessage()
     NetManagerBaseAccessToken token;
     int32_t result = DelayedSingleton<NetPolicyClient>::GetInstance()->SetDeviceIdlePolicy(true);
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
-    int32_t result2 = DelayedSingleton<NetPolicyClient>::GetInstance()->SetDeviceIdleTrustlist({TEST_UID1}, true);
+    int32_t result2 = DelayedSingleton<NetPolicyClient>::GetInstance()->SetDeviceIdleTrustlist({ TEST_UID1 }, true);
     ASSERT_EQ(result2, NETMANAGER_SUCCESS);
 }
 

@@ -27,23 +27,23 @@ using namespace std;
 using json = nlohmann::json;
 
 namespace {
-constexpr const char *SOURCE_DIR = "/data/test/media/";
+constexpr const char* SOURCE_DIR = "/data/test/media/";
 constexpr uint32_t MAX_SCENE_NUM = static_cast<uint32_t>(OHOS::MediaAVCodec::MP4Scene::SCENE_MAX);
-constexpr const char *VIDEO_FILE_NAME[MAX_SCENE_NUM] = {
-    "ipb_0", "ipb_1", "ippp_0", "ippp_1", "ippp_scala_0", "ippp_scala_1", "sdtp", "sdtp_ext"};
+constexpr const char* VIDEO_FILE_NAME[MAX_SCENE_NUM] = { "ipb_0", "ipb_1", "ippp_0", "ippp_1", "ippp_scala_0",
+    "ippp_scala_1", "sdtp", "sdtp_ext" };
 constexpr int32_t MAX_BUFFER_SIZE = 8294400;
 constexpr int32_t MILL_TO_MICRO = 1000;
 constexpr uint32_t MIN_REMAIN_LAYERS = 2;
 } // namespace
 
-void from_json(const nlohmann::json &j, JsonGopInfo &gop)
+void from_json(const nlohmann::json& j, JsonGopInfo& gop)
 {
     j.at("gopId").get_to(gop.gopId);
     j.at("gopSize").get_to(gop.gopSize);
     j.at("startFrameId").get_to(gop.startFrameId);
 }
 
-void from_json(const nlohmann::json &j, JsonFrameLayerInfo &frame)
+void from_json(const nlohmann::json& j, JsonFrameLayerInfo& frame)
 {
     j.at("frameId").get_to(frame.frameId);
     j.at("dts").get_to(frame.dts);
@@ -134,7 +134,7 @@ void ReferenceParserDemo::SetDecIntervalMs(int64_t decIntervalMs)
     decIntervalUs_ = decIntervalMs * MILL_TO_MICRO;
 }
 
-bool ReferenceParserDemo::CheckFrameLayerResult(const FrameLayerInfo &info, int64_t dts)
+bool ReferenceParserDemo::CheckFrameLayerResult(const FrameLayerInfo& info, int64_t dts)
 {
     JsonFrameLayerInfo frame = frameMap_[dts];
     if (!frame.discardable && info.isDiscardable) {
@@ -146,12 +146,12 @@ bool ReferenceParserDemo::CheckFrameLayerResult(const FrameLayerInfo &info, int6
     return true;
 }
 
-bool ReferenceParserDemo::CheckGopLayerResult(GopLayerInfo &GopLayerInfo, uint32_t gopid)
+bool ReferenceParserDemo::CheckGopLayerResult(GopLayerInfo& GopLayerInfo, uint32_t gopid)
 {
     return true;
 }
 
-int32_t ReferenceParserDemo::GetMaxDiscardLayer(const GopLayerInfo &GopLayerInfo)
+int32_t ReferenceParserDemo::GetMaxDiscardLayer(const GopLayerInfo& GopLayerInfo)
 {
     return GopLayerInfo.layerCount - 1 - MIN_REMAIN_LAYERS;
 }
@@ -181,7 +181,7 @@ bool ReferenceParserDemo::DoAccurateSeek(int64_t seekTimeMs)
     return true;
 }
 
-int32_t ReferenceParserDemo::IsFrameDiscard(FrameLayerInfo &frameInfo, bool &isDiscard)
+int32_t ReferenceParserDemo::IsFrameDiscard(FrameLayerInfo& frameInfo, bool& isDiscard)
 {
     if (frameInfo.layer == -1) {
         isDiscard = frameInfo.isDiscardable;
@@ -222,7 +222,7 @@ bool ReferenceParserDemo::DoVariableSpeedPlay(int64_t playTimeMs)
         if (IsFrameDiscard(frameInfo, isDiscard_) != 0) {
             return false;
         }
-        
+
         if (!isDiscard_) {
             usleep(decIntervalUs_);
         }

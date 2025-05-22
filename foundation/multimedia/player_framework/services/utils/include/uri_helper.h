@@ -43,7 +43,7 @@ public:
         URI_WRITE = 1 << 1,
     };
 
-    explicit UriHelper(const std::string_view &uri);
+    explicit UriHelper(const std::string_view& uri);
     UriHelper(int32_t fd, int64_t offset, int64_t size);
     ~UriHelper();
 
@@ -52,7 +52,7 @@ public:
     bool AccessCheck(uint8_t flag) const;
 
 private:
-    void FormatMeForUri(const std::string_view &uri) noexcept;
+    void FormatMeForUri(const std::string_view& uri) noexcept;
     void FormatMeForFd() noexcept;
     bool ParseFdUri(std::string_view uri);
     bool CorrectFdParam();

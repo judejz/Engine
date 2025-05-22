@@ -23,17 +23,15 @@
 static constexpr size_t MAX_LIMIT = 5 * 1024 * 1024;
 
 namespace OHOS::NetStack::Websocket {
-SendContext::SendContext(napi_env env, EventManager *manager)
+SendContext::SendContext(napi_env env, EventManager* manager)
     : BaseContext(env, manager), data(nullptr), length(0), protocol(LWS_WRITE_TEXT)
-{
-}
+{}
 
-SendContext::SendContext(napi_env env, const std::shared_ptr<EventManager> &sharedManager)
+SendContext::SendContext(napi_env env, const std::shared_ptr<EventManager>& sharedManager)
     : BaseContext(env, sharedManager), data(nullptr), length(0), protocol(LWS_WRITE_TEXT)
-{
-}
+{}
 
-bool SendContext::HandleParseString(napi_value *params)
+bool SendContext::HandleParseString(napi_value* params)
 {
     NETSTACK_LOGI("SendContext data is String");
     std::string str = NapiUtils::GetStringFromValueUtf8(GetEnv(), params[0]);
@@ -48,8 +46,8 @@ bool SendContext::HandleParseString(napi_value *params)
         NETSTACK_LOGE("no memory");
         return false;
     }
-    if (memcpy_s(reinterpret_cast<void *>(reinterpret_cast<uint8_t *>(data) + LWS_SEND_BUFFER_PRE_PADDING),
-                 str.length(), str.c_str(), str.length()) < 0) {
+    if (memcpy_s(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(data) + LWS_SEND_BUFFER_PRE_PADDING), str.length(),
+            str.c_str(), str.length()) < 0) {
         NETSTACK_LOGE("copy failed");
         free(data);
         return false;
@@ -59,11 +57,11 @@ bool SendContext::HandleParseString(napi_value *params)
     return true;
 }
 
-bool SendContext::HandleParseArrayBuffer(napi_value *params)
+bool SendContext::HandleParseArrayBuffer(napi_value* params)
 {
     NETSTACK_LOGD("SendContext data is ArrayBuffer");
     size_t len = 0;
-    void *mem = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), params[0], &len);
+    void* mem = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), params[0], &len);
     if (mem == nullptr || len == 0) {
         NETSTACK_LOGE("no memory");
         return false;
@@ -79,8 +77,8 @@ bool SendContext::HandleParseArrayBuffer(napi_value *params)
         NETSTACK_LOGE("no memory");
         return false;
     }
-    if (memcpy_s(reinterpret_cast<void *>(reinterpret_cast<uint8_t *>(data) + LWS_SEND_BUFFER_PRE_PADDING), len, mem,
-                 len) < 0) {
+    if (memcpy_s(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(data) + LWS_SEND_BUFFER_PRE_PADDING), len, mem,
+            len) < 0) {
         NETSTACK_LOGE("copy failed");
         free(data);
         return false;
@@ -90,7 +88,7 @@ bool SendContext::HandleParseArrayBuffer(napi_value *params)
     return true;
 }
 
-void SendContext::ParseParams(napi_value *params, size_t paramsCount)
+void SendContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         NETSTACK_LOGE("SendContext Parse Failed");
@@ -128,7 +126,7 @@ void SendContext::ParseParams(napi_value *params, size_t paramsCount)
     return SetParseOK(true);
 }
 
-bool SendContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool SendContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == FUNCTION_PARAM_ONE) {
         return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_string ||
@@ -137,7 +135,7 @@ bool SendContext::CheckParamsType(napi_value *params, size_t paramsCount)
 
     if (paramsCount == FUNCTION_PARAM_TWO) {
         return (NapiUtils::GetValueType(GetEnv(), params[0]) == napi_string ||
-                NapiUtils::ValueIsArrayBuffer(GetEnv(), params[0])) &&
+                   NapiUtils::ValueIsArrayBuffer(GetEnv(), params[0])) &&
                NapiUtils::GetValueType(GetEnv(), params[1]) == napi_function;
     }
 

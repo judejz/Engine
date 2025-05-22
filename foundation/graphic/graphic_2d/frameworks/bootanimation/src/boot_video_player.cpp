@@ -74,7 +74,7 @@ void BootVideoPlayer::Play()
     }
 
     ret = mediaPlayer_->Prepare();
-    if (ret !=  0) {
+    if (ret != 0) {
         LOGE("PlayVideo Prepare fail, errorCode: %{public}d", ret);
         return;
     }
@@ -135,7 +135,7 @@ void BootVideoPlayer::StopVideo()
 
 #ifdef PLAYER_FRAMEWORK_ENABLE
 // PlayerCallback override
-void VideoPlayerCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void VideoPlayerCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     LOGE("PlayerCallbackError received, errorMsg:%{public}s", errorMsg.c_str());
     boot_->StopVideo();
@@ -143,7 +143,7 @@ void VideoPlayerCallback::OnError(int32_t errorCode, const std::string &errorMsg
 #endif
 
 #ifdef PLAYER_FRAMEWORK_ENABLE
-void VideoPlayerCallback::OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format &infoBody)
+void VideoPlayerCallback::OnInfo(Media::PlayerOnInfoType type, int32_t extra, const Media::Format& infoBody)
 {
     switch (type) {
         case Media::INFO_TYPE_SEEKDONE:

@@ -33,7 +33,7 @@ const std::string STATE_PLAYING = "playing";
 const std::string STATE_PAUSED = "paused";
 const std::string STATE_STOPPED = "stopped";
 const std::string STATE_ERROR = "error";
-};
+}; // namespace VideoRecorderState
 
 struct VideoRecorderAsyncContext;
 
@@ -52,7 +52,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     static napi_value CreateVideoRecorder(napi_env env, napi_callback_info info);
     static napi_value Prepare(napi_env env, napi_callback_info info);
     static napi_value GetInputSurface(napi_env env, napi_callback_info info);
@@ -65,7 +65,7 @@ private:
     static napi_value On(napi_env env, napi_callback_info info);
     static napi_value GetState(napi_env env, napi_callback_info info);
     void ErrorCallback(MediaServiceExtErrCode errCode);
-    void SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
+    void SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
     void CancelCallback();
     VideoRecorderNapi();
     ~VideoRecorderNapi();
@@ -89,16 +89,16 @@ private:
         VideoSourceType videoSourceType;
         VideoRecorderProfile profile;
         int32_t orientationHint = 0; // Optional
-        Location location; // Optional
+        Location location;           // Optional
         std::string url;
     };
 
-    int32_t GetVideoRecorderProperties(napi_env env, napi_value args, VideoRecorderProperties &properties);
-    int32_t SetVideoRecorderProperties(std::unique_ptr<VideoRecorderAsyncContext> &ctx,
-        const VideoRecorderProperties &properties);
-    void GetConfig(napi_env env, napi_value args, std::unique_ptr<VideoRecorderAsyncContext> &ctx,
-        VideoRecorderProperties &properties);
-    int32_t SetUrl(const std::string &UrlPath);
+    int32_t GetVideoRecorderProperties(napi_env env, napi_value args, VideoRecorderProperties& properties);
+    int32_t SetVideoRecorderProperties(
+        std::unique_ptr<VideoRecorderAsyncContext>& ctx, const VideoRecorderProperties& properties);
+    void GetConfig(napi_env env, napi_value args, std::unique_ptr<VideoRecorderAsyncContext>& ctx,
+        VideoRecorderProperties& properties);
+    int32_t SetUrl(const std::string& UrlPath);
     bool IsSurfaceIdVaild(uint64_t surfaceID);
 
     static thread_local napi_ref constructor_;
@@ -117,7 +117,7 @@ struct VideoRecorderAsyncContext : public MediaAsyncContext {
     explicit VideoRecorderAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~VideoRecorderAsyncContext() = default;
 
-    VideoRecorderNapi *napi = nullptr;
+    VideoRecorderNapi* napi = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

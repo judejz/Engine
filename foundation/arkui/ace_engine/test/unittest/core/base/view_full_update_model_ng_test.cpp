@@ -24,7 +24,7 @@ using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-    std::string TEST;
+std::string TEST;
 }; // namespace
 
 class ViewFullUpdateModelNgTest : public testing::Test {
@@ -66,12 +66,8 @@ HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest002, TestSize.Level
     std::string viewId = "id";
     ViewFullUpdateModelNG viewFullUpdateModelNG;
 
-    auto callback = []() {
-        TEST = "test";
-    };
-    NodeInfo info = { .viewId = viewId,
-        .appearFunc = std::move(callback),
-        .isStatic = true };
+    auto callback = []() { TEST = "test"; };
+    NodeInfo info = { .viewId = viewId, .appearFunc = std::move(callback), .isStatic = true };
     RefPtr<AceType> resault = viewFullUpdateModelNG.CreateNode(std::move(info));
     EXPECT_TRUE(resault);
 }
@@ -92,13 +88,9 @@ HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest003, TestSize.Level
     WeakPtr<AceType> viewNode;
     ViewFullUpdateModelNG viewFullUpdateModelNG;
 
-    auto callback = []() {
-        TEST = "test";
-    };
+    auto callback = []() { TEST = "test"; };
 
-    auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType>& node = nullptr) {
-        viewNode = node;
-    };
+    auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType>& node = nullptr) { viewNode = node; };
 
     NodeInfo info = { .viewId = viewId,
         .appearFunc = std::move(callback),
@@ -126,17 +118,11 @@ HWTEST_F(ViewFullUpdateModelNgTest, ViewFullUpdateModelNgTest004, TestSize.Level
     RefPtr<AceType> view;
     ViewFullUpdateModelNG viewFullUpdateModelNG;
 
-    auto callback = []() {
-        TEST = "test";
-    };
+    auto callback = []() { TEST = "test"; };
 
-    auto renderFunction = [&view]() -> RefPtr<AceType> {
-        return nullptr;
-    };
+    auto renderFunction = [&view]() -> RefPtr<AceType> { return nullptr; };
 
-    auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType>& node = nullptr) {
-        viewNode = node;
-    };
+    auto updateViewNodeFunction = [&viewNode](const RefPtr<AceType>& node = nullptr) { viewNode = node; };
     NodeInfo info = { .viewId = viewId,
         .appearFunc = std::move(callback),
         .renderFunc = std::move(renderFunction),

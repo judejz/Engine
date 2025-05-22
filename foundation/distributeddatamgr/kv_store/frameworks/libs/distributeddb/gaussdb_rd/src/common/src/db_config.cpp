@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "db_config.h"
 
@@ -34,22 +34,22 @@ constexpr int MAX_CONNECTION_NUM = 1024;
 constexpr int MIN_BUFFER_POOL_SIZE = 1024;
 constexpr int MAX_BUFFER_POOL_SIZE = 4 * 1024 * 1024;
 
-constexpr const char *DB_CONFIG_PAGESIZE = "pagesize";
-constexpr const char *DB_CONFIG_REDO_FLUSH_BY_TRX = "redoflushbytrx";
-constexpr const char *DB_CONFIG_REDO_PUB_BUFF_SIZE = "redopubbufsize";
-constexpr const char *DB_CONFIG_MAX_CONN_NUM = "maxconnnum";
-constexpr const char *DB_CONFIG_BUFFER_POOL_SIZE = "bufferpoolsize";
-constexpr const char *DB_CONFIG_CRC_CHECK_ENABLE = "crccheckenable";
-constexpr const char *DB_CONFIG_BUFFPOOL_POLICY = "bufferpoolpolicy";
-constexpr const char *DB_CONFIG_SHARED_MODE = "sharedmodeenable";
+constexpr const char* DB_CONFIG_PAGESIZE = "pagesize";
+constexpr const char* DB_CONFIG_REDO_FLUSH_BY_TRX = "redoflushbytrx";
+constexpr const char* DB_CONFIG_REDO_PUB_BUFF_SIZE = "redopubbufsize";
+constexpr const char* DB_CONFIG_MAX_CONN_NUM = "maxconnnum";
+constexpr const char* DB_CONFIG_BUFFER_POOL_SIZE = "bufferpoolsize";
+constexpr const char* DB_CONFIG_CRC_CHECK_ENABLE = "crccheckenable";
+constexpr const char* DB_CONFIG_BUFFPOOL_POLICY = "bufferpoolpolicy";
+constexpr const char* DB_CONFIG_SHARED_MODE = "sharedmodeenable";
 
-constexpr const char *DB_CONFIG[] = { DB_CONFIG_PAGESIZE, DB_CONFIG_REDO_FLUSH_BY_TRX,
-    DB_CONFIG_REDO_PUB_BUFF_SIZE, DB_CONFIG_MAX_CONN_NUM, DB_CONFIG_BUFFER_POOL_SIZE, DB_CONFIG_CRC_CHECK_ENABLE,
-    DB_CONFIG_BUFFPOOL_POLICY, DB_CONFIG_SHARED_MODE};
+constexpr const char* DB_CONFIG[] = { DB_CONFIG_PAGESIZE, DB_CONFIG_REDO_FLUSH_BY_TRX, DB_CONFIG_REDO_PUB_BUFF_SIZE,
+    DB_CONFIG_MAX_CONN_NUM, DB_CONFIG_BUFFER_POOL_SIZE, DB_CONFIG_CRC_CHECK_ENABLE, DB_CONFIG_BUFFPOOL_POLICY,
+    DB_CONFIG_SHARED_MODE };
 
 template<typename T>
-bool CheckAndGetDBConfig(const JsonObject &config, const std::string &name, const std::function<bool(T)> &checkValid,
-    T &val)
+bool CheckAndGetDBConfig(
+    const JsonObject& config, const std::string& name, const std::function<bool(T)>& checkValid, T& val)
 {
     const JsonFieldPath configField = { name };
     if (!config.IsFieldExists(configField)) {
@@ -76,7 +76,7 @@ bool CheckAndGetDBConfig(const JsonObject &config, const std::string &name, cons
     return true;
 }
 
-bool CheckPageSizeConfig(const JsonObject &config, int32_t &pageSize)
+bool CheckPageSizeConfig(const JsonObject& config, int32_t& pageSize)
 {
     std::function<bool(int32_t)> checkFunction = [](int32_t val) {
         static const std::vector<int32_t> pageSizeValid = { 4, 8, 16, 32, 64 };
@@ -85,24 +85,22 @@ bool CheckPageSizeConfig(const JsonObject &config, int32_t &pageSize)
     return CheckAndGetDBConfig(config, DB_CONFIG_PAGESIZE, checkFunction, pageSize);
 }
 
-bool CheckRedoFlushConfig(const JsonObject &config, uint32_t &redoFlush)
+bool CheckRedoFlushConfig(const JsonObject& config, uint32_t& redoFlush)
 {
-    std::function<bool(uint32_t)> checkFunction = [](uint32_t val) {
-        return val == 0 || val == 1;
-    };
+    std::function<bool(uint32_t)> checkFunction = [](uint32_t val) { return val == 0 || val == 1; };
     return CheckAndGetDBConfig(config, DB_CONFIG_REDO_FLUSH_BY_TRX, checkFunction, redoFlush);
 }
 
-bool CheckRedoBufSizeConfig(const JsonObject &config, int32_t pageSize, uint32_t &redoBufSize)
+bool CheckRedoBufSizeConfig(const JsonObject& config, int32_t pageSize, uint32_t& redoBufSize)
 {
     std::function<bool(uint32_t)> checkFunction = [pageSize](uint32_t val) {
         return val >= MIN_REDO_BUFFER_SIZE && val <= MAX_REDO_BUFFER_SIZE &&
-            val > static_cast<uint32_t>(pageSize * 63); // 63: pool size should be 63 times larger then pageSize
+               val > static_cast<uint32_t>(pageSize * 63); // 63: pool size should be 63 times larger then pageSize
     };
     return CheckAndGetDBConfig(config, DB_CONFIG_REDO_PUB_BUFF_SIZE, checkFunction, redoBufSize);
 }
 
-bool CheckMaxConnNumConfig(const JsonObject &config, int32_t &maxConnNum)
+bool CheckMaxConnNumConfig(const JsonObject& config, int32_t& maxConnNum)
 {
     std::function<bool(int32_t)> checkFunction = [](int32_t val) {
         return val >= MIN_CONNECTION_NUM && val <= MAX_CONNECTION_NUM;
@@ -110,38 +108,34 @@ bool CheckMaxConnNumConfig(const JsonObject &config, int32_t &maxConnNum)
     return CheckAndGetDBConfig(config, DB_CONFIG_MAX_CONN_NUM, checkFunction, maxConnNum);
 }
 
-bool CheckBufferPoolSizeConfig(const JsonObject &config, int32_t pageSize, uint32_t &redoBufSize)
+bool CheckBufferPoolSizeConfig(const JsonObject& config, int32_t pageSize, uint32_t& redoBufSize)
 {
     std::function<bool(uint32_t)> checkFunction = [pageSize](uint32_t val) {
         return val >= MIN_BUFFER_POOL_SIZE && val <= MAX_BUFFER_POOL_SIZE &&
-            val >= static_cast<uint32_t>(pageSize * 64); // 64: pool size should be 64 times larger then pageSize
+               val >= static_cast<uint32_t>(pageSize * 64); // 64: pool size should be 64 times larger then pageSize
     };
     return CheckAndGetDBConfig(config, DB_CONFIG_BUFFER_POOL_SIZE, checkFunction, redoBufSize);
 }
 
-bool CheckCrcCheckEnableConfig(const JsonObject &config, uint32_t &crcCheckEnable)
+bool CheckCrcCheckEnableConfig(const JsonObject& config, uint32_t& crcCheckEnable)
 {
-    std::function<bool(uint32_t)> checkFunction = [](uint32_t val) {
-        return val == 0 || val == 1;
-    };
+    std::function<bool(uint32_t)> checkFunction = [](uint32_t val) { return val == 0 || val == 1; };
     return CheckAndGetDBConfig(config, DB_CONFIG_CRC_CHECK_ENABLE, checkFunction, crcCheckEnable);
 }
 
-bool CheckShareModeConfig(const JsonObject &config, uint32_t &shareModeCheckEnable)
+bool CheckShareModeConfig(const JsonObject& config, uint32_t& shareModeCheckEnable)
 {
-    std::function<bool(uint32_t)> checkFunction = [](uint32_t val) {
-        return val == 0;
-    };
+    std::function<bool(uint32_t)> checkFunction = [](uint32_t val) { return val == 0; };
     return CheckAndGetDBConfig(config, DB_CONFIG_SHARED_MODE, checkFunction, shareModeCheckEnable);
 }
 
-int IsDbconfigValid(const JsonObject &config)
+int IsDbconfigValid(const JsonObject& config)
 {
     JsonObject child = config.GetChild();
     while (!child.IsNull()) {
         std::string fieldName = child.GetItemField();
         bool isSupport = false;
-        for (uint32_t i = 0; i < sizeof(DB_CONFIG) / sizeof(char *); i++) {
+        for (uint32_t i = 0; i < sizeof(DB_CONFIG) / sizeof(char*); i++) {
             if (strcmp(DB_CONFIG[i], fieldName.c_str()) == 0) {
                 isSupport = true;
                 break;
@@ -159,7 +153,7 @@ int IsDbconfigValid(const JsonObject &config)
 }
 } // namespace
 
-DBConfig DBConfig::GetDBConfigFromJsonStr(const std::string &confStr, int &errCode)
+DBConfig DBConfig::GetDBConfigFromJsonStr(const std::string& confStr, int& errCode)
 {
     JsonObject dbConfig = JsonObject::Parse(confStr, errCode);
     if (errCode != E_OK) {
@@ -220,7 +214,7 @@ DBConfig DBConfig::GetDBConfigFromJsonStr(const std::string &confStr, int &errCo
     return conf;
 }
 
-DBConfig DBConfig::ReadConfig(const std::string &confStr, int &errCode)
+DBConfig DBConfig::ReadConfig(const std::string& confStr, int& errCode)
 {
     if (confStr.empty()) {
         return {};
@@ -233,9 +227,8 @@ DBConfig DBConfig::ReadConfig(const std::string &confStr, int &errCode)
     }
 
     std::string lowerCaseConfStr = confStr;
-    std::transform(lowerCaseConfStr.begin(), lowerCaseConfStr.end(), lowerCaseConfStr.begin(), [](unsigned char c) {
-        return std::tolower(c);
-    });
+    std::transform(lowerCaseConfStr.begin(), lowerCaseConfStr.end(), lowerCaseConfStr.begin(),
+        [](unsigned char c) { return std::tolower(c); });
 
     return GetDBConfigFromJsonStr(lowerCaseConfStr, errCode);
 }
@@ -250,19 +243,19 @@ int32_t DBConfig::GetPageSize() const
     return pageSize_;
 }
 
-bool DBConfig::operator==(const DBConfig &targetConfig) const
+bool DBConfig::operator==(const DBConfig& targetConfig) const
 {
     return pageSize_ == targetConfig.pageSize_ && redoFlushByTrx_ == targetConfig.redoFlushByTrx_ &&
-        redoPubBufSize_ == targetConfig.redoPubBufSize_ && maxConnNum_ == targetConfig.maxConnNum_ &&
-        bufferPoolSize_ == targetConfig.bufferPoolSize_ && crcCheckEnable_ == targetConfig.crcCheckEnable_;
+           redoPubBufSize_ == targetConfig.redoPubBufSize_ && maxConnNum_ == targetConfig.maxConnNum_ &&
+           bufferPoolSize_ == targetConfig.bufferPoolSize_ && crcCheckEnable_ == targetConfig.crcCheckEnable_;
 }
 
-bool DBConfig::operator!=(const DBConfig &targetConfig) const
+bool DBConfig::operator!=(const DBConfig& targetConfig) const
 {
     return !(*this == targetConfig);
 }
 
-bool DBConfig::CheckPersistenceEqual(const DBConfig &targetConfig) const
+bool DBConfig::CheckPersistenceEqual(const DBConfig& targetConfig) const
 {
     return pageSize_ == targetConfig.pageSize_ && crcCheckEnable_ == targetConfig.crcCheckEnable_;
 }

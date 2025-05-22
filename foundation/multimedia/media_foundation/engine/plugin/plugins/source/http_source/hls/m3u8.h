@@ -48,11 +48,11 @@ struct M3U8Fragment {
     std::string title_;
     double duration_;
     int64_t sequence_;
-    bool discont_ {false};
+    bool discont_ { false };
     std::string key_ {};
-    int iv_[16] {0};
-    int offset_ {-1};
-    int size_ {0};
+    int iv_[16] { 0 };
+    int offset_ { -1 };
+    int size_ { 0 };
 };
 
 struct M3U8Info {
@@ -76,11 +76,11 @@ struct M3U8 {
     std::string name_;
     std::unordered_map<HlsTag, std::function<void(std::shared_ptr<Tag>&, M3U8Info&)>> tagUpdatersMap_;
 
-    double targetDuration_ {0.0};
+    double targetDuration_ { 0.0 };
     bool bLive_ {};
     std::list<std::shared_ptr<M3U8Fragment>> files_;
-    uint64_t sequence_ {1}; // default 1
-    int discontSequence_ {0};
+    uint64_t sequence_ { 1 }; // default 1
+    int discontSequence_ { 0 };
     std::string playList_;
 };
 
@@ -105,7 +105,7 @@ struct M3U8VariantStream {
     int programID_ {};
     int width_ {};
     int height_ {};
-    bool iframe_ {false};
+    bool iframe_ { false };
     std::shared_ptr<M3U8> m3u8_;
     std::list<M3U8Media> media_;
 };
@@ -117,13 +117,13 @@ struct M3U8MasterPlaylist {
     std::list<std::shared_ptr<M3U8VariantStream>> variants_;
     std::shared_ptr<M3U8VariantStream> defaultVariant_;
     std::string uri_;
-    bool isSimple_ {false};
+    bool isSimple_ { false };
     std::string playList_;
-    double duration_ {0};
+    double duration_ { 0 };
     bool bLive_ {};
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

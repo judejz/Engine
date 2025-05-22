@@ -64,7 +64,8 @@ HWTEST(AudioRunningLockManagerUnitTest, AudioRunningLockManagerUnitTest_001, Tes
     InSequence seq;
 
     EXPECT_CALL((*sharedPtrMockRunningLock), Lock(RUNNINGLOCK_LOCK_TIMEOUTMS_LASTING))
-        .Times(1).WillOnce(Return(SUCCESS));
+        .Times(1)
+        .WillOnce(Return(SUCCESS));
     EXPECT_CALL((*sharedPtrMockRunningLock), UpdateWorkSource(IsEmpty())).Times(1);
     EXPECT_CALL((*sharedPtrMockRunningLock), UnLock()).Times(1).WillOnce(Return(SUCCESS));
 
@@ -92,25 +93,29 @@ HWTEST(AudioRunningLockManagerUnitTest, AudioRunningLockManagerUnitTest_002, Tes
     lockManagerMock.UpdateAppsUidToPowerMgr();
 
     EXPECT_CALL((*sharedPtrMockRunningLock), Lock(RUNNINGLOCK_LOCK_TIMEOUTMS_LASTING))
-        .Times(1).WillOnce(Return(SUCCESS));
+        .Times(1)
+        .WillOnce(Return(SUCCESS));
     lockManagerMock.Lock(RUNNINGLOCK_LOCK_TIMEOUTMS_LASTING);
     EXPECT_EQ(lockManagerMock.isLocked_, true);
 
-    std::vector<int32_t> appsUid2 = {1};
-    EXPECT_CALL((*sharedPtrMockRunningLock), UpdateWorkSource(UnorderedElementsAreArray(
-        std::unordered_set<int32_t>(appsUid2.begin(), appsUid2.end())))).Times(1);
+    std::vector<int32_t> appsUid2 = { 1 };
+    EXPECT_CALL((*sharedPtrMockRunningLock),
+        UpdateWorkSource(UnorderedElementsAreArray(std::unordered_set<int32_t>(appsUid2.begin(), appsUid2.end()))))
+        .Times(1);
     lockManagerMock.UpdateAppsUid(appsUid2.begin(), appsUid2.end());
     lockManagerMock.UpdateAppsUidToPowerMgr();
 
-    std::vector<int32_t> appsUid3 = {1, 1};
-    EXPECT_CALL((*sharedPtrMockRunningLock), UpdateWorkSource(UnorderedElementsAreArray(
-        std::unordered_set<int32_t>(appsUid3.begin(), appsUid3.end())))).Times(0);
+    std::vector<int32_t> appsUid3 = { 1, 1 };
+    EXPECT_CALL((*sharedPtrMockRunningLock),
+        UpdateWorkSource(UnorderedElementsAreArray(std::unordered_set<int32_t>(appsUid3.begin(), appsUid3.end()))))
+        .Times(0);
     lockManagerMock.UpdateAppsUid(appsUid3.begin(), appsUid3.end());
     lockManagerMock.UpdateAppsUidToPowerMgr();
 
-    std::vector<int32_t> appsUid4 = {1, 2};
-    EXPECT_CALL((*sharedPtrMockRunningLock), UpdateWorkSource(UnorderedElementsAreArray(
-        std::unordered_set<int32_t>(appsUid4.begin(), appsUid4.end())))).Times(1);
+    std::vector<int32_t> appsUid4 = { 1, 2 };
+    EXPECT_CALL((*sharedPtrMockRunningLock),
+        UpdateWorkSource(UnorderedElementsAreArray(std::unordered_set<int32_t>(appsUid4.begin(), appsUid4.end()))))
+        .Times(1);
     lockManagerMock.UpdateAppsUid(appsUid4.begin(), appsUid4.end());
     lockManagerMock.UpdateAppsUidToPowerMgr();
 
@@ -119,9 +124,10 @@ HWTEST(AudioRunningLockManagerUnitTest, AudioRunningLockManagerUnitTest_002, Tes
     lockManagerMock.UnLock();
     EXPECT_EQ(lockManagerMock.isLocked_, false);
 
-    std::vector<int32_t> appsUid5 = {1, 2, 3};
-    EXPECT_CALL((*sharedPtrMockRunningLock), UpdateWorkSource(UnorderedElementsAreArray(
-        std::unordered_set<int32_t>(appsUid5.begin(), appsUid5.end())))).Times(0);
+    std::vector<int32_t> appsUid5 = { 1, 2, 3 };
+    EXPECT_CALL((*sharedPtrMockRunningLock),
+        UpdateWorkSource(UnorderedElementsAreArray(std::unordered_set<int32_t>(appsUid5.begin(), appsUid5.end()))))
+        .Times(0);
     lockManagerMock.UpdateAppsUid(appsUid5.begin(), appsUid5.end());
     lockManagerMock.UpdateAppsUidToPowerMgr();
 }

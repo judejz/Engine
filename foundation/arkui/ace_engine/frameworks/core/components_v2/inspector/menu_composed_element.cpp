@@ -26,10 +26,8 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const MenuComposedElement&)>> CREATE_JSON_MAP {
-    { "bindMenu", [](const MenuComposedElement& inspector) { return inspector.GetValues(); } }
-};
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const MenuComposedElement&)>>
+    CREATE_JSON_MAP { { "bindMenu", [](const MenuComposedElement& inspector) { return inspector.GetValues(); } } };
 
 } // namespace
 

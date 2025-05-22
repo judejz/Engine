@@ -39,8 +39,7 @@ public:
     virtual void InitForES3Shader(const std::string& sl) = 0;
     virtual void InitForBlender(const std::string& sl) = 0;
     virtual std::shared_ptr<ShaderEffect> MakeShader(std::shared_ptr<Data> uniforms,
-        std::shared_ptr<ShaderEffect> children[], size_t childCount, const Matrix* localMatrix,
-        bool isOpaque) = 0;
+        std::shared_ptr<ShaderEffect> children[], size_t childCount, const Matrix* localMatrix, bool isOpaque) = 0;
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -54,15 +54,15 @@ void ServerMsgHandler::Init(UDSServer& udsServer)
 {
     udsServer_ = &udsServer;
     MsgCallback funs[] = {
-        {MmiMessageId::DISPLAY_INFO, MsgCallbackBind2(&ServerMsgHandler::OnDisplayInfo, this)},
-        {MmiMessageId::WINDOW_AREA_INFO, MsgCallbackBind2(&ServerMsgHandler::OnWindowAreaInfo, this)},
-        {MmiMessageId::WINDOW_INFO, MsgCallbackBind2(&ServerMsgHandler::OnWindowGroupInfo, this)},
+        { MmiMessageId::DISPLAY_INFO, MsgCallbackBind2(&ServerMsgHandler::OnDisplayInfo, this) },
+        { MmiMessageId::WINDOW_AREA_INFO, MsgCallbackBind2(&ServerMsgHandler::OnWindowAreaInfo, this) },
+        { MmiMessageId::WINDOW_INFO, MsgCallbackBind2(&ServerMsgHandler::OnWindowGroupInfo, this) },
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-        {MmiMessageId::SCINFO_CONFIG, MsgCallbackBind2(&ServerMsgHandler::OnEnhanceConfig, this)},
+        { MmiMessageId::SCINFO_CONFIG, MsgCallbackBind2(&ServerMsgHandler::OnEnhanceConfig, this) },
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
     };
-    for (auto &it : funs) {
+    for (auto& it : funs) {
         if (!RegistrationEvent(it)) {
             MMI_HILOGW("Failed to register event errCode:%{public}d", EVENT_REG_FAIL);
             continue;
@@ -111,10 +111,10 @@ int32_t ServerMsgHandler::OnInjectKeyEvent(const std::shared_ptr<KeyEvent> keyEv
     return RET_OK;
 }
 
-int32_t ServerMsgHandler::OnGetFunctionKeyState(int32_t funcKey, bool &state)
+int32_t ServerMsgHandler::OnGetFunctionKeyState(int32_t funcKey, bool& state)
 {
     CALL_INFO_TRACE;
-    const auto &keyEvent = KeyEventHdr->GetKeyEvent();
+    const auto& keyEvent = KeyEventHdr->GetKeyEvent();
     CHKPR(keyEvent, ERROR_NULL_POINTER);
     state = keyEvent->GetFunctionKey(funcKey);
     MMI_HILOGD("Get the function key:%{public}d status as %{public}s", funcKey, state ? "open" : "close");
@@ -145,8 +145,8 @@ int32_t ServerMsgHandler::OnSetFunctionKeyState(int32_t funcKey, bool enable)
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-int32_t ServerMsgHandler::OnInjectPointerEvent(const std::shared_ptr<PointerEvent> pointerEvent, int32_t pid,
-    bool isNativeInject)
+int32_t ServerMsgHandler::OnInjectPointerEvent(
+    const std::shared_ptr<PointerEvent> pointerEvent, int32_t pid, bool isNativeInject)
 {
     CALL_DEBUG_ENTER;
     CHKPR(pointerEvent, ERROR_NULL_POINTER);
@@ -198,8 +198,8 @@ int32_t ServerMsgHandler::OnInjectPointerEventExt(const std::shared_ptr<PointerE
             if (pointerEvent->HasFlag(InputEvent::EVENT_FLAG_HIDE_POINTER)) {
                 IPointerDrawingManager::GetInstance()->SetPointerVisible(getpid(), false, 0);
             } else if (((pointerEvent->GetPointerAction() < PointerEvent::POINTER_ACTION_PULL_DOWN) ||
-                (pointerEvent->GetPointerAction() > PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW)) &&
-                !IPointerDrawingManager::GetInstance()->IsPointerVisible()) {
+                           (pointerEvent->GetPointerAction() > PointerEvent::POINTER_ACTION_PULL_OUT_WINDOW)) &&
+                       !IPointerDrawingManager::GetInstance()->IsPointerVisible()) {
                 IPointerDrawingManager::GetInstance()->SetPointerVisible(getpid(), true, 0);
             }
 #endif // OHOS_BUILD_ENABLE_POINTER
@@ -217,7 +217,7 @@ int32_t ServerMsgHandler::SaveTargetWindowId(std::shared_ptr<PointerEvent> point
 {
     if ((pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_TOUCHSCREEN) &&
         (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_DOWN ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_HOVER_ENTER)) {
+            pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_HOVER_ENTER)) {
         int32_t pointerId = pointerEvent->GetPointerId();
         PointerEvent::PointerItem pointerItem;
         if (!pointerEvent->GetPointerItem(pointerId, pointerItem)) {
@@ -240,8 +240,8 @@ bool ServerMsgHandler::FixTargetWindowId(std::shared_ptr<PointerEvent> pointerEv
         targetWindowId = iter->second;
     }
     MMI_HILOGD("TargetWindowId:%{public}d %{public}d", pointerEvent->GetTargetWindowId(), targetWindowId);
-    if (action == PointerEvent::POINTER_ACTION_HOVER_ENTER ||
-        action == PointerEvent::POINTER_ACTION_DOWN || targetWindowId < 0) {
+    if (action == PointerEvent::POINTER_ACTION_HOVER_ENTER || action == PointerEvent::POINTER_ACTION_DOWN ||
+        targetWindowId < 0) {
         MMI_HILOGD("Down event or targetWindowId less 0 is not need fix window id");
         return true;
     }
@@ -263,13 +263,13 @@ bool ServerMsgHandler::FixTargetWindowId(std::shared_ptr<PointerEvent> pointerEv
 }
 #endif // OHOS_BUILD_ENABLE_TOUCH
 
-int32_t ServerMsgHandler::OnDisplayInfo(SessionPtr sess, NetPacket &pkt)
+int32_t ServerMsgHandler::OnDisplayInfo(SessionPtr sess, NetPacket& pkt)
 {
     CALL_DEBUG_ENTER;
     CHKPR(sess, ERROR_NULL_POINTER);
     DisplayGroupInfo displayGroupInfo;
-    pkt >> displayGroupInfo.width >> displayGroupInfo.height >>
-        displayGroupInfo.focusWindowId >> displayGroupInfo.currentUserId;
+    pkt >> displayGroupInfo.width >> displayGroupInfo.height >> displayGroupInfo.focusWindowId >>
+        displayGroupInfo.currentUserId;
     uint32_t num = 0;
     pkt >> num;
     if (pkt.ChkRWError()) {
@@ -279,10 +279,9 @@ int32_t ServerMsgHandler::OnDisplayInfo(SessionPtr sess, NetPacket &pkt)
     for (uint32_t i = 0; i < num; i++) {
         WindowInfo info;
         int32_t byteCount = 0;
-        pkt >> info.id >> info.pid >> info.uid >> info.area >> info.defaultHotAreas
-            >> info.pointerHotAreas >> info.agentWindowId >> info.flags >> info.action
-            >> info.displayId >> info.zOrder >> info.pointerChangeAreas >> info.transform
-            >> info.windowInputType >> byteCount;
+        pkt >> info.id >> info.pid >> info.uid >> info.area >> info.defaultHotAreas >> info.pointerHotAreas >>
+            info.agentWindowId >> info.flags >> info.action >> info.displayId >> info.zOrder >>
+            info.pointerChangeAreas >> info.transform >> info.windowInputType >> byteCount;
 
         if (byteCount != 0) {
             MMI_HILOGD("byteCount:%{public}d", byteCount);
@@ -297,8 +296,8 @@ int32_t ServerMsgHandler::OnDisplayInfo(SessionPtr sess, NetPacket &pkt)
     pkt >> num;
     for (uint32_t i = 0; i < num; i++) {
         DisplayInfo info;
-        pkt >> info.id >> info.x >> info.y >> info.width >> info.height >> info.dpi >> info.name
-            >> info.uniq >> info.direction >> info.displayDirection >> info.displayMode;
+        pkt >> info.id >> info.x >> info.y >> info.width >> info.height >> info.dpi >> info.name >> info.uniq >>
+            info.direction >> info.displayDirection >> info.displayMode;
         displayGroupInfo.displaysInfo.push_back(info);
         if (pkt.ChkRWError()) {
             MMI_HILOGE("Packet read display info failed");
@@ -313,7 +312,7 @@ int32_t ServerMsgHandler::OnDisplayInfo(SessionPtr sess, NetPacket &pkt)
     return RET_OK;
 }
 
-int32_t ServerMsgHandler::OnWindowAreaInfo(SessionPtr sess, NetPacket &pkt)
+int32_t ServerMsgHandler::OnWindowAreaInfo(SessionPtr sess, NetPacket& pkt)
 {
     CALL_DEBUG_ENTER;
     CHKPR(sess, ERROR_NULL_POINTER);
@@ -330,7 +329,7 @@ int32_t ServerMsgHandler::OnWindowAreaInfo(SessionPtr sess, NetPacket &pkt)
     return RET_OK;
 }
 
-int32_t ServerMsgHandler::OnWindowGroupInfo(SessionPtr sess, NetPacket &pkt)
+int32_t ServerMsgHandler::OnWindowGroupInfo(SessionPtr sess, NetPacket& pkt)
 {
     CALL_DEBUG_ENTER;
     CHKPR(sess, ERROR_NULL_POINTER);
@@ -344,10 +343,9 @@ int32_t ServerMsgHandler::OnWindowGroupInfo(SessionPtr sess, NetPacket &pkt)
     }
     for (uint32_t i = 0; i < num; i++) {
         WindowInfo info;
-        pkt >> info.id >> info.pid >> info.uid >> info.area >> info.defaultHotAreas
-            >> info.pointerHotAreas >> info.agentWindowId >> info.flags >> info.action
-            >> info.displayId >> info.zOrder >> info.pointerChangeAreas >> info.transform
-            >> info.windowInputType;
+        pkt >> info.id >> info.pid >> info.uid >> info.area >> info.defaultHotAreas >> info.pointerHotAreas >>
+            info.agentWindowId >> info.flags >> info.action >> info.displayId >> info.zOrder >>
+            info.pointerChangeAreas >> info.transform >> info.windowInputType;
         windowGroupInfo.windowsInfo.push_back(info);
         if (pkt.ChkRWError()) {
             MMI_HILOGE("Packet read display info failed");
@@ -359,7 +357,7 @@ int32_t ServerMsgHandler::OnWindowGroupInfo(SessionPtr sess, NetPacket &pkt)
 }
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-int32_t ServerMsgHandler::OnEnhanceConfig(SessionPtr sess, NetPacket &pkt)
+int32_t ServerMsgHandler::OnEnhanceConfig(SessionPtr sess, NetPacket& pkt)
 {
     CHKPR(sess, ERROR_NULL_POINTER);
     int32_t userId = sess->GetUid();
@@ -387,8 +385,8 @@ int32_t ServerMsgHandler::OnEnhanceConfig(SessionPtr sess, NetPacket &pkt)
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
 #if defined(OHOS_BUILD_ENABLE_INTERCEPTOR) || defined(OHOS_BUILD_ENABLE_MONITOR)
-int32_t ServerMsgHandler::OnAddInputHandler(SessionPtr sess, InputHandlerType handlerType,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags)
+int32_t ServerMsgHandler::OnAddInputHandler(
+    SessionPtr sess, InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CHKPR(sess, ERROR_NULL_POINTER);
     MMI_HILOGD("handlerType:%{public}d", handlerType);
@@ -409,8 +407,8 @@ int32_t ServerMsgHandler::OnAddInputHandler(SessionPtr sess, InputHandlerType ha
     return RET_OK;
 }
 
-int32_t ServerMsgHandler::OnRemoveInputHandler(SessionPtr sess, InputHandlerType handlerType,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags)
+int32_t ServerMsgHandler::OnRemoveInputHandler(
+    SessionPtr sess, InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CHKPR(sess, ERROR_NULL_POINTER);
     MMI_HILOGD("OnRemoveInputHandler handlerType:%{public}d eventType:%{public}u", handlerType, eventType);
@@ -461,8 +459,8 @@ int32_t ServerMsgHandler::OnMoveMouse(int32_t offsetX, int32_t offsetY)
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
 
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-int32_t ServerMsgHandler::OnSubscribeKeyEvent(IUdsServer *server, int32_t pid,
-    int32_t subscribeId, const std::shared_ptr<KeyOption> option)
+int32_t ServerMsgHandler::OnSubscribeKeyEvent(
+    IUdsServer* server, int32_t pid, int32_t subscribeId, const std::shared_ptr<KeyOption> option)
 {
     CALL_DEBUG_ENTER;
     CHKPR(server, ERROR_NULL_POINTER);
@@ -473,7 +471,7 @@ int32_t ServerMsgHandler::OnSubscribeKeyEvent(IUdsServer *server, int32_t pid,
     return subscriberHandler->SubscribeKeyEvent(sess, subscribeId, option);
 }
 
-int32_t ServerMsgHandler::OnUnsubscribeKeyEvent(IUdsServer *server, int32_t pid, int32_t subscribeId)
+int32_t ServerMsgHandler::OnUnsubscribeKeyEvent(IUdsServer* server, int32_t pid, int32_t subscribeId)
 {
     CALL_DEBUG_ENTER;
     CHKPR(server, ERROR_NULL_POINTER);
@@ -486,7 +484,7 @@ int32_t ServerMsgHandler::OnUnsubscribeKeyEvent(IUdsServer *server, int32_t pid,
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 
 #ifdef OHOS_BUILD_ENABLE_SWITCH
-int32_t ServerMsgHandler::OnSubscribeSwitchEvent(IUdsServer *server, int32_t pid, int32_t subscribeId)
+int32_t ServerMsgHandler::OnSubscribeSwitchEvent(IUdsServer* server, int32_t pid, int32_t subscribeId)
 {
     CALL_DEBUG_ENTER;
     CHKPR(server, ERROR_NULL_POINTER);
@@ -497,7 +495,7 @@ int32_t ServerMsgHandler::OnSubscribeSwitchEvent(IUdsServer *server, int32_t pid
     return subscriberHandler->SubscribeSwitchEvent(sess, subscribeId);
 }
 
-int32_t ServerMsgHandler::OnUnsubscribeSwitchEvent(IUdsServer *server, int32_t pid, int32_t subscribeId)
+int32_t ServerMsgHandler::OnUnsubscribeSwitchEvent(IUdsServer* server, int32_t pid, int32_t subscribeId)
 {
     CALL_DEBUG_ENTER;
     CHKPR(server, ERROR_NULL_POINTER);
@@ -510,8 +508,8 @@ int32_t ServerMsgHandler::OnUnsubscribeSwitchEvent(IUdsServer *server, int32_t p
 #endif // OHOS_BUILD_ENABLE_SWITCH
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-int32_t ServerMsgHandler::AddInputEventFilter(sptr<IEventFilter> filter,
-    int32_t filterId, int32_t priority, uint32_t deviceTags, int32_t clientPid)
+int32_t ServerMsgHandler::AddInputEventFilter(
+    sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags, int32_t clientPid)
 {
     auto filterHandler = InputHandler->GetFilterHandler();
     CHKPR(filterHandler, ERROR_NULL_POINTER);
@@ -531,7 +529,7 @@ int32_t ServerMsgHandler::SetShieldStatus(int32_t shieldMode, bool isShield)
     return KeyEventHdr->SetShieldStatus(shieldMode, isShield);
 }
 
-int32_t ServerMsgHandler::GetShieldStatus(int32_t shieldMode, bool &isShield)
+int32_t ServerMsgHandler::GetShieldStatus(int32_t shieldMode, bool& isShield)
 {
     return KeyEventHdr->GetShieldStatus(shieldMode, isShield);
 }
@@ -584,7 +582,7 @@ int32_t ServerMsgHandler::OnCancelInjection()
     return ERR_OK;
 }
 
-void ServerMsgHandler::SetWindowInfo(int32_t infoId, WindowInfo &info)
+void ServerMsgHandler::SetWindowInfo(int32_t infoId, WindowInfo& info)
 {
     CALL_DEBUG_ENTER;
     if (transparentWins_.find(infoId) == transparentWins_.end()) {
@@ -603,8 +601,8 @@ int32_t ServerMsgHandler::SetPixelMapData(int32_t infoId, void* pixelMap)
     }
 
     std::unique_ptr<OHOS::Media::PixelMap> pixelMapPtr(static_cast<OHOS::Media::PixelMap*>(pixelMap));
-    MMI_HILOGD("byteCount:%{public}d, width:%{public}d, height:%{public}d",
-        pixelMapPtr->GetByteCount(), pixelMapPtr->GetWidth(), pixelMapPtr->GetHeight());
+    MMI_HILOGD("byteCount:%{public}d, width:%{public}d, height:%{public}d", pixelMapPtr->GetByteCount(),
+        pixelMapPtr->GetWidth(), pixelMapPtr->GetHeight());
     transparentWins_.insert_or_assign(infoId, std::move(pixelMapPtr));
     return RET_OK;
 }

@@ -57,8 +57,8 @@ napi_value GetNapiNull(napi_env env)
 }
 
 static const std::map<uint32_t, std::string> g_errorStringMap = {
-    {JS_ERROR_PARAM_INVALID, "The parameter is invalid."},
-    {JS_ERROR_INNER, "Common inner error."},
+    { JS_ERROR_PARAM_INVALID, "The parameter is invalid." },
+    { JS_ERROR_INNER, "Common inner error." },
 };
 
 std::string GetParamErrorMsg(const std::string& param, const std::string& type)
@@ -103,7 +103,7 @@ static void ReturnPromiseResult(napi_env env, int32_t contextResult, napi_deferr
     }
 }
 
-static void ReturnCallbackResult(napi_env env, int32_t contextResult, napi_ref &callbackRef, napi_value result)
+static void ReturnCallbackResult(napi_env env, int32_t contextResult, napi_ref& callbackRef, napi_value result)
 {
     napi_value businessError = GetNapiNull(env);
     if (contextResult != RET_SUCCESS) {
@@ -117,8 +117,8 @@ static void ReturnCallbackResult(napi_env env, int32_t contextResult, napi_ref &
     NAPI_CALL_RETURN_VOID(env, napi_get_undefined(env, &thisValue));
     NAPI_CALL_RETURN_VOID(env, napi_create_int32(env, 0, &thatValue));
     NAPI_CALL_RETURN_VOID(env, napi_get_reference_value(env, callbackRef, &callback));
-    NAPI_CALL_RETURN_VOID(env,
-        napi_call_function(env, thisValue, callback, ASYNC_CALL_BACK_VALUES_NUM, results, &thatValue));
+    NAPI_CALL_RETURN_VOID(
+        env, napi_call_function(env, thisValue, callback, ASYNC_CALL_BACK_VALUES_NUM, results, &thatValue));
 }
 
 void SetNamedProperty(napi_env env, napi_value dstObj, const int32_t objValue, const char* propName)
@@ -136,25 +136,23 @@ static bool ParseInputCheckPermission(
     napi_value argv[VERIFY_INPUT_MAX_PARAMS] = { nullptr };
     napi_value thisVar = nullptr;
     std::string errMsg;
-    void *data = nullptr;
+    void* data = nullptr;
     NAPI_CALL_BASE(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, &data), false);
     if (argc < VERIFY_INPUT_MAX_PARAMS) {
-        NAPI_CALL_BASE(env, napi_throw(env, GenerateBusinessError(env,
-            JS_ERROR_PARAM_ILLEGAL, "Parameter is missing.")), false);
+        NAPI_CALL_BASE(
+            env, napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, "Parameter is missing.")), false);
         return false;
     }
     // 0: the first parameter of argv
     if (!ParseUint32(env, argv[0], asyncContext.tokenId)) {
         errMsg = GetParamErrorMsg("tokenId", "number");
-        NAPI_CALL_BASE(env,
-            napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, errMsg)), false);
+        NAPI_CALL_BASE(env, napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, errMsg)), false);
         return false;
     }
     // 1: the second parameter of argv
     if (!ParseString(env, argv[1], asyncContext.permission)) {
         errMsg = GetParamErrorMsg("permissionName", "string");
-        NAPI_CALL_BASE(env,
-            napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, errMsg)), false);
+        NAPI_CALL_BASE(env, napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, errMsg)), false);
         return false;
     }
     if (!IsTokenIDValid(asyncContext.tokenId) || !IsPermissionNameValid(asyncContext.permission)) {
@@ -171,26 +169,24 @@ static bool ParseInputRequestPermission(
     napi_value argv[REQUEST_INPUT_MAX_PARAMS] = { nullptr };
     napi_value thisVar = nullptr;
     std::string errMsg;
-    void *data = nullptr;
+    void* data = nullptr;
     NAPI_CALL_BASE(env, napi_get_cb_info(env, info, &argc, argv, &thisVar, &data), false);
     if (argc < REQUEST_INPUT_MAX_PARAMS - 1) {
-        NAPI_CALL_BASE(env, napi_throw(env, GenerateBusinessError(env,
-            JS_ERROR_PARAM_ILLEGAL, "Parameter is missing.")), false);
+        NAPI_CALL_BASE(
+            env, napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, "Parameter is missing.")), false);
         return false;
     }
 
     // argv[1] : permissionList
-    if (!ParseStringArray(env, argv[1], asyncContext.permissionList) ||
-        (asyncContext.permissionList.empty())) {
+    if (!ParseStringArray(env, argv[1], asyncContext.permissionList) || (asyncContext.permissionList.empty())) {
         errMsg = GetParamErrorMsg("permissions", "Array<string>");
-        NAPI_CALL_BASE(
-            env, napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, errMsg)), false);
+        NAPI_CALL_BASE(env, napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, errMsg)), false);
         return false;
     }
 
     // argv[2] : callback
     if (argc == REQUEST_INPUT_MAX_PARAMS) {
-        if (!ParseCallback(env, argv[2], asyncContext.callbackRef)) {    // argv[2] : callback
+        if (!ParseCallback(env, argv[2], asyncContext.callbackRef)) { // argv[2] : callback
             errMsg = GetParamErrorMsg("callback", "Callback<PermissionRequestResult>");
             napi_throw(env, GenerateBusinessError(env, JS_ERROR_PARAM_ILLEGAL, errMsg));
             return false;
@@ -235,14 +231,14 @@ static napi_value JSCheckAccessTokenSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<AtManagerAsyncContext> context {asyncContext};
+    std::unique_ptr<AtManagerAsyncContext> context { asyncContext };
     if (!ParseInputCheckPermission(env, info, *asyncContext)) {
         return nullptr;
     }
 
     if (asyncContext->jsCode != JS_OK) {
-        NAPI_CALL(env, napi_throw(env, GenerateBusinessError(env,
-            asyncContext->jsCode, GetErrorMessage(asyncContext->jsCode))));
+        NAPI_CALL(env,
+            napi_throw(env, GenerateBusinessError(env, asyncContext->jsCode, GetErrorMessage(asyncContext->jsCode))));
         return nullptr;
     }
 
@@ -253,7 +249,7 @@ static napi_value JSCheckAccessTokenSync(napi_env env, napi_callback_info info)
     return result;
 }
 
-void CheckAccessTokenExecute(napi_env env, void *data)
+void CheckAccessTokenExecute(napi_env env, void* data)
 {
     if (!g_acPlugin) {
         g_acPlugin = AbilityAccessCtrl::Create();
@@ -262,7 +258,7 @@ void CheckAccessTokenExecute(napi_env env, void *data)
             return;
         }
     }
-    AtManagerAsyncContext* asyncContext = reinterpret_cast<AtManagerAsyncContext *>(data);
+    AtManagerAsyncContext* asyncContext = reinterpret_cast<AtManagerAsyncContext*>(data);
     if (asyncContext == nullptr) {
         return;
     }
@@ -270,13 +266,13 @@ void CheckAccessTokenExecute(napi_env env, void *data)
     asyncContext->status = isGranted ? PERMISSION_GRANTED : PERMISSION_DENIED;
 }
 
-void CheckAccessTokenComplete(napi_env env, napi_status status, void *data)
+void CheckAccessTokenComplete(napi_env env, napi_status status, void* data)
 {
-    AtManagerAsyncContext* asyncContext = reinterpret_cast<AtManagerAsyncContext *>(data);
+    AtManagerAsyncContext* asyncContext = reinterpret_cast<AtManagerAsyncContext*>(data);
     if (asyncContext == nullptr) {
         return;
     }
-    std::unique_ptr<AtManagerAsyncContext> context {asyncContext};
+    std::unique_ptr<AtManagerAsyncContext> context { asyncContext };
     if (asyncContext->jsCode != JS_OK) {
         napi_value error = GenerateBusinessError(env, asyncContext->jsCode, GetErrorMessage(asyncContext->jsCode));
         NAPI_CALL_RETURN_VOID(env, napi_reject_deferred(env, asyncContext->deferred, error));
@@ -294,7 +290,7 @@ static napi_value JSCheckAccessToken(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<AtManagerAsyncContext> context {asyncContext};
+    std::unique_ptr<AtManagerAsyncContext> context { asyncContext };
     if (!ParseInputCheckPermission(env, info, *asyncContext)) {
         return nullptr;
     }
@@ -305,17 +301,15 @@ static napi_value JSCheckAccessToken(napi_env env, napi_callback_info info)
     napi_value resource = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, "CheckAccessToken", NAPI_AUTO_LENGTH, &resource));
 
-    NAPI_CALL(env, napi_create_async_work(
-        env, nullptr, resource,
-        CheckAccessTokenExecute, CheckAccessTokenComplete,
-        reinterpret_cast<void *>(asyncContext), &(asyncContext->work)));
+    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, CheckAccessTokenExecute, CheckAccessTokenComplete,
+                       reinterpret_cast<void*>(asyncContext), &(asyncContext->work)));
     NAPI_CALL(env, napi_queue_async_work(env, asyncContext->work));
     context.release();
     return promise;
 }
 
-static napi_value WrapRequestResult(const napi_env& env,
-    const std::vector<std::string>& permissions, const std::vector<int>& grantResults)
+static napi_value WrapRequestResult(
+    const napi_env& env, const std::vector<std::string>& permissions, const std::vector<int>& grantResults)
 {
     napi_value result = nullptr;
     NAPI_CALL(env, napi_create_object(env, &result));
@@ -347,19 +341,19 @@ static void ResultCallbackJSThreadWorker(uv_work_t* work, int32_t status)
         LOGE("uv_queue_work input work is nullptr");
         return;
     }
-    std::unique_ptr<uv_work_t> uvWorkPtr {work};
-    ResultCallback *retCB = reinterpret_cast<ResultCallback*>(work->data);
+    std::unique_ptr<uv_work_t> uvWorkPtr { work };
+    ResultCallback* retCB = reinterpret_cast<ResultCallback*>(work->data);
     if (retCB == nullptr) {
         LOGE("retCB is nullptr");
         return;
     }
-    std::unique_ptr<ResultCallback> callbackPtr {retCB};
+    std::unique_ptr<ResultCallback> callbackPtr { retCB };
 
     RequestAsyncContext* context = reinterpret_cast<RequestAsyncContext*>(retCB->data);
     if (context == nullptr) {
         return;
     }
-    std::unique_ptr<RequestAsyncContext> contextPtr {context};
+    std::unique_ptr<RequestAsyncContext> contextPtr { context };
 
     int32_t result = JsErrorCode::JS_OK;
     if (retCB->grantResults.empty()) {
@@ -375,7 +369,7 @@ static void ResultCallbackJSThreadWorker(uv_work_t* work, int32_t status)
     }
 
     if (context->deferred != nullptr) {
-        ReturnPromiseResult(context->env, result,  context->deferred, requestResult);
+        ReturnPromiseResult(context->env, result, context->deferred, requestResult);
     } else {
         ReturnCallbackResult(context->env, result, context->callbackRef, requestResult);
     }
@@ -383,8 +377,7 @@ static void ResultCallbackJSThreadWorker(uv_work_t* work, int32_t status)
     LOGI("OnRequestPermissionsFromUser async callback is called end");
 }
 
-void OnRequestPermission(
-    void* data, const std::vector<std::string>& permissions, const std::vector<int> grantResults)
+void OnRequestPermission(void* data, const std::vector<std::string>& permissions, const std::vector<int> grantResults)
 {
     LOGI("AbilityAccessCtrlImpl OnRequest called");
     auto* retCB = new (std::nothrow) ResultCallback();
@@ -392,7 +385,7 @@ void OnRequestPermission(
         LOGE("insufficient memory for work!");
         return;
     }
-    std::unique_ptr<ResultCallback> callbackPtr {retCB};
+    std::unique_ptr<ResultCallback> callbackPtr { retCB };
     retCB->permissions = permissions;
     retCB->grantResults = grantResults;
     retCB->data = data;
@@ -402,7 +395,7 @@ void OnRequestPermission(
         LOGE("asyncContext is nullptr!");
         return;
     }
-    std::unique_ptr<RequestAsyncContext> contextPtr {asyncContext};
+    std::unique_ptr<RequestAsyncContext> contextPtr { asyncContext };
 
     uv_loop_s* loop = nullptr;
     NAPI_CALL_RETURN_VOID(asyncContext->env, napi_get_uv_event_loop(asyncContext->env, &loop));
@@ -415,10 +408,10 @@ void OnRequestPermission(
         LOGE("insufficient memory for work!");
         return;
     }
-    std::unique_ptr<uv_work_t> uvWorkPtr {work};
-    work->data = reinterpret_cast<void *>(retCB);
-    NAPI_CALL_RETURN_VOID(asyncContext->env,
-        uv_queue_work(loop, work, [](uv_work_t* work) {}, ResultCallbackJSThreadWorker));
+    std::unique_ptr<uv_work_t> uvWorkPtr { work };
+    work->data = reinterpret_cast<void*>(retCB);
+    NAPI_CALL_RETURN_VOID(asyncContext->env, uv_queue_work(
+                                                 loop, work, [](uv_work_t* work) {}, ResultCallbackJSThreadWorker));
 
     uvWorkPtr.release();
     callbackPtr.release();
@@ -440,7 +433,7 @@ static napi_value JSRequestPermissionsFromUser(napi_env env, napi_callback_info 
         return nullptr;
     }
 
-    std::unique_ptr<RequestAsyncContext> context {asyncContext};
+    std::unique_ptr<RequestAsyncContext> context { asyncContext };
     if (!ParseInputRequestPermission(env, info, *asyncContext)) {
         return nullptr;
     }
@@ -451,7 +444,7 @@ static napi_value JSRequestPermissionsFromUser(napi_env env, napi_callback_info 
         NAPI_CALL(env, napi_get_undefined(env, &result));
     }
     g_acPlugin->RequestPermissions(
-        asyncContext->permissionList, OnRequestPermission, reinterpret_cast<void *>(asyncContext));
+        asyncContext->permissionList, OnRequestPermission, reinterpret_cast<void*>(asyncContext));
     context.release();
     LOGE("JSRequestPermissionsFromUser leave");
     return result;
@@ -461,8 +454,8 @@ static napi_value AbilityAccessCtrlExport(napi_env env, napi_value exports)
 {
     napi_property_descriptor descriptor[] = { DECLARE_NAPI_FUNCTION("createAtManager", CreateAtManager) };
 
-    NAPI_CALL(env, napi_define_properties(env,
-        exports, sizeof(descriptor) / sizeof(napi_property_descriptor), descriptor));
+    NAPI_CALL(
+        env, napi_define_properties(env, exports, sizeof(descriptor) / sizeof(napi_property_descriptor), descriptor));
 
     napi_property_descriptor properties[] = {
         DECLARE_NAPI_FUNCTION("checkAccessTokenSync", JSCheckAccessTokenSync),
@@ -471,8 +464,8 @@ static napi_value AbilityAccessCtrlExport(napi_env env, napi_value exports)
     };
 
     napi_value cons = nullptr;
-    NAPI_CALL(env, napi_define_class(env, ATMANAGER_CLASS_NAME.c_str(), ATMANAGER_CLASS_NAME.size(),
-        JsConstructor, nullptr, sizeof(properties) / sizeof(napi_property_descriptor), properties, &cons));
+    NAPI_CALL(env, napi_define_class(env, ATMANAGER_CLASS_NAME.c_str(), ATMANAGER_CLASS_NAME.size(), JsConstructor,
+                       nullptr, sizeof(properties) / sizeof(napi_property_descriptor), properties, &cons));
 
     NAPI_CALL(env, napi_create_reference(env, cons, 1, &g_atManagerRef_));
     NAPI_CALL(env, napi_set_named_property(env, exports, ATMANAGER_CLASS_NAME.c_str(), cons));

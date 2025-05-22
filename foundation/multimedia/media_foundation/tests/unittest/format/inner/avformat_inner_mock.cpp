@@ -18,22 +18,22 @@
 #include "securec.h"
 namespace OHOS {
 namespace Media {
-bool AVFormatInnerMock::PutIntValue(const std::string_view &key, int32_t value)
+bool AVFormatInnerMock::PutIntValue(const std::string_view& key, int32_t value)
 {
     return format_.PutIntValue(key, value);
 }
 
-bool AVFormatInnerMock::GetIntValue(const std::string_view &key, int32_t &value)
+bool AVFormatInnerMock::GetIntValue(const std::string_view& key, int32_t& value)
 {
     return format_.GetIntValue(key, value);
 }
 
-bool AVFormatInnerMock::PutStringValue(const std::string_view &key, const std::string_view &value)
+bool AVFormatInnerMock::PutStringValue(const std::string_view& key, const std::string_view& value)
 {
     return format_.PutStringValue(key, value);
 }
 
-bool AVFormatInnerMock::GetStringValue(const std::string_view &key, std::string &value)
+bool AVFormatInnerMock::GetStringValue(const std::string_view& key, std::string& value)
 {
     return format_.GetStringValue(key, value);
 }
@@ -47,66 +47,66 @@ void AVFormatInnerMock::Destroy()
     return;
 }
 
-Format &AVFormatInnerMock::GetFormat()
+Format& AVFormatInnerMock::GetFormat()
 {
     return format_;
 }
 
-bool AVFormatInnerMock::PutLongValue(const std::string_view &key, int64_t value)
+bool AVFormatInnerMock::PutLongValue(const std::string_view& key, int64_t value)
 {
     return format_.PutLongValue(key, value);
 }
 
-bool AVFormatInnerMock::GetLongValue(const std::string_view &key, int64_t &value)
+bool AVFormatInnerMock::GetLongValue(const std::string_view& key, int64_t& value)
 {
     return format_.GetLongValue(key, value);
 }
 
-bool AVFormatInnerMock::PutFloatValue(const std::string_view &key, float value)
+bool AVFormatInnerMock::PutFloatValue(const std::string_view& key, float value)
 {
     return format_.PutFloatValue(key, value);
 }
 
-bool AVFormatInnerMock::GetFloatValue(const std::string_view &key, float &value)
+bool AVFormatInnerMock::GetFloatValue(const std::string_view& key, float& value)
 {
     return format_.GetFloatValue(key, value);
 }
 
-bool AVFormatInnerMock::PutDoubleValue(const std::string_view &key, double value)
+bool AVFormatInnerMock::PutDoubleValue(const std::string_view& key, double value)
 {
     return format_.PutDoubleValue(key, value);
 }
 
-bool AVFormatInnerMock::GetDoubleValue(const std::string_view &key, double &value)
+bool AVFormatInnerMock::GetDoubleValue(const std::string_view& key, double& value)
 {
     return format_.GetDoubleValue(key, value);
 }
 
-bool AVFormatInnerMock::GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size)
+bool AVFormatInnerMock::GetBuffer(const std::string_view& key, uint8_t** addr, size_t& size)
 {
     return format_.GetBuffer(key, addr, size);
 }
 
-bool AVFormatInnerMock::PutBuffer(const std::string_view &key, const uint8_t *addr, size_t size)
+bool AVFormatInnerMock::PutBuffer(const std::string_view& key, const uint8_t* addr, size_t size)
 {
     return format_.PutBuffer(key, addr, size);
 }
 
-void AVFormatInnerMock::InitAudioTrackFormat(const std::string_view &mimeType, int32_t sampleRate, int32_t channelCount)
+void AVFormatInnerMock::InitAudioTrackFormat(const std::string_view& mimeType, int32_t sampleRate, int32_t channelCount)
 {
     format_.PutStringValue(Tag::MIME_TYPE, mimeType);
     format_.PutIntValue(Tag::AUDIO_SAMPLE_RATE, sampleRate);
     format_.PutIntValue(Tag::AUDIO_CHANNEL_COUNT, channelCount);
 }
 
-void AVFormatInnerMock::InitVideoTrackFormat(const std::string_view &mimeType, int32_t width, int32_t height)
+void AVFormatInnerMock::InitVideoTrackFormat(const std::string_view& mimeType, int32_t width, int32_t height)
 {
     format_.PutStringValue(Tag::MIME_TYPE, mimeType);
     format_.PutIntValue(Tag::VIDEO_WIDTH, width);
     format_.PutIntValue(Tag::VIDEO_HEIGHT, height);
 }
 
-const char *AVFormatInnerMock::DumpInfo()
+const char* AVFormatInnerMock::DumpInfo()
 {
     if (dumpInfo_ != nullptr) {
         free(dumpInfo_);
@@ -118,7 +118,7 @@ const char *AVFormatInnerMock::DumpInfo()
     }
     constexpr uint32_t maxDumpLength = 1024;
     uint32_t bufLength = info.size() > maxDumpLength ? maxDumpLength : info.size();
-    dumpInfo_ = static_cast<char *>(malloc((bufLength + 1) * sizeof(char)));
+    dumpInfo_ = static_cast<char*>(malloc((bufLength + 1) * sizeof(char)));
     if (dumpInfo_ == nullptr) {
         return nullptr;
     }

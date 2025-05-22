@@ -38,24 +38,24 @@ public:
 
     int32_t Reset() override;
     int32_t Stop() override;
-    int32_t AddSubSource(const std::string &url) override;
+    int32_t AddSubSource(const std::string& url) override;
     int32_t PrepareAsync() override;
     int32_t SetSource(int32_t fd, int64_t offset, int64_t size) override;
     int32_t Pause() override;
-    int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) override;
+    int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) override;
     int32_t Prepare() override;
-    int32_t SetSource(const std::string &url) override;
+    int32_t SetSource(const std::string& url) override;
     int32_t Play() override;
     int32_t AddSubSource(int32_t fd, int64_t offset, int64_t size) override;
     int32_t Release() override;
-    int32_t GetCurrentTime(int32_t &currentTime) override;
+    int32_t GetCurrentTime(int32_t& currentTime) override;
     int32_t GetVideoWidth() override;
     int32_t GetVideoHeight() override;
-    int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) override;
-    int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) override;
-    int32_t GetDuration(int32_t &duration) override;
+    int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) override;
+    int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) override;
+    int32_t GetDuration(int32_t& duration) override;
     int32_t SetPlaybackSpeed(PlaybackRateMode mode) override;
-    int32_t GetPlaybackSpeed(PlaybackRateMode &mode) override;
+    int32_t GetPlaybackSpeed(PlaybackRateMode& mode) override;
     int32_t SetVolume(float leftVolume, float rightVolume) override;
     int32_t Seek(int32_t mSeconds, PlayerSeekMode mode) override;
 #ifdef SUPPORT_VIDEO
@@ -63,15 +63,15 @@ public:
 #endif
     bool IsPlaying() override;
     bool IsLooping() override;
-    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback) override;
+    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback) override;
     int32_t SelectBitRate(uint32_t bitRate) override;
     int32_t SelectTrack(int32_t index, PlayerSwitchMode mode) override;
     int32_t SetLooping(bool loop) override;
-    int32_t SetParameter(const Format &param) override;
+    int32_t SetParameter(const Format& param) override;
     int32_t DeselectTrack(int32_t index) override;
-    int32_t GetCurrentTrack(int32_t trackType, int32_t &index) override;
+    int32_t GetCurrentTrack(int32_t trackType, int32_t& index) override;
     int32_t DumpInfo(int32_t fd) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
     void ResetFrontGroundForMemManage();
     void ResetBackGroundForMemManage();
     void ResetMemmgrForMemManage();
@@ -147,7 +147,7 @@ private:
     bool isRecoverMemByUser_ = false;
     bool isAudioPlayer_ = true;
     int32_t continueReset = 0;
-    std::map<void *, std::shared_ptr<MemBaseState>> stateMap_;
+    std::map<void*, std::shared_ptr<MemBaseState>> stateMap_;
     std::chrono::steady_clock::time_point lastestUserSetTime_;
     std::condition_variable recoverCond_;
     int32_t defaultAudioIndex_ = -1;
@@ -156,7 +156,7 @@ private:
 
     int32_t Init() override;
     void SetStateMap();
-    void SaveParameter(const Format &param);
+    void SaveParameter(const Format& param);
     int32_t SetSaveParameter();
     int32_t SetSourceInternal();
     int32_t AddSubSourceInternal();
@@ -175,7 +175,7 @@ private:
     int32_t ReleaseMemByManage();
     int32_t RecoverMemByUser();
     bool NeedSelectAudioTrack();
-    void GetDefaultTrack(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
+    void GetDefaultTrack(PlayerOnInfoType type, int32_t extra, const Format& infoBody);
     int32_t SeekToCurrentTime(int32_t mSeconds, PlayerSeekMode mode);
     int32_t HandleCodecBuffers(bool enable);
     int32_t LocalResourceRelease();
@@ -184,6 +184,6 @@ private:
     int32_t NetworkRecover();
     void SetResourceTypeBySysParam();
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 #endif // PLAYER_SERVER_MEM_H

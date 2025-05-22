@@ -26,7 +26,7 @@ using namespace OHOS::FileManagement::LibN;
 const string READ_STREAM_CLASS = "ReadStream";
 const string WRITE_STREAM_CLASS = "WriteStream";
 
-static napi_value CreateStream(napi_env env, napi_callback_info info, const string &streamName)
+static napi_value CreateStream(napi_env env, napi_callback_info info, const string& streamName)
 {
     NFuncArg funcArg(env, info);
     if (!funcArg.InitArgs(NARG_CNT::ONE, NARG_CNT::TWO)) {
@@ -43,10 +43,10 @@ static napi_value CreateStream(napi_env env, napi_callback_info info, const stri
     napi_value streamObj = nullptr;
     napi_status status;
     if (argc == NARG_CNT::ONE) {
-        napi_value argv[NARG_CNT::ONE] = {funcArg[NARG_POS::FIRST]};
+        napi_value argv[NARG_CNT::ONE] = { funcArg[NARG_POS::FIRST] };
         status = napi_new_instance(env, constructor, argc, argv, &streamObj);
     } else {
-        napi_value argv[NARG_CNT::TWO] = {funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND]};
+        napi_value argv[NARG_CNT::TWO] = { funcArg[NARG_POS::FIRST], funcArg[NARG_POS::SECOND] };
         status = napi_new_instance(env, constructor, argc, argv, &streamObj);
     }
     if (status != napi_ok) {

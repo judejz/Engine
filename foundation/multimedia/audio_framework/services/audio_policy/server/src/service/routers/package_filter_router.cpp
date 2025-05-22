@@ -35,8 +35,8 @@ unique_ptr<AudioDeviceDescriptor> PackageFilterRouter::GetCallCaptureDevice(Sour
     return make_unique<AudioDeviceDescriptor>();
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> PackageFilterRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
+vector<std::unique_ptr<AudioDeviceDescriptor>> PackageFilterRouter::GetRingRenderDevices(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
     return descs;

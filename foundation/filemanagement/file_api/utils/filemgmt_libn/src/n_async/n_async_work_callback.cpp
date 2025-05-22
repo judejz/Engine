@@ -39,7 +39,7 @@ NAsyncWorkCallback::~NAsyncWorkCallback()
     }
 
     unique_ptr<NAsyncContextCallback> ptr(ctx_);
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_status status = napi_get_uv_event_loop(env_, &loop);
     if (status != napi_ok) {
         ptr->cb_.CleanJsEnv();
@@ -52,12 +52,12 @@ NAsyncWorkCallback::~NAsyncWorkCallback()
         HILOGE("Failed to new uv_work_t");
         return;
     }
-    work->data = static_cast<void *>(ctx_);
+    work->data = static_cast<void*>(ctx_);
 
     int ret = uv_queue_work(
-        loop, work.get(), [](uv_work_t *work) {},
-        [](uv_work_t *work, int status) {
-            NAsyncContextCallback *ctx = static_cast<NAsyncContextCallback *>(work->data);
+        loop, work.get(), [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            NAsyncContextCallback* ctx = static_cast<NAsyncContextCallback*>(work->data);
             delete ctx;
             delete work;
         });
@@ -75,9 +75,9 @@ NAsyncWorkCallback::operator bool() const
     return bool(ctx_->cb_);
 }
 
-static void CallbackExecute(napi_env env, void *data)
+static void CallbackExecute(napi_env env, void* data)
 {
-    auto ctx = static_cast<NAsyncContextCallback *>(data);
+    auto ctx = static_cast<NAsyncContextCallback*>(data);
     if (ctx != nullptr && ctx->cbExec_ != nullptr) {
         ctx->err_ = ctx->cbExec_();
     } else {
@@ -85,11 +85,11 @@ static void CallbackExecute(napi_env env, void *data)
     }
 }
 
-static void CallbackComplete(napi_env env, napi_status status, void *data)
+static void CallbackComplete(napi_env env, napi_status status, void* data)
 {
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
-    auto ctx = static_cast<NAsyncContextCallback *>(data);
+    auto ctx = static_cast<NAsyncContextCallback*>(data);
     if (ctx == nullptr) {
         HILOGE("This pointer address is empty");
         napi_close_handle_scope(env, scope);
@@ -102,9 +102,9 @@ static void CallbackComplete(napi_env env, napi_status status, void *data)
 
     vector<napi_value> argv;
     if (!ctx->res_.TypeIsError(true)) {
-        argv = {NError(ERRNO_NOERR).GetNapiErr(env), ctx->res_.val_};
+        argv = { NError(ERRNO_NOERR).GetNapiErr(env), ctx->res_.val_ };
     } else {
-        argv = {ctx->res_.val_};
+        argv = { ctx->res_.val_ };
     }
 
     napi_value global = nullptr;
@@ -150,11 +150,11 @@ NVal NAsyncWorkCallback::Schedule(string procedureName, NContextCBExec cbExec, N
     return NVal::CreateUndefined(env_);
 }
 
-static void AfterWorkCallback(napi_env env, napi_status status, void *data, NContextCBComplete cbComplete)
+static void AfterWorkCallback(napi_env env, napi_status status, void* data, NContextCBComplete cbComplete)
 {
     napi_handle_scope scope = nullptr;
     napi_open_handle_scope(env, &scope);
-    auto ctx = static_cast<NAsyncContextCallback *>(data);
+    auto ctx = static_cast<NAsyncContextCallback*>(data);
     if (ctx == nullptr) {
         HILOGE("This pointer address is empty");
         napi_close_handle_scope(env, scope);
@@ -167,9 +167,9 @@ static void AfterWorkCallback(napi_env env, napi_status status, void *data, NCon
 
     vector<napi_value> argv;
     if (!ctx->res_.TypeIsError(true)) {
-        argv = {NError(ERRNO_NOERR).GetNapiErr(env), ctx->res_.val_};
+        argv = { NError(ERRNO_NOERR).GetNapiErr(env), ctx->res_.val_ };
     } else {
-        argv = {ctx->res_.val_};
+        argv = { ctx->res_.val_ };
     }
 
     napi_value global = nullptr;
@@ -190,7 +190,7 @@ void NAsyncWorkCallback::ThreadSafeSchedule(NContextCBComplete cbComplete)
     ctx_->cbExec_ = nullptr;
     ctx_->cbComplete_ = nullptr;
 
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_status status = napi_get_uv_event_loop(env_, &loop);
     if (status != napi_ok) {
         HILOGE("Failed to get uv event loop");
@@ -204,19 +204,19 @@ void NAsyncWorkCallback::ThreadSafeSchedule(NContextCBComplete cbComplete)
     }
 
     struct WorkArgs {
-        NAsyncWorkCallback *ptr = nullptr;
+        NAsyncWorkCallback* ptr = nullptr;
         NContextCBComplete cb;
     };
     auto workArgs = make_unique<WorkArgs>();
     workArgs->ptr = this;
     workArgs->cb = cbComplete;
 
-    work->data = static_cast<void *>(workArgs.get());
+    work->data = static_cast<void*>(workArgs.get());
 
     int ret = uv_queue_work(
-        loop, work.get(), [](uv_work_t *work) {},
-        [](uv_work_t *work, int status) {
-            auto workArgs = static_cast<WorkArgs *>(work->data);
+        loop, work.get(), [](uv_work_t* work) {},
+        [](uv_work_t* work, int status) {
+            auto workArgs = static_cast<WorkArgs*>(work->data);
             AfterWorkCallback(workArgs->ptr->env_, napi_ok, workArgs->ptr->ctx_, workArgs->cb);
             delete workArgs;
             delete work;

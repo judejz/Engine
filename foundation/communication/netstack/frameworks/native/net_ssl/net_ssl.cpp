@@ -22,7 +22,7 @@
 namespace OHOS {
 namespace NetStack {
 namespace Ssl {
-uint32_t NetStackVerifyCertification(const CertBlob *cert)
+uint32_t NetStackVerifyCertification(const CertBlob* cert)
 {
     if (cert == nullptr) {
         NETSTACK_LOGE("input error:nullptr\n");
@@ -31,7 +31,7 @@ uint32_t NetStackVerifyCertification(const CertBlob *cert)
     return VerifyCert(cert);
 }
 
-uint32_t NetStackVerifyCertification(const CertBlob *cert, const CertBlob *caCert)
+uint32_t NetStackVerifyCertification(const CertBlob* cert, const CertBlob* caCert)
 {
     if (cert == nullptr || caCert == nullptr) {
         NETSTACK_LOGE("input error:nullptr\n");

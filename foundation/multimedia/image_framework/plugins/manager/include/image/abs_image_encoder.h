@@ -40,8 +40,8 @@ class AbsImageEncoder {
 public:
     AbsImageEncoder() = default;
     virtual ~AbsImageEncoder() = default;
-    virtual uint32_t StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option) = 0;
-    virtual uint32_t AddImage(Media::PixelMap &pixelMap) = 0;
+    virtual uint32_t StartEncode(OutputDataStream& outputStream, PlEncodeOptions& option) = 0;
+    virtual uint32_t AddImage(Media::PixelMap& pixelMap) = 0;
     virtual uint32_t FinalizeEncode() = 0;
 
     // define multiple subservices for this interface

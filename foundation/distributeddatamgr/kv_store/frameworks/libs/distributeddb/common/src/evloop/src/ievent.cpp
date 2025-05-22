@@ -19,14 +19,14 @@
 #include "event_impl.h"
 
 namespace DistributedDB {
-IEvent *IEvent::CreateEvent(EventTime timeout, int &errCode)
+IEvent* IEvent::CreateEvent(EventTime timeout, int& errCode)
 {
     if (timeout < 0) {
         errCode = -E_INVALID_ARGS;
         return nullptr;
     }
 
-    IEvent *event = new (std::nothrow) EventImpl(timeout);
+    IEvent* event = new (std::nothrow) EventImpl(timeout);
     if (event == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -35,8 +35,7 @@ IEvent *IEvent::CreateEvent(EventTime timeout, int &errCode)
     return event;
 }
 
-IEvent *IEvent::CreateEvent(EventFd fd, EventsMask events,
-    EventTime timeout, int &errCode)
+IEvent* IEvent::CreateEvent(EventFd fd, EventsMask events, EventTime timeout, int& errCode)
 {
     errCode = -E_INVALID_ARGS;
     if (!events) {
@@ -49,7 +48,7 @@ IEvent *IEvent::CreateEvent(EventFd fd, EventsMask events,
         return nullptr;
     }
 
-    IEvent *event = new (std::nothrow) EventImpl(fd, events, timeout);
+    IEvent* event = new (std::nothrow) EventImpl(fd, events, timeout);
     if (event == nullptr) {
         errCode = -E_OUT_OF_MEMORY;
         return nullptr;

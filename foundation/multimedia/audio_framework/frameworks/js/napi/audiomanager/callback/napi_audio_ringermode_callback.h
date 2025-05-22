@@ -30,10 +30,10 @@ class NapiAudioRingerModeCallback : public AudioRingerModeCallback {
 public:
     explicit NapiAudioRingerModeCallback(napi_env env);
     virtual ~NapiAudioRingerModeCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
     bool IsSameCallback(const napi_value args);
     void RemoveCallbackReference(const napi_value args);
-    void OnRingerModeUpdated(const AudioRingerMode &ringerMode) override;
+    void OnRingerModeUpdated(const AudioRingerMode& ringerMode) override;
 
 private:
     struct AudioRingerModeJsCallback {
@@ -42,8 +42,8 @@ private:
         AudioRingerMode ringerMode = RINGER_MODE_NORMAL;
     };
 
-    void OnJsCallbackRingerMode(std::unique_ptr<AudioRingerModeJsCallback> &jsCb);
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
+    void OnJsCallbackRingerMode(std::unique_ptr<AudioRingerModeJsCallback>& jsCb);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;

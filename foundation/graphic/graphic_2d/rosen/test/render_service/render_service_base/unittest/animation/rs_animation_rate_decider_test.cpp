@@ -122,18 +122,18 @@ HWTEST_F(RSAnimationRateDeciderTest, MakeDecision, TestSize.Level1)
     rateDecider_->Reset();
     PropertyValue value1 = std::make_shared<RSRenderAnimatableProperty<float>>(
         0.0, 1, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    rateDecider_->AddDecisionElement(1, value1, {0, 120, 60});
+    rateDecider_->AddDecisionElement(1, value1, { 0, 120, 60 });
     PropertyValue value2 = std::make_shared<RSRenderAnimatableProperty<float>>(
         10.0, 1, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    rateDecider_->AddDecisionElement(1, value2, {0, 120, 60});
+    rateDecider_->AddDecisionElement(1, value2, { 0, 120, 60 });
     PropertyValue value3 = std::make_shared<RSRenderAnimatableProperty<float>>(
         10.0, 2, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    rateDecider_->AddDecisionElement(2, value3, {0, 120, 120});
+    rateDecider_->AddDecisionElement(2, value3, { 0, 120, 120 });
     PropertyValue value4 = std::make_shared<RSRenderAnimatableProperty<float>>(
         10.0, 2, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    rateDecider_->AddDecisionElement(2, value4, {0, 0, 0});
-    rateDecider_->AddDecisionElement(2, nullptr, {0, 120, 120});
-    rateDecider_->AddDecisionElement(3, nullptr, {0, 0, 0});
+    rateDecider_->AddDecisionElement(2, value4, { 0, 0, 0 });
+    rateDecider_->AddDecisionElement(2, nullptr, { 0, 120, 120 });
+    rateDecider_->AddDecisionElement(3, nullptr, { 0, 0, 0 });
 
     rateDecider_->MakeDecision([](const RSPropertyUnit unit, float velocity) -> int32_t { return 90; });
     auto range = rateDecider_->GetFrameRateRange();
@@ -161,9 +161,7 @@ HWTEST_F(RSAnimationRateDeciderTest, GetFrameRateRange, TestSize.Level1)
 HWTEST_F(RSAnimationRateDeciderTest, CalculatePreferredRate, TestSize.Level1)
 {
     RSAnimationRateDecider rsAnimationRateDecider;
-    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t{
-        return 0;
-    };
+    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t { return 0; };
     PropertyValue property = std::make_shared<RSRenderAnimatableProperty<float>>(
         0.0, 1, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
     RSRenderPropertyType type = RSRenderPropertyType::PROPERTY_VECTOR4F;
@@ -197,9 +195,7 @@ HWTEST_F(RSAnimationRateDeciderTest, ProcessVector4f, TestSize.Level1)
     RSAnimationRateDecider rsAnimationRateDecider;
     PropertyValue property = std::make_shared<RSRenderAnimatableProperty<float>>(
         0.0, 1, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t{
-        return 0;
-    };
+    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t { return 0; };
     int32_t res = rsAnimationRateDecider.ProcessVector4f(property, frameRateGetFunc);
     EXPECT_EQ(res, 0);
 
@@ -219,9 +215,7 @@ HWTEST_F(RSAnimationRateDeciderTest, ProcessVector2f, TestSize.Level1)
     RSAnimationRateDecider rsAnimationRateDecider;
     PropertyValue property = std::make_shared<RSRenderAnimatableProperty<float>>(
         0.0, 1, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t{
-        return 0;
-    };
+    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t { return 0; };
     RSPropertyUnit unit = RSPropertyUnit::RATIO_SCALE;
     property->SetPropertyUnit(unit);
     int32_t res = rsAnimationRateDecider.ProcessVector2f(property, frameRateGetFunc);
@@ -243,9 +237,7 @@ HWTEST_F(RSAnimationRateDeciderTest, ProcessFloat, TestSize.Level1)
     RSAnimationRateDecider rsAnimationRateDecider;
     PropertyValue property = std::make_shared<RSRenderAnimatableProperty<float>>(
         0.0, 1, RSRenderPropertyType::PROPERTY_FLOAT, RSPropertyUnit::PIXEL_POSITION);
-    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t{
-        return 0;
-    };
+    auto frameRateGetFunc = [this](const RSPropertyUnit unit, float velocity) -> int32_t { return 0; };
     RSPropertyUnit unit = RSPropertyUnit::ANGLE_ROTATION;
     property->SetPropertyUnit(unit);
     int32_t res = rsAnimationRateDecider.ProcessFloat(property, frameRateGetFunc);

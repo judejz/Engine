@@ -49,8 +49,8 @@ napi_value Utimes::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!stat_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -64,8 +64,8 @@ napi_value Utimes::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> utimes_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> utimes_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!utimes_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -73,7 +73,7 @@ napi_value Utimes::Sync(napi_env env, napi_callback_info info)
     }
 
     double atime = static_cast<double>(stat_req->statbuf.st_atim.tv_sec) +
-        static_cast<double>(stat_req->statbuf.st_atim.tv_nsec) / NS;
+                   static_cast<double>(stat_req->statbuf.st_atim.tv_nsec) / NS;
     ret = uv_fs_utime(nullptr, utimes_req.get(), path.get(), atime, mtime / MS, nullptr);
     if (ret < 0) {
         HILOGE("Failed to chang mtime of the file for %{public}d", ret);
@@ -84,6 +84,6 @@ napi_value Utimes::Sync(napi_env env, napi_callback_info info)
     return NVal::CreateUndefined(env).val_;
 }
 
-} // ModuleFileIO
-} // FileManagement
-} // OHOS
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS

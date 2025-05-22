@@ -31,19 +31,18 @@ struct MockVars {
         OHOS::Rosen::TextEngine::TexgineFontStyleSet::CreateEmpty();
 } g_tfmMockvars;
 
-void InitTfmMockVars(struct MockVars &&vars)
+void InitTfmMockVars(struct MockVars&& vars)
 {
     g_tfmMockvars = std::move(vars);
 }
 
-SkTypeface* SkFontMgr::matchFamilyStyleCharacter(const char familyName[], const SkFontStyle& style,
-                                                 const char* bcp47[], int bcp47Count,
-                                                 SkUnichar character) const
+SkTypeface* SkFontMgr::matchFamilyStyleCharacter(
+    const char familyName[], const SkFontStyle& style, const char* bcp47[], int bcp47Count, SkUnichar character) const
 {
     return g_tfmMockvars.skTypeface_.get();
 }
 
-SkFontStyleSet *SkFontMgr::matchFamily(const char familyName[]) const
+SkFontStyleSet* SkFontMgr::matchFamily(const char familyName[]) const
 {
     return g_tfmMockvars.texgineFontStyleSet_->GetFontStyleSet();
 }
@@ -51,8 +50,7 @@ SkFontStyleSet *SkFontMgr::matchFamily(const char familyName[]) const
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexgineFontManagerTest : public testing::Test {
-};
+class TexgineFontManagerTest : public testing::Test {};
 
 /**
  * @tc.name:MatchFamilyStyleCharacter

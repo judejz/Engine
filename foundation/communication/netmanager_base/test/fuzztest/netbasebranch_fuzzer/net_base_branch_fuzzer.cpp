@@ -28,15 +28,16 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-const uint8_t *g_baseBranchFuzzData = nullptr;
+const uint8_t* g_baseBranchFuzzData = nullptr;
 size_t g_baseBranchFuzzSize = 0;
 size_t g_baseBranchFuzzPos;
 constexpr size_t STR_LEN = 10;
 } // namespace
 
-template <class T> T GetNetBranchFuzzData()
+template<class T>
+T GetNetBranchFuzzData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_baseBranchFuzzData == nullptr || objectSize > g_baseBranchFuzzSize - g_baseBranchFuzzPos) {
         return object;
@@ -72,7 +73,7 @@ SecureData GetSecureDataFromData(int8_t strlen)
     return secureData;
 }
 
-void NetHttpProbeBranchFuzzTest(const uint8_t *data, size_t size)
+void NetHttpProbeBranchFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -83,7 +84,7 @@ void NetHttpProbeBranchFuzzTest(const uint8_t *data, size_t size)
     instance_->GetHttpProbeResult();
     instance_->GetHttpsProbeResult();
     std::string host = GetStringFromData(STR_LEN);
-    HttpProxy httpProxy = {host, 0, {}};
+    HttpProxy httpProxy = { host, 0, {} };
     NetLinkInfo info;
     instance_->UpdateNetLinkInfo(info);
     instance_->UpdateGlobalHttpProxy(httpProxy);
@@ -104,7 +105,7 @@ void NetHttpProbeBranchFuzzTest(const uint8_t *data, size_t size)
     testString = GetStringFromData(STR_LEN);
     instance_->GetAddrInfo(testString);
     instance_->SetCurlOptions(probeType, httpUrl, httpsUrl);
-    CURL *curl = nullptr;
+    CURL* curl = nullptr;
     instance_->SetHttpOptions(probeType, curl, testString);
     bool useHttpProxy = GetNetBranchFuzzData<bool>();
     instance_->SetProxyOption(probeType, useHttpProxy);
@@ -115,7 +116,7 @@ void NetHttpProbeBranchFuzzTest(const uint8_t *data, size_t size)
     instance_->LoadProxy(testString, testId);
 }
 
-void NetPolicyRuleBranchFuzzTest(const uint8_t *data, size_t size)
+void NetPolicyRuleBranchFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
@@ -138,7 +139,7 @@ void NetPolicyRuleBranchFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetManagerStandard::NetHttpProbeBranchFuzzTest(data, size);

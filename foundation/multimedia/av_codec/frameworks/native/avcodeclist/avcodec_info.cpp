@@ -19,7 +19,7 @@
 #include "avcodec_info.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecInfo"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecInfo" };
 constexpr int32_t FRAME_RATE_30 = 30;
 constexpr int32_t BLOCK_SIZE_MIN = 2;
 constexpr int32_t BASE_BLOCK_PER_FRAME = 99;
@@ -28,43 +28,59 @@ constexpr int32_t BASE_BLOCK_PER_SECOND = 1485;
 namespace OHOS {
 namespace MediaAVCodec {
 const std::map<int32_t, LevelParams> AVC_PARAMS_MAP = {
-    {AVC_LEVEL_1, LevelParams(1485, 99)},      {AVC_LEVEL_1b, LevelParams(1485, 99)},
-    {AVC_LEVEL_11, LevelParams(3000, 396)},    {AVC_LEVEL_12, LevelParams(6000, 396)},
-    {AVC_LEVEL_13, LevelParams(11880, 396)},   {AVC_LEVEL_2, LevelParams(11880, 396)},
-    {AVC_LEVEL_21, LevelParams(19800, 792)},   {AVC_LEVEL_22, LevelParams(20250, 1620)},
-    {AVC_LEVEL_3, LevelParams(40500, 1620)},   {AVC_LEVEL_31, LevelParams(108000, 3600)},
-    {AVC_LEVEL_32, LevelParams(216000, 5120)}, {AVC_LEVEL_4, LevelParams(245760, 8192)},
-    {AVC_LEVEL_41, LevelParams(245760, 8192)}, {AVC_LEVEL_42, LevelParams(522240, 8704)},
-    {AVC_LEVEL_5, LevelParams(589824, 22080)}, {AVC_LEVEL_51, LevelParams(983040, 36864)},
-    {AVC_LEVEL_52, LevelParams(2073600, 36864)}, {AVC_LEVEL_6, LevelParams(4177920, 139264)},
-    {AVC_LEVEL_61, LevelParams(8355840, 139264)}, {AVC_LEVEL_62, LevelParams(16711680, 139264)},
+    { AVC_LEVEL_1, LevelParams(1485, 99) },
+    { AVC_LEVEL_1b, LevelParams(1485, 99) },
+    { AVC_LEVEL_11, LevelParams(3000, 396) },
+    { AVC_LEVEL_12, LevelParams(6000, 396) },
+    { AVC_LEVEL_13, LevelParams(11880, 396) },
+    { AVC_LEVEL_2, LevelParams(11880, 396) },
+    { AVC_LEVEL_21, LevelParams(19800, 792) },
+    { AVC_LEVEL_22, LevelParams(20250, 1620) },
+    { AVC_LEVEL_3, LevelParams(40500, 1620) },
+    { AVC_LEVEL_31, LevelParams(108000, 3600) },
+    { AVC_LEVEL_32, LevelParams(216000, 5120) },
+    { AVC_LEVEL_4, LevelParams(245760, 8192) },
+    { AVC_LEVEL_41, LevelParams(245760, 8192) },
+    { AVC_LEVEL_42, LevelParams(522240, 8704) },
+    { AVC_LEVEL_5, LevelParams(589824, 22080) },
+    { AVC_LEVEL_51, LevelParams(983040, 36864) },
+    { AVC_LEVEL_52, LevelParams(2073600, 36864) },
+    { AVC_LEVEL_6, LevelParams(4177920, 139264) },
+    { AVC_LEVEL_61, LevelParams(8355840, 139264) },
+    { AVC_LEVEL_62, LevelParams(16711680, 139264) },
 };
 
 const std::map<int32_t, LevelParams> MPEG2_SIMPLE_PARAMS_MAP = {
-    {MPEG2_LEVEL_ML, LevelParams(40500, 1620, 30, 45, 36)},
+    { MPEG2_LEVEL_ML, LevelParams(40500, 1620, 30, 45, 36) },
 };
 
 const std::map<int32_t, LevelParams> MPEG2_MAIN_PARAMS_MAP = {
-    {MPEG2_LEVEL_LL, LevelParams(11880, 396, 30, 22, 18)},
-    {MPEG2_LEVEL_ML, LevelParams(40500, 1620, 30, 45, 36)},
-    {MPEG2_LEVEL_H14, LevelParams(183600, 6120, 60, 90, 68)},
-    {MPEG2_LEVEL_HL, LevelParams(244800, 8160, 60, 120, 68)},
+    { MPEG2_LEVEL_LL, LevelParams(11880, 396, 30, 22, 18) },
+    { MPEG2_LEVEL_ML, LevelParams(40500, 1620, 30, 45, 36) },
+    { MPEG2_LEVEL_H14, LevelParams(183600, 6120, 60, 90, 68) },
+    { MPEG2_LEVEL_HL, LevelParams(244800, 8160, 60, 120, 68) },
 };
 
 const std::map<int32_t, LevelParams> MPEG4_ADVANCED_SIMPLE_PARAMS_MAP = {
-    {MPEG4_LEVEL_0, LevelParams(2970, 99, 30, 11, 9)},     {MPEG4_LEVEL_1, LevelParams(2970, 99, 30, 11, 9)},
-    {MPEG4_LEVEL_2, LevelParams(5940, 396, 30, 22, 18)},   {MPEG4_LEVEL_3, LevelParams(11880, 396, 30, 22, 18)},
-    {MPEG4_LEVEL_4, LevelParams(23760, 1200, 30, 44, 36)}, {MPEG4_LEVEL_5, LevelParams(48600, 1620, 30, 45, 36)},
+    { MPEG4_LEVEL_0, LevelParams(2970, 99, 30, 11, 9) },
+    { MPEG4_LEVEL_1, LevelParams(2970, 99, 30, 11, 9) },
+    { MPEG4_LEVEL_2, LevelParams(5940, 396, 30, 22, 18) },
+    { MPEG4_LEVEL_3, LevelParams(11880, 396, 30, 22, 18) },
+    { MPEG4_LEVEL_4, LevelParams(23760, 1200, 30, 44, 36) },
+    { MPEG4_LEVEL_5, LevelParams(48600, 1620, 30, 45, 36) },
 };
 
 const std::map<int32_t, LevelParams> MPEG4_SIMPLE_PARAMS_MAP = {
-    {MPEG4_LEVEL_0, LevelParams(1485, 99, 15, 11, 9)},     {MPEG4_LEVEL_0B, LevelParams(1485, 99, 15, 11, 9)},
-    {MPEG4_LEVEL_1, LevelParams(1485, 99, 30, 11, 9)},     {MPEG4_LEVEL_2, LevelParams(5940, 396, 30, 22, 18)},
-    {MPEG4_LEVEL_3, LevelParams(11880, 396, 30, 22, 18)},  {MPEG4_LEVEL_4A, LevelParams(36000, 1200, 30, 40, 30)},
-    {MPEG4_LEVEL_5, LevelParams(40500, 1620, 30, 40, 36)},
+    { MPEG4_LEVEL_0, LevelParams(1485, 99, 15, 11, 9) },
+    { MPEG4_LEVEL_0B, LevelParams(1485, 99, 15, 11, 9) },
+    { MPEG4_LEVEL_1, LevelParams(1485, 99, 30, 11, 9) },
+    { MPEG4_LEVEL_2, LevelParams(5940, 396, 30, 22, 18) },
+    { MPEG4_LEVEL_3, LevelParams(11880, 396, 30, 22, 18) },
+    { MPEG4_LEVEL_4A, LevelParams(36000, 1200, 30, 40, 30) },
+    { MPEG4_LEVEL_5, LevelParams(40500, 1620, 30, 40, 36) },
 };
 
-VideoCaps::VideoCaps(CapabilityData *capabilityData) : data_(capabilityData)
+VideoCaps::VideoCaps(CapabilityData* capabilityData) : data_(capabilityData)
 {
     InitParams();
     LoadLevelParams();
@@ -172,9 +188,8 @@ Range VideoCaps::GetVideoWidthRangeForHeight(int32_t height)
         }
         Range horizontalBlockNum = horizontalBlockRange_.Intersect(
             Range(blockPerFrameRange_.minVal / verticalBlockNum, blockPerFrameRange_.maxVal / verticalBlockNum));
-        ret = ret.Intersect(
-            Range((horizontalBlockNum.minVal - 1) * blockWidth_ + data_->alignment.width,
-                horizontalBlockNum.maxVal * blockWidth_));
+        ret = ret.Intersect(Range((horizontalBlockNum.minVal - 1) * blockWidth_ + data_->alignment.width,
+            horizontalBlockNum.maxVal * blockWidth_));
     }
     return ret;
 }
@@ -193,9 +208,8 @@ Range VideoCaps::GetVideoHeightRangeForWidth(int32_t width)
         }
         Range verticalBlockNum = verticalBlockRange_.Intersect(
             Range(blockPerFrameRange_.minVal / horizontalBlockNum, blockPerFrameRange_.maxVal / horizontalBlockNum));
-        ret = ret.Intersect(
-            Range((verticalBlockNum.minVal - 1) * blockHeight_ + data_->alignment.height,
-                verticalBlockNum.maxVal * blockHeight_));
+        ret = ret.Intersect(Range((verticalBlockNum.minVal - 1) * blockHeight_ + data_->alignment.height,
+            verticalBlockNum.maxVal * blockHeight_));
     }
     return ret;
 }
@@ -208,8 +222,8 @@ Range VideoCaps::GetSupportedFrameRate()
 Range VideoCaps::GetSupportedFrameRatesFor(int32_t width, int32_t height)
 {
     if (!IsSizeSupported(width, height)) {
-        AVCODEC_LOGD("The %{public}s can not support of:%{public}d * %{public}d", data_->codecName.c_str(), width,
-                     height);
+        AVCODEC_LOGD(
+            "The %{public}s can not support of:%{public}d * %{public}d", data_->codecName.c_str(), width, height);
         return Range(0, 0);
     }
     Range frameRatesRange;
@@ -217,7 +231,7 @@ Range VideoCaps::GetSupportedFrameRatesFor(int32_t width, int32_t height)
     if (blockPerFrame != 0) {
         frameRatesRange =
             Range(std::max(static_cast<int32_t>(blockPerSecondRange_.minVal / blockPerFrame), frameRateRange_.minVal),
-                  std::min(static_cast<int32_t>(blockPerSecondRange_.maxVal / blockPerFrame), frameRateRange_.maxVal));
+                std::min(static_cast<int32_t>(blockPerSecondRange_.maxVal / blockPerFrame), frameRateRange_.maxVal));
     }
     if (frameRatesRange.minVal > frameRatesRange.maxVal) {
         return Range(0, 0);
@@ -255,7 +269,7 @@ void VideoCaps::LoadAVCLevelParams()
     UpdateBlockParams(16, 16, blockPerFrameRange, blockPerSecondRange); // set AVC block size as 16x16
 }
 
-void VideoCaps::LoadMPEGLevelParams(const std::string &mime)
+void VideoCaps::LoadMPEGLevelParams(const std::string& mime)
 {
     std::map<int32_t, LevelParams> PARAMS_MAP;
     bool isMpeg2 = false;
@@ -296,8 +310,8 @@ void VideoCaps::LoadMPEGLevelParams(const std::string &mime)
     UpdateBlockParams(maxWidth, maxHeight, blockPerFrameRange, blockPerSecondRange);
 }
 
-void VideoCaps::UpdateBlockParams(const int32_t &blockWidth, const int32_t &blockHeight, Range &blockPerFrameRange,
-                                  Range &blockPerSecondRange)
+void VideoCaps::UpdateBlockParams(
+    const int32_t& blockWidth, const int32_t& blockHeight, Range& blockPerFrameRange, Range& blockPerSecondRange)
 {
     int32_t factor;
     if (blockWidth > blockWidth_ && blockHeight > blockHeight_) {
@@ -333,8 +347,8 @@ void VideoCaps::InitParams()
         data_->blockPerFrame = Range(1, INT32_MAX);
     }
     if (data_->supportSwapWidthHeight) {
-        Range side = Range(std::min(data_->width.minVal, data_->height.minVal),
-                           std::max(data_->width.maxVal, data_->height.maxVal));
+        Range side = Range(
+            std::min(data_->width.minVal, data_->height.minVal), std::max(data_->width.maxVal, data_->height.maxVal));
         data_->width = side;
         data_->height = side;
     }
@@ -381,27 +395,26 @@ void VideoCaps::UpdateParams()
     if (verticalBlockRange_.maxVal != 0 && verticalBlockRange_.minVal != 0) {
         horizontalBlockRange_ =
             horizontalBlockRange_.Intersect(Range(blockPerFrameRange_.minVal / verticalBlockRange_.maxVal,
-                                                  blockPerFrameRange_.maxVal / verticalBlockRange_.minVal));
+                blockPerFrameRange_.maxVal / verticalBlockRange_.minVal));
     }
     verticalBlockRange_ = verticalBlockRange_.Intersect(
         Range(data_->height.minVal / blockHeight_, DivCeil(data_->height.maxVal, blockHeight_)));
     if (horizontalBlockRange_.maxVal != 0 && horizontalBlockRange_.minVal != 0) {
         verticalBlockRange_ =
             verticalBlockRange_.Intersect(Range(blockPerFrameRange_.minVal / horizontalBlockRange_.maxVal,
-                                                blockPerFrameRange_.maxVal / horizontalBlockRange_.minVal));
+                blockPerFrameRange_.maxVal / horizontalBlockRange_.minVal));
     }
-    blockPerFrameRange_ =
-        blockPerFrameRange_.Intersect(Range(horizontalBlockRange_.minVal * verticalBlockRange_.minVal,
-                                            horizontalBlockRange_.maxVal * verticalBlockRange_.maxVal));
-    blockPerSecondRange_ = blockPerSecondRange_.Intersect(blockPerFrameRange_.minVal * frameRateRange_.minVal,
-                                                          blockPerFrameRange_.maxVal * frameRateRange_.maxVal);
+    blockPerFrameRange_ = blockPerFrameRange_.Intersect(Range(horizontalBlockRange_.minVal * verticalBlockRange_.minVal,
+        horizontalBlockRange_.maxVal * verticalBlockRange_.maxVal));
+    blockPerSecondRange_ = blockPerSecondRange_.Intersect(
+        blockPerFrameRange_.minVal * frameRateRange_.minVal, blockPerFrameRange_.maxVal * frameRateRange_.maxVal);
     if (blockPerFrameRange_.maxVal != 0 && blockPerFrameRange_.minVal != 0) {
         frameRateRange_ = frameRateRange_.Intersect(blockPerSecondRange_.minVal / blockPerFrameRange_.maxVal,
-                                                    blockPerSecondRange_.maxVal / blockPerFrameRange_.minVal);
+            blockPerSecondRange_.maxVal / blockPerFrameRange_.minVal);
     }
 }
 
-Range VideoCaps::DivRange(const Range &range, const int32_t &divisor)
+Range VideoCaps::DivRange(const Range& range, const int32_t& divisor)
 {
     if (divisor == 0) {
         AVCODEC_LOGD("The denominator cannot be 0");
@@ -412,7 +425,7 @@ Range VideoCaps::DivRange(const Range &range, const int32_t &divisor)
     return Range(DivCeil(range.minVal, divisor), range.maxVal / divisor);
 }
 
-int32_t VideoCaps::DivCeil(const int32_t &dividend, const int32_t &divisor)
+int32_t VideoCaps::DivCeil(const int32_t& dividend, const int32_t& divisor)
 {
     if (divisor == 0) {
         AVCODEC_LOGE("The denominator cannot be 0");
@@ -424,11 +437,11 @@ int32_t VideoCaps::DivCeil(const int32_t &dividend, const int32_t &divisor)
 bool VideoCaps::IsSizeAndRateSupported(int32_t width, int32_t height, double frameRate)
 {
     if (!IsSizeSupported(width, height)) {
-        AVCODEC_LOGD("The %{public}s can not support of:%{public}d * %{public}d", data_->codecName.c_str(), width,
-                     height);
+        AVCODEC_LOGD(
+            "The %{public}s can not support of:%{public}d * %{public}d", data_->codecName.c_str(), width, height);
         return false;
     }
-    const auto &frameRateRange = GetSupportedFrameRatesFor(width, height);
+    const auto& frameRateRange = GetSupportedFrameRatesFor(width, height);
     if (frameRateRange.minVal >= frameRate || frameRate > frameRateRange.maxVal) {
         AVCODEC_LOGD("The %{public}s can not support frameRate:%{public}lf", data_->codecName.c_str(), frameRate);
         return false;
@@ -440,8 +453,8 @@ Range VideoCaps::GetPreferredFrameRate(int32_t width, int32_t height)
 {
     Range range;
     if (!IsSizeSupported(width, height)) {
-        AVCODEC_LOGD("The %{public}s can not support of:%{public}d * %{public}d", data_->codecName.c_str(), width,
-                     height);
+        AVCODEC_LOGD(
+            "The %{public}s can not support of:%{public}d * %{public}d", data_->codecName.c_str(), width, height);
         return range;
     }
 
@@ -463,7 +476,7 @@ Range VideoCaps::GetPreferredFrameRate(int32_t width, int32_t height)
     return Range(closestFrameRate.minVal * factor, closestFrameRate.maxVal * factor);
 }
 
-ImgSize VideoCaps::MatchClosestSize(const ImgSize &imgSize)
+ImgSize VideoCaps::MatchClosestSize(const ImgSize& imgSize)
 {
     int64_t targetBlockNum =
         DivCeil(imgSize.width, blockWidth_) * static_cast<int64_t>(DivCeil(imgSize.height, blockHeight_));
@@ -480,7 +493,7 @@ ImgSize VideoCaps::MatchClosestSize(const ImgSize &imgSize)
         }
     }
     AVCODEC_LOGD("%{public}s: The ClosestSize of %{public}d x %{public}d is %{public}d x %{public}d:",
-                 data_->codecName.c_str(), imgSize.width, imgSize.height, closestSize.width, closestSize.height);
+        data_->codecName.c_str(), imgSize.width, imgSize.height, closestSize.width, closestSize.height);
     return closestSize;
 }
 
@@ -507,7 +520,7 @@ bool VideoCaps::IsSupportDynamicIframe()
     return false;
 }
 
-AudioCaps::AudioCaps(CapabilityData *capabilityData) : data_(capabilityData)
+AudioCaps::AudioCaps(CapabilityData* capabilityData) : data_(capabilityData)
 {
     AVCODEC_LOGD("AudioCaps:0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -566,7 +579,7 @@ Range AudioCaps::GetSupportedComplexity()
     return data_->complexity;
 }
 
-AVCodecInfo::AVCodecInfo(CapabilityData *capabilityData) : data_(capabilityData)
+AVCodecInfo::AVCodecInfo(CapabilityData* capabilityData) : data_(capabilityData)
 {
     AVCODEC_LOGD("AVCodecInfo:0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -625,17 +638,17 @@ std::map<int32_t, std::vector<int32_t>> AVCodecInfo::GetSupportedLevelsForProfil
 bool AVCodecInfo::IsFeatureValid(AVCapabilityFeature feature)
 {
     return feature >= AVCapabilityFeature::VIDEO_ENCODER_TEMPORAL_SCALABILITY &&
-        feature < AVCapabilityFeature::MAX_VALUE;
+           feature < AVCapabilityFeature::MAX_VALUE;
 }
 
 bool AVCodecInfo::IsFeatureSupported(AVCapabilityFeature feature)
 {
-    CHECK_AND_RETURN_RET_LOG(IsFeatureValid(feature), false,
-        "Varified feature failed: feature %{public}d is invalid", feature);
+    CHECK_AND_RETURN_RET_LOG(
+        IsFeatureValid(feature), false, "Varified feature failed: feature %{public}d is invalid", feature);
     return data_->featuresMap.count(static_cast<int32_t>(feature)) != 0;
 }
 
-int32_t AVCodecInfo::GetFeatureProperties(AVCapabilityFeature feature, Format &format)
+int32_t AVCodecInfo::GetFeatureProperties(AVCapabilityFeature feature, Format& format)
 {
     CHECK_AND_RETURN_RET_LOG(IsFeatureValid(feature), AVCS_ERR_INVALID_VAL,
         "Get feature properties failed: invalid feature %{public}d", feature);

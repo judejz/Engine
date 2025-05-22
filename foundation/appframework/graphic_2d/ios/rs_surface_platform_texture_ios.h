@@ -43,12 +43,8 @@ public:
 #else
     void DrawTextureImage(RSPaintFilterCanvas& canvas, bool freeze, const Drawing::Rect& clipRect) override;
 #endif
-    void SetAttachCallback(const RSSurfaceTextureAttachCallBack& attachCallback) override
-    {
-    }
-    void SetUpdateCallback(const RSSurfaceTextureUpdateCallBack& updateCallback) override
-    {
-    }
+    void SetAttachCallback(const RSSurfaceTextureAttachCallBack& attachCallback) override {}
+    void SetUpdateCallback(const RSSurfaceTextureUpdateCallBack& updateCallback) override {}
     void MarkUiFrameAvailable(bool available) override
     {
         bufferAvailable_.store(available);
@@ -58,12 +54,13 @@ public:
         return bufferAvailable_.load();
     }
     void UpdateSurfaceDefaultSize(float width, float height) override;
+
 private:
     void EnsureTextureCacheExists();
     void CreateTextureFromPixelBuffer();
     CVPixelBufferRef GetPixelBuffer();
-    
-    CVPixelBufferRef * ref_;
+
+    CVPixelBufferRef* ref_;
     std::atomic<bool> bufferAvailable_ = false;
     OHOS::CFRef<CVOpenGLESTextureCacheRef> cache_ref_;
     OHOS::CFRef<CVOpenGLESTextureRef> texture_ref_;

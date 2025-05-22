@@ -36,9 +36,9 @@ class NapiAudioCapturerCallback : public AudioCapturerCallback {
 public:
     explicit NapiAudioCapturerCallback(napi_env env);
     virtual ~NapiAudioCapturerCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void RemoveCallbackReference(const std::string &callbackName);
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
+    void RemoveCallbackReference(const std::string& callbackName);
+    void OnInterrupt(const InterruptEvent& interruptEvent) override;
     void OnStateChange(const CapturerState state) override;
 
 private:
@@ -49,16 +49,16 @@ private:
         CapturerState state;
     };
 
-    static void WorkCallbackStateChangeDone(uv_work_t *work, int status);
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackInterrupt(std::unique_ptr<AudioCapturerJsCallback> &jsCb);
-    void OnJsCallbackStateChange(std::unique_ptr<AudioCapturerJsCallback> &jsCb);
+    static void WorkCallbackStateChangeDone(uv_work_t* work, int status);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
+    void OnJsCallbackInterrupt(std::unique_ptr<AudioCapturerJsCallback>& jsCb);
+    void OnJsCallbackStateChange(std::unique_ptr<AudioCapturerJsCallback>& jsCb);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
     std::shared_ptr<AutoRef> interruptCallback_ = nullptr;
     std::shared_ptr<AutoRef> stateChangeCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_CAPTURER_CALLBACK_H */

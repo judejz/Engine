@@ -26,7 +26,7 @@ namespace AudioStandard {
 
 static const int32_t MAX_BUFFER_SIZE = 100000;
 
-AudioSpeed::AudioSpeed(size_t rate, size_t format, size_t channels):rate_(rate), format_(format), channels_(channels)
+AudioSpeed::AudioSpeed(size_t rate, size_t format, size_t channels) : rate_(rate), format_(format), channels_(channels)
 {
     AUDIO_INFO_LOG("AudioSpeed construct");
     Init();
@@ -96,100 +96,99 @@ float AudioSpeed::GetSpeed()
     return speed_;
 }
 
-int32_t AudioSpeed::ChangeSpeedFor8Bit(uint8_t *buffer, int32_t bufferSize,
-    std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize)
+int32_t AudioSpeed::ChangeSpeedFor8Bit(
+    uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize)
 {
     Trace trace("AudioSpeed::ChangeSpeedFor8Bit");
     int32_t numSamples = bufferSize / static_cast<int32_t>(formatSize_ * channels_);
     int32_t res = sonicWriteUnsignedCharToStream(sonicStream_, static_cast<unsigned char*>(buffer), numSamples);
     CHECK_AND_RETURN_RET_LOG(res == 1, 0, "sonic write unsigned char to stream failed.");
 
-    int32_t outSamples = sonicReadUnsignedCharFromStream(sonicStream_,
-        static_cast<unsigned char*>(outBuffer.get()), MAX_BUFFER_SIZE);
+    int32_t outSamples =
+        sonicReadUnsignedCharFromStream(sonicStream_, static_cast<unsigned char*>(outBuffer.get()), MAX_BUFFER_SIZE);
     CHECK_AND_RETURN_RET_LOG(outSamples != 0, bufferSize, "sonic stream is not full continue to write.");
 
     outBufferSize = outSamples * static_cast<int32_t>(formatSize_ * channels_);
     return bufferSize;
 }
 
-int32_t AudioSpeed::ChangeSpeedFor16Bit(uint8_t *buffer, int32_t bufferSize,
-    std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize)
+int32_t AudioSpeed::ChangeSpeedFor16Bit(
+    uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize)
 {
     Trace trace("AudioSpeed::ChangeSpeedFor16Bit");
     int32_t numSamples = bufferSize / static_cast<int32_t>(formatSize_ * channels_);
     int32_t res = sonicWriteShortToStream(sonicStream_, reinterpret_cast<short*>(buffer), numSamples);
     CHECK_AND_RETURN_RET_LOG(res == 1, 0, "sonic write short to stream failed.");
 
-    int32_t outSamples = sonicReadShortFromStream(sonicStream_, reinterpret_cast<short*>(outBuffer.get()),
-        MAX_BUFFER_SIZE);
+    int32_t outSamples =
+        sonicReadShortFromStream(sonicStream_, reinterpret_cast<short*>(outBuffer.get()), MAX_BUFFER_SIZE);
     CHECK_AND_RETURN_RET_LOG(outSamples != 0, bufferSize, "sonic stream is not full continue to write.");
 
     outBufferSize = outSamples * static_cast<int32_t>(formatSize_ * channels_);
     return bufferSize;
 }
 
-int32_t AudioSpeed::ChangeSpeedFor24Bit(uint8_t *buffer, int32_t bufferSize,
-    std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize)
+int32_t AudioSpeed::ChangeSpeedFor24Bit(
+    uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize)
 {
     Trace trace("AudioSpeed::ChangeSpeedFor24Bit");
     if (bufferSize <= 0 || bufferSize > MAX_BUFFER_SIZE) {
         AUDIO_ERR_LOG("BufferSize is illegal");
         return ERR_MEMORY_ALLOC_FAILED;
     }
-    float* bitTofloat = new(std::nothrow) float[bufferSize];
+    float* bitTofloat = new (std::nothrow) float[bufferSize];
     if (!bitTofloat) {
         AUDIO_ERR_LOG("bitTofloat nullptr, No memory");
         return ERR_MEMORY_ALLOC_FAILED;
     }
     ConvertFrom24BitToFloat(bufferSize / formatSize_, buffer, bitTofloat);
 
-    float* speedBuf = new(std::nothrow) float[MAX_BUFFER_SIZE];
+    float* speedBuf = new (std::nothrow) float[MAX_BUFFER_SIZE];
     if (!speedBuf) {
         AUDIO_ERR_LOG("speedBuf nullptr, No memory");
-        delete [] bitTofloat;
+        delete[] bitTofloat;
         return ERR_MEMORY_ALLOC_FAILED;
     }
     int32_t ret = ChangeSpeedForFloat(bitTofloat, bufferSize, speedBuf, outBufferSize);
 
     ConvertFromFloatTo24Bit(outBufferSize / formatSize_, speedBuf, outBuffer.get());
 
-    delete [] bitTofloat;
-    delete [] speedBuf;
+    delete[] bitTofloat;
+    delete[] speedBuf;
     return ret;
 }
 
-int32_t AudioSpeed::ChangeSpeedFor32Bit(uint8_t *buffer, int32_t bufferSize,
-    std::unique_ptr<uint8_t []> &outBuffer, int32_t &outBufferSize)
+int32_t AudioSpeed::ChangeSpeedFor32Bit(
+    uint8_t* buffer, int32_t bufferSize, std::unique_ptr<uint8_t[]>& outBuffer, int32_t& outBufferSize)
 {
     Trace trace("AudioSpeed::ChangeSpeedFor32Bit");
     if (bufferSize <= 0 || bufferSize > MAX_BUFFER_SIZE) {
         AUDIO_ERR_LOG("BufferSize is illegal");
         return ERR_MEMORY_ALLOC_FAILED;
     }
-    float* bitTofloat = new(std::nothrow) float[bufferSize];
+    float* bitTofloat = new (std::nothrow) float[bufferSize];
     if (!bitTofloat) {
         AUDIO_ERR_LOG("bitTofloat nullptr, No memory");
         return ERR_MEMORY_ALLOC_FAILED;
     }
-    ConvertFrom32BitToFloat(bufferSize / formatSize_, reinterpret_cast<int32_t *>(buffer), bitTofloat);
+    ConvertFrom32BitToFloat(bufferSize / formatSize_, reinterpret_cast<int32_t*>(buffer), bitTofloat);
 
-    float* speedBuf = new(std::nothrow) float[MAX_BUFFER_SIZE];
+    float* speedBuf = new (std::nothrow) float[MAX_BUFFER_SIZE];
     if (!speedBuf) {
         AUDIO_ERR_LOG("speedBuf nullptr, No memory");
-        delete [] bitTofloat;
+        delete[] bitTofloat;
         return ERR_MEMORY_ALLOC_FAILED;
     }
     int32_t ret = ChangeSpeedForFloat(bitTofloat, bufferSize, speedBuf, outBufferSize);
 
-    ConvertFromFloatTo32Bit(outBufferSize / formatSize_, speedBuf, reinterpret_cast<int32_t *>(outBuffer.get()));
+    ConvertFromFloatTo32Bit(outBufferSize / formatSize_, speedBuf, reinterpret_cast<int32_t*>(outBuffer.get()));
 
-    delete [] bitTofloat;
-    delete [] speedBuf;
+    delete[] bitTofloat;
+    delete[] speedBuf;
     return ret;
 }
 
-int32_t AudioSpeed::ChangeSpeedForFloat(float *buffer, int32_t bufferSize,
-    float* outBuffer, int32_t &outBufferSize)
+int32_t AudioSpeed::ChangeSpeedForFloat(float* buffer, int32_t bufferSize, float* outBuffer, int32_t& outBufferSize)
 {
     Trace trace("AudioSpeed::ChangeSpeedForFloat");
     int32_t numSamples = bufferSize / static_cast<int32_t>(formatSize_ * channels_);

@@ -21,7 +21,6 @@
 #include "gtest/gtest.h"
 #include "AudioDecoderDemoCommon.h"
 
-
 using namespace std;
 using namespace testing::ext;
 using namespace OHOS;
@@ -29,79 +28,78 @@ using namespace OHOS::MediaAVCodec;
 constexpr uint32_t SIZE_INFO = 100;
 
 namespace {
-    class NativeFuzzTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeFuzzTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeFuzzTest::SetUpTestCase() {}
-    void NativeFuzzTest::TearDownTestCase() {}
-    void NativeFuzzTest::SetUp() {}
-    void NativeFuzzTest::TearDown() {}
+void NativeFuzzTest::SetUpTestCase() {}
+void NativeFuzzTest::TearDownTestCase() {}
+void NativeFuzzTest::SetUp() {}
+void NativeFuzzTest::TearDown() {}
 
-    constexpr uint32_t FUZZ_TEST_NUM = 1000;
-    constexpr uint32_t CONSTASNTS = 256;
-    std::atomic<bool> runningFlag = true;
+constexpr uint32_t FUZZ_TEST_NUM = 1000;
+constexpr uint32_t CONSTASNTS = 256;
+std::atomic<bool> runningFlag = true;
 
-    string rand_str(const int len)
-    {
-        string str;
-        char c;
-        int idx;
-        for (idx = 0; idx < len; idx++) {
-            c = rand() % CONSTASNTS;
-            str.push_back(c);
-        }
-        return str;
+string rand_str(const int len)
+{
+    string str;
+    char c;
+    int idx;
+    for (idx = 0; idx < len; idx++) {
+        c = rand() % CONSTASNTS;
+        str.push_back(c);
     }
-
-    int32_t getIntRand()
-    {
-        int32_t data = -10000 + rand() % 20001;
-        return data;
-    }
-
-    void inputFunc(AudioDecoderDemo* decoderDemo, OH_AVCodec* handle)
-    {
-        OH_AVCodecBufferAttr info;
-        info.size = SIZE_INFO;
-        info.offset = 0;
-        info.pts = 0;
-        info.flags = AVCODEC_BUFFER_FLAGS_NONE;
-
-        for (int i = 0; i < FUZZ_TEST_NUM; i++) {
-            cout << "current run time is " << i << endl;
-            int32_t inputIndex = decoderDemo->NativeGetInputIndex();
-            uint8_t* data = decoderDemo->NativeGetInputBuf();
-
-            uint8_t* inputData = (uint8_t*)malloc(info.size);
-            if (inputData == nullptr) {
-                cout << "malloc failed" << endl;
-                return;
-            }
-            (void)memcpy_s(data, info.size, inputData, info.size);
-            cout << "index is: " << inputIndex << endl;
-
-            OH_AVErrCode ret = decoderDemo->NativePushInputData(handle, inputIndex, info);
-            cout << "PushInputData return: " << ret << endl;
-            free(inputData);
-        }
-        runningFlag.store(false);
-    }
-
-    void outputFunc(AudioDecoderDemo* decoderDemo, OH_AVCodec* handle)
-    {
-        while (runningFlag.load()) {
-            int32_t outputIndex = decoderDemo->NativeGetOutputIndex();
-            OH_AVErrCode ret = decoderDemo->NativeFreeOutputData(handle, outputIndex);
-            cout << "FreeOutputData return: " << ret << endl;
-        }
-    }
+    return str;
 }
 
+int32_t getIntRand()
+{
+    int32_t data = -10000 + rand() % 20001;
+    return data;
+}
+
+void inputFunc(AudioDecoderDemo* decoderDemo, OH_AVCodec* handle)
+{
+    OH_AVCodecBufferAttr info;
+    info.size = SIZE_INFO;
+    info.offset = 0;
+    info.pts = 0;
+    info.flags = AVCODEC_BUFFER_FLAGS_NONE;
+
+    for (int i = 0; i < FUZZ_TEST_NUM; i++) {
+        cout << "current run time is " << i << endl;
+        int32_t inputIndex = decoderDemo->NativeGetInputIndex();
+        uint8_t* data = decoderDemo->NativeGetInputBuf();
+
+        uint8_t* inputData = (uint8_t*)malloc(info.size);
+        if (inputData == nullptr) {
+            cout << "malloc failed" << endl;
+            return;
+        }
+        (void)memcpy_s(data, info.size, inputData, info.size);
+        cout << "index is: " << inputIndex << endl;
+
+        OH_AVErrCode ret = decoderDemo->NativePushInputData(handle, inputIndex, info);
+        cout << "PushInputData return: " << ret << endl;
+        free(inputData);
+    }
+    runningFlag.store(false);
+}
+
+void outputFunc(AudioDecoderDemo* decoderDemo, OH_AVCodec* handle)
+{
+    while (runningFlag.load()) {
+        int32_t outputIndex = decoderDemo->NativeGetOutputIndex();
+        OH_AVErrCode ret = decoderDemo->NativeFreeOutputData(handle, outputIndex);
+        cout << "FreeOutputData return: " << ret << endl;
+    }
+}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_001
@@ -129,7 +127,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_001, TestSize.Level2)
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_002
  * @tc.name      : OH_AudioDecoder_CreateByName
@@ -156,7 +153,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_002, TestSize.Level2)
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_003
  * @tc.name      : OH_AudioDecoder_Configure
@@ -169,8 +165,8 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_003, TestSize.Level2)
     ASSERT_NE(nullptr, decoderDemo);
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     decoderDemo->NativeSetCallback(handle, cb);
 
     for (int i = 0; i < FUZZ_TEST_NUM; i++) {
@@ -201,7 +197,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_003, TestSize.Level2)
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_004
  * @tc.name      : OH_AudioDecoder_SetParameter
@@ -214,8 +209,8 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_004, TestSize.Level2)
     ASSERT_NE(nullptr, decoderDemo);
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     decoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -261,7 +256,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_004, TestSize.Level2)
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_005
  * @tc.name      : OH_AudioDecoder_PushInputData
@@ -274,8 +268,8 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_005, TestSize.Level2)
     ASSERT_NE(nullptr, decoderDemo);
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     decoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -314,7 +308,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_005, TestSize.Level2)
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_006
  * @tc.name      : OH_AudioDecoder_FreeOutputData
@@ -327,8 +320,8 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_006, TestSize.Level2)
     ASSERT_NE(nullptr, decoderDemo);
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     decoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -370,7 +363,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_006, TestSize.Level2)
     delete decoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_007
  * @tc.name      : input file fuzz
@@ -383,8 +375,8 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_007, TestSize.Level2)
     ASSERT_NE(nullptr, decoderDemo);
 
     OH_AVCodec* handle = decoderDemo->NativeCreateByName("OH.Media.Codec.Decoder.Audio.Mpeg");
-    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged,
-    &OnInputBufferAvailable, &OnOutputBufferAvailable };
+    struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
+        &OnOutputBufferAvailable };
     decoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -406,8 +398,7 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_DECODER_FUZZ_007, TestSize.Level2)
     vector<thread> threadVec;
     threadVec.push_back(thread(inputFunc, decoderDemo, handle));
     threadVec.push_back(thread(outputFunc, decoderDemo, handle));
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
 

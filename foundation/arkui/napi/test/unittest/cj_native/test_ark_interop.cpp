@@ -250,7 +250,7 @@ HWTEST_F(ArkInteropTest, ArkTSInteropNapi006, TestSize.Level1)
     auto key = ARKTS_CreateUtf8(env, origeStr, strlen(origeStr));
     ARKTS_Value get = ARKTS_CreateFunc(env, 0);
     ARKTS_Value set = ARKTS_CreateFunc(env, 0);
-    ARKTS_DefineAccessors(env, objv, key, {get, set, ARKTS_PropertyFlag::N_ENUMERABLE});
+    ARKTS_DefineAccessors(env, objv, key, { get, set, ARKTS_PropertyFlag::N_ENUMERABLE });
 }
 
 HWTEST_F(ArkInteropTest, ArkTSInteropNapi007, TestSize.Level1)

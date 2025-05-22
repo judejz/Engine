@@ -18,7 +18,7 @@
 
 namespace OHOS {
 namespace DrmStandard {
-napi_status NapiDrmError::ThrowError(napi_env env, const char *napiMessage, int32_t napiCode)
+napi_status NapiDrmError::ThrowError(napi_env env, const char* napiMessage, int32_t napiCode)
 {
     napi_value message = nullptr;
     napi_value code = nullptr;
@@ -37,7 +37,7 @@ void NapiDrmError::ThrowError(napi_env env, int32_t code)
     napi_throw_error(env, (std::to_string(code)).c_str(), messageValue.c_str());
 }
 
-std::string NapiDrmError::GetMessageByCode(int32_t &code)
+std::string NapiDrmError::GetMessageByCode(int32_t& code)
 {
     std::string errMessage;
     switch (code) {

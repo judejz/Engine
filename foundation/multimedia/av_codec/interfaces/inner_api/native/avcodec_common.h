@@ -42,10 +42,7 @@ enum AVCodecErrorType : int32_t {
     AVCODEC_ERROR_EXTEND_START = 0X10000,
 };
 
-enum class API_VERSION : int32_t {
-    API_VERSION_10 = 10,
-    API_VERSION_11 = 11
-};
+enum class API_VERSION : int32_t { API_VERSION_10 = 10, API_VERSION_11 = 11 };
 
 /**
  * @brief Flag of AVCodecBuffer.
@@ -109,7 +106,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual void OnOutputFormatChanged(const Format &format) = 0;
+    virtual void OnOutputFormatChanged(const Format& format) = 0;
 
     /**
      * Called when an input buffer becomes available.
@@ -131,8 +128,8 @@ public:
      * @since 3.1
      * @version 4.0
      */
-    virtual void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                         std::shared_ptr<AVSharedMemory> buffer) = 0;
+    virtual void OnOutputBufferAvailable(
+        uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer) = 0;
 };
 
 class AVDemuxerCallback {
@@ -146,7 +143,7 @@ public:
      * @since 4.1
      * @version 4.1
      */
-    virtual void OnDrmInfoChanged(const std::multimap<std::string, std::vector<uint8_t>> &drmInfo) = 0;
+    virtual void OnDrmInfoChanged(const std::multimap<std::string, std::vector<uint8_t>>& drmInfo) = 0;
 };
 
 class MediaCodecCallback {
@@ -167,7 +164,7 @@ public:
      * @param format The new output format.
      * @since 4.1
      */
-    virtual void OnOutputFormatChanged(const Format &format) = 0;
+    virtual void OnOutputFormatChanged(const Format& format) = 0;
 
     /**
      * Called when an input buffer becomes available.
@@ -212,8 +209,8 @@ public:
      * @param attribute A read only {@link Format} object containing the corresponding index input attribute.
      * @since 5.0
      */
-    virtual void OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<Format> attribute,
-                                                   std::shared_ptr<Format> parameter) = 0;
+    virtual void OnInputParameterWithAttrAvailable(
+        uint32_t index, std::shared_ptr<Format> attribute, std::shared_ptr<Format> parameter) = 0;
 };
 
 class SurfaceBufferExtratDataKey {
@@ -235,37 +232,32 @@ private:
 
 class AVSourceFormat {
 public:
-    static constexpr std::string_view SOURCE_TITLE         = "title";            // string, title
-    static constexpr std::string_view SOURCE_ARTIST        = "artist";           // string, artist
-    static constexpr std::string_view SOURCE_ALBUM         = "album";            // string, album
-    static constexpr std::string_view SOURCE_ALBUM_ARTIST  = "album_artist";     // string, album artist
-    static constexpr std::string_view SOURCE_DATE          = "date";             // string, media date,
-                                                                                 // format: YYYY-MM-DD
-    static constexpr std::string_view SOURCE_COMMENT       = "comment";          // string, comment
-    static constexpr std::string_view SOURCE_GENRE         = "genre";            // string, genre
-    static constexpr std::string_view SOURCE_COPYRIGHT     = "copyright";        // string, copyright
-    static constexpr std::string_view SOURCE_LANGUAGE      = "language";         // string, language
-    static constexpr std::string_view SOURCE_DESCRIPTION   = "description";      // string, description
-    static constexpr std::string_view SOURCE_LYRICS        = "lyrics";           // string, cyrics
+    static constexpr std::string_view SOURCE_TITLE = "title";               // string, title
+    static constexpr std::string_view SOURCE_ARTIST = "artist";             // string, artist
+    static constexpr std::string_view SOURCE_ALBUM = "album";               // string, album
+    static constexpr std::string_view SOURCE_ALBUM_ARTIST = "album_artist"; // string, album artist
+    static constexpr std::string_view SOURCE_DATE = "date";                 // string, media date,
+                                                                            // format: YYYY-MM-DD
+    static constexpr std::string_view SOURCE_COMMENT = "comment";           // string, comment
+    static constexpr std::string_view SOURCE_GENRE = "genre";               // string, genre
+    static constexpr std::string_view SOURCE_COPYRIGHT = "copyright";       // string, copyright
+    static constexpr std::string_view SOURCE_LANGUAGE = "language";         // string, language
+    static constexpr std::string_view SOURCE_DESCRIPTION = "description";   // string, description
+    static constexpr std::string_view SOURCE_LYRICS = "lyrics";             // string, cyrics
 
-    static constexpr std::string_view SOURCE_FILE_TYPE     = "file_type";        // string, type
-    static constexpr std::string_view SOURCE_HAS_VIDEO     = "has_video";        // bool, contain video tracks
-    static constexpr std::string_view SOURCE_HAS_AUDIO     = "has_audio";        // bool, contain audio tracks
-    static constexpr std::string_view SOURCE_HAS_TIMEDMETA = "has_timed_meta";   // bool, contain timed metadata tracks
-    static constexpr std::string_view SOURCE_HAS_SUBTITLE  = "has_subtitle";     // bool, contain subtitle tracks
-    static constexpr std::string_view SOURCE_AUTHOR        = "author";           // string, autbor
-    static constexpr std::string_view SOURCE_COMPOSER      = "composer";         // string, composer
+    static constexpr std::string_view SOURCE_FILE_TYPE = "file_type";          // string, type
+    static constexpr std::string_view SOURCE_HAS_VIDEO = "has_video";          // bool, contain video tracks
+    static constexpr std::string_view SOURCE_HAS_AUDIO = "has_audio";          // bool, contain audio tracks
+    static constexpr std::string_view SOURCE_HAS_TIMEDMETA = "has_timed_meta"; // bool, contain timed metadata tracks
+    static constexpr std::string_view SOURCE_HAS_SUBTITLE = "has_subtitle";    // bool, contain subtitle tracks
+    static constexpr std::string_view SOURCE_AUTHOR = "author";                // string, autbor
+    static constexpr std::string_view SOURCE_COMPOSER = "composer";            // string, composer
 private:
     AVSourceFormat() = delete;
     ~AVSourceFormat() = delete;
 };
 
-enum VideoBitStreamFormat {
-    UNKNOWN = 0,
-    AVCC,
-    HVCC,
-    ANNEXB
-};
+enum VideoBitStreamFormat { UNKNOWN = 0, AVCC, HVCC, ANNEXB };
 
 struct CUVVConfigBox {
     uint16_t cuva_version_map;

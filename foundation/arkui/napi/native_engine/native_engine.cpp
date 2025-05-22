@@ -109,7 +109,7 @@ NativeEngine::~NativeEngine()
 static void ThreadSafeCallback(napi_env env, napi_value jsCallback, void* context, void* data)
 {
     if (data != nullptr) {
-        CallbackWrapper *cbw = static_cast<CallbackWrapper *>(data);
+        CallbackWrapper* cbw = static_cast<CallbackWrapper*>(data);
         cbw->cb();
         delete cbw;
         cbw = nullptr;
@@ -126,8 +126,8 @@ void NativeEngine::CreateDefaultFunction(void)
     napi_env env = reinterpret_cast<napi_env>(this);
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "call_default_threadsafe_function", NAPI_AUTO_LENGTH, &resourceName);
-    napi_create_threadsafe_function(env, nullptr, nullptr, resourceName, 0, 1,
-        nullptr, nullptr, nullptr, ThreadSafeCallback, &defaultFunc_);
+    napi_create_threadsafe_function(
+        env, nullptr, nullptr, resourceName, 0, 1, nullptr, nullptr, nullptr, ThreadSafeCallback, &defaultFunc_);
 }
 
 void NativeEngine::DestoryDefaultFunction(bool release)
@@ -153,7 +153,7 @@ void NativeEngine::Init()
     callbackScopeManager_ = new NativeCallbackScopeManager();
     tid_ = pthread_self();
 
-    loop_ = new (std::nothrow)uv_loop_t;
+    loop_ = new (std::nothrow) uv_loop_t;
     if (loop_ == nullptr) {
         HILOG_ERROR("failed to create uv_loop, async task interface would not work");
         return;
@@ -240,13 +240,13 @@ bool NativeEngine::ReinitUVLoop()
     }
 
     if (loop_ != nullptr) {
-        delete loop_;  // only free mem due to uv_loop is invalid
+        delete loop_; // only free mem due to uv_loop is invalid
         loop_ = nullptr;
     }
 
     tid_ = pthread_self();
 
-    loop_ = new (std::nothrow)uv_loop_t;
+    loop_ = new (std::nothrow) uv_loop_t;
     if (loop_ == nullptr) {
         HILOG_ERROR("failed to create uv_loop, async task interface would not work");
         return false;
@@ -299,7 +299,7 @@ NativeAsyncWork* NativeEngine::CreateAsyncWork(napi_value asyncResource, napi_va
 {
     (void)asyncResource;
     (void)asyncResourceName;
-    char name[NAME_BUFFER_SIZE] = {0};
+    char name[NAME_BUFFER_SIZE] = { 0 };
     if (asyncResourceName != nullptr) {
         auto val = LocalValueFromJsValue(asyncResourceName);
         [[maybe_unused]] size_t strLength = 0;
@@ -347,13 +347,8 @@ void NativeEngine::SetLastError(int errorCode, uint32_t engineErrorCode, void* e
     lastError_.reserved = engineReserved;
 }
 
-static void SubEncodeToUtf8(const EcmaVM* vm,
-                            Local<JSValueRef>& nativeValue,
-                            Local<StringRef>& nativeString,
-                            char* buffer,
-                            int32_t* written,
-                            size_t bufferSize,
-                            int32_t* nchars)
+static void SubEncodeToUtf8(const EcmaVM* vm, Local<JSValueRef>& nativeValue, Local<StringRef>& nativeString,
+    char* buffer, int32_t* written, size_t bufferSize, int32_t* nchars)
 {
     int32_t length = static_cast<int32_t>(nativeString->Length(vm));
     int32_t pos = 0;
@@ -399,11 +394,8 @@ void NativeEngine::EncodeToUtf8(napi_value value, char* buffer, int32_t* written
     SubEncodeToUtf8(vm, nativeValue, nativeString, buffer, written, bufferSize, nchars);
 }
 
-static void SubEncodeToChinese(const EcmaVM* vm,
-                               Local<JSValueRef>& nativeValue,
-                               Local<StringRef>& nativeString,
-                               std::string& buffer,
-                               const char* encode)
+static void SubEncodeToChinese(const EcmaVM* vm, Local<JSValueRef>& nativeValue, Local<StringRef>& nativeString,
+    std::string& buffer, const char* encode)
 {
     int32_t length = static_cast<int32_t>(nativeString->Length(vm));
     int32_t pos = 0;
@@ -417,7 +409,7 @@ static void SubEncodeToChinese(const EcmaVM* vm,
         panda::Local<StringRef> str = strObj->Get(vm, i)->ToString(vm);
         int32_t len = str->Utf8Length(vm) - 1;
         if ((pos + len) >= writableSize) {
-            char outBuf[writableSize] = {0};
+            char outBuf[writableSize] = { 0 };
             ucnv_convert(encode, encFrom, outBuf, writableSize, tempBuf.c_str(), pos, &errorCode);
             if (errorCode != U_ZERO_ERROR) {
                 HILOG_ERROR("ucnv_convert is failed : ErrorCode = %{public}d", static_cast<int32_t>(errorCode));
@@ -431,7 +423,7 @@ static void SubEncodeToChinese(const EcmaVM* vm,
         pos += len;
     }
     if (pos > 0) {
-        char outBuf[writableSize] = {0};
+        char outBuf[writableSize] = { 0 };
         ucnv_convert(encode, encFrom, outBuf, writableSize, tempBuf.c_str(), pos, &errorCode);
         if (errorCode != U_ZERO_ERROR) {
             HILOG_ERROR("ucnv_convert is failed : ErrorCode = %{public}d", static_cast<int32_t>(errorCode));
@@ -590,7 +582,7 @@ bool NativeEngine::CallInitWorkerFunc(NativeEngine* engine)
 }
 
 bool NativeEngine::CallGetAssetFunc(const std::string& uri, uint8_t** buffer, size_t* bufferSize,
-    std::vector<uint8_t>& content, std::string& ami, bool &useSecureMem, bool isRestrictedWorker)
+    std::vector<uint8_t>& content, std::string& ami, bool& useSecureMem, bool isRestrictedWorker)
 {
     if (getAssetFunc_ != nullptr) {
         getAssetFunc_(uri, buffer, bufferSize, content, ami, useSecureMem, isRestrictedWorker);
@@ -687,8 +679,7 @@ bool NativeEngine::IsApplicationApiVersionAPI11Plus()
 
 napi_status NativeEngine::AddCleanupHook(CleanupCallback fun, void* arg)
 {
-    auto insertion_info = cleanupHooks_.emplace(arg,
-        std::pair<CleanupCallback, uint64_t>(fun, cleanupHookCounter_++));
+    auto insertion_info = cleanupHooks_.emplace(arg, std::pair<CleanupCallback, uint64_t>(fun, cleanupHookCounter_++));
     if (insertion_info.second != true) {
         HILOG_ERROR("AddCleanupHook Failed.");
         return napi_generic_failure;
@@ -724,8 +715,7 @@ void NativeEngine::RunCleanup()
             // Sort in descending order so that the most recently inserted callbacks are run first.
             return a.second.second > b.second.second;
         });
-        HILOG_DEBUG(
-            "NativeEngine::RunCleanup cleanup_hooks callbacks size:%{public}d", (int32_t)callbacks.size());
+        HILOG_DEBUG("NativeEngine::RunCleanup cleanup_hooks callbacks size:%{public}d", (int32_t)callbacks.size());
         for (const CleanupCallbackTuple& cb : callbacks) {
             void* data = cb.first;
             if (cleanupHooks_.find(data) == cleanupHooks_.end()) {
@@ -743,14 +733,15 @@ void NativeEngine::RunCleanup()
     }
 
     // Close all unclosed uv handles
-    auto const ensureClosing = [](uv_handle_t *handle, void *arg) {
+    auto const ensureClosing = [](uv_handle_t* handle, void* arg) {
         if (!uv_is_closing(handle)) {
             uv_close(handle, nullptr);
         }
     };
     uv_walk(loop_, ensureClosing, nullptr);
 
-    while (uv_run(loop_, UV_RUN_DEFAULT) != 0) {};
+    while (uv_run(loop_, UV_RUN_DEFAULT) != 0) {
+    };
 
     HILOG_DEBUG("%{public}s, end.", __func__);
 }
@@ -758,8 +749,8 @@ void NativeEngine::RunCleanup()
 void NativeEngine::CleanupHandles()
 {
     while (requestWaiting_.load() > 0) {
-        HILOG_INFO("%{public}s, request waiting:%{public}d.", __func__,
-            requestWaiting_.load(std::memory_order_relaxed));
+        HILOG_INFO(
+            "%{public}s, request waiting:%{public}d.", __func__, requestWaiting_.load(std::memory_order_relaxed));
         uv_run(loop_, UV_RUN_ONCE);
     }
 }
@@ -814,8 +805,7 @@ napi_value NativeEngine::RunScriptForAbc(const char* path, char* entryPoint)
     size_t scriptContentSize = 0;
     std::vector<uint8_t> content;
     std::string ami;
-    if (!GetAbcBuffer(normalizedPath.c_str(), &scriptContent, &scriptContentSize,
-        content, ami, true)) {
+    if (!GetAbcBuffer(normalizedPath.c_str(), &scriptContent, &scriptContentSize, content, ami, true)) {
         HILOG_ERROR("RunScript: GetAbcBuffer failed");
         return nullptr;
     }
@@ -879,8 +869,8 @@ napi_value NativeEngine::RunScriptInRestrictedThread(const char* path)
 /* buffer, bufferSize is for secureMem; content is for normalMem.
  * If output is not secureMem, fullfill buffer, bufferSize with content data and size.
  */
-bool NativeEngine::GetAbcBuffer(const char* path, uint8_t **buffer, size_t* bufferSize,
-    std::vector<uint8_t>& content, std::string& ami, bool isRestrictedWorker)
+bool NativeEngine::GetAbcBuffer(const char* path, uint8_t** buffer, size_t* bufferSize, std::vector<uint8_t>& content,
+    std::string& ami, bool isRestrictedWorker)
 {
     std::string pathStr(path);
     bool useSecureMem = false;
@@ -1034,7 +1024,7 @@ void NativeEngine::ThrowException(const char* msg)
     panda::JSNApi::ThrowException(vm, error);
 }
 
-napi_status NativeEngine::SendEvent(const std::function<void()> &cb, napi_event_priority priority)
+napi_status NativeEngine::SendEvent(const std::function<void()>& cb, napi_event_priority priority)
 {
     std::shared_lock<std::shared_mutex> readLock(eventMutex_);
     if (defaultFunc_) {

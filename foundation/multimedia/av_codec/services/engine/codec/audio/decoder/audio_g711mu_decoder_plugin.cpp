@@ -21,10 +21,10 @@
 #include "avcodec_mime_type.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioG711muDecoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioG711muDecoderPlugin" };
 constexpr int SUPPORT_CHANNELS = 1;
 constexpr int SUPPORT_SAMPLE_RATE = 8000;
-constexpr int INPUT_BUFFER_SIZE_DEFAULT = 640; // 20ms:160
+constexpr int INPUT_BUFFER_SIZE_DEFAULT = 640;   // 20ms:160
 constexpr int OUTPUT_BUFFER_SIZE_DEFAULT = 1280; // 20ms:320
 constexpr int AUDIO_G711MU_SIGN_BIT = 0x80;
 constexpr int AVCODEC_G711MU_QUANT_MASK = 0xf;
@@ -36,9 +36,7 @@ constexpr int G711MU_LINEAR_BIAS = 0x84;
 namespace OHOS {
 namespace MediaAVCodec {
 constexpr std::string_view AUDIO_CODEC_NAME = "g711mu-decode";
-AudioG711muDecoderPlugin::AudioG711muDecoderPlugin()
-{
-}
+AudioG711muDecoderPlugin::AudioG711muDecoderPlugin() {}
 
 AudioG711muDecoderPlugin::~AudioG711muDecoderPlugin()
 {
@@ -46,7 +44,7 @@ AudioG711muDecoderPlugin::~AudioG711muDecoderPlugin()
     Reset();
 }
 
-int32_t AudioG711muDecoderPlugin::Init(const Format &format)
+int32_t AudioG711muDecoderPlugin::Init(const Format& format)
 {
     int32_t checkresult = CheckInit(format);
     if (checkresult != AVCodecServiceErrCode::AVCS_ERR_OK) {
@@ -64,13 +62,13 @@ int16_t AudioG711muDecoderPlugin::G711MuLawDecode(uint8_t muLawValue)
     uint16_t tmp;
     muLawValue = ~muLawValue;
 
-    tmp = ((muLawValue & AVCODEC_G711MU_QUANT_MASK) << 3) + G711MU_LINEAR_BIAS;  // left shift 3 bits
+    tmp = ((muLawValue & AVCODEC_G711MU_QUANT_MASK) << 3) + G711MU_LINEAR_BIAS; // left shift 3 bits
     tmp <<= ((unsigned)muLawValue & AVCODEC_G711MU_SEG_MASK) >> AVCODEC_G711MU_SHIFT;
 
     return ((muLawValue & AUDIO_G711MU_SIGN_BIT) ? (G711MU_LINEAR_BIAS - tmp) : (tmp - G711MU_LINEAR_BIAS));
 }
 
-int32_t AudioG711muDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioG711muDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     if (!inputBuffer) {
         AVCODEC_LOGE("AudioG711muDecoder inputBuffer is null.");
@@ -83,24 +81,23 @@ int32_t AudioG711muDecoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuf
     }
     auto memory = inputBuffer->GetBuffer();
     if (attr.size > memory->GetSize()) {
-        AVCODEC_LOGE("AudioG711muDecoder inputBuffer too big, size:%{public}d, allocat size:%{public}d",
-            attr.size, memory->GetSize());
+        AVCODEC_LOGE("AudioG711muDecoder inputBuffer too big, size:%{public}d, allocat size:%{public}d", attr.size,
+            memory->GetSize());
         return AVCodecServiceErrCode::AVCS_ERR_NO_MEMORY;
     }
     {
         std::lock_guard<std::mutex> lock(avMutext_);
         int32_t decodeNum = attr.size / sizeof(uint8_t);
-        uint8_t *muValueToDecode = reinterpret_cast<uint8_t *>(memory->GetBase());
+        uint8_t* muValueToDecode = reinterpret_cast<uint8_t*>(memory->GetBase());
         decodeResult_.clear();
-        for (int32_t i = 0; i < decodeNum ; ++i) {
+        for (int32_t i = 0; i < decodeNum; ++i) {
             decodeResult_.push_back(G711MuLawDecode(muValueToDecode[i]));
         }
     }
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-
-int32_t AudioG711muDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioG711muDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     if (!outBuffer) {
         AVCODEC_LOGE("AudioG711muDecoder outBuffer is null.");
@@ -113,8 +110,7 @@ int32_t AudioG711muDecoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBuffer
             AVCODEC_LOGE("AudioG711muDecoder outBuffer size not enough, buffer size: %{public}d", memory->GetSize());
             return AVCodecServiceErrCode::AVCS_ERR_NO_MEMORY;
         }
-        memory->Write(reinterpret_cast<const uint8_t *>(decodeResult_.data()),
-            (sizeof(int16_t) * decodeResult_.size()));
+        memory->Write(reinterpret_cast<const uint8_t*>(decodeResult_.data()), (sizeof(int16_t) * decodeResult_.size()));
         auto attr = outBuffer->GetBufferAttr();
         auto outSize = sizeof(int16_t) * decodeResult_.size();
         attr.size = static_cast<size_t>(outSize);
@@ -153,7 +149,7 @@ Format AudioG711muDecoderPlugin::GetFormat() const noexcept
     return format_;
 }
 
-int32_t AudioG711muDecoderPlugin::CheckInit(const Format &format)
+int32_t AudioG711muDecoderPlugin::CheckInit(const Format& format)
 {
     int channels = 0;
     int sampleRate = 0;

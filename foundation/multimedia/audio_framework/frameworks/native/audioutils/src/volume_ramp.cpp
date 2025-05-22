@@ -36,9 +36,9 @@ VolumeRamp::VolumeRamp()
     rampVolume_ = 1.0f;
 }
 
-void VolumeRamp::SetVolumeCurve(vector<float> &volumes)
+void VolumeRamp::SetVolumeCurve(vector<float>& volumes)
 {
-    vector<float> times = {0.0f, 1.0f};
+    vector<float> times = { 0.0f, 1.0f };
     CHECK_AND_RETURN_LOG(volumes.size() == VOLUME_SIZE, "Array size must 2!");
 
     std::lock_guard<std::mutex> lock(curveMapMutex_);
@@ -57,10 +57,10 @@ void VolumeRamp::SetVolumeRampConfig(float targetVolume, float currStreamVolume,
     duration_ = duration;
 
     if (currStreamVolume > targetVolume) {
-        volumes.assign({targetVolume, currStreamVolume});
+        volumes.assign({ targetVolume, currStreamVolume });
         rampDirection_ = RAMP_DOWN;
     } else {
-        volumes.assign({currStreamVolume, targetVolume});
+        volumes.assign({ currStreamVolume, targetVolume });
         rampDirection_ = RAMP_UP;
     }
     SetVolumeCurve(volumes);
@@ -95,7 +95,7 @@ float VolumeRamp::GetScaledTime(int64_t currentTime)
 {
     float offset = scale_ * (currentTime - initTime_);
     if (rampDirection_ == RAMP_DOWN) {
-        offset =  1 - offset;
+        offset = 1 - offset;
         if (offset < MIN_CURVE_TIME) {
             offset = MIN_CURVE_TIME;
             isVolumeRampActive_ = false;
@@ -122,8 +122,8 @@ float VolumeRamp::FindRampVolume(float time)
     auto lowPoint = curvePoints_.begin();
     auto highPoint = curvePoints_.rbegin();
 
-    float volume = lowPoint->second + ((time - lowPoint->first) / (highPoint->first - lowPoint->first))
-        * (highPoint->second - lowPoint->second);
+    float volume = lowPoint->second + ((time - lowPoint->first) / (highPoint->first - lowPoint->first)) *
+                                          (highPoint->second - lowPoint->second);
     return volume;
 }
 

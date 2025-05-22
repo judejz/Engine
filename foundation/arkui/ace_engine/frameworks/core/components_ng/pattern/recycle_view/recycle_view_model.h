@@ -27,6 +27,7 @@ public:
     virtual ~RecycleViewModel() = default;
 
     virtual void Create() = 0;
+
 private:
     static std::unique_ptr<RecycleViewModel> instance_;
     static std::mutex mutex_;

@@ -22,6 +22,7 @@ class DrawPathTest : public TestBase {
 public:
     DrawPathTest() : TestBase() {}
     ~DrawPathTest() override = default;
+
 protected:
     void OnTestFunctionCpu(Drawing::Canvas* canvas) override;
     void OnTestFunctionGpuUpScreen(Drawing::Canvas* canvas) override;

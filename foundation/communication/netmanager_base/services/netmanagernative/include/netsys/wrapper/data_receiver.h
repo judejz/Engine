@@ -22,7 +22,7 @@
 #include "netsys_event_message.h"
 #include "wrapper_listener.h"
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace nmd {
 class WrapperListener;
@@ -53,11 +53,11 @@ public:
 
 private:
     void StartReceive(int32_t socket);
-    ssize_t ReceiveMessage(bool isRepair, uid_t &uid);
+    ssize_t ReceiveMessage(bool isRepair, uid_t& uid);
     int32_t socket_;
     int32_t format_;
     std::unique_ptr<WrapperListener> listener_;
-    char buffer_[NetlinkDefine::BUFFER_SIZE] __attribute__((aligned(4))) = {0};
+    char buffer_[NetlinkDefine::BUFFER_SIZE] __attribute__((aligned(4))) = { 0 };
     EventCallback callback_;
 };
 } // namespace nmd

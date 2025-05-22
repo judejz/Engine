@@ -104,7 +104,7 @@ typedef enum Drm_ErrCode {
     /**
      * extend err start.
      */
-    DRM_ERR_EXTEND_START  = DRM_CAPI_ERR_BASE + 100,
+    DRM_ERR_EXTEND_START = DRM_CAPI_ERR_BASE + 100,
 } Drm_ErrCode;
 
 #ifdef __cplusplus

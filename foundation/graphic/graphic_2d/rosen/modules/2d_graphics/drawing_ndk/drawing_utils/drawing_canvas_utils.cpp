@@ -35,8 +35,8 @@ void DrawingCanvasUtils::DrawPixelMapRect(Drawing::Canvas* canvas, std::shared_p
     if (canvas->GetDrawingType() == Drawing::DrawingType::RECORDING) {
         ExtendRecordingCanvas* canvas_ = reinterpret_cast<ExtendRecordingCanvas*>(canvas);
         canvas_->DrawPixelMapRect(pixelMap,
-            src ? *src : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()),
-            *dst, sampling ? *sampling : Drawing::SamplingOptions());
+            src ? *src : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()), *dst,
+            sampling ? *sampling : Drawing::SamplingOptions());
         return;
     }
     std::shared_ptr<Drawing::Image> image = RSPixelMapUtil::ExtractDrawingImage(pixelMap);
@@ -44,7 +44,7 @@ void DrawingCanvasUtils::DrawPixelMapRect(Drawing::Canvas* canvas, std::shared_p
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    canvas->DrawImageRect(*image, src ? *src : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()),
-        *dst, sampling ? *sampling : Drawing::SamplingOptions());
+    canvas->DrawImageRect(*image, src ? *src : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()), *dst,
+        sampling ? *sampling : Drawing::SamplingOptions());
 #endif
 }

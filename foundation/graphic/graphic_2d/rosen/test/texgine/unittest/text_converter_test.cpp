@@ -24,8 +24,7 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 namespace {
-class TextConverterTest : public testing::Test {
-};
+class TextConverterTest : public testing::Test {};
 
 /**
  * @tc.name: ToUTF8
@@ -34,7 +33,7 @@ class TextConverterTest : public testing::Test {
  */
 HWTEST_F(TextConverterTest, ToUTF8, TestSize.Level1)
 {
-    UTF16String u16 = {0x00, 0x20, 0x41, 0x7f, 0x00, 0x80, 0x100, 0x601, 0x7ff, 0x800, 0xffff};
+    UTF16String u16 = { 0x00, 0x20, 0x41, 0x7f, 0x00, 0x80, 0x100, 0x601, 0x7ff, 0x800, 0xffff };
     auto u8 = TextConverter::ToUTF8(u16);
     EXPECT_EQ(u8[0], 0x00);
     EXPECT_EQ(u8[1], 0x20);
@@ -70,7 +69,7 @@ HWTEST_F(TextConverterTest, ToUTF8, TestSize.Level1)
  */
 HWTEST_F(TextConverterTest, ToStr, TestSize.Level1)
 {
-    UTF16String u16 = {0x20, 0x41, 0x7f, 0x80, 0x100, 0x601, 0x7ff, 0x800, 0xffff};
+    UTF16String u16 = { 0x20, 0x41, 0x7f, 0x80, 0x100, 0x601, 0x7ff, 0x800, 0xffff };
     auto str = TextConverter::ToStr(u16);
     EXPECT_EQ(str[0], static_cast<char>(0x20));
     EXPECT_EQ(str[1], static_cast<char>(0x41));
@@ -112,11 +111,9 @@ HWTEST_F(TextConverterTest, ToUTF16, TestSize.Level1)
     EXPECT_EQ(u16[4], static_cast<uint16_t>('a'));
     EXPECT_EQ(u16[5], static_cast<uint16_t>('1'));
 
-    u16 = TextConverter::ToUTF16(UTF8String{
-            0b11110000, 0b10011111, 0b10111111, 0b10111111, // 1ffff
-            0b11101111, 0b10111111, 0b10111111, // ffff
-            0x20, 0x61, 0x31
-    });
+    u16 = TextConverter::ToUTF16(UTF8String { 0b11110000, 0b10011111, 0b10111111, 0b10111111, // 1ffff
+        0b11101111, 0b10111111, 0b10111111,                                                   // ffff
+        0x20, 0x61, 0x31 });
     EXPECT_EQ(u16[0], 0xd83f);
     EXPECT_EQ(u16[1], 0xdfff);
     EXPECT_EQ(u16[2], 0xffff);
@@ -124,7 +121,7 @@ HWTEST_F(TextConverterTest, ToUTF16, TestSize.Level1)
     EXPECT_EQ(u16[4], static_cast<uint16_t>('a'));
     EXPECT_EQ(u16[5], static_cast<uint16_t>('1'));
 
-    u16 = TextConverter::ToUTF16(UTF32String{0x1ffff, 0xffff, 0x20, 0x61, 0x31});
+    u16 = TextConverter::ToUTF16(UTF32String { 0x1ffff, 0xffff, 0x20, 0x61, 0x31 });
     EXPECT_EQ(u16[0], 0xd83f);
     EXPECT_EQ(u16[1], 0xdfff);
     EXPECT_EQ(u16[2], 0xffff);
@@ -140,7 +137,7 @@ HWTEST_F(TextConverterTest, ToUTF16, TestSize.Level1)
  */
 HWTEST_F(TextConverterTest, ToUTF32, TestSize.Level1)
 {
-    auto u32 = TextConverter::ToUTF32(UTF16String{0xd83f, 0xdfff, 0xffff, 0x20, 0x61, 0x31});
+    auto u32 = TextConverter::ToUTF32(UTF16String { 0xd83f, 0xdfff, 0xffff, 0x20, 0x61, 0x31 });
     EXPECT_EQ(u32[0], 0x1ffff);
     EXPECT_EQ(u32[1], 0xffff);
     EXPECT_EQ(u32[2], 0x20);

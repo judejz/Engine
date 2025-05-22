@@ -22,15 +22,15 @@
 namespace OHOS {
 namespace NativePreferences {
 
-static constexpr const char *NORMAL_DB = "XMLDB";
-static constexpr const char *ENHANCE_DB = "ENHANCEDB";
-static constexpr const char *EVENT_NAME_DB_CORRUPTED = "DATABASE_CORRUPTED";
-static constexpr const char *DISTRIBUTED_DATAMGR = "DISTDATAMGR";
+static constexpr const char* NORMAL_DB = "XMLDB";
+static constexpr const char* ENHANCE_DB = "ENHANCEDB";
+static constexpr const char* EVENT_NAME_DB_CORRUPTED = "DATABASE_CORRUPTED";
+static constexpr const char* DISTRIBUTED_DATAMGR = "DISTDATAMGR";
 
 struct ReportParam {
     std::string bundleName; // bundleName
     std::string dbType;     // NORMAL_DB or ENHANCE_DB
-    std::string storeName; // filename
+    std::string storeName;  // filename
     uint32_t errCode = E_OK;
     int32_t errnoCode = 0; // errno
     // additional info, "operation: reason", such as "read failed"
@@ -39,7 +39,7 @@ struct ReportParam {
 
 class PreferencesDfxManager {
 public:
-    static void ReportDbFault(const ReportParam &reportParam);
+    static void ReportDbFault(const ReportParam& reportParam);
     static std::string GetModuleName();
 };
 } // namespace NativePreferences

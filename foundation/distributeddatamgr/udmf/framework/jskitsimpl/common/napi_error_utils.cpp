@@ -24,15 +24,15 @@ static constexpr NapiErrorCode JS_ERROR_CODE_MSGS[] = {
     { Status::E_INVALID_PARAMETERS, 401, "Parameter error." },
     { Status::E_SETTINGS_EXISTED, 20400001, "Settings already exist." },
     { Status::E_NO_SYSTEM_PERMISSION, 202,
-      "Permission denied, application which is not a system application uses system API." },
+        "Permission denied, application which is not a system application uses system API." },
 };
 
 const std::optional<NapiErrorCode> GetErrorCode(int32_t errorCode)
 {
-    auto napiErrorCode = NapiErrorCode{ errorCode, -1, "" };
+    auto napiErrorCode = NapiErrorCode { errorCode, -1, "" };
     auto iter = std::lower_bound(JS_ERROR_CODE_MSGS,
         JS_ERROR_CODE_MSGS + sizeof(JS_ERROR_CODE_MSGS) / sizeof(JS_ERROR_CODE_MSGS[0]), napiErrorCode,
-        [](const NapiErrorCode &napiErrorCode1, const NapiErrorCode &napiErrorCode2) {
+        [](const NapiErrorCode& napiErrorCode1, const NapiErrorCode& napiErrorCode2) {
             return napiErrorCode1.status < napiErrorCode2.status;
         });
     if (iter < JS_ERROR_CODE_MSGS + sizeof(JS_ERROR_CODE_MSGS) / sizeof(JS_ERROR_CODE_MSGS[0]) &&
@@ -42,7 +42,7 @@ const std::optional<NapiErrorCode> GetErrorCode(int32_t errorCode)
     return std::nullopt;
 }
 
-Status GenerateNapiError(Status error, int32_t &errCode, std::string &errMessage)
+Status GenerateNapiError(Status error, int32_t& errCode, std::string& errMessage)
 {
     auto errormsg = GetErrorCode(error);
     if (errormsg.has_value()) {
@@ -61,7 +61,7 @@ Status GenerateNapiError(Status error, int32_t &errCode, std::string &errMessage
     return error;
 }
 
-void ThrowNapiError(napi_env env, int32_t status, const std::string &errMessage, bool isParamsCheck)
+void ThrowNapiError(napi_env env, int32_t status, const std::string& errMessage, bool isParamsCheck)
 {
     if (status == Status::E_OK) {
         return;
@@ -88,8 +88,8 @@ void ThrowNapiError(napi_env env, int32_t status, const std::string &errMessage,
     } else {
         jsCode = std::to_string(napiError.jsCode);
     }
-    LOG_INFO(UDMF_KITS_NAPI, "ThrowNapiError, status:%{public}d, jsCode: %{public}s, message: %{public}s",
-             status, jsCode.c_str(), errMessage.c_str());
+    LOG_INFO(UDMF_KITS_NAPI, "ThrowNapiError, status:%{public}d, jsCode: %{public}s, message: %{public}s", status,
+        jsCode.c_str(), errMessage.c_str());
     napi_throw_error(env, jsCode.c_str(), message.c_str());
 }
 } // namespace UDMF

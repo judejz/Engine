@@ -34,27 +34,25 @@ public:
     BufferQueueProducer(sptr<BufferQueue> bufferQueue);
     virtual ~BufferQueueProducer();
 
-    virtual int OnRemoteRequest(uint32_t code, MessageParcel &arguments,
-                                MessageParcel &reply, MessageOption &option) override;
+    virtual int OnRemoteRequest(
+        uint32_t code, MessageParcel& arguments, MessageParcel& reply, MessageOption& option) override;
 
-    virtual GSError RequestBuffer(const BufferRequestConfig &config, sptr<BufferExtraData> &bedata,
-                                  RequestBufferReturnValue &retval) override;
-    GSError RequestBuffers(const BufferRequestConfig &config, std::vector<sptr<BufferExtraData>> &bedata,
-        std::vector<RequestBufferReturnValue> &retvalues) override;
+    virtual GSError RequestBuffer(
+        const BufferRequestConfig& config, sptr<BufferExtraData>& bedata, RequestBufferReturnValue& retval) override;
+    GSError RequestBuffers(const BufferRequestConfig& config, std::vector<sptr<BufferExtraData>>& bedata,
+        std::vector<RequestBufferReturnValue>& retvalues) override;
 
-    GSError GetProducerInitInfo(ProducerInitInfo &info) override;
+    GSError GetProducerInitInfo(ProducerInitInfo& info) override;
 
     GSError CancelBuffer(uint32_t sequence, sptr<BufferExtraData> bedata) override;
 
-    GSError FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata,
-                        sptr<SyncFence> fence, BufferFlushConfigWithDamages &config) override;
+    GSError FlushBuffer(uint32_t sequence, sptr<BufferExtraData> bedata, sptr<SyncFence> fence,
+        BufferFlushConfigWithDamages& config) override;
 
-    GSError FlushBuffers(const std::vector<uint32_t> &sequences,
-        const std::vector<sptr<BufferExtraData>> &bedata,
-        const std::vector<sptr<SyncFence>> &fences,
-        const std::vector<BufferFlushConfigWithDamages> &configs) override;
-    GSError GetLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-        float matrix[16], bool isUseNewMatrix) override;
+    GSError FlushBuffers(const std::vector<uint32_t>& sequences, const std::vector<sptr<BufferExtraData>>& bedata,
+        const std::vector<sptr<SyncFence>>& fences, const std::vector<BufferFlushConfigWithDamages>& configs) override;
+    GSError GetLastFlushedBuffer(
+        sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16], bool isUseNewMatrix) override;
 
     GSError AttachBuffer(sptr<SurfaceBuffer>& buffer) override;
     GSError AttachBuffer(sptr<SurfaceBuffer>& buffer, int32_t timeOut) override;
@@ -64,7 +62,7 @@ public:
     uint32_t GetQueueSize() override;
     GSError SetQueueSize(uint32_t queueSize) override;
 
-    GSError GetName(std::string &name) override;
+    GSError GetName(std::string& name) override;
     uint64_t GetUniqueId() override;
     GSError GetNameAndUniqueId(std::string& name, uint64_t& uniqueId) override;
 
@@ -80,20 +78,19 @@ public:
     GSError UnRegisterReleaseListener() override;
 
     GSError SetTransform(GraphicTransformType transform) override;
-    GSError GetTransform(GraphicTransformType &transform) override;
+    GSError GetTransform(GraphicTransformType& transform) override;
 
-    GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo> &infos, std::vector<bool> &supporteds) override;
+    GSError IsSupportedAlloc(const std::vector<BufferVerifyAllocInfo>& infos, std::vector<bool>& supporteds) override;
 
     GSError Connect() override;
     GSError Disconnect() override;
 
     GSError SetScalingMode(uint32_t sequence, ScalingMode scalingMode) override;
     GSError SetBufferHold(bool hold) override;
-    GSError SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData> &metaData) override;
-    GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key,
-                           const std::vector<uint8_t> &metaData) override;
-    GSError SetTunnelHandle(const GraphicExtDataHandle *handle) override;
-    GSError GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t &time) override;
+    GSError SetMetaData(uint32_t sequence, const std::vector<GraphicHDRMetaData>& metaData) override;
+    GSError SetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey key, const std::vector<uint8_t>& metaData) override;
+    GSError SetTunnelHandle(const GraphicExtDataHandle* handle) override;
+    GSError GetPresentTimestamp(uint32_t sequence, GraphicPresentTimestampType type, int64_t& time) override;
 
     bool GetStatus() const;
     void SetStatus(bool status);
@@ -105,79 +102,80 @@ public:
     GSError DetachBufferFromQueue(sptr<SurfaceBuffer> buffer) override;
 
     GSError SetTransformHint(GraphicTransformType transformHint) override;
-    GSError GetTransformHint(GraphicTransformType &transformHint) override;
+    GSError GetTransformHint(GraphicTransformType& transformHint) override;
     GSError SetScalingMode(ScalingMode scalingMode) override;
 
     GSError SetSurfaceSourceType(OHSurfaceSource sourceType) override;
-    GSError GetSurfaceSourceType(OHSurfaceSource &sourceType) override;
+    GSError GetSurfaceSourceType(OHSurfaceSource& sourceType) override;
 
     GSError SetSurfaceAppFrameworkType(std::string appFrameworkType) override;
-    GSError GetSurfaceAppFrameworkType(std::string &appFrameworkType) override;
+    GSError GetSurfaceAppFrameworkType(std::string& appFrameworkType) override;
 
     GSError SetHdrWhitePointBrightness(float brightness) override;
     GSError SetSdrWhitePointBrightness(float brightness) override;
 
-    GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer> &buffer, sptr<SyncFence> &fence,
-        float matrix[16], uint32_t matrixSize, bool isUseNewMatrix) override;
+    GSError AcquireLastFlushedBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, float matrix[16],
+        uint32_t matrixSize, bool isUseNewMatrix) override;
     GSError ReleaseLastFlushedBuffer(uint32_t sequence) override;
 
 private:
     GSError CheckConnectLocked();
-    GSError SetTunnelHandle(const sptr<SurfaceTunnelHandle> &handle);
+    GSError SetTunnelHandle(const sptr<SurfaceTunnelHandle>& handle);
     bool HandleDeathRecipient(sptr<IRemoteObject> token);
 
-    int32_t GetProducerInitInfoRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t RequestBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t RequestBuffersRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t CancelBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t FlushBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t FlushBuffersRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t AttachBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t DetachBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetQueueSizeRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetQueueSizeRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetNameRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetDefaultWidthRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetDefaultHeightRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetDefaultUsageRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetDefaultUsageRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetUniqueIdRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t CleanCacheRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t RegisterReleaseListenerRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t UnRegisterReleaseListenerRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetTransformRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t IsSupportedAllocRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetNameAndUniqueIdRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t DisconnectRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t ConnectRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetScalingModeRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetMetaDataRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetMetaDataSetRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetTunnelHandleRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GoBackgroundRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetPresentTimestampRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetLastFlushedBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetTransformRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t AttachBufferToQueueRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t DetachBufferFromQueueRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetTransformHintRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetTransformHintRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetBufferHoldRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetSurfaceSourceTypeRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetSurfaceSourceTypeRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetSurfaceAppFrameworkTypeRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t GetSurfaceAppFrameworkTypeRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
+    int32_t GetProducerInitInfoRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t RequestBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t RequestBuffersRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t CancelBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t FlushBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t FlushBuffersRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t AttachBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t DetachBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetQueueSizeRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetQueueSizeRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetNameRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetDefaultWidthRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetDefaultHeightRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetDefaultUsageRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetDefaultUsageRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetUniqueIdRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t CleanCacheRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t RegisterReleaseListenerRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t UnRegisterReleaseListenerRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetTransformRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t IsSupportedAllocRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetNameAndUniqueIdRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t DisconnectRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t ConnectRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetScalingModeRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetMetaDataRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetMetaDataSetRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetTunnelHandleRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GoBackgroundRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetPresentTimestampRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetLastFlushedBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetTransformRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t AttachBufferToQueueRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t DetachBufferFromQueueRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetTransformHintRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetTransformHintRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetBufferHoldRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetSurfaceSourceTypeRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetSurfaceSourceTypeRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetSurfaceAppFrameworkTypeRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t GetSurfaceAppFrameworkTypeRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
 
-    int32_t SetScalingModeV2Remote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetHdrWhitePointBrightnessRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t SetSdrWhitePointBrightnessRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t AcquireLastFlushedBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
-    int32_t ReleaseLastFlushedBufferRemote(MessageParcel &arguments, MessageParcel &reply, MessageOption &option);
+    int32_t SetScalingModeV2Remote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetHdrWhitePointBrightnessRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t SetSdrWhitePointBrightnessRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t AcquireLastFlushedBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    int32_t ReleaseLastFlushedBufferRemote(MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
 
-    using BufferQueueProducerFunc = int32_t (BufferQueueProducer::*)(MessageParcel &arguments,
-        MessageParcel &reply, MessageOption &option);
-    std::map<uint32_t, std::function<int32_t(BufferQueueProducer *that, MessageParcel &arguments,
-        MessageParcel &reply, MessageOption &option)>> memberFuncMap_;
+    using BufferQueueProducerFunc = int32_t (BufferQueueProducer::*)(
+        MessageParcel& arguments, MessageParcel& reply, MessageOption& option);
+    std::map<uint32_t, std::function<int32_t(BufferQueueProducer* that, MessageParcel& arguments, MessageParcel& reply,
+                           MessageOption& option)>>
+        memberFuncMap_;
 
     class ProducerSurfaceDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
@@ -185,6 +183,7 @@ private:
         virtual ~ProducerSurfaceDeathRecipient() = default;
 
         void OnRemoteDied(const wptr<IRemoteObject>& remoteObject) override;
+
     private:
         wptr<BufferQueueProducer> producer_;
         std::string name_ = "DeathRecipient";

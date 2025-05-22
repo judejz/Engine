@@ -32,12 +32,12 @@
 namespace OHOS {
 namespace Media {
 namespace {
-    constexpr auto TIFF_BYTEORDER_SIZE = 4;
-    static const std::array<byte, TIFF_BYTEORDER_SIZE> tiffByteOrderII { 0x49, 0x49, 0x2a, 0x00 };
-    static const std::array<byte, TIFF_BYTEORDER_SIZE> tiffByteOrderMM { 0x4d, 0x4d, 0x00, 0x2a };
-}
+constexpr auto TIFF_BYTEORDER_SIZE = 4;
+static const std::array<byte, TIFF_BYTEORDER_SIZE> tiffByteOrderII { 0x49, 0x49, 0x2a, 0x00 };
+static const std::array<byte, TIFF_BYTEORDER_SIZE> tiffByteOrderMM { 0x4d, 0x4d, 0x00, 0x2a };
+} // namespace
 
-void TiffParser::Decode(const unsigned char *dataPtr, const uint32_t &size, ExifData **exifData)
+void TiffParser::Decode(const unsigned char* dataPtr, const uint32_t& size, ExifData** exifData)
 {
     if (dataPtr == nullptr) {
         return;
@@ -47,7 +47,7 @@ void TiffParser::Decode(const unsigned char *dataPtr, const uint32_t &size, Exif
     exif_data_load_data_general(*exifData, dataPtr, size);
 }
 
-void TiffParser::Encode(unsigned char **dataPtr, uint32_t &size, ExifData *exifData)
+void TiffParser::Encode(unsigned char** dataPtr, uint32_t& size, ExifData* exifData)
 {
     if (exifData == nullptr) {
         return;
@@ -56,7 +56,7 @@ void TiffParser::Encode(unsigned char **dataPtr, uint32_t &size, ExifData *exifD
     IMAGE_LOGD("Encode dataPtr size is: %{public}u", size);
 }
 
-void TiffParser::DecodeJpegExif(const unsigned char *dataPtr, const uint32_t &size, ExifData **exifData)
+void TiffParser::DecodeJpegExif(const unsigned char* dataPtr, const uint32_t& size, ExifData** exifData)
 {
     IMAGE_LOGD("Decoding Jpeg Exif data.");
     if (dataPtr == nullptr) {
@@ -67,7 +67,7 @@ void TiffParser::DecodeJpegExif(const unsigned char *dataPtr, const uint32_t &si
     exif_data_load_data(*exifData, dataPtr, size);
 }
 
-void TiffParser::EncodeJpegExif(unsigned char **dataPtr, uint32_t &size, ExifData *exifData)
+void TiffParser::EncodeJpegExif(unsigned char** dataPtr, uint32_t& size, ExifData* exifData)
 {
     IMAGE_LOGD("Encoding Jpeg Exif data.");
     if (exifData == nullptr) {
@@ -76,12 +76,12 @@ void TiffParser::EncodeJpegExif(unsigned char **dataPtr, uint32_t &size, ExifDat
     exif_data_save_data(exifData, dataPtr, &size);
 }
 
-size_t TiffParser::FindTiffPos(const DataBuf &dataBuf)
+size_t TiffParser::FindTiffPos(const DataBuf& dataBuf)
 {
     return FindTiffPos(dataBuf.CData(), dataBuf.Size());
 }
 
-size_t TiffParser::FindTiffPos(const byte *dataBuf, size_t bufLength)
+size_t TiffParser::FindTiffPos(const byte* dataBuf, size_t bufLength)
 {
     size_t tiffPos = std::numeric_limits<size_t>::max();
     if (dataBuf == nullptr || bufLength < TIFF_BYTEORDER_SIZE) {

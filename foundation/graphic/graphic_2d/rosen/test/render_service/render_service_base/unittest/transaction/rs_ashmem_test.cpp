@@ -269,7 +269,7 @@ HWTEST_F(RSAshmemTest, ParseFromAshmemParcel001, Function | MediumTest | Level2)
     MessageParcel ashmemParcel;
     ASSERT_TRUE(RSAshmemHelper::ParseFromAshmemParcel(&ashmemParcel) == nullptr);
     ashmemParcel.WriteInt32(0);
-    ashmemParcel.WriteBool(true);   
+    ashmemParcel.WriteBool(true);
     size_t size = 1024;
     auto ashmemAllocator = AshmemAllocator::CreateAshmemAllocator(size, PROT_READ | PROT_WRITE);
     int fd = ashmemAllocator->GetFd();

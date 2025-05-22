@@ -41,12 +41,10 @@ public:
         .timeout = 0,
     };
     static inline BufferFlushConfigWithDamages flushConfig = {
-        .damages = {
-            {
-                .w = 0x100,
-                .h = 0x100,
-            }
-        },
+        .damages = { {
+            .w = 0x100,
+            .h = 0x100,
+        } },
     };
     static inline std::vector<uint32_t> deletingBuffers;
     static inline int64_t timestamp = 0;
@@ -62,7 +60,7 @@ public:
 void BufferQueueProducerRemoteTest::SetUpTestCase()
 {
     uint64_t tokenId;
-    const char *perms[2];
+    const char* perms[2];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     perms[1] = "ohos.permission.CAMERA";
     NativeTokenInfoParams infoInstance = {
@@ -79,7 +77,7 @@ void BufferQueueProducerRemoteTest::SetUpTestCase()
     SetSelfTokenID(tokenId);
     int32_t ret = Security::AccessToken::AccessTokenKit::ReloadNativeTokenInfo();
     ASSERT_EQ(ret, Security::AccessToken::RET_SUCCESS);
-    
+
     bq = new BufferQueue("test");
     bqp = new BufferQueueProducer(bq);
     sptr<IBufferConsumerListener> listener = new BufferConsumerListener();
@@ -107,11 +105,11 @@ void BufferQueueProducerRemoteTest::TearDownTestCase()
 }
 
 /*
-* Function: IsProxyObject
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call IsProxyObject and check ret
+ * Function: IsProxyObject
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call IsProxyObject and check ret
  */
 HWTEST_F(BufferQueueProducerRemoteTest, IsProxy001, Function | MediumTest | Level2)
 {
@@ -119,13 +117,13 @@ HWTEST_F(BufferQueueProducerRemoteTest, IsProxy001, Function | MediumTest | Leve
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetQueueSize
-*                  2. call SetQueueSize again with abnormal input
-*                  3. check ret and call GetQueueSize
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetQueueSize
+ *                  2. call SetQueueSize again with abnormal input
+ *                  3. check ret and call GetQueueSize
  */
 HWTEST_F(BufferQueueProducerRemoteTest, QueueSize001, Function | MediumTest | Level2)
 {
@@ -139,13 +137,13 @@ HWTEST_F(BufferQueueProducerRemoteTest, QueueSize001, Function | MediumTest | Le
 }
 
 /*
-* Function: RequestBuffer, CancelBuffer and AcquireBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call CancelBuffer
-*                  3. call AcquireBuffer and check ret
+ * Function: RequestBuffer, CancelBuffer and AcquireBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call CancelBuffer
+ *                  3. call AcquireBuffer and check ret
  */
 HWTEST_F(BufferQueueProducerRemoteTest, ReqCan001, Function | MediumTest | Level2)
 {
@@ -161,14 +159,14 @@ HWTEST_F(BufferQueueProducerRemoteTest, ReqCan001, Function | MediumTest | Level
 }
 
 /*
-* Function: RequestBuffer, CancelBuffer and AcquireBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer
-*                  2. call CancelBuffer
-*                  3. call CancelBuffer again
-*                  4. call AcquireBuffer and check ret
+ * Function: RequestBuffer, CancelBuffer and AcquireBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer
+ *                  2. call CancelBuffer
+ *                  3. call CancelBuffer again
+ *                  4. call AcquireBuffer and check ret
  */
 HWTEST_F(BufferQueueProducerRemoteTest, ReqCan002, Function | MediumTest | Level2)
 {
@@ -187,12 +185,12 @@ HWTEST_F(BufferQueueProducerRemoteTest, ReqCan002, Function | MediumTest | Level
 }
 
 /*
-* Function: RequestBuffer, CancelBuffer and AcquireBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer and CancelBuffer by different retval
-*                  2. call AcquireBuffer and check ret
+ * Function: RequestBuffer, CancelBuffer and AcquireBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer and CancelBuffer by different retval
+ *                  2. call AcquireBuffer and check ret
  */
 HWTEST_F(BufferQueueProducerRemoteTest, ReqCan003, Function | MediumTest | Level2)
 {
@@ -227,14 +225,14 @@ HWTEST_F(BufferQueueProducerRemoteTest, ReqCan003, Function | MediumTest | Level
 }
 
 /*
-* Function: RequestBuffer, FlushBuffer, AcquireBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer and FlushBuffer
-*                  2. call AcquireBuffer and ReleaseBuffer
-*                  3. call AcquireBuffer again
-*                  4. check ret
+ * Function: RequestBuffer, FlushBuffer, AcquireBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer and FlushBuffer
+ *                  2. call AcquireBuffer and ReleaseBuffer
+ *                  3. call AcquireBuffer again
+ *                  4. check ret
  */
 HWTEST_F(BufferQueueProducerRemoteTest, ReqFlu001, Function | MediumTest | Level2)
 {
@@ -258,15 +256,15 @@ HWTEST_F(BufferQueueProducerRemoteTest, ReqFlu001, Function | MediumTest | Level
 }
 
 /*
-* Function: RequestBuffer, FlushBuffer, AcquireBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer and FlushBuffer
-*                  2. call FlushBuffer again
-*                  3. call AcquireBuffer and ReleaseBuffer
-*                  4. call AcquireBuffer again
-*                  5. check ret
+ * Function: RequestBuffer, FlushBuffer, AcquireBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer and FlushBuffer
+ *                  2. call FlushBuffer again
+ *                  3. call AcquireBuffer and ReleaseBuffer
+ *                  4. call AcquireBuffer again
+ *                  5. check ret
  */
 HWTEST_F(BufferQueueProducerRemoteTest, ReqFlu002, Function | MediumTest | Level2)
 {
@@ -291,4 +289,4 @@ HWTEST_F(BufferQueueProducerRemoteTest, ReqFlu002, Function | MediumTest | Level
     ret = bq->AcquireBuffer(retval.buffer, retval.fence, timestamp, damages);
     ASSERT_NE(ret, OHOS::GSERROR_OK);
 }
-}
+} // namespace OHOS::Rosen

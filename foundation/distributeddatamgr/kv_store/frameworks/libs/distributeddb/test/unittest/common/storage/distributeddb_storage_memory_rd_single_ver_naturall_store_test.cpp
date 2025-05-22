@@ -25,12 +25,12 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    DistributedDB::KvStoreConfig g_config;
-    std::string g_testDir;
-    const std::string MEM_URL = "file:31?mode=memory&cache=shared";
-    DistributedDB::RdSingleVerNaturalStore *g_store = nullptr;
-    DistributedDB::RdSingleVerNaturalStoreConnection *g_connection = nullptr;
-}
+DistributedDB::KvStoreConfig g_config;
+std::string g_testDir;
+const std::string MEM_URL = "file:31?mode=memory&cache=shared";
+DistributedDB::RdSingleVerNaturalStore* g_store = nullptr;
+DistributedDB::RdSingleVerNaturalStoreConnection* g_connection = nullptr;
+} // namespace
 
 class DistributedDBStorageMemoryRdSingleVerNaturalStoreTest : public testing::Test {
 public:
@@ -63,7 +63,7 @@ void DistributedDBStorageMemoryRdSingleVerNaturalStoreTest::SetUp(void)
     ASSERT_EQ(g_store->Open(property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<RdSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<RdSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
@@ -80,12 +80,12 @@ void DistributedDBStorageMemoryRdSingleVerNaturalStoreTest::TearDown(void)
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate001
-  * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate001
+ * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemoryRdSingleVerNaturalStoreTest, SyncDatabaseOperate001, TestSize.Level1)
 {
     /**
@@ -136,12 +136,12 @@ HWTEST_F(DistributedDBStorageMemoryRdSingleVerNaturalStoreTest, SyncDatabaseOper
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate003
-  * @tc.desc: test the delete operation in sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate003
+ * @tc.desc: test the delete operation in sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemoryRdSingleVerNaturalStoreTest, SyncDatabaseOperate003, TestSize.Level1)
 {
     /**
@@ -169,12 +169,12 @@ HWTEST_F(DistributedDBStorageMemoryRdSingleVerNaturalStoreTest, SyncDatabaseOper
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate005
-  * @tc.desc: test the reading for sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate005
+ * @tc.desc: test the reading for sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemoryRdSingleVerNaturalStoreTest, SyncDatabaseOperate005, TestSize.Level1)
 {
     /**
@@ -204,12 +204,12 @@ HWTEST_F(DistributedDBStorageMemoryRdSingleVerNaturalStoreTest, SyncDatabaseOper
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate006
-  * @tc.desc: test the get entries for sync database
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate006
+ * @tc.desc: test the get entries for sync database
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemoryRdSingleVerNaturalStoreTest, SyncDatabaseOperate006, TestSize.Level1)
 {
     /**

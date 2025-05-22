@@ -47,7 +47,7 @@ int RdUtils::TransferGrdErrno(int err)
     if (err > 0) {
         return err;
     }
-    for (const auto &item : GRD_ERRNO_MAP) {
+    for (const auto& item : GRD_ERRNO_MAP) {
         if (item.grdCode == err) {
             return item.kvDbCode;
         }
@@ -74,7 +74,7 @@ ColumnType RdUtils::TransferGrdTypeToColType(int grdColType)
     return ColumnType::TYPE_NULL;
 }
 
-int RdUtils::RdDbOpen(const char *dbPath, const char *configStr, uint32_t flags, GRD_DB **db)
+int RdUtils::RdDbOpen(const char* dbPath, const char* configStr, uint32_t flags, GRD_DB** db)
 {
     if (GRD_KVApiInfo.DBOpenApi == nullptr) {
         GRD_KVApiInfo = GetApiInfoInstance();
@@ -85,7 +85,7 @@ int RdUtils::RdDbOpen(const char *dbPath, const char *configStr, uint32_t flags,
     return TransferGrdErrno(GRD_KVApiInfo.DBOpenApi(dbPath, configStr, flags, db));
 }
 
-int RdUtils::RdDbClose(GRD_DB *db, uint32_t flags)
+int RdUtils::RdDbClose(GRD_DB* db, uint32_t flags)
 {
     LOG_DEBUG("[RdUtils::RdDbClose]");
     if (GRD_KVApiInfo.DBCloseApi == nullptr) {
@@ -97,7 +97,7 @@ int RdUtils::RdDbClose(GRD_DB *db, uint32_t flags)
     return TransferGrdErrno(GRD_KVApiInfo.DBCloseApi(db, flags));
 }
 
-int RdUtils::RdDbRepair(const char *dbPath, const char *configStr)
+int RdUtils::RdDbRepair(const char* dbPath, const char* configStr)
 {
     LOG_DEBUG("[RdUtils::RdDbRepair]");
     if (GRD_KVApiInfo.DBRepairApi == nullptr) {
@@ -109,7 +109,7 @@ int RdUtils::RdDbRepair(const char *dbPath, const char *configStr)
     return TransferGrdErrno(GRD_KVApiInfo.DBRepairApi(dbPath, configStr));
 }
 
-int RdUtils::RdSqlPrepare(GRD_DB *db, const char *str, uint32_t strLen, GRD_SqlStmt **stmt, const char **unusedStr)
+int RdUtils::RdSqlPrepare(GRD_DB* db, const char* str, uint32_t strLen, GRD_SqlStmt** stmt, const char** unusedStr)
 {
     LOG_DEBUG("[RdUtils::RdSqlPrepare]");
     if (GRD_KVApiInfo.DBSqlPrepare == nullptr) {
@@ -121,7 +121,7 @@ int RdUtils::RdSqlPrepare(GRD_DB *db, const char *str, uint32_t strLen, GRD_SqlS
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlPrepare(db, str, strLen, stmt, unusedStr));
 }
 
-int RdUtils::RdSqlReset(GRD_SqlStmt *stmt)
+int RdUtils::RdSqlReset(GRD_SqlStmt* stmt)
 {
     LOG_DEBUG("[RdUtils::RdSqlReset]");
     if (GRD_KVApiInfo.DBSqlReset == nullptr) {
@@ -133,7 +133,7 @@ int RdUtils::RdSqlReset(GRD_SqlStmt *stmt)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlReset(stmt));
 }
 
-int RdUtils::RdSqlFinalize(GRD_SqlStmt *stmt)
+int RdUtils::RdSqlFinalize(GRD_SqlStmt* stmt)
 {
     LOG_DEBUG("[RdUtils::RdSqlFinalize]");
     if (GRD_KVApiInfo.DBSqlFinalize == nullptr) {
@@ -145,12 +145,12 @@ int RdUtils::RdSqlFinalize(GRD_SqlStmt *stmt)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlFinalize(stmt));
 }
 
-void RdSqlFreeBlob(void *blobElementSize)
+void RdSqlFreeBlob(void* blobElementSize)
 {
-    delete[] ((uint8_t *)blobElementSize);
+    delete[]((uint8_t*)blobElementSize);
 }
 
-int RdUtils::RdSqlBindBlob(GRD_SqlStmt *stmt, uint32_t idx, const void *val, int32_t len, void (*freeFunc)(void *))
+int RdUtils::RdSqlBindBlob(GRD_SqlStmt* stmt, uint32_t idx, const void* val, int32_t len, void (*freeFunc)(void*))
 {
     LOG_DEBUG("[RdUtils::RdSqlBindBlob]");
     if (GRD_KVApiInfo.DBSqlBindBlob == nullptr) {
@@ -163,7 +163,7 @@ int RdUtils::RdSqlBindBlob(GRD_SqlStmt *stmt, uint32_t idx, const void *val, int
         LOG_ERROR("Invalid len %{public}d", len);
         return E_INVALID_ARGS;
     }
-    uint8_t *tmpVal = new uint8_t[len]();
+    uint8_t* tmpVal = new uint8_t[len]();
     if (tmpVal == nullptr) {
         return E_ERROR;
     }
@@ -179,12 +179,12 @@ int RdUtils::RdSqlBindBlob(GRD_SqlStmt *stmt, uint32_t idx, const void *val, int
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlBindBlob(stmt, idx, tmpVal, len, freeFunc));
 }
 
-void RdSqlFreeCharStr(void *charStr)
+void RdSqlFreeCharStr(void* charStr)
 {
-    delete[] ((char *)charStr);
+    delete[]((char*)charStr);
 }
 
-int RdUtils::RdSqlBindText(GRD_SqlStmt *stmt, uint32_t idx, const void *val, int32_t len, void (*freeFunc)(void *))
+int RdUtils::RdSqlBindText(GRD_SqlStmt* stmt, uint32_t idx, const void* val, int32_t len, void (*freeFunc)(void*))
 {
     LOG_DEBUG("[RdUtils::RdSqlBindText]");
     if (GRD_KVApiInfo.DBSqlBindText == nullptr) {
@@ -197,11 +197,11 @@ int RdUtils::RdSqlBindText(GRD_SqlStmt *stmt, uint32_t idx, const void *val, int
         LOG_ERROR("Invalid len %{public}d", len);
         return E_INVALID_ARGS;
     }
-    char *tmpVal = new char[len + 1]();
+    char* tmpVal = new char[len + 1]();
     if (tmpVal == nullptr) {
         return E_ERROR;
     }
-    errno_t err = strcpy_s(tmpVal, len + 1, (const char *)val);
+    errno_t err = strcpy_s(tmpVal, len + 1, (const char*)val);
     if (err < 0) {
         LOG_ERROR("BindText failed due to strycpy %{public}d, len is %{public}d", err, len + 1);
         delete[] tmpVal;
@@ -213,7 +213,7 @@ int RdUtils::RdSqlBindText(GRD_SqlStmt *stmt, uint32_t idx, const void *val, int
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlBindText(stmt, idx, tmpVal, len, freeFunc));
 }
 
-int RdUtils::RdSqlBindInt(GRD_SqlStmt *stmt, uint32_t idx, int32_t val)
+int RdUtils::RdSqlBindInt(GRD_SqlStmt* stmt, uint32_t idx, int32_t val)
 {
     LOG_DEBUG("[RdUtils::RdSqlBindInt]");
     if (GRD_KVApiInfo.DBSqlBindInt == nullptr) {
@@ -225,7 +225,7 @@ int RdUtils::RdSqlBindInt(GRD_SqlStmt *stmt, uint32_t idx, int32_t val)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlBindInt(stmt, idx, val));
 }
 
-int RdUtils::RdSqlBindInt64(GRD_SqlStmt *stmt, uint32_t idx, int64_t val)
+int RdUtils::RdSqlBindInt64(GRD_SqlStmt* stmt, uint32_t idx, int64_t val)
 {
     LOG_DEBUG("[RdUtils::RdSqlBindInt64]");
     if (GRD_KVApiInfo.DBSqlBindInt64 == nullptr) {
@@ -237,7 +237,7 @@ int RdUtils::RdSqlBindInt64(GRD_SqlStmt *stmt, uint32_t idx, int64_t val)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlBindInt64(stmt, idx, val));
 }
 
-int RdUtils::RdSqlBindDouble(GRD_SqlStmt *stmt, uint32_t idx, double val)
+int RdUtils::RdSqlBindDouble(GRD_SqlStmt* stmt, uint32_t idx, double val)
 {
     LOG_DEBUG("[RdUtils::RdSqlBindDouble]");
     if (GRD_KVApiInfo.DBSqlBindDouble == nullptr) {
@@ -249,7 +249,7 @@ int RdUtils::RdSqlBindDouble(GRD_SqlStmt *stmt, uint32_t idx, double val)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlBindDouble(stmt, idx, val));
 }
 
-int RdUtils::RdSqlBindNull(GRD_SqlStmt *stmt, uint32_t idx)
+int RdUtils::RdSqlBindNull(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlBindNull]");
     if (GRD_KVApiInfo.DBSqlBindNull == nullptr) {
@@ -261,13 +261,12 @@ int RdUtils::RdSqlBindNull(GRD_SqlStmt *stmt, uint32_t idx)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlBindNull(stmt, idx));
 }
 
-void RdSqlFreeFloatArr(void *floatElement)
+void RdSqlFreeFloatArr(void* floatElement)
 {
-    delete[] ((float *)floatElement);
+    delete[]((float*)floatElement);
 }
 
-int RdUtils::RdSqlBindFloatVector(GRD_SqlStmt *stmt, uint32_t idx, float *val,
-    uint32_t dim, void (*freeFunc)(void *))
+int RdUtils::RdSqlBindFloatVector(GRD_SqlStmt* stmt, uint32_t idx, float* val, uint32_t dim, void (*freeFunc)(void*))
 {
     LOG_DEBUG("[RdUtils::RdSqlBindFloatVector]");
     if (GRD_KVApiInfo.DBSqlBindFloatVector == nullptr) {
@@ -280,7 +279,7 @@ int RdUtils::RdSqlBindFloatVector(GRD_SqlStmt *stmt, uint32_t idx, float *val,
         LOG_ERROR("Invalid dim %{public}d", dim);
         return E_INVALID_ARGS;
     }
-    float *tmpVal = new float[dim]();
+    float* tmpVal = new float[dim]();
     if (tmpVal == nullptr) {
         return E_ERROR;
     }
@@ -296,7 +295,7 @@ int RdUtils::RdSqlBindFloatVector(GRD_SqlStmt *stmt, uint32_t idx, float *val,
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlBindFloatVector(stmt, idx, tmpVal, dim, freeFunc));
 }
 
-int RdUtils::RdSqlStep(GRD_SqlStmt *stmt)
+int RdUtils::RdSqlStep(GRD_SqlStmt* stmt)
 {
     LOG_DEBUG("[RdUtils::RdSqlStep]");
     if (GRD_KVApiInfo.DBSqlStep == nullptr) {
@@ -308,7 +307,7 @@ int RdUtils::RdSqlStep(GRD_SqlStmt *stmt)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlStep(stmt));
 }
 
-int RdUtils::RdSqlColCnt(GRD_SqlStmt *stmt)
+int RdUtils::RdSqlColCnt(GRD_SqlStmt* stmt)
 {
     LOG_DEBUG("[RdUtils::RdSqlColCnt]");
     if (GRD_KVApiInfo.DBSqlColCnt == nullptr) {
@@ -320,7 +319,7 @@ int RdUtils::RdSqlColCnt(GRD_SqlStmt *stmt)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlColCnt(stmt));
 }
 
-ColumnType RdUtils::RdSqlColType(GRD_SqlStmt *stmt, uint32_t idx)
+ColumnType RdUtils::RdSqlColType(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColType]");
     if (GRD_KVApiInfo.DBSqlColType == nullptr) {
@@ -332,7 +331,7 @@ ColumnType RdUtils::RdSqlColType(GRD_SqlStmt *stmt, uint32_t idx)
     return TransferGrdTypeToColType(GRD_KVApiInfo.DBSqlColType(stmt, idx));
 }
 
-int RdUtils::RdSqlColBytes(GRD_SqlStmt *stmt, uint32_t idx)
+int RdUtils::RdSqlColBytes(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColBytes]");
     if (GRD_KVApiInfo.DBSqlColBytes == nullptr) {
@@ -344,7 +343,7 @@ int RdUtils::RdSqlColBytes(GRD_SqlStmt *stmt, uint32_t idx)
     return TransferGrdErrno(GRD_KVApiInfo.DBSqlColBytes(stmt, idx));
 }
 
-char *RdUtils::RdSqlColName(GRD_SqlStmt *stmt, uint32_t idx)
+char* RdUtils::RdSqlColName(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColName]");
     if (GRD_KVApiInfo.DBSqlColName == nullptr) {
@@ -356,7 +355,7 @@ char *RdUtils::RdSqlColName(GRD_SqlStmt *stmt, uint32_t idx)
     return GRD_KVApiInfo.DBSqlColName(stmt, idx);
 }
 
-GRD_DbValueT RdUtils::RdSqlColValue(GRD_SqlStmt *stmt, uint32_t idx)
+GRD_DbValueT RdUtils::RdSqlColValue(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColValue]");
     if (GRD_KVApiInfo.DBSqlColValue == nullptr) {
@@ -368,7 +367,7 @@ GRD_DbValueT RdUtils::RdSqlColValue(GRD_SqlStmt *stmt, uint32_t idx)
     return GRD_KVApiInfo.DBSqlColValue(stmt, idx);
 }
 
-uint8_t *RdUtils::RdSqlColBlob(GRD_SqlStmt *stmt, uint32_t idx)
+uint8_t* RdUtils::RdSqlColBlob(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColBlob]");
     if (GRD_KVApiInfo.DBSqlColBlob == nullptr) {
@@ -380,7 +379,7 @@ uint8_t *RdUtils::RdSqlColBlob(GRD_SqlStmt *stmt, uint32_t idx)
     return GRD_KVApiInfo.DBSqlColBlob(stmt, idx);
 }
 
-char *RdUtils::RdSqlColText(GRD_SqlStmt *stmt, uint32_t idx)
+char* RdUtils::RdSqlColText(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColText]");
     if (GRD_KVApiInfo.DBSqlColText == nullptr) {
@@ -392,7 +391,7 @@ char *RdUtils::RdSqlColText(GRD_SqlStmt *stmt, uint32_t idx)
     return GRD_KVApiInfo.DBSqlColText(stmt, idx);
 }
 
-int RdUtils::RdSqlColInt(GRD_SqlStmt *stmt, uint32_t idx)
+int RdUtils::RdSqlColInt(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColInt]");
     if (GRD_KVApiInfo.DBSqlColInt == nullptr) {
@@ -404,7 +403,7 @@ int RdUtils::RdSqlColInt(GRD_SqlStmt *stmt, uint32_t idx)
     return GRD_KVApiInfo.DBSqlColInt(stmt, idx);
 }
 
-uint64_t RdUtils::RdSqlColInt64(GRD_SqlStmt *stmt, uint32_t idx)
+uint64_t RdUtils::RdSqlColInt64(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColInt64]");
     if (GRD_KVApiInfo.DBSqlColInt64 == nullptr) {
@@ -416,7 +415,7 @@ uint64_t RdUtils::RdSqlColInt64(GRD_SqlStmt *stmt, uint32_t idx)
     return GRD_KVApiInfo.DBSqlColInt64(stmt, idx);
 }
 
-double RdUtils::RdSqlColDouble(GRD_SqlStmt *stmt, uint32_t idx)
+double RdUtils::RdSqlColDouble(GRD_SqlStmt* stmt, uint32_t idx)
 {
     LOG_DEBUG("[RdUtils::RdSqlColDouble]");
     if (GRD_KVApiInfo.DBSqlColDouble == nullptr) {
@@ -428,7 +427,7 @@ double RdUtils::RdSqlColDouble(GRD_SqlStmt *stmt, uint32_t idx)
     return GRD_KVApiInfo.DBSqlColDouble(stmt, idx);
 }
 
-const float *RdUtils::RdSqlColumnFloatVector(GRD_SqlStmt *stmt, uint32_t idx, uint32_t *dim)
+const float* RdUtils::RdSqlColumnFloatVector(GRD_SqlStmt* stmt, uint32_t idx, uint32_t* dim)
 {
     LOG_DEBUG("[RdUtils::RdSqlColumnFloatVector]");
     if (GRD_KVApiInfo.DBSqlColumnFloatVector == nullptr) {
@@ -440,7 +439,7 @@ const float *RdUtils::RdSqlColumnFloatVector(GRD_SqlStmt *stmt, uint32_t idx, ui
     return GRD_KVApiInfo.DBSqlColumnFloatVector(stmt, idx, dim);
 }
 
-int RdUtils::RdDbBackup(GRD_DB *db, const char *backupDbFile, uint8_t *encryptedKey, uint32_t encryptedKeyLen)
+int RdUtils::RdDbBackup(GRD_DB* db, const char* backupDbFile, uint8_t* encryptedKey, uint32_t encryptedKeyLen)
 {
     LOG_DEBUG("[RdUtils::RdDbBackup]");
     if (GRD_KVApiInfo.DBBackupApi == nullptr) {
@@ -452,7 +451,7 @@ int RdUtils::RdDbBackup(GRD_DB *db, const char *backupDbFile, uint8_t *encrypted
     return TransferGrdErrno(GRD_KVApiInfo.DBBackupApi(db, backupDbFile, encryptedKey, encryptedKeyLen));
 }
 
-int RdUtils::RdDbRestore(GRD_DB *db, const char *backupDbFile, uint8_t *encryptedKey, uint32_t encryptedKeyLen)
+int RdUtils::RdDbRestore(GRD_DB* db, const char* backupDbFile, uint8_t* encryptedKey, uint32_t encryptedKeyLen)
 {
     LOG_DEBUG("[RdUtils::RdDbRestore]");
     if (GRD_KVApiInfo.DBRestoreApi == nullptr) {
@@ -464,7 +463,7 @@ int RdUtils::RdDbRestore(GRD_DB *db, const char *backupDbFile, uint8_t *encrypte
     return TransferGrdErrno(GRD_KVApiInfo.DBRestoreApi(db, backupDbFile, encryptedKey, encryptedKeyLen));
 }
 
-int RdUtils::RdDbGetVersion(GRD_DB *db, GRD_ConfigTypeE type, int &version)
+int RdUtils::RdDbGetVersion(GRD_DB* db, GRD_ConfigTypeE type, int& version)
 {
     if (GRD_KVApiInfo.DBGetConfigApi == nullptr) {
         GRD_KVApiInfo = GetApiInfoInstance();
@@ -477,7 +476,7 @@ int RdUtils::RdDbGetVersion(GRD_DB *db, GRD_ConfigTypeE type, int &version)
     return E_OK;
 }
 
-int RdUtils::RdDbSetVersion(GRD_DB *db, GRD_ConfigTypeE type, int version)
+int RdUtils::RdDbSetVersion(GRD_DB* db, GRD_ConfigTypeE type, int version)
 {
     if (GRD_KVApiInfo.DBSetConfigApi == nullptr) {
         GRD_KVApiInfo = GetApiInfoInstance();

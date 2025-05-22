@@ -75,6 +75,7 @@ public:
 
     // use in temporary scheme with background alpha
     void CheckPackageInConfigList(const std::vector<std::string>& pkgs);
+
 private:
     void UseStrategyNum();
     void FollowFocus();
@@ -89,20 +90,21 @@ private:
     std::vector<std::string> pkgs_;
     std::unordered_map<std::string, std::pair<pid_t, int32_t>> pidAppTypeMap_;
     std::unordered_map<pid_t, std::pair<int32_t, std::string>> foregroundPidAppMap_;
-    HgmLRUCache<pid_t> backgroundPid_{ 100 }; // max nums of pkgs that can be stored is 100
+    HgmLRUCache<pid_t> backgroundPid_ { 100 }; // max nums of pkgs that can be stored is 100
     std::mutex pidAppTypeMutex_;
-    std::pair<HgmErrCode, PolicyConfigData::StrategyConfig> voteRes_ = { HGM_ERROR, {
-        .min = OledRefreshRate::OLED_NULL_HZ,
-        .max = OledRefreshRate::OLED_120_HZ,
-        .dynamicMode = DynamicModeType::TOUCH_ENABLED,
-        .drawMin = OledRefreshRate::OLED_NULL_HZ,
-        .drawMax = OledRefreshRate::OLED_120_HZ,
-        .down = OledRefreshRate::OLED_120_HZ,
-    }};
+    std::pair<HgmErrCode, PolicyConfigData::StrategyConfig> voteRes_ = { HGM_ERROR,
+        {
+            .min = OledRefreshRate::OLED_NULL_HZ,
+            .max = OledRefreshRate::OLED_120_HZ,
+            .dynamicMode = DynamicModeType::TOUCH_ENABLED,
+            .drawMin = OledRefreshRate::OLED_NULL_HZ,
+            .drawMax = OledRefreshRate::OLED_120_HZ,
+            .down = OledRefreshRate::OLED_120_HZ,
+        } };
     std::mutex touchInfoMutex_;
     TouchInfo touchInfo_ = { "", TouchState::IDLE_STATE, OLED_120_HZ }; // pkgName, touchState
     std::unique_ptr<TouchInfo> uniqueTouchInfo_ = nullptr;
-    std::atomic<bool> lightFactorStatus_{false};
+    std::atomic<bool> lightFactorStatus_ { false };
     std::vector<StrategyChangeCallback> strategyChangeCallbacks_;
 
     std::mutex updateCacheMutex_;

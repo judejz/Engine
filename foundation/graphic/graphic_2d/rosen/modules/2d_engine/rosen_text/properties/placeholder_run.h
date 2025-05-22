@@ -30,10 +30,8 @@ enum class PlaceholderAlignment {
 class PlaceholderRun {
 public:
     PlaceholderRun() {}
-    PlaceholderRun(double width, double height,
-        PlaceholderAlignment alignment,
-        TextBaseline baseline,
-        double baselineOffset);
+    PlaceholderRun(
+        double width, double height, PlaceholderAlignment alignment, TextBaseline baseline, double baselineOffset);
     double width_ = 0;
     double height_ = 0;
     PlaceholderAlignment placeholderalignment_;

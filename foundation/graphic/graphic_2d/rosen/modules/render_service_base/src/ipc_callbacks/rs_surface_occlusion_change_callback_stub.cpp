@@ -24,7 +24,8 @@ int RSSurfaceOcclusionChangeCallbackStub::OnRemoteRequest(
 {
     if (!securityManager_.IsInterfaceCodeAccessible(code)) {
         RS_LOGE("RSSurfaceOcclusionChangeCallbackStub::OnRemoteRequest "
-                "no permission to access codeID=%{public}u.", code);
+                "no permission to access codeID=%{public}u.",
+            code);
         return ERR_INVALID_STATE;
     }
 
@@ -50,7 +51,7 @@ int RSSurfaceOcclusionChangeCallbackStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSSurfaceOcclusionChangeCallbackStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSSurfaceOcclusionChangeCallbackStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSISurfaceOcclusionChangeCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

@@ -43,8 +43,8 @@ napi_value Lstat::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> lstat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> lstat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!lstat_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -61,10 +61,10 @@ napi_value Lstat::Sync(napi_env env, napi_callback_info info)
     return stat;
 }
 
-static NError LstatExec(shared_ptr<StatEntity> arg, const string &path)
+static NError LstatExec(shared_ptr<StatEntity> arg, const string& path)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> lstat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> lstat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!lstat_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -102,9 +102,7 @@ napi_value Lstat::Async(napi_env env, napi_callback_info info)
         NError(ENOMEM).ThrowErr(env);
         return nullptr;
     }
-    auto cbExec = [arg, path]() -> NError {
-        return LstatExec(arg, path);
-    };
+    auto cbExec = [arg, path]() -> NError { return LstatExec(arg, path); };
 
     auto cbCompl = [arg](napi_env env, NError err) -> NVal {
         if (err) {

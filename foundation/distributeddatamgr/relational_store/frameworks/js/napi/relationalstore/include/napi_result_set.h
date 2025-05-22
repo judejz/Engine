@@ -34,17 +34,17 @@ public:
     ResultSetProxy() = default;
     ~ResultSetProxy();
     ResultSetProxy(std::shared_ptr<NativeRdb::ResultSet> resultSet);
-    ResultSetProxy &operator=(std::shared_ptr<NativeRdb::ResultSet> resultSet);
+    ResultSetProxy& operator=(std::shared_ptr<NativeRdb::ResultSet> resultSet);
     static void Init(napi_env env, napi_value exports);
     static napi_value NewInstance(napi_env env, std::shared_ptr<NativeRdb::ResultSet> resultSet);
     std::shared_ptr<DataShare::ResultSetBridge> Create() override;
 
 private:
-    static ResultSetProxy *GetInnerResultSet(napi_env env, napi_callback_info info);
-    static ResultSetProxy *ParseInt32FieldByName(
-        napi_env env, napi_callback_info info, int32_t &field, const std::string fieldName);
-    static ResultSetProxy *ParseFieldByName(
-        napi_env env, napi_callback_info info, std::string &field, const std::string fieldName);
+    static ResultSetProxy* GetInnerResultSet(napi_env env, napi_callback_info info);
+    static ResultSetProxy* ParseInt32FieldByName(
+        napi_env env, napi_callback_info info, int32_t& field, const std::string fieldName);
+    static ResultSetProxy* ParseFieldByName(
+        napi_env env, napi_callback_info info, std::string& field, const std::string fieldName);
 
     static napi_value Initialize(napi_env env, napi_callback_info info);
     static napi_value GetAllColumnNames(napi_env env, napi_callback_info info);

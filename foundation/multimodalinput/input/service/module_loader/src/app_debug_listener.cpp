@@ -21,25 +21,25 @@
 
 namespace OHOS {
 namespace MMI {
-AppDebugListener *AppDebugListener::instance_ = new (std::nothrow) AppDebugListener();
-AppDebugListener *AppDebugListener::GetInstance()
+AppDebugListener* AppDebugListener::instance_ = new (std::nothrow) AppDebugListener();
+AppDebugListener* AppDebugListener::GetInstance()
 {
     return instance_;
 }
 
-void AppDebugListener::OnAppDebugStarted(const std::vector<AppExecFwk::AppDebugInfo> &debugInfos)
+void AppDebugListener::OnAppDebugStarted(const std::vector<AppExecFwk::AppDebugInfo>& debugInfos)
 {
     CALL_DEBUG_ENTER;
-    for (const auto &debugInfo : debugInfos) {
+    for (const auto& debugInfo : debugInfos) {
         appDebugPid_ = debugInfo.pid;
         MMI_HILOGD("appDebugPid_ : %{public}d", appDebugPid_);
     }
 }
 
-void AppDebugListener::OnAppDebugStoped(const std::vector<AppExecFwk::AppDebugInfo> &debugInfos)
+void AppDebugListener::OnAppDebugStoped(const std::vector<AppExecFwk::AppDebugInfo>& debugInfos)
 {
     CALL_DEBUG_ENTER;
-    for (const auto &debugInfo : debugInfos) {
+    for (const auto& debugInfo : debugInfos) {
         if (appDebugPid_ == debugInfo.pid) {
             appDebugPid_ = -1;
         }

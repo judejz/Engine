@@ -28,13 +28,13 @@ public:
 
     static bool IsNapiObject(napi_env env, napi_callback_info info);
 
-    static napi_value CreateJsUint8Array(napi_env env, ResMgrDataContext &context);
+    static napi_value CreateJsUint8Array(napi_env env, ResMgrDataContext& context);
 
-    static napi_value CreateJsRawFd(napi_env env, ResMgrDataContext &context);
+    static napi_value CreateJsRawFd(napi_env env, ResMgrDataContext& context);
 
     static napi_value CloseJsRawFd(napi_env env, ResMgrDataContext& context);
 
-    static napi_value CreateJsArray(napi_env env, ResMgrDataContext &context);
+    static napi_value CreateJsArray(napi_env env, ResMgrDataContext& context);
 
     static napi_value CreateJsString(napi_env env, ResMgrDataContext& context);
 
@@ -56,44 +56,43 @@ public:
 
     static napi_valuetype GetType(napi_env env, napi_value value);
 
-    static std::string GetResNameOrPath(napi_env env, size_t argc, napi_value *argv);
+    static std::string GetResNameOrPath(napi_env env, size_t argc, napi_value* argv);
 
-    static int GetResId(napi_env env, size_t argc, napi_value *argv);
+    static int GetResId(napi_env env, size_t argc, napi_value* argv);
 
     static void NapiThrow(napi_env env, int32_t errCode);
 
-    static int32_t GetResourceObject(napi_env env, std::shared_ptr<ResourceManager::Resource> &resourcePtr,
-        napi_value &value);
+    static int32_t GetResourceObject(
+        napi_env env, std::shared_ptr<ResourceManager::Resource>& resourcePtr, napi_value& value);
 
-    static bool GetHapResourceManager(const ResMgrDataContext* dataContext,
-        std::shared_ptr<ResourceManager> &resMgr, int32_t &resId);
+    static bool GetHapResourceManager(
+        const ResMgrDataContext* dataContext, std::shared_ptr<ResourceManager>& resMgr, int32_t& resId);
 
-    static RState GetIncludeSystem(napi_env env, napi_value value, bool &includeSystem);
+    static RState GetIncludeSystem(napi_env env, napi_value value, bool& includeSystem);
 
-    static RState GetConfigObject(napi_env env, napi_value object, std::unique_ptr<ResMgrDataContext> &dataContext);
+    static RState GetConfigObject(napi_env env, napi_value object, std::unique_ptr<ResMgrDataContext>& dataContext);
 
 private:
-
     static const std::unordered_map<int32_t, std::string> ErrorCodeToMsg;
-    
+
     static std::string FindErrMsg(int32_t errCode);
 
-    static bool GetResourceObjectId(napi_env env, std::shared_ptr<ResourceManager::Resource> &resourcePtr,
-        napi_value &value);
+    static bool GetResourceObjectId(
+        napi_env env, std::shared_ptr<ResourceManager::Resource>& resourcePtr, napi_value& value);
 
-    static bool GetResourceObjectName(napi_env env, std::shared_ptr<ResourceManager::Resource> &resourcePtr,
-        napi_value &value, int32_t type);
+    static bool GetResourceObjectName(
+        napi_env env, std::shared_ptr<ResourceManager::Resource>& resourcePtr, napi_value& value, int32_t type);
 
-    static std::string GetLocale(std::unique_ptr<ResConfig> &cfg);
+    static std::string GetLocale(std::unique_ptr<ResConfig>& cfg);
 
-    static napi_value CreateConfig(napi_env env, ResMgrDataContext& context, std::unique_ptr<ResConfig> &cfg);
+    static napi_value CreateConfig(napi_env env, ResMgrDataContext& context, std::unique_ptr<ResConfig>& cfg);
 
-    static bool SetIntProperty(napi_env env, ResMgrDataContext& context,
-        napi_value &object, const std::string &property, const int &value);
+    static bool SetIntProperty(
+        napi_env env, ResMgrDataContext& context, napi_value& object, const std::string& property, const int& value);
 
-    static bool GetEnumParamOfConfig(napi_env env, std::shared_ptr<ResConfig> configPtr, napi_value &object);
+    static bool GetEnumParamOfConfig(napi_env env, std::shared_ptr<ResConfig> configPtr, napi_value& object);
 
-    static bool GetLocaleOfConfig(napi_env env, std::shared_ptr<ResConfig> configPtr, napi_value &object);
+    static bool GetLocaleOfConfig(napi_env env, std::shared_ptr<ResConfig> configPtr, napi_value& object);
 };
 } // namespace Resource
 } // namespace Global

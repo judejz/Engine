@@ -24,19 +24,19 @@
 namespace OHOS {
 namespace AudioStandard {
 class AccessibilityConfigListener : public OHOS::AccessibilityConfig::AccessibilityConfigObserver,
-    public std::enable_shared_from_this<AccessibilityConfigListener> {
+                                    public std::enable_shared_from_this<AccessibilityConfigListener> {
 public:
-    AccessibilityConfigListener(IAudioAccessibilityConfigObserver &observer);
+    AccessibilityConfigListener(IAudioAccessibilityConfigObserver& observer);
     ~AccessibilityConfigListener();
 
-    void OnConfigChanged(const AccessibilityConfig::CONFIG_ID configId,
-        const AccessibilityConfig::ConfigValue &value) override;
+    void OnConfigChanged(
+        const AccessibilityConfig::CONFIG_ID configId, const AccessibilityConfig::ConfigValue& value) override;
 
     void SubscribeObserver();
     void UnsubscribeObserver();
 
 private:
-    IAudioAccessibilityConfigObserver &audioAccessibilityConfigObserver_;
+    IAudioAccessibilityConfigObserver& audioAccessibilityConfigObserver_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

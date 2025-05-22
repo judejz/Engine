@@ -28,8 +28,8 @@ namespace Global {
 namespace I18n {
 class LocaleInfo {
 public:
-    explicit LocaleInfo(const std::string &localeTag);
-    LocaleInfo(const std::string &localeTag, std::map<std::string, std::string> &configs);
+    explicit LocaleInfo(const std::string& localeTag);
+    LocaleInfo(const std::string& localeTag, std::map<std::string, std::string>& configs);
     virtual ~LocaleInfo();
     std::string GetLanguage() const;
     std::string GetScript() const;
@@ -50,6 +50,7 @@ public:
     static const uint32_t REGION_LEN = 2;
     static std::set<std::string> allValidLocales;
     static std::set<std::string> GetValidLocales();
+
 private:
     std::string language;
     std::string region;
@@ -74,11 +75,11 @@ private:
     static bool Init();
     static const uint32_t CONFIG_TAG_LEN = 4;
     std::map<std::string, std::string> configs;
-    void ComputeFinalLocaleTag(const std::string &localeTag);
+    void ComputeFinalLocaleTag(const std::string& localeTag);
     void ParseConfigs();
-    void ParseLocaleTag(const std::string &localeTag);
+    void ParseLocaleTag(const std::string& localeTag);
     void ResetFinalLocaleStatus();
-    void InitLocaleInfo(const std::string &localeTag, std::map<std::string, std::string> &configMap);
+    void InitLocaleInfo(const std::string& localeTag, std::map<std::string, std::string>& configMap);
 };
 } // namespace I18n
 } // namespace Global

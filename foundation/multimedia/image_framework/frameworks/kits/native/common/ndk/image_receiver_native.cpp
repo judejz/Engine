@@ -43,25 +43,25 @@ struct OH_ImageReceiverOptions {
 
 namespace OHOS {
 namespace Media {
-    class ImageReceiverListener : public SurfaceBufferAvaliableListener {
-    public:
-        explicit ImageReceiverListener(OH_ImageReceiverNative* receiver) : receiver_(receiver), callback_(nullptr) {}
+class ImageReceiverListener : public SurfaceBufferAvaliableListener {
+public:
+    explicit ImageReceiverListener(OH_ImageReceiverNative* receiver) : receiver_(receiver), callback_(nullptr) {}
 
-        ~ImageReceiverListener() override
-        {
-            callback_ = nullptr;
+    ~ImageReceiverListener() override
+    {
+        callback_ = nullptr;
+    }
+
+    void OnSurfaceBufferAvaliable() __attribute__((no_sanitize("cfi"))) override
+    {
+        if (nullptr != callback_) {
+            callback_(receiver_);
         }
+    }
 
-        void OnSurfaceBufferAvaliable() __attribute__((no_sanitize("cfi"))) override
-        {
-            if (nullptr != callback_) {
-                callback_(receiver_);
-            }
-        }
-
-        OH_ImageReceiverNative* receiver_;
-        OH_ImageReceiver_OnCallback callback_;
-    };
+    OH_ImageReceiverNative* receiver_;
+    OH_ImageReceiver_OnCallback callback_;
+};
 } // namespace Media
 } // namespace OHOS
 

@@ -43,7 +43,7 @@ using namespace OHOS::ImageSourceUtil;
 
 namespace OHOS {
 namespace Multimedia {
-static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000;  // 10 ms.
+static constexpr uint32_t DEFAULT_DELAY_UTIME = 10000; // 10 ms.
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 static const std::string IMAGE_INPUT_HW_JPEG_PATH = "/data/local/tmp/image/test_hw.jpg";
 static const std::string IMAGE_INPUT_EXIF_JPEG_PATH = "/data/local/tmp/image/test_exif.jpg";
@@ -150,7 +150,7 @@ HWTEST_F(ImageSourceJpegTest, TC030, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -330,14 +330,14 @@ HWTEST_F(ImageSourceJpegTest, TC038, TestSize.Level3)
  */
 HWTEST_F(ImageSourceJpegTest, TC055, TestSize.Level3)
 {
-/**
+    /**
      * @tc.steps: step1. create image source by buffer source stream and default format hit
      * @tc.expected: step1. create image source success.
      */
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -382,7 +382,7 @@ HWTEST_F(ImageSourceJpegTest, TC055, TestSize.Level3)
  */
 HWTEST_F(ImageSourceJpegTest, TC056, TestSize.Level3)
 {
-/**
+    /**
      * @tc.steps: step1. create image source by correct jpeg file path and jpeg format hit.
      * @tc.expected: step1. create image source success.
      */
@@ -431,7 +431,7 @@ HWTEST_F(ImageSourceJpegTest, TC056, TestSize.Level3)
  */
 HWTEST_F(ImageSourceJpegTest, TC057, TestSize.Level3)
 {
-   /**
+    /**
      * @tc.steps: step1. create image source by istream source stream and default format hit
      * @tc.expected: step1. create image source success.
      */
@@ -637,7 +637,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode005, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -725,7 +725,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode007, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -741,8 +741,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode007, TestSize.Level3)
      * @tc.expected: step2. decode image source to pixel map success.
      */
     DecodeOptions decodeOpts;
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts,
-        errorCode);
+    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
     ASSERT_NE(incPixelMap, nullptr);
     uint32_t updateSize = 0;
     srand(time(nullptr));
@@ -829,7 +828,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode009, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -845,8 +844,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode009, TestSize.Level3)
      * @tc.expected: step2. decode image source to pixel map success.
      */
     DecodeOptions decodeOpts;
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts,
-        errorCode);
+    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
     ASSERT_NE(incPixelMap, nullptr);
     uint32_t updateSize = 0;
     srand(time(nullptr));
@@ -900,7 +898,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode010, TestSize.Level3)
     size_t bufferSize = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, bufferSize);
     ASSERT_EQ(fileRet, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     fileRet = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_JPEG_PATH, buffer, bufferSize);
     ASSERT_EQ(fileRet, true);
@@ -943,8 +941,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode010, TestSize.Level3)
      * @tc.steps: step4. decode image source to pixel map by incremental mode again.
      * @tc.expected: step4. decode image source to pixel map success.
      */
-    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts,
-        errorCode);
+    std::unique_ptr<IncrementalPixelMap> incPixelMap = imageSource->CreateIncrementalPixelMap(0, decodeOpts, errorCode);
     ASSERT_NE(incPixelMap, nullptr);
     uint8_t decodeProgress = 0;
     incPixelMap->PromoteDecoding(decodeProgress);
@@ -976,8 +973,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode011, TestSize.Level3)
     uint32_t status = 0;
     SourceOptions opts;
     opts.formatHint = "image/jpeg";
-    std::unique_ptr<ImageSource> imageSource =
-        ImageSource::CreateImageSource(IMAGE_INPUT_HW_JPEG_PATH, opts, status);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_HW_JPEG_PATH, opts, status);
     ASSERT_EQ(status, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -1003,7 +999,7 @@ HWTEST_F(ImageSourceJpegTest, JpegImageDecode011, TestSize.Level3)
      * @tc.steps: step4. decode the pixel map from buffer.
      * @tc.expected: step4. decode success and pack pixel map success and the jpeg compress file size not equals to 0.
      */
-    PixelMap *pixelMap2 = PixelMap::DecodeTlv(buff);
+    PixelMap* pixelMap2 = PixelMap::DecodeTlv(buff);
     std::unique_ptr<PixelMap> p(pixelMap2);
     int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_JPEG_FILE_PATH, std::move(p));
     ASSERT_NE(packSize, 0);
@@ -1314,7 +1310,6 @@ HWTEST_F(ImageSourceJpegTest, GetImagePropertyStringTest009, TestSize.Level3)
     uint32_t res = imageSource->GetImagePropertyString(index, key, value);
     ASSERT_EQ(res, SUCCESS);
 }
-
 
 /**
  * @tc.name: GetImagePropertyStringTest010
@@ -2880,7 +2875,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyPathTest0031, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_JPEG_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_JPEG_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -3145,7 +3140,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest001, TestSize.Level3)
     uint32_t index = 0;
     std::string value = "0";
     std::string key = "BitsPerSample";
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     uint32_t size = 0;
     uint32_t res = imageSource->ModifyImageProperty(index, key, value, data, size);
     ASSERT_EQ(res, ERR_MEDIA_WRITE_PARCEL_FAIL);
@@ -3171,7 +3166,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest002, TestSize.Level3)
     size_t size = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_EXIF_JPEG_PATH, size);
     ASSERT_EQ(fileRet, true);
-    uint8_t *data = reinterpret_cast<uint8_t *>(malloc(size));
+    uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
     ASSERT_NE(data, nullptr);
 
     uint32_t res = imageSource->ModifyImageProperty(index, key, value, data, size);
@@ -3198,7 +3193,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest003, TestSize.Level3)
     size_t size = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_EXIF_JPEG_PATH, size);
     ASSERT_EQ(fileRet, true);
-    uint8_t *data = reinterpret_cast<uint8_t *>(malloc(size));
+    uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
     ASSERT_NE(data, nullptr);
 
     uint32_t res = imageSource->ModifyImageProperty(index, key, value, data, size);
@@ -3225,7 +3220,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest004, TestSize.Level3)
     size_t size = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_EXIF_JPEG_PATH, size);
     ASSERT_EQ(fileRet, true);
-    uint8_t *data = reinterpret_cast<uint8_t *>(malloc(size));
+    uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
     ASSERT_NE(data, nullptr);
 
     uint32_t res = imageSource->ModifyImageProperty(index, key, value, data, size);
@@ -3252,7 +3247,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest005, TestSize.Level3)
     size_t size = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_EXIF_JPEG_PATH, size);
     ASSERT_EQ(fileRet, true);
-    uint8_t *data = reinterpret_cast<uint8_t *>(malloc(size));
+    uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
     ASSERT_NE(data, nullptr);
 
     uint32_t size1 = 0;
@@ -3280,7 +3275,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest006, TestSize.Level3)
     size_t size = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_JPEG_PATH, size);
     ASSERT_EQ(fileRet, true);
-    uint8_t *data = reinterpret_cast<uint8_t *>(malloc(size));
+    uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
     ASSERT_NE(data, nullptr);
 
     uint32_t res = imageSource->ModifyImageProperty(index, key, value, data, size);
@@ -3311,7 +3306,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest007, TestSize.Level3)
     size_t size = 0;
     bool fileRet = ImageUtils::GetFileSize("/data/local/tmp/image/test.png", size);
     ASSERT_EQ(fileRet, true);
-    uint8_t *data = reinterpret_cast<uint8_t *>(malloc(size));
+    uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
     ASSERT_NE(data, nullptr);
 
     uint32_t res = imageSource->ModifyImageProperty(index, key, value, data, size);
@@ -3338,7 +3333,7 @@ HWTEST_F(ImageSourceJpegTest, ModifyImagePropertyBufferTest008, TestSize.Level3)
     size_t size = 0;
     bool fileRet = ImageUtils::GetFileSize(IMAGE_INPUT_EXIF_JPEG_PATH, size);
     ASSERT_EQ(fileRet, true);
-    uint8_t *data = reinterpret_cast<uint8_t *>(malloc(size));
+    uint8_t* data = reinterpret_cast<uint8_t*>(malloc(size));
     ASSERT_NE(data, nullptr);
     uint32_t bufferSize = static_cast<uint32_t>(size);
 
@@ -3429,8 +3424,8 @@ HWTEST_F(ImageSourceJpegTest, GetEncodedFormat002, TestSize.Level3)
     SourceOptions opts;
     std::string IMAGE_ENCODEDFORMAT = "image/jpeg";
     opts.formatHint = "image/bmp";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_HW_JPEG_PATH,
-        opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource =
+        ImageSource::CreateImageSource(IMAGE_INPUT_HW_JPEG_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
     /**
@@ -3473,8 +3468,8 @@ HWTEST_F(ImageSourceJpegTest, GetEncodedFormat003, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::string IMAGE_ENCODEDFORMAT = "image/jpeg";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_JPEG_PATH,
-        opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource =
+        ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_JPEG_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
     /**

@@ -47,17 +47,14 @@ public:
     void TearDown() override {}
 };
 
-
 napi_value TestFunction(napi_env env, napi_callback_info info)
 {
     HILOG_INFO("this is TestFunction");
     return nullptr;
 }
 
-void CheckPropertyNames(Local<ObjectRef> &obj,
-                        const EcmaVM* vm,
-                        uint32_t &filter,
-                        std::unordered_map<std::string, bool> &keyToCond)
+void CheckPropertyNames(
+    Local<ObjectRef>& obj, const EcmaVM* vm, uint32_t& filter, std::unordered_map<std::string, bool>& keyToCond)
 {
     Local<ArrayRef> propertyNamesArrayVal = obj->GetAllPropertyNames(vm, filter);
     for (uint32_t i = 0; i < propertyNamesArrayVal->Length(vm); ++i) {
@@ -70,7 +67,7 @@ void CheckPropertyNames(Local<ObjectRef> &obj,
     }
 }
 
-bool Test001(const EcmaVM* vm, Local<ObjectRef> &exportCopy, uint32_t &filter)
+bool Test001(const EcmaVM* vm, Local<ObjectRef>& exportCopy, uint32_t& filter)
 {
     bool condition1 = false;
     bool condition2 = false;
@@ -95,7 +92,7 @@ bool Test001(const EcmaVM* vm, Local<ObjectRef> &exportCopy, uint32_t &filter)
     return condition1 && condition2 && condition3;
 }
 
-bool Test002(const EcmaVM* vm, Local<ObjectRef> &exportCopy, uint32_t &filter)
+bool Test002(const EcmaVM* vm, Local<ObjectRef>& exportCopy, uint32_t& filter)
 {
     bool condition1 = false;
     bool condition2 = false;
@@ -184,7 +181,6 @@ HWTEST_F(ArkApiAllowlistTest, CopyPropertyApiFilterTest001, testing::ext::TestSi
     }
     ASSERT_EQ(Test001(vm, exportCopy, filter), true);
 }
-
 
 /**
  * @tc.name: CopyPropertyApiFilterTest001

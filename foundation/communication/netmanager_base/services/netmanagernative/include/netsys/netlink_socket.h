@@ -35,7 +35,7 @@ constexpr uint32_t LOCAL_PRIORITY = 32767;
  * @param table If clear route，this is table number, otherwise it will is 0
  * @return Returns 0, send netklink message to kernel successfully, otherwise it will fail
  */
-int32_t SendNetlinkMsgToKernel(nlmsghdr *msg, uint32_t table = 0);
+int32_t SendNetlinkMsgToKernel(nlmsghdr* msg, uint32_t table = 0);
 
 /**
  * Clear route or rule configure
@@ -64,7 +64,7 @@ int32_t GetInfoFromKernel(int32_t sock, uint16_t clearThing, uint32_t table);
  * @param table Route property for RTA_TABLE
  * @return Returns 0, deal info from kernel successfully, otherwise it will fail
  */
-void DealInfoFromKernel(nlmsghdr *nlmsgHeader, uint16_t clearThing, uint32_t table);
+void DealInfoFromKernel(nlmsghdr* nlmsgHeader, uint16_t clearThing, uint32_t table);
 
 /**
  * Get route property
@@ -73,7 +73,7 @@ void DealInfoFromKernel(nlmsghdr *nlmsgHeader, uint16_t clearThing, uint32_t tab
  * @param property Property for route
  * @return Returns 0, get route property successfully, otherwise it will fail
  */
-int32_t GetRouteProperty(const nlmsghdr *nlmsgHeader, int32_t property);
+int32_t GetRouteProperty(const nlmsghdr* nlmsgHeader, int32_t property);
 } // namespace nmd
 } // namespace OHOS
 #endif // !INCLUDE_NETLINK_SOCKET_H

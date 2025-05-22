@@ -70,7 +70,7 @@ struct SingleStatistics {
 
 class PerformanceAnalysis {
 public:
-    static PerformanceAnalysis *GetInstance(int stepNum = 20);
+    static PerformanceAnalysis* GetInstance(int stepNum = 20);
 
     void Initialization();
 
@@ -88,7 +88,7 @@ public:
 
     void ClosePerformanceAnalysis();
 
-    void SetFileName(const std::string &fileName);
+    void SetFileName(const std::string& fileName);
 
 private:
     explicit PerformanceAnalysis(uint32_t step);
@@ -99,9 +99,9 @@ private:
 
     bool IsOpen() const;
 
-    bool InsertTimeRecord(const TimePair &timePair, uint32_t step);
+    bool InsertTimeRecord(const TimePair& timePair, uint32_t step);
 
-    bool GetTimeRecord(uint32_t step, TimePair &timePair) const;
+    bool GetTimeRecord(uint32_t step, TimePair& timePair) const;
 
     void OutStatistics();
 
@@ -123,5 +123,5 @@ private:
     std::string fileName_;
     static std::once_flag initFlag_;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif

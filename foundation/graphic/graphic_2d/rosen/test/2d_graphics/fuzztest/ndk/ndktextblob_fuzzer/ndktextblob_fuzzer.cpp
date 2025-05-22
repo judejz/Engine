@@ -95,10 +95,10 @@ void NativeDrawingTextBlobTest002(const uint8_t* data, size_t size)
     OH_Drawing_TextBlobCreateFromPosText(nullptr, strlen(str), nullptr, nullptr, TEXT_ENCODING_UTF8);
     OH_Drawing_TextBlobCreateFromString(nullptr, nullptr, TEXT_ENCODING_UTF8);
     OH_Drawing_TextBlobCreateFromString(str, font, static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
-    OH_Drawing_TextBlobCreateFromPosText(str, strlen(str), point,
-        font, static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
-    OH_Drawing_TextBlobCreateFromText(str, strlen(str), font,
-        static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
+    OH_Drawing_TextBlobCreateFromPosText(
+        str, strlen(str), point, font, static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
+    OH_Drawing_TextBlobCreateFromText(
+        str, strlen(str), font, static_cast<OH_Drawing_TextEncoding>(count + ENCODING_SIZE));
     OH_Drawing_TextBlob* textBlob1 = OH_Drawing_TextBlobCreateFromText(str, strlen(str), font, TEXT_ENCODING_UTF8);
     OH_Drawing_TextBlob* textBlob2 =
         OH_Drawing_TextBlobCreateFromPosText(str, strlen(str), point, font, TEXT_ENCODING_UTF8);
@@ -106,20 +106,19 @@ void NativeDrawingTextBlobTest002(const uint8_t* data, size_t size)
     OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, nullptr, count, nullptr);
 
     uint16_t glyphs[count];
-    OH_Drawing_TextBlobBuilder *builder = OH_Drawing_TextBlobBuilderCreate();
-    uint32_t glyphsCount =
-            OH_Drawing_FontTextToGlyphs(font, str, strlen(str), TEXT_ENCODING_UTF8, glyphs, count);
+    OH_Drawing_TextBlobBuilder* builder = OH_Drawing_TextBlobBuilderCreate();
+    uint32_t glyphsCount = OH_Drawing_FontTextToGlyphs(font, str, strlen(str), TEXT_ENCODING_UTF8, glyphs, count);
     OH_Drawing_TextBlobBuilderAllocRunPos(nullptr, font, glyphsCount, nullptr);
     OH_Drawing_TextBlobBuilderAllocRunPos(builder, nullptr, glyphsCount, nullptr);
     OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, glyphsCount, nullptr);
-    OH_Drawing_TextBlob *textBlob4 = OH_Drawing_TextBlobBuilderMake(builder);
+    OH_Drawing_TextBlob* textBlob4 = OH_Drawing_TextBlobBuilderMake(builder);
 
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
     if (point != nullptr) {
-        delete [] point;
+        delete[] point;
         point = nullptr;
     }
     OH_Drawing_TextBlobDestroy(textBlob1);

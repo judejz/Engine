@@ -27,8 +27,8 @@ class EglWrapperDisplay;
 
 class EglWrapperSurface : public EglWrapperObject {
 public:
-    EglWrapperSurface(EglWrapperDisplay *disp, EGLSurface surf, NativeWindowType window = nullptr);
-    static EglWrapperSurface *GetWrapperSurface(EGLSurface surf);
+    EglWrapperSurface(EglWrapperDisplay* disp, EGLSurface surf, NativeWindowType window = nullptr);
+    static EglWrapperSurface* GetWrapperSurface(EGLSurface surf);
     inline EGLSurface GetEglSurface() const
     {
         return surf_;
@@ -39,10 +39,11 @@ public:
         return window_;
     };
 
-    static void Disconnect(OHNativeWindow *window);
+    static void Disconnect(OHNativeWindow* window);
 
 protected:
     ~EglWrapperSurface() override;
+
 private:
     EGLSurface surf_;
     NativeWindowType window_;

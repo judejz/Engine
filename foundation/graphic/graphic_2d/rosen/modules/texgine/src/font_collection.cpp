@@ -34,17 +34,17 @@ namespace TextEngine {
 #define SECOND_PRIORITY 100
 #define MULTIPLE 100
 #define SUPPORTFILE 1
-FontCollection::FontCollection(std::vector<std::shared_ptr<VariantFontStyleSet>> &&fontStyleSets)
+FontCollection::FontCollection(std::vector<std::shared_ptr<VariantFontStyleSet>>&& fontStyleSets)
     : fontStyleSets_(fontStyleSets)
 {
     FillDefaultItalicSupportFile();
     FillDefaultChinesePointUnicode();
 }
 
-void FontCollection::SortTypeface(FontStyles &style) const
+void FontCollection::SortTypeface(FontStyles& style) const
 {
     std::vector<std::shared_ptr<TexgineTypeface>> typefaces;
-    for (const auto &fontStyleSet : fontStyleSets_) {
+    for (const auto& fontStyleSet : fontStyleSets_) {
         if (fontStyleSet == nullptr) {
             continue;
         }
@@ -54,13 +54,12 @@ void FontCollection::SortTypeface(FontStyles &style) const
     }
 
     std::sort(typefaces.begin(), typefaces.end(),
-        [](std::shared_ptr<TexgineTypeface> &ty1, const std::shared_ptr<TexgineTypeface> &ty2) {
+        [](std::shared_ptr<TexgineTypeface>& ty1, const std::shared_ptr<TexgineTypeface>& ty2) {
             auto fs1 = ty1->GetFontStyle()->GetFontStyle();
             auto fs2 = ty2->GetFontStyle()->GetFontStyle();
             return (fs1->GetWeight() != fs2->GetWeight()) ? fs1->GetWeight() < fs2->GetWeight()
-                : fs1->GetSlant() < fs2->GetSlant();
-        }
-    );
+                                                          : fs1->GetSlant() < fs2->GetSlant();
+        });
 
     std::vector<int> weights;
     for (auto ty : typefaces) {
@@ -105,7 +104,7 @@ void FontCollection::FillDefaultChinesePointUnicode()
     chinesePointUnicode_.insert(std::make_pair(0xFF1A, SUPPORTFILE)); // 0xFF1A is ：
 }
 
-int FontCollection::DetectionScript(const std::string &script) const
+int FontCollection::DetectionScript(const std::string& script) const
 {
     return supportScript_.find(script)->second;
 }
@@ -115,15 +114,15 @@ int FontCollection::DetectChinesePointUnicode(uint32_t ch) const
     return chinesePointUnicode_.find(ch)->second;
 }
 
-std::shared_ptr<Typeface> FontCollection::GetTypefaceForChar(const uint32_t &ch, FontStyles &style,
-    const std::string &script, const std::string &locale) const
+std::shared_ptr<Typeface> FontCollection::GetTypefaceForChar(
+    const uint32_t& ch, FontStyles& style, const std::string& script, const std::string& locale) const
 {
     SortTypeface(style);
     auto fs = std::make_shared<TexgineFontStyle>();
     *fs = style.ToTexgineFontStyle();
-    for (const auto &fontStyleSet : fontStyleSets_) {
+    for (const auto& fontStyleSet : fontStyleSets_) {
         std::shared_ptr<Typeface> typeface = nullptr;
-        struct TypefaceCacheKey key = {.fss = fontStyleSet, .fs = style};
+        struct TypefaceCacheKey key = { .fss = fontStyleSet, .fs = style };
         if (auto it = typefaceCache_.find(key); it != typefaceCache_.end()) {
             typeface = it->second;
         } else {
@@ -159,7 +158,7 @@ std::shared_ptr<Typeface> FontCollection::GetTypefaceForChar(const uint32_t &ch,
     return typeface;
 }
 
-std::shared_ptr<Typeface> FontCollection::FindThemeTypeface(const FontStyles &style) const
+std::shared_ptr<Typeface> FontCollection::FindThemeTypeface(const FontStyles& style) const
 {
     std::shared_ptr<VariantFontStyleSet> styleSet = ThemeFontProvider::GetInstance()->MatchFamily("");
     if (styleSet != nullptr) {
@@ -173,15 +172,15 @@ std::shared_ptr<Typeface> FontCollection::FindThemeTypeface(const FontStyles &st
     return nullptr;
 }
 
-std::shared_ptr<Typeface> FontCollection::GetTypefaceForFontStyles(const FontStyles &style,
-    const std::string &script, const std::string &locale) const
+std::shared_ptr<Typeface> FontCollection::GetTypefaceForFontStyles(
+    const FontStyles& style, const std::string& script, const std::string& locale) const
 {
     auto providingStyle = style.ToTexgineFontStyle();
 
     int bestScore = 0;
     int bestIndex = 0;
     std::shared_ptr<VariantFontStyleSet> bestFontStyleSet = nullptr;
-    for (auto &fontStyleSet : fontStyleSets_) {
+    for (auto& fontStyleSet : fontStyleSets_) {
         auto count = fontStyleSet->Count();
         for (auto i = 0; i < count; i++) {
             auto matchingStyle = std::make_shared<TexgineFontStyle>();
@@ -190,11 +189,13 @@ std::shared_ptr<Typeface> FontCollection::GetTypefaceForFontStyles(const FontSty
 
             int score = 0;
             score += (MAX_WIDTH - std::abs(providingStyle.GetFontStyle()->GetWidth() -
-                                          matchingStyle->GetFontStyle()->GetWidth())) * SECOND_PRIORITY;
+                                           matchingStyle->GetFontStyle()->GetWidth())) *
+                     SECOND_PRIORITY;
             score += (MAX_SLANT - std::abs(providingStyle.GetFontStyle()->GetSlant() -
-                                          matchingStyle->GetFontStyle()->GetSlant())) * FIRST_PRIORITY;
+                                           matchingStyle->GetFontStyle()->GetSlant())) *
+                     FIRST_PRIORITY;
             score += (MAX_WEIGHT - std::abs(providingStyle.GetFontStyle()->GetWeight() / MULTIPLE -
-                                           matchingStyle->GetFontStyle()->GetWeight() / MULTIPLE));
+                                            matchingStyle->GetFontStyle()->GetWeight() / MULTIPLE));
             if (score > bestScore) {
                 bestScore = score;
                 bestIndex = i;
@@ -212,20 +213,20 @@ std::shared_ptr<Typeface> FontCollection::GetTypefaceForFontStyles(const FontSty
     return FindFallBackTypeface(' ', style, script, locale);
 }
 
-std::shared_ptr<Typeface> FontCollection::FindFallBackTypeface(const uint32_t &ch, const FontStyles &style,
-    const std::string &script, const std::string &locale) const
+std::shared_ptr<Typeface> FontCollection::FindFallBackTypeface(
+    const uint32_t& ch, const FontStyles& style, const std::string& script, const std::string& locale) const
 {
     if (!enableFallback_) {
         return nullptr;
     }
     // fallback cache
-    struct FallbackCacheKey key = {.script = script, .locale = locale, .fs = style};
+    struct FallbackCacheKey key = { .script = script, .locale = locale, .fs = style };
     if (auto it = fallbackCache_.find(key); it != fallbackCache_.end() && it->second->Has(ch)) {
         return it->second;
     }
 
     // fallback
-    std::vector<const char *> bcp47;
+    std::vector<const char*> bcp47;
     if (!script.empty()) {
         bcp47.push_back(script.data());
     } else if (!locale.empty()) {
@@ -260,8 +261,8 @@ std::shared_ptr<Typeface> FontCollection::FindFallBackTypeface(const uint32_t &c
 
         return typeface;
     }
-    std::shared_ptr<TexgineTypeface> fallbackTypeface = fm->MatchFamilyStyleCharacter("", tfs,
-        bcp47.data(), bcp47.size(), ch);
+    std::shared_ptr<TexgineTypeface> fallbackTypeface =
+        fm->MatchFamilyStyleCharacter("", tfs, bcp47.data(), bcp47.size(), ch);
     if (fallbackTypeface == nullptr || fallbackTypeface->GetTypeface() == nullptr) {
         return nullptr;
     }

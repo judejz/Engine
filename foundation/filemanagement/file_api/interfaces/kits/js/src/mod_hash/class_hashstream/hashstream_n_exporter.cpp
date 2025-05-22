@@ -25,7 +25,7 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static HASH_ALGORITHM_TYPE GetHashAlgorithm(const string &alg)
+static HASH_ALGORITHM_TYPE GetHashAlgorithm(const string& alg)
 {
     return (algorithmMaps.find(alg) != algorithmMaps.end()) ? algorithmMaps.at(alg) : HASH_ALGORITHM_TYPE_UNSUPPORTED;
 }
@@ -39,7 +39,7 @@ static tuple<bool, HashStreamEntity*> GetHsEntity(napi_env env, napi_value hs_en
     return { true, hsEntity };
 }
 
-static string HashFinal(const unique_ptr<unsigned char[]> &hashBuf, size_t hashLen)
+static string HashFinal(const unique_ptr<unsigned char[]>& hashBuf, size_t hashLen)
 {
     stringstream ss;
     for (size_t i = 0; i < hashLen; ++i) {
@@ -51,7 +51,7 @@ static string HashFinal(const unique_ptr<unsigned char[]> &hashBuf, size_t hashL
     return ss.str();
 }
 
-static napi_value SetHsEntity(napi_env env, NFuncArg &funcArg, HASH_ALGORITHM_TYPE algType)
+static napi_value SetHsEntity(napi_env env, NFuncArg& funcArg, HASH_ALGORITHM_TYPE algType)
 {
     HashStreamEntity* rawPtr = new (std::nothrow) HashStreamEntity();
     if (rawPtr == nullptr) {
@@ -208,8 +208,8 @@ bool HashStreamNExporter::Export()
     string className = GetClassName();
     bool succ = false;
     napi_value classValue = nullptr;
-    tie(succ, classValue) = NClass::DefineClass(exports_.env_, className,
-        HashStreamNExporter::Constructor, move(props));
+    tie(succ, classValue) =
+        NClass::DefineClass(exports_.env_, className, HashStreamNExporter::Constructor, move(props));
     if (!succ) {
         HILOGE("INNER BUG. Failed to define class");
         NError(EIO).ThrowErr(exports_.env_);
@@ -233,6 +233,6 @@ string HashStreamNExporter::GetClassName()
 HashStreamNExporter::HashStreamNExporter(napi_env env, napi_value exports) : NExporter(env, exports) {}
 
 HashStreamNExporter::~HashStreamNExporter() {}
-}
-}
-}
+} // namespace ModuleFileIO
+} // namespace FileManagement
+} // namespace OHOS

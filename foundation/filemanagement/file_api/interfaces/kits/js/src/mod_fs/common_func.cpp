@@ -42,9 +42,7 @@ using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
 namespace {
-    const std::vector<std::string> PUBLIC_DIR_PATHS = {
-        "/Documents"
-    };
+const std::vector<std::string> PUBLIC_DIR_PATHS = { "/Documents" };
 }
 
 void InitAccessModeType(napi_env env, napi_value exports)
@@ -155,7 +153,7 @@ static tuple<bool, size_t> GetActualLen(napi_env env, size_t bufLen, size_t bufO
     return { true, retLen };
 }
 
-unsigned int CommonFunc::ConvertJsFlags(unsigned int &flags)
+unsigned int CommonFunc::ConvertJsFlags(unsigned int& flags)
 {
     // default value is usrReadOnly 00
     unsigned int flagsABI = 0;
@@ -173,7 +171,7 @@ unsigned int CommonFunc::ConvertJsFlags(unsigned int &flags)
 }
 
 #if !defined(WIN_PLATFORM) && !defined(IOS_PLATFORM)
-NVal CommonFunc::InstantiateStat(napi_env env, const uv_stat_t &buf, shared_ptr<FileInfo> fileInfo)
+NVal CommonFunc::InstantiateStat(napi_env env, const uv_stat_t& buf, shared_ptr<FileInfo> fileInfo)
 {
     napi_value objStat = NClass::InstantiateClass(env, StatNExporter::className_, {});
     if (!objStat) {
@@ -195,7 +193,7 @@ NVal CommonFunc::InstantiateStat(napi_env env, const uv_stat_t &buf, shared_ptr<
 }
 #endif
 
-NVal CommonFunc::InstantiateStat(napi_env env, const uv_stat_t &buf)
+NVal CommonFunc::InstantiateStat(napi_env env, const uv_stat_t& buf)
 {
     napi_value objStat = NClass::InstantiateClass(env, StatNExporter::className_, {});
     if (!objStat) {
@@ -216,7 +214,7 @@ NVal CommonFunc::InstantiateStat(napi_env env, const uv_stat_t &buf)
 }
 
 #ifndef WIN_PLATFORM
-NVal CommonFunc::InstantiateFile(napi_env env, int fd, const string &pathOrUri, bool isUri)
+NVal CommonFunc::InstantiateFile(napi_env env, int fd, const string& pathOrUri, bool isUri)
 {
     napi_value objFile = NClass::InstantiateClass(env, FileNExporter::className_, {});
     if (!objFile) {
@@ -297,9 +295,9 @@ string CommonFunc::GetModeFromFlags(unsigned int flags)
     return mode;
 }
 
-bool CommonFunc::CheckPublicDirPath(const std::string &sandboxPath)
+bool CommonFunc::CheckPublicDirPath(const std::string& sandboxPath)
 {
-    for (const std::string &path : PUBLIC_DIR_PATHS) {
+    for (const std::string& path : PUBLIC_DIR_PATHS) {
         if (sandboxPath.find(path) == 0) {
             return true;
         }
@@ -307,7 +305,7 @@ bool CommonFunc::CheckPublicDirPath(const std::string &sandboxPath)
     return false;
 }
 
-string CommonFunc::Decode(const std::string &uri)
+string CommonFunc::Decode(const std::string& uri)
 {
     std::ostringstream outPutStream;
     const int32_t encodeLen = 2;
@@ -328,9 +326,8 @@ string CommonFunc::Decode(const std::string &uri)
     return outPutStream.str();
 }
 
-tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>> CommonFunc::GetCopyPathArg(napi_env env,
-                                                                               napi_value srcPath,
-                                                                               napi_value dstPath)
+tuple<bool, unique_ptr<char[]>, unique_ptr<char[]>> CommonFunc::GetCopyPathArg(
+    napi_env env, napi_value srcPath, napi_value dstPath)
 {
     bool succ = false;
     unique_ptr<char[]> src = nullptr;
@@ -377,15 +374,14 @@ static tuple<bool, unique_ptr<char[]>, size_t> DecodeString(napi_env env, NVal j
     }
 }
 
-tuple<bool, void *, size_t, int64_t> CommonFunc::GetReadArg(napi_env env,
-    napi_value readBuf, napi_value option)
+tuple<bool, void*, size_t, int64_t> CommonFunc::GetReadArg(napi_env env, napi_value readBuf, napi_value option)
 {
     size_t retLen = 0;
     int64_t offset = -1;
     bool succ = false;
 
     NVal txt(env, readBuf);
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t bufLen = 0;
     tie(succ, buf, bufLen) = txt.ToArraybuffer();
     if (!succ || bufLen > UINT_MAX) {
@@ -415,13 +411,13 @@ tuple<bool, void *, size_t, int64_t> CommonFunc::GetReadArg(napi_env env,
     return { true, buf, retLen, offset };
 }
 
-tuple<bool, unique_ptr<char[]>, void *, size_t, int64_t> CommonFunc::GetWriteArg(napi_env env,
-    napi_value argWBuf, napi_value argOption)
+tuple<bool, unique_ptr<char[]>, void*, size_t, int64_t> CommonFunc::GetWriteArg(
+    napi_env env, napi_value argWBuf, napi_value argOption)
 {
     size_t bufLen = 0;
     int64_t offset = -1;
     bool succ = false;
-    void *buf = nullptr;
+    void* buf = nullptr;
     NVal op(env, argOption);
     NVal jsBuffer(env, argWBuf);
     unique_ptr<char[]> bufferGuard = nullptr;
@@ -443,7 +439,7 @@ tuple<bool, unique_ptr<char[]>, void *, size_t, int64_t> CommonFunc::GetWriteArg
     if (bufLen > UINT_MAX) {
         HILOGE("The Size of buffer is too large");
         NError(EINVAL).ThrowErr(env);
-        return { false, nullptr, nullptr, 0, offset } ;
+        return { false, nullptr, nullptr, 0, offset };
     }
     size_t retLen = 0;
     tie(succ, retLen) = GetActualLen(env, bufLen, 0, op);

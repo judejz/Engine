@@ -20,7 +20,7 @@
 #include <array>
 #include <functional>
 #include "securec.h"
-#include "OMX_Component.h"  // third_party/openmax/api/1.1.2
+#include "OMX_Component.h" // third_party/openmax/api/1.1.2
 #include "param_bundle.h"
 #include "image_codec_buffer.h"
 #include "image_codec_common.h"
@@ -40,15 +40,18 @@ inline constexpr char DUMP_PATH[] = "/data/storage/el2/base/files";
 
 inline uint32_t GetYuv420Size(uint32_t w, uint32_t h)
 {
-    return w * h * 3 / 2;  // 3: nom of ratio, 2: denom of ratio
+    return w * h * 3 / 2; // 3: nom of ratio, 2: denom of ratio
 }
 
 class ImageCodec : protected StateMachine {
 public:
     static std::shared_ptr<ImageCodec> Create();
-    std::string GetComponentName() const { return componentName_; }
-    int32_t SetCallback(const std::shared_ptr<ImageCodecCallback> &callback);
-    int32_t Configure(const Format &format);
+    std::string GetComponentName() const
+    {
+        return componentName_;
+    }
+    int32_t SetCallback(const std::shared_ptr<ImageCodecCallback>& callback);
+    int32_t Configure(const Format& format);
     int32_t QueueInputBuffer(uint32_t index);
     int32_t ReleaseOutputBuffer(uint32_t index);
     int32_t GetInputFormat(Format& format);
@@ -57,6 +60,7 @@ public:
     int32_t Release();
     int32_t GetOutputBufferUsage(uint64_t& usage);
     int32_t SetOutputBuffer(sptr<SurfaceBuffer> output);
+
 protected:
     enum MsgWhat : MsgType {
         INIT,
@@ -123,6 +127,7 @@ protected:
         void DumpSurfaceBuffer(const std::string& prefix) const;
         void DumpLinearBuffer(const std::string& prefix) const;
     };
+
 protected:
     ImageCodec(OMX_VIDEO_CODINGTYPE codingType, bool isEncoder);
     ~ImageCodec() override;
@@ -136,16 +141,16 @@ protected:
     void UpdateOutputRecord(const BufferInfo& info, std::chrono::time_point<std::chrono::steady_clock> now);
 
     // configure
-    virtual int32_t OnConfigure(const Format &format) = 0;
-    bool GetPixelFmtFromUser(const Format &format);
-    static std::optional<double> GetFrameRateFromUser(const Format &format);
+    virtual int32_t OnConfigure(const Format& format) = 0;
+    bool GetPixelFmtFromUser(const Format& format);
+    static std::optional<double> GetFrameRateFromUser(const Format& format);
     int32_t SetVideoPortInfo(OMX_DIRTYPE portIndex, const PortInfo& info);
     virtual int32_t UpdateInPortFormat() = 0;
     virtual int32_t UpdateOutPortFormat() = 0;
     virtual void UpdateColorAspects() {}
     void PrintPortDefinition(const OMX_PARAM_PORTDEFINITIONTYPE& def);
-    int32_t SetFrameRateAdaptiveMode(const Format &format);
-    int32_t SetProcessName(const Format &format);
+    int32_t SetFrameRateAdaptiveMode(const Format& format);
+    int32_t SetProcessName(const Format& format);
     virtual int32_t ReConfigureOutputBufferCnt() = 0;
     virtual uint64_t OnGetOutputBufferUsage() = 0;
     virtual int32_t OnSetOutputBuffer(sptr<SurfaceBuffer> output) = 0;
@@ -155,31 +160,34 @@ protected:
     virtual int32_t AllocateBuffersOnPort(OMX_DIRTYPE portIndex, bool isOutputPortSettingChanged) = 0;
     virtual void UpdateFormatFromSurfaceBuffer() = 0;
     int32_t GetPortDefinition(OMX_DIRTYPE portIndex, OMX_PARAM_PORTDEFINITIONTYPE& def);
-    int32_t AllocateSurfaceBuffers(OMX_DIRTYPE portIndex, bool isOutputPortSettingChanged,
-                                   sptr<SurfaceBuffer> output = nullptr);
+    int32_t AllocateSurfaceBuffers(
+        OMX_DIRTYPE portIndex, bool isOutputPortSettingChanged, sptr<SurfaceBuffer> output = nullptr);
     int32_t AllocateHardwareBuffers(OMX_DIRTYPE portIndex);
     std::shared_ptr<HdiCodecNamespace::OmxCodecBuffer> SurfaceBufferToOmxBuffer(
         const sptr<SurfaceBuffer>& surfaceBuffer);
     std::shared_ptr<HdiCodecNamespace::OmxCodecBuffer> DynamicSurfaceBufferToOmxBuffer();
 
     virtual int32_t SubmitAllBuffersOwnedByUs() = 0;
-    virtual int32_t SubmitOutputBuffersToOmxNode() { return IC_ERR_UNSUPPORT; }
+    virtual int32_t SubmitOutputBuffersToOmxNode()
+    {
+        return IC_ERR_UNSUPPORT;
+    }
     BufferInfo* FindBufferInfoByID(OMX_DIRTYPE portIndex, uint32_t bufferId);
     std::optional<size_t> FindBufferIndexByID(OMX_DIRTYPE portIndex, uint32_t bufferId);
 
     // input buffer circulation
-    virtual void NotifyUserToFillThisInBuffer(BufferInfo &info);
-    virtual void OnQueueInputBuffer(const MsgInfo &msg, BufferOperationMode mode);
+    virtual void NotifyUserToFillThisInBuffer(BufferInfo& info);
+    virtual void OnQueueInputBuffer(const MsgInfo& msg, BufferOperationMode mode);
     void OnQueueInputBuffer(BufferOperationMode mode, BufferInfo* info);
     int32_t NotifyOmxToEmptyThisInBuffer(BufferInfo& info);
     virtual void OnOMXEmptyBufferDone(uint32_t bufferId, BufferOperationMode mode) = 0;
 
     // output buffer circulation
-    int32_t NotifyOmxToFillThisOutBuffer(BufferInfo &info);
+    int32_t NotifyOmxToFillThisOutBuffer(BufferInfo& info);
     void OnOMXFillBufferDone(const HdiCodecNamespace::OmxCodecBuffer& omxBuffer, BufferOperationMode mode);
     void OnOMXFillBufferDone(BufferOperationMode mode, BufferInfo& info, size_t bufferIdx);
-    void NotifyUserOutBufferAvaliable(BufferInfo &info);
-    void OnReleaseOutputBuffer(const MsgInfo &msg, BufferOperationMode mode);
+    void NotifyUserOutBufferAvaliable(BufferInfo& info);
+    void OnReleaseOutputBuffer(const MsgInfo& msg, BufferOperationMode mode);
 
     // // stop/release
     void ReclaimBuffer(OMX_DIRTYPE portIndex, BufferOwner owner, bool erase = false);
@@ -191,7 +199,7 @@ protected:
     void FreeOmxBuffer(OMX_DIRTYPE portIndex, const BufferInfo& info);
 
     // template
-    template <typename T>
+    template<typename T>
     static inline void InitOMXParam(T& param)
     {
         (void)memset_s(&param, sizeof(T), 0x0, sizeof(T));
@@ -199,7 +207,7 @@ protected:
         param.nVersion.s.nVersionMajor = 1;
     }
 
-    template <typename T>
+    template<typename T>
     static inline void InitOMXParamExt(T& param)
     {
         (void)memset_s(&param, sizeof(T), 0x0, sizeof(T));
@@ -207,14 +215,14 @@ protected:
         param.version.s.nVersionMajor = 1;
     }
 
-    template <typename T>
+    template<typename T>
     bool GetParameter(uint32_t index, T& param, bool isCfg = false)
     {
         int8_t* p = reinterpret_cast<int8_t*>(&param);
         std::vector<int8_t> inVec(p, p + sizeof(T));
         std::vector<int8_t> outVec;
-        int32_t ret = isCfg ? compNode_->GetConfig(index, inVec, outVec) :
-                              compNode_->GetParameter(index, inVec, outVec);
+        int32_t ret =
+            isCfg ? compNode_->GetConfig(index, inVec, outVec) : compNode_->GetParameter(index, inVec, outVec);
         if (ret != HDF_SUCCESS) {
             return false;
         }
@@ -228,13 +236,12 @@ protected:
         return true;
     }
 
-    template <typename T>
+    template<typename T>
     bool SetParameter(uint32_t index, const T& param, bool isCfg = false)
     {
         const int8_t* p = reinterpret_cast<const int8_t*>(&param);
         std::vector<int8_t> inVec(p, p + sizeof(T));
-        int32_t ret = isCfg ? compNode_->SetConfig(index, inVec) :
-                              compNode_->SetParameter(index, inVec);
+        int32_t ret = isCfg ? compNode_->SetConfig(index, inVec) : compNode_->SetParameter(index, inVec);
         if (ret != HDF_SUCCESS) {
             return false;
         }
@@ -255,8 +262,8 @@ protected:
     sptr<HdiCodecNamespace::ICodecComponentManager> compMgr_ = nullptr;
 
     std::shared_ptr<ImageCodecCallback> callback_;
-    PixelFmt configuredFmt_{};
-    BufferRequestConfig requestCfg_{};
+    PixelFmt configuredFmt_ {};
+    BufferRequestConfig requestCfg_ {};
     std::shared_ptr<Format> configFormat_;
     std::shared_ptr<Format> inputFormat_;
     std::shared_ptr<Format> outputFormat_;
@@ -281,94 +288,106 @@ protected:
 
     static constexpr char BUFFER_ID[] = "buffer-id";
     static constexpr uint32_t WAIT_FENCE_MS = 1000;
+
 private:
     struct BaseState : State {
     protected:
-        BaseState(ImageCodec *codec, const std::string &stateName,
-                  BufferOperationMode inputMode = KEEP_BUFFER, BufferOperationMode outputMode = KEEP_BUFFER)
-            : State(stateName), codec_(codec), inputMode_(inputMode), outputMode_(outputMode) {}
-        void OnMsgReceived(const MsgInfo &info) override;
+        BaseState(ImageCodec* codec, const std::string& stateName, BufferOperationMode inputMode = KEEP_BUFFER,
+            BufferOperationMode outputMode = KEEP_BUFFER)
+            : State(stateName), codec_(codec), inputMode_(inputMode), outputMode_(outputMode)
+        {}
+        void OnMsgReceived(const MsgInfo& info) override;
         void ReplyErrorCode(MsgId id, int32_t err);
-        void OnCodecEvent(const MsgInfo &info);
+        void OnCodecEvent(const MsgInfo& info);
         virtual void OnCodecEvent(HdiCodecNamespace::CodecEventType event, uint32_t data1, uint32_t data2);
-        void OnGetFormat(const MsgInfo &info);
-        virtual void OnShutDown(const MsgInfo &info) = 0;
-        void OnCheckIfStuck(const MsgInfo &info);
-        void OnForceShutDown(const MsgInfo &info);
-        void OnStateExited() override { codec_->stateGeneration_++; }
+        void OnGetFormat(const MsgInfo& info);
+        virtual void OnShutDown(const MsgInfo& info) = 0;
+        void OnCheckIfStuck(const MsgInfo& info);
+        void OnForceShutDown(const MsgInfo& info);
+        void OnStateExited() override
+        {
+            codec_->stateGeneration_++;
+        }
 
     protected:
-        ImageCodec *codec_;
+        ImageCodec* codec_;
         BufferOperationMode inputMode_;
         BufferOperationMode outputMode_;
     };
 
     struct UninitializedState : BaseState {
-        explicit UninitializedState(ImageCodec *codec) : BaseState(codec, "Uninitialized") {}
+        explicit UninitializedState(ImageCodec* codec) : BaseState(codec, "Uninitialized") {}
+
     private:
         void OnStateEntered() override;
-        void OnMsgReceived(const MsgInfo &info) override;
-        int32_t OnAllocateComponent(const std::string &name);
-        void OnShutDown(const MsgInfo &info) override;
+        void OnMsgReceived(const MsgInfo& info) override;
+        int32_t OnAllocateComponent(const std::string& name);
+        void OnShutDown(const MsgInfo& info) override;
     };
 
     struct InitializedState : BaseState {
-        explicit InitializedState(ImageCodec *codec) : BaseState(codec, "Initialized") {}
+        explicit InitializedState(ImageCodec* codec) : BaseState(codec, "Initialized") {}
+
     private:
         void OnStateEntered() override;
         void ProcessShutDownFromRunning();
-        void OnMsgReceived(const MsgInfo &info) override;
-        void OnSetCallBack(const MsgInfo &info);
-        void OnConfigure(const MsgInfo &info);
-        void OnGetOutputBufferUsage(const MsgInfo &info);
-        void OnSetOutputBuffer(const MsgInfo &info);
-        void OnStart(const MsgInfo &info);
-        void OnShutDown(const MsgInfo &info) override;
+        void OnMsgReceived(const MsgInfo& info) override;
+        void OnSetCallBack(const MsgInfo& info);
+        void OnConfigure(const MsgInfo& info);
+        void OnGetOutputBufferUsage(const MsgInfo& info);
+        void OnSetOutputBuffer(const MsgInfo& info);
+        void OnStart(const MsgInfo& info);
+        void OnShutDown(const MsgInfo& info) override;
     };
 
     struct StartingState : BaseState {
-        explicit StartingState(ImageCodec *codec) : BaseState(codec, "Starting") {}
+        explicit StartingState(ImageCodec* codec) : BaseState(codec, "Starting") {}
+
     private:
         void OnStateEntered() override;
         void OnStateExited() override;
-        void OnMsgReceived(const MsgInfo &info) override;
+        void OnMsgReceived(const MsgInfo& info) override;
         int32_t AllocateBuffers();
         void OnCodecEvent(HdiCodecNamespace::CodecEventType event, uint32_t data1, uint32_t data2) override;
-        void OnShutDown(const MsgInfo &info) override;
+        void OnShutDown(const MsgInfo& info) override;
         void ReplyStartMsg(int32_t errCode);
         bool hasError_ = false;
     };
 
     struct RunningState : BaseState {
-        explicit RunningState(ImageCodec *codec) : BaseState(codec, "Running", RESUBMIT_BUFFER, RESUBMIT_BUFFER) {}
+        explicit RunningState(ImageCodec* codec) : BaseState(codec, "Running", RESUBMIT_BUFFER, RESUBMIT_BUFFER) {}
+
     private:
         void OnStateEntered() override;
-        void OnMsgReceived(const MsgInfo &info) override;
+        void OnMsgReceived(const MsgInfo& info) override;
         void OnCodecEvent(HdiCodecNamespace::CodecEventType event, uint32_t data1, uint32_t data2) override;
-        void OnShutDown(const MsgInfo &info) override;
+        void OnShutDown(const MsgInfo& info) override;
     };
 
     struct OutputPortChangedState : BaseState {
-        explicit OutputPortChangedState(ImageCodec *codec)
-            : BaseState(codec, "OutputPortChanged", RESUBMIT_BUFFER, FREE_BUFFER) {}
+        explicit OutputPortChangedState(ImageCodec* codec)
+            : BaseState(codec, "OutputPortChanged", RESUBMIT_BUFFER, FREE_BUFFER)
+        {}
+
     private:
         void OnStateEntered() override;
-        void OnMsgReceived(const MsgInfo &info) override;
+        void OnMsgReceived(const MsgInfo& info) override;
         void OnCodecEvent(HdiCodecNamespace::CodecEventType event, uint32_t data1, uint32_t data2) override;
-        void OnShutDown(const MsgInfo &info) override;
+        void OnShutDown(const MsgInfo& info) override;
         void HandleOutputPortDisabled();
         void HandleOutputPortEnabled();
     };
 
     struct StoppingState : BaseState {
-        explicit StoppingState(ImageCodec *codec) : BaseState(codec, "Stopping"),
-            omxNodeInIdleState_(false),
-            omxNodeIsChangingToLoadedState_(false) {}
+        explicit StoppingState(ImageCodec* codec)
+            : BaseState(codec, "Stopping"), omxNodeInIdleState_(false), omxNodeIsChangingToLoadedState_(false)
+        {}
+
     private:
         void OnStateEntered() override;
-        void OnMsgReceived(const MsgInfo &info) override;
+        void OnMsgReceived(const MsgInfo& info) override;
         void OnCodecEvent(HdiCodecNamespace::CodecEventType event, uint32_t data1, uint32_t data2) override;
-        void OnShutDown(const MsgInfo &info) override;
+        void OnShutDown(const MsgInfo& info) override;
         void ChangeStateIfWeOwnAllBuffers();
         void ChangeOmxNodeToLoadedState(bool forceToFreeBuffer);
         bool omxNodeInIdleState_;
@@ -377,27 +396,29 @@ private:
 
     class HdiCallback : public HdiCodecNamespace::ICodecCallback {
     public:
-        explicit HdiCallback(ImageCodec* codec) : codec_(codec) { }
+        explicit HdiCallback(ImageCodec* codec) : codec_(codec) {}
         virtual ~HdiCallback() = default;
         int32_t EventHandler(HdiCodecNamespace::CodecEventType event, const HdiCodecNamespace::EventInfo& info);
         int32_t EmptyBufferDone(int64_t appData, const HdiCodecNamespace::OmxCodecBuffer& buffer);
         int32_t FillBufferDone(int64_t appData, const HdiCodecNamespace::OmxCodecBuffer& buffer);
+
     private:
         ImageCodec* codec_;
     };
+
 private:
     int32_t DoSyncCall(MsgWhat msgType, std::function<void(ParamSP)> oper);
-    int32_t DoSyncCallAndGetReply(MsgWhat msgType, std::function<void(ParamSP)> oper, ParamSP &reply);
-    int32_t InitWithName(const std::string &name);
+    int32_t DoSyncCallAndGetReply(MsgWhat msgType, std::function<void(ParamSP)> oper, ParamSP& reply);
+    int32_t InitWithName(const std::string& name);
     void ReleaseComponent();
     void CleanUpOmxNode();
-    void ChangeOmxToTargetState(HdiCodecNamespace::CodecStateType &state,
-                                HdiCodecNamespace::CodecStateType targetState);
+    void ChangeOmxToTargetState(
+        HdiCodecNamespace::CodecStateType& state, HdiCodecNamespace::CodecStateType targetState);
     bool RollOmxBackToLoaded();
 
     int32_t ForceShutdown(int32_t generation);
     void SignalError(ImageCodecError err);
-    void DeferMessage(const MsgInfo &info);
+    void DeferMessage(const MsgInfo& info);
     void ProcessDeferredMessages();
     void ReplyToSyncMsgLater(const MsgInfo& msg);
     bool GetFirstSyncMsgToReply(MsgInfo& msg);

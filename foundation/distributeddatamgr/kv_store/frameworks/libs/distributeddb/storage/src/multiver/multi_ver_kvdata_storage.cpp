@@ -25,24 +25,24 @@
 
 namespace DistributedDB {
 namespace {
-    const uint8_t HASH_COUNT_MAGIC = '$';
-    const uint32_t EXPECT_ENTRIES_NUM = 2;
-    struct DatabaseIdentifierCfg {
-        std::string databaseDir;
-        std::string identifier;
-        std::string fileName;
-    };
-}
+const uint8_t HASH_COUNT_MAGIC = '$';
+const uint32_t EXPECT_ENTRIES_NUM = 2;
+struct DatabaseIdentifierCfg {
+    std::string databaseDir;
+    std::string identifier;
+    std::string fileName;
+};
+} // namespace
 
-static IKvDB *OpenKvDB(const DatabaseIdentifierCfg &config, CipherType type, const CipherPassword &passwd, int &errCode)
+static IKvDB* OpenKvDB(const DatabaseIdentifierCfg& config, CipherType type, const CipherPassword& passwd, int& errCode)
 {
-    IKvDBFactory *factory = IKvDBFactory::GetCurrent();
+    IKvDBFactory* factory = IKvDBFactory::GetCurrent();
     if (factory == nullptr) {
         LOGE("Failed to open IKvDB! Get factory failed.");
         return nullptr;
     }
 
-    IKvDB *kvDB = factory->CreateKvDb(LOCAL_KVDB_SQLITE, errCode);
+    IKvDB* kvDB = factory->CreateKvDb(LOCAL_KVDB_SQLITE, errCode);
     if (kvDB == nullptr) {
         LOGE("Create local kvdb failed:%d", errCode);
         return nullptr;
@@ -64,9 +64,9 @@ static IKvDB *OpenKvDB(const DatabaseIdentifierCfg &config, CipherType type, con
         return nullptr;
     }
     // Need to refactor in the future
-    int version = ((config.fileName == DBConstant::MULTI_VER_VALUE_STORE) ?
-        MULTI_VER_VALUESLICE_STORAGE_VERSION_CURRENT : MULTI_VER_METADATA_STORAGE_VERSION_CURRENT);
-    errCode = static_cast<SQLiteLocalKvDB *>(kvDB)->SetVersion(dbProperties, version);
+    int version = ((config.fileName == DBConstant::MULTI_VER_VALUE_STORE) ? MULTI_VER_VALUESLICE_STORAGE_VERSION_CURRENT
+                                                                          : MULTI_VER_METADATA_STORAGE_VERSION_CURRENT);
+    errCode = static_cast<SQLiteLocalKvDB*>(kvDB)->SetVersion(dbProperties, version);
     if (errCode != E_OK) {
         LOGE("[KvStorage][OpenDB] SetVersion fail, errCode=%d.", errCode);
         RefObject::KillAndDecObjRef(kvDB);
@@ -77,7 +77,7 @@ static IKvDB *OpenKvDB(const DatabaseIdentifierCfg &config, CipherType type, con
     return kvDB;
 }
 
-static int PutData(IKvDBConnection *kvDBConnection, const Key &key, const Value &value)
+static int PutData(IKvDBConnection* kvDBConnection, const Key& key, const Value& value)
 {
     if (kvDBConnection == nullptr) {
         return -E_INVALID_DB;
@@ -96,7 +96,7 @@ static int PutData(IKvDBConnection *kvDBConnection, const Key &key, const Value 
     return errCode;
 }
 
-static int DeleteData(IKvDBConnection *kvDBConnection, const Key &key)
+static int DeleteData(IKvDBConnection* kvDBConnection, const Key& key)
 {
     if (kvDBConnection == nullptr) {
         return -E_INVALID_DB;
@@ -115,7 +115,7 @@ static int DeleteData(IKvDBConnection *kvDBConnection, const Key &key)
     return errCode;
 }
 
-static int GetData(const IKvDBConnection *kvDBConnection, const Key &key, Value &value)
+static int GetData(const IKvDBConnection* kvDBConnection, const Key& key, Value& value)
 {
     if (kvDBConnection == nullptr) {
         return -E_INVALID_DB;
@@ -134,7 +134,7 @@ static int GetData(const IKvDBConnection *kvDBConnection, const Key &key, Value 
     return errCode;
 }
 
-static int GetEntries(const IKvDBConnection *kvDBConnection, const Key &keyPrefix, std::vector<Entry> &entries)
+static int GetEntries(const IKvDBConnection* kvDBConnection, const Key& keyPrefix, std::vector<Entry>& entries)
 {
     if (kvDBConnection == nullptr) {
         return -E_INVALID_DB;
@@ -153,10 +153,10 @@ static int GetEntries(const IKvDBConnection *kvDBConnection, const Key &keyPrefi
     return errCode;
 }
 
-static int GetSliceCount(std::vector<Entry> &&entries, uint32_t &count)
+static int GetSliceCount(std::vector<Entry>&& entries, uint32_t& count)
 {
-    std::vector<uint8_t> buffer = (entries[0].key.size() > entries[1].key.size()) ?
-        std::move(entries[0].value) : std::move(entries[1].value);
+    std::vector<uint8_t> buffer =
+        (entries[0].key.size() > entries[1].key.size()) ? std::move(entries[0].value) : std::move(entries[1].value);
     Parcel parcel(buffer.data(), buffer.size());
     uint32_t size = parcel.ReadUInt32(count);
     if (size != sizeof(count) || parcel.IsError()) {
@@ -166,7 +166,7 @@ static int GetSliceCount(std::vector<Entry> &&entries, uint32_t &count)
     return E_OK;
 }
 
-static int PutSliceCount(IKvDBConnection *kvDBConnection, const Key &sliceKey, uint32_t count)
+static int PutSliceCount(IKvDBConnection* kvDBConnection, const Key& sliceKey, uint32_t count)
 {
     Key countKey(sliceKey);
     countKey.push_back(HASH_COUNT_MAGIC);
@@ -184,7 +184,7 @@ static int PutSliceCount(IKvDBConnection *kvDBConnection, const Key &sliceKey, u
     return errCode;
 }
 
-static int PutSlice(IKvDBConnection *kvDBConnection, const Key &key, const Value &value, bool isAddCount)
+static int PutSlice(IKvDBConnection* kvDBConnection, const Key& key, const Value& value, bool isAddCount)
 {
     std::vector<Entry> entries;
     int errCode = GetEntries(kvDBConnection, key, entries);
@@ -214,7 +214,7 @@ static int PutSlice(IKvDBConnection *kvDBConnection, const Key &key, const Value
     }
 }
 
-static int DeleteSlice(IKvDBConnection *kvDBConnection, const Key &key)
+static int DeleteSlice(IKvDBConnection* kvDBConnection, const Key& key)
 {
     std::vector<Entry> entries;
     int errCode = GetEntries(kvDBConnection, key, entries);
@@ -246,10 +246,7 @@ static int DeleteSlice(IKvDBConnection *kvDBConnection, const Key &key)
 }
 
 MultiVerKvDataStorage::MultiVerKvDataStorage()
-    : kvStorage_(nullptr),
-      metaStorage_(nullptr),
-      kvStorageConnection_(nullptr),
-      metaStorageConnection_(nullptr)
+    : kvStorage_(nullptr), metaStorage_(nullptr), kvStorageConnection_(nullptr), metaStorageConnection_(nullptr)
 {}
 
 MultiVerKvDataStorage::~MultiVerKvDataStorage()
@@ -257,7 +254,7 @@ MultiVerKvDataStorage::~MultiVerKvDataStorage()
     Close();
 }
 
-int MultiVerKvDataStorage::CheckVersion(const Property &property, bool &isDbAllExist) const
+int MultiVerKvDataStorage::CheckVersion(const Property& property, bool& isDbAllExist) const
 {
     int metaDataVer = 0;
     int valueSliceVer = 0;
@@ -270,8 +267,8 @@ int MultiVerKvDataStorage::CheckVersion(const Property &property, bool &isDbAllE
     }
     if (isMetaDbExist != isSliceDbExist) {
         // In case failure happens during open progress, some dbFile will not exist, we should recover from this
-        LOGW("[KvStorage][CheckVer] Detect File Lost, isMetaDbExist=%d, isSliceDbExist=%d.",
-            isMetaDbExist, isSliceDbExist);
+        LOGW("[KvStorage][CheckVer] Detect File Lost, isMetaDbExist=%d, isSliceDbExist=%d.", isMetaDbExist,
+            isSliceDbExist);
     }
     isDbAllExist = isMetaDbExist && isSliceDbExist;
     if (!isMetaDbExist && !isSliceDbExist) {
@@ -289,10 +286,10 @@ int MultiVerKvDataStorage::CheckVersion(const Property &property, bool &isDbAllE
     return E_OK;
 }
 
-int MultiVerKvDataStorage::GetVersion(const Property &property, int &metaVer, bool &isMetaDbExist,
-    int &sliceVer, bool &isSliceDbExist) const
+int MultiVerKvDataStorage::GetVersion(
+    const Property& property, int& metaVer, bool& isMetaDbExist, int& sliceVer, bool& isSliceDbExist) const
 {
-    SQLiteLocalKvDB *localKvdb = new (std::nothrow) SQLiteLocalKvDB();
+    SQLiteLocalKvDB* localKvdb = new (std::nothrow) SQLiteLocalKvDB();
     if (localKvdb == nullptr) {
         return -E_INVALID_DB;
     }
@@ -326,11 +323,11 @@ int MultiVerKvDataStorage::GetVersion(const Property &property, int &metaVer, bo
     return E_OK;
 }
 
-int MultiVerKvDataStorage::Open(const Property &property)
+int MultiVerKvDataStorage::Open(const Property& property)
 {
     int errCode = E_OK;
     if (kvStorage_ == nullptr) {
-        DatabaseIdentifierCfg config = {property.dataDir, property.identifierName, DBConstant::MULTI_VER_VALUE_STORE};
+        DatabaseIdentifierCfg config = { property.dataDir, property.identifierName, DBConstant::MULTI_VER_VALUE_STORE };
         kvStorage_ = OpenKvDB(config, property.cipherType, property.passwd, errCode);
         if (kvStorage_ == nullptr) {
             LOGE("open kv storage failed");
@@ -339,7 +336,7 @@ int MultiVerKvDataStorage::Open(const Property &property)
     }
 
     if (metaStorage_ == nullptr) {
-        DatabaseIdentifierCfg config = {property.dataDir, property.identifierName, DBConstant::MULTI_VER_META_STORE};
+        DatabaseIdentifierCfg config = { property.dataDir, property.identifierName, DBConstant::MULTI_VER_META_STORE };
         metaStorage_ = OpenKvDB(config, property.cipherType, property.passwd, errCode);
         if (metaStorage_ == nullptr) {
             LOGE("open meta storage failed");
@@ -387,24 +384,24 @@ void MultiVerKvDataStorage::Close()
     }
 }
 
-int MultiVerKvDataStorage::PutMetaData(const Key &key, const Value &value)
+int MultiVerKvDataStorage::PutMetaData(const Key& key, const Value& value)
 {
     return PutData(metaStorageConnection_, key, value);
 }
 
-int MultiVerKvDataStorage::GetMetaData(const Key &key, Value &value) const
+int MultiVerKvDataStorage::GetMetaData(const Key& key, Value& value) const
 {
     return GetData(metaStorageConnection_, key, value);
 }
 
-int MultiVerKvDataStorage::RunRekeyLogic(CipherType type, const CipherPassword &passwd)
+int MultiVerKvDataStorage::RunRekeyLogic(CipherType type, const CipherPassword& passwd)
 {
-    int errCode = static_cast<SQLiteLocalKvDB *>(kvStorage_)->RunRekeyLogic(type, passwd);
+    int errCode = static_cast<SQLiteLocalKvDB*>(kvStorage_)->RunRekeyLogic(type, passwd);
     if (errCode != E_OK) {
         LOGE("value storage rekey failed:%d", errCode);
         return errCode;
     }
-    errCode = static_cast<SQLiteLocalKvDB *>(metaStorage_)->RunRekeyLogic(type, passwd);
+    errCode = static_cast<SQLiteLocalKvDB*>(metaStorage_)->RunRekeyLogic(type, passwd);
     if (errCode != E_OK) {
         LOGE("meta storage rekey failed:%d", errCode);
         return errCode;
@@ -412,18 +409,18 @@ int MultiVerKvDataStorage::RunRekeyLogic(CipherType type, const CipherPassword &
     return E_OK;
 }
 
-int MultiVerKvDataStorage::RunExportLogic(CipherType type, const CipherPassword &passwd, const std::string &dbDir) const
+int MultiVerKvDataStorage::RunExportLogic(CipherType type, const CipherPassword& passwd, const std::string& dbDir) const
 {
     // execute export
     std::string valueDbName = dbDir + "/value_storage.db";
-    int errCode = static_cast<SQLiteLocalKvDB *>(kvStorage_)->RunExportLogic(type, passwd, valueDbName);
+    int errCode = static_cast<SQLiteLocalKvDB*>(kvStorage_)->RunExportLogic(type, passwd, valueDbName);
     if (errCode != E_OK) {
         LOGE("value storage export failed:%d", errCode);
         return errCode;
     }
 
     std::string metaDbName = dbDir + "/meta_storage.db";
-    errCode = static_cast<SQLiteLocalKvDB *>(metaStorage_)->RunExportLogic(type, passwd, metaDbName);
+    errCode = static_cast<SQLiteLocalKvDB*>(metaStorage_)->RunExportLogic(type, passwd, metaDbName);
     if (errCode != E_OK) {
         LOGE("meta storage export failed:%d", errCode);
         return errCode;
@@ -431,7 +428,7 @@ int MultiVerKvDataStorage::RunExportLogic(CipherType type, const CipherPassword 
     return E_OK;
 }
 
-int MultiVerKvDataStorage::BackupCurrentDatabase(const Property &property, const std::string &dir)
+int MultiVerKvDataStorage::BackupCurrentDatabase(const Property& property, const std::string& dir)
 {
     KvDBProperties dbProperties;
     dbProperties.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
@@ -449,8 +446,8 @@ int MultiVerKvDataStorage::BackupCurrentDatabase(const Property &property, const
     return SQLiteLocalKvDB::BackupCurrentDatabase(dbProperties, dir);
 }
 
-int MultiVerKvDataStorage::ImportDatabase(const Property &property, const std::string &dir,
-    const CipherPassword &passwd)
+int MultiVerKvDataStorage::ImportDatabase(
+    const Property& property, const std::string& dir, const CipherPassword& passwd)
 {
     KvDBProperties dbProperties;
     dbProperties.SetBoolProp(KvDBProperties::CREATE_IF_NECESSARY, true);
@@ -468,7 +465,7 @@ int MultiVerKvDataStorage::ImportDatabase(const Property &property, const std::s
     return SQLiteLocalKvDB::ImportDatabase(dbProperties, dir, passwd);
 }
 
-SliceTransaction *MultiVerKvDataStorage::GetSliceTransaction(bool isWrite, int &errCode)
+SliceTransaction* MultiVerKvDataStorage::GetSliceTransaction(bool isWrite, int& errCode)
 {
     auto connect = kvStorage_->GetDBConnection(errCode);
     if (connect == nullptr) {
@@ -484,7 +481,7 @@ SliceTransaction *MultiVerKvDataStorage::GetSliceTransaction(bool isWrite, int &
     return transaction;
 }
 
-void MultiVerKvDataStorage::ReleaseSliceTransaction(SliceTransaction *&transaction)
+void MultiVerKvDataStorage::ReleaseSliceTransaction(SliceTransaction*& transaction)
 {
     if (transaction == nullptr) {
         return;
@@ -495,13 +492,9 @@ void MultiVerKvDataStorage::ReleaseSliceTransaction(SliceTransaction *&transacti
     return;
 }
 
-SliceTransaction::SliceTransaction(bool isWrite, IKvDBConnection *connect)
-    : isWrite_(isWrite),
-      connect_(connect)
-{}
+SliceTransaction::SliceTransaction(bool isWrite, IKvDBConnection* connect) : isWrite_(isWrite), connect_(connect) {}
 
-SliceTransaction::~SliceTransaction()
-{}
+SliceTransaction::~SliceTransaction() {}
 
 int SliceTransaction::Close()
 {
@@ -511,7 +504,7 @@ int SliceTransaction::Close()
     return connect_->Close();
 }
 
-int SliceTransaction::PutData(const Key &key, const Value &value, bool isAddCount)
+int SliceTransaction::PutData(const Key& key, const Value& value, bool isAddCount)
 {
     if (!isWrite_) {
         return -E_INVALID_CONNECTION;
@@ -519,12 +512,12 @@ int SliceTransaction::PutData(const Key &key, const Value &value, bool isAddCoun
     return PutSlice(connect_, key, value, isAddCount);
 }
 
-int SliceTransaction::GetData(const Key &key, Value &value) const
+int SliceTransaction::GetData(const Key& key, Value& value) const
 {
     return ::DistributedDB::GetData(connect_, key, value);
 }
 
-int SliceTransaction::DeleteData(const Key &key)
+int SliceTransaction::DeleteData(const Key& key)
 {
     if (!isWrite_) {
         return -E_INVALID_CONNECTION;

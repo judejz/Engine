@@ -108,9 +108,9 @@ napi_value WatcherNExporter::Start(napi_env env, napi_callback_info info)
     auto cbCompl = [](napi_env env, NError err) -> NVal {
         if (err) {
             HILOGE("Failed to execute complete.");
-            return {env, err.GetNapiErr(env)};
+            return { env, err.GetNapiErr(env) };
         }
-        return {NVal::CreateUndefined(env)};
+        return { NVal::CreateUndefined(env) };
     };
 
     const string procedureName = "FileIOStartWatcher";
@@ -118,15 +118,15 @@ napi_value WatcherNExporter::Start(napi_env env, napi_callback_info info)
     return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbCompl).val_;
 }
 
-static void WatcherCallbackComplete(uv_work_t *work, int stat)
+static void WatcherCallbackComplete(uv_work_t* work, int stat)
 {
     if (work == nullptr) {
         HILOGE("Failed to get uv_queue_work pointer");
         return;
     }
 
-    WatcherNExporter::JSCallbackContext *callbackContext =
-        reinterpret_cast<WatcherNExporter::JSCallbackContext *>(work->data);
+    WatcherNExporter::JSCallbackContext* callbackContext =
+        reinterpret_cast<WatcherNExporter::JSCallbackContext*>(work->data);
     do {
         if (callbackContext == nullptr) {
             HILOGE("Failed to create context pointer");
@@ -162,10 +162,10 @@ static void WatcherCallbackComplete(uv_work_t *work, int stat)
     delete work;
 }
 
-void WatcherNExporter::WatcherCallback(napi_env env, NRef &callback, const std::string &fileName,
-                                       const uint32_t &event, const uint32_t &cookie)
+void WatcherNExporter::WatcherCallback(
+    napi_env env, NRef& callback, const std::string& fileName, const uint32_t& event, const uint32_t& cookie)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env, &loop);
     if (loop == nullptr) {
         HILOGE("Failed to get uv event loop");
@@ -175,13 +175,13 @@ void WatcherNExporter::WatcherCallback(napi_env env, NRef &callback, const std::
         HILOGE("Failed to parse watcher callback");
         return;
     }
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     if (work == nullptr) {
         HILOGE("Failed to create uv_work_t pointer");
         return;
     }
 
-    JSCallbackContext *callbackContext = new (std::nothrow) JSCallbackContext(callback);
+    JSCallbackContext* callbackContext = new (std::nothrow) JSCallbackContext(callback);
     if (callbackContext == nullptr) {
         delete work;
         return;
@@ -190,9 +190,9 @@ void WatcherNExporter::WatcherCallback(napi_env env, NRef &callback, const std::
     callbackContext->fileName_ = fileName;
     callbackContext->event_ = event;
     callbackContext->cookie_ = cookie;
-    work->data = reinterpret_cast<void *>(callbackContext);
+    work->data = reinterpret_cast<void*>(callbackContext);
     int ret = uv_queue_work(
-        loop, work, [](uv_work_t *work) {}, reinterpret_cast<uv_after_work_cb>(WatcherCallbackComplete));
+        loop, work, [](uv_work_t* work) {}, reinterpret_cast<uv_after_work_cb>(WatcherCallbackComplete));
     if (ret != 0) {
         HILOGE("Failed to execute libuv work queue, ret: %{public}d", ret);
         delete callbackContext;

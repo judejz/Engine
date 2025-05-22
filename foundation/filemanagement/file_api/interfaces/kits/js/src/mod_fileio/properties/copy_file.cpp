@@ -43,7 +43,7 @@ struct FileInfo {
     FDGuard fdg;
 };
 
-static UniError CopyFileCore(FileInfo &srcFile, FileInfo &destFile)
+static UniError CopyFileCore(FileInfo& srcFile, FileInfo& destFile)
 {
     if (srcFile.isPath) {
         int ret = open(srcFile.path.get(), O_RDONLY);
@@ -86,7 +86,7 @@ static UniError CopyFileCore(FileInfo &srcFile, FileInfo &destFile)
     return UniError(ERRNO_NOERR);
 }
 
-static tuple<bool, int32_t> ParseJsModeAndProm(napi_env env, const NFuncArg &funcArg)
+static tuple<bool, int32_t> ParseJsModeAndProm(napi_env env, const NFuncArg& funcArg)
 {
     bool succ = false;
     int32_t mode = 0;
@@ -103,15 +103,15 @@ static tuple<bool, FileInfo> ParseJsOperand(napi_env env, NVal pathOrFdFromJsArg
 {
     auto [isPath, path, ignore] = pathOrFdFromJsArg.ToUTF8StringPath();
     if (isPath) {
-        return {true, FileInfo{true, move(path), {}}};
+        return { true, FileInfo { true, move(path), {} } };
     }
 
     auto [isFd, fd] = pathOrFdFromJsArg.ToInt32();
     if (isFd && fd > 0) {
-        return {true, FileInfo{false, {}, {fd, false}}};
+        return { true, FileInfo { false, {}, { fd, false } } };
     }
 
-    return {false, FileInfo{false, {}, {}}};
+    return { false, FileInfo { false, {}, {} } };
 };
 
 napi_value CopyFile::Sync(napi_env env, napi_callback_info info)
@@ -122,8 +122,8 @@ napi_value CopyFile::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto [succSrc, src] = ParseJsOperand(env, {env, funcArg[NARG_POS::FIRST]});
-    auto [succDest, dest] = ParseJsOperand(env, {env, funcArg[NARG_POS::SECOND]});
+    auto [succSrc, src] = ParseJsOperand(env, { env, funcArg[NARG_POS::FIRST] });
+    auto [succDest, dest] = ParseJsOperand(env, { env, funcArg[NARG_POS::SECOND] });
     if (!succSrc || !succDest) {
         UniError(EINVAL).ThrowErr(env, "The first/second argument requires filepath/fd");
         return nullptr;
@@ -164,8 +164,8 @@ napi_value CopyFile::Async(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto [succSrc, src] = ParseJsOperand(env, {env, funcArg[NARG_POS::FIRST]});
-    auto [succDest, dest] = ParseJsOperand(env, {env, funcArg[NARG_POS::SECOND]});
+    auto [succSrc, src] = ParseJsOperand(env, { env, funcArg[NARG_POS::FIRST] });
+    auto [succDest, dest] = ParseJsOperand(env, { env, funcArg[NARG_POS::SECOND] });
     if (!succSrc || !succDest) {
         UniError(EINVAL).ThrowErr(env, "The first/second argument requires filepath/fd");
         return nullptr;
@@ -177,24 +177,23 @@ napi_value CopyFile::Async(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto cbExec = [para = make_shared<Para>(move(src), move(dest))](napi_env env) -> UniError {
-        return CopyFileCore(para->src_, para->dest_);
-    };
+    auto cbExec = [para = make_shared<Para>(move(src), move(dest))](
+                      napi_env env) -> UniError { return CopyFileCore(para->src_, para->dest_); };
 
     auto cbCompl = [](napi_env env, UniError err) -> NVal {
         if (err) {
             if (err.GetErrno(ERR_CODE_SYSTEM_POSIX) == ENAMETOOLONG) {
-                return {env, err.GetNapiErr(env, "Filename too long")};
+                return { env, err.GetNapiErr(env, "Filename too long") };
             }
-            return {env, err.GetNapiErr(env)};
+            return { env, err.GetNapiErr(env) };
         }
-        return {NVal::CreateUndefined(env)};
+        return { NVal::CreateUndefined(env) };
     };
 
     const string procedureName = "FileIOCopyFile";
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbCompl).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH)]);

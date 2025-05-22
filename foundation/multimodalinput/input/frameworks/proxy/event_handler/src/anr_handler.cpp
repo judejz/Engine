@@ -42,8 +42,8 @@ ANRHandler::~ANRHandler() {}
 void ANRHandler::SetLastProcessedEventId(int32_t eventType, int32_t eventId, int64_t actionTime)
 {
     CALL_DEBUG_ENTER;
-    MMI_HILOGD("Processed event type:%{public}d, id:%{public}d, actionTime:%{public}" PRId64, eventType, eventId,
-        actionTime);
+    MMI_HILOGD(
+        "Processed event type:%{public}d, id:%{public}d, actionTime:%{public}" PRId64, eventType, eventId, actionTime);
     SendEvent(eventType, eventId);
 }
 
@@ -60,9 +60,7 @@ void ANRHandler::MarkProcessed(int32_t eventType, int32_t eventId)
 void ANRHandler::SendEvent(int32_t eventType, int32_t eventId)
 {
     CALL_DEBUG_ENTER;
-    auto task = [this, eventType, eventId] {
-        MarkProcessed(eventType, eventId);
-    };
+    auto task = [this, eventType, eventId] { MarkProcessed(eventType, eventId); };
     ffrt::submit(task, {}, {}, ffrt::task_attr().qos(ffrt::qos_user_initiated));
 }
 

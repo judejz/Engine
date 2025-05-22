@@ -23,7 +23,7 @@ namespace OHOS::Rosen {
 // defined in js_window_utils.cpp
 void ConvertJSSystemBarStyleToSystemBarProperties(napi_env env, napi_value jsObject,
     std::map<WindowType, SystemBarProperty>& properties, std::map<WindowType, SystemBarPropertyFlag>& propertyFlags);
-}
+} // namespace OHOS::Rosen
 
 namespace {
 std::string GetStatusBarContentColor(
@@ -45,16 +45,15 @@ std::string GetStatusBarContentColorFlag(
     }
     return it->second.contentColorFlag ? "true" : "false";
 }
-}
+} // namespace
 
 namespace OHOS::Ace {
 RefPtr<SystemBarStyle> SystemBarStyle::CreateStyleFromJsObj(void* env, void* value)
 {
     auto style = AceType::MakeRefPtr<SystemBarStyleOhos>();
     CHECK_NULL_RETURN(style, nullptr);
-    Rosen::ConvertJSSystemBarStyleToSystemBarProperties(
-        reinterpret_cast<napi_env>(env), reinterpret_cast<napi_value>(value),
-        style->properties_, style->propertyFlags_);
+    Rosen::ConvertJSSystemBarStyleToSystemBarProperties(reinterpret_cast<napi_env>(env),
+        reinterpret_cast<napi_value>(value), style->properties_, style->propertyFlags_);
     TAG_LOGD(AceLogTag::ACE_NAVIGATION, "style from JsObj, color: %{public}s, flag: %{public}s",
         GetStatusBarContentColor(style->properties_).c_str(),
         GetStatusBarContentColorFlag(style->propertyFlags_).c_str());

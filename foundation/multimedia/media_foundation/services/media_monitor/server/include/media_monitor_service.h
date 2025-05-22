@@ -69,24 +69,25 @@ public:
     void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
     void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
 
-    int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
+    int32_t Dump(int32_t fd, const std::vector<std::u16string>& args) override;
 
-    void WriteLogMsg(std::shared_ptr<EventBean> &bean)  override;
+    void WriteLogMsg(std::shared_ptr<EventBean>& bean) override;
 
-    int32_t GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> &perferredDevices) override;
+    int32_t GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices) override;
 
     int32_t SetMediaParameters(const std::string& dumpType, const std::string& dumpEnable) override;
 
-    int32_t WriteAudioBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer) override;
+    int32_t WriteAudioBuffer(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer) override;
 
-    int32_t GetInputBuffer(std::shared_ptr<AVBuffer> &buffer, int32_t size) override;
+    int32_t GetInputBuffer(std::shared_ptr<AVBuffer>& buffer, int32_t size) override;
 
     int32_t InputBufferFilled(std::string fileName, uint64_t bufferId) override;
+
 private:
     MediaMonitorService();
     void MessageLoopFunc();
-    void GetMessageFromQueue(std::shared_ptr<EventBean> &message);
-    void AddMessageToQueue(std::shared_ptr<EventBean> &message);
+    void GetMessageFromQueue(std::shared_ptr<EventBean>& message);
+    void AddMessageToQueue(std::shared_ptr<EventBean>& message);
     void AudioEncodeDump();
 
     EventAggregate& eventAggregate_;
@@ -103,11 +104,11 @@ private:
     void DumpFileClear();
     void DumpBufferClear();
     void HistoryFilesHandle();
-    void AudioBufferRelease(std::shared_ptr<AVBuffer> &buffer);
-    bool DeleteHistoryFile(const std::string &filePath);
-    void DumpBufferWrite(std::queue<std::pair<std::string, std::shared_ptr<AVBuffer>>> &bufferQueue);
-    void AddBufferToQueue(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer);
-    void WriteBufferFromQueue(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer);
+    void AudioBufferRelease(std::shared_ptr<AVBuffer>& buffer);
+    bool DeleteHistoryFile(const std::string& filePath);
+    void DumpBufferWrite(std::queue<std::pair<std::string, std::shared_ptr<AVBuffer>>>& bufferQueue);
+    void AddBufferToQueue(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer);
+    void WriteBufferFromQueue(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer);
     bool isDumpExit_ = false;
     bool dumpEnable_ = false;
     std::mutex paramMutex_;

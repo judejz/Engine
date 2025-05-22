@@ -45,7 +45,7 @@ void RunNormalEncoder()
 
 bool g_needRunNormalEncoder = true;
 namespace OHOS {
-bool EncoderAPI11FuzzTest(const uint8_t *data, size_t size)
+bool EncoderAPI11FuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int32_t)) {
         return false;
@@ -55,8 +55,8 @@ bool EncoderAPI11FuzzTest(const uint8_t *data, size_t size)
         RunNormalEncoder();
     }
     bool result = false;
-    int32_t data2 = *reinterpret_cast<const int32_t *>(data);
-    VEncAPI11FuzzSample *vEncSample = new VEncAPI11FuzzSample();
+    int32_t data2 = *reinterpret_cast<const int32_t*>(data);
+    VEncAPI11FuzzSample* vEncSample = new VEncAPI11FuzzSample();
 
     vEncSample->CreateVideoEncoder();
     vEncSample->SetVideoEncoderCallback();
@@ -82,7 +82,7 @@ bool EncoderAPI11FuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::EncoderAPI11FuzzTest(data, size);

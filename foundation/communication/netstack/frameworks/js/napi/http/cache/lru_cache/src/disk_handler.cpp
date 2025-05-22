@@ -23,7 +23,7 @@
 namespace OHOS::NetStack::Http {
 DiskHandler::DiskHandler(std::string fileName) : fileName_(std::move(fileName)) {}
 
-void DiskHandler::Write(const std::string &str)
+void DiskHandler::Write(const std::string& str)
 {
     std::lock_guard<std::mutex> guard(mutex_);
     std::ofstream w(fileName_);

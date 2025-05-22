@@ -42,7 +42,7 @@ public:
 #ifndef USE_FAST_TASKPOOL
     void PushTask(const TaskFunc& task);
 #else
-    template <typename T, typename... Args>
+    template<typename T, typename... Args>
     void PushTask(Args&&... args)
     {
         CHECK_NULL_VOID(fastTaskPool_);
@@ -111,6 +111,7 @@ public:
 
     void Reset();
     std::string GetDumpInfo();
+
 private:
     void ImageObjReady(const RefPtr<Ace::ImageObject>& imageObj) override;
     void ImageObjFailed() override;

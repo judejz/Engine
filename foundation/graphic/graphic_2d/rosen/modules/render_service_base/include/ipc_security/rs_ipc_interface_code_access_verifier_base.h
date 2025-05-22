@@ -47,6 +47,7 @@ public:
     static void GetAccessType(bool& isTokenTypeValid, bool& isNonSystemAppCalling);
 
     static bool IsSystemCalling(const std::string& callingCode);
+
 protected:
     /* this class cannot be instantiated */
     RSInterfaceCodeAccessVerifierBase() = default;
@@ -76,7 +77,6 @@ private:
     /* specify the communal verification rules in the base class */
     bool IsCommonVerificationPassed(CodeUnderlyingType code);
     std::unordered_map<CodeUnderlyingType, std::vector<std::string>> interfacePermissions_;
-
 };
 } // namespace Rosen
 } // namespace OHOS

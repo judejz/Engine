@@ -94,7 +94,10 @@ public:
     {
         return needsUpdate_;
     }
-    bool IsFullUpdate() const { return !useNewPipeline_; }
+    bool IsFullUpdate() const
+    {
+        return !useNewPipeline_;
+    }
 
     void SetRenderDoneCallback(std::function<void()> callback)
     {
@@ -119,7 +122,10 @@ public:
         return isFirstRender_;
     }
 
-    bool IsUseNewPipeline() const { return useNewPipeline_; }
+    bool IsUseNewPipeline() const
+    {
+        return useNewPipeline_;
+    }
 
     /**
      * During render function execution, the child customview with same id will

@@ -61,25 +61,25 @@ public:
 
     virtual ~IMediaKeySystemService() = default;
     virtual int32_t Release() = 0;
-    virtual int32_t GenerateKeySystemRequest(std::vector<uint8_t> &request, std::string &defaultUrl) = 0;
-    virtual int32_t ProcessKeySystemResponse(const std::vector<uint8_t> &response) = 0;
-    virtual int32_t SetConfigurationString(std::string &configName, std::string &value) = 0;
-    virtual int32_t GetConfigurationString(std::string &configName, std::string &value) = 0;
-    virtual int32_t SetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value) = 0;
-    virtual int32_t GetConfigurationByteArray(std::string &configName, std::vector<uint8_t> &value) = 0;
+    virtual int32_t GenerateKeySystemRequest(std::vector<uint8_t>& request, std::string& defaultUrl) = 0;
+    virtual int32_t ProcessKeySystemResponse(const std::vector<uint8_t>& response) = 0;
+    virtual int32_t SetConfigurationString(std::string& configName, std::string& value) = 0;
+    virtual int32_t GetConfigurationString(std::string& configName, std::string& value) = 0;
+    virtual int32_t SetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value) = 0;
+    virtual int32_t GetConfigurationByteArray(std::string& configName, std::vector<uint8_t>& value) = 0;
     virtual int32_t CreateMediaKeySession(IMediaKeySessionService::ContentProtectionLevel securityLevel,
-        sptr<IMediaKeySessionService> &keySessionProxy) = 0;
-    virtual int32_t GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue> &metrics) = 0;
-    virtual int32_t GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel *securityLevel) = 0;
-    virtual int32_t GetCertificateStatus(IMediaKeySystemService::CertificateStatus *certStatus) = 0;
-    virtual int32_t GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>> &licenseIds) = 0;
-    virtual int32_t GetOfflineMediaKeyStatus(std::vector<uint8_t> &licenseId,
-        IMediaKeySessionService::OfflineMediaKeyStatus &status) = 0;
-    virtual int32_t ClearOfflineMediaKeys(std::vector<uint8_t> &licenseId) = 0;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t SetCallback(sptr<IMediaKeySystemServiceCallback> &callback) = 0;
+        sptr<IMediaKeySessionService>& keySessionProxy) = 0;
+    virtual int32_t GetStatistics(std::vector<IMediaKeySystemService::MetircKeyValue>& metrics) = 0;
+    virtual int32_t GetMaxContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel* securityLevel) = 0;
+    virtual int32_t GetCertificateStatus(IMediaKeySystemService::CertificateStatus* certStatus) = 0;
+    virtual int32_t GetOfflineMediaKeyIds(std::vector<std::vector<uint8_t>>& licenseIds) = 0;
+    virtual int32_t GetOfflineMediaKeyStatus(
+        std::vector<uint8_t>& licenseId, IMediaKeySessionService::OfflineMediaKeyStatus& status) = 0;
+    virtual int32_t ClearOfflineMediaKeys(std::vector<uint8_t>& licenseId) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
+    virtual int32_t SetCallback(sptr<IMediaKeySystemServiceCallback>& callback) = 0;
     DECLARE_INTERFACE_DESCRIPTOR(u"IMediaKeySystemSystemService");
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // OHOS_DRM_I_MEDIA_KEY_SYSTEM_SERVICE_H

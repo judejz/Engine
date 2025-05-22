@@ -252,8 +252,8 @@ class TitleBarMenuBuilder : public virtual AceType, public virtual CommonBuilder
 
 public:
     explicit TitleBarMenuBuilder(const RefPtr<NavigationBarData>& data)
-        : CommonBuilder(data->theme), menu_(data->menu), imageFill_(data->imageFill),
-          allMenuItems_(data->allMenuItems) {}
+        : CommonBuilder(data->theme), menu_(data->menu), imageFill_(data->imageFill), allMenuItems_(data->allMenuItems)
+    {}
     ~TitleBarMenuBuilder() = default;
 
     const std::map<std::string, NavigationBarComponent::MenuItemInBar>& GetMenuItemsInBar() const

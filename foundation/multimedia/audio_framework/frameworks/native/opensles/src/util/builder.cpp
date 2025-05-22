@@ -15,15 +15,14 @@
 
 #include <common.h>
 
-SLresult SLAPIENTRY slCreateEngine(SLObjectItf *pEngine, SLuint32 numOptions,
-    const SLEngineOption *pEngineOptions, SLuint32 numInterfaces,
-    const SLInterfaceID *pInterfaceIds, const SLboolean *pInterfaceRequired)
+SLresult SLAPIENTRY slCreateEngine(SLObjectItf* pEngine, SLuint32 numOptions, const SLEngineOption* pEngineOptions,
+    SLuint32 numInterfaces, const SLInterfaceID* pInterfaceIds, const SLboolean* pInterfaceRequired)
 {
     if (pEngine == nullptr) {
         return SL_RESULT_PARAMETER_INVALID;
     }
-    ClassTable *engineClass = ObjectIdToClass(SL_OBJECTID_ENGINE);
-    CEngine *thiz = (CEngine *) Construct(engineClass, nullptr);
+    ClassTable* engineClass = ObjectIdToClass(SL_OBJECTID_ENGINE);
+    CEngine* thiz = (CEngine*)Construct(engineClass, nullptr);
     if (thiz == nullptr) {
         return SL_RESULT_PARAMETER_INVALID;
     }
@@ -33,33 +32,33 @@ SLresult SLAPIENTRY slCreateEngine(SLObjectItf *pEngine, SLuint32 numOptions,
     return SL_RESULT_SUCCESS;
 }
 
-ClassTable *ObjectIdToClass(SLuint32 objectId)
+ClassTable* ObjectIdToClass(SLuint32 objectId)
 {
-    ClassTable *classTable = nullptr;
+    ClassTable* classTable = nullptr;
     if (objectId == SL_OBJECTID_ENGINE) {
-        classTable = (ClassTable *) &EngineTab;
+        classTable = (ClassTable*)&EngineTab;
     } else if (objectId == SL_OBJECTID_AUDIOPLAYER) {
-        classTable = (ClassTable *) &AudioPlayerTab;
+        classTable = (ClassTable*)&AudioPlayerTab;
     } else if (objectId == SL_OBJECTID_AUDIORECORDER) {
-        classTable = (ClassTable *) &AudioRecorderTab;
+        classTable = (ClassTable*)&AudioRecorderTab;
     } else if (objectId == SL_OBJECTID_OUTPUTMIX) {
-        classTable = (ClassTable *) &OutputMixTab;
+        classTable = (ClassTable*)&OutputMixTab;
     }
     return classTable;
 }
 
-IObject *Construct(const ClassTable *classTable, SLEngineItf engine)
+IObject* Construct(const ClassTable* classTable, SLEngineItf engine)
 {
     if (classTable == nullptr) {
         return nullptr;
     }
-    IObject *thiz = (IObject *) calloc(1, classTable->mSize);
+    IObject* thiz = (IObject*)calloc(1, classTable->mSize);
     if (thiz != nullptr) {
-        IEngine *thisEngine = (IEngine *) engine;
+        IEngine* thisEngine = (IEngine*)engine;
         if (thisEngine != nullptr) {
-            thiz->mEngine = (CEngine *) thisEngine->mThis;
+            thiz->mEngine = (CEngine*)thisEngine->mThis;
         } else {
-            thiz->mEngine = (CEngine *) thiz;
+            thiz->mEngine = (CEngine*)thiz;
         }
         thiz->mClass = classTable;
     }

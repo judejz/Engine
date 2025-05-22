@@ -26,19 +26,19 @@
 namespace OHOS {
 namespace Media {
 namespace SoundPoolEvent {
-    const std::string EVENT_LOAD_COMPLETED = "loadComplete";
-    const std::string EVENT_PLAY_FINISHED = "playFinished";
-    const std::string EVENT_ERROR = "error";
-}
+const std::string EVENT_LOAD_COMPLETED = "loadComplete";
+const std::string EVENT_PLAY_FINISHED = "playFinished";
+const std::string EVENT_ERROR = "error";
+} // namespace SoundPoolEvent
 
 class SoundPoolCallBackNapi : public ISoundPoolCallback {
 public:
     explicit SoundPoolCallBackNapi(napi_env env);
     ~SoundPoolCallBackNapi() = default;
-    void SaveCallbackReference(const std::string &name, std::weak_ptr<AutoRef> ref);
-    void CancelCallbackReference(const std::string &name);
+    void SaveCallbackReference(const std::string& name, std::weak_ptr<AutoRef> ref);
+    void CancelCallbackReference(const std::string& name);
     void ClearCallbackReference();
-    void SendErrorCallback(int32_t errCode, const std::string &msg);
+    void SendErrorCallback(int32_t errCode, const std::string& msg);
     void SendLoadCompletedCallback(int32_t soundId);
     void SendPlayCompletedCallback();
 
@@ -56,9 +56,9 @@ private:
         int32_t reason = 1;
         int32_t loadSoundId = 0;
     };
-    void OnJsErrorCallBack(SoundPoolJsCallBack *jsCb) const;
-    void OnJsloadCompletedCallBack(SoundPoolJsCallBack *jsCb) const;
-    void OnJsplayCompletedCallBack(SoundPoolJsCallBack *jsCb) const;
+    void OnJsErrorCallBack(SoundPoolJsCallBack* jsCb) const;
+    void OnJsloadCompletedCallBack(SoundPoolJsCallBack* jsCb) const;
+    void OnJsplayCompletedCallBack(SoundPoolJsCallBack* jsCb) const;
     napi_env env_ = nullptr;
     std::mutex mutex_;
     std::map<std::string, std::weak_ptr<AutoRef>> refMap_;

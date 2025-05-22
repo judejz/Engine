@@ -33,11 +33,7 @@ using namespace Plugin;
 static AutoRegisterFilter<AudioCaptureFilter> g_registerFilterHelper("builtin.recorder.audiocapture");
 
 AudioCaptureFilter::AudioCaptureFilter(const std::string& name)
-    : FilterBase(name),
-      taskPtr_(nullptr),
-      plugin_(nullptr),
-      pluginAllocator_(nullptr),
-      pluginInfo_(nullptr),
+    : FilterBase(name), taskPtr_(nullptr), plugin_(nullptr), pluginAllocator_(nullptr), pluginInfo_(nullptr),
       bufferCalibration_(new AudioBufferCalibration)
 {
     filterType_ = FilterType::CAPTURE_SOURCE;
@@ -57,7 +53,7 @@ AudioCaptureFilter::~AudioCaptureFilter()
 
 std::vector<WorkMode> AudioCaptureFilter::GetWorkModes()
 {
-    return {WorkMode::PUSH};
+    return { WorkMode::PUSH };
 }
 
 void AudioCaptureFilter::SetAppInfoParams()
@@ -88,7 +84,7 @@ ErrorCode AudioCaptureFilter::ConfigureAudioSampleRate(const std::shared_ptr<Plu
     return errorCode;
 }
 
-ErrorCode AudioCaptureFilter::ConfigureAudioChannels(const std::shared_ptr<Plugin::Meta> &audioMeta)
+ErrorCode AudioCaptureFilter::ConfigureAudioChannels(const std::shared_ptr<Plugin::Meta>& audioMeta)
 {
     uint32_t channels = 0;
     ErrorCode errorCode = ErrorCode::SUCCESS;
@@ -100,7 +96,7 @@ ErrorCode AudioCaptureFilter::ConfigureAudioChannels(const std::shared_ptr<Plugi
     return errorCode;
 }
 
-ErrorCode AudioCaptureFilter::ConfigureAudioBitRate(const std::shared_ptr<Plugin::Meta> &audioMeta)
+ErrorCode AudioCaptureFilter::ConfigureAudioBitRate(const std::shared_ptr<Plugin::Meta>& audioMeta)
 {
     int64_t bitRate = 0;
     ErrorCode errorCode = ErrorCode::SUCCESS;
@@ -111,7 +107,7 @@ ErrorCode AudioCaptureFilter::ConfigureAudioBitRate(const std::shared_ptr<Plugin
     return errorCode;
 }
 
-ErrorCode AudioCaptureFilter::ConfigureSampleFormat(const std::shared_ptr<Plugin::Meta> &audioMeta)
+ErrorCode AudioCaptureFilter::ConfigureSampleFormat(const std::shared_ptr<Plugin::Meta>& audioMeta)
 {
     Plugin::AudioSampleFormat sampleFormat = Plugin::AudioSampleFormat::S16;
     ErrorCode errorCode = ErrorCode::SUCCESS;
@@ -228,9 +224,8 @@ void AudioCaptureFilter::PickPreferSampleFmt(const std::shared_ptr<Plugin::Meta>
         pickPreferFmt = true;
     } else if (Any::IsSameTypeWith<FixedCapability<DiscreteCapability<AudioSampleFormat>>>(val)) {
         const auto* fmts = Plugin::AnyCast<DiscreteCapability<AudioSampleFormat>>(&val);
-        pickPreferFmt = CppExt::AnyOf(fmts->begin(), fmts->end(), [&](AudioSampleFormat tmp) -> bool {
-            return preferFmt == tmp;
-        });
+        pickPreferFmt =
+            CppExt::AnyOf(fmts->begin(), fmts->end(), [&](AudioSampleFormat tmp) -> bool { return preferFmt == tmp; });
     }
     if (pickPreferFmt) {
         FALSE_LOG(meta->Set<Tag::AUDIO_SAMPLE_FORMAT>(preferFmt));
@@ -283,7 +278,7 @@ ErrorCode AudioCaptureFilter::Prepare()
     err = TranslatePluginStatus(plugin_->Prepare());
     if (err == ErrorCode::SUCCESS) {
         MEDIA_LOG_D("media source send EVENT_READY");
-        OnEvent(Event{name_, EventType::EVENT_READY, {}});
+        OnEvent(Event { name_, EventType::EVENT_READY, {} });
     }
     return err;
 }
@@ -406,8 +401,8 @@ void AudioCaptureFilter::ReadLoop()
     SendBuffer(bufferPtr);
 }
 
-ErrorCode AudioCaptureFilter::CreatePlugin(const std::shared_ptr<PluginInfo>& info, const std::string& name,
-                                           PluginManager& manager)
+ErrorCode AudioCaptureFilter::CreatePlugin(
+    const std::shared_ptr<PluginInfo>& info, const std::string& name, PluginManager& manager)
 {
     if ((plugin_ != nullptr) && (pluginInfo_ != nullptr)) {
         if (info->name == pluginInfo_->name && TranslatePluginStatus(plugin_->Reset()) == ErrorCode::SUCCESS) {
@@ -478,8 +473,7 @@ bool AudioCaptureFilter::CheckSampleFormat(const Plugin::Capability& cap)
             !Plugin::Any::IsSameTypeWith<DiscreteCapability<Plugin::AudioSampleFormat>>(pairKey.second)) {
             continue;
         }
-        auto supportedSampleFormatList =
-            Plugin::AnyCast<DiscreteCapability<Plugin::AudioSampleFormat>>(pairKey.second);
+        auto supportedSampleFormatList = Plugin::AnyCast<DiscreteCapability<Plugin::AudioSampleFormat>>(pairKey.second);
         for (const auto& fmt : supportedSampleFormatList) {
             if (fmt == sampleFormat_) {
                 return true;
@@ -489,7 +483,7 @@ bool AudioCaptureFilter::CheckSampleFormat(const Plugin::Capability& cap)
     return false;
 }
 
-bool AudioCaptureFilter::DoNegotiate(const CapabilitySet &outCaps)
+bool AudioCaptureFilter::DoNegotiate(const CapabilitySet& outCaps)
 {
     if (outCaps.empty()) {
         MEDIA_LOG_E("audio capture plugin must have out caps");

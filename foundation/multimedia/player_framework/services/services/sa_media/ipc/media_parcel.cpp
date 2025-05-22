@@ -17,12 +17,12 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaParcel"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaParcel" };
 }
 
 namespace OHOS {
 namespace Media {
-static bool DoMarshalling(MessageParcel &parcel, const Format &format)
+static bool DoMarshalling(MessageParcel& parcel, const Format& format)
 {
     auto dataMap = format.GetFormatMap();
     (void)parcel.WriteUint32(dataMap.size());
@@ -47,7 +47,7 @@ static bool DoMarshalling(MessageParcel &parcel, const Format &format)
                 break;
             case FORMAT_TYPE_ADDR:
                 (void)parcel.WriteInt32(static_cast<int32_t>(it->second.size));
-                (void)parcel.WriteBuffer(reinterpret_cast<const void *>(it->second.addr), it->second.size);
+                (void)parcel.WriteBuffer(reinterpret_cast<const void*>(it->second.addr), it->second.size);
                 break;
             default:
                 MEDIA_LOGE("fail to Marshalling Key: %{public}s", it->first.c_str());
@@ -58,7 +58,7 @@ static bool DoMarshalling(MessageParcel &parcel, const Format &format)
     return true;
 }
 
-bool MediaParcel::Marshalling(MessageParcel &parcel, const Format &format)
+bool MediaParcel::Marshalling(MessageParcel& parcel, const Format& format)
 {
     auto vecMap = format.GetFormatVectorMap();
     if (!vecMap.empty()) {
@@ -84,7 +84,7 @@ bool MediaParcel::Marshalling(MessageParcel &parcel, const Format &format)
     return true;
 }
 
-static bool DoUnmarshalling(MessageParcel &parcel, Format &format)
+static bool DoUnmarshalling(MessageParcel& parcel, Format& format)
 {
     uint32_t size = parcel.ReadUint32();
     constexpr uint32_t MAX_PARCEL_SIZE = 256;
@@ -128,7 +128,7 @@ static bool DoUnmarshalling(MessageParcel &parcel, Format &format)
     return true;
 }
 
-bool MediaParcel::Unmarshalling(MessageParcel &parcel, Format &format)
+bool MediaParcel::Unmarshalling(MessageParcel& parcel, Format& format)
 {
     uint32_t vecSize = parcel.ReadUint32();
     if (vecSize != 0) {

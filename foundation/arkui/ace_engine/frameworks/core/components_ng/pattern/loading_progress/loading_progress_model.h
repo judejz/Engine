@@ -24,11 +24,12 @@ namespace OHOS::Ace {
 class ACE_FORCE_EXPORT LoadingProgressModel {
 public:
     static LoadingProgressModel* GetInstance();
-    virtual ~ LoadingProgressModel() = default;
+    virtual ~LoadingProgressModel() = default;
 
     virtual void Create() = 0;
     virtual void SetColor(const Color& value) = 0;
     virtual void SetEnableLoading(bool enable) = 0;
+
 private:
     static std::unique_ptr<LoadingProgressModel> instance_;
     static std::mutex mutex_;

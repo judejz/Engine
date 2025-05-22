@@ -20,7 +20,7 @@
 #include "utils.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioCodecWorker"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioCodecWorker" };
 constexpr uint8_t LOGD_FREQUENCY = 5;
 } // namespace
 
@@ -34,18 +34,12 @@ const std::string_view OUTPUT_BUFFER = "outputBuffer";
 const std::string_view ASYNC_HANDLE_INPUT = "OS_AuCodecIn";
 const std::string_view ASYNC_DECODE_FRAME = "OS_AuCodecOut";
 
-AudioCodecWorker::AudioCodecWorker(const std::shared_ptr<AudioBaseCodec> &codec,
-                                   const std::shared_ptr<AVCodecCallback> &callback)
-    : isFirFrame_(true),
-      isRunning(true),
-      codec_(codec),
-      inputBufferSize(codec_->GetInputBufferSize()),
-      outputBufferSize(codec_->GetOutputBufferSize()),
-      bufferCount(DEFAULT_BUFFER_COUNT),
-      name_(codec->GetCodecType()),
+AudioCodecWorker::AudioCodecWorker(
+    const std::shared_ptr<AudioBaseCodec>& codec, const std::shared_ptr<AVCodecCallback>& callback)
+    : isFirFrame_(true), isRunning(true), codec_(codec), inputBufferSize(codec_->GetInputBufferSize()),
+      outputBufferSize(codec_->GetOutputBufferSize()), bufferCount(DEFAULT_BUFFER_COUNT), name_(codec->GetCodecType()),
       inputTask_(std::make_unique<TaskThread>(ASYNC_HANDLE_INPUT)),
-      outputTask_(std::make_unique<TaskThread>(ASYNC_DECODE_FRAME)),
-      callback_(callback),
+      outputTask_(std::make_unique<TaskThread>(ASYNC_DECODE_FRAME)), callback_(callback),
       inputBuffer_(std::make_shared<AudioBuffersManager>(inputBufferSize, INPUT_BUFFER, DEFAULT_BUFFER_COUNT)),
       outputBuffer_(std::make_shared<AudioBuffersManager>(outputBufferSize, OUTPUT_BUFFER, DEFAULT_BUFFER_COUNT))
 {
@@ -74,7 +68,7 @@ AudioCodecWorker::~AudioCodecWorker()
     }
 }
 
-bool AudioCodecWorker::PushInputData(const uint32_t &index)
+bool AudioCodecWorker::PushInputData(const uint32_t& index)
 {
     AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "%{public}s Worker PushInputData enter,index:%{public}u", name_.data(), index);
 
@@ -241,12 +235,12 @@ std::shared_ptr<AudioBuffersManager> AudioCodecWorker::GetOutputBuffer() const n
     return outputBuffer_;
 }
 
-std::shared_ptr<AudioBufferInfo> AudioCodecWorker::GetOutputBufferInfo(const uint32_t &index) const noexcept
+std::shared_ptr<AudioBufferInfo> AudioCodecWorker::GetOutputBufferInfo(const uint32_t& index) const noexcept
 {
     return outputBuffer_->getMemory(index);
 }
 
-std::shared_ptr<AudioBufferInfo> AudioCodecWorker::GetInputBufferInfo(const uint32_t &index) const noexcept
+std::shared_ptr<AudioBufferInfo> AudioCodecWorker::GetInputBufferInfo(const uint32_t& index) const noexcept
 {
     return inputBuffer_->getMemory(index);
 }
@@ -271,12 +265,12 @@ void AudioCodecWorker::ProduceInputBuffer()
         inputBuffer->SetBufferOwned();
         callback_->OnInputBufferAvailable(index, inputBuffer->GetBuffer());
     }
-    inputCondition_.wait_for(lock, std::chrono::milliseconds(TIMEOUT_MS),
-                             [this] { return (!inBufAvaIndexQue_.empty() || !isRunning); });
+    inputCondition_.wait_for(
+        lock, std::chrono::milliseconds(TIMEOUT_MS), [this] { return (!inBufAvaIndexQue_.empty() || !isRunning); });
     AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "Worker produceInputBuffer exit");
 }
 
-bool AudioCodecWorker::HandInputBuffer(int32_t &ret)
+bool AudioCodecWorker::HandInputBuffer(int32_t& ret)
 {
     uint32_t inputIndex;
     {
@@ -300,13 +294,13 @@ bool AudioCodecWorker::HandInputBuffer(int32_t &ret)
     return isEos;
 }
 
-void AudioCodecWorker::ReleaseOutputBuffer(const uint32_t &index, const int32_t &ret)
+void AudioCodecWorker::ReleaseOutputBuffer(const uint32_t& index, const int32_t& ret)
 {
     outputBuffer_->ReleaseBuffer(index);
     callback_->OnError(AVCodecErrorType::AVCODEC_ERROR_INTERNAL, ret);
 }
 
-void AudioCodecWorker::SetFirstAndEosStatus(std::shared_ptr<AudioBufferInfo> &outBuffer, bool isEos, uint32_t index)
+void AudioCodecWorker::SetFirstAndEosStatus(std::shared_ptr<AudioBufferInfo>& outBuffer, bool isEos, uint32_t index)
 {
     if (isEos) {
         AVCODEC_LOGD("set buffer EOS. index:%{public}u", index);
@@ -353,14 +347,14 @@ void AudioCodecWorker::ConsumerOutputBuffer()
                 ReleaseOutputBuffer(index, ret);
                 return;
             }
-            AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "Work %{public}s consumerOutputBuffer callback_ index:%{public}u",
-                               name_.data(), index);
-            callback_->OnOutputBufferAvailable(index, outBuffer->GetBufferAttr(), outBuffer->GetFlag(),
-                                               outBuffer->GetBuffer());
+            AVCODEC_LOGD_LIMIT(
+                LOGD_FREQUENCY, "Work %{public}s consumerOutputBuffer callback_ index:%{public}u", name_.data(), index);
+            callback_->OnOutputBufferAvailable(
+                index, outBuffer->GetBufferAttr(), outBuffer->GetFlag(), outBuffer->GetBuffer());
         }
     }
-    outputCondition_.wait_for(lock, std::chrono::milliseconds(TIMEOUT_MS),
-                              [this] { return (inBufIndexQue_.size() > 0 || !isRunning); });
+    outputCondition_.wait_for(
+        lock, std::chrono::milliseconds(TIMEOUT_MS), [this] { return (inBufIndexQue_.size() > 0 || !isRunning); });
     AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "Work consumerOutputBuffer exit");
 }
 

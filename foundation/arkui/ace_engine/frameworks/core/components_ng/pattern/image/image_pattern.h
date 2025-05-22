@@ -1,4 +1,4 @@
- /*
+/*
  * Copyright (c) 2022-2023 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -227,7 +227,7 @@ public:
         isImageAnimator_ = isImageAnimator;
     }
 
-    //animation
+    // animation
     struct CacheImageStruct {
         CacheImageStruct() = default;
         CacheImageStruct(const RefPtr<FrameNode>& imageNode) : imageNode(imageNode) {}
@@ -379,6 +379,7 @@ public:
     {
         isComponentSnapshotNode_ = isComponentSnapshotNode;
     }
+
 protected:
     void RegisterWindowStateChangedCallback();
     void UnregisterWindowStateChangedCallback();
@@ -391,8 +392,7 @@ private:
         void DrawToRSCanvas(
             RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect, const BorderRadiusArray& radiusXY) override
         {}
-        void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) override
-        {}
+        void DrawRect(RSCanvas& canvas, const RSRect& srcRect, const RSRect& dstRect) override {}
         int32_t GetWidth() const override
         {
             return 0;
@@ -478,7 +478,7 @@ private:
     void ClearAltData();
     void UpdateSvgSmoothEdgeValue();
 
-    //animation
+    // animation
     RefPtr<PictureAnimation<int32_t>> CreatePictureAnimation(int32_t size);
     void AdaptSelfSize();
     void SetShowingIndex(int32_t index);
@@ -540,7 +540,7 @@ private:
     bool isImageAnimator_ = false;
     bool hasSizeChanged = false;
 
-    //animation
+    // animation
     ImageType imageType_ = ImageType::BASE;
     RefPtr<Animator> animator_;
     std::vector<ImageProperties> images_;

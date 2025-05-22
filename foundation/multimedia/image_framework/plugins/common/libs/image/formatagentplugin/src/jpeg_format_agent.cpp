@@ -43,7 +43,7 @@ uint32_t JpegFormatAgent::GetHeaderSize()
     return sizeof(JPEG_HEADER);
 }
 
-bool JpegFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool JpegFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     if (headerData == nullptr) {
         IMAGE_LOGE("check format failed: header data is null.");

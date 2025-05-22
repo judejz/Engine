@@ -25,12 +25,7 @@ inline constexpr int32_t ARGV_VALID { 2 };
 inline constexpr int32_t ERROR_NO_PERMISSION { -201 };
 inline constexpr int32_t ERROR_NOT_SYSAPI { 202 };
 
-enum {
-    MODULE_CLIENT = 0x00,
-    MODULE_EVENT_SIMULATE = 0x01,
-    MODULE_SERVER = 0x02,
-    MODULE_UTIL = 0x03
-};
+enum { MODULE_CLIENT = 0x00, MODULE_EVENT_SIMULATE = 0x01, MODULE_SERVER = 0x02, MODULE_UTIL = 0x03 };
 
 enum {
     // 文件打开失败
@@ -45,7 +40,7 @@ enum {
 
 enum {
     // 发送消息失败
-    MSG_SEND_FAIL = 0x3E20000, //ErrCodeOffset(SUBSYS_MULTIMODAINPUT, MODULE_SERVER),
+    MSG_SEND_FAIL = 0x3E20000, // ErrCodeOffset(SUBSYS_MULTIMODAINPUT, MODULE_SERVER),
     // 未知的事件
     UNKNOWN_EVENT,
     // 空指针

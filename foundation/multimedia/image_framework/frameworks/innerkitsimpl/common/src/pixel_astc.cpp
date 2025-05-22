@@ -43,25 +43,25 @@ PixelAstc::~PixelAstc()
     FreePixelMap();
 }
 
-const uint8_t *PixelAstc::GetPixel8(int32_t x, int32_t y)
+const uint8_t* PixelAstc::GetPixel8(int32_t x, int32_t y)
 {
     IMAGE_LOGE("GetPixel8 is not support on pixelastc");
     return nullptr;
 }
 
-const uint16_t *PixelAstc::GetPixel16(int32_t x, int32_t y)
+const uint16_t* PixelAstc::GetPixel16(int32_t x, int32_t y)
 {
     IMAGE_LOGE("GetPixel16 is not support on pixelastc");
     return nullptr;
 }
 
-const uint32_t *PixelAstc::GetPixel32(int32_t x, int32_t y)
+const uint32_t* PixelAstc::GetPixel32(int32_t x, int32_t y)
 {
     IMAGE_LOGE("GetPixel32 is not support on pixelastc");
     return nullptr;
 }
 
-bool PixelAstc::GetARGB32Color(int32_t x, int32_t y, uint32_t &color)
+bool PixelAstc::GetARGB32Color(int32_t x, int32_t y, uint32_t& color)
 {
     IMAGE_LOGE("GetARGB32Color is not support on pixelastc");
     return false;
@@ -118,13 +118,12 @@ void PixelAstc::flip(bool xAxis, bool yAxis)
     SetTransformData(transformData);
 }
 
-uint32_t PixelAstc::crop(const Rect &rect)
+uint32_t PixelAstc::crop(const Rect& rect)
 {
     ImageInfo imageInfo;
     GetImageInfo(imageInfo);
     if (rect.left >= 0 && rect.top >= 0 && rect.width > 0 && rect.height > 0 &&
-        rect.left + rect.width <= imageInfo.size.width &&
-        rect.top + rect.height <= imageInfo.size.height) {
+        rect.left + rect.width <= imageInfo.size.width && rect.top + rect.height <= imageInfo.size.height) {
         TransformData transformData;
         GetTransformData(transformData);
         transformData.cropLeft = rect.left;
@@ -172,63 +171,63 @@ uint8_t PixelAstc::GetARGB32ColorB(uint32_t color)
     return 0;
 }
 
-bool PixelAstc::IsSameImage(const PixelMap &other)
+bool PixelAstc::IsSameImage(const PixelMap& other)
 {
     IMAGE_LOGE("IsSameImage is not support on pixelastc");
     return false;
 }
 
-uint32_t PixelAstc::ReadPixels(const uint64_t &bufferSize, const uint32_t &offset, const uint32_t &stride,
-                               const Rect &region, uint8_t *dst)
+uint32_t PixelAstc::ReadPixels(
+    const uint64_t& bufferSize, const uint32_t& offset, const uint32_t& stride, const Rect& region, uint8_t* dst)
 {
     IMAGE_LOGE("ReadPixels is not support on pixelastc");
     return ERR_IMAGE_INVALID_PARAMETER;
 }
 
-uint32_t PixelAstc::ReadPixels(const uint64_t &bufferSize, uint8_t *dst)
+uint32_t PixelAstc::ReadPixels(const uint64_t& bufferSize, uint8_t* dst)
 {
     IMAGE_LOGE("ReadPixels is not support on pixelastc");
     return ERR_IMAGE_INVALID_PARAMETER;
 }
 
-uint32_t PixelAstc::ReadPixel(const Position &pos, uint32_t &dst)
+uint32_t PixelAstc::ReadPixel(const Position& pos, uint32_t& dst)
 {
     IMAGE_LOGE("ReadPixel is not support on pixelastc");
     return ERR_IMAGE_INVALID_PARAMETER;
 }
 
-uint32_t PixelAstc::ResetConfig(const Size &size, const PixelFormat &format)
+uint32_t PixelAstc::ResetConfig(const Size& size, const PixelFormat& format)
 {
     IMAGE_LOGE("ResetConfig is not support on pixelastc");
     return ERR_IMAGE_INVALID_PARAMETER;
 }
 
-bool PixelAstc::SetAlphaType(const AlphaType &alphaType)
+bool PixelAstc::SetAlphaType(const AlphaType& alphaType)
 {
     IMAGE_LOGE("SetAlphaType is not support on pixelastc");
     return false;
 }
 
-uint32_t PixelAstc::WritePixel(const Position &pos, const uint32_t &color)
+uint32_t PixelAstc::WritePixel(const Position& pos, const uint32_t& color)
 {
     IMAGE_LOGE("WritePixel is not support on pixelastc");
     return ERR_IMAGE_INVALID_PARAMETER;
 }
 
-uint32_t PixelAstc::WritePixels(const uint8_t *source, const uint64_t &bufferSize, const uint32_t &offset,
-                                const uint32_t &stride, const Rect &region)
+uint32_t PixelAstc::WritePixels(const uint8_t* source, const uint64_t& bufferSize, const uint32_t& offset,
+    const uint32_t& stride, const Rect& region)
 {
     IMAGE_LOGE("WritePixels is not support on pixelastc");
     return ERR_IMAGE_INVALID_PARAMETER;
 }
 
-uint32_t PixelAstc::WritePixels(const uint8_t *source, const uint64_t &bufferSize)
+uint32_t PixelAstc::WritePixels(const uint8_t* source, const uint64_t& bufferSize)
 {
     IMAGE_LOGE("WritePixels is not support on pixelastc");
     return ERR_IMAGE_INVALID_PARAMETER;
 }
 
-bool PixelAstc::WritePixels(const uint32_t &color)
+bool PixelAstc::WritePixels(const uint32_t& color)
 {
     IMAGE_LOGE("WritePixels is not support on pixelastc");
     return false;

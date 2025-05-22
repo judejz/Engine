@@ -23,7 +23,7 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AVCodecListenerProxy : public IRemoteProxy<IStandardAVCodecListener>, public NoCopyable {
 public:
-    explicit AVCodecListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit AVCodecListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~AVCodecListenerProxy();
 
 private:

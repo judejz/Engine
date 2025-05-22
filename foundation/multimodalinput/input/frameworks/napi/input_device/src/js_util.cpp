@@ -73,8 +73,8 @@ napi_value JsUtil::GetDeviceInfo(sptr<CallbackInfo> cb)
     napi_value id = nullptr;
     CHKRP(napi_create_int32(cb->env, cb->data.device->GetId(), &id), CREATE_INT32);
     napi_value name = nullptr;
-    CHKRP(napi_create_string_utf8(cb->env, (cb->data.device->GetName()).c_str(),
-        NAPI_AUTO_LENGTH, &name), CREATE_STRING_UTF8);
+    CHKRP(napi_create_string_utf8(cb->env, (cb->data.device->GetName()).c_str(), NAPI_AUTO_LENGTH, &name),
+        CREATE_STRING_UTF8);
     CHKRP(napi_set_named_property(cb->env, object, "id", id), SET_NAMED_PROPERTY);
     CHKRP(napi_set_named_property(cb->env, object, "name", name), SET_NAMED_PROPERTY);
     napi_value busType = nullptr;
@@ -90,12 +90,12 @@ napi_value JsUtil::GetDeviceInfo(sptr<CallbackInfo> cb)
     CHKRP(napi_create_int32(cb->env, cb->data.device->GetVersion(), &version), CREATE_INT32);
     CHKRP(napi_set_named_property(cb->env, object, "version", version), SET_NAMED_PROPERTY);
     napi_value uniq = nullptr;
-    CHKRP(napi_create_string_utf8(cb->env, (cb->data.device->GetUniq()).c_str(),
-        NAPI_AUTO_LENGTH, &uniq), CREATE_STRING_UTF8);
+    CHKRP(napi_create_string_utf8(cb->env, (cb->data.device->GetUniq()).c_str(), NAPI_AUTO_LENGTH, &uniq),
+        CREATE_STRING_UTF8);
     CHKRP(napi_set_named_property(cb->env, object, "uniq", uniq), SET_NAMED_PROPERTY);
     napi_value phys = nullptr;
-    CHKRP(napi_create_string_utf8(cb->env, (cb->data.device->GetPhys()).c_str(),
-        NAPI_AUTO_LENGTH, &phys), CREATE_STRING_UTF8);
+    CHKRP(napi_create_string_utf8(cb->env, (cb->data.device->GetPhys()).c_str(), NAPI_AUTO_LENGTH, &phys),
+        CREATE_STRING_UTF8);
     CHKRP(napi_set_named_property(cb->env, object, "phys", phys), SET_NAMED_PROPERTY);
 
     if (!GetDeviceSourceType(cb, object)) {
@@ -109,17 +109,17 @@ napi_value JsUtil::GetDeviceInfo(sptr<CallbackInfo> cb)
     return object;
 }
 
-bool JsUtil::GetDeviceAxisInfo(sptr<CallbackInfo> cb, napi_value &object)
+bool JsUtil::GetDeviceAxisInfo(sptr<CallbackInfo> cb, napi_value& object)
 {
     CHKPF(cb);
     CHKPF(cb->env);
     CHKPF(cb->data.device);
     napi_value sourceType = nullptr;
     uint32_t types = cb->data.device->GetType();
-    for (const auto &item : g_deviceType) {
-        if (types &item.typeBit) {
-            CHKRF(napi_create_string_utf8(cb->env, item.sourceTypeName.c_str(),
-                NAPI_AUTO_LENGTH, &sourceType), CREATE_STRING_UTF8);
+    for (const auto& item : g_deviceType) {
+        if (types & item.typeBit) {
+            CHKRF(napi_create_string_utf8(cb->env, item.sourceTypeName.c_str(), NAPI_AUTO_LENGTH, &sourceType),
+                CREATE_STRING_UTF8);
             break;
         }
     }
@@ -132,7 +132,7 @@ bool JsUtil::GetDeviceAxisInfo(sptr<CallbackInfo> cb, napi_value &object)
     }
     napi_value axisRange = nullptr;
     uint32_t i = 0;
-    for (const auto &item : cb->data.device->GetAxisInfo()) {
+    for (const auto& item : cb->data.device->GetAxisInfo()) {
         auto iter = axisType.find(item.GetAxisType());
         if (iter == axisType.end()) {
             MMI_HILOGD("Find axisType failed");
@@ -141,8 +141,7 @@ bool JsUtil::GetDeviceAxisInfo(sptr<CallbackInfo> cb, napi_value &object)
         CHKRF(napi_create_object(cb->env, &axisRange), CREATE_OBJECT);
         CHKRF(napi_set_named_property(cb->env, axisRange, "source", sourceType), SET_NAMED_PROPERTY);
         napi_value axisType = nullptr;
-        CHKRF(napi_create_string_utf8(cb->env, iter->second.c_str(),
-            NAPI_AUTO_LENGTH, &axisType), CREATE_STRING_UTF8);
+        CHKRF(napi_create_string_utf8(cb->env, iter->second.c_str(), NAPI_AUTO_LENGTH, &axisType), CREATE_STRING_UTF8);
         CHKRF(napi_set_named_property(cb->env, axisRange, "axis", axisType), SET_NAMED_PROPERTY);
         napi_value min = nullptr;
         CHKRF(napi_create_int32(cb->env, item.GetMinimum(), &min), CREATE_INT32);
@@ -166,15 +165,15 @@ bool JsUtil::GetDeviceAxisInfo(sptr<CallbackInfo> cb, napi_value &object)
     return true;
 }
 
-bool JsUtil::GetDeviceSourceType(sptr<CallbackInfo> cb, napi_value &object)
+bool JsUtil::GetDeviceSourceType(sptr<CallbackInfo> cb, napi_value& object)
 {
     CHKPF(cb);
     CHKPF(cb->env);
     CHKPF(cb->data.device);
     uint32_t types = cb->data.device->GetType();
     std::vector<std::string> sources;
-    for (const auto &item : g_deviceType) {
-        if (types &item.typeBit) {
+    for (const auto& item : g_deviceType) {
+        if (types & item.typeBit) {
             sources.push_back(item.sourceTypeName);
         }
     }
@@ -182,8 +181,7 @@ bool JsUtil::GetDeviceSourceType(sptr<CallbackInfo> cb, napi_value &object)
     CHKRF(napi_create_array(cb->env, &devSources), CREATE_ARRAY);
     napi_value value = nullptr;
     for (size_t i = 0; i < sources.size(); ++i) {
-        CHKRF(napi_create_string_utf8(cb->env, sources[i].c_str(), NAPI_AUTO_LENGTH, &value),
-            CREATE_STRING_UTF8);
+        CHKRF(napi_create_string_utf8(cb->env, sources[i].c_str(), NAPI_AUTO_LENGTH, &value), CREATE_STRING_UTF8);
         CHKRF(napi_set_element(cb->env, devSources, i, value), SET_ELEMENT);
     }
     CHKRF(napi_set_named_property(cb->env, object, "sources", devSources), SET_NAMED_PROPERTY);

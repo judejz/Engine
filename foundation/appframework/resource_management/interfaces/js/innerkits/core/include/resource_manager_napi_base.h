@@ -33,7 +33,7 @@ public:
      * @param functionName The function name
      * @return The resource if resource exist, else errcode and errmessage.
      */
-    virtual napi_value GetResource(napi_env env, napi_callback_info info, const std::string &functionName) = 0;
+    virtual napi_value GetResource(napi_env env, napi_callback_info info, const std::string& functionName) = 0;
 };
 } // namespace Resource
 } // namespace Global

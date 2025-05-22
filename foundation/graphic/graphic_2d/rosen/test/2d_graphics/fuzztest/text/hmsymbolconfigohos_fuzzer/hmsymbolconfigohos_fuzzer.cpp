@@ -27,7 +27,7 @@ namespace Rosen {
 namespace {
 constexpr size_t TYPE_SIZE = 9;
 constexpr size_t SUBTYPE_SIZE = 2;
-}
+} // namespace
 namespace Drawing {
 bool HmSymbolConfigOhosFuzzTest001(const uint8_t* data, size_t size)
 {
@@ -60,8 +60,8 @@ bool HmSymbolConfigOhosFuzzTest002(const uint8_t* data, size_t size)
     uint32_t commonSubType = GetObject<uint32_t>();
     uint16_t groupSum = GetObject<uint16_t>();
     uint16_t animationMode = GetObject<uint16_t>();
-    HmSymbolConfigOhos::GetGroupParameters(static_cast<DrawingAnimationType>(type % TYPE_SIZE), groupSum,
-        animationMode, static_cast<DrawingCommonSubType>(commonSubType % SUBTYPE_SIZE));
+    HmSymbolConfigOhos::GetGroupParameters(static_cast<DrawingAnimationType>(type % TYPE_SIZE), groupSum, animationMode,
+        static_cast<DrawingCommonSubType>(commonSubType % SUBTYPE_SIZE));
     return true;
 }
 } // namespace Drawing

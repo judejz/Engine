@@ -34,7 +34,7 @@ public:
     ~FormElement() override;
 
     void Prepare(const WeakPtr<Element>& parent) override;
-    void Update()  override;
+    void Update() override;
     void PerformBuild() override;
 
     RefPtr<RenderNode> CreateRenderNode() override;

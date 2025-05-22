@@ -33,10 +33,10 @@ class ScreenCaptureVideoFrameWidthFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureVideoFrameWidthFuzzer();
     ~ScreenCaptureVideoFrameWidthFuzzer();
-    bool FuzzScreenCaptureVideoFrameWidth(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureVideoFrameWidth(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureVideoFrameWidth(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureVideoFrameWidth(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

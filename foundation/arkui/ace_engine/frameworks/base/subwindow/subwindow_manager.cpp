@@ -223,8 +223,7 @@ Rect SubwindowManager::GetParentWindowRect()
 RefPtr<Subwindow> SubwindowManager::ShowPreviewNG(bool isStartDraggingFromSubWindow)
 {
     auto containerId = Container::CurrentId();
-    auto subwindow =
-        GetSubwindow(containerId >= MIN_SUBCONTAINER_ID ? GetParentContainerId(containerId) : containerId);
+    auto subwindow = GetSubwindow(containerId >= MIN_SUBCONTAINER_ID ? GetParentContainerId(containerId) : containerId);
     if (!IsSubwindowExist(subwindow)) {
         subwindow = Subwindow::CreateSubwindow(containerId);
         subwindow->InitContainer();
@@ -315,8 +314,8 @@ void SubwindowManager::UpdatePreviewPosition()
     }
 }
 
-void SubwindowManager::ContextMenuSwitchDragPreviewAnimation(const RefPtr<NG::FrameNode>& dragPreviewNode,
-    const NG::OffsetF& offset)
+void SubwindowManager::ContextMenuSwitchDragPreviewAnimation(
+    const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset)
 {
     CHECK_NULL_VOID(dragPreviewNode);
     auto subwindow = GetCurrentWindow();
@@ -514,8 +513,8 @@ RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNG(
     }
     return subwindow->ShowDialogNG(dialogProps, std::move(buildFunc));
 }
-RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNGWithNode(const DialogProperties& dialogProps,
-    const RefPtr<NG::UINode>& customNode)
+RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNGWithNode(
+    const DialogProperties& dialogProps, const RefPtr<NG::UINode>& customNode)
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show dialog ng enter");
     auto containerId = Container::CurrentId();
@@ -585,13 +584,11 @@ void SubwindowManager::CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std:
 }
 
 void SubwindowManager::UpdateCustomDialogNG(
-    const WeakPtr<NG::UINode>& node, const PromptDialogAttr &dialogAttr, std::function<void(int32_t)>&& callback)
+    const WeakPtr<NG::UINode>& node, const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "update customDialog ng enter");
     DialogProperties dialogProperties = {
-        .autoCancel = dialogAttr.autoCancel,
-        .maskColor = dialogAttr.maskColor,
-        .isSysBlurStyle = false
+        .autoCancel = dialogAttr.autoCancel, .maskColor = dialogAttr.maskColor, .isSysBlurStyle = false
     };
     if (dialogAttr.alignment.has_value()) {
         dialogProperties.alignment = dialogAttr.alignment.value();
@@ -702,8 +699,8 @@ void SubwindowManager::ShowToastNG(const NG::ToastInfo& toastInfo)
     CHECK_NULL_VOID(taskExecutor);
     taskExecutor->PostTask(
         [containerId, toastInfo, windowType, mainWindowId] {
-            auto subwindow = SubwindowManager::GetInstance()->GetOrCreateToastWindowNG(
-                containerId, windowType, mainWindowId);
+            auto subwindow =
+                SubwindowManager::GetInstance()->GetOrCreateToastWindowNG(containerId, windowType, mainWindowId);
             CHECK_NULL_VOID(subwindow);
             TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "before show toast : %{public}d", containerId);
             subwindow->ShowToast(toastInfo);
@@ -757,7 +754,7 @@ void SubwindowManager::ShowToast(const NG::ToastInfo& toastInfo)
         // default and top_most need to go ShowToastNG
         if (toastInfo.showMode == NG::ToastShowMode::TOP_MOST ||
             (parentContainer && parentContainer->IsScenceBoardWindow() &&
-            toastInfo.showMode != NG::ToastShowMode::SYSTEM_TOP_MOST)) {
+                toastInfo.showMode != NG::ToastShowMode::SYSTEM_TOP_MOST)) {
             ShowToastNG(toastInfo);
             return;
         }
@@ -796,8 +793,8 @@ RefPtr<Subwindow> SubwindowManager::GetOrCreateToastWindow(int32_t containerId, 
     return subwindow;
 }
 
-RefPtr<Subwindow> SubwindowManager::GetOrCreateToastWindowNG(int32_t containerId,
-    const ToastWindowType& windowType, uint32_t mainWindowId)
+RefPtr<Subwindow> SubwindowManager::GetOrCreateToastWindowNG(
+    int32_t containerId, const ToastWindowType& windowType, uint32_t mainWindowId)
 {
     RefPtr<Subwindow> subwindow = GetToastSubwindow(containerId);
     if (!subwindow) {
@@ -953,7 +950,7 @@ void SubwindowManager::CloseDialog(int32_t instanceId)
     }
 }
 
-void SubwindowManager::OpenCustomDialog(const PromptDialogAttr &dialogAttr, std::function<void(int32_t)> &&callback)
+void SubwindowManager::OpenCustomDialog(const PromptDialogAttr& dialogAttr, std::function<void(int32_t)>&& callback)
 {
     PromptDialogAttr tmpPromptAttr = dialogAttr;
     tmpPromptAttr.showInSubWindow = false;
@@ -983,8 +980,8 @@ void SubwindowManager::OpenCustomDialog(const PromptDialogAttr &dialogAttr, std:
 void SubwindowManager::CloseCustomDialog(const int32_t dialogId)
 {
     auto containerId = Container::CurrentId();
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "CloseCustomDialog dialogId = %{public}d, containerId = %{public}d.",
-        dialogId, containerId);
+    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "CloseCustomDialog dialogId = %{public}d, containerId = %{public}d.", dialogId,
+        containerId);
     auto subwindow = GetDialogSubwindow(containerId);
     if (!subwindow) {
         return;
@@ -993,7 +990,7 @@ void SubwindowManager::CloseCustomDialog(const int32_t dialogId)
     return;
 }
 
-void SubwindowManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback)
+void SubwindowManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback)
 {
     auto containerId = Container::CurrentId();
     auto subwindow = GetDialogSubwindow(containerId);

@@ -22,12 +22,12 @@
 using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
-static VEncFuzzSample *vEncSample = nullptr;
+static VEncFuzzSample* vEncSample = nullptr;
 constexpr uint32_t DEFAULT_WIDTH = 1280;
 constexpr uint32_t DEFAULT_HEIGHT = 720;
 constexpr double DEFAULT_FRAME_RATE = 30.0;
 namespace OHOS {
-bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
+bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -38,7 +38,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
         vEncSample->defaultHeight = DEFAULT_HEIGHT;
         vEncSample->defaultFrameRate = DEFAULT_FRAME_RATE;
         vEncSample->fuzzMode = true;
-        OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory("video/avc", true, HARDWARE);
+        OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory("video/avc", true, HARDWARE);
         string tmpCodecName = OH_AVCapability_GetName(cap);
         vEncSample->CreateVideoEncoder(tmpCodecName.c_str());
         vEncSample->SetVideoEncoderCallback();
@@ -46,10 +46,10 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
         vEncSample->Start();
     }
 
-    OH_AVFormat *format = OH_AVFormat_CreateVideoFormat("video/avc", DEFAULT_WIDTH, DEFAULT_HEIGHT);
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    double doubleData = *reinterpret_cast<const double *>(data);
+    OH_AVFormat* format = OH_AVFormat_CreateVideoFormat("video/avc", DEFAULT_WIDTH, DEFAULT_HEIGHT);
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    double doubleData = *reinterpret_cast<const double*>(data);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITRATE, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_MAX_INPUT_SIZE, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, intData);
@@ -69,7 +69,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::DoSomethingInterestingWithMyAPI(data, size);

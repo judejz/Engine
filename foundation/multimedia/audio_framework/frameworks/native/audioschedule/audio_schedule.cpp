@@ -45,8 +45,8 @@ static std::set<uint32_t> g_tidToReport = {};
 constexpr uint32_t g_type = OHOS::ResourceSchedule::ResType::RES_TYPE_THREAD_QOS_CHANGE;
 constexpr int64_t g_value = 0;
 
-void ConfigPayload(uint32_t pid, uint32_t tid, const char *bundleName, int32_t qosLevel,
-    std::unordered_map<std::string, std::string> &mapPayload)
+void ConfigPayload(uint32_t pid, uint32_t tid, const char* bundleName, int32_t qosLevel,
+    std::unordered_map<std::string, std::string>& mapPayload)
 {
     std::string strBundleName = bundleName;
     std::string strPid = std::to_string(pid);
@@ -57,11 +57,12 @@ void ConfigPayload(uint32_t pid, uint32_t tid, const char *bundleName, int32_t q
     mapPayload["bundleName"] = strBundleName;
 }
 
-void ScheduleReportData(uint32_t pid, uint32_t tid, const char *bundleName)
+void ScheduleReportData(uint32_t pid, uint32_t tid, const char* bundleName)
 {
-    AudioXCollie audioXcollie("RSS::ReportData with qos level 7, pid " + std::to_string(pid) +
-        ", tid " + std::to_string(tid), REPORTDATA_TIMEOUT);
-    Trace trace ("Rss::ReportData with qos level 7");
+    AudioXCollie audioXcollie(
+        "RSS::ReportData with qos level 7, pid " + std::to_string(pid) + ", tid " + std::to_string(tid),
+        REPORTDATA_TIMEOUT);
+    Trace trace("Rss::ReportData with qos level 7");
     AUDIO_INFO_LOG("Report tid %{public}u", tid);
     std::unordered_map<std::string, std::string> mapPayload;
     ConfigPayload(pid, tid, bundleName, AUDIO_QOS_LEVEL, mapPayload);
@@ -70,9 +71,10 @@ void ScheduleReportData(uint32_t pid, uint32_t tid, const char *bundleName)
 
 void UnscheduleReportData(uint32_t pid, uint32_t tid, const char* bundleName)
 {
-    AudioXCollie audioXcollie("RSS::ReportData with qos level -1, pid " + std::to_string(pid) +
-        ", tid " + std::to_string(tid), REPORTDATA_TIMEOUT);
-    Trace trace ("Rss::ReportData with qos level -1");
+    AudioXCollie audioXcollie(
+        "RSS::ReportData with qos level -1, pid " + std::to_string(pid) + ", tid " + std::to_string(tid),
+        REPORTDATA_TIMEOUT);
+    Trace trace("Rss::ReportData with qos level -1");
     std::unordered_map<std::string, std::string> mapPayload;
     ConfigPayload(pid, tid, bundleName, DEFAULT_QOS_LEVEL, mapPayload);
     OHOS::ResourceSchedule::ResSchedClient::GetInstance().ReportData(g_type, g_value, mapPayload);
@@ -120,7 +122,7 @@ void UnscheduleReportData(uint32_t /* pid */, uint32_t /* tid */, const char* /*
 
 namespace OHOS {
 namespace AudioStandard {
-AudioScheduleGuard::AudioScheduleGuard(uint32_t pid, uint32_t tid, const std::string &bundleName)
+AudioScheduleGuard::AudioScheduleGuard(uint32_t pid, uint32_t tid, const std::string& bundleName)
     : pid_(pid), tid_(tid), bundleName_(bundleName)
 {
     ScheduleReportData(pid, tid, bundleName.c_str());
@@ -129,7 +131,7 @@ AudioScheduleGuard::AudioScheduleGuard(uint32_t pid, uint32_t tid, const std::st
 
 AudioScheduleGuard::AudioScheduleGuard(AudioScheduleGuard&& audioScheduleGuard)
     : pid_(audioScheduleGuard.pid_), tid_(audioScheduleGuard.tid_),
-    bundleName_(std::move(audioScheduleGuard.bundleName_)), isReported_(audioScheduleGuard.isReported_)
+      bundleName_(std::move(audioScheduleGuard.bundleName_)), isReported_(audioScheduleGuard.isReported_)
 {
     audioScheduleGuard.isReported_ = false;
 }

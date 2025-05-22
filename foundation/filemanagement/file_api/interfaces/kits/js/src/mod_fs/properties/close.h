@@ -31,7 +31,7 @@ public:
 struct FileStruct {
     bool isFd = false;
     int fd;
-    FileEntity *fileEntity;
+    FileEntity* fileEntity;
 };
 
 const std::string PROCEDURE_CLOSE_NAME = "FileIOClose";

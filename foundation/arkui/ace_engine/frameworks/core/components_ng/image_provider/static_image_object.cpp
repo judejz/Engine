@@ -44,14 +44,13 @@ void StaticImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, 
         ctx->SuccessCallback(cachedImage);
         return;
     }
-    ImageProvider::MakeCanvasImage(Claim(this), ctx, targetSize, {
-        .forceResize = forceResize,
-        .sync = syncLoad,
-        .loadInVipChannel = loadInVipChannel,
-        .dynamicMode = ctx->GetDynamicRangeMode(),
-        .imageQuality = ctx->GetImageQuality(),
-        .isHdrDecoderNeed = ctx->GetIsHdrDecoderNeed()
-    });
+    ImageProvider::MakeCanvasImage(Claim(this), ctx, targetSize,
+        { .forceResize = forceResize,
+            .sync = syncLoad,
+            .loadInVipChannel = loadInVipChannel,
+            .dynamicMode = ctx->GetDynamicRangeMode(),
+            .imageQuality = ctx->GetImageQuality(),
+            .isHdrDecoderNeed = ctx->GetIsHdrDecoderNeed() });
 }
 
 RefPtr<ImageObject> StaticImageObject::Clone()

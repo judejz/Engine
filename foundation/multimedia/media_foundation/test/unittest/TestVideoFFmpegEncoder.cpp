@@ -32,9 +32,7 @@ public:
         videoFfmpegEncoderPlugin = std::make_shared<Ffmpeg::VideoFfmpegEncoderPlugin>("test");
     }
 
-    void TearDown() override
-    {
-    }
+    void TearDown() override {}
 };
 
 HWTEST_F(TestFFmpegVideoEncoder, test_init, TestSize.Level1)

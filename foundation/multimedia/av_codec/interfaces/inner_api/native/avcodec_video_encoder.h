@@ -36,7 +36,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t Configure(const Format &format) = 0;
+    virtual int32_t Configure(const Format& format) = 0;
 
     /**
      * @brief Prepare for decoding.
@@ -166,7 +166,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t GetOutputFormat(Format &format) = 0;
+    virtual int32_t GetOutputFormat(Format& format) = 0;
 
     /**
      * @brief Returns the output buffer to the encoder.
@@ -191,7 +191,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t SetParameter(const Format &format) = 0;
+    virtual int32_t SetParameter(const Format& format) = 0;
 
     /**
      * @brief Registers a encoder listener.
@@ -203,7 +203,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<AVCodecCallback>& callback) = 0;
 
     /**
      * @brief Registers a encoder listener.
@@ -214,7 +214,7 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 4.1
      */
-    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecCallback>& callback) = 0;
 
     /**
      * @brief Registers a encoder listener.
@@ -225,7 +225,7 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 5.0
      */
-    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecParameterCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecParameterCallback>& callback) = 0;
 
     /**
      * @brief Registers a encoder listener.
@@ -237,7 +237,7 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 5.0
      */
-    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback>& callback) = 0;
 
     /**
      * @brief Gets the format of the input data that accepted by the video encoder.
@@ -249,7 +249,7 @@ public:
      * @since 4.0
      * @version 4.0
      */
-    virtual int32_t GetInputFormat(Format &format) = 0;
+    virtual int32_t GetInputFormat(Format& format) = 0;
 
     /**
      * @brief Set custom buffer. If this interface is used, it must be invoked after {@link Configure}
@@ -265,19 +265,19 @@ public:
 class __attribute__((visibility("default"))) VideoEncoderFactory {
 public:
 #ifdef UNSUPPORT_CODEC
-    static std::shared_ptr<AVCodecVideoEncoder> CreateByMime(const std::string &mime)
+    static std::shared_ptr<AVCodecVideoEncoder> CreateByMime(const std::string& mime)
     {
         (void)mime;
         return nullptr;
     }
 
-    static std::shared_ptr<AVCodecVideoEncoder> CreateByName(const std::string &name)
+    static std::shared_ptr<AVCodecVideoEncoder> CreateByName(const std::string& name)
     {
         (void)name;
         return nullptr;
     }
-        
-    static int32_t CreateByMime(const std::string &mime, Format &format, std::shared_ptr<AVCodecVideoEncoder> &encodec)
+
+    static int32_t CreateByMime(const std::string& mime, Format& format, std::shared_ptr<AVCodecVideoEncoder>& encodec)
     {
         (void)name;
         (void)format;
@@ -285,7 +285,7 @@ public:
         return codec;
     }
 
-    static int32_t CreateByName(const std::string &name, Format &format, std::shared_ptr<AVCodecVideoEncoder> &encodec)
+    static int32_t CreateByName(const std::string& name, Format& format, std::shared_ptr<AVCodecVideoEncoder>& encodec)
     {
         (void)name;
         (void)format;
@@ -301,7 +301,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    static std::shared_ptr<AVCodecVideoEncoder> CreateByMime(const std::string &mime);
+    static std::shared_ptr<AVCodecVideoEncoder> CreateByMime(const std::string& mime);
 
     /**
      * @brief Instantiates the designated encoder.
@@ -311,7 +311,7 @@ public:
      * @since 3.1
      * @version 3.1
      */
-    static std::shared_ptr<AVCodecVideoEncoder> CreateByName(const std::string &name);
+    static std::shared_ptr<AVCodecVideoEncoder> CreateByName(const std::string& name);
 
     /**
      * @brief Instantiate the preferred decoder of the given mime type.
@@ -323,7 +323,7 @@ public:
      * @since 5.0
      * @version 5.0
      */
-    static int32_t CreateByMime(const std::string &mime, Format &format, std::shared_ptr<AVCodecVideoEncoder> &encodec);
+    static int32_t CreateByMime(const std::string& mime, Format& format, std::shared_ptr<AVCodecVideoEncoder>& encodec);
 
     /**
      * @brief Instantiate the preferred decoder of the given mime type.
@@ -335,7 +335,7 @@ public:
      * @since 5.0
      * @version 5.0
      */
-    static int32_t CreateByName(const std::string &name, Format &format, std::shared_ptr<AVCodecVideoEncoder> &encodec);
+    static int32_t CreateByName(const std::string& name, Format& format, std::shared_ptr<AVCodecVideoEncoder>& encodec);
 #endif
 private:
     VideoEncoderFactory() = default;

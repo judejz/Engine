@@ -19,12 +19,12 @@
 #include "i_media_service.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureMonitorImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureMonitorImpl" };
 }
 namespace OHOS {
 namespace Media {
 
-ScreenCaptureMonitor *ScreenCaptureMonitor::GetInstance()
+ScreenCaptureMonitor* ScreenCaptureMonitor::GetInstance()
 {
     static ScreenCaptureMonitorImpl screenCaptureMonitorImpl;
     screenCaptureMonitorImpl.Init();
@@ -34,20 +34,20 @@ ScreenCaptureMonitor *ScreenCaptureMonitor::GetInstance()
 void ScreenCaptureMonitor::RegisterScreenCaptureMonitorListener(
     sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener)
 {
-    static_cast<ScreenCaptureMonitorImpl *>(ScreenCaptureMonitor::GetInstance())->
-        RegisterScreenCaptureMonitorListener(listener);
+    static_cast<ScreenCaptureMonitorImpl*>(ScreenCaptureMonitor::GetInstance())
+        ->RegisterScreenCaptureMonitorListener(listener);
 }
 
 void ScreenCaptureMonitor::UnregisterScreenCaptureMonitorListener(
     sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener)
 {
-    static_cast<ScreenCaptureMonitorImpl *>(ScreenCaptureMonitor::GetInstance())->
-        UnregisterScreenCaptureMonitorListener(listener);
+    static_cast<ScreenCaptureMonitorImpl*>(ScreenCaptureMonitor::GetInstance())
+        ->UnregisterScreenCaptureMonitorListener(listener);
 }
 
 int32_t ScreenCaptureMonitor::IsScreenCaptureWorking()
 {
-    return static_cast<ScreenCaptureMonitorImpl *>(ScreenCaptureMonitor::GetInstance())->IsScreenCaptureWorking();
+    return static_cast<ScreenCaptureMonitorImpl*>(ScreenCaptureMonitor::GetInstance())->IsScreenCaptureWorking();
 }
 
 int32_t ScreenCaptureMonitorImpl::Init()
@@ -56,8 +56,8 @@ int32_t ScreenCaptureMonitorImpl::Init()
     if (!screenCaptureMonitorService_) {
         screenCaptureMonitorService_ = MediaServiceFactory::GetInstance().CreateScreenCaptureMonitorService();
     }
-    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitorService_ != nullptr, MSERR_UNKNOWN,
-        "failed to create ScreenCaptureMonitor service");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureMonitorService_ != nullptr, MSERR_UNKNOWN, "failed to create ScreenCaptureMonitor service");
     return MSERR_OK;
 }
 
@@ -82,7 +82,7 @@ void ScreenCaptureMonitorImpl::UnregisterScreenCaptureMonitorListener(
 int32_t ScreenCaptureMonitorImpl::IsScreenCaptureWorking()
 {
     MEDIA_LOGD("ScreenCaptureMonitorImpl:0x%{public}06" PRIXPTR " IsScreenCaptureWorking in", FAKE_POINTER(this));
-    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitorService_ != nullptr,  MSERR_INVALID_OPERATION,
+    CHECK_AND_RETURN_RET_LOG(screenCaptureMonitorService_ != nullptr, MSERR_INVALID_OPERATION,
         "screen capture monitor service does not exist..");
     return screenCaptureMonitorService_->IsScreenCaptureWorking();
 }

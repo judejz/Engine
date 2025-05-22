@@ -41,8 +41,7 @@ class SurfaceEncoderAdapterCallback : public MediaAVCodec::MediaCodecCallback {
 public:
     explicit SurfaceEncoderAdapterCallback(std::shared_ptr<SurfaceEncoderAdapter> surfaceEncoderAdapter)
         : surfaceEncoderAdapter_(std::move(surfaceEncoderAdapter))
-    {
-    }
+    {}
 
     void OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode) override
     {
@@ -53,13 +52,9 @@ public:
         }
     }
 
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format) override
-    {
-    }
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format) override {}
 
-    void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override
-    {
-    }
+    void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override {}
 
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override
     {
@@ -78,11 +73,10 @@ class DroppedFramesCallback : public MediaAVCodec::MediaCodecParameterWithAttrCa
 public:
     explicit DroppedFramesCallback(std::shared_ptr<SurfaceEncoderAdapter> surfaceEncoderAdapter)
         : surfaceEncoderAdapter_(std::move(surfaceEncoderAdapter))
-    {
-    }
+    {}
 
-    void OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<Format> attribute,
-        std::shared_ptr<Format> parameter) override
+    void OnInputParameterWithAttrAvailable(
+        uint32_t index, std::shared_ptr<Format> attribute, std::shared_ptr<Format> parameter) override
     {
         if (auto surfaceEncoderAdapter = surfaceEncoderAdapter_.lock()) {
             surfaceEncoderAdapter->OnInputParameterWithAttrAvailable(index, attribute, parameter);
@@ -109,7 +103,7 @@ SurfaceEncoderAdapter::~SurfaceEncoderAdapter()
     codecServer_ = nullptr;
 }
 
-Status SurfaceEncoderAdapter::Init(const std::string &mime, bool isEncoder)
+Status SurfaceEncoderAdapter::Init(const std::string& mime, bool isEncoder)
 {
     MEDIA_LOG_I("Init mime: " PUBLIC_LOG_S, mime.c_str());
     codecMimeType_ = mime;
@@ -127,7 +121,7 @@ Status SurfaceEncoderAdapter::Init(const std::string &mime, bool isEncoder)
         return Status::ERROR_UNKNOWN;
     }
     if (!releaseBufferTask_) {
-        releaseBufferTask_ = std::make_shared<Task>("SurfaceEncoder",  "", TaskType::SINGLETON);
+        releaseBufferTask_ = std::make_shared<Task>("SurfaceEncoder", "", TaskType::SINGLETON);
         releaseBufferTask_->RegisterJob([this] {
             ReleaseBuffer();
             return 0;
@@ -136,7 +130,7 @@ Status SurfaceEncoderAdapter::Init(const std::string &mime, bool isEncoder)
     return Status::OK;
 }
 
-void SurfaceEncoderAdapter::ConfigureGeneralFormat(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta)
+void SurfaceEncoderAdapter::ConfigureGeneralFormat(MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("ConfigureGeneralFormat");
     if (meta->Find(Tag::VIDEO_WIDTH) != meta->end()) {
@@ -176,7 +170,7 @@ void SurfaceEncoderAdapter::ConfigureGeneralFormat(MediaAVCodec::Format &format,
     }
 }
 
-void SurfaceEncoderAdapter::ConfigureEnableFormat(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta)
+void SurfaceEncoderAdapter::ConfigureEnableFormat(MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("ConfigureEnableFormat");
     if (meta->Find(Tag::VIDEO_ENCODER_ENABLE_WATERMARK) != meta->end()) {
@@ -186,7 +180,7 @@ void SurfaceEncoderAdapter::ConfigureEnableFormat(MediaAVCodec::Format &format, 
     }
 }
 
-Status SurfaceEncoderAdapter::Configure(const std::shared_ptr<Meta> &meta)
+Status SurfaceEncoderAdapter::Configure(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_I("Configure");
     MediaAVCodec::AVCodecTrace trace("SurfaceEncoderAdapter::Configure");
@@ -202,7 +196,7 @@ Status SurfaceEncoderAdapter::Configure(const std::shared_ptr<Meta> &meta)
     int32_t ret = static_cast<int32_t>(Status::OK);
     if (!isTransCoderMode) {
         std::shared_ptr<MediaAVCodec::MediaCodecParameterWithAttrCallback> droppedFramesCallback =
-        std::make_shared<DroppedFramesCallback>(shared_from_this());
+            std::make_shared<DroppedFramesCallback>(shared_from_this());
         ret = codecServer_->SetCallback(droppedFramesCallback);
         if (ret != 0) {
             MEDIA_LOG_I("Set dropped Frames Callback failed");
@@ -220,7 +214,7 @@ Status SurfaceEncoderAdapter::Configure(const std::shared_ptr<Meta> &meta)
     return ret == 0 ? Status::OK : Status::ERROR_UNKNOWN;
 }
 
-Status SurfaceEncoderAdapter::SetWatermark(std::shared_ptr<AVBuffer> &waterMarkBuffer)
+Status SurfaceEncoderAdapter::SetWatermark(std::shared_ptr<AVBuffer>& waterMarkBuffer)
 {
     MEDIA_LOG_I("SetWaterMark");
     if (!codecServer_) {
@@ -236,7 +230,7 @@ Status SurfaceEncoderAdapter::SetWatermark(std::shared_ptr<AVBuffer> &waterMarkB
     return Status::OK;
 }
 
-Status SurfaceEncoderAdapter::SetOutputBufferQueue(const sptr<AVBufferQueueProducer> &bufferQueueProducer)
+Status SurfaceEncoderAdapter::SetOutputBufferQueue(const sptr<AVBufferQueueProducer>& bufferQueueProducer)
 {
     MEDIA_LOG_I("SetOutputBufferQueue");
     outputBufferQueueProducer_ = bufferQueueProducer;
@@ -244,7 +238,7 @@ Status SurfaceEncoderAdapter::SetOutputBufferQueue(const sptr<AVBufferQueueProdu
 }
 
 Status SurfaceEncoderAdapter::SetEncoderAdapterCallback(
-    const std::shared_ptr<EncoderAdapterCallback> &encoderAdapterCallback)
+    const std::shared_ptr<EncoderAdapterCallback>& encoderAdapterCallback)
 {
     MEDIA_LOG_I("SetEncoderAdapterCallback");
     std::shared_ptr<MediaAVCodec::MediaCodecCallback> surfaceEncoderAdapterCallback =
@@ -270,7 +264,7 @@ Status SurfaceEncoderAdapter::SetInputSurface(sptr<Surface> surface)
         SetFaultEvent("SurfaceEncoderAdapter::SetInputSurface, CodecServer is null");
         return Status::ERROR_UNKNOWN;
     }
-    MediaAVCodec::CodecServer *codecServerPtr = (MediaAVCodec::CodecServer *)(codecServer_.get());
+    MediaAVCodec::CodecServer* codecServerPtr = (MediaAVCodec::CodecServer*)(codecServer_.get());
     int32_t ret = codecServerPtr->SetInputSurface(surface);
     if (ret == 0) {
         return Status::OK;
@@ -359,8 +353,8 @@ Status SurfaceEncoderAdapter::Pause()
     MEDIA_LOG_I("Pause time: " PUBLIC_LOG_D64, pauseTime);
     if (pauseResumeQueue_.empty() ||
         (pauseResumeQueue_.back().second == StateCode::RESUME && pauseResumeQueue_.back().first <= pauseTime)) {
-        pauseResumeQueue_.push_back({pauseTime, StateCode::PAUSE});
-        pauseResumeQueue_.push_back({std::numeric_limits<int64_t>::max(), StateCode::RESUME});
+        pauseResumeQueue_.push_back({ pauseTime, StateCode::PAUSE });
+        pauseResumeQueue_.push_back({ std::numeric_limits<int64_t>::max(), StateCode::RESUME });
     }
     return Status::OK;
 }
@@ -462,7 +456,7 @@ Status SurfaceEncoderAdapter::NotifyEos(int64_t pts)
     }
 }
 
-Status SurfaceEncoderAdapter::SetParameter(const std::shared_ptr<Meta> &parameter)
+Status SurfaceEncoderAdapter::SetParameter(const std::shared_ptr<Meta>& parameter)
 {
     MEDIA_LOG_I("SetParameter");
     MediaAVCodec::AVCodecTrace trace("SurfaceEncoderAdapter::SetParameter");
@@ -511,7 +505,7 @@ void SurfaceEncoderAdapter::TransCoderOnOutputBufferAvailable(uint32_t index, st
         MEDIA_LOG_I("RequestBuffer fail.");
         return;
     }
-    std::shared_ptr<AVMemory> &bufferMem = emptyOutputBuffer->memory_;
+    std::shared_ptr<AVMemory>& bufferMem = emptyOutputBuffer->memory_;
     if (emptyOutputBuffer->memory_ == nullptr) {
         MEDIA_LOG_I("emptyOutputBuffer->memory_ is nullptr");
         return;
@@ -541,7 +535,7 @@ void SurfaceEncoderAdapter::TransCoderOnOutputBufferAvailable(uint32_t index, st
 void SurfaceEncoderAdapter::OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer)
 {
     MEDIA_LOG_D("OnOutputBufferAvailable buffer->pts" PUBLIC_LOG_D64, buffer->pts_);
-    currentPts_ = currentPts_.load() < buffer->pts_? buffer->pts_ : currentPts_.load();
+    currentPts_ = currentPts_.load() < buffer->pts_ ? buffer->pts_ : currentPts_.load();
     MediaAVCodec::AVCodecTrace trace("SurfaceEncoderAdapter::OnOutputBufferAvailable");
     if (isTransCoderMode) {
         TransCoderOnOutputBufferAvailable(index, buffer);
@@ -573,7 +567,7 @@ void SurfaceEncoderAdapter::OnOutputBufferAvailable(uint32_t index, std::shared_
     avBufferConfig.memoryFlag = MemoryFlag::MEMORY_READ_WRITE;
     Status status = outputBufferQueueProducer_->RequestBuffer(emptyOutputBuffer, avBufferConfig, TIME_OUT_MS);
     FALSE_RETURN_MSG(status == Status::OK, "RequestBuffer fail.");
-    std::shared_ptr<AVMemory> &bufferMem = emptyOutputBuffer->memory_;
+    std::shared_ptr<AVMemory>& bufferMem = emptyOutputBuffer->memory_;
     FALSE_RETURN_MSG(emptyOutputBuffer->memory_ != nullptr, "emptyOutputBuffer->memory_ is nullptr");
     bufferMem->Write(buffer->memory_->GetAddr(), size, 0);
     *(emptyOutputBuffer->meta_) = *(buffer->meta_);
@@ -602,20 +596,18 @@ void SurfaceEncoderAdapter::ReleaseBuffer()
         std::vector<uint32_t> indexs;
         {
             std::unique_lock<std::mutex> lock(releaseBufferMutex_);
-            releaseBufferCondition_.wait(lock, [this] {
-                return isThreadExit_||!indexs_.empty();
-            });
+            releaseBufferCondition_.wait(lock, [this] { return isThreadExit_ || !indexs_.empty(); });
             indexs = indexs_;
             indexs_.clear();
         }
-        for (auto &index : indexs) {
+        for (auto& index : indexs) {
             codecServer_->ReleaseOutputBuffer(index);
         }
     }
     MEDIA_LOG_I("ReleaseBuffer end");
 }
 
-void SurfaceEncoderAdapter::ConfigureAboutRGBA(MediaAVCodec::Format &format, const std::shared_ptr<Meta> &meta)
+void SurfaceEncoderAdapter::ConfigureAboutRGBA(MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta)
 {
     Plugins::VideoPixelFormat pixelFormat = Plugins::VideoPixelFormat::NV12;
     if (meta->Find(Tag::VIDEO_PIXEL_FORMAT) != meta->end()) {
@@ -630,8 +622,8 @@ void SurfaceEncoderAdapter::ConfigureAboutRGBA(MediaAVCodec::Format &format, con
     }
 }
 
-void SurfaceEncoderAdapter::ConfigureAboutEnableTemporalScale(MediaAVCodec::Format &format,
-    const std::shared_ptr<Meta> &meta)
+void SurfaceEncoderAdapter::ConfigureAboutEnableTemporalScale(
+    MediaAVCodec::Format& format, const std::shared_ptr<Meta>& meta)
 {
     if (meta->Find(Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY) != meta->end()) {
         bool enableTemporalScale;
@@ -640,24 +632,24 @@ void SurfaceEncoderAdapter::ConfigureAboutEnableTemporalScale(MediaAVCodec::Form
             MEDIA_LOG_I("video encoder enableTemporalScale is false!");
             return;
         }
-        OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true);
+        OH_AVCapability* capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true);
         bool isSupported = OH_AVCapability_IsFeatureSupported(capability, VIDEO_ENCODER_TEMPORAL_SCALABILITY);
         if (isSupported) {
             MEDIA_LOG_I("VIDEO_ENCODER_TEMPORAL_SCALABILITY is supported!");
-            format.PutIntValue(MediaAVCodec::MediaDescriptionKey::OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY,
-                1);
+            format.PutIntValue(
+                MediaAVCodec::MediaDescriptionKey::OH_MD_KEY_VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
         } else {
             MEDIA_LOG_I("VIDEO_ENCODER_TEMPORAL_SCALABILITY is not supported!");
         }
     }
 }
 
-void SurfaceEncoderAdapter::SetFaultEvent(const std::string &errMsg, int32_t ret)
+void SurfaceEncoderAdapter::SetFaultEvent(const std::string& errMsg, int32_t ret)
 {
     SetFaultEvent(errMsg + ", ret = " + std::to_string(ret));
 }
 
-void SurfaceEncoderAdapter::SetFaultEvent(const std::string &errMsg)
+void SurfaceEncoderAdapter::SetFaultEvent(const std::string& errMsg)
 {
     VideoCodecFaultInfo videoCodecFaultInfo;
     videoCodecFaultInfo.appName = bundleName_;
@@ -668,8 +660,8 @@ void SurfaceEncoderAdapter::SetFaultEvent(const std::string &errMsg)
     FaultVideoCodecEventWrite(videoCodecFaultInfo);
 }
 
-void SurfaceEncoderAdapter::SetCallingInfo(int32_t appUid, int32_t appPid,
-    const std::string &bundleName, uint64_t instanceId)
+void SurfaceEncoderAdapter::SetCallingInfo(
+    int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId)
 {
     appUid_ = appUid;
     appPid_ = appPid;
@@ -677,8 +669,8 @@ void SurfaceEncoderAdapter::SetCallingInfo(int32_t appUid, int32_t appPid,
     instanceId_ = instanceId;
 }
 
-void SurfaceEncoderAdapter::OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<Format> &attribute,
-    std::shared_ptr<Format> &parameter)
+void SurfaceEncoderAdapter::OnInputParameterWithAttrAvailable(
+    uint32_t index, std::shared_ptr<Format>& attribute, std::shared_ptr<Format>& parameter)
 {
     MediaAVCodec::AVCodecTrace trace("SurfaceEncoderAdapter::OnInputParameterWithAttrAvailable");
     if (isTransCoderMode) {
@@ -702,7 +694,7 @@ void SurfaceEncoderAdapter::OnInputParameterWithAttrAvailable(uint32_t index, st
             if (checkFramesPauseTime + frameDifference < currentPts - lastBufferTime_) {
                 totalPauseTime_ = totalPauseTime_ + checkFramesPauseTime;
             }
-            mappingTimeQueue_.push_back({currentPts, currentPts - totalPauseTime_});
+            mappingTimeQueue_.push_back({ currentPts, currentPts - totalPauseTime_ });
         }
         lastBufferTime_ = currentPts;
     }
@@ -710,14 +702,14 @@ void SurfaceEncoderAdapter::OnInputParameterWithAttrAvailable(uint32_t index, st
     codecServer_->QueueInputParameter(index);
 }
 
-bool SurfaceEncoderAdapter::CheckFrames(int64_t currentPts, int64_t &checkFramesPauseTime)
+bool SurfaceEncoderAdapter::CheckFrames(int64_t currentPts, int64_t& checkFramesPauseTime)
 {
     if (pauseResumeQueue_.empty()) {
         return false;
     }
     auto stateCode = pauseResumeQueue_[0].second;
-    MEDIA_LOG_D("CheckFrames stateCode: " PUBLIC_LOG_D32
-        " time:" PUBLIC_LOG_D64, static_cast<int32_t>(stateCode), pauseResumeQueue_[0].first);
+    MEDIA_LOG_D("CheckFrames stateCode: " PUBLIC_LOG_D32 " time:" PUBLIC_LOG_D64, static_cast<int32_t>(stateCode),
+        pauseResumeQueue_[0].first);
     // means not dropped frames when less than pause time
     if (stateCode == StateCode::PAUSE && currentPts < pauseResumeQueue_[0].first) {
         return false;
@@ -735,11 +727,11 @@ bool SurfaceEncoderAdapter::CheckFrames(int64_t currentPts, int64_t &checkFrames
     return CheckFrames(currentPts, checkFramesPauseTime);
 }
 
-void SurfaceEncoderAdapter::GetCurrentTime(int64_t &currentTime)
+void SurfaceEncoderAdapter::GetCurrentTime(int64_t& currentTime)
 {
-    struct timespec timestamp = {0, 0};
+    struct timespec timestamp = { 0, 0 };
     clock_gettime(CLOCK_MONOTONIC, &timestamp);
     currentTime = static_cast<int64_t>(timestamp.tv_sec) * SEC_TO_NS + static_cast<int64_t>(timestamp.tv_nsec);
 }
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

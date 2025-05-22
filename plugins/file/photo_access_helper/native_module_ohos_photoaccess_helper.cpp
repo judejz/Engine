@@ -52,15 +52,13 @@ static void PhotoAccessHelperJniRegister()
 /*
  * module define
  */
-static napi_module g_photoAccessHelperModule = {
-    .nm_version = 1,
+static napi_module g_photoAccessHelperModule = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = PhotoAccessHelperExport,
     .nm_modname = "file.photoAccessHelper",
-    .nm_priv = reinterpret_cast<void *>(0),
-    .reserved = {0}
-};
+    .nm_priv = reinterpret_cast<void*>(0),
+    .reserved = { 0 } };
 
 /*
  * module register

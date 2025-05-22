@@ -24,10 +24,10 @@
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    const std::string RENDERER_DATA_REQUEST_CALLBACK_NAME = "dataRequest";
+const std::string RENDERER_DATA_REQUEST_CALLBACK_NAME = "dataRequest";
 }
 
-NapiRendererDataRequestCallback::NapiRendererDataRequestCallback(napi_env env, NapiAudioRenderer *napiRenderer)
+NapiRendererDataRequestCallback::NapiRendererDataRequestCallback(napi_env env, NapiAudioRenderer* napiRenderer)
     : env_(env), napiRenderer_(napiRenderer)
 {
     AUDIO_INFO_LOG("instance create");
@@ -38,7 +38,7 @@ NapiRendererDataRequestCallback::~NapiRendererDataRequestCallback()
     AUDIO_INFO_LOG("instance destroy");
 }
 
-void NapiRendererDataRequestCallback::SaveCallbackReference(const std::string &callbackName, napi_value args)
+void NapiRendererDataRequestCallback::SaveCallbackReference(const std::string& callbackName, napi_value args)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
@@ -78,22 +78,21 @@ void NapiRendererDataRequestCallback::OnWriteData(size_t length)
     }
     AudioRendererDataInfo audioRendererDataInfo = {};
     audioRendererDataInfo.buffer = cb->bufDesc_.buffer;
-    audioRendererDataInfo.flag =  cb->bufDesc_.bufLength;
+    audioRendererDataInfo.flag = cb->bufDesc_.bufLength;
     cb->audioRendererDataInfo = audioRendererDataInfo;
     return OnJsRendererDataRequestCallback(cb);
 }
 
-void NapiRendererDataRequestCallback::WorkCallbackRendererDataRequest(uv_work_t *work, int status)
+void NapiRendererDataRequestCallback::WorkCallbackRendererDataRequest(uv_work_t* work, int status)
 {
     // Js Thread
     std::shared_ptr<RendererDataRequestJsCallback> context(
-        static_cast<RendererDataRequestJsCallback*>(work->data),
-        [work](RendererDataRequestJsCallback* ptr) {
+        static_cast<RendererDataRequestJsCallback*>(work->data), [work](RendererDataRequestJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "WorkCallbackRendererDataRequest work is nullptr");
-    RendererDataRequestJsCallback *event = reinterpret_cast<RendererDataRequestJsCallback *>(work->data);
+    RendererDataRequestJsCallback* event = reinterpret_cast<RendererDataRequestJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "WorkCallbackRendererDataRequest event is nullptr");
     std::string request = event->callbackName;
 
@@ -110,8 +109,8 @@ void NapiRendererDataRequestCallback::WorkCallbackRendererDataRequest(uv_work_t 
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         napi_value args[ARGS_ONE] = { nullptr };
         NapiParamUtils::SetNativeAudioRendererDataInfo(env, event->audioRendererDataInfo, args[0]);
@@ -121,19 +120,19 @@ void NapiRendererDataRequestCallback::WorkCallbackRendererDataRequest(uv_work_t 
         napi_value result = nullptr;
         nstatus = napi_call_function(env, nullptr, jsCallback, argCount, args, &result);
         event->rendererNapiObj->audioRenderer_->Enqueue(event->bufDesc_);
-            CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call position callback", request.c_str());
+        CHECK_AND_BREAK_LOG(nstatus == napi_ok, "%{public}s fail to call position callback", request.c_str());
     } while (0);
     napi_close_handle_scope(env, scope);
 }
 
 void NapiRendererDataRequestCallback::OnJsRendererDataRequestCallback(
-    std::unique_ptr<RendererDataRequestJsCallback> &jsCb)
+    std::unique_ptr<RendererDataRequestJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr fail");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsRendererPeriodPositionCallback: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -141,10 +140,10 @@ void NapiRendererDataRequestCallback::OnJsRendererDataRequestCallback(
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {},
-        WorkCallbackRendererDataRequest, uv_qos_default);
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackRendererDataRequest, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -152,5 +151,5 @@ void NapiRendererDataRequestCallback::OnJsRendererDataRequestCallback(
         jsCb.release();
     }
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

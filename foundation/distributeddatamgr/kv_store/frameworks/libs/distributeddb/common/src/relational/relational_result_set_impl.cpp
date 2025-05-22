@@ -129,12 +129,12 @@ void RelationalResultSetImpl::Close()
     dataSet_.Clear();
 }
 
-DBStatus RelationalResultSetImpl::GetEntry(Entry &entry) const
+DBStatus RelationalResultSetImpl::GetEntry(Entry& entry) const
 {
     return NOT_SUPPORT;
 }
 
-void RelationalResultSetImpl::GetColumnNames(std::vector<std::string> &columnNames) const
+void RelationalResultSetImpl::GetColumnNames(std::vector<std::string>& columnNames) const
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
     columnNames = dataSet_.GetColNames();
@@ -146,7 +146,7 @@ struct ColumnTypePair {
     ResultSet::ColumnType type_;
 };
 
-ResultSet::ColumnType GetColType(int index, const ColumnTypePair *colMap, int32_t len)
+ResultSet::ColumnType GetColType(int index, const ColumnTypePair* colMap, int32_t len)
 {
     int32_t head = 0;
     int32_t end = len - 1;
@@ -164,21 +164,21 @@ ResultSet::ColumnType GetColType(int index, const ColumnTypePair *colMap, int32_
     }
     return ResultSet::ColumnType::INVALID_TYPE;
 }
-}
+} // namespace
 
-DBStatus RelationalResultSetImpl::GetColumnType(int columnIndex, ColumnType &columnType) const
+DBStatus RelationalResultSetImpl::GetColumnType(int columnIndex, ColumnType& columnType) const
 {
     static constexpr ColumnTypePair mappingTbl[] = {
-        { static_cast<int>(StorageType::STORAGE_TYPE_NONE),    ColumnType::INVALID_TYPE },
-        { static_cast<int>(StorageType::STORAGE_TYPE_NULL),    ColumnType::NULL_VALUE },
+        { static_cast<int>(StorageType::STORAGE_TYPE_NONE), ColumnType::INVALID_TYPE },
+        { static_cast<int>(StorageType::STORAGE_TYPE_NULL), ColumnType::NULL_VALUE },
         { static_cast<int>(StorageType::STORAGE_TYPE_INTEGER), ColumnType::INT64 },
-        { static_cast<int>(StorageType::STORAGE_TYPE_REAL),    ColumnType::DOUBLE },
-        { static_cast<int>(StorageType::STORAGE_TYPE_TEXT),    ColumnType::STRING },
-        { static_cast<int>(StorageType::STORAGE_TYPE_BLOB),    ColumnType::BLOB },
+        { static_cast<int>(StorageType::STORAGE_TYPE_REAL), ColumnType::DOUBLE },
+        { static_cast<int>(StorageType::STORAGE_TYPE_TEXT), ColumnType::STRING },
+        { static_cast<int>(StorageType::STORAGE_TYPE_BLOB), ColumnType::BLOB },
     };
 
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const RelationalRowData *rowData = dataSet_.Get(index_);
+    const RelationalRowData* rowData = dataSet_.Get(index_);
     if (rowData == nullptr) {
         return NOT_FOUND;
     }
@@ -190,7 +190,7 @@ DBStatus RelationalResultSetImpl::GetColumnType(int columnIndex, ColumnType &col
     return TransferDBErrno(errCode);
 }
 
-DBStatus RelationalResultSetImpl::GetColumnIndex(const std::string &columnName, int &columnIndex) const
+DBStatus RelationalResultSetImpl::GetColumnIndex(const std::string& columnName, int& columnIndex) const
 {
     if (colNames_.empty()) {
         std::unique_lock<std::shared_mutex> writeLock(mutex_);
@@ -212,13 +212,13 @@ DBStatus RelationalResultSetImpl::GetColumnIndex(const std::string &columnName, 
     return OK;
 }
 
-DBStatus RelationalResultSetImpl::GetColumnName(int columnIndex, std::string &columnName) const
+DBStatus RelationalResultSetImpl::GetColumnName(int columnIndex, std::string& columnName) const
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
     if (!IsValid(index_)) {
         return NOT_FOUND;
     }
-    const auto &colNames = dataSet_.GetColNames();
+    const auto& colNames = dataSet_.GetColNames();
     if (columnIndex < 0 || columnIndex >= static_cast<int>(colNames.size())) {
         return NONEXISTENT;
     }
@@ -226,50 +226,50 @@ DBStatus RelationalResultSetImpl::GetColumnName(int columnIndex, std::string &co
     return OK;
 }
 
-DBStatus RelationalResultSetImpl::Get(int columnIndex, std::vector<uint8_t> &value) const
+DBStatus RelationalResultSetImpl::Get(int columnIndex, std::vector<uint8_t>& value) const
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const RelationalRowData *rowData = dataSet_.Get(index_);
+    const RelationalRowData* rowData = dataSet_.Get(index_);
     if (rowData == nullptr) {
         return NOT_FOUND;
     }
     return TransferDBErrno(rowData->Get(columnIndex, value));
 }
 
-DBStatus RelationalResultSetImpl::Get(int columnIndex, std::string &value) const
+DBStatus RelationalResultSetImpl::Get(int columnIndex, std::string& value) const
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const RelationalRowData *rowData = dataSet_.Get(index_);
+    const RelationalRowData* rowData = dataSet_.Get(index_);
     if (rowData == nullptr) {
         return NOT_FOUND;
     }
     return TransferDBErrno(rowData->Get(columnIndex, value));
 }
 
-DBStatus RelationalResultSetImpl::Get(int columnIndex, int64_t &value) const
+DBStatus RelationalResultSetImpl::Get(int columnIndex, int64_t& value) const
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const RelationalRowData *rowData = dataSet_.Get(index_);
+    const RelationalRowData* rowData = dataSet_.Get(index_);
     if (rowData == nullptr) {
         return NOT_FOUND;
     }
     return TransferDBErrno(rowData->Get(columnIndex, value));
 }
 
-DBStatus RelationalResultSetImpl::Get(int columnIndex, double &value) const
+DBStatus RelationalResultSetImpl::Get(int columnIndex, double& value) const
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const RelationalRowData *rowData = dataSet_.Get(index_);
+    const RelationalRowData* rowData = dataSet_.Get(index_);
     if (rowData == nullptr) {
         return NOT_FOUND;
     }
     return TransferDBErrno(rowData->Get(columnIndex, value));
 }
 
-DBStatus RelationalResultSetImpl::IsColumnNull(int columnIndex, bool &isNull) const
+DBStatus RelationalResultSetImpl::IsColumnNull(int columnIndex, bool& isNull) const
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const RelationalRowData *rowData = dataSet_.Get(index_);
+    const RelationalRowData* rowData = dataSet_.Get(index_);
     if (rowData == nullptr) {
         return NOT_FOUND;
     }
@@ -313,7 +313,7 @@ VariantData RelationalResultSetImpl::GetData(int64_t columnIndex) const
     }
 }
 
-DBStatus RelationalResultSetImpl::GetRow(std::map<std::string, VariantData> &data) const
+DBStatus RelationalResultSetImpl::GetRow(std::map<std::string, VariantData>& data) const
 {
     data.clear();
     std::shared_lock<std::shared_mutex> readLock(mutex_);
@@ -328,7 +328,7 @@ DBStatus RelationalResultSetImpl::GetRow(std::map<std::string, VariantData> &dat
 }
 
 // This func is not API. Impossible concurrency. There is no need to hold mutex.
-int RelationalResultSetImpl::Put(const DeviceID &deviceName, uint32_t sequenceId, RelationalRowDataSet &&data)
+int RelationalResultSetImpl::Put(const DeviceID& deviceName, uint32_t sequenceId, RelationalRowDataSet&& data)
 {
     if (sequenceId == 0) {
         LOGE("[RelationalResultSetImpl] Invalid sequenceId");
@@ -339,7 +339,7 @@ int RelationalResultSetImpl::Put(const DeviceID &deviceName, uint32_t sequenceId
         if (iter->first != static_cast<uint32_t>(dataSetSize_)) {
             break;
         }
-        int errCode = dataSet_.Merge(std::move(iter->second));  // pay attention, this is rvalue.
+        int errCode = dataSet_.Merge(std::move(iter->second)); // pay attention, this is rvalue.
         if (errCode != E_OK) {
             return errCode;
         }
@@ -348,5 +348,5 @@ int RelationalResultSetImpl::Put(const DeviceID &deviceName, uint32_t sequenceId
     }
     return E_OK;
 }
-}
+} // namespace DistributedDB
 #endif

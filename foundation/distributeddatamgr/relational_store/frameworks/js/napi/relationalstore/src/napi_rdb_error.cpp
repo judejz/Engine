@@ -34,7 +34,7 @@ static constexpr JsErrorCode JS_ERROR_CODE_MSGS[] = {
     { NativeRdb::E_GET_DATAOBSMGRCLIENT_FAIL, 14801050, "Failed to get DataObsMgrClient." },
     { NativeRdb::E_TYPE_MISMATCH, 14800051, "The type of the distributed table does not match." },
     { NativeRdb::E_SQLITE_FULL, 14800029, "SQLite: The database is full." },
-    { NativeRdb::E_NOT_SUPPORT_THE_SQL, 14800021, "SQLite: Generic error."},
+    { NativeRdb::E_NOT_SUPPORT_THE_SQL, 14800021, "SQLite: Generic error." },
     { NativeRdb::E_ATTACHED_DATABASE_EXIST, 14800016, "The database is already attached." },
     { NativeRdb::E_SQLITE_ERROR, 14800021, "SQLite: Generic error." },
     { NativeRdb::E_SQLITE_CORRUPT, 14800011, "Database corrupted." },
@@ -56,10 +56,10 @@ static constexpr JsErrorCode JS_ERROR_CODE_MSGS[] = {
 
 const std::optional<JsErrorCode> GetJsErrorCode(int32_t errorCode)
 {
-    auto jsErrorCode = JsErrorCode{ errorCode, -1, "" };
+    auto jsErrorCode = JsErrorCode { errorCode, -1, "" };
     auto iter = std::lower_bound(JS_ERROR_CODE_MSGS,
         JS_ERROR_CODE_MSGS + sizeof(JS_ERROR_CODE_MSGS) / sizeof(JS_ERROR_CODE_MSGS[0]), jsErrorCode,
-        [](const JsErrorCode &jsErrorCode1, const JsErrorCode &jsErrorCode2) {
+        [](const JsErrorCode& jsErrorCode1, const JsErrorCode& jsErrorCode2) {
             return jsErrorCode1.status < jsErrorCode2.status;
         });
     if (iter < JS_ERROR_CODE_MSGS + sizeof(JS_ERROR_CODE_MSGS) / sizeof(JS_ERROR_CODE_MSGS[0]) &&

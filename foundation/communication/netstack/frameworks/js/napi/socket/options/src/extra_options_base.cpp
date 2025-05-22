@@ -18,8 +18,7 @@
 namespace OHOS::NetStack::Socket {
 ExtraOptionsBase::ExtraOptionsBase()
     : receiveBufferSize_(0), sendBufferSize_(0), reuseAddress_(false), socketTimeout_(0)
-{
-}
+{}
 
 void ExtraOptionsBase::SetReceiveBufferSize(uint32_t receiveBufferSize)
 {

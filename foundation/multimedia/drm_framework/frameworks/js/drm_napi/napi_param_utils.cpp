@@ -24,22 +24,22 @@ napi_value NapiParamUtils::GetUndefinedValue(napi_env env)
     return result;
 }
 
-napi_status NapiParamUtils::GetValueInt32(const napi_env &env, int32_t &value, napi_value in)
+napi_status NapiParamUtils::GetValueInt32(const napi_env& env, int32_t& value, napi_value in)
 {
     napi_status status = napi_get_value_int32(env, in, &value);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "GetValueInt32 napi_get_value_int32 failed.");
     return status;
 }
 
-napi_status NapiParamUtils::SetValueInt32(const napi_env &env, const int32_t &value, napi_value &result)
+napi_status NapiParamUtils::SetValueInt32(const napi_env& env, const int32_t& value, napi_value& result)
 {
     napi_status status = napi_create_int32(env, value, &result);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetValueInt32 napi_create_int32 failed.");
     return status;
 }
 
-napi_status NapiParamUtils::GetValueInt32(const napi_env &env, const std::string &fieldStr, int32_t &value,
-    napi_value in)
+napi_status NapiParamUtils::GetValueInt32(
+    const napi_env& env, const std::string& fieldStr, int32_t& value, napi_value in)
 {
     napi_value jsValue = nullptr;
     napi_status status = napi_get_named_property(env, in, fieldStr.c_str(), &jsValue);
@@ -49,8 +49,8 @@ napi_status NapiParamUtils::GetValueInt32(const napi_env &env, const std::string
     return status;
 }
 
-napi_status NapiParamUtils::SetValueInt32(const napi_env &env, const std::string &fieldStr, const int32_t value,
-    napi_value &result)
+napi_status NapiParamUtils::SetValueInt32(
+    const napi_env& env, const std::string& fieldStr, const int32_t value, napi_value& result)
 {
     napi_value jsValue = nullptr;
     napi_status status = SetValueInt32(env, value, jsValue);
@@ -76,15 +76,15 @@ std::string NapiParamUtils::GetStringArgument(napi_env env, napi_value value)
     return strValue;
 }
 
-napi_status NapiParamUtils::SetValueString(const napi_env &env, const std::string &stringValue, napi_value &result)
+napi_status NapiParamUtils::SetValueString(const napi_env& env, const std::string& stringValue, napi_value& result)
 {
     napi_status status = napi_create_string_utf8(env, stringValue.c_str(), NAPI_AUTO_LENGTH, &result);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetValueString napi_create_string_utf8 failed.");
     return status;
 }
 
-napi_status NapiParamUtils::SetValueString(const napi_env &env, const std::string &fieldStr,
-    const std::string &stringValue, napi_value &result)
+napi_status NapiParamUtils::SetValueString(
+    const napi_env& env, const std::string& fieldStr, const std::string& stringValue, napi_value& result)
 {
     napi_value value = nullptr;
     napi_status status = SetValueString(env, stringValue.c_str(), value);
@@ -94,8 +94,8 @@ napi_status NapiParamUtils::SetValueString(const napi_env &env, const std::strin
     return status;
 }
 
-napi_status NapiParamUtils::SetValueUint8Array(const napi_env &env, const std::vector<uint8_t> &value,
-    napi_value &result)
+napi_status NapiParamUtils::SetValueUint8Array(
+    const napi_env& env, const std::vector<uint8_t>& value, napi_value& result)
 {
     napi_status status = napi_create_array(env, &result);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetValueUint8Array napi_create_array failed.");
@@ -107,8 +107,8 @@ napi_status NapiParamUtils::SetValueUint8Array(const napi_env &env, const std::v
     return status;
 }
 
-napi_status NapiParamUtils::SetValueUint8Array(const napi_env &env, const std::string &fieldStr,
-    const std::vector<uint8_t> &value, napi_value &result)
+napi_status NapiParamUtils::SetValueUint8Array(
+    const napi_env& env, const std::string& fieldStr, const std::vector<uint8_t>& value, napi_value& result)
 {
     napi_value jsValue = nullptr;
     napi_status status = SetValueUint8Array(env, value, jsValue);
@@ -118,30 +118,30 @@ napi_status NapiParamUtils::SetValueUint8Array(const napi_env &env, const std::s
     return status;
 }
 
-napi_status NapiParamUtils::GetValueUint8Array(const napi_env &env, std::vector<uint8_t> &value, napi_value in)
+napi_status NapiParamUtils::GetValueUint8Array(const napi_env& env, std::vector<uint8_t>& value, napi_value in)
 {
-    void *reponseData = nullptr;
+    void* reponseData = nullptr;
     size_t reponseDataLen;
     size_t offset;
     napi_value arraybuffer = nullptr;
     napi_typedarray_type type;
     napi_status status = napi_get_typedarray_info(env, in, &type, &reponseDataLen, &reponseData, &arraybuffer, &offset);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "napi_get_typedarray_info failed.");
-    uint8_t *reponseDataPtr = reinterpret_cast<uint8_t *>(reponseData);
+    uint8_t* reponseDataPtr = reinterpret_cast<uint8_t*>(reponseData);
     std::vector<uint8_t> initDataStr(reponseDataPtr, reponseDataPtr + reponseDataLen);
     value.assign(initDataStr.begin(), initDataStr.end());
     return status;
 }
 
-napi_status NapiParamUtils::SetValueBoolean(const napi_env &env, const bool boolValue, napi_value &result)
+napi_status NapiParamUtils::SetValueBoolean(const napi_env& env, const bool boolValue, napi_value& result)
 {
     napi_status status = napi_get_boolean(env, boolValue, &result);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetValueBoolean napi_get_boolean failed.");
     return status;
 }
 
-napi_status NapiParamUtils::SetValueMap(const napi_env &env,
-    std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, napi_value &statusTableMap)
+napi_status NapiParamUtils::SetValueMap(const napi_env& env,
+    std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, napi_value& statusTableMap)
 {
     uint32_t index = 0;
     napi_status status;
@@ -195,8 +195,8 @@ napi_status NapiParamUtils::SetValueMap(const napi_env &env,
     return status;
 }
 
-napi_status NapiParamUtils::GetValueOptionsData(const napi_env &env, std::map<std::string, std::string> &valueMap,
-    napi_value in)
+napi_status NapiParamUtils::GetValueOptionsData(
+    const napi_env& env, std::map<std::string, std::string>& valueMap, napi_value in)
 {
     uint32_t optionalDataCount = 0;
     napi_status status = napi_get_array_length(env, in, &optionalDataCount);
@@ -214,27 +214,27 @@ napi_status NapiParamUtils::GetValueOptionsData(const napi_env &env, std::map<st
             status = napi_get_named_property(env, tmpData, "value", &tmpValue);
             DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "Could not able to read optionalData property!");
             status = napi_get_value_string_utf8(env, tmpName, nullptr, 0, &nameLength);
-            DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status,
-                "Could not able to transfer optionalData buffer info!");
+            DRM_NAPI_CHECK_AND_RETURN_LOG(
+                status == napi_ok, status, "Could not able to transfer optionalData buffer info!");
             status = napi_get_value_string_utf8(env, tmpValue, nullptr, 0, &valueLength);
-            DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status,
-                "Could not able to transfer optionalData buffer info!");
+            DRM_NAPI_CHECK_AND_RETURN_LOG(
+                status == napi_ok, status, "Could not able to transfer optionalData buffer info!");
             std::string name(nameLength, 0);
             status = napi_get_value_string_utf8(env, tmpName, &name[0], nameLength + 1, &nameLength);
-            DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status,
-                "Could not able to transfer optionalData buffer info!");
+            DRM_NAPI_CHECK_AND_RETURN_LOG(
+                status == napi_ok, status, "Could not able to transfer optionalData buffer info!");
             std::string value(valueLength, 0);
             status = napi_get_value_string_utf8(env, tmpValue, &value[0], valueLength + 1, &valueLength);
-            DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status,
-                "Could not able to transfer optionalData buffer info!");
+            DRM_NAPI_CHECK_AND_RETURN_LOG(
+                status == napi_ok, status, "Could not able to transfer optionalData buffer info!");
             valueMap.insert(std::make_pair(name, value));
         }
     }
     return status;
 }
 
-napi_status NapiParamUtils::SetProvisionRequest(const napi_env &env, const NapiProvisionRequest &provisionRequest,
-    napi_value &result)
+napi_status NapiParamUtils::SetProvisionRequest(
+    const napi_env& env, const NapiProvisionRequest& provisionRequest, napi_value& result)
 {
     napi_status status = napi_create_object(env, &result);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetProvisionRequest napi_create_object failed.");
@@ -244,8 +244,8 @@ napi_status NapiParamUtils::SetProvisionRequest(const napi_env &env, const NapiP
     return status;
 }
 
-napi_status NapiParamUtils::SetMediaKeyRequest(const napi_env &env,
-    const IMediaKeySessionService::MediaKeyRequest &mediaKeyRequest, napi_value &result)
+napi_status NapiParamUtils::SetMediaKeyRequest(
+    const napi_env& env, const IMediaKeySessionService::MediaKeyRequest& mediaKeyRequest, napi_value& result)
 {
     napi_status status = napi_create_object(env, &result);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetMediaKeyRequest napi_create_object failed.");
@@ -258,7 +258,7 @@ napi_status NapiParamUtils::SetMediaKeyRequest(const napi_env &env,
     return status;
 }
 
-napi_status NapiParamUtils::SetDrmEventInfo(const napi_env &env, DrmEventParame &eventParame, napi_value &result)
+napi_status NapiParamUtils::SetDrmEventInfo(const napi_env& env, DrmEventParame& eventParame, napi_value& result)
 {
     napi_status status = napi_create_object(env, &result);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetDrmEventInfo napi_create_object failed.");
@@ -269,8 +269,8 @@ napi_status NapiParamUtils::SetDrmEventInfo(const napi_env &env, DrmEventParame 
     return status;
 }
 
-napi_status NapiParamUtils::SetDrmKeysChangeEventInfo(const napi_env &env, DrmKeysChangeEventParame &eventParame,
-    napi_value &statusTable, napi_value &hasNewGoodLicense)
+napi_status NapiParamUtils::SetDrmKeysChangeEventInfo(
+    const napi_env& env, DrmKeysChangeEventParame& eventParame, napi_value& statusTable, napi_value& hasNewGoodLicense)
 {
     napi_status status = SetValueMap(env, eventParame.statusTable, statusTable);
     DRM_NAPI_CHECK_AND_RETURN_LOG(status == napi_ok, status, "SetDrmKeysChangeEventInfo SetValueMap failed.");

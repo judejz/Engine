@@ -28,7 +28,7 @@
 #include "netstack_log.h"
 #include "request_context.h"
 
-static constexpr const char *CACHE_FILE = "/data/storage/el2/base/cache/cache.json";
+static constexpr const char* CACHE_FILE = "/data/storage/el2/base/cache/cache.json";
 static constexpr int32_t WRITE_INTERVAL = 60;
 
 namespace OHOS::NetStack::Http {
@@ -40,11 +40,11 @@ std::condition_variable g_cacheThreadCondition;
 std::condition_variable g_cacheNeedRunCondition;
 static LRUCacheDiskHandler DISK_LRU_CACHE(CACHE_FILE, 0); // NOLINT(cert-err58-cpp)
 
-CacheProxy::CacheProxy(HttpRequestOptions &requestOptions) : strategy_(requestOptions)
+CacheProxy::CacheProxy(HttpRequestOptions& requestOptions) : strategy_(requestOptions)
 {
     std::string str = requestOptions.GetUrl() + HttpConstant::HTTP_LINE_SEPARATOR +
                       CommonUtils::ToLower(requestOptions.GetMethod()) + HttpConstant::HTTP_LINE_SEPARATOR;
-    for (const auto &p : requestOptions.GetHeader()) {
+    for (const auto& p : requestOptions.GetHeader()) {
         if (p.first == IF_NONE_MATCH || p.first == IF_MODIFIED_SINCE) {
             continue;
         }
@@ -54,7 +54,7 @@ CacheProxy::CacheProxy(HttpRequestOptions &requestOptions) : strategy_(requestOp
     key_ = Base64::Encode(str);
 }
 
-bool CacheProxy::ReadResponseFromCache(RequestContext *context)
+bool CacheProxy::ReadResponseFromCache(RequestContext* context)
 {
     if (!g_cacheIsRunning.load()) {
         return false;
@@ -94,7 +94,7 @@ bool CacheProxy::ReadResponseFromCache(RequestContext *context)
     return false;
 }
 
-void CacheProxy::WriteResponseToCache(const HttpResponse &response)
+void CacheProxy::WriteResponseToCache(const HttpResponse& response)
 {
     if (!g_cacheIsRunning.load()) {
         return;
@@ -134,8 +134,8 @@ void CacheProxy::RunCacheWithSize(size_t capacity)
         g_cacheIsRunning.store(true);
         while (g_cacheNeedRun.load()) {
             std::unique_lock<std::mutex> lock(g_cacheNeedRunMutex);
-            g_cacheNeedRunCondition.wait_for(lock, std::chrono::seconds(WRITE_INTERVAL),
-                                             [] { return !g_cacheNeedRun.load(); });
+            g_cacheNeedRunCondition.wait_for(
+                lock, std::chrono::seconds(WRITE_INTERVAL), [] { return !g_cacheNeedRun.load(); });
 
             DISK_LRU_CACHE.WriteCacheToJsonFile();
         }

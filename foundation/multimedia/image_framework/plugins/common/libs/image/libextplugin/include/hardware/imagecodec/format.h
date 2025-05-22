@@ -29,16 +29,16 @@ public:
     explicit Format(const Format& src);
     Format& operator=(const Format& src);
 
-    bool ContainKey(const std::string &key) const;
+    bool ContainKey(const std::string& key) const;
 
     template<typename T>
-    void SetValue(const std::string &key, const T &value)
+    void SetValue(const std::string& key, const T& value)
     {
         m_items[key] = value;
     }
 
     template<typename T>
-    bool GetValue(const std::string &key, T &value) const
+    bool GetValue(const std::string& key, T& value) const
     {
         const auto it = m_items.find(key);
         if (it == m_items.end()) {
@@ -51,5 +51,5 @@ public:
 private:
     std::unordered_map<std::string, std::any> m_items;
 };
-}; // namespace OHOS::ImagePlugin
+};     // namespace OHOS::ImagePlugin
 #endif // IMAGE_CODEC_FORMAT_H

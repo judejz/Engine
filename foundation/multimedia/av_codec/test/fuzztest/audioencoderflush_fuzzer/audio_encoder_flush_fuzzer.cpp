@@ -27,25 +27,25 @@
 using namespace OHOS::MediaAVCodec::AudioAacEncDemo;
 
 namespace OHOS {
-bool AudioEncoderFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
     // FUZZ OH_AudioCodec_CreateByMime
     std::string codecdata(reinterpret_cast<const char*>(data), size);
-    OH_AVCodec *source =  OH_AudioCodec_CreateByMime(codecdata.c_str(), true);
+    OH_AVCodec* source = OH_AudioCodec_CreateByMime(codecdata.c_str(), true);
     if (source) {
         OH_AudioCodec_Destroy(source);
     }
-    OH_AVCodec *sourcename =  OH_AudioCodec_CreateByName(codecdata.c_str());
+    OH_AVCodec* sourcename = OH_AudioCodec_CreateByName(codecdata.c_str());
     if (sourcename) {
         OH_AudioCodec_Destroy(sourcename);
     }
     return true;
 }
 
-bool AudioEncoderAACFlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderAACFlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -58,7 +58,7 @@ bool AudioEncoderAACFlushFuzzTest(const uint8_t *data, size_t size)
     return ret;
 }
 
-bool AudioEncoderOPUSFlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderOPUSFlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -71,7 +71,7 @@ bool AudioEncoderOPUSFlushFuzzTest(const uint8_t *data, size_t size)
     return ret;
 }
 
-bool AudioEncoderG711FlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderG711FlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -84,7 +84,7 @@ bool AudioEncoderG711FlushFuzzTest(const uint8_t *data, size_t size)
     return ret;
 }
 
-bool AudioEncoderLBVCFlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderLBVCFlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -97,7 +97,7 @@ bool AudioEncoderLBVCFlushFuzzTest(const uint8_t *data, size_t size)
     return ret;
 }
 
-bool AudioEncoderFLACFlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderFLACFlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -110,7 +110,7 @@ bool AudioEncoderFLACFlushFuzzTest(const uint8_t *data, size_t size)
     return ret;
 }
 
-bool AudioEncoderAMRNBFlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderAMRNBFlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -123,7 +123,7 @@ bool AudioEncoderAMRNBFlushFuzzTest(const uint8_t *data, size_t size)
     return ret;
 }
 
-bool AudioEncoderAMRWBFlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderAMRWBFlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -136,7 +136,7 @@ bool AudioEncoderAMRWBFlushFuzzTest(const uint8_t *data, size_t size)
     return ret;
 }
 
-bool AudioEncoderMP3FlushFuzzTest(const uint8_t *data, size_t size)
+bool AudioEncoderMP3FlushFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
@@ -152,7 +152,7 @@ bool AudioEncoderMP3FlushFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::AudioEncoderFuzzTest(data, size);

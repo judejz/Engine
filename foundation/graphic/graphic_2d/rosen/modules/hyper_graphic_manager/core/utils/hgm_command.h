@@ -160,7 +160,8 @@ public:
     bool virtualDisplaySwitch_;
     // <"screen0_LTPO", "LTPO-DEFAULT">
     std::unordered_map<std::string, std::string> screenStrategyConfigs_;
-    std::unordered_map<std::string, std::string> sourceTuningConfig_;;
+    std::unordered_map<std::string, std::string> sourceTuningConfig_;
+    ;
     StrategyConfigMap strategyConfigs_;
     ScreenConfigMap screenConfigs_;
     bool videoFrameRateVoteSwitch_ = false;
@@ -187,7 +188,7 @@ public:
     int32_t XmlModeId2SettingModeId(int32_t xmlModeId)
     {
         auto iter = std::find_if(refreshRateForSettings_.begin(), refreshRateForSettings_.end(),
-            [=] (auto nameModeId) { return nameModeId.second == xmlModeId; });
+            [=](auto nameModeId) { return nameModeId.second == xmlModeId; });
         if (iter != refreshRateForSettings_.end()) {
             return static_cast<int32_t>(iter - refreshRateForSettings_.begin());
         }
@@ -197,12 +198,12 @@ public:
     int32_t GetRefreshRateModeName(int32_t refreshRateModeId)
     {
         auto iter = std::find_if(refreshRateForSettings_.begin(), refreshRateForSettings_.end(),
-            [=] (auto nameModeId) { return nameModeId.second == refreshRateModeId; });
+            [=](auto nameModeId) { return nameModeId.second == refreshRateModeId; });
         if (iter != refreshRateForSettings_.end()) {
             return iter->first;
         }
         return 0;
     }
 };
-} // namespace OHOS
+} // namespace OHOS::Rosen
 #endif // HGM_COMMAND_H

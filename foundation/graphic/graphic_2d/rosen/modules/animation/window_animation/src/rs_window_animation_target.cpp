@@ -35,13 +35,10 @@ RSWindowAnimationTarget* RSWindowAnimationTarget::Unmarshalling(Parcel& parcel)
 
 bool RSWindowAnimationTarget::Marshalling(Parcel& parcel) const
 {
-    if (!(parcel.WriteString(bundleName_) &&
-        parcel.WriteString(abilityName_) &&
-        parcel.WriteFloat(windowBounds_.rect_.left_) &&
-        parcel.WriteFloat(windowBounds_.rect_.top_) &&
-        parcel.WriteFloat(windowBounds_.rect_.width_) &&
-        parcel.WriteFloat(windowBounds_.rect_.height_) &&
-        parcel.WriteFloat(windowBounds_.radius_[0].x_))) {
+    if (!(parcel.WriteString(bundleName_) && parcel.WriteString(abilityName_) &&
+            parcel.WriteFloat(windowBounds_.rect_.left_) && parcel.WriteFloat(windowBounds_.rect_.top_) &&
+            parcel.WriteFloat(windowBounds_.rect_.width_) && parcel.WriteFloat(windowBounds_.rect_.height_) &&
+            parcel.WriteFloat(windowBounds_.radius_[0].x_))) {
         WALOGE("RSWindowAnimationTarget::Marshalling, write param failed");
         return false;
     }
@@ -61,9 +58,7 @@ bool RSWindowAnimationTarget::Marshalling(Parcel& parcel) const
         return false;
     }
 
-    if (!(parcel.WriteUint32(windowId_) &&
-        parcel.WriteUint64(displayId_) &&
-        parcel.WriteInt32(missionId_))) {
+    if (!(parcel.WriteUint32(windowId_) && parcel.WriteUint64(displayId_) && parcel.WriteInt32(missionId_))) {
         WALOGE("RSWindowAnimationTarget::Marshalling, write param failed");
         return false;
     }
@@ -72,13 +67,10 @@ bool RSWindowAnimationTarget::Marshalling(Parcel& parcel) const
 
 bool RSWindowAnimationTarget::ReadFromParcel(Parcel& parcel)
 {
-    if (!(parcel.ReadString(bundleName_) &&
-        parcel.ReadString(abilityName_) &&
-        parcel.ReadFloat(windowBounds_.rect_.left_) &&
-        parcel.ReadFloat(windowBounds_.rect_.top_) &&
-        parcel.ReadFloat(windowBounds_.rect_.width_) &&
-        parcel.ReadFloat(windowBounds_.rect_.height_) &&
-        parcel.ReadFloat(windowBounds_.radius_[0].x_))) {
+    if (!(parcel.ReadString(bundleName_) && parcel.ReadString(abilityName_) &&
+            parcel.ReadFloat(windowBounds_.rect_.left_) && parcel.ReadFloat(windowBounds_.rect_.top_) &&
+            parcel.ReadFloat(windowBounds_.rect_.width_) && parcel.ReadFloat(windowBounds_.rect_.height_) &&
+            parcel.ReadFloat(windowBounds_.radius_[0].x_))) {
         WALOGE("RSWindowAnimationTarget::ReadFromParcel, read param failed");
         return false;
     }
@@ -91,9 +83,7 @@ bool RSWindowAnimationTarget::ReadFromParcel(Parcel& parcel)
     if (isRSProxyNode) {
         surfaceNode_ = RSSurfaceNode::UnmarshallingAsProxyNode(parcel);
     }
-    if (!(parcel.ReadUint32(windowId_) &&
-        parcel.ReadUint64(displayId_) &&
-        parcel.ReadInt32(missionId_))) {
+    if (!(parcel.ReadUint32(windowId_) && parcel.ReadUint64(displayId_) && parcel.ReadInt32(missionId_))) {
         WALOGE("RSWindowAnimationTarget::ReadFromParcel, read param failed");
         return false;
     }

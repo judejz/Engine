@@ -48,9 +48,8 @@ public:
         std::function<void(SessionEvent)> processorSessionAdded,
         std::function<void(const uint64_t)> processorCloseWakeupSource)
         : processorSessionRemoved_(processorSessionRemoved), processorSessionAdded_(processorSessionAdded),
-        processorCloseWakeupSource_(processorCloseWakeupSource)
-    {
-    }
+          processorCloseWakeupSource_(processorCloseWakeupSource)
+    {}
 
     ~SessionProcessor()
     {
@@ -76,7 +75,7 @@ public:
         }
         exitLoop_ = false;
         started_ = true;
-        loopThread_ = std::thread{&SessionProcessor::Loop, this};
+        loopThread_ = std::thread { &SessionProcessor::Loop, this };
         AUDIO_INFO_LOG("Start end");
     }
 
@@ -97,13 +96,13 @@ private:
     void ProcessSessionEvent(SessionEvent event, const int32_t zoneID)
     {
         switch (event.type) {
-            case SessionEvent::Type::REMOVE :
+            case SessionEvent::Type::REMOVE:
                 processorSessionRemoved_(event.sessionID, zoneID);
                 break;
-            case SessionEvent::Type::ADD :
+            case SessionEvent::Type::ADD:
                 processorSessionAdded_(event);
                 break;
-            case SessionEvent::Type::CLOSE_WAKEUP_SOURCE :
+            case SessionEvent::Type::CLOSE_WAKEUP_SOURCE:
                 processorCloseWakeupSource_(event.sessionID);
                 break;
             default:

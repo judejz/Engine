@@ -17,9 +17,7 @@
 
 namespace OHOS::HiviewDFX {
 
-inline void HiSysEventWrite(...)
-{
-}
+inline void HiSysEventWrite(...) {}
 
 class HiSysEvent {
 public:

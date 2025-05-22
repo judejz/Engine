@@ -68,7 +68,7 @@ CArrStr FfiOHOSDistributedKVStoreGetAllKVStoreId(int64_t id, const char* appId, 
     auto instance = FFIData::GetData<CJKVManager>(id);
     if (instance == nullptr) {
         *errCode = -1;
-        return CArrStr{};
+        return CArrStr {};
     }
     return instance->GetAllKVStoreId(appId, *errCode);
 }
@@ -114,7 +114,7 @@ ValueType FfiOHOSDistributedKVStoreSingleKVStoreGet(int64_t id, const char* key,
     auto instance = FFIData::GetData<CJSingleKVStore>(id);
     if (instance == nullptr) {
         *errCode = -1;
-        return ValueType{};
+        return ValueType {};
     }
     return instance->Get(key, *errCode);
 }
@@ -182,7 +182,6 @@ int32_t FfiOHOSDistributedKVStoreSingleKVStoreSetSyncParam(int64_t id, uint32_t 
     return instance->SetSyncParam(defaultAllowedDelayMs);
 }
 
-
 int64_t FfiOHOSDistributedKVStoreQueryConstructor()
 {
     auto nativeCJQuery = FFIData::Create<CQuery>();
@@ -215,36 +214,36 @@ ValueType FfiOHOSDistributedKVStoreDeviceKVStoreGet(int64_t id, const char* devi
     auto instance = FFIData::GetData<CJDeviceKVStore>(id);
     if (instance == nullptr) {
         *errCode = -1;
-        return ValueType{};
+        return ValueType {};
     }
     return instance->Get(deviceId, key, *errCode);
 }
 
-CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntries(int64_t id, const char* deviceId, const char* keyPrefix,
-    int32_t* errCode)
+CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntries(
+    int64_t id, const char* deviceId, const char* keyPrefix, int32_t* errCode)
 {
     auto instance = FFIData::GetData<CJDeviceKVStore>(id);
     if (instance == nullptr) {
         *errCode = -1;
-        return CArrEntry{};
+        return CArrEntry {};
     }
     return instance->GetEntries(deviceId, keyPrefix, *errCode);
 }
 
-CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntriesQuery(int64_t id, const char* deviceId, int64_t queryId,
-    int32_t* errCode)
+CArrEntry FfiOHOSDistributedKVStoreDeviceKVStoreGetEntriesQuery(
+    int64_t id, const char* deviceId, int64_t queryId, int32_t* errCode)
 {
     auto instance = FFIData::GetData<CJDeviceKVStore>(id);
     auto query = FFIData::GetData<CQuery>(queryId);
     if (instance == nullptr || query == nullptr) {
         *errCode = -1;
-        return CArrEntry{};
+        return CArrEntry {};
     }
     return instance->GetEntries(deviceId, query, *errCode);
 }
 
-int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSet(int64_t id, const char* deviceId, const char* keyPrefix,
-    int32_t* errCode)
+int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSet(
+    int64_t id, const char* deviceId, const char* keyPrefix, int32_t* errCode)
 {
     auto instance = FFIData::GetData<CJDeviceKVStore>(id);
     if (instance == nullptr) {
@@ -254,8 +253,8 @@ int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSet(int64_t id, const cha
     return instance->GetResultSet(deviceId, keyPrefix, *errCode);
 }
 
-int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSetQuery(int64_t id, const char* deviceId, int64_t queryId,
-    int32_t* errCode)
+int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSetQuery(
+    int64_t id, const char* deviceId, int64_t queryId, int32_t* errCode)
 {
     auto instance = FFIData::GetData<CJDeviceKVStore>(id);
     auto query = FFIData::GetData<CQuery>(queryId);
@@ -266,8 +265,8 @@ int64_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSetQuery(int64_t id, cons
     return instance->GetResultSetQuery(deviceId, query, *errCode);
 }
 
-int32_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSize(int64_t id, const char* deviceId, int64_t queryId,
-    int32_t* errCode)
+int32_t FfiOHOSDistributedKVStoreDeviceKVStoreGetResultSize(
+    int64_t id, const char* deviceId, int64_t queryId, int32_t* errCode)
 {
     auto instance = FFIData::GetData<CJDeviceKVStore>(id);
     auto query = FFIData::GetData<CQuery>(queryId);
@@ -287,5 +286,5 @@ int32_t FfiOHOSDistributedKVStoreKVStoreResultSetGetCount(int64_t id)
     return instance->GetCount();
 }
 }
-}
-}
+} // namespace DistributedKVStore
+} // namespace OHOS

@@ -16,10 +16,9 @@
 #include "native_callback_scope_manager.h"
 #include "native_engine/native_engine.h"
 
-NativeCallbackScope::NativeCallbackScope(NativeEngine* env,
-                                         const AsyncIdInfo& asyncIdInfo,
-                                         int flags) : env_(env), asyncIdInfo_(asyncIdInfo),
-    skipHooks_(flags & SKIP_ASYNC_HOOKS), skipTaskQueues_(flags & SKIP_TASK_QUEUES)
+NativeCallbackScope::NativeCallbackScope(NativeEngine* env, const AsyncIdInfo& asyncIdInfo, int flags)
+    : env_(env), asyncIdInfo_(asyncIdInfo), skipHooks_(flags & SKIP_ASYNC_HOOKS),
+      skipTaskQueues_(flags & SKIP_TASK_QUEUES)
 {
     // not support async_hook yet, and push_async_context actions need to be improved in the future
 

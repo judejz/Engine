@@ -38,8 +38,8 @@ public:
      * @param bundleInfo Indicates the bundle info.
      * @return the TestRunner object if JsTestRunner object is created successfully; returns null otherwise.
      */
-    static std::unique_ptr<TestRunner> Create(const std::unique_ptr<Runtime> &runtime,
-        const std::shared_ptr<AbilityDelegatorArgs> &args, const std::shared_ptr<BundleInfo> &bundleInfo,
+    static std::unique_ptr<TestRunner> Create(const std::unique_ptr<Runtime>& runtime,
+        const std::shared_ptr<AbilityDelegatorArgs>& args, const std::shared_ptr<BundleInfo>& bundleInfo,
         bool isFaJsModel);
 
     /**
@@ -60,20 +60,19 @@ public:
     bool Initialize() override;
 
 private:
-    JsTestRunner(JsRuntime &jsRuntime,
-        const std::shared_ptr<AbilityDelegatorArgs> &args, const std::shared_ptr<BundleInfo> &bundleInfo,
-        bool isFaJsModel);
+    JsTestRunner(JsRuntime& jsRuntime, const std::shared_ptr<AbilityDelegatorArgs>& args,
+        const std::shared_ptr<BundleInfo>& bundleInfo, bool isFaJsModel);
 
-    void CallObjectMethod(const char *name, napi_value const *argv = nullptr, size_t argc = 0);
-    void ReportFinished(const std::string &msg);
-    void ReportStatus(const std::string &msg);
+    void CallObjectMethod(const char* name, napi_value const* argv = nullptr, size_t argc = 0);
+    void ReportFinished(const std::string& msg);
+    void ReportStatus(const std::string& msg);
 
-    JsRuntime &jsRuntime_;
+    JsRuntime& jsRuntime_;
     std::unique_ptr<NativeReference> jsTestRunnerObj_;
     std::string srcPath_;
     std::string hapPath_;
     bool isFaJsModel_ = false;
 };
-}  // namespace RunnerRuntime
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_JS_TEST_RUNNER_H
+} // namespace RunnerRuntime
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_JS_TEST_RUNNER_H

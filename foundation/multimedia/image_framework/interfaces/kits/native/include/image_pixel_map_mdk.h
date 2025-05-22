@@ -204,8 +204,7 @@ struct OhosPixelMapCreateOps {
  * @since 10
  * @version 1.0
  */
-int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info,
-    void* buf, size_t len, napi_value* res);
+int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, napi_value* res);
 
 /**
  * @brief Creates a <b>PixelMap</b> object with stride, whose memory is default as DMA.
@@ -229,8 +228,8 @@ int32_t OH_PixelMap_CreatePixelMap(napi_env env, OhosPixelMapCreateOps info,
  * @since 12
  * @version 1.0
  */
-int32_t OH_PixelMap_CreatePixelMapWithStride(napi_env env, OhosPixelMapCreateOps info,
-    void* buf, size_t len, int32_t rowStride, napi_value* res);
+int32_t OH_PixelMap_CreatePixelMapWithStride(
+    napi_env env, OhosPixelMapCreateOps info, void* buf, size_t len, int32_t rowStride, napi_value* res);
 
 /**
  * @brief Creates a <b>PixelMap</b> object that contains only alpha channel information.
@@ -457,8 +456,8 @@ int32_t OH_PixelMap_Scale(const NativePixelMap* native, float x, float y);
  * @since 12
  * @version 1.0
  */
-int32_t OH_PixelMap_ScaleWithAntiAliasing(const NativePixelMap* native, float x, float y,
-    OH_PixelMap_AntiAliasingLevel level);
+int32_t OH_PixelMap_ScaleWithAntiAliasing(
+    const NativePixelMap* native, float x, float y, OH_PixelMap_AntiAliasingLevel level);
 
 /**
  * @brief Translates a <b>PixelMap</b> object.
@@ -618,7 +617,7 @@ int32_t OH_PixelMap_Crop(const NativePixelMap* native, int32_t x, int32_t y, int
  * @since 10
  * @version 2.0
  */
-int32_t OH_PixelMap_GetImageInfo(const NativePixelMap* native, OhosPixelMapInfos *info);
+int32_t OH_PixelMap_GetImageInfo(const NativePixelMap* native, OhosPixelMapInfos* info);
 
 /**
  * @brief Obtains the memory address of a <b>NativePixelMap</b> object and locks the memory.

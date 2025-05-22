@@ -53,23 +53,19 @@ void DistributeddbNbCreateTest::SetUpTestCase(void)
     (void)g_passwd2.SetValue(PASSWD_VECTOR_2.data(), PASSWD_VECTOR_2.size());
 }
 
-void DistributeddbNbCreateTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbCreateTest::TearDownTestCase(void) {}
 
 void DistributeddbNbCreateTest::SetUp(void)
 {
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 }
 
-void DistributeddbNbCreateTest::TearDown(void)
-{
-}
+void DistributeddbNbCreateTest::TearDown(void) {}
 
 /*
  * @tc.name: ManagerDb 001
@@ -84,8 +80,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb001, TestSize.Level1)
     const std::string appId[ID_MIN_CNT] = { "APP_ID_1", "APP_ID_2" };
     const std::string userId[ID_MIN_CNT] = { "USER_ID_1", "USER_ID_2" };
 
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     /**
      * @tc.steps: step1. create NBdelegate with different normal appId, userId and create db with storeId.
@@ -112,8 +108,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb001, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb002, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     /**
      * @tc.steps: step1. create NBdelegate with not exist appId, userId and create db with storeId.
@@ -137,8 +133,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb002, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb003, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     /**
      * @tc.steps: step1. Set normal path create db.
@@ -149,7 +145,7 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb003, TestSize.Level0)
     EXPECT_TRUE(EndCaseDeleteDB(manager, result, STORE_ID_1, g_option.isMemoryDb));
 }
 
-void DefinePath(string &pathOk, string &pathError)
+void DefinePath(string& pathOk, string& pathError)
 {
 #if defined(RUNNING_ON_LINUX)
     pathOk =
@@ -197,9 +193,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb004, TestSize.Level1)
      */
     string pathOk = "", pathError = "";
     DefinePath(pathOk, pathError);
-    const string nbDirectory[DIR_MAX_CNT] = {
-        "", "/data/test/getstub/ddddddddddddddddddd/idata/nbstub\0fdfg/", pathOk, pathError,
-        "/data/test/getstub/ddddddddddddddddddd/idata/..nbstub/",
+    const string nbDirectory[DIR_MAX_CNT] = { "", "/data/test/getstub/ddddddddddddddddddd/idata/nbstub\0fdfg/", pathOk,
+        pathError, "/data/test/getstub/ddddddddddddddddddd/idata/..nbstub/",
         "/data/test/getstub/ddddddddddddddddddd/idata/…nbstub/",
         "/data/test/getstub/ddddddddddddddddddd/idata/分布式数据库/",
         "/data/test/getstub/ddddddddddddddddddd/idata/nbstubÄäÖöÜü/",
@@ -210,11 +205,9 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb004, TestSize.Level1)
         "/data/test/getstub/ddddddddddddddddddd/idata/nbstub%/",
         "/data/test/getstub/ddddddddddddddddddd/idata/nbstub#/" };
     const string notExistPath = "/data/test/getstub/dddddddddrwddddddd/idqta/nbs";
-    DistributedDB::DBStatus resultStatus[DIR_MAX_CNT] = {
-        INVALID_ARGS, OK, OK, INVALID_ARGS, OK,
-        OK, OK, OK, OK, OK,
+    DistributedDB::DBStatus resultStatus[DIR_MAX_CNT] = { INVALID_ARGS, OK, OK, INVALID_ARGS, OK, OK, OK, OK, OK, OK,
         OK, OK, OK, OK };
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager("APP_ID_1", "USER_ID_1");
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager("APP_ID_1", "USER_ID_1");
     ASSERT_NE(manager, nullptr);
     /**
      * @tc.steps: step2. Set different path construct above, and create db.
@@ -254,7 +247,7 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb004, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb006, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     SetDir(DistributedDBConstant::NB_DIRECTOR);
     ASSERT_EQ(manager->SetKvStoreConfig(DistributedDBConstant::CONFIG), DBStatus::OK);
@@ -266,7 +259,7 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb006, TestSize.Level0)
      * @tc.steps: step1. create db use IS_NEED_CREATE mode.
      * @tc.expected: step1. Create success.
      */
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
     EXPECT_TRUE(EndCaseDeleteDB(manager, result, STORE_ID_1, g_option.isMemoryDb));
@@ -281,8 +274,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb006, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb007, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     /**
      * @tc.steps: step1. db inexist and create it use IS_NOT_NEED_CREATE mode.
@@ -312,19 +305,19 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb008, TestSize.Level1)
      * @tc.expected: step1. Create db storeId1, storeId2, storeId3 success.
      */
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
     SetDir(DistributedDBConstant::CONFIG.dataDir);
     DBStatus status;
     KvStoreNbDelegate::Option option = DistributedDBNbTestTools::TransferNbOptionType(g_option);
     for (unsigned int index = 0; index < ID_MEDIUM_CNT; index++) {
-        KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(appId[index], userId[index]);
+        KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(appId[index], userId[index]);
         ASSERT_NE(manager, nullptr);
         status = manager->SetKvStoreConfig(DistributedDBConstant::CONFIG);
         EXPECT_EQ(status, OK);
         manager->GetKvStore(storeId[index], option, Nbfunction);
         EXPECT_EQ(delegateMgrCallback.GetStatus(), OK);
-        KvStoreNbDelegate *delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
+        KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
         EXPECT_NE(delegate, nullptr);
         EXPECT_EQ(manager->CloseKvStore(delegate), OK);
         delegate = nullptr;
@@ -343,20 +336,20 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb008, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb009, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. didn't set datadir, delegate can create success but db create failed.
      * @tc.expected: step1. Create failed.
      */
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
     manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     KvStoreNbDelegate::Option option = DistributedDBNbTestTools::TransferNbOptionType(g_option);
     manager->GetKvStore(STORE_ID_1, option, Nbfunction);
     EXPECT_NE(delegateMgrCallback.GetStatus(), OK);
-    KvStoreNbDelegate *delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
+    KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
     EXPECT_EQ(delegate, nullptr);
     EXPECT_EQ(manager->CloseKvStore(delegate), INVALID_ARGS);
     EXPECT_EQ(manager->DeleteKvStore(STORE_ID_1), INVALID_ARGS);
@@ -374,8 +367,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb009, TestSize.Level0)
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb010, TestSize.Level1)
 {
     const std::string storeId[STORE_CNT] = { "STORE_ID_1", "STORE_ID_2", "STORE_ID_3", "STORE_ID_4" };
-    KvStoreDelegateManager *manager[STORE_CNT] = { nullptr };
-    KvStoreNbDelegate *callbackKvStore[STORE_CNT] = { nullptr };
+    KvStoreDelegateManager* manager[STORE_CNT] = { nullptr };
+    KvStoreNbDelegate* callbackKvStore[STORE_CNT] = { nullptr };
     DelegateMgrNbCallback delegateMgrCallback[STORE_CNT];
 
     function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction[STORE_CNT] = {
@@ -471,20 +464,19 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb011, TestSize.Level1)
      *    '..', '……', chinese， latins or longer than 128 characters.
      * @tc.expected: step1. Construct success.
      */
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     const std::string STORE_OK =
         "STORE_OK1_STORE_OK1_STORE_OK1_STORE_OK1_STORE_OK1_STORE_OK1_STORE_OK1_STORE_OK1_STORE_OK1_STORE_OK1_STORE"
         "_OK1_STORE_OK1_STORE_OK";
     const std::string STORE_ERROR =
         "STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_"
         "ERR_STORE_ERR_STORE_ERR";
-    const std::string STORE_ID[ID_MAX_CNT] = { "", "STORE_ID_1\0", STORE_OK, STORE_ERROR, "Store_ID_2",
-        "STORE_ID_1\\", "STORE_ID_1//", "STORE_I&D_1", "STORE_ID_1^", "STORE_ID%_1",
-        "STORE#_ID_1", "STORE_I+D_1", "STORE_拜拜", "STOREÄäÖöÜü_ID_", " b", "store~Id" };
-    DistributedDB::DBStatus resultStatus[ID_MAX_CNT] = {
-        INVALID_ARGS, OK, OK, INVALID_ARGS, OK,
-        INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS,
-        INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS };
+    const std::string STORE_ID[ID_MAX_CNT] = { "", "STORE_ID_1\0", STORE_OK, STORE_ERROR, "Store_ID_2", "STORE_ID_1\\",
+        "STORE_ID_1//", "STORE_I&D_1", "STORE_ID_1^", "STORE_ID%_1", "STORE#_ID_1", "STORE_I+D_1", "STORE_拜拜",
+        "STOREÄäÖöÜü_ID_", " b", "store~Id" };
+    DistributedDB::DBStatus resultStatus[ID_MAX_CNT] = { INVALID_ARGS, OK, OK, INVALID_ARGS, OK, INVALID_ARGS,
+        INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS,
+        INVALID_ARGS, INVALID_ARGS };
     SetDir(DistributedDBConstant::CONFIG.dataDir);
 
     /**
@@ -492,8 +484,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb011, TestSize.Level1)
      * @tc.expected: step2. return ok if storeid is valid, and return INVALID_ARGS if storeId is invalid.
      */
     DelegateMgrNbCallback delegateMgrNbCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrNbCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrNbCallback, _1, _2);
     manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     manager->SetKvStoreConfig(DistributedDBConstant::CONFIG);
@@ -502,7 +494,7 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb011, TestSize.Level1)
         MST_LOG("index: %d", index);
         manager->GetKvStore(STORE_ID[index], option, Nbfunction);
         EXPECT_EQ(delegateMgrNbCallback.GetStatus(), resultStatus[index]);
-        KvStoreNbDelegate *delegate = const_cast<KvStoreNbDelegate*>(delegateMgrNbCallback.GetKvStore());
+        KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrNbCallback.GetKvStore());
         EXPECT_EQ(manager->CloseKvStore(delegate), resultStatus[index]);
         delegate = nullptr;
         EXPECT_EQ(manager->DeleteKvStore(STORE_ID[index]), resultStatus[index]);
@@ -520,8 +512,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb011, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb013, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     /**
      * @tc.steps: step1. open db with IS_NOT_NEED_CREATE mode .
      * @tc.expected: step1. open failed.
@@ -541,13 +533,12 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb013, TestSize.Level0)
     EXPECT_TRUE(EndCaseDeleteDB(manager, result, STORE_ID_1, g_option.isMemoryDb));
 }
 
-void GetAndCloseKvStore(KvStoreDelegateManager *&manager, const std::string &storeId,
-    KvStoreNbDelegate::Option &option, function<void(DBStatus, KvStoreNbDelegate*)> &nbfunction,
-    DelegateMgrNbCallback &delegateMgrCallback)
+void GetAndCloseKvStore(KvStoreDelegateManager*& manager, const std::string& storeId, KvStoreNbDelegate::Option& option,
+    function<void(DBStatus, KvStoreNbDelegate*)>& nbfunction, DelegateMgrNbCallback& delegateMgrCallback)
 {
     manager->GetKvStore(storeId, option, nbfunction);
     EXPECT_EQ(delegateMgrCallback.GetStatus(), OK);
-    KvStoreNbDelegate *delegate = const_cast<KvStoreNbDelegate *>(delegateMgrCallback.GetKvStore());
+    KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
     EXPECT_EQ(manager->CloseKvStore(delegate), OK);
     delegate = nullptr;
 }
@@ -560,10 +551,10 @@ void GetAndCloseKvStore(KvStoreDelegateManager *&manager, const std::string &sto
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb014, TestSize.Level1)
 {
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
     manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     SetDir(DistributedDBConstant::CONFIG.dataDir);
@@ -612,15 +603,14 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb015, TestSize.Level1)
     const std::string STORE_ERROR =
         "STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR_STORE_ERR"
         "_STORE_ERR_STORE_ERR_STORE_ERR";
-    const std::string STORE_ID[ID_MAX_CNT] = { "", "STORE_ID_1\0", STORE_OK, STORE_ERROR, "Store_ID_2",
-        "STORE_ID_1\\", "STORE_ID_1//", "STORE_ID_1&", "STORE_ID_1^", "STORE_%ID_1",
-        "STORE_ID_1#", "STORE_I-D_1", "STORE_编号", "STORE_ID_ÄäÖöÜü", " b", "STORE_ID_1" };
-    DistributedDB::DBStatus resultStatus[ID_MAX_CNT] = {
-        INVALID_ARGS, OK, OK, INVALID_ARGS, OK,
-        INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS,
-        INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, OK };
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
+    const std::string STORE_ID[ID_MAX_CNT] = { "", "STORE_ID_1\0", STORE_OK, STORE_ERROR, "Store_ID_2", "STORE_ID_1\\",
+        "STORE_ID_1//", "STORE_ID_1&", "STORE_ID_1^", "STORE_%ID_1", "STORE_ID_1#", "STORE_I-D_1", "STORE_编号",
+        "STORE_ID_ÄäÖöÜü", " b", "STORE_ID_1" };
+    DistributedDB::DBStatus resultStatus[ID_MAX_CNT] = { INVALID_ARGS, OK, OK, INVALID_ARGS, OK, INVALID_ARGS,
+        INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS, INVALID_ARGS,
+        INVALID_ARGS, OK };
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_NE(delegate, nullptr);
     ASSERT_NE(manager, nullptr);
     EXPECT_EQ(manager->CloseKvStore(delegate), OK);
@@ -631,14 +621,14 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb015, TestSize.Level1)
      * @tc.expected: step2. return ok if storeid is valid, and return INVALID_ARGS if storeId is invalid.
      */
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
     KvStoreNbDelegate::Option option = DistributedDBNbTestTools::TransferNbOptionType(g_option);
     for (unsigned int index = 0; index < ID_MAX_CNT; index++) {
         MST_LOG("ManagerDb015 open %d db.", index);
         manager->GetKvStore(STORE_ID[index], option, Nbfunction);
         EXPECT_EQ(delegateMgrCallback.GetStatus(), resultStatus[index]);
-        KvStoreNbDelegate *delegateRes = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
+        KvStoreNbDelegate* delegateRes = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
         EXPECT_EQ(manager->CloseKvStore(delegateRes), resultStatus[index]);
         delegateRes = nullptr;
         EXPECT_EQ(manager->DeleteKvStore(STORE_ID[index]), resultStatus[index]);
@@ -656,8 +646,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb015, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb018, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
@@ -677,8 +667,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb018, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb019, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
@@ -706,18 +696,18 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb019, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb020, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
 
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
     manager = new (std::nothrow) KvStoreDelegateManager(APP_ID_1, USER_ID_1);
     ASSERT_NE(manager, nullptr);
     SetDir(DistributedDBConstant::NB_DIRECTOR);
     manager->SetKvStoreConfig(DistributedDBConstant::CONFIG);
     KvStoreNbDelegate::Option option = DistributedDBNbTestTools::TransferNbOptionType(g_option);
     manager->GetKvStore(STORE_ID_1, option, Nbfunction);
-    KvStoreNbDelegate *delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
+    KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
     EXPECT_NE(delegate, nullptr);
     /**
      * @tc.steps: step1. make sure that db is closed.
@@ -746,8 +736,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb020, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb023, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
     /**
@@ -766,8 +756,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb023, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb024, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     Option option = g_option;
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
@@ -791,8 +781,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb024, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb025, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
     EXPECT_EQ(manager->CloseKvStore(result), OK);
@@ -817,8 +807,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb025, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb026, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
@@ -845,8 +835,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb026, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb027, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
     /**
@@ -882,12 +872,12 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb027, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb028, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction1
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction1 =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
 
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
@@ -912,7 +902,7 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb028, TestSize.Level0)
     option.createIfNecessary = IS_NOT_NEED_CREATE;
     manager->GetKvStore(STORE_ID_1, option, Nbfunction1);
     EXPECT_NE(delegateMgrCallback.GetStatus(), OK);
-    KvStoreNbDelegate *delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
+    KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
     EXPECT_EQ(delegate, nullptr);
     EXPECT_EQ(manager->CloseKvStore(delegate), INVALID_ARGS);
     result = nullptr;
@@ -930,11 +920,11 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb028, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, ManagerDb029, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction
-        = bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreNbDelegate*)> Nbfunction =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
     /**
@@ -974,8 +964,8 @@ HWTEST_F(DistributeddbNbCreateTest, ManagerDb029, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, MemoryDb001, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
 
     /**
      * @tc.steps: step1. create memory db with isMemoryDb=true in SetKvStoreConfig.
@@ -1031,7 +1021,7 @@ HWTEST_F(DistributeddbNbCreateTest, MemoryDb001, TestSize.Level0)
     manager = nullptr;
 }
 
-void ReleaseManager(KvStoreDelegateManager *&manager)
+void ReleaseManager(KvStoreDelegateManager*& manager)
 {
     if (manager != nullptr) {
         delete manager;
@@ -1048,10 +1038,10 @@ void ReleaseManager(KvStoreDelegateManager *&manager)
  */
 HWTEST_F(DistributeddbNbCreateTest, MemoryDb002, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     KvStoreNbDelegate *result1 = nullptr, *result2 = nullptr;
 
-     /**
+    /**
      * @tc.steps: step1. Open diskdb and put(k1,v1),putlocal(k1,v2) to diskdb. Then create memorydb with the same 3-
      *    params of opened diskdb.
      * @tc.expected: step1. open the diskdb successfully and failed to open the corresponding memdb.
@@ -1064,7 +1054,7 @@ HWTEST_F(DistributeddbNbCreateTest, MemoryDb002, TestSize.Level0)
     EXPECT_EQ(result1->PutLocal(KEY_1, VALUE_2), OK);
     EXPECT_EQ(result1->Put(KEY_1, VALUE_1), OK);
     option.isMemoryDb = true;
-    KvStoreDelegateManager *managerRes = nullptr;
+    KvStoreDelegateManager* managerRes = nullptr;
     ASSERT_EQ(DistributedDBNbTestTools::GetNbDelegateSuccess(managerRes, g_dbParameter1, option), nullptr);
     DistributedDBNbTestTools::CloseNbAndRelease(manager, result1);
 
@@ -1081,7 +1071,7 @@ HWTEST_F(DistributeddbNbCreateTest, MemoryDb002, TestSize.Level0)
     ASSERT_EQ(DistributedDBNbTestTools::GetNbDelegateSuccess(managerRes, g_dbParameter1, option), nullptr);
     DistributedDBNbTestTools::CloseNbAndRelease(manager, result2);
 
-     /**
+    /**
      * @tc.steps: step3. device A Get(k1),Get(k2),GetLocal(k1),GetLocal(k2) in disk db.
      * @tc.expected: step3. Get(k1)=v1, Get(k2)=NOT_FOUND, GetLocal(k1)=v2, GetLocal(k2)=NOT_FOUND.
      */
@@ -1129,17 +1119,17 @@ HWTEST_F(DistributeddbNbCreateTest, MemoryDb003, TestSize.Level0)
      * @tc.expected: step1. create successfully.
      */
     DelegateMgrNbCallback delegateMgrCallback;
-    function<void(DBStatus, KvStoreNbDelegate*)> function = bind(&DelegateMgrNbCallback::Callback,
-        &delegateMgrCallback, _1, _2);
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(
-        DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
+    function<void(DBStatus, KvStoreNbDelegate*)> function =
+        bind(&DelegateMgrNbCallback::Callback, &delegateMgrCallback, _1, _2);
+    KvStoreDelegateManager* manager = new (std::nothrow)
+        KvStoreDelegateManager(DistributedDBDataGenerator::APP_ID_1, DistributedDBDataGenerator::USER_ID_1);
     ASSERT_TRUE(manager != nullptr);
-    EXPECT_TRUE(manager->SetKvStoreConfig({.dataDir = ""}));
+    EXPECT_TRUE(manager->SetKvStoreConfig({ .dataDir = "" }));
     Option optionParam;
     optionParam.isMemoryDb = true;
     KvStoreNbDelegate::Option option = DistributedDBNbTestTools::TransferNbOptionType(optionParam);
     manager->GetKvStore(DistributedDBDataGenerator::STORE_ID_1, option, function);
-    KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate *>(delegateMgrCallback.GetKvStore());
+    KvStoreNbDelegate* delegate = const_cast<KvStoreNbDelegate*>(delegateMgrCallback.GetKvStore());
     ASSERT_TRUE(delegate != nullptr);
 
     /**
@@ -1170,8 +1160,8 @@ HWTEST_F(DistributeddbNbCreateTest, MemoryDb003, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, OptionParam001, TestSize.Level0)
 {
-    vector<KvStoreDelegateManager*> manager = {nullptr, nullptr, nullptr};
-    vector<KvStoreNbDelegate*> result = {nullptr, nullptr, nullptr, nullptr, nullptr};
+    vector<KvStoreDelegateManager*> manager = { nullptr, nullptr, nullptr };
+    vector<KvStoreNbDelegate*> result = { nullptr, nullptr, nullptr, nullptr, nullptr };
     Option option;
     vector<uint8_t> password;
 
@@ -1183,8 +1173,8 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam001, TestSize.Level0)
     option.cipher = CipherType::DEFAULT;
     option.passwd = NULL_PASSWD_VECTOR;
     DBStatus status;
-    result[INDEX_ZEROTH] = DistributedDBNbTestTools::GetNbDelegateStatus(manager[INDEX_ZEROTH],
-        status, g_dbParameter1, option);
+    result[INDEX_ZEROTH] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager[INDEX_ZEROTH], status, g_dbParameter1, option);
     EXPECT_EQ(result[INDEX_ZEROTH], nullptr);
     EXPECT_EQ(status, INVALID_ARGS);
 
@@ -1220,8 +1210,8 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam001, TestSize.Level0)
     password.assign(PASSWD_BYTE, 'a');
     option.cipher = CipherType::DEFAULT;
     option.passwd = password;
-    result[INDEX_THIRD] = DistributedDBNbTestTools::GetNbDelegateStatus(manager[INDEX_SECOND],
-        status, g_dbParameter3, option);
+    result[INDEX_THIRD] =
+        DistributedDBNbTestTools::GetNbDelegateStatus(manager[INDEX_SECOND], status, g_dbParameter3, option);
     EXPECT_EQ(result[INDEX_THIRD], nullptr);
     EXPECT_EQ(status, INVALID_ARGS);
 
@@ -1238,7 +1228,7 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam001, TestSize.Level0)
     EXPECT_EQ(manager[INDEX_ZEROTH]->DeleteKvStore(STORE_ID_1), OK);
     EXPECT_EQ(manager[INDEX_FIRST]->DeleteKvStore(STORE_ID_2), OK);
     EXPECT_EQ(manager[INDEX_SECOND]->DeleteKvStore(STORE_ID_3), OK);
-    for (auto &item : manager) {
+    for (auto& item : manager) {
         if (item != nullptr) {
             delete item;
         }
@@ -1254,8 +1244,8 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam001, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, OptionParam002, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     Option option;
     vector<uint8_t> password;
 
@@ -1296,14 +1286,14 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam002, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
 {
-    vector<KvStoreDelegateManager *>manager = {nullptr, nullptr, nullptr, nullptr};
-    KvStoreNbDelegate *result = nullptr;
+    vector<KvStoreDelegateManager*> manager = { nullptr, nullptr, nullptr, nullptr };
+    KvStoreNbDelegate* result = nullptr;
 
     /**
      * @tc.steps: step1. isEncryptedDb=true, passwd=p1, cipher=DEFAULT when create db1.
      * @tc.expected: step1. create successfully and return OK.
      */
-    Option option1 = {true, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1};
+    Option option1 = { true, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1 };
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager[INDEX_ZEROTH], g_dbParameter1, option1);
     ASSERT_TRUE(manager[INDEX_ZEROTH] != nullptr && result != nullptr);
     EXPECT_EQ(manager[INDEX_ZEROTH]->CloseKvStore(result), OK);
@@ -1312,7 +1302,7 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
      * @tc.steps: step2. isEncryptedDb=false, passwd=p1 when open db1.
      * @tc.expected: step2. open failed and return INVALID_PASSWD_OR_CORRUPTED_DB.
      */
-    Option option2 = {false, false, false, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1};
+    Option option2 = { false, false, false, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1 };
     DBStatus status;
     result = DistributedDBNbTestTools::GetNbDelegateStatus(manager[INDEX_FIRST], status, g_dbParameter1, option2);
     EXPECT_EQ(result, nullptr);
@@ -1322,7 +1312,7 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
      * @tc.steps: step3. isEncryptedDb=true, passwd=p2 when open db1.
      * @tc.expected: step3. open failed and return INVALID_PASSWD_OR_CORRUPTED_DB.
      */
-    Option option3 = {false, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_2};
+    Option option3 = { false, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_2 };
     result = DistributedDBNbTestTools::GetNbDelegateStatus(manager[INDEX_FIRST], status, g_dbParameter1, option3);
     EXPECT_EQ(result, nullptr);
     EXPECT_EQ(status, INVALID_PASSWD_OR_CORRUPTED_DB);
@@ -1331,7 +1321,7 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
      * @tc.steps: step4. isEncryptedDb=true, passwd=p1 when open db1.
      * @tc.expected: step4. open successfully and return OK.
      */
-    Option option4 = {false, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1};
+    Option option4 = { false, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1 };
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager[INDEX_FIRST], g_dbParameter1, option4);
     ASSERT_TRUE(manager[INDEX_FIRST] != nullptr && result != nullptr);
     EXPECT_EQ(manager[INDEX_FIRST]->CloseKvStore(result), OK);
@@ -1341,7 +1331,7 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
      * @tc.steps: step5. isEncryptedDb=false, passwd=p1, cipher=DEFAULT when create db2.
      * @tc.expected: step5. create successfully and return OK.
      */
-    Option option5 = {true, false, false, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1};
+    Option option5 = { true, false, false, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1 };
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager[INDEX_SECOND], g_dbParameter2, option5);
     ASSERT_TRUE(manager[INDEX_SECOND] != nullptr && result != nullptr);
     EXPECT_EQ(manager[INDEX_SECOND]->CloseKvStore(result), OK);
@@ -1351,7 +1341,7 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
      * @tc.steps: step6. isEncryptedDb=true, passwd=p1 when open db2.
      * @tc.expected: step6. open failed and return INVALID_PASSWD_OR_CORRUPTED_DB.
      */
-    Option option6 = {false, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1};
+    Option option6 = { false, false, true, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_1 };
     result = DistributedDBNbTestTools::GetNbDelegateStatus(manager[INDEX_THIRD], status, g_dbParameter2, option6);
     EXPECT_EQ(result, nullptr);
     EXPECT_EQ(status, INVALID_PASSWD_OR_CORRUPTED_DB);
@@ -1360,14 +1350,14 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
      * @tc.steps: step7. isEncryptedDb=false, passwd=p2 when open db2.
      * @tc.expected: step7. open successfully and return OK.
      */
-    Option option7 = {false, false, false, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_2};
+    Option option7 = { false, false, false, DistributedDB::CipherType::DEFAULT, PASSWD_VECTOR_2 };
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager[INDEX_THIRD], g_dbParameter2, option7);
     ASSERT_TRUE(manager[INDEX_THIRD] != nullptr && result != nullptr);
     EXPECT_EQ(manager[INDEX_THIRD]->CloseKvStore(result), OK);
     result = nullptr;
     EXPECT_EQ(manager[INDEX_FIRST]->DeleteKvStore(STORE_ID_1), OK);
     EXPECT_EQ(manager[INDEX_THIRD]->DeleteKvStore(STORE_ID_2), OK);
-    for (auto &item : manager) {
+    for (auto& item : manager) {
         if (item != nullptr) {
             delete item;
             item = nullptr;
@@ -1375,8 +1365,8 @@ HWTEST_F(DistributeddbNbCreateTest, OptionParam003, TestSize.Level0)
     }
 }
 
-void RekeyAndClose(KvStoreDelegateManager *&manager, KvStoreNbDelegate *&delegate,
-    const DistributedDB::CipherPassword &reKeyPasswd, DistributedDB::DBStatus rekeyStatus, bool isEnd)
+void RekeyAndClose(KvStoreDelegateManager*& manager, KvStoreNbDelegate*& delegate,
+    const DistributedDB::CipherPassword& reKeyPasswd, DistributedDB::DBStatus rekeyStatus, bool isEnd)
 {
     EXPECT_EQ(delegate->Rekey(reKeyPasswd), rekeyStatus);
     EXPECT_EQ(manager->CloseKvStore(delegate), OK);
@@ -1395,8 +1385,8 @@ void RekeyAndClose(KvStoreDelegateManager *&manager, KvStoreNbDelegate *&delegat
  */
 HWTEST_F(DistributeddbNbCreateTest, RekeyDb001, TestSize.Level1)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     Option option;
 
     /**
@@ -1490,8 +1480,8 @@ HWTEST_F(DistributeddbNbCreateTest, RekeyDb001, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbCreateTest, RekeyDb002, TestSize.Level1)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     Option option;
 
     /**
@@ -1578,9 +1568,9 @@ HWTEST_F(DistributeddbNbCreateTest, RekeyDb002, TestSize.Level1)
  */
 HWTEST_F(DistributeddbNbCreateTest, RekeyDb003, TestSize.Level3)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result1 = nullptr;
-    KvStoreNbDelegate *result2 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result1 = nullptr;
+    KvStoreNbDelegate* result2 = nullptr;
     Option option;
 
     /**
@@ -1610,7 +1600,7 @@ HWTEST_F(DistributeddbNbCreateTest, RekeyDb003, TestSize.Level3)
      */
     option.createIfNecessary = false;
     DBStatus status;
-    KvStoreDelegateManager *managerRes = nullptr;
+    KvStoreDelegateManager* managerRes = nullptr;
     std::this_thread::sleep_for(std::chrono::microseconds(WAIT_FOR_LONG_TIME));
     result2 = DistributedDBNbTestTools::GetNbDelegateStatus(managerRes, status, g_dbParameter1, option);
     EXPECT_TRUE(status == BUSY || status == OK);
@@ -1645,9 +1635,9 @@ HWTEST_F(DistributeddbNbCreateTest, RekeyDb003, TestSize.Level3)
  */
 HWTEST_F(DistributeddbNbCreateTest, RekeyDb004, TestSize.Level0)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result1 = nullptr;
-    KvStoreNbDelegate *result2 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result1 = nullptr;
+    KvStoreNbDelegate* result2 = nullptr;
     Option option;
 
     result1 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option);
@@ -1676,8 +1666,8 @@ HWTEST_F(DistributeddbNbCreateTest, RekeyDb004, TestSize.Level0)
 
 void RunDbRekeyOne()
 {
-    KvStoreDelegateManager *manager1 = nullptr;
-    KvStoreNbDelegate *result1 = nullptr;
+    KvStoreDelegateManager* manager1 = nullptr;
+    KvStoreNbDelegate* result1 = nullptr;
     Option option;
     option.isEncryptedDb = true;
     option.passwd = PASSWD_VECTOR_1;
@@ -1693,8 +1683,8 @@ void RunDbRekeyOne()
 
 void RunDbRekeyTwo()
 {
-    KvStoreDelegateManager *manager2 = nullptr;
-    KvStoreNbDelegate *result2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
+    KvStoreNbDelegate* result2 = nullptr;
     Option option;
     option.isEncryptedDb = true;
     option.passwd = PASSWD_VECTOR_2;
@@ -1710,8 +1700,8 @@ void RunDbRekeyTwo()
 
 void RunDbRekeyThree()
 {
-    KvStoreDelegateManager *manager3 = nullptr;
-    KvStoreNbDelegate *result3 = nullptr;
+    KvStoreDelegateManager* manager3 = nullptr;
+    KvStoreNbDelegate* result3 = nullptr;
     Option option;
     option.isEncryptedDb = true;
     option.passwd = PASSWD_VECTOR_1;
@@ -1727,8 +1717,8 @@ void RunDbRekeyThree()
 
 void RunDbRekeyFour()
 {
-    KvStoreDelegateManager *manager4 = nullptr;
-    KvStoreNbDelegate *result4 = nullptr;
+    KvStoreDelegateManager* manager4 = nullptr;
+    KvStoreNbDelegate* result4 = nullptr;
     Option option;
     result4 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager4, g_dbParameter4, option);
     ASSERT_TRUE(manager4 != nullptr && result4 != nullptr);
@@ -1742,8 +1732,8 @@ void RunDbRekeyFour()
 
 void RunDbRekeyFive()
 {
-    KvStoreDelegateManager *manager5 = nullptr;
-    KvStoreNbDelegate *result5 = nullptr;
+    KvStoreDelegateManager* manager5 = nullptr;
+    KvStoreNbDelegate* result5 = nullptr;
     Option option;
     result5 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager5, g_dbParameter5, option);
     ASSERT_TRUE(manager5 != nullptr && result5 != nullptr);
@@ -1818,8 +1808,8 @@ HWTEST_F(DistributeddbNbCreateTest, SpaceManger001, TestSize.Level0)
      * @tc.steps: step1. create DB1.
      * @tc.expected: step1. create successfully.
      */
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, g_option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
     /**
@@ -1851,9 +1841,9 @@ HWTEST_F(DistributeddbNbCreateTest, SpaceManger001, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbCreateTest, SpaceManger002, TestSize.Level2)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *result = nullptr;
-    KvStoreNbDelegate *result1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* result = nullptr;
+    KvStoreNbDelegate* result1 = nullptr;
     Option option;
     result = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter1, option);
     ASSERT_TRUE(manager != nullptr && result != nullptr);
@@ -1927,4 +1917,4 @@ HWTEST_F(DistributeddbNbCreateTest, SpaceManger002, TestSize.Level2)
     ReleaseManager(manager);
 }
 #endif
-}
+} // namespace DistributedDBNbCreate

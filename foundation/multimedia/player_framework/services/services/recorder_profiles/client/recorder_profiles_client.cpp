@@ -18,13 +18,13 @@
 #include "media_errors.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesClient" };
 }
 
 namespace OHOS {
 namespace Media {
 std::shared_ptr<RecorderProfilesClient> RecorderProfilesClient::Create(
-    const sptr<IStandardRecorderProfilesService> &ipcProxy)
+    const sptr<IStandardRecorderProfilesService>& ipcProxy)
 {
     CHECK_AND_RETURN_RET_LOG(ipcProxy != nullptr, nullptr, "ipcProxy is nullptr..");
 
@@ -34,7 +34,7 @@ std::shared_ptr<RecorderProfilesClient> RecorderProfilesClient::Create(
     return recorderProfiles;
 }
 
-RecorderProfilesClient::RecorderProfilesClient(const sptr<IStandardRecorderProfilesService> &ipcProxy)
+RecorderProfilesClient::RecorderProfilesClient(const sptr<IStandardRecorderProfilesService>& ipcProxy)
     : recorderProfilesProxy_(ipcProxy)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -55,7 +55,7 @@ void RecorderProfilesClient::MediaServerDied()
     recorderProfilesProxy_ = nullptr;
 }
 
-bool RecorderProfilesClient::IsAudioRecorderConfigSupported(const RecorderProfilesData &profile)
+bool RecorderProfilesClient::IsAudioRecorderConfigSupported(const RecorderProfilesData& profile)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(recorderProfilesProxy_ != nullptr, false, "recorder_profiles service does not exist.");
@@ -72,8 +72,8 @@ bool RecorderProfilesClient::HasVideoRecorderProfile(int32_t sourceId, int32_t q
 RecorderProfilesData RecorderProfilesClient::GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(recorderProfilesProxy_ != nullptr, RecorderProfilesData(),
-        "recorder_profiles service does not exist.");
+    CHECK_AND_RETURN_RET_LOG(
+        recorderProfilesProxy_ != nullptr, RecorderProfilesData(), "recorder_profiles service does not exist.");
     return recorderProfilesProxy_->GetVideoRecorderProfileInfo(sourceId, qualityLevel);
 }
 
@@ -92,5 +92,5 @@ std::vector<RecorderProfilesData> RecorderProfilesClient::GetVideoRecorderCapsIn
         "recorder_profiles service does not exist.");
     return recorderProfilesProxy_->GetVideoRecorderCapsInfo();
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

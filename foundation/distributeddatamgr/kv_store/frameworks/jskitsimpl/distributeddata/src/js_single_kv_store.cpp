@@ -26,21 +26,16 @@
 using namespace OHOS::DistributedKv;
 using namespace OHOS::DataShare;
 namespace OHOS::DistributedData {
-JsSingleKVStore::JsSingleKVStore(const std::string& storeId)
-    : JsKVStore(storeId)
-{
-}
+JsSingleKVStore::JsSingleKVStore(const std::string& storeId) : JsKVStore(storeId) {}
 
 napi_value JsSingleKVStore::Constructor(napi_env env)
 {
     const napi_property_descriptor properties[] = {
-        DECLARE_NAPI_FUNCTION("put", JsKVStore::Put),
-        DECLARE_NAPI_FUNCTION("delete", JsKVStore::Delete),
+        DECLARE_NAPI_FUNCTION("put", JsKVStore::Put), DECLARE_NAPI_FUNCTION("delete", JsKVStore::Delete),
         DECLARE_NAPI_FUNCTION("putBatch", JsKVStore::PutBatch),
         DECLARE_NAPI_FUNCTION("deleteBatch", JsKVStore::DeleteBatch),
         DECLARE_NAPI_FUNCTION("startTransaction", JsKVStore::StartTransaction),
-        DECLARE_NAPI_FUNCTION("commit", JsKVStore::Commit),
-        DECLARE_NAPI_FUNCTION("rollback", JsKVStore::Rollback),
+        DECLARE_NAPI_FUNCTION("commit", JsKVStore::Commit), DECLARE_NAPI_FUNCTION("rollback", JsKVStore::Rollback),
         DECLARE_NAPI_FUNCTION("enableSync", JsKVStore::EnableSync),
         DECLARE_NAPI_FUNCTION("setSyncRange", JsKVStore::SetSyncRange),
         /* JsSingleKVStore externs JsKVStore */
@@ -53,7 +48,7 @@ napi_value JsSingleKVStore::Constructor(napi_env env)
         DECLARE_NAPI_FUNCTION("sync", JsSingleKVStore::Sync),
         DECLARE_NAPI_FUNCTION("setSyncParam", JsSingleKVStore::SetSyncParam),
         DECLARE_NAPI_FUNCTION("getSecurityLevel", JsSingleKVStore::GetSecurityLevel),
-        DECLARE_NAPI_FUNCTION("on", JsKVStore::OnEvent), /* same to JsDeviceKVStore */
+        DECLARE_NAPI_FUNCTION("on", JsKVStore::OnEvent),  /* same to JsDeviceKVStore */
         DECLARE_NAPI_FUNCTION("off", JsKVStore::OffEvent) /* same to JsDeviceKVStore */
     };
     size_t count = sizeof(properties) / sizeof(properties[0]);
@@ -212,8 +207,8 @@ napi_value JsSingleKVStore::GetResultSet(napi_env env, napi_callback_info info)
         CHECK_ARGS_RETURN_VOID(ctxt, argc == 1, "invalid arguments!");
         ctxt->status = GetVariantArgs(env, argc, argv, ctxt->va);
         CHECK_STATUS_RETURN_VOID(ctxt, "invalid arguments!");
-        ctxt->ref = JSUtil::NewWithRef(env, 0, nullptr, reinterpret_cast<void**>(&ctxt->resultSet),
-            JsKVStoreResultSet::Constructor(env));
+        ctxt->ref = JSUtil::NewWithRef(
+            env, 0, nullptr, reinterpret_cast<void**>(&ctxt->resultSet), JsKVStoreResultSet::Constructor(env));
         CHECK_ARGS_RETURN_VOID(ctxt, ctxt->resultSet != nullptr, "KVStoreResultSet::New failed!");
         CHECK_ARGS_RETURN_VOID(ctxt, ctxt->ref != nullptr, "KVStoreResultSet::New failed!");
     };
@@ -265,8 +260,8 @@ napi_value JsSingleKVStore::CloseResultSet(napi_env env, napi_callback_info info
         napi_valuetype type = napi_undefined;
         ctxt->status = napi_typeof(env, argv[0], &type);
         CHECK_ARGS_RETURN_VOID(ctxt, type == napi_object, "invalid arg[0], i.e. invalid resultSet!");
-        ctxt->status = JSUtil::Unwrap(env, argv[0], reinterpret_cast<void**>(&ctxt->resultSet),
-            JsKVStoreResultSet::Constructor(env));
+        ctxt->status = JSUtil::Unwrap(
+            env, argv[0], reinterpret_cast<void**>(&ctxt->resultSet), JsKVStoreResultSet::Constructor(env));
         CHECK_ARGS_RETURN_VOID(ctxt, ctxt->resultSet != nullptr, "invalid arg[0], i.e. invalid resultSet!");
     };
     ctxt->GetCbInfo(env, info, input);
@@ -471,7 +466,7 @@ napi_value JsSingleKVStore::New(napi_env env, napi_callback_info info)
     NAPI_ASSERT(env, ctxt->status == napi_ok, "invalid arguments!");
 
     JsSingleKVStore* kvStore = new (std::nothrow) JsSingleKVStore(storeId);
-    NAPI_ASSERT(env, kvStore !=nullptr, "no memory for kvStore");
+    NAPI_ASSERT(env, kvStore != nullptr, "no memory for kvStore");
 
     auto finalize = [](napi_env env, void* data, void* hint) {
         ZLOGI("singleKVStore finalize.");

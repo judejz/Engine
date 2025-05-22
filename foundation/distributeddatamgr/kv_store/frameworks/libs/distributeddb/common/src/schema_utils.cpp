@@ -26,59 +26,60 @@
 
 namespace DistributedDB {
 namespace {
-    bool IsLegalFieldCharacter(char character)
-    {
-        return (std::isalnum(character) || character == '_');
+bool IsLegalFieldCharacter(char character)
+{
+    return (std::isalnum(character) || character == '_');
+}
+void TrimFiled(std::string& inString)
+{
+    inString.erase(0, inString.find_first_not_of("\r\t "));
+    size_t temp = inString.find_last_not_of("\r\t ");
+    if (temp < inString.size()) {
+        inString.erase(temp + 1);
     }
-    void TrimFiled(std::string &inString)
-    {
-        inString.erase(0, inString.find_first_not_of("\r\t "));
-        size_t temp = inString.find_last_not_of("\r\t ");
-        if (temp < inString.size()) {
-            inString.erase(temp + 1);
-        }
-    }
+}
 
-    // TYPE, [NOT NULL,] [DEFAULT X]
-    // DEFAULT at last
-    // State transition matrix
-    const int STATE_TRANSFER[8][6] = { // 5 type input and 7 type state
-        // blank, NOT NULL, DEFAULT, OTHER AlNUM, COMMA
-        {0, -1, -1, 1, -1},     // state 0: empty
-        {1, -1, -1, 1, 2},      // state 1: only type
-        {2, 3, 5, -1, -1},      // state 2: alnum ,
-        {3, -1, -1, -1, 4},     // state 3: alnum , notnull
-        {4, -1, 5, -1, -1},     // state 4: alnum , notnull ,
-        {6, -1, -1, -1, -1},    // state 5: finish with DEFAULT
-        {6, -1, -1, 7, -1},     // state 6: finish with DEFAULT and blank
-        {7, 7, 7, 7, 7},        // state 7: finish with DEFAULT and blank and no matter what value
-    };
-    enum StateTransferColNum {
-        COLUMN_ILLEGAL = -1,
-        COLUMN_BLANK,
-        COLUMN_NOT_NULL,
-        COLUMN_DEFAULT,
-        COLUMN_OTHER_ALNUM,
-        COLUMN_COMMA,
-    };
+// TYPE, [NOT NULL,] [DEFAULT X]
+// DEFAULT at last
+// State transition matrix
+const int STATE_TRANSFER[8][6] = {
+    // 5 type input and 7 type state
+    // blank, NOT NULL, DEFAULT, OTHER AlNUM, COMMA
+    { 0, -1, -1, 1, -1 },  // state 0: empty
+    { 1, -1, -1, 1, 2 },   // state 1: only type
+    { 2, 3, 5, -1, -1 },   // state 2: alnum ,
+    { 3, -1, -1, -1, 4 },  // state 3: alnum , notnull
+    { 4, -1, 5, -1, -1 },  // state 4: alnum , notnull ,
+    { 6, -1, -1, -1, -1 }, // state 5: finish with DEFAULT
+    { 6, -1, -1, 7, -1 },  // state 6: finish with DEFAULT and blank
+    { 7, 7, 7, 7, 7 },     // state 7: finish with DEFAULT and blank and no matter what value
+};
+enum StateTransferColNum {
+    COLUMN_ILLEGAL = -1,
+    COLUMN_BLANK,
+    COLUMN_NOT_NULL,
+    COLUMN_DEFAULT,
+    COLUMN_OTHER_ALNUM,
+    COLUMN_COMMA,
+};
 } // namespace
 
 // compare function can make sure not to cross the border, pos < oriContent.size() - 1
 // Get symbol type and Converts to the corresponding column of the state transition matrix
-int SchemaUtils::MakeTrans(const std::string &oriContent, size_t &pos)
+int SchemaUtils::MakeTrans(const std::string& oriContent, size_t& pos)
 {
     if (isspace(oriContent[pos])) {
         return COLUMN_BLANK;
-    } else if (oriContent.compare(pos, SchemaConstant::KEYWORD_ATTR_NOT_NULL.size(),
-        SchemaConstant::KEYWORD_ATTR_NOT_NULL) == 0) {
+    } else if (oriContent.compare(
+                   pos, SchemaConstant::KEYWORD_ATTR_NOT_NULL.size(), SchemaConstant::KEYWORD_ATTR_NOT_NULL) == 0) {
         pos = pos + SchemaConstant::KEYWORD_ATTR_NOT_NULL.size() - 1;
         return COLUMN_NOT_NULL;
-    } else if (oriContent.compare(pos, SchemaConstant::KEYWORD_ATTR_DEFAULT.size(),
-        SchemaConstant::KEYWORD_ATTR_DEFAULT) == 0) {
+    } else if (oriContent.compare(
+                   pos, SchemaConstant::KEYWORD_ATTR_DEFAULT.size(), SchemaConstant::KEYWORD_ATTR_DEFAULT) == 0) {
         pos = pos + SchemaConstant::KEYWORD_ATTR_DEFAULT.size() - 1;
         return COLUMN_DEFAULT;
-    } else if (std::isalnum(oriContent[pos]) || oriContent[pos] == '\'' ||
-        oriContent[pos] == '+' || oriContent[pos] == '-') {
+    } else if (std::isalnum(oriContent[pos]) || oriContent[pos] == '\'' || oriContent[pos] == '+' ||
+               oriContent[pos] == '-') {
         return COLUMN_OTHER_ALNUM;
     } else if (oriContent[pos] == ',') {
         return COLUMN_COMMA;
@@ -89,7 +90,7 @@ int SchemaUtils::MakeTrans(const std::string &oriContent, size_t &pos)
 
 // Use DFA to check and Parsing
 // You can get the corresponding state meaning in the state transition matrix STATE_TRANSFER
-int SchemaUtils::SplitSchemaAttribute(const std::string &inAttrString, std::vector<std::string> &outAttrString)
+int SchemaUtils::SplitSchemaAttribute(const std::string& inAttrString, std::vector<std::string>& outAttrString)
 {
     int state = 0;
     outAttrString.resize(3); // attribute have 3 type keywords
@@ -131,7 +132,7 @@ int SchemaUtils::SplitSchemaAttribute(const std::string &inAttrString, std::vect
     return E_OK;
 }
 
-int SchemaUtils::TransToBool(const std::string &defaultContent, SchemaAttribute &outAttr)
+int SchemaUtils::TransToBool(const std::string& defaultContent, SchemaAttribute& outAttr)
 {
     // Have been trim
     if (defaultContent.compare(SchemaConstant::KEYWORD_ATTR_VALUE_TRUE) == 0) {
@@ -145,7 +146,7 @@ int SchemaUtils::TransToBool(const std::string &defaultContent, SchemaAttribute 
     return -E_SCHEMA_PARSE_FAIL;
 }
 
-int SchemaUtils::TransToString(const std::string &defaultContent, SchemaAttribute &outAttr)
+int SchemaUtils::TransToString(const std::string& defaultContent, SchemaAttribute& outAttr)
 {
     // Have been trim, Strip leading and trailing '
     if (defaultContent.size() > 1 && defaultContent.front() == '\'' && defaultContent.back() == '\'') {
@@ -159,7 +160,7 @@ int SchemaUtils::TransToString(const std::string &defaultContent, SchemaAttribut
     return -E_SCHEMA_PARSE_FAIL;
 }
 
-int SchemaUtils::TransToInteger(const std::string &defaultContent, SchemaAttribute &outAttr)
+int SchemaUtils::TransToInteger(const std::string& defaultContent, SchemaAttribute& outAttr)
 {
     // defaultContent can not be null
     if (defaultContent.empty()) {
@@ -167,11 +168,10 @@ int SchemaUtils::TransToInteger(const std::string &defaultContent, SchemaAttribu
     }
     int transRes = strtol(defaultContent.c_str(), nullptr, 10); // 10: decimal
     std::string resReview = std::to_string(transRes);
-    if (defaultContent.compare(defaultContent.find_first_not_of("+- "), defaultContent.size(),
-        resReview, resReview.find_first_not_of("+- "), resReview.size()) == 0) {
+    if (defaultContent.compare(defaultContent.find_first_not_of("+- "), defaultContent.size(), resReview,
+            resReview.find_first_not_of("+- "), resReview.size()) == 0) {
         // Check the sign of the number
-        if ((defaultContent[0] == '-' && resReview[0] == '-') ||
-            (defaultContent[0] != '-' && resReview[0] != '-') ||
+        if ((defaultContent[0] == '-' && resReview[0] == '-') || (defaultContent[0] != '-' && resReview[0] != '-') ||
             transRes == 0) {
             outAttr.defaultValue.integerValue = transRes;
             return E_OK;
@@ -181,7 +181,7 @@ int SchemaUtils::TransToInteger(const std::string &defaultContent, SchemaAttribu
     return -E_SCHEMA_PARSE_FAIL;
 }
 
-int SchemaUtils::TransToLong(const std::string &defaultContent, SchemaAttribute &outAttr)
+int SchemaUtils::TransToLong(const std::string& defaultContent, SchemaAttribute& outAttr)
 {
     // defaultContent can not be null
     if (defaultContent.empty()) {
@@ -189,11 +189,10 @@ int SchemaUtils::TransToLong(const std::string &defaultContent, SchemaAttribute 
     }
     int64_t transRes = strtoll(defaultContent.c_str(), nullptr, 10); // 10: decimal
     std::string resReview = std::to_string(transRes);
-    if (defaultContent.compare(defaultContent.find_first_not_of("+- "), defaultContent.size(),
-        resReview, resReview.find_first_not_of("+- "), resReview.size()) == 0) {
+    if (defaultContent.compare(defaultContent.find_first_not_of("+- "), defaultContent.size(), resReview,
+            resReview.find_first_not_of("+- "), resReview.size()) == 0) {
         // Check the sign of the number
-        if ((defaultContent[0] == '-' && resReview[0] == '-') ||
-            (defaultContent[0] != '-' && resReview[0] != '-') ||
+        if ((defaultContent[0] == '-' && resReview[0] == '-') || (defaultContent[0] != '-' && resReview[0] != '-') ||
             transRes == 0) {
             outAttr.defaultValue.longValue = transRes;
             return E_OK;
@@ -204,7 +203,7 @@ int SchemaUtils::TransToLong(const std::string &defaultContent, SchemaAttribute 
     return -E_SCHEMA_PARSE_FAIL;
 }
 
-int SchemaUtils::TransToDouble(const std::string &defaultContent, SchemaAttribute &outAttr)
+int SchemaUtils::TransToDouble(const std::string& defaultContent, SchemaAttribute& outAttr)
 {
     // defaultContent can not be null
     if (defaultContent.empty()) {
@@ -213,7 +212,7 @@ int SchemaUtils::TransToDouble(const std::string &defaultContent, SchemaAttribut
 
     // Disable scientific notation
     int dotCount = 0;
-    for (const auto &iter : defaultContent) {
+    for (const auto& iter : defaultContent) {
         if (!(std::isdigit(iter) || iter == '.' || iter == '-' || iter == '+')) {
             LOGE("Default value to double, exist invalid symbol[%c]", iter);
             return -E_SCHEMA_PARSE_FAIL;
@@ -227,7 +226,7 @@ int SchemaUtils::TransToDouble(const std::string &defaultContent, SchemaAttribut
         }
     }
 
-    char *end = nullptr;
+    char* end = nullptr;
     double transRes = std::strtod(defaultContent.c_str(), &end);
     // Double exist problems with accuracy， overflow is subject to the legality of the c++ conversion.
     if (transRes > -HUGE_VAL && transRes < HUGE_VAL && std::isfinite(transRes)) {
@@ -243,7 +242,7 @@ int SchemaUtils::TransToDouble(const std::string &defaultContent, SchemaAttribut
     return -E_SCHEMA_PARSE_FAIL;
 }
 
-int SchemaUtils::TransformDefaultValue(std::string &defaultContent, SchemaAttribute &outAttr)
+int SchemaUtils::TransformDefaultValue(std::string& defaultContent, SchemaAttribute& outAttr)
 {
     TrimFiled(defaultContent);
     if (defaultContent.compare(SchemaConstant::KEYWORD_ATTR_VALUE_NULL) == 0 && outAttr.hasNotNullConstraint) {
@@ -281,8 +280,8 @@ int SchemaUtils::TransformDefaultValue(std::string &defaultContent, SchemaAttrib
     return errCode;
 }
 
-int SchemaUtils::ParseAndCheckSchemaAttribute(const std::string &inAttrString, SchemaAttribute &outAttr,
-    bool useAffinity)
+int SchemaUtils::ParseAndCheckSchemaAttribute(
+    const std::string& inAttrString, SchemaAttribute& outAttr, bool useAffinity)
 {
     if (inAttrString.empty()) {
         return -E_SCHEMA_PARSE_FAIL;
@@ -305,15 +304,15 @@ int SchemaUtils::ParseAndCheckSchemaAttribute(const std::string &inAttrString, S
     return E_OK;
 }
 
-int SchemaUtils::ParseSchemaAttribute(std::vector<std::string> &attrContext, SchemaAttribute &outAttr, bool useAffinity)
+int SchemaUtils::ParseSchemaAttribute(std::vector<std::string>& attrContext, SchemaAttribute& outAttr, bool useAffinity)
 {
     // Currently supported types
     static const std::map<std::string, FieldType> FIELD_TYPE_DIC = {
-        {SchemaConstant::KEYWORD_TYPE_BOOL, FieldType::LEAF_FIELD_BOOL},
-        {SchemaConstant::KEYWORD_TYPE_INTEGER, FieldType::LEAF_FIELD_INTEGER},
-        {SchemaConstant::KEYWORD_TYPE_LONG, FieldType::LEAF_FIELD_LONG},
-        {SchemaConstant::KEYWORD_TYPE_DOUBLE, FieldType::LEAF_FIELD_DOUBLE},
-        {SchemaConstant::KEYWORD_TYPE_STRING, FieldType::LEAF_FIELD_STRING},
+        { SchemaConstant::KEYWORD_TYPE_BOOL, FieldType::LEAF_FIELD_BOOL },
+        { SchemaConstant::KEYWORD_TYPE_INTEGER, FieldType::LEAF_FIELD_INTEGER },
+        { SchemaConstant::KEYWORD_TYPE_LONG, FieldType::LEAF_FIELD_LONG },
+        { SchemaConstant::KEYWORD_TYPE_DOUBLE, FieldType::LEAF_FIELD_DOUBLE },
+        { SchemaConstant::KEYWORD_TYPE_STRING, FieldType::LEAF_FIELD_STRING },
     };
 
     // After split attribute? attrContext include 3 type field
@@ -352,7 +351,7 @@ int SchemaUtils::ParseSchemaAttribute(std::vector<std::string> &attrContext, Sch
 
 namespace {
 // Check prefix and attempt to find any illegal, returns E_OK if nothing illegal and an hasPrefix indicator.
-int CheckDollarDotPrefix(const std::string &inPathStr, bool &hasPrefix)
+int CheckDollarDotPrefix(const std::string& inPathStr, bool& hasPrefix)
 {
     if (inPathStr.empty()) {
         return -E_SCHEMA_PARSE_FAIL;
@@ -378,9 +377,9 @@ int CheckDollarDotPrefix(const std::string &inPathStr, bool &hasPrefix)
     hasPrefix = false;
     return E_OK;
 }
-}
+} // namespace
 
-int SchemaUtils::ParseAndCheckFieldPath(const std::string &inPathString, FieldPath &outPath, bool permitPrefix)
+int SchemaUtils::ParseAndCheckFieldPath(const std::string& inPathString, FieldPath& outPath, bool permitPrefix)
 {
     std::string tempInPathString = inPathString;
     TrimFiled(tempInPathString);
@@ -415,7 +414,7 @@ int SchemaUtils::ParseAndCheckFieldPath(const std::string &inPathString, FieldPa
         return -E_SCHEMA_PARSE_FAIL;
     }
 
-    for (const auto &iter : outPath) {
+    for (const auto& iter : outPath) {
         if (CheckFieldName(iter) != E_OK) {
             LOGE("Parse Schema Index field illegality!");
             return -E_SCHEMA_PARSE_FAIL;
@@ -424,7 +423,7 @@ int SchemaUtils::ParseAndCheckFieldPath(const std::string &inPathString, FieldPa
     return E_OK;
 }
 
-int SchemaUtils::CheckFieldName(const FieldName &inName)
+int SchemaUtils::CheckFieldName(const FieldName& inName)
 {
     if (inName.empty() || inName.size() > SchemaConstant::SCHEMA_FEILD_NAME_LENGTH_MAX) {
         LOGE("Schema FieldName have invalid size!");
@@ -438,7 +437,7 @@ int SchemaUtils::CheckFieldName(const FieldName &inName)
     }
 
     // Must consist of numeric underscore letters
-    for (const auto &iter : inName) {
+    for (const auto& iter : inName) {
         if (!(IsLegalFieldCharacter(iter))) {
             LOGE("Schema FieldName exist un support symbol!");
             return -E_SCHEMA_PARSE_FAIL;
@@ -448,14 +447,14 @@ int SchemaUtils::CheckFieldName(const FieldName &inName)
     return E_OK;
 }
 
-std::string SchemaUtils::Strip(const std::string &inString)
+std::string SchemaUtils::Strip(const std::string& inString)
 {
     std::string stripRes = inString;
     TrimFiled(stripRes);
     return stripRes;
 }
 
-std::string SchemaUtils::StripNameSpace(const std::string &inFullName)
+std::string SchemaUtils::StripNameSpace(const std::string& inFullName)
 {
     auto pos = inFullName.find_last_of('.');
     if (pos == std::string::npos) { // No '.', so no namespace
@@ -467,15 +466,15 @@ std::string SchemaUtils::StripNameSpace(const std::string &inFullName)
 std::string SchemaUtils::FieldTypeString(FieldType inType)
 {
     static std::map<FieldType, std::string> fieldTypeMapString = {
-        {FieldType::LEAF_FIELD_NULL, "NULL"},
-        {FieldType::LEAF_FIELD_BOOL, "BOOL"},
-        {FieldType::LEAF_FIELD_INTEGER, "INTEGER"},
-        {FieldType::LEAF_FIELD_LONG, "LONG"},
-        {FieldType::LEAF_FIELD_DOUBLE, "DOUBLE"},
-        {FieldType::LEAF_FIELD_STRING, "STRING"},
-        {FieldType::LEAF_FIELD_ARRAY, "ARRAY"},
-        {FieldType::LEAF_FIELD_OBJECT, "LEAF_OBJECT"},
-        {FieldType::INTERNAL_FIELD_OBJECT, "INTERNAL_OBJECT"},
+        { FieldType::LEAF_FIELD_NULL, "NULL" },
+        { FieldType::LEAF_FIELD_BOOL, "BOOL" },
+        { FieldType::LEAF_FIELD_INTEGER, "INTEGER" },
+        { FieldType::LEAF_FIELD_LONG, "LONG" },
+        { FieldType::LEAF_FIELD_DOUBLE, "DOUBLE" },
+        { FieldType::LEAF_FIELD_STRING, "STRING" },
+        { FieldType::LEAF_FIELD_ARRAY, "ARRAY" },
+        { FieldType::LEAF_FIELD_OBJECT, "LEAF_OBJECT" },
+        { FieldType::INTERNAL_FIELD_OBJECT, "INTERNAL_OBJECT" },
     };
     return fieldTypeMapString[inType];
 }
@@ -483,26 +482,26 @@ std::string SchemaUtils::FieldTypeString(FieldType inType)
 std::string SchemaUtils::SchemaTypeString(SchemaType inType)
 {
     static std::map<SchemaType, std::string> schemaTypeMapString {
-        {SchemaType::NONE, "NONE"},
-        {SchemaType::JSON, "JSON-SCHEMA"},
-        {SchemaType::FLATBUFFER, "FLATBUFFER-SCHEMA"},
-        {SchemaType::RELATIVE, "RELATIVE"},
-        {SchemaType::UNRECOGNIZED, "UNRECOGNIZED"},
+        { SchemaType::NONE, "NONE" },
+        { SchemaType::JSON, "JSON-SCHEMA" },
+        { SchemaType::FLATBUFFER, "FLATBUFFER-SCHEMA" },
+        { SchemaType::RELATIVE, "RELATIVE" },
+        { SchemaType::UNRECOGNIZED, "UNRECOGNIZED" },
     };
     return schemaTypeMapString[inType];
 }
 
-std::string SchemaUtils::FieldPathString(const FieldPath &inPath)
+std::string SchemaUtils::FieldPathString(const FieldPath& inPath)
 {
     std::string outString = "$";
-    for (const auto &entry : inPath) {
+    for (const auto& entry : inPath) {
         outString += ".";
         outString += entry;
     }
     return outString;
 }
 
-void SchemaUtils::TransTrackerSchemaToLower(const TrackerSchema &srcSchema, TrackerSchema &destSchema)
+void SchemaUtils::TransTrackerSchemaToLower(const TrackerSchema& srcSchema, TrackerSchema& destSchema)
 {
     std::string tableName(srcSchema.tableName.length(), ' ');
     std::transform(srcSchema.tableName.begin(), srcSchema.tableName.end(), tableName.begin(), ::tolower);
@@ -510,7 +509,7 @@ void SchemaUtils::TransTrackerSchemaToLower(const TrackerSchema &srcSchema, Trac
     std::string extendName(srcSchema.extendColName.length(), ' ');
     std::transform(srcSchema.extendColName.begin(), srcSchema.extendColName.end(), extendName.begin(), ::tolower);
     destSchema.extendColName = extendName;
-    for (const auto &srcName : srcSchema.trackerColNames) {
+    for (const auto& srcName : srcSchema.trackerColNames) {
         std::string colName(srcName.length(), ' ');
         std::transform(srcName.begin(), srcName.end(), colName.begin(), ::tolower);
         destSchema.trackerColNames.insert(colName);

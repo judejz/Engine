@@ -50,8 +50,8 @@ napi_value DisconnectDfs::Async(napi_env env, napi_callback_info info)
     }
 
     auto cbExec = [networkId = move(networkId)]() -> NError {
-        auto ret = Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().
-            CloseP2PConnectionEx(networkId);
+        auto ret =
+            Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().CloseP2PConnectionEx(networkId);
         if (ret != ERRNO_NOERR) {
             HILOGE("Failed to CloseP2PConnection, ret = %{public}d", ret);
             return NError(ret);
@@ -65,7 +65,7 @@ napi_value DisconnectDfs::Async(napi_env env, napi_callback_info info)
         }
         return { NVal::CreateUndefined(env) };
     };
-    
+
     NVal thisVar(env, funcArg.GetThisVar());
     return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_DISCONNECTDFS_NAME, cbExec, cbComplete).val_;
 }

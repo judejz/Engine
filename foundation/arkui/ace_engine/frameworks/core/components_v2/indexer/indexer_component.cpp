@@ -29,7 +29,7 @@ RefPtr<Element> IndexerComponent::CreateElement()
 
 RefPtr<RenderNode> IndexerComponent::CreateRenderNode()
 {
-    RefPtr<RenderIndexer> renderNode =  AceType::MakeRefPtr<RenderIndexer>();
+    RefPtr<RenderIndexer> renderNode = AceType::MakeRefPtr<RenderIndexer>();
     renderNode->SetFocusIndex(selectedIndex_);
     return renderNode;
 }

@@ -79,8 +79,7 @@ private:
 
 class EscapableHandleScopeWrapper {
 public:
-    explicit EscapableHandleScopeWrapper(NativeEngine* engine)
-        : scope_(engine->GetEcmaVm()), escapeCalled_(false) {}
+    explicit EscapableHandleScopeWrapper(NativeEngine* engine) : scope_(engine->GetEcmaVm()), escapeCalled_(false) {}
 
     bool IsEscapeCalled() const
     {
@@ -198,8 +197,8 @@ NAPI_EXTERN napi_status napi_create_object(napi_env env, napi_value* result)
 
 // Create JSObject with initial properties given by descriptors, note that property key must be String, and
 // must can not convert to element_index, also all keys must not duplicate.
-NAPI_EXTERN napi_status napi_create_object_with_properties(napi_env env, napi_value* result, size_t property_count,
-                                                           const napi_property_descriptor* properties)
+NAPI_EXTERN napi_status napi_create_object_with_properties(
+    napi_env env, napi_value* result, size_t property_count, const napi_property_descriptor* properties)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, result);
@@ -209,15 +208,13 @@ NAPI_EXTERN napi_status napi_create_object_with_properties(napi_env env, napi_va
         char attrs[sizeof(PropertyAttribute) * panda::ObjectRef::MAX_PROPERTIES_ON_STACK];
         char keys[sizeof(Local<panda::JSValueRef>) * panda::ObjectRef::MAX_PROPERTIES_ON_STACK];
         object = NapiCreateObjectWithProperties(env, property_count, properties,
-                                                reinterpret_cast<Local<panda::JSValueRef> *>(keys),
-                                                reinterpret_cast<PropertyAttribute *>(attrs));
+            reinterpret_cast<Local<panda::JSValueRef>*>(keys), reinterpret_cast<PropertyAttribute*>(attrs));
     } else {
-        void *attrs = malloc(sizeof(PropertyAttribute) * property_count);
-        void *keys = malloc(sizeof(Local<panda::JSValueRef>) * property_count);
+        void* attrs = malloc(sizeof(PropertyAttribute) * property_count);
+        void* keys = malloc(sizeof(Local<panda::JSValueRef>) * property_count);
         if (attrs != nullptr && keys != nullptr) {
             object = NapiCreateObjectWithProperties(env, property_count, properties,
-                                                    reinterpret_cast<Local<panda::JSValueRef> *>(keys),
-                                                    reinterpret_cast<PropertyAttribute *>(attrs));
+                reinterpret_cast<Local<panda::JSValueRef>*>(keys), reinterpret_cast<PropertyAttribute*>(attrs));
         } else {
             auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
             object = panda::JSValueRef::Undefined(vm);
@@ -237,16 +234,15 @@ NAPI_EXTERN napi_status napi_create_object_with_properties(napi_env env, napi_va
 
 // Create JSObject with initial properties given by keys and values, note that property key must be String, and
 // must can not convert to element_index, also all keys must not duplicate.
-NAPI_EXTERN napi_status napi_create_object_with_named_properties(napi_env env, napi_value* result,
-                                                                 size_t property_count, const char** keys,
-                                                                 const napi_value* values)
+NAPI_EXTERN napi_status napi_create_object_with_named_properties(
+    napi_env env, napi_value* result, size_t property_count, const char** keys, const napi_value* values)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, result);
 
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
-    Local<panda::ObjectRef> object = panda::ObjectRef::NewWithNamedProperties(vm, property_count, keys,
-        reinterpret_cast<const Local<JSValueRef> *>(values));
+    Local<panda::ObjectRef> object = panda::ObjectRef::NewWithNamedProperties(
+        vm, property_count, keys, reinterpret_cast<const Local<JSValueRef>*>(values));
     *result = JsValueFromLocalValue(object);
 
     return napi_clear_last_error(env);
@@ -360,8 +356,8 @@ NAPI_EXTERN napi_status napi_create_string_latin1(napi_env env, const char* str,
             vm, str, (length == NAPI_AUTO_LENGTH) ? strlen(str) : length);
         *result = JsValueFromLocalValue(object);
     } else {
-        Local<panda::StringRef> object = panda::StringRef::NewFromUtf8(
-            vm, str, (length == NAPI_AUTO_LENGTH) ? strlen(str) : length);
+        Local<panda::StringRef> object =
+            panda::StringRef::NewFromUtf8(vm, str, (length == NAPI_AUTO_LENGTH) ? strlen(str) : length);
         *result = JsValueFromLocalValue(object);
     }
 
@@ -380,16 +376,15 @@ NAPI_EXTERN napi_status napi_create_string_utf8(napi_env env, const char* str, s
             vm, str, (length == NAPI_AUTO_LENGTH) ? strlen(str) : length);
         *result = JsValueFromLocalValue(object);
     } else {
-        Local<panda::StringRef> object = panda::StringRef::NewFromUtf8(
-            vm, str, (length == NAPI_AUTO_LENGTH) ? strlen(str) : length);
+        Local<panda::StringRef> object =
+            panda::StringRef::NewFromUtf8(vm, str, (length == NAPI_AUTO_LENGTH) ? strlen(str) : length);
         *result = JsValueFromLocalValue(object);
     }
 
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_create_string_utf16(
-    napi_env env, const char16_t* str, size_t length, napi_value* result)
+NAPI_EXTERN napi_status napi_create_string_utf16(napi_env env, const char16_t* str, size_t length, napi_value* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, str);
@@ -399,16 +394,16 @@ NAPI_EXTERN napi_status napi_create_string_utf16(
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     int char16Length = static_cast<int>(std::char_traits<char16_t>::length(str));
     if (length != NAPI_AUTO_LENGTH && length != static_cast<size_t>(char16Length)) {
-        HILOG_WARN("`length` (%{public}zu) not equals to strlen(`str`) (%{public}d), result may be unexpected",
-            length, char16Length);
+        HILOG_WARN("`length` (%{public}zu) not equals to strlen(`str`) (%{public}d), result may be unexpected", length,
+            char16Length);
     }
     if (length < SMALL_STRING_SIZE) {
         Local<panda::StringRef> object = panda::StringRef::NewFromUtf16WithoutStringTable(
             vm, str, (length == NAPI_AUTO_LENGTH) ? char16Length : length);
         *result = JsValueFromLocalValue(object);
     } else {
-        Local<panda::StringRef> object = panda::StringRef::NewFromUtf16(
-            vm, str, (length == NAPI_AUTO_LENGTH) ? char16Length : length);
+        Local<panda::StringRef> object =
+            panda::StringRef::NewFromUtf16(vm, str, (length == NAPI_AUTO_LENGTH) ? char16Length : length);
         *result = JsValueFromLocalValue(object);
     }
 
@@ -436,12 +431,8 @@ NAPI_EXTERN napi_status napi_create_symbol(napi_env env, napi_value description,
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_create_function(napi_env env,
-                                             const char* utf8name,
-                                             size_t length,
-                                             napi_callback cb,
-                                             void* data,
-                                             napi_value* result)
+NAPI_EXTERN napi_status napi_create_function(
+    napi_env env, const char* utf8name, size_t length, napi_callback cb, void* data, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, cb);
@@ -469,8 +460,7 @@ NAPI_EXTERN napi_status napi_create_function(napi_env env,
                 delete info;
             }
         },
-        reinterpret_cast<void*>(funcInfo), true
-    );
+        reinterpret_cast<void*>(funcInfo), true);
     Local<panda::StringRef> fnName = panda::StringRef::NewFromUtf8(vm, utf8name != nullptr ? utf8name : name);
     fn->SetName(vm, fnName);
     *result = JsValueFromLocalValue(scope.Escape(fn));
@@ -671,11 +661,8 @@ NAPI_EXTERN napi_status napi_get_value_bool(napi_env env, napi_value value, bool
 }
 
 // Copies LATIN-1 encoded bytes from a string into a buffer.
-NAPI_EXTERN napi_status napi_get_value_string_latin1(napi_env env,
-                                                     napi_value value,
-                                                     char* buf,
-                                                     size_t bufsize,
-                                                     size_t* result)
+NAPI_EXTERN napi_status napi_get_value_string_latin1(
+    napi_env env, napi_value value, char* buf, size_t bufsize, size_t* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, value);
@@ -703,11 +690,8 @@ NAPI_EXTERN napi_status napi_get_value_string_latin1(napi_env env,
 }
 
 // Copies UTF-8 encoded bytes from a string into a buffer.
-NAPI_EXTERN napi_status napi_get_value_string_utf8(napi_env env,
-                                                   napi_value value,
-                                                   char* buf,
-                                                   size_t bufsize,
-                                                   size_t* result)
+NAPI_EXTERN napi_status napi_get_value_string_utf8(
+    napi_env env, napi_value value, char* buf, size_t bufsize, size_t* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, value);
@@ -734,11 +718,8 @@ NAPI_EXTERN napi_status napi_get_value_string_utf8(napi_env env,
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_get_value_string_utf16(napi_env env,
-                                                    napi_value value,
-                                                    char16_t* buf,
-                                                    size_t bufsize,
-                                                    size_t* result)
+NAPI_EXTERN napi_status napi_get_value_string_utf16(
+    napi_env env, napi_value value, char16_t* buf, size_t bufsize, size_t* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, value);
@@ -884,11 +865,11 @@ NAPI_EXTERN napi_status napi_has_property(napi_env env, napi_value object, napi_
     CHECK_ARG(env, object);
     CHECK_ARG(env, key);
     CHECK_ARG(env, result);
-    
+
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
-    Local<panda::JSValueRef> hasResult = JSNApi::NapiHasProperty(vm, reinterpret_cast<uintptr_t>(object),
-                                                                 reinterpret_cast<uintptr_t>(key));
+    Local<panda::JSValueRef> hasResult =
+        JSNApi::NapiHasProperty(vm, reinterpret_cast<uintptr_t>(object), reinterpret_cast<uintptr_t>(key));
     RETURN_STATUS_IF_FALSE(env, NapiStatusValidationCheck(hasResult), napi_object_expected);
     *result = hasResult->BooleaValue(vm);
 
@@ -904,8 +885,8 @@ NAPI_EXTERN napi_status napi_get_property(napi_env env, napi_value object, napi_
 
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
-    Local<panda::JSValueRef> value = JSNApi::NapiGetProperty(vm, reinterpret_cast<uintptr_t>(object),
-                                                             reinterpret_cast<uintptr_t>(key));
+    Local<panda::JSValueRef> value =
+        JSNApi::NapiGetProperty(vm, reinterpret_cast<uintptr_t>(object), reinterpret_cast<uintptr_t>(key));
     RETURN_STATUS_IF_FALSE(env, NapiStatusValidationCheck(value), napi_object_expected);
 #ifdef ENABLE_CONTAINER_SCOPE
     FunctionSetContainerId(vm, value);
@@ -925,8 +906,8 @@ NAPI_EXTERN napi_status napi_delete_property(napi_env env, napi_value object, na
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
     RETURN_STATUS_IF_FALSE(env, nativeValue->IsObject(vm) || nativeValue->IsFunction(vm), napi_object_expected);
-    auto deleteResult = JSNApi::NapiDeleteProperty(vm, reinterpret_cast<uintptr_t>(object),
-                                                   reinterpret_cast<uintptr_t>(key));
+    auto deleteResult =
+        JSNApi::NapiDeleteProperty(vm, reinterpret_cast<uintptr_t>(object), reinterpret_cast<uintptr_t>(key));
     RETURN_STATUS_IF_FALSE(env, NapiStatusValidationCheck(deleteResult), napi_object_expected);
     if (result) {
         *result = deleteResult->BooleaValue(vm);
@@ -944,8 +925,8 @@ NAPI_EXTERN napi_status napi_has_own_property(napi_env env, napi_value object, n
 
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
-    auto hasResult = JSNApi::NapiHasOwnProperty(vm, reinterpret_cast<uintptr_t>(object),
-                                                reinterpret_cast<uintptr_t>(key));
+    auto hasResult =
+        JSNApi::NapiHasOwnProperty(vm, reinterpret_cast<uintptr_t>(object), reinterpret_cast<uintptr_t>(key));
     RETURN_STATUS_IF_FALSE(env, NapiStatusValidationCheck(hasResult), napi_object_expected);
     if (result) {
         *result = hasResult->BooleaValue(vm);
@@ -990,10 +971,8 @@ NAPI_EXTERN napi_status napi_has_named_property(napi_env env, napi_value object,
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_get_named_property(napi_env env,
-                                                napi_value object,
-                                                const char* utf8name,
-                                                napi_value* result)
+NAPI_EXTERN napi_status napi_get_named_property(
+    napi_env env, napi_value object, const char* utf8name, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, object);
@@ -1012,10 +991,8 @@ NAPI_EXTERN napi_status napi_get_named_property(napi_env env,
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_get_own_property_descriptor(napi_env env,
-                                                         napi_value object,
-                                                         const char* utf8name,
-                                                         napi_value* result)
+NAPI_EXTERN napi_status napi_get_own_property_descriptor(
+    napi_env env, napi_value object, const char* utf8name, napi_value* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, object);
@@ -1105,10 +1082,8 @@ NAPI_EXTERN napi_status napi_delete_element(napi_env env, napi_value object, uin
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_define_properties(napi_env env,
-                                               napi_value object,
-                                               size_t property_count,
-                                               const napi_property_descriptor* properties)
+NAPI_EXTERN napi_status napi_define_properties(
+    napi_env env, napi_value object, size_t property_count, const napi_property_descriptor* properties)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, object);
@@ -1117,16 +1092,15 @@ NAPI_EXTERN napi_status napi_define_properties(napi_env env,
     auto nativeValue = LocalValueFromJsValue(object);
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
-    RETURN_STATUS_IF_FALSE(env, nativeValue->IsObject(vm) || nativeValue->IsFunction(vm),
-        napi_object_expected);
+    RETURN_STATUS_IF_FALSE(env, nativeValue->IsObject(vm) || nativeValue->IsFunction(vm), napi_object_expected);
     Local<panda::ObjectRef> nativeObject = nativeValue->ToObject(vm);
 
     auto nativeProperties = reinterpret_cast<const NapiPropertyDescriptor*>(properties);
     for (size_t i = 0; i < property_count; i++) {
         if (nativeProperties[i].utf8name == nullptr) {
             auto name = LocalValueFromJsValue(nativeProperties[i].name);
-            RETURN_STATUS_IF_FALSE(env, !name.IsEmpty() && (name->IsString(vm) || name->IsSymbol(vm)),
-                napi_name_expected);
+            RETURN_STATUS_IF_FALSE(
+                env, !name.IsEmpty() && (name->IsString(vm) || name->IsSymbol(vm)), napi_name_expected);
         }
         NapiDefineProperty(env, nativeObject, nativeProperties[i]);
     }
@@ -1203,44 +1177,40 @@ NAPI_EXTERN napi_status napi_strict_equals(napi_env env, napi_value lhs, napi_va
 }
 
 // Methods to work with Functions
-NAPI_EXTERN napi_status napi_call_function(napi_env env,
-                                           napi_value recv,
-                                           napi_value func,
-                                           size_t argc,
-                                           const napi_value* argv,
-                                           napi_value* result)
+NAPI_EXTERN napi_status napi_call_function(
+    napi_env env, napi_value recv, napi_value func, size_t argc, const napi_value* argv, napi_value* result)
 {
     CHECK_ENV((env));
-    RETURN_STATUS_IF_FALSE((env), (reinterpret_cast<NativeEngine*>(env))->lastException_.IsEmpty(),
-        napi_pending_exception);
+    RETURN_STATUS_IF_FALSE(
+        (env), (reinterpret_cast<NativeEngine*>(env))->lastException_.IsEmpty(), napi_pending_exception);
     napi_clear_last_error((env));
     CHECK_ARG(env, func);
     if (argc > 0) {
         CHECK_ARG(env, argv);
     }
 
-    auto vm = reinterpret_cast<NativeEngine *>(env)->GetEcmaVm();
+    auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
 
-    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef *>(func)->IsFunction(vm), napi_function_expected);
-    panda::JSValueRef* thisObj = reinterpret_cast<panda::JSValueRef *>(recv);
-    panda::FunctionRef* function = reinterpret_cast<panda::FunctionRef *>(func);
+    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef*>(func)->IsFunction(vm), napi_function_expected);
+    panda::JSValueRef* thisObj = reinterpret_cast<panda::JSValueRef*>(recv);
+    panda::FunctionRef* function = reinterpret_cast<panda::FunctionRef*>(func);
 #ifdef ENABLE_CONTAINER_SCOPE
     int32_t scopeId = OHOS::Ace::ContainerScope::CurrentId();
-    auto funcInfo = reinterpret_cast<NapiFunctionInfo *>(function->GetData(vm));
+    auto funcInfo = reinterpret_cast<NapiFunctionInfo*>(function->GetData(vm));
     if (funcInfo != nullptr) {
         scopeId = funcInfo->scopeId;
     }
     OHOS::Ace::ContainerScope containerScope(scopeId);
 #endif
     panda::JSValueRef* value =
-        function->CallForNapi(vm, thisObj, reinterpret_cast<panda::JSValueRef *const*>(argv), argc);
+        function->CallForNapi(vm, thisObj, reinterpret_cast<panda::JSValueRef* const*>(argv), argc);
     // if pending exception, value will be a pointer to JSTaggedValue::Hole.
     if (UNLIKELY(!NapiStatusValidationCheck(value))) {
         HILOG_ERROR("pending exception when js function called, print exception info: ");
         panda::JSNApi::PrintExceptionInfo(vm);
         result = nullptr;
-        reinterpret_cast<NativeEngine *>(env)->lastException_ = panda::JSNApi::GetUncaughtException(vm);
+        reinterpret_cast<NativeEngine*>(env)->lastException_ = panda::JSNApi::GetUncaughtException(vm);
         return napi_set_last_error(env, napi_pending_exception);
     }
     if (result) {
@@ -1249,11 +1219,8 @@ NAPI_EXTERN napi_status napi_call_function(napi_env env,
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_new_instance(napi_env env,
-                                          napi_value constructor,
-                                          size_t argc,
-                                          const napi_value* argv,
-                                          napi_value* result)
+NAPI_EXTERN napi_status napi_new_instance(
+    napi_env env, napi_value constructor, size_t argc, const napi_value* argv, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, constructor);
@@ -1265,11 +1232,11 @@ NAPI_EXTERN napi_status napi_new_instance(napi_env env,
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
 
-    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef*>(constructor)->IsFunction(vm),
-        napi_function_expected);
+    RETURN_STATUS_IF_FALSE(
+        env, reinterpret_cast<panda::JSValueRef*>(constructor)->IsFunction(vm), napi_function_expected);
     panda::FunctionRef* constructorVal = reinterpret_cast<panda::FunctionRef*>(constructor);
-    panda::JSValueRef* instance = constructorVal->ConstructorOptimize(vm,
-        reinterpret_cast<panda::JSValueRef**>(const_cast<napi_value*>(argv)), argc);
+    panda::JSValueRef* instance = constructorVal->ConstructorOptimize(
+        vm, reinterpret_cast<panda::JSValueRef**>(const_cast<napi_value*>(argv)), argc);
     if (tryCatch.HasCaught()) {
         HILOG_ERROR("CreateInstance occur Exception");
         *result = nullptr;
@@ -1300,13 +1267,13 @@ NAPI_EXTERN napi_status napi_instanceof(napi_env env, napi_value object, napi_va
 
 // Methods to work with napi_callbacks
 // Gets all callback info in a single call. (Ugly, but faster.)
-NAPI_EXTERN napi_status napi_get_cb_info(napi_env env,              // [in] NAPI environment handle
-                                         napi_callback_info cbinfo, // [in] Opaque callback-info handle
-                                         size_t* argc,         // [in-out] Specifies the size of the provided argv array
-                                                               // and receives the actual count of args.
-                                         napi_value* argv,     // [out] Array of values
-                                         napi_value* this_arg, // [out] Receives the JS 'this' arg for the call
-                                         void** data)          // [out] Receives the data pointer for the callback.
+NAPI_EXTERN napi_status napi_get_cb_info(napi_env env, // [in] NAPI environment handle
+    napi_callback_info cbinfo,                         // [in] Opaque callback-info handle
+    size_t* argc,                                      // [in-out] Specifies the size of the provided argv array
+                                                       // and receives the actual count of args.
+    napi_value* argv,                                  // [out] Array of values
+    napi_value* this_arg,                              // [out] Receives the JS 'this' arg for the call
+    void** data)                                       // [out] Receives the data pointer for the callback.
 {
     CHECK_ENV(env);
     CHECK_ARG(env, cbinfo);
@@ -1314,7 +1281,7 @@ NAPI_EXTERN napi_status napi_get_cb_info(napi_env env,              // [in] NAPI
     auto info = reinterpret_cast<panda::JsiRuntimeCallInfo*>(cbinfo);
     if ((argc != nullptr) && (argv != nullptr)) {
 #ifdef ENABLE_CONTAINER_SCOPE
-        auto *vm = info->GetVM();
+        auto* vm = info->GetVM();
 #endif
         size_t i = 0;
         if (*argc > 0) {
@@ -1330,8 +1297,8 @@ NAPI_EXTERN napi_status napi_get_cb_info(napi_env env,              // [in] NAPI
             i = static_cast<size_t>(info->GetArgsNumber());
         }
         if (i < *argc) {
-            napi_value undefined = JsValueFromLocalValue(
-                panda::JSValueRef::Undefined(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm()));
+            napi_value undefined =
+                JsValueFromLocalValue(panda::JSValueRef::Undefined(reinterpret_cast<NativeEngine*>(env)->GetEcmaVm()));
             for (; i < *argc; i++) {
                 argv[i] = undefined;
             }
@@ -1378,14 +1345,8 @@ NAPI_EXTERN napi_status napi_get_new_target(napi_env env, napi_callback_info cbi
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_define_class(napi_env env,
-                                          const char* utf8name,
-                                          size_t length,
-                                          napi_callback constructor,
-                                          void* data,
-                                          size_t property_count,
-                                          const napi_property_descriptor* properties,
-                                          napi_value* result)
+NAPI_EXTERN napi_status napi_define_class(napi_env env, const char* utf8name, size_t length, napi_callback constructor,
+    void* data, size_t property_count, const napi_property_descriptor* properties, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, utf8name);
@@ -1408,20 +1369,13 @@ NAPI_EXTERN napi_status napi_define_class(napi_env env,
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_define_sendable_class(napi_env env,
-                                                   const char* utf8name,
-                                                   size_t length,
-                                                   napi_callback constructor,
-                                                   void* data,
-                                                   size_t property_count,
-                                                   const napi_property_descriptor* properties,
-                                                   napi_value parent,
-                                                   napi_value* result)
+NAPI_EXTERN napi_status napi_define_sendable_class(napi_env env, const char* utf8name, size_t length,
+    napi_callback constructor, void* data, size_t property_count, const napi_property_descriptor* properties,
+    napi_value parent, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, utf8name);
-    RETURN_STATUS_IF_FALSE(env, length == NAPI_AUTO_LENGTH || length <= INT_MAX,
-                           napi_object_expected);
+    RETURN_STATUS_IF_FALSE(env, length == NAPI_AUTO_LENGTH || length <= INT_MAX, napi_object_expected);
     CHECK_ARG(env, constructor);
     if (property_count > 0) {
         CHECK_ARG(env, properties);
@@ -1440,10 +1394,8 @@ NAPI_EXTERN napi_status napi_define_sendable_class(napi_env env,
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_create_sendable_object_with_properties(napi_env env,
-                                                                    size_t property_count,
-                                                                    const napi_property_descriptor* properties,
-                                                                    napi_value* result)
+NAPI_EXTERN napi_status napi_create_sendable_object_with_properties(
+    napi_env env, size_t property_count, const napi_property_descriptor* properties, napi_value* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, result);
@@ -1503,10 +1455,8 @@ NAPI_EXTERN napi_status napi_map_set_property(napi_env env, napi_value map, napi
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_map_set_named_property(napi_env env,
-                                                    napi_value map,
-                                                    const char* utf8name,
-                                                    napi_value value)
+NAPI_EXTERN napi_status napi_map_set_named_property(
+    napi_env env, napi_value map, const char* utf8name, napi_value value)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, map);
@@ -1556,10 +1506,8 @@ NAPI_EXTERN napi_status napi_map_get_property(napi_env env, napi_value map, napi
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_map_get_named_property(napi_env env,
-                                                    napi_value map,
-                                                    const char* utf8name,
-                                                    napi_value* result)
+NAPI_EXTERN napi_status napi_map_get_named_property(
+    napi_env env, napi_value map, const char* utf8name, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, map);
@@ -1773,8 +1721,8 @@ NAPI_EXTERN napi_status napi_map_iterator_get_next(napi_env env, napi_value iter
     auto nativeValue = LocalValueFromJsValue(iterator);
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     panda::JsiFastNativeScope fastNativeScope(vm);
-    RETURN_STATUS_IF_FALSE(env, nativeValue->IsMapIterator(vm) || nativeValue->IsSharedMapIterator(vm),
-                           napi_object_expected);
+    RETURN_STATUS_IF_FALSE(
+        env, nativeValue->IsMapIterator(vm) || nativeValue->IsSharedMapIterator(vm), napi_object_expected);
     Local<panda::JSValueRef> value;
     if (LIKELY(nativeValue->IsMapIterator(vm))) {
         Local<panda::MapIteratorRef> mapIter(nativeValue);
@@ -1788,12 +1736,8 @@ NAPI_EXTERN napi_status napi_map_iterator_get_next(napi_env env, napi_value iter
 }
 
 // Methods to work with external data objects
-NAPI_EXTERN napi_status napi_wrap(napi_env env,
-                                  napi_value js_object,
-                                  void* native_object,
-                                  napi_finalize finalize_cb,
-                                  void* finalize_hint,
-                                  napi_ref* result)
+NAPI_EXTERN napi_status napi_wrap(napi_env env, napi_value js_object, void* native_object, napi_finalize finalize_cb,
+    void* finalize_hint, napi_ref* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, js_object);
@@ -1835,13 +1779,8 @@ NAPI_EXTERN napi_status napi_wrap(napi_env env,
 }
 
 // Ensure thread safety! Async finalizer will be called on the async thread.
-NAPI_EXTERN napi_status napi_wrap_async_finalizer(napi_env env,
-                                                  napi_value js_object,
-                                                  void* native_object,
-                                                  napi_finalize finalize_cb,
-                                                  void* finalize_hint,
-                                                  napi_ref* result,
-                                                  size_t native_binding_size)
+NAPI_EXTERN napi_status napi_wrap_async_finalizer(napi_env env, napi_value js_object, void* native_object,
+    napi_finalize finalize_cb, void* finalize_hint, napi_ref* result, size_t native_binding_size)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, js_object);
@@ -1881,13 +1820,8 @@ NAPI_EXTERN napi_status napi_wrap_async_finalizer(napi_env env,
 }
 
 // Methods to work with external data objects
-NAPI_EXTERN napi_status napi_wrap_with_size(napi_env env,
-                                            napi_value js_object,
-                                            void* native_object,
-                                            napi_finalize finalize_cb,
-                                            void* finalize_hint,
-                                            napi_ref* result,
-                                            size_t native_binding_size)
+NAPI_EXTERN napi_status napi_wrap_with_size(napi_env env, napi_value js_object, void* native_object,
+    napi_finalize finalize_cb, void* finalize_hint, napi_ref* result, size_t native_binding_size)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, js_object);
@@ -1913,12 +1847,12 @@ NAPI_EXTERN napi_status napi_wrap_with_size(napi_env env,
         Local<panda::ObjectRef> object = panda::ObjectRef::New(vm);
         NativeReference* ref = nullptr;
         if (reference != nullptr) {
-            ref = engine->CreateReference(js_object, 1, false, callback, native_object, finalize_hint,
-                                          native_binding_size);
+            ref = engine->CreateReference(
+                js_object, 1, false, callback, native_object, finalize_hint, native_binding_size);
             *reference = ref;
         } else {
-            ref = engine->CreateReference(js_object, 0, true, callback, native_object, finalize_hint,
-                                          native_binding_size);
+            ref = engine->CreateReference(
+                js_object, 0, true, callback, native_object, finalize_hint, native_binding_size);
         }
         object->SetNativePointerFieldCount(vm, 1);
         object->SetNativePointerField(vm, 0, ref, nullptr, nullptr, native_binding_size);
@@ -1999,11 +1933,8 @@ NAPI_EXTERN napi_status napi_remove_wrap(napi_env env, napi_value js_object, voi
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_wrap_sendable(napi_env env,
-                                           napi_value js_object,
-                                           void* native_object,
-                                           napi_finalize finalize_cb,
-                                           void* finalize_hint)
+NAPI_EXTERN napi_status napi_wrap_sendable(
+    napi_env env, napi_value js_object, void* native_object, napi_finalize finalize_cb, void* finalize_hint)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, js_object);
@@ -2021,12 +1952,8 @@ NAPI_EXTERN napi_status napi_wrap_sendable(napi_env env,
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_wrap_sendable_with_size(napi_env env,
-                                                     napi_value js_object,
-                                                     void* native_object,
-                                                     napi_finalize finalize_cb,
-                                                     void* finalize_hint,
-                                                     size_t native_binding_size)
+NAPI_EXTERN napi_status napi_wrap_sendable_with_size(napi_env env, napi_value js_object, void* native_object,
+    napi_finalize finalize_cb, void* finalize_hint, size_t native_binding_size)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, js_object);
@@ -2094,12 +2021,8 @@ NAPI_EXTERN napi_status napi_create_external(
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_create_external_with_size(napi_env env,
-                                                       void* data,
-                                                       napi_finalize finalize_cb,
-                                                       void* finalize_hint,
-                                                       napi_value* result,
-                                                       size_t native_binding_size)
+NAPI_EXTERN napi_status napi_create_external_with_size(napi_env env, void* data, napi_finalize finalize_cb,
+    void* finalize_hint, napi_value* result, size_t native_binding_size)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, result);
@@ -2131,10 +2054,8 @@ NAPI_EXTERN napi_status napi_get_value_external(napi_env env, napi_value value, 
 
 // Methods to control object lifespan
 // Set initial_refcount to 0 for a weak reference, >0 for a strong reference.
-NAPI_EXTERN napi_status napi_create_reference(napi_env env,
-                                              napi_value value,
-                                              uint32_t initial_refcount,
-                                              napi_ref* result)
+NAPI_EXTERN napi_status napi_create_reference(
+    napi_env env, napi_value value, uint32_t initial_refcount, napi_ref* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, value);
@@ -2272,10 +2193,8 @@ NAPI_EXTERN napi_status napi_close_escapable_handle_scope(napi_env env, napi_esc
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_escape_handle(napi_env env,
-                                           napi_escapable_handle_scope scope,
-                                           napi_value escapee,
-                                           napi_value* result)
+NAPI_EXTERN napi_status napi_escape_handle(
+    napi_env env, napi_escapable_handle_scope scope, napi_value escapee, napi_value* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, scope);
@@ -2436,8 +2355,8 @@ NAPI_EXTERN napi_status napi_create_arraybuffer(napi_env env, size_t byte_length
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_create_sendable_arraybuffer(napi_env env, size_t byte_length,
-                                                         void** data, napi_value* result)
+NAPI_EXTERN napi_status napi_create_sendable_arraybuffer(
+    napi_env env, size_t byte_length, void** data, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, data);
@@ -2454,12 +2373,8 @@ NAPI_EXTERN napi_status napi_create_sendable_arraybuffer(napi_env env, size_t by
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_create_external_arraybuffer(napi_env env,
-                                                         void* external_data,
-                                                         size_t byte_length,
-                                                         napi_finalize finalize_cb,
-                                                         void* finalize_hint,
-                                                         napi_value* result)
+NAPI_EXTERN napi_status napi_create_external_arraybuffer(napi_env env, void* external_data, size_t byte_length,
+    napi_finalize finalize_cb, void* finalize_hint, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, external_data);
@@ -2475,10 +2390,8 @@ NAPI_EXTERN napi_status napi_create_external_arraybuffer(napi_env env,
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_get_arraybuffer_info(napi_env env,
-                                                  napi_value arraybuffer,
-                                                  void** data,
-                                                  size_t* byte_length)
+NAPI_EXTERN napi_status napi_get_arraybuffer_info(
+    napi_env env, napi_value arraybuffer, void** data, size_t* byte_length)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, arraybuffer);
@@ -2543,7 +2456,7 @@ NAPI_EXTERN napi_status napi_create_buffer(napi_env env, size_t size, void** dat
     CHECK_ARG(env, result);
     RETURN_STATUS_IF_FALSE(env, size > 0, napi_invalid_arg);
 
-    uint8_t** value =  reinterpret_cast<uint8_t**>(data);
+    uint8_t** value = reinterpret_cast<uint8_t**>(data);
     if (!value) {
         HILOG_ERROR("value is empty");
         return napi_set_last_error(env, napi_invalid_arg);
@@ -2551,8 +2464,8 @@ NAPI_EXTERN napi_status napi_create_buffer(napi_env env, size_t size, void** dat
 
     if (size > MAX_BYTE_LENGTH) {
         HILOG_ERROR("Creat failed, current size: %{public}2f MiB, limit size: %{public}2f MiB",
-                    static_cast<float>(size) / static_cast<float>(ONEMIB_BYTE_SIZE),
-                    static_cast<float>(MAX_BYTE_LENGTH) / static_cast<float>(ONEMIB_BYTE_SIZE));
+            static_cast<float>(size) / static_cast<float>(ONEMIB_BYTE_SIZE),
+            static_cast<float>(MAX_BYTE_LENGTH) / static_cast<float>(ONEMIB_BYTE_SIZE));
         *value = nullptr;
         return napi_set_last_error(env, napi_invalid_arg);
     }
@@ -2568,11 +2481,8 @@ NAPI_EXTERN napi_status napi_create_buffer(napi_env env, size_t size, void** dat
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_create_buffer_copy(napi_env env,
-                                                size_t length,
-                                                const void* data,
-                                                void** result_data,
-                                                napi_value* result)
+NAPI_EXTERN napi_status napi_create_buffer_copy(
+    napi_env env, size_t length, const void* data, void** result_data, napi_value* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, data);
@@ -2588,8 +2498,8 @@ NAPI_EXTERN napi_status napi_create_buffer_copy(napi_env env,
     }
     if (length > MAX_BYTE_LENGTH) {
         HILOG_ERROR("Creat failed, current size: %{public}2f MiB, limit size: %{public}2f MiB",
-                    static_cast<float>(length) / static_cast<float>(ONEMIB_BYTE_SIZE),
-                    static_cast<float>(MAX_BYTE_LENGTH) / static_cast<float>(ONEMIB_BYTE_SIZE));
+            static_cast<float>(length) / static_cast<float>(ONEMIB_BYTE_SIZE),
+            static_cast<float>(MAX_BYTE_LENGTH) / static_cast<float>(ONEMIB_BYTE_SIZE));
         *value = nullptr;
         return napi_set_last_error(env, napi_invalid_arg);
     }
@@ -2610,12 +2520,8 @@ NAPI_EXTERN napi_status napi_create_buffer_copy(napi_env env,
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_create_external_buffer(napi_env env,
-                                                    size_t length,
-                                                    void* data,
-                                                    napi_finalize finalize_cb,
-                                                    void* finalize_hint,
-                                                    napi_value* result)
+NAPI_EXTERN napi_status napi_create_external_buffer(
+    napi_env env, size_t length, void* data, napi_finalize finalize_cb, void* finalize_hint, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, result);
@@ -2629,8 +2535,8 @@ NAPI_EXTERN napi_status napi_create_external_buffer(napi_env env,
     }
     if (length > MAX_BYTE_LENGTH) {
         HILOG_ERROR("Creat failed, current size: %{public}2f MiB, limit size: %{public}2f MiB",
-                    static_cast<float>(length) / static_cast<float>(ONEMIB_BYTE_SIZE),
-                    static_cast<float>(MAX_BYTE_LENGTH) / static_cast<float>(ONEMIB_BYTE_SIZE));
+            static_cast<float>(length) / static_cast<float>(ONEMIB_BYTE_SIZE),
+            static_cast<float>(MAX_BYTE_LENGTH) / static_cast<float>(ONEMIB_BYTE_SIZE));
         data = nullptr;
         return napi_set_last_error(env, napi_invalid_arg);
     }
@@ -2693,12 +2599,8 @@ NAPI_EXTERN napi_status napi_object_seal(napi_env env, napi_value object)
 
 EXTERN_C_END
 
-NAPI_EXTERN napi_status napi_create_typedarray(napi_env env,
-                                               napi_typedarray_type type,
-                                               size_t length,
-                                               napi_value arraybuffer,
-                                               size_t byte_offset,
-                                               napi_value* result)
+NAPI_EXTERN napi_status napi_create_typedarray(napi_env env, napi_typedarray_type type, size_t length,
+    napi_value arraybuffer, size_t byte_offset, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, arraybuffer);
@@ -2711,20 +2613,16 @@ NAPI_EXTERN napi_status napi_create_typedarray(napi_env env,
     RETURN_STATUS_IF_FALSE(env, value->IsArrayBuffer(vm), napi_status::napi_arraybuffer_expected);
     Local<panda::ArrayBufferRef> arrayBuf = value->ToObject(vm);
 
-    if (!reinterpret_cast<NativeEngine*>(env)->NapiNewTypedArray(vm, typedArrayType, arrayBuf,
-                                                                 byte_offset, length, result)) {
+    if (!reinterpret_cast<NativeEngine*>(env)->NapiNewTypedArray(
+            vm, typedArrayType, arrayBuf, byte_offset, length, result)) {
         HILOG_ERROR("%{public}s invalid arg", __func__);
         return napi_set_last_error(env, napi_invalid_arg);
     }
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_create_sendable_typedarray(napi_env env,
-                                                        napi_typedarray_type type,
-                                                        size_t length,
-                                                        napi_value arraybuffer,
-                                                        size_t byte_offset,
-                                                        napi_value* result)
+NAPI_EXTERN napi_status napi_create_sendable_typedarray(napi_env env, napi_typedarray_type type, size_t length,
+    napi_value arraybuffer, size_t byte_offset, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, arraybuffer);
@@ -2737,22 +2635,16 @@ NAPI_EXTERN napi_status napi_create_sendable_typedarray(napi_env env,
     RETURN_STATUS_IF_FALSE(env, value->IsSendableArrayBuffer(vm), napi_status::napi_arraybuffer_expected);
     Local<panda::SendableArrayBufferRef> arrayBuf(value);
 
-    if (!reinterpret_cast<NativeEngine*>(env)->NapiNewSendableTypedArray(vm, typedArrayType,
-                                                                         arrayBuf, byte_offset,
-                                                                         length, result)) {
+    if (!reinterpret_cast<NativeEngine*>(env)->NapiNewSendableTypedArray(
+            vm, typedArrayType, arrayBuf, byte_offset, length, result)) {
         HILOG_ERROR("%{public}s invalid arg", __func__);
         return napi_set_last_error(env, napi_invalid_arg);
     }
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_get_typedarray_info(napi_env env,
-                                                 napi_value typedarray,
-                                                 napi_typedarray_type* type,
-                                                 size_t* length,
-                                                 void** data,
-                                                 napi_value* arraybuffer,
-                                                 size_t* byte_offset)
+NAPI_EXTERN napi_status napi_get_typedarray_info(napi_env env, napi_value typedarray, napi_typedarray_type* type,
+    size_t* length, void** data, napi_value* arraybuffer, size_t* byte_offset)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, typedarray);
@@ -2803,11 +2695,8 @@ NAPI_EXTERN napi_status napi_get_typedarray_info(napi_env env,
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_create_dataview(napi_env env,
-                                             size_t length,
-                                             napi_value arraybuffer,
-                                             size_t byte_offset,
-                                             napi_value* result)
+NAPI_EXTERN napi_status napi_create_dataview(
+    napi_env env, size_t length, napi_value arraybuffer, size_t byte_offset, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, arraybuffer);
@@ -2819,9 +2708,7 @@ NAPI_EXTERN napi_status napi_create_dataview(napi_env env,
     RETURN_STATUS_IF_FALSE(env, arrayBufferValue->IsArrayBuffer(vm), napi_status::napi_arraybuffer_expected);
     Local<panda::ArrayBufferRef> res = arrayBufferValue->ToObject(vm);
     if (length + byte_offset > static_cast<size_t>(res->ByteLength(vm))) {
-        napi_throw_range_error(
-            env,
-            "ERR_NAPI_INVALID_DATAVIEW_ARGS",
+        napi_throw_range_error(env, "ERR_NAPI_INVALID_DATAVIEW_ARGS",
             "byte_offset + byte_length should be less than or "
             "equal to the size in bytes of the array passed in");
         return napi_set_last_error(env, napi_pending_exception);
@@ -2846,12 +2733,8 @@ NAPI_EXTERN napi_status napi_is_dataview(napi_env env, napi_value value, bool* r
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_get_dataview_info(napi_env env,
-                                               napi_value dataview,
-                                               size_t* bytelength,
-                                               void** data,
-                                               napi_value* arraybuffer,
-                                               size_t* byte_offset)
+NAPI_EXTERN napi_status napi_get_dataview_info(
+    napi_env env, napi_value dataview, size_t* bytelength, void** data, napi_value* arraybuffer, size_t* byte_offset)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, dataview);
@@ -2859,8 +2742,8 @@ NAPI_EXTERN napi_status napi_get_dataview_info(napi_env env,
     auto nativeValue = LocalValueFromJsValue(dataview);
     auto vm = reinterpret_cast<NativeEngine*>(env)->GetEcmaVm();
     bool isDataView = false;
-    nativeValue->GetDataViewInfo(vm, isDataView, bytelength, data,
-        reinterpret_cast<panda::JSValueRef**>(arraybuffer), byte_offset);
+    nativeValue->GetDataViewInfo(
+        vm, isDataView, bytelength, data, reinterpret_cast<panda::JSValueRef**>(arraybuffer), byte_offset);
     RETURN_STATUS_IF_FALSE(env, isDataView, napi_status::napi_invalid_arg);
 
     return napi_clear_last_error(env);
@@ -2944,8 +2827,8 @@ NAPI_EXTERN napi_status napi_set_promise_rejection_callback(napi_env env, napi_r
         auto vm = const_cast<EcmaVM*>(engine->GetEcmaVm());
         engine->SetPromiseRejectCallBackRef(rejectCallbackRef);
         engine->SetCheckCallbackRef(checkCallbackRef);
-        panda::JSNApi::SetHostPromiseRejectionTracker(const_cast<EcmaVM*>(vm), engine->GetPromiseRejectCallback(),
-                                                      reinterpret_cast<void*>(engine));
+        panda::JSNApi::SetHostPromiseRejectionTracker(
+            const_cast<EcmaVM*>(vm), engine->GetPromiseRejectCallback(), reinterpret_cast<void*>(engine));
     }
 
     return napi_clear_last_error(env);
@@ -2962,12 +2845,8 @@ NAPI_EXTERN napi_status napi_run_script(napi_env env, napi_value script, napi_va
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_run_actor(napi_env env,
-                                       uint8_t* buffer,
-                                       size_t bufferSize,
-                                       const char* descriptor,
-                                       napi_value* result,
-                                       char* entryPoint)
+NAPI_EXTERN napi_status napi_run_actor(
+    napi_env env, uint8_t* buffer, size_t bufferSize, const char* descriptor, napi_value* result, char* entryPoint)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, result);
@@ -2986,10 +2865,8 @@ NAPI_EXTERN napi_status napi_load_module(napi_env env, const char* path, napi_va
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_load_module_with_info(napi_env env,
-                                                   const char* path,
-                                                   const char* module_info,
-                                                   napi_value* result)
+NAPI_EXTERN napi_status napi_load_module_with_info(
+    napi_env env, const char* path, const char* module_info, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, result);
@@ -3284,11 +3161,8 @@ NAPI_EXTERN napi_status napi_create_runtime(napi_env env, napi_env* result_env)
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_serialize(napi_env env,
-                                       napi_value object,
-                                       napi_value transfer_list,
-                                       napi_value clone_list,
-                                       void** result)
+NAPI_EXTERN napi_status napi_serialize(
+    napi_env env, napi_value object, napi_value transfer_list, napi_value clone_list, void** result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, object);
@@ -3308,8 +3182,7 @@ NAPI_EXTERN napi_status napi_serialize(napi_env env,
 }
 
 NAPI_EXTERN napi_status napi_serialize_inner(napi_env env, napi_value object, napi_value transfer_list,
-                                             napi_value clone_list, bool defaultTransfer, bool defaultCloneSendable,
-                                             void** result)
+    napi_value clone_list, bool defaultTransfer, bool defaultCloneSendable, void** result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, object);
@@ -3374,8 +3247,7 @@ NAPI_EXTERN napi_status napi_create_bigint_uint64(napi_env env, uint64_t value, 
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_get_value_bigint_int64(
-    napi_env env, napi_value value, int64_t* result, bool* lossless)
+NAPI_EXTERN napi_status napi_get_value_bigint_int64(napi_env env, napi_value value, int64_t* result, bool* lossless)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, value);
@@ -3392,8 +3264,7 @@ NAPI_EXTERN napi_status napi_get_value_bigint_int64(
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_get_value_bigint_uint64(
-    napi_env env, napi_value value, uint64_t* result, bool* lossless)
+NAPI_EXTERN napi_status napi_get_value_bigint_uint64(napi_env env, napi_value value, uint64_t* result, bool* lossless)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, value);
@@ -3444,8 +3315,7 @@ NAPI_EXTERN napi_status napi_is_detached_arraybuffer(napi_env env, napi_value ar
     }
 }
 
-NAPI_EXTERN napi_status napi_get_all_property_names(
-    napi_env env, napi_value object, napi_key_collection_mode key_mode,
+NAPI_EXTERN napi_status napi_get_all_property_names(napi_env env, napi_value object, napi_key_collection_mode key_mode,
     napi_key_filter key_filter, napi_key_conversion key_conversion, napi_value* result)
 {
     NAPI_PREAMBLE(env);
@@ -3547,8 +3417,8 @@ NAPI_EXTERN napi_status napi_type_tag_object(napi_env env, napi_value js_object,
             sign = true;
         }
         uint32_t size = (uint32_t)word_count;
-        Local<panda::JSValueRef> value = panda::BigIntRef::CreateBigWords(vm, sign, size,
-                                                                          reinterpret_cast<const uint64_t*>(typeTag));
+        Local<panda::JSValueRef> value =
+            panda::BigIntRef::CreateBigWords(vm, sign, size, reinterpret_cast<const uint64_t*>(typeTag));
         Local<panda::StringRef> key = panda::StringRef::NewFromUtf8(vm, name);
         result = obj->Set(vm, key, value);
     }
@@ -3560,8 +3430,8 @@ NAPI_EXTERN napi_status napi_type_tag_object(napi_env env, napi_value js_object,
     return napi_clear_last_error(env);
 }
 
-bool BigIntGetWordsArray(const EcmaVM* vm, Local<panda::BigIntRef> &value, int* signBit,
-                         size_t* wordCount, uint64_t* words)
+bool BigIntGetWordsArray(
+    const EcmaVM* vm, Local<panda::BigIntRef>& value, int* signBit, size_t* wordCount, uint64_t* words)
 {
     if (wordCount == nullptr) {
         return false;
@@ -3587,10 +3457,8 @@ bool BigIntGetWordsArray(const EcmaVM* vm, Local<panda::BigIntRef> &value, int* 
     return false;
 }
 
-NAPI_EXTERN napi_status napi_check_object_type_tag(napi_env env,
-                                                   napi_value js_object,
-                                                   const napi_type_tag* type_tag,
-                                                   bool* result)
+NAPI_EXTERN napi_status napi_check_object_type_tag(
+    napi_env env, napi_value js_object, const napi_type_tag* type_tag, bool* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, js_object);
@@ -3658,12 +3526,8 @@ NAPI_EXTERN napi_status napi_get_date_value(napi_env env, napi_value value, doub
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_add_finalizer(napi_env env,
-                                           napi_value js_object,
-                                           void* native_object,
-                                           napi_finalize finalize_cb,
-                                           void* finalize_hint,
-                                           napi_ref* result)
+NAPI_EXTERN napi_status napi_add_finalizer(napi_env env, napi_value js_object, void* native_object,
+    napi_finalize finalize_cb, void* finalize_hint, napi_ref* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, js_object);
@@ -3686,11 +3550,8 @@ NAPI_EXTERN napi_status napi_add_finalizer(napi_env env,
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_create_bigint_words(napi_env env,
-                                                 int sign_bit,
-                                                 size_t word_count,
-                                                 const uint64_t* words,
-                                                 napi_value* result)
+NAPI_EXTERN napi_status napi_create_bigint_words(
+    napi_env env, int sign_bit, size_t word_count, const uint64_t* words, napi_value* result)
 {
     NAPI_PREAMBLE(env);
     CHECK_ARG(env, words);
@@ -3714,11 +3575,8 @@ NAPI_EXTERN napi_status napi_create_bigint_words(napi_env env,
     return GET_RETURN_STATUS(env);
 }
 
-NAPI_EXTERN napi_status napi_get_value_bigint_words(napi_env env,
-                                                    napi_value value,
-                                                    int* sign_bit,
-                                                    size_t* word_count,
-                                                    uint64_t* words)
+NAPI_EXTERN napi_status napi_get_value_bigint_words(
+    napi_env env, napi_value value, int* sign_bit, size_t* word_count, uint64_t* words)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, value);
@@ -3867,7 +3725,7 @@ NAPI_EXTERN napi_status napi_queue_async_work_with_qos(napi_env env, napi_async_
 
 void* DetachFuncCallback(void* engine, void* object, void* hint, void* detachData)
 {
-    if (detachData == nullptr || (engine == nullptr || object ==nullptr)) {
+    if (detachData == nullptr || (engine == nullptr || object == nullptr)) {
         HILOG_ERROR("DetachFuncCallback params has nullptr");
         return nullptr;
     }
@@ -3879,7 +3737,7 @@ void* DetachFuncCallback(void* engine, void* object, void* hint, void* detachDat
 Local<panda::JSValueRef> AttachFuncCallback(void* engine, void* buffer, void* hint, void* attachData)
 {
     auto vm = reinterpret_cast<NativeEngine*>(engine)->GetEcmaVm();
-    if (attachData == nullptr || (engine == nullptr || buffer ==nullptr)) {
+    if (attachData == nullptr || (engine == nullptr || buffer == nullptr)) {
         HILOG_ERROR("AttachFuncCallback params has nullptr");
         return panda::JSValueRef::Undefined(vm);
     }
@@ -3895,12 +3753,9 @@ Local<panda::JSValueRef> AttachFuncCallback(void* engine, void* buffer, void* hi
     return scope.Escape(result);
 }
 
-NAPI_EXTERN napi_status napi_coerce_to_native_binding_object(napi_env env,
-                                                             napi_value js_object,
-                                                             napi_native_binding_detach_callback detach_cb,
-                                                             napi_native_binding_attach_callback attach_cb,
-                                                             void* native_object,
-                                                             void* hint)
+NAPI_EXTERN napi_status napi_coerce_to_native_binding_object(napi_env env, napi_value js_object,
+    napi_native_binding_detach_callback detach_cb, napi_native_binding_attach_callback attach_cb, void* native_object,
+    void* hint)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, js_object);
@@ -3929,12 +3784,14 @@ NAPI_EXTERN napi_status napi_coerce_to_native_binding_object(napi_env env,
     data->detachData = reinterpret_cast<void*>(detach_cb);
     data->hint = hint;
 
-    size_t nativeBindingSize = 7 * sizeof(void *); // 7 : params num
-    Local<panda::NativePointerRef> value = panda::NativePointerRef::NewConcurrent(vm, data,
+    size_t nativeBindingSize = 7 * sizeof(void*); // 7 : params num
+    Local<panda::NativePointerRef> value = panda::NativePointerRef::NewConcurrent(
+        vm, data,
         [](void* env, void* data, void* info) {
             auto externalInfo = reinterpret_cast<panda::JSNApi::NativeBindingInfo*>(data);
             delete externalInfo;
-        }, nullptr, nativeBindingSize);
+        },
+        nullptr, nativeBindingSize);
 
     bool res = obj->ConvertToNativeBindingObject(vm, value);
     if (res) {
@@ -4028,10 +3885,8 @@ NAPI_EXTERN napi_status napi_is_concurrent_function(napi_env env, napi_value val
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_call_threadsafe_function_with_priority(napi_threadsafe_function func,
-                                                                    void *data,
-                                                                    napi_task_priority priority,
-                                                                    bool isTail)
+NAPI_EXTERN napi_status napi_call_threadsafe_function_with_priority(
+    napi_threadsafe_function func, void* data, napi_task_priority priority, bool isTail)
 {
     CHECK_ENV(func);
 
@@ -4056,7 +3911,7 @@ NAPI_EXTERN napi_status napi_send_event(napi_env env, const std::function<void()
         HILOG_ERROR("invalid priority %{public}d", static_cast<int32_t>(priority));
         return napi_status::napi_invalid_arg;
     }
-    NativeEngine *eng = reinterpret_cast<NativeEngine *>(env);
+    NativeEngine* eng = reinterpret_cast<NativeEngine*>(env);
     return eng->SendEvent(cb, priority);
 }
 
@@ -4079,10 +3934,8 @@ NAPI_EXTERN napi_status napi_close_fast_native_scope(napi_env env, napi_fast_nat
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_get_shared_array_buffer_info(napi_env env,
-                                                          napi_value arraybuffer,
-                                                          void** data,
-                                                          size_t* byte_length)
+NAPI_EXTERN napi_status napi_get_shared_array_buffer_info(
+    napi_env env, napi_value arraybuffer, void** data, size_t* byte_length)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, arraybuffer);

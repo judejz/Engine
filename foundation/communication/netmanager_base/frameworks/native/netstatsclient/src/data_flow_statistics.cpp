@@ -49,22 +49,22 @@ int64_t DataFlowStatistics::GetUidTxBytes(uint32_t uid)
     return NetsysController::GetInstance().GetUidTxBytes(uid);
 }
 
-int64_t DataFlowStatistics::GetIfaceRxBytes(const std::string &interfaceName)
+int64_t DataFlowStatistics::GetIfaceRxBytes(const std::string& interfaceName)
 {
     return NetsysController::GetInstance().GetIfaceRxBytes(interfaceName);
 }
 
-int64_t DataFlowStatistics::GetIfaceTxBytes(const std::string &interfaceName)
+int64_t DataFlowStatistics::GetIfaceTxBytes(const std::string& interfaceName)
 {
     return NetsysController::GetInstance().GetIfaceTxBytes(interfaceName);
 }
 
-int64_t DataFlowStatistics::GetIfaceRxPackets(const std::string &interfaceName)
+int64_t DataFlowStatistics::GetIfaceRxPackets(const std::string& interfaceName)
 {
     return NetsysController::GetInstance().GetIfaceRxPackets(interfaceName);
 }
 
-int64_t DataFlowStatistics::GetIfaceTxPackets(const std::string &interfaceName)
+int64_t DataFlowStatistics::GetIfaceTxPackets(const std::string& interfaceName)
 {
     return NetsysController::GetInstance().GetIfaceTxPackets(interfaceName);
 }

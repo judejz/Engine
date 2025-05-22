@@ -132,7 +132,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest005, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -161,7 +161,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest006, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -184,7 +184,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest006, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest007, TestSize.Level1)
 {
-    ArkUI_TranslationOptions translationOptions = {0.0f, 0.0f, 0.0f};
+    ArkUI_TranslationOptions translationOptions = { 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateTranslationTransitionEffect(&translationOptions);
     ASSERT_NE(option, nullptr);
     ArkUITransitionEffectOption* toEffectOption = OHOS::Ace::TransitionModel::ConvertToEffectOption(option);
@@ -202,7 +202,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest007, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest008, TestSize.Level1)
 {
-    ArkUI_TranslationOptions translationOptions = {0.0f, 0.0f, 0.0f};
+    ArkUI_TranslationOptions translationOptions = { 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateTranslationTransitionEffect(&translationOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -225,7 +225,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest008, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest009, TestSize.Level1)
 {
-    ArkUI_TranslationOptions translationOptions = {0.0f, 0.0f, 0.0f};
+    ArkUI_TranslationOptions translationOptions = { 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateTranslationTransitionEffect(&translationOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -254,7 +254,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest009, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest010, TestSize.Level1)
 {
-    ArkUI_TranslationOptions translationOptions = {0.0f, 0.0f, 0.0f};
+    ArkUI_TranslationOptions translationOptions = { 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateTranslationTransitionEffect(&translationOptions);
     ASSERT_NE(option, nullptr);
 
@@ -278,13 +278,13 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest010, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest011, TestSize.Level1)
 {
-    ArkUI_TranslationOptions translationOptions = {0.0f, 0.0f, 0.0f};
+    ArkUI_TranslationOptions translationOptions = { 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateTranslationTransitionEffect(&translationOptions);
     ASSERT_NE(option, nullptr);
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -305,7 +305,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest011, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest012, TestSize.Level1)
 {
-    ArkUI_TranslationOptions translationOptions = {0.0f, 0.0f, 0.0f};
+    ArkUI_TranslationOptions translationOptions = { 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateTranslationTransitionEffect(&translationOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -314,7 +314,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest012, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -337,7 +337,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest012, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest013, TestSize.Level1)
 {
-    ArkUI_ScaleOptions scaleOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_ScaleOptions scaleOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateScaleTransitionEffect(&scaleOptions);
     ASSERT_NE(option, nullptr);
     ArkUITransitionEffectOption* toEffectOption = OHOS::Ace::TransitionModel::ConvertToEffectOption(option);
@@ -355,7 +355,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest013, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest014, TestSize.Level1)
 {
-    ArkUI_ScaleOptions scaleOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_ScaleOptions scaleOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateScaleTransitionEffect(&scaleOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -378,7 +378,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest014, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest015, TestSize.Level1)
 {
-    ArkUI_ScaleOptions scaleOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_ScaleOptions scaleOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateScaleTransitionEffect(&scaleOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -407,7 +407,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest015, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest016, TestSize.Level1)
 {
-    ArkUI_ScaleOptions scaleOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_ScaleOptions scaleOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateScaleTransitionEffect(&scaleOptions);
     ASSERT_NE(option, nullptr);
 
@@ -431,13 +431,13 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest016, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest017, TestSize.Level1)
 {
-    ArkUI_ScaleOptions scaleOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_ScaleOptions scaleOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateScaleTransitionEffect(&scaleOptions);
     ASSERT_NE(option, nullptr);
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -458,7 +458,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest017, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest018, TestSize.Level1)
 {
-    ArkUI_ScaleOptions scaleOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_ScaleOptions scaleOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateScaleTransitionEffect(&scaleOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -467,7 +467,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest018, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -490,7 +490,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest018, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest019, TestSize.Level1)
 {
-    ArkUI_RotationOptions rotationOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_RotationOptions rotationOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateRotationTransitionEffect(&rotationOptions);
     ASSERT_NE(option, nullptr);
     ArkUITransitionEffectOption* toEffectOption = OHOS::Ace::TransitionModel::ConvertToEffectOption(option);
@@ -508,7 +508,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest019, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest020, TestSize.Level1)
 {
-    ArkUI_RotationOptions rotationOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_RotationOptions rotationOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateRotationTransitionEffect(&rotationOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -531,7 +531,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest020, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest021, TestSize.Level1)
 {
-    ArkUI_RotationOptions rotationOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_RotationOptions rotationOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateRotationTransitionEffect(&rotationOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -560,7 +560,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest021, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest022, TestSize.Level1)
 {
-    ArkUI_RotationOptions rotationOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_RotationOptions rotationOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateRotationTransitionEffect(&rotationOptions);
     ASSERT_NE(option, nullptr);
 
@@ -584,13 +584,13 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest022, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest023, TestSize.Level1)
 {
-    ArkUI_RotationOptions rotationOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_RotationOptions rotationOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateRotationTransitionEffect(&rotationOptions);
     ASSERT_NE(option, nullptr);
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -611,7 +611,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest023, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest024, TestSize.Level1)
 {
-    ArkUI_RotationOptions rotationOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_RotationOptions rotationOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateRotationTransitionEffect(&rotationOptions);
     ASSERT_NE(option, nullptr);
     ArkUI_TransitionEffect* combine = OH_ArkUI_CreateOpacityTransitionEffect(0.0f);
@@ -620,7 +620,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest024, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -743,7 +743,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest029, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -773,7 +773,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest030, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -927,7 +927,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest035, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -964,7 +964,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest036, TestSize.Level1)
 
     ArkUI_AnimateOption* animation = OH_ArkUI_AnimateOption_Create();
     ASSERT_NE(animation, nullptr);
-    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = {0, 0, 0};
+    ArkUI_ExpectedFrameRateRange expectedFrameRateRange = { 0, 0, 0 };
     OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(animation, &expectedFrameRateRange);
 
     OH_ArkUI_TransitionEffect_SetAnimation(option, animation);
@@ -991,7 +991,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest036, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest037, TestSize.Level1)
 {
-    ArkUI_TranslationOptions translationOptions = {0.0f, 0.0f, 0.0f};
+    ArkUI_TranslationOptions translationOptions = { 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateTranslationTransitionEffect(&translationOptions);
     ASSERT_NE(option, nullptr);
     option->translate = nullptr;
@@ -1009,7 +1009,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest037, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest038, TestSize.Level1)
 {
-    ArkUI_ScaleOptions scaleOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_ScaleOptions scaleOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateScaleTransitionEffect(&scaleOptions);
     ASSERT_NE(option, nullptr);
     option->scale = nullptr;
@@ -1027,7 +1027,7 @@ HWTEST_F(NodeTransitionTest, NodeTransitionTest038, TestSize.Level1)
  */
 HWTEST_F(NodeTransitionTest, NodeTransitionTest039, TestSize.Level1)
 {
-    ArkUI_RotationOptions rotationOptions = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    ArkUI_RotationOptions rotationOptions = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
     ArkUI_TransitionEffect* option = OH_ArkUI_CreateRotationTransitionEffect(&rotationOptions);
     ASSERT_NE(option, nullptr);
     option->rotate = nullptr;

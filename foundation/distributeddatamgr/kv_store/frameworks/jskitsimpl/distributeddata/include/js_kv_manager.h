@@ -29,7 +29,7 @@ struct ContextParam {
 };
 class JsKVManager {
 public:
-    JsKVManager(const std::string &bundleName, napi_env env, ContextParam param);
+    JsKVManager(const std::string& bundleName, napi_env env, ContextParam param);
     ~JsKVManager();
 
     static napi_value CreateKVManager(napi_env env, napi_callback_info info);

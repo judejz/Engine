@@ -20,12 +20,7 @@
 
 namespace DistributedDB {
 EventImpl::EventImpl(EventTime timeout)
-    : events_(ET_TIMEOUT),
-      revents_(0),
-      timeout_(timeout),
-      start_(0),
-      loop_(nullptr),
-      ignoreFinalizer_(false)
+    : events_(ET_TIMEOUT), revents_(0), timeout_(timeout), start_(0), loop_(nullptr), ignoreFinalizer_(false)
 {
     if (timeout_ < 0) {
         timeout_ = MAX_TIME_VALUE;
@@ -44,14 +39,8 @@ EventImpl::EventImpl(EventTime timeout)
     });
 }
 
-EventImpl::EventImpl(const EventFd &fd, EventsMask events, EventTime timeout)
-    : fd_(fd),
-      events_(events),
-      revents_(0),
-      timeout_(timeout),
-      start_(0),
-      loop_(nullptr),
-      ignoreFinalizer_(false)
+EventImpl::EventImpl(const EventFd& fd, EventsMask events, EventTime timeout)
+    : fd_(fd), events_(events), revents_(0), timeout_(timeout), start_(0), loop_(nullptr), ignoreFinalizer_(false)
 {
     if (!(events & ET_TIMEOUT) || (timeout_ < 0)) {
         timeout_ = MAX_TIME_VALUE;
@@ -84,7 +73,7 @@ EventImpl::~EventImpl()
     }
 }
 
-int EventImpl::SetAction(const EventAction &action, const EventFinalizer &finalizer)
+int EventImpl::SetAction(const EventAction& action, const EventFinalizer& finalizer)
 {
     if (!action || action_) {
         return -E_INVALID_ARGS;
@@ -110,7 +99,7 @@ int EventImpl::AddEvents(EventsMask events)
         return -E_INVALID_ARGS;
     }
 
-    EventLoopImpl *loop = nullptr;
+    EventLoopImpl* loop = nullptr;
     {
         RefObject::AutoLock lockGuard(this);
         if (loop_ == nullptr) {
@@ -141,7 +130,7 @@ int EventImpl::RemoveEvents(EventsMask events)
         return -E_INVALID_ARGS;
     }
 
-    EventLoopImpl *loop = nullptr;
+    EventLoopImpl* loop = nullptr;
     {
         RefObject::AutoLock lockGuard(this);
         if (loop_ == nullptr) {
@@ -166,7 +155,7 @@ int EventImpl::SetTimeout(EventTime timeout)
         return -E_INVALID_ARGS;
     }
 
-    EventLoopImpl *loop = nullptr;
+    EventLoopImpl* loop = nullptr;
     {
         RefObject::AutoLock lockGuard(this);
         if (loop_ == nullptr) {
@@ -187,7 +176,7 @@ int EventImpl::SetTimeout(EventTime timeout)
 
 int EventImpl::Detach(bool wait)
 {
-    EventLoopImpl *loop = nullptr;
+    EventLoopImpl* loop = nullptr;
     {
         RefObject::AutoLock lockGuard(this);
         if (loop_ == nullptr) {
@@ -252,7 +241,7 @@ EventsMask EventImpl::GetEvents() const
     return events_;
 }
 
-bool EventImpl::SetLoop(EventLoopImpl *loop)
+bool EventImpl::SetLoop(EventLoopImpl* loop)
 {
     RefObject::AutoLock lockGuard(this);
     if (loop == nullptr) {
@@ -274,10 +263,10 @@ bool EventImpl::SetLoop(EventLoopImpl *loop)
 void EventImpl::Wait()
 {
     RefObject::AutoLock lockGuard(this);
-    WaitLockedUntil(detached_, [this]()->bool { return loop_ == nullptr; });
+    WaitLockedUntil(detached_, [this]() -> bool { return loop_ == nullptr; });
 }
 
-bool EventImpl::Attached(const EventLoopImpl *loop, bool &isLoopConfused) const
+bool EventImpl::Attached(const EventLoopImpl* loop, bool& isLoopConfused) const
 {
     RefObject::AutoLock lockGuard(this);
     if (loop_ != nullptr && loop != nullptr && loop_ != loop) {
@@ -324,7 +313,7 @@ void EventImpl::SetStartTime(EventTime startTime)
     start_ = startTime;
 }
 
-bool EventImpl::GetTimeoutPoint(EventTime &timePoint) const
+bool EventImpl::GetTimeoutPoint(EventTime& timePoint) const
 {
     if (events_ & ET_TIMEOUT) {
         timePoint = start_ + timeout_;

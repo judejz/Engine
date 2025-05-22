@@ -23,17 +23,16 @@
 #define SAMPLE_ID "[SAMPLE_ID]:" << TEST_ID
 #include "unittest_log.h"
 #define TITLE_LOG UNITTEST_INFO_LOG("")
-#define CALLBACK_CHECK_LOG(index, signal)                                                                              \
-    do {                                                                                                               \
-                                                                                                                       \
-        UNITTEST_INFO_LOG("index:%d", index);                                                                          \
-        if ((signal)->isFlushing_ || !(signal)->isRunning_) {                                                          \
-            return;                                                                                                    \
-        }                                                                                                              \
+#define CALLBACK_CHECK_LOG(index, signal)                     \
+    do {                                                      \
+        UNITTEST_INFO_LOG("index:%d", index);                 \
+        if ((signal)->isFlushing_ || !(signal)->isRunning_) { \
+            return;                                           \
+        }                                                     \
     } while (0)
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "VideoEncSample"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "VideoEncSample" };
 } // namespace
 using namespace std;
 using namespace OHOS;
@@ -44,21 +43,21 @@ using namespace testing::mt;
 namespace {
 constexpr uint64_t TEST_FREQUENCY = 29;
 
-void OnErrorVoid(OH_AVCodec *codec, int32_t errorCode, void *userData)
+void OnErrorVoid(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
     (void)userData;
 }
 
-void OnStreamChangedVoid(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+void OnStreamChangedVoid(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
     (void)userData;
 }
 
-void InDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void InDataVoid(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
     (void)codec;
     (void)index;
@@ -66,7 +65,7 @@ void InDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *user
     (void)userData;
 }
 
-void OutDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
+void OutDataVoid(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
     (void)codec;
     (void)index;
@@ -75,7 +74,7 @@ void OutDataVoid(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCode
     (void)userData;
 }
 
-void InBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void InBufferVoid(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     (void)codec;
     (void)index;
@@ -83,7 +82,7 @@ void InBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *
     (void)userData;
 }
 
-void OutBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void OutBufferVoid(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
     (void)codec;
     (void)index;
@@ -91,9 +90,9 @@ void OutBufferVoid(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void 
     (void)userData;
 }
 
-void InDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void InDataHandle(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->inMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -102,9 +101,9 @@ void InDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *us
     venc->PushInputData(index, attr);
 }
 
-void OutDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
+void OutDataHandle(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->outMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -112,9 +111,9 @@ void OutDataHandle(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCo
     venc->ReleaseOutputData(index);
 }
 
-void InDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void InDataOperate(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     ++signal->controlNum_;
     if (signal->controlNum_ == TEST_FREQUENCY) {
@@ -128,9 +127,9 @@ void InDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *u
     venc->PushInputData(index, attr);
 }
 
-void OutDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
+void OutDataOperate(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     ++signal->controlNum_;
     if (signal->controlNum_ == TEST_FREQUENCY) {
@@ -143,9 +142,9 @@ void OutDataOperate(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVC
     venc->ReleaseOutputData(index);
 }
 
-void InDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData)
+void InDataQueue(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->inMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -154,9 +153,9 @@ void InDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *use
     signal->inCond_.notify_all();
 }
 
-void OutDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr, void *userData)
+void OutDataQueue(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->outMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -166,9 +165,9 @@ void OutDataQueue(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCod
     signal->outCond_.notify_all();
 }
 
-void InBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void InBufferHandle(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->inMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -176,9 +175,9 @@ void InBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void
     venc->PushInputData(index);
 }
 
-void OutBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void OutBufferHandle(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->outMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -186,9 +185,9 @@ void OutBufferHandle(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, voi
     venc->ReleaseOutputData(index);
 }
 
-void InBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void InBufferOperate(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     ++signal->controlNum_;
     if (signal->controlNum_ == TEST_FREQUENCY) {
@@ -201,9 +200,9 @@ void InBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, voi
     venc->PushInputData(index);
 }
 
-void OutBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void OutBufferOperate(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     ++signal->controlNum_;
     if (signal->controlNum_ == TEST_FREQUENCY) {
@@ -216,9 +215,9 @@ void OutBufferOperate(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, vo
     venc->ReleaseOutputData(index);
 }
 
-void InBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void InBufferQueue(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->inMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -227,9 +226,9 @@ void InBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void 
     signal->inCond_.notify_all();
 }
 
-void OutBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
+void OutBufferQueue(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData)
 {
-    auto signal = reinterpret_cast<VideoEncSignal *>(userData);
+    auto signal = reinterpret_cast<VideoEncSignal*>(userData);
     auto venc = signal->codec_.lock();
     lock_guard<mutex> lock(signal->outMutex_);
     CALLBACK_CHECK_LOG(index, signal);
@@ -238,7 +237,7 @@ void OutBufferQueue(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void
     signal->outCond_.notify_all();
 }
 
-void InputBufferLoop(shared_ptr<VideoEncSignal> &signal)
+void InputBufferLoop(shared_ptr<VideoEncSignal>& signal)
 {
     auto venc = signal->codec_.lock();
     EXPECT_NE(venc, nullptr);
@@ -264,7 +263,7 @@ void InputBufferLoop(shared_ptr<VideoEncSignal> &signal)
     }
 }
 
-void OutputBufferLoop(shared_ptr<VideoEncSignal> &signal)
+void OutputBufferLoop(shared_ptr<VideoEncSignal>& signal)
 {
     auto venc = signal->codec_.lock();
     EXPECT_NE(venc, nullptr);
@@ -323,7 +322,7 @@ void VideoEncStableTest::TearDown(void)
 
 string GetTestName()
 {
-    const ::testing::TestInfo *testInfo = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo = ::testing::UnitTest::GetInstance()->current_test_info();
     string fileName = testInfo->name();
     auto check = [](char it) { return it == '/'; };
     (void)fileName.erase(std::remove_if(fileName.begin(), fileName.end(), check), fileName.end());
@@ -363,8 +362,8 @@ HWMTEST_F(VideoEncStableTest, VideoEncoder_Multithread_Release_001, TestSize.Lev
  * @tc.desc: 1. push/free buffer in callback;
  *           2. release not in callback;
  */
-HWMTEST_F(VideoEncStableTest, VideoEncoder_Multithread_Release_AVBuffer_001, TestSize.Level1,
-          VideoEncSample::threadNum_)
+HWMTEST_F(
+    VideoEncStableTest, VideoEncoder_Multithread_Release_AVBuffer_001, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -542,8 +541,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_005, TestSize.Level
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate not in callback;
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_With_Queue_001, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_With_Queue_001, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -576,8 +575,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_With_Queue_001, Tes
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate in input callback;
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_With_Queue_002, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_With_Queue_002, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -608,8 +607,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_With_Queue_002, Tes
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate in output callback;
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_With_Queue_003, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_With_Queue_003, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -641,8 +640,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_With_Queue_003, Tes
  *           2. operate not in callback;
  *           3. set surface.
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_With_Queue_004, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_With_Queue_004, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -823,8 +822,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_005, TestS
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate not in callback;
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_001, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_001, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -857,8 +856,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate in input callback;
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_002, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_002, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -889,8 +888,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue
  * @tc.desc: 1. push/free buffer in queue;
  *           2. operate in output callback;
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_003, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_003, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -922,8 +921,8 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue
  *           2. operate not in callback;
  *           3. set surface.
  */
-AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_004, TestSize.Level1,
-                VideoEncSample::threadNum_)
+AVCODEC_MTEST_P(
+    VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue_004, TestSize.Level1, VideoEncSample::threadNum_)
 {
     auto venc = make_shared<VideoEncSample>();
     auto signal = make_shared<VideoEncSignal>(venc);
@@ -952,7 +951,7 @@ AVCODEC_MTEST_P(VideoEncStableTest, VideoEncoder_Multithread_AVBuffer_With_Queue
 }
 } // namespace
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     uint64_t threadNum = 0;
     uint64_t timeout = 0;

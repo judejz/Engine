@@ -30,8 +30,8 @@ class ClickRecognizer : public MultiFingersRecognizer {
 
 public:
     ClickRecognizer() = default;
-    ClickRecognizer(const WeakPtr<PipelineBase>& context, int32_t fingers,
-        int32_t count, double distanceThreshold = std::numeric_limits<double>::infinity())
+    ClickRecognizer(const WeakPtr<PipelineBase>& context, int32_t fingers, int32_t count,
+        double distanceThreshold = std::numeric_limits<double>::infinity())
         : count_(count), context_(context)
     {
         fingers_ = fingers;

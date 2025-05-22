@@ -373,7 +373,7 @@ HWTEST_F(UtNetPolicyClient, SetIdleTrustlist001, TestSize.Level1)
 HWTEST_F(UtNetPolicyClient, SetDeviceIdleTrustlist001, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    int32_t ret = g_netPolicyClient->SetDeviceIdleTrustlist({TEST_UID}, true);
+    int32_t ret = g_netPolicyClient->SetDeviceIdleTrustlist({ TEST_UID }, true);
     std::cout << "NetPolicyClient018 SetDeviceIdleTrustlist ret:" << ret << std::endl;
     ASSERT_EQ(ret, NETMANAGER_SUCCESS);
 }
@@ -525,8 +525,7 @@ HWTEST_F(UtNetPolicyClient, SetNetworkAccessPolicy001, TestSize.Level1)
     netAccessPolicy.cellularAllow = false;
     bool reconfirmFlag = true;
 
-    int32_t result1 = g_netPolicyClient->SetNetworkAccessPolicy(
-        TEST_UID, netAccessPolicy, reconfirmFlag);
+    int32_t result1 = g_netPolicyClient->SetNetworkAccessPolicy(TEST_UID, netAccessPolicy, reconfirmFlag);
     std::cout << "NetPolicyClient025 SetNetworkAccessPolicy ret:" << result1 << std::endl;
     ASSERT_EQ(result1, NETMANAGER_SUCCESS);
 }
@@ -585,7 +584,7 @@ HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed002, TestSize.Level1)
 HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed003, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    std::vector<std::string> ifaceName = {"wlan0"};
+    std::vector<std::string> ifaceName = { "wlan0" };
     int32_t result = g_netPolicyClient->SetNicTrafficAllowed(ifaceName, false);
     std::cout << "NetPolicyClient030 NotifyNetAccessPolicyDiag ret:" << result << std::endl;
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
@@ -599,7 +598,7 @@ HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed003, TestSize.Level1)
 HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed004, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    std::vector<std::string> ifaceName = {"wlan0"};
+    std::vector<std::string> ifaceName = { "wlan0" };
     int32_t result = g_netPolicyClient->SetNicTrafficAllowed(ifaceName, true);
     std::cout << "NetPolicyClient031 NotifyNetAccessPolicyDiag ret:" << result << std::endl;
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
@@ -613,7 +612,7 @@ HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed004, TestSize.Level1)
 HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed005, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    std::vector<std::string> ifaceName = {"wlan0", "aaa"};
+    std::vector<std::string> ifaceName = { "wlan0", "aaa" };
     int32_t result = g_netPolicyClient->SetNicTrafficAllowed(ifaceName, false);
     std::cout << "NetPolicyClient032 NotifyNetAccessPolicyDiag ret:" << result << std::endl;
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
@@ -627,7 +626,7 @@ HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed005, TestSize.Level1)
 HWTEST_F(UtNetPolicyClient, SetNicTrafficAllowed006, TestSize.Level1)
 {
     NetManagerBaseAccessToken token;
-    std::vector<std::string> ifaceName = {"wlan0", "aaa"};
+    std::vector<std::string> ifaceName = { "wlan0", "aaa" };
     int32_t result = g_netPolicyClient->SetNicTrafficAllowed(ifaceName, true);
     std::cout << "NetPolicyClient027 NotifyNetAccessPolicyDiag ret:" << result << std::endl;
     ASSERT_EQ(result, NETMANAGER_SUCCESS);

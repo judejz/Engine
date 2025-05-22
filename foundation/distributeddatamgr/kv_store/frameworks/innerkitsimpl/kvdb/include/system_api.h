@@ -23,11 +23,11 @@ public:
     using DBOption = DistributedDB::SecurityOption;
     SystemApi();
     ~SystemApi();
-    DBStatus RegOnAccessControlledEvent(const AccessEventHanle &callback) override;
+    DBStatus RegOnAccessControlledEvent(const AccessEventHanle& callback) override;
     bool IsAccessControlled() const override;
-    DBStatus SetSecurityOption(const std::string &filePath, const DBOption &option) override;
-    DBStatus GetSecurityOption(const std::string &filePath, DBOption &option) const override;
-    bool CheckDeviceSecurityAbility(const std::string &devId, const DBOption &option) const override;
+    DBStatus SetSecurityOption(const std::string& filePath, const DBOption& option) override;
+    DBStatus GetSecurityOption(const std::string& filePath, DBOption& option) const override;
+    bool CheckDeviceSecurityAbility(const std::string& devId, const DBOption& option) const override;
 };
-}
+} // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_SYSTEM_API_H

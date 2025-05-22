@@ -41,8 +41,8 @@ Ability* AbilityHelper::GetJsAbility(napi_env env)
         return nullptr;
     }
 
-    Ability *ability = nullptr;
-    status = napi_get_value_external(env, abilityContext, (void **)&ability);
+    Ability* ability = nullptr;
+    status = napi_get_value_external(env, abilityContext, (void**)&ability);
     if (status != napi_ok) {
         HILOGE("Get ability form property failed for %{public}d", status);
         return nullptr;

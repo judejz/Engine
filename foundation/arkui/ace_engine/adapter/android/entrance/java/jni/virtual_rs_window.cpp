@@ -41,10 +41,10 @@ using namespace OHOS::Ace::Platform;
 
 namespace OHOS::Rosen {
 namespace {
-static constexpr Rect EMPTY_RECT = {0, 0, 0, 0};
+static constexpr Rect EMPTY_RECT = { 0, 0, 0, 0 };
 static constexpr int32_t ORIENTATION_LANDSCAPE = 0;
 static constexpr int32_t ORIENTATION_PORTRAIT = 1;
-}  // namespace
+} // namespace
 void DummyWindowRelease(Window* window)
 {
     window->DecStrongRef(window);
@@ -760,7 +760,7 @@ WMError Window::UnregisterListener(std::vector<sptr<T>>& holder, const sptr<T>& 
         return WMError::WM_ERROR_NULLPTR;
     }
     holder.erase(std::remove_if(holder.begin(), holder.end(),
-        [listener](sptr<T> registeredListener) { return registeredListener == listener; }),
+                     [listener](sptr<T> registeredListener) { return registeredListener == listener; }),
         holder.end());
     return WMError::WM_OK;
 }

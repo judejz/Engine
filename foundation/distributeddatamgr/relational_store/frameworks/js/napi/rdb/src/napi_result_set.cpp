@@ -44,8 +44,8 @@ static const int E_OK = 0;
 napi_value ResultSetProxy::NewInstance(napi_env env, std::shared_ptr<AbsSharedResultSet> resultSet, int version)
 {
     auto instance = NewInstance(env, std::static_pointer_cast<NativeRdb::ResultSet>(resultSet), version);
-    ResultSetProxy *proxy = nullptr;
-    auto status = napi_unwrap(env, instance, reinterpret_cast<void **>(&proxy));
+    ResultSetProxy* proxy = nullptr;
+    auto status = napi_unwrap(env, instance, reinterpret_cast<void**>(&proxy));
     if (proxy == nullptr) {
         LOG_ERROR("NewInstance native instance is nullptr! code:%{public}d!", status);
         return instance;
@@ -74,8 +74,8 @@ napi_value ResultSetProxy::NewInstance(napi_env env, std::shared_ptr<NativeRdb::
         return nullptr;
     }
 
-    ResultSetProxy *proxy = nullptr;
-    status = napi_unwrap(env, instance, reinterpret_cast<void **>(&proxy));
+    ResultSetProxy* proxy = nullptr;
+    status = napi_unwrap(env, instance, reinterpret_cast<void**>(&proxy));
     if (proxy == nullptr) {
         LOG_ERROR("NewInstance native instance is nullptr! code:%{public}d!", status);
         return instance;
@@ -85,15 +85,14 @@ napi_value ResultSetProxy::NewInstance(napi_env env, std::shared_ptr<NativeRdb::
 }
 
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM)
-std::shared_ptr<NativeRdb::AbsSharedResultSet> ResultSetProxy::GetNativeObject(
-    napi_env const env, napi_value const arg)
+std::shared_ptr<NativeRdb::AbsSharedResultSet> ResultSetProxy::GetNativeObject(napi_env const env, napi_value const arg)
 {
     if (arg == nullptr) {
         LOG_ERROR("ResultSetProxy GetNativeObject arg is null.");
         return nullptr;
     }
-    ResultSetProxy *proxy = nullptr;
-    napi_unwrap(env, arg, reinterpret_cast<void **>(&proxy));
+    ResultSetProxy* proxy = nullptr;
+    napi_unwrap(env, arg, reinterpret_cast<void**>(&proxy));
     if (proxy == nullptr || proxy->sharedResultSet_ == nullptr) {
         LOG_ERROR("ResultSetProxy GetNativeObject proxy or sharedResultSet_ is null.");
         return nullptr;
@@ -171,14 +170,14 @@ napi_value ResultSetProxy::InnerInitialize(napi_env env, napi_callback_info info
 {
     napi_value self = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &self, nullptr));
-    auto *proxy = new (std::nothrow) ResultSetProxy();
+    auto* proxy = new (std::nothrow) ResultSetProxy();
     if (proxy == nullptr) {
         LOG_ERROR("ResultSetProxy::InnerInitialize new failed, proxy is nullptr.");
         return nullptr;
     }
     proxy->apiversion = version;
-    auto finalize = [](napi_env env, void *data, void *hint) {
-        ResultSetProxy *proxy = reinterpret_cast<ResultSetProxy *>(data);
+    auto finalize = [](napi_env env, void* data, void* hint) {
+        ResultSetProxy* proxy = reinterpret_cast<ResultSetProxy*>(data);
         delete proxy;
     };
     napi_status status = napi_wrap(env, self, proxy, finalize, nullptr, nullptr);
@@ -213,7 +212,7 @@ ResultSetProxy::ResultSetProxy(std::shared_ptr<ResultSet> resultSet)
     SetInstance(std::move(resultSet));
 }
 
-ResultSetProxy &ResultSetProxy::operator=(std::shared_ptr<ResultSet> resultSet)
+ResultSetProxy& ResultSetProxy::operator=(std::shared_ptr<ResultSet> resultSet)
 {
     if (GetInstance() == resultSet) {
         return *this;
@@ -222,12 +221,12 @@ ResultSetProxy &ResultSetProxy::operator=(std::shared_ptr<ResultSet> resultSet)
     return *this;
 }
 
-ResultSetProxy *ResultSetProxy::GetInnerResultSet(napi_env env, napi_callback_info info, int &version)
+ResultSetProxy* ResultSetProxy::GetInnerResultSet(napi_env env, napi_callback_info info, int& version)
 {
-    ResultSetProxy *resultSetProxy = nullptr;
+    ResultSetProxy* resultSetProxy = nullptr;
     napi_value self = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &self, nullptr);
-    napi_unwrap(env, self, reinterpret_cast<void **>(&resultSetProxy));
+    napi_unwrap(env, self, reinterpret_cast<void**>(&resultSetProxy));
     RDB_NAPI_ASSERT_FROMV9(env, resultSetProxy && resultSetProxy->GetInstance(), std::make_shared<ResultGotoError>(),
         resultSetProxy->apiversion);
 
@@ -235,20 +234,19 @@ ResultSetProxy *ResultSetProxy::GetInnerResultSet(napi_env env, napi_callback_in
     return resultSetProxy;
 }
 
-ResultSetProxy *ResultSetProxy::ParseInt32FieldByName(
-    napi_env env, napi_callback_info info, int32_t &field, const std::string& name)
+ResultSetProxy* ResultSetProxy::ParseInt32FieldByName(
+    napi_env env, napi_callback_info info, int32_t& field, const std::string& name)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     napi_value self = nullptr;
     size_t argc = 1;
     napi_value args[1] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &self, nullptr);
-    ResultSetProxy *resultSetProxy = nullptr;
-    napi_unwrap(env, self, reinterpret_cast<void **>(&resultSetProxy));
+    ResultSetProxy* resultSetProxy = nullptr;
+    napi_unwrap(env, self, reinterpret_cast<void**>(&resultSetProxy));
     RDB_NAPI_ASSERT_FROMV9(env, resultSetProxy && resultSetProxy->GetInstance(),
         std::make_shared<ParamTypeError>("resultSet", "not null"), resultSetProxy->apiversion);
-    RDB_NAPI_ASSERT_FROMV9(
-        env, argc == 1, std::make_shared<ParamNumError>("1"), resultSetProxy->apiversion);
+    RDB_NAPI_ASSERT_FROMV9(env, argc == 1, std::make_shared<ParamNumError>("1"), resultSetProxy->apiversion);
 
     napi_status status = napi_get_value_int32(env, args[0], &field);
     RDB_NAPI_ASSERT_FROMV9(
@@ -256,17 +254,16 @@ ResultSetProxy *ResultSetProxy::ParseInt32FieldByName(
     return resultSetProxy;
 }
 
-ResultSetProxy *ResultSetProxy::ParseFieldByName(napi_env env, napi_callback_info info, std::string &field)
+ResultSetProxy* ResultSetProxy::ParseFieldByName(napi_env env, napi_callback_info info, std::string& field)
 {
     napi_value self = nullptr;
     size_t argc = 1;
     napi_value args[1] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &self, nullptr);
-    ResultSetProxy *resultSetProxy = nullptr;
-    napi_unwrap(env, self, reinterpret_cast<void **>(&resultSetProxy));
+    ResultSetProxy* resultSetProxy = nullptr;
+    napi_unwrap(env, self, reinterpret_cast<void**>(&resultSetProxy));
     RDB_CHECK_RETURN_NULLPTR(resultSetProxy && resultSetProxy->GetInstance(), "Proxy or instance is nullptr");
-    RDB_NAPI_ASSERT_FROMV9(
-        env, argc == 1, std::make_shared<ParamNumError>("1"), resultSetProxy->apiversion);
+    RDB_NAPI_ASSERT_FROMV9(env, argc == 1, std::make_shared<ParamNumError>("1"), resultSetProxy->apiversion);
 
     field = JSUtils::Convert2String(env, args[0]);
     return resultSetProxy;
@@ -404,7 +401,7 @@ napi_value ResultSetProxy::Close(napi_env env, napi_callback_info info)
 napi_value ResultSetProxy::GetRowCount(napi_env env, napi_callback_info info)
 {
     int version = 0;
-    ResultSetProxy *resultSetProxy = GetInnerResultSet(env, info, version);
+    ResultSetProxy* resultSetProxy = GetInnerResultSet(env, info, version);
     RDB_CHECK_RETURN_NULLPTR(resultSetProxy && resultSetProxy->GetInstance(), "Proxy or instance is nullptr");
 
     int32_t result;
@@ -599,10 +596,9 @@ napi_value ResultSetProxy::GetSharedBlockName(napi_env env, napi_callback_info i
     napi_value thiz = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr));
 
-    ResultSetProxy *proxy;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy)));
-    RDB_CHECK_RETURN_NULLPTR(proxy != nullptr,
-        "ResultSetProxy::GetSharedBlockName proxy is nullptr");
+    ResultSetProxy* proxy;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy)));
+    RDB_CHECK_RETURN_NULLPTR(proxy != nullptr, "ResultSetProxy::GetSharedBlockName proxy is nullptr");
 
     return JSUtils::Convert2JSValue(env, proxy->sharedBlockName_);
 }
@@ -612,10 +608,9 @@ napi_value ResultSetProxy::GetSharedBlockAshmemFd(napi_env env, napi_callback_in
     napi_value thiz = nullptr;
     NAPI_CALL(env, napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr));
 
-    ResultSetProxy *proxy;
-    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void **>(&proxy)));
-    RDB_CHECK_RETURN_NULLPTR(proxy != nullptr,
-        "ResultSetProxy::GetSharedBlockAshmemFd proxy is nullptr");
+    ResultSetProxy* proxy;
+    NAPI_CALL(env, napi_unwrap(env, thiz, reinterpret_cast<void**>(&proxy)));
+    RDB_CHECK_RETURN_NULLPTR(proxy != nullptr, "ResultSetProxy::GetSharedBlockAshmemFd proxy is nullptr");
 
     return JSUtils::Convert2JSValue(env, proxy->sharedBlockAshmemFd_);
 }
@@ -624,15 +619,15 @@ napi_value ResultSetProxy::GetSharedBlockAshmemFd(napi_env env, napi_callback_in
 
 #if !defined(WINDOWS_PLATFORM) && !defined(MAC_PLATFORM)
 
-__attribute__((visibility("default"))) napi_value NewCInstance(napi_env env,
-    napi_value arg) asm("NAPI_OHOS_Data_RdbJsKit_ResultSetProxy_NewInstance");
+__attribute__((visibility("default"))) napi_value NewCInstance(napi_env env, napi_value arg) asm(
+    "NAPI_OHOS_Data_RdbJsKit_ResultSetProxy_NewInstance");
 napi_value NewCInstance(napi_env env, std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> resultSet)
 {
     return OHOS::RdbJsKit::ResultSetProxy::NewInstance(env, resultSet);
 }
 
-__attribute__((visibility("default"))) std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> GetCObject(napi_env env,
-    napi_value arg) asm("NAPI_OHOS_Data_RdbJsKit_ResultSetProxy_GetNativeObject");
+__attribute__((visibility("default"))) std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> GetCObject(
+    napi_env env, napi_value arg) asm("NAPI_OHOS_Data_RdbJsKit_ResultSetProxy_GetNativeObject");
 std::shared_ptr<OHOS::NativeRdb::AbsSharedResultSet> GetCObject(napi_env env, napi_value arg)
 {
     return OHOS::RdbJsKit::ResultSetProxy::GetNativeObject(env, arg);

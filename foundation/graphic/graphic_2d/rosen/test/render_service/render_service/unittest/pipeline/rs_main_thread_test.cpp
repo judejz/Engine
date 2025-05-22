@@ -725,7 +725,6 @@ HWTEST_F(RSMainThreadTest, RecvAndProcessRSTransactionDataImmediatelyTest, TestS
     ASSERT_EQ(transactionData, nullptr);
 }
 
-
 /**
  * @tc.name: RecvRSTransactionData
  * @tc.desc: Test RecvRSTransactionData, when TransactionData is null
@@ -1217,8 +1216,8 @@ HWTEST_F(RSMainThreadTest, SkipCommandByNodeId002, TestSize.Level1)
     data->payload_.resize(2);
     data->payload_[0] = std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(0, FollowType::NONE, nullptr);
     transactionVec.emplace_back(std::move(data));
-    std::pair<std::vector<NodeId>, bool> info = {{0}, true};
-    mainThread->cacheCmdSkippedInfo_.insert({0, info});
+    std::pair<std::vector<NodeId>, bool> info = { { 0 }, true };
+    mainThread->cacheCmdSkippedInfo_.insert({ 0, info });
     mainThread->SkipCommandByNodeId(transactionVec, 0);
 }
 
@@ -1349,7 +1348,6 @@ HWTEST_F(RSMainThreadTest, IsLastFrameUIFirstEnbaled001, TestSize.Level1)
     mainThread->subThreadNodes_.push_back(node);
     mainThread->IsLastFrameUIFirstEnabled(2);
 }
-
 
 /**
  * @tc.name: IsLastFrameUIFirstEnbaled002
@@ -1530,8 +1528,8 @@ HWTEST_F(RSMainThreadTest, CallbackDrawContextStatusToWMS, TestSize.Level1)
     ASSERT_NE(mainThread, nullptr);
     mainThread->curDrawStatusVec_.push_back(0);
     mainThread->curDrawStatusVec_.push_back(1);
-    mainThread->lastDrawStatusMap_.insert({1, 0});
-    mainThread->occlusionListeners_.insert({0, nullptr});
+    mainThread->lastDrawStatusMap_.insert({ 1, 0 });
+    mainThread->occlusionListeners_.insert({ 0, nullptr });
     mainThread->CallbackDrawContextStatusToWMS();
     mainThread->curDrawStatusVec_.clear();
     mainThread->lastDrawStatusMap_.clear();
@@ -1642,7 +1640,7 @@ HWTEST_F(RSMainThreadTest, CallbackToWMS001, TestSize.Level1)
     auto mainThread = RSMainThread::Instance();
     ASSERT_NE(mainThread, nullptr);
     VisibleData curVisVec;
-    curVisVec.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
+    curVisVec.push_back({ 0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE });
     mainThread->lastVisVec_ = curVisVec;
     mainThread->CallbackToWMS(curVisVec);
     mainThread->lastVisVec_.clear();
@@ -1659,11 +1657,11 @@ HWTEST_F(RSMainThreadTest, CallbackToWMS002, TestSize.Level1)
     auto mainThread = RSMainThread::Instance();
     ASSERT_NE(mainThread, nullptr);
     VisibleData curVisVec;
-    curVisVec.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
-    curVisVec.push_back({1, WINDOW_LAYER_INFO_TYPE::SEMI_VISIBLE});
-    mainThread->lastVisVec_.push_back({0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE});
-    mainThread->lastVisVec_.push_back({1, WINDOW_LAYER_INFO_TYPE::INVISIBLE});
-    mainThread->occlusionListeners_.insert({0, nullptr});
+    curVisVec.push_back({ 0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE });
+    curVisVec.push_back({ 1, WINDOW_LAYER_INFO_TYPE::SEMI_VISIBLE });
+    mainThread->lastVisVec_.push_back({ 0, WINDOW_LAYER_INFO_TYPE::ALL_VISIBLE });
+    mainThread->lastVisVec_.push_back({ 1, WINDOW_LAYER_INFO_TYPE::INVISIBLE });
+    mainThread->occlusionListeners_.insert({ 0, nullptr });
     mainThread->CallbackToWMS(curVisVec);
     mainThread->occlusionListeners_.clear();
     mainThread->lastVisVec_.clear();
@@ -1680,9 +1678,8 @@ HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback001, TestSize.Level1)
     auto mainThread = RSMainThread::Instance();
     ASSERT_NE(mainThread, nullptr);
     // prepare listeners
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info(0, nullptr, {}, 0);
-    mainThread->surfaceOcclusionListeners_.insert({0, info});
+    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>, uint8_t> info(0, nullptr, {}, 0);
+    mainThread->surfaceOcclusionListeners_.insert({ 0, info });
     // run
     mainThread->SurfaceOcclusionCallback();
     mainThread->surfaceOcclusionListeners_.clear();
@@ -1699,12 +1696,11 @@ HWTEST_F(RSMainThreadTest, SurfaceOcclusionCallback002, TestSize.Level1)
     auto mainThread = RSMainThread::Instance();
     ASSERT_NE(mainThread, nullptr);
     // prepare listeners
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info(0, nullptr, {}, 0);
-    mainThread->surfaceOcclusionListeners_.insert({1, info});
-    mainThread->surfaceOcclusionListeners_.insert({2, info});
-    mainThread->surfaceOcclusionListeners_.insert({3, info});
-    //prepare nodemap
+    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>, uint8_t> info(0, nullptr, {}, 0);
+    mainThread->surfaceOcclusionListeners_.insert({ 1, info });
+    mainThread->surfaceOcclusionListeners_.insert({ 2, info });
+    mainThread->surfaceOcclusionListeners_.insert({ 3, info });
+    // prepare nodemap
     RSSurfaceRenderNodeConfig config;
     config.id = 1;
     auto node1 = std::make_shared<RSSurfaceRenderNode>(config);
@@ -1945,14 +1941,13 @@ HWTEST_F(RSMainThreadTest, ClassifyRSTransactionData005, TestSize.Level1)
     int dataPayloadSize = 3;
     data->payload_.resize(dataPayloadSize);
     NodeId id = 0;
-    data->payload_[id] = std::tuple<NodeId,
-        FollowType, std::unique_ptr<RSCommand>>(id, FollowType::NONE, nullptr);
+    data->payload_[id] = std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(id, FollowType::NONE, nullptr);
     id = 1;
-    data->payload_[id] = std::tuple<NodeId,
-        FollowType, std::unique_ptr<RSCommand>>(id, FollowType::FOLLOW_TO_SELF, nullptr);
+    data->payload_[id] =
+        std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(id, FollowType::FOLLOW_TO_SELF, nullptr);
     id = 2;
-    data->payload_[id] = std::tuple<NodeId,
-        FollowType, std::unique_ptr<RSCommand>>(id, FollowType::FOLLOW_TO_PARENT, nullptr);
+    data->payload_[id] =
+        std::tuple<NodeId, FollowType, std::unique_ptr<RSCommand>>(id, FollowType::FOLLOW_TO_PARENT, nullptr);
     mainThread->ClassifyRSTransactionData(data);
     mainThread->isUniRender_ = isUniRender;
 }
@@ -2106,7 +2101,7 @@ HWTEST_F(RSMainThreadTest, RegisterSurfaceOcclusionChangeCallBack002, TestSize.L
     NodeId id = 0;
     pid_t pid = 0;
     sptr<RSISurfaceOcclusionChangeCallback> callback = nullptr;
-    std::vector<float> partitionPoints = {1.0f};
+    std::vector<float> partitionPoints = { 1.0f };
     mainThread->RegisterSurfaceOcclusionChangeCallback(id, pid, callback, partitionPoints);
     ASSERT_NE(mainThread->surfaceOcclusionListeners_.size(), 0);
     mainThread->surfaceOcclusionListeners_.clear();
@@ -2126,14 +2121,14 @@ HWTEST_F(RSMainThreadTest, ClearSurfaceOcclusionChangeCallback, TestSize.Level1)
     pid_t pid = 1;
     int level = 0;
     NodeId id = 1;
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info1(pid, nullptr, {}, level);
-    mainThread->surfaceOcclusionListeners_.insert({id, info1});
+    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>, uint8_t> info1(
+        pid, nullptr, {}, level);
+    mainThread->surfaceOcclusionListeners_.insert({ id, info1 });
     id = 2;
     pid = 2;
-    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>,
-        std::vector<float>, uint8_t> info2(pid, nullptr, {}, level);
-    mainThread->surfaceOcclusionListeners_.insert({id, info2});
+    std::tuple<pid_t, sptr<RSISurfaceOcclusionChangeCallback>, std::vector<float>, uint8_t> info2(
+        pid, nullptr, {}, level);
+    mainThread->surfaceOcclusionListeners_.insert({ id, info2 });
     mainThread->ClearSurfaceOcclusionChangeCallback(pid);
     mainThread->surfaceOcclusionListeners_.clear();
 }

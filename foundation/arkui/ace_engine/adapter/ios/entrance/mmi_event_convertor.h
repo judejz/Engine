@@ -16,7 +16,6 @@
 #ifndef FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_MMI_EVENT_CONVERTOR_H
 #define FOUNDATION_ACE_ADAPTER_IOS_ENTRANCE_MMI_EVENT_CONVERTOR_H
 
-
 #include "pointer_event.h"
 
 #include "base/geometry/ng/offset_t.h"

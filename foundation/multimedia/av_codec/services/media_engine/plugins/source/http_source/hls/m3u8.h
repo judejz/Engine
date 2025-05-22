@@ -47,22 +47,22 @@ struct M3U8InitFile {
 
 struct M3U8Fragment {
     M3U8Fragment(std::string uri, double duration, int sequence, bool discont);
-    M3U8Fragment(const M3U8Fragment& m3u8, const uint8_t *key, const uint8_t *iv);
+    M3U8Fragment(const M3U8Fragment& m3u8, const uint8_t* key, const uint8_t* iv);
     std::string uri_;
     double duration_;
     int64_t sequence_;
-    bool discont_ {false};
+    bool discont_ { false };
     uint8_t key_[16] { 0 };
-    int iv_[16] {0};
-    int offset_ {-1};
-    int size_ {0};
+    int iv_[16] { 0 };
+    int offset_ { -1 };
+    int size_ { 0 };
 };
 
 struct M3U8Info {
     std::string uri;
     double duration = 0;
     bool discontinuity = false;
-    bool bVod {false};
+    bool bVod { false };
 };
 
 struct M3U8 {
@@ -80,17 +80,17 @@ struct M3U8 {
     std::string name_;
     std::unordered_map<HlsTag, std::function<void(std::shared_ptr<Tag>&, M3U8Info&)>> tagUpdatersMap_;
 
-    double targetDuration_ {0.0};
+    double targetDuration_ { 0.0 };
     bool bLive_ {};
     std::list<std::shared_ptr<M3U8Fragment>> files_;
-    uint64_t sequence_ {1}; // default 1
-    int discontSequence_ {0};
+    uint64_t sequence_ { 1 }; // default 1
+    int discontSequence_ { 0 };
     std::string playList_;
-    void ParseKey(const std::shared_ptr<AttributesTag> &tag);
+    void ParseKey(const std::shared_ptr<AttributesTag>& tag);
     void DownloadKey();
-    bool SaveData(uint8_t *data, uint32_t len);
-    static void OnDownloadStatus(DownloadStatus status, std::shared_ptr<Downloader> &,
-        std::shared_ptr<DownloadRequest> &request);
+    bool SaveData(uint8_t* data, uint32_t len);
+    static void OnDownloadStatus(
+        DownloadStatus status, std::shared_ptr<Downloader>&, std::shared_ptr<DownloadRequest>& request);
     bool SetDrmInfo(std::multimap<std::string, std::vector<uint8_t>>& drmInfo);
     void StoreDrmInfos(const std::multimap<std::string, std::vector<uint8_t>>& drmInfo);
     void ProcessDrmInfos(void);
@@ -104,13 +104,13 @@ struct M3U8 {
     std::shared_ptr<DownloadRequest> downloadRequest_;
     DataSaveFunc dataSave_;
     StatusCallbackFunc statusCallback_;
-    PlayListChangeCallback *callback_ { nullptr };
+    PlayListChangeCallback* callback_ { nullptr };
     bool startedDownloadStatus_ { false };
     bool isDecryptAble_ { false };
     bool isDecryptKeyReady_ { false };
     std::multimap<std::string, std::vector<uint8_t>> localDrmInfos_;
     M3U8Info firstFragment_;
-    std::atomic<bool> isFirstFragmentReady_ {false};
+    std::atomic<bool> isFirstFragmentReady_ { false };
 };
 
 struct M3U8Media {
@@ -134,7 +134,7 @@ struct M3U8VariantStream {
     int programID_ {};
     int width_ {};
     int height_ {};
-    bool iframe_ {false};
+    bool iframe_ { false };
     std::shared_ptr<M3U8> m3u8_;
     std::list<M3U8Media> media_;
 };
@@ -148,17 +148,17 @@ struct M3U8MasterPlaylist {
     std::shared_ptr<M3U8VariantStream> defaultVariant_;
     std::string uri_;
     std::string playList_;
-    double duration_ {0};
-    std::atomic<bool> isSimple_ {false};
-    std::atomic<bool> bLive_ {false};
+    double duration_ { 0 };
+    std::atomic<bool> isSimple_ { false };
+    std::atomic<bool> bLive_ { false };
     bool isDecryptAble_ { false };
     bool isDecryptKeyReady_ { false };
     uint8_t iv_[16] { 0 };
     uint8_t key_[16] { 0 };
     size_t keyLen_ { 0 };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

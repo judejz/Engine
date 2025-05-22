@@ -25,8 +25,9 @@
 
 namespace OHOS {
 namespace Rosen {
-RSCurveAnimation::RSCurveAnimation(std::shared_ptr<RSPropertyBase> property,
-    const std::shared_ptr<RSPropertyBase>& byValue) : RSPropertyAnimation(property)
+RSCurveAnimation::RSCurveAnimation(
+    std::shared_ptr<RSPropertyBase> property, const std::shared_ptr<RSPropertyBase>& byValue)
+    : RSPropertyAnimation(property)
 {
     isDelta_ = true;
     byValue_ = byValue;

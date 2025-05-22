@@ -30,14 +30,14 @@ namespace OHOS {
 namespace AudioStandard {
 
 #if (defined(__aarch64__) || defined(__x86_64__))
-    constexpr const char *LD_EFFECT_LIBRARY_PATH[] = {"/sys_prod/lib64/", "/system/lib64/"};
+constexpr const char* LD_EFFECT_LIBRARY_PATH[] = { "/sys_prod/lib64/", "/system/lib64/" };
 #else
-    constexpr const char *LD_EFFECT_LIBRARY_PATH[] = {"/sys_prod/lib/", "/system/lib/"};
+constexpr const char* LD_EFFECT_LIBRARY_PATH[] = { "/sys_prod/lib/", "/system/lib/" };
 #endif
 
-bool ResolveLibrary(const std::string &path, std::string &resovledPath)
+bool ResolveLibrary(const std::string& path, std::string& resovledPath)
 {
-    for (auto *libDir: LD_EFFECT_LIBRARY_PATH) {
+    for (auto* libDir : LD_EFFECT_LIBRARY_PATH) {
         std::string candidatePath = std::string(libDir) + "/" + path;
         if (access(candidatePath.c_str(), R_OK) == 0) {
             resovledPath = std::move(candidatePath);
@@ -48,13 +48,12 @@ bool ResolveLibrary(const std::string &path, std::string &resovledPath)
     return false;
 }
 
-static bool LoadLibrary(const std::string &relativePath, std::shared_ptr<AudioEffectLibEntry> &libEntry) noexcept
+static bool LoadLibrary(const std::string& relativePath, std::shared_ptr<AudioEffectLibEntry>& libEntry) noexcept
 {
     std::string absolutePath;
     // find library in adsolutePath
     if (!ResolveLibrary(relativePath, absolutePath)) {
-        AUDIO_ERR_LOG("<log error> find library falied in effect directories: %{public}s",
-            relativePath.c_str());
+        AUDIO_ERR_LOG("<log error> find library falied in effect directories: %{public}s", relativePath.c_str());
         return false;
     }
 
@@ -67,8 +66,8 @@ static bool LoadLibrary(const std::string &relativePath, std::shared_ptr<AudioEf
     }
     dlerror(); // clean existing errors;
 
-    AudioEffectLibrary *audioEffectLibHandle = static_cast<AudioEffectLibrary *>(dlsym(handle,
-        AUDIO_EFFECT_LIBRARY_INFO_SYM_AS_STR));
+    AudioEffectLibrary* audioEffectLibHandle =
+        static_cast<AudioEffectLibrary*>(dlsym(handle, AUDIO_EFFECT_LIBRARY_INFO_SYM_AS_STR));
     if (!audioEffectLibHandle) {
         AUDIO_ERR_LOG("<log error> dlsym failed: error: %{public}s, %{public}p", dlerror(), audioEffectLibHandle);
         dlclose(handle);
@@ -81,9 +80,9 @@ static bool LoadLibrary(const std::string &relativePath, std::shared_ptr<AudioEf
     return true;
 }
 
-static void LoadLibraries(const std::vector<Library> &libs, std::vector<std::shared_ptr<AudioEffectLibEntry>> &libList)
+static void LoadLibraries(const std::vector<Library>& libs, std::vector<std::shared_ptr<AudioEffectLibEntry>>& libList)
 {
-    for (Library library: libs) {
+    for (Library library : libs) {
         AUDIO_INFO_LOG("<log info> loading %{public}s : %{public}s", library.name.c_str(), library.path.c_str());
 
         std::shared_ptr<AudioEffectLibEntry> libEntry = std::make_shared<AudioEffectLibEntry>();
@@ -94,9 +93,9 @@ static void LoadLibraries(const std::vector<Library> &libs, std::vector<std::sha
             AUDIO_ERR_LOG("<log error> loadLibrary fail, please check logs!");
 
             // hisysevent for load engine error
-            std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-                Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_EFFECT_ENGINE_ERROR,
-                Media::MediaMonitor::FAULT_EVENT);
+            std::shared_ptr<Media::MediaMonitor::EventBean> bean =
+                std::make_shared<Media::MediaMonitor::EventBean>(Media::MediaMonitor::AUDIO,
+                    Media::MediaMonitor::LOAD_EFFECT_ENGINE_ERROR, Media::MediaMonitor::FAULT_EVENT);
             bean->Add("ENGINE_TYPE", Media::MediaMonitor::AUDIO_EFFECT_PROCESS_ENGINE);
             Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 
@@ -108,10 +107,10 @@ static void LoadLibraries(const std::vector<Library> &libs, std::vector<std::sha
     }
 }
 
-std::shared_ptr<AudioEffectLibEntry> FindLibrary(const std::string &name,
-    const std::vector<std::shared_ptr<AudioEffectLibEntry>> &libList)
+std::shared_ptr<AudioEffectLibEntry> FindLibrary(
+    const std::string& name, const std::vector<std::shared_ptr<AudioEffectLibEntry>>& libList)
 {
-    for (const std::shared_ptr<AudioEffectLibEntry> &lib : libList) {
+    for (const std::shared_ptr<AudioEffectLibEntry>& lib : libList) {
         if (lib->libraryName == name) {
             return lib;
         }
@@ -120,12 +119,12 @@ std::shared_ptr<AudioEffectLibEntry> FindLibrary(const std::string &name,
     return nullptr;
 }
 
-static bool LoadEffect(const Effect &effect, const std::vector<std::shared_ptr<AudioEffectLibEntry>> &libList)
+static bool LoadEffect(const Effect& effect, const std::vector<std::shared_ptr<AudioEffectLibEntry>>& libList)
 {
     std::shared_ptr<AudioEffectLibEntry> currentLibEntry = FindLibrary(effect.libraryName, libList);
     if (currentLibEntry == nullptr) {
         AUDIO_ERR_LOG("<log error> could not find library %{public}s to load effect %{public}s",
-                      effect.libraryName.c_str(), effect.name.c_str());
+            effect.libraryName.c_str(), effect.name.c_str());
         return false;
     }
     // check effect
@@ -137,18 +136,18 @@ static bool LoadEffect(const Effect &effect, const std::vector<std::shared_ptr<A
     if (ret) {
         currentLibEntry->effectName.push_back(effect.name);
     } else {
-        AUDIO_ERR_LOG("<log error> the effect %{public}s in lib %{public}s, open check file!",
-            effect.name.c_str(), effect.libraryName.c_str());
+        AUDIO_ERR_LOG("<log error> the effect %{public}s in lib %{public}s, open check file!", effect.name.c_str(),
+            effect.libraryName.c_str());
         return false;
     }
 
     return true;
 }
 
-void CheckEffects(const std::vector<Effect> &effects, const std::vector<std::shared_ptr<AudioEffectLibEntry>> &libList,
-    std::vector<Effect> &successEffectList)
+void CheckEffects(const std::vector<Effect>& effects, const std::vector<std::shared_ptr<AudioEffectLibEntry>>& libList,
+    std::vector<Effect>& successEffectList)
 {
-    for (Effect effect: effects) {
+    for (Effect effect : effects) {
         bool ret = LoadEffect(effect, libList);
         if (!ret) {
             AUDIO_ERR_LOG("<log error> LoadEffects have failures, please check log!");
@@ -164,12 +163,10 @@ AudioEffectServer::AudioEffectServer()
     AUDIO_INFO_LOG("AudioEffectServer ctor");
 }
 
-AudioEffectServer::~AudioEffectServer()
-{
-}
+AudioEffectServer::~AudioEffectServer() {}
 
-bool AudioEffectServer::LoadAudioEffects(const std::vector<Library> &libraries, const std::vector<Effect> &effects,
-                                         std::vector<Effect> &successEffectList)
+bool AudioEffectServer::LoadAudioEffects(
+    const std::vector<Library>& libraries, const std::vector<Effect>& effects, std::vector<Effect>& successEffectList)
 {
     // load library
     LoadLibraries(libraries, effectLibEntries_);
@@ -183,10 +180,10 @@ bool AudioEffectServer::LoadAudioEffects(const std::vector<Library> &libraries, 
     }
 }
 
-std::vector<std::shared_ptr<AudioEffectLibEntry>> &AudioEffectServer::GetEffectEntries()
+std::vector<std::shared_ptr<AudioEffectLibEntry>>& AudioEffectServer::GetEffectEntries()
 {
     return effectLibEntries_;
 }
 
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS

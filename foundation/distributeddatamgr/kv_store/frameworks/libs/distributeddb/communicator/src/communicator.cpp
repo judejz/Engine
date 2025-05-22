@@ -19,13 +19,13 @@
 #include "protocol_proto.h"
 
 namespace DistributedDB {
-Communicator::Communicator(CommunicatorAggregator *inCommAggregator, const LabelType &inLabel)
+Communicator::Communicator(CommunicatorAggregator* inCommAggregator, const LabelType& inLabel)
     : commAggrHandle_(inCommAggregator), commLabel_(inLabel)
 {
     RefObject::IncObjRef(commAggrHandle_); // Rely on CommunicatorAggregator, hold its reference.
 }
 
-Communicator:: ~Communicator()
+Communicator::~Communicator()
 {
     RefObject::DecObjRef(commAggrHandle_); // Communicator no longer hold the reference of CommunicatorAggregator.
     onMessageHandle_ = nullptr;
@@ -34,19 +34,19 @@ Communicator:: ~Communicator()
     commAggrHandle_ = nullptr;
 }
 
-int Communicator::RegOnMessageCallback(const OnMessageCallback &onMessage, const Finalizer &inOper)
+int Communicator::RegOnMessageCallback(const OnMessageCallback& onMessage, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> messageHandleLockGuard(messageHandleMutex_);
     return RegCallBack(onMessage, onMessageHandle_, inOper, onMessageFinalizer_);
 }
 
-int Communicator::RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper)
+int Communicator::RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> connectHandleLockGuard(connectHandleMutex_);
     int errCode = RegCallBack(onConnect, onConnectHandle_, inOper, onConnectFinalizer_);
     if (onConnect && errCode == E_OK) {
         // Register action and success
-        for (auto &entry : onlineTargets_) {
+        for (auto& entry : onlineTargets_) {
             LOGI("[Comm][RegConnect] Label=%.3s, online target=%s{private}.", VEC_TO_STR(commLabel_), entry.c_str());
             onConnectHandle_(entry, true);
         }
@@ -54,7 +54,7 @@ int Communicator::RegOnConnectCallback(const OnConnectCallback &onConnect, const
     return errCode;
 }
 
-int Communicator::RegOnSendableCallback(const std::function<void(void)> &onSendable, const Finalizer &inOper)
+int Communicator::RegOnSendableCallback(const std::function<void(void)>& onSendable, const Finalizer& inOper)
 {
     std::lock_guard<std::mutex> sendableHandleLockGuard(sendableHandleMutex_);
     return RegCallBack(onSendable, onSendableHandle_, inOper, onSendableFinalizer_);
@@ -70,12 +70,12 @@ uint32_t Communicator::GetCommunicatorMtuSize() const
     return commAggrHandle_->GetCommunicatorAggregatorMtuSize();
 }
 
-uint32_t Communicator::GetCommunicatorMtuSize(const std::string &target) const
+uint32_t Communicator::GetCommunicatorMtuSize(const std::string& target) const
 {
     return commAggrHandle_->GetCommunicatorAggregatorMtuSize(target);
 }
 
-int Communicator::GetLocalIdentity(std::string &outTarget) const
+int Communicator::GetLocalIdentity(std::string& outTarget) const
 {
     return commAggrHandle_->GetLocalIdentity(outTarget);
 }
@@ -85,23 +85,23 @@ uint32_t Communicator::GetTimeout() const
     return commAggrHandle_->GetCommunicatorAggregatorTimeout();
 }
 
-uint32_t Communicator::GetTimeout(const std::string &target) const
+uint32_t Communicator::GetTimeout(const std::string& target) const
 {
     return commAggrHandle_->GetCommunicatorAggregatorTimeout(target);
 }
 
-bool Communicator::IsDeviceOnline(const std::string &device) const
+bool Communicator::IsDeviceOnline(const std::string& device) const
 {
     return commAggrHandle_->IsDeviceOnline(device);
 }
 
-int Communicator::SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config)
+int Communicator::SendMessage(const std::string& dstTarget, const Message* inMsg, const SendConfig& config)
 {
     return SendMessage(dstTarget, inMsg, config, nullptr);
 }
 
-int Communicator::SendMessage(const std::string &dstTarget, const Message *inMsg, const SendConfig &config,
-    const OnSendEnd &onEnd)
+int Communicator::SendMessage(
+    const std::string& dstTarget, const Message* inMsg, const SendConfig& config, const OnSendEnd& onEnd)
 {
     if (dstTarget.empty() || inMsg == nullptr) {
         return -E_INVALID_ARGS;
@@ -116,7 +116,7 @@ int Communicator::SendMessage(const std::string &dstTarget, const Message *inMsg
     }
     int error = E_OK;
     // if error is not E_OK , null pointer will be returned
-    SerialBuffer *buffer = ProtocolProto::ToSerialBuffer(inMsg, extendHandle, false, error);
+    SerialBuffer* buffer = ProtocolProto::ToSerialBuffer(inMsg, extendHandle, false, error);
     extendHandle = nullptr;
     if (error != E_OK) {
         LOGE("[Comm][Send] Serial fail, label=%.3s, error=%d.", VEC_TO_STR(commLabel_), error);
@@ -130,7 +130,7 @@ int Communicator::SendMessage(const std::string &dstTarget, const Message *inMsg
         return errCode;
     }
 
-    TaskConfig taskConfig {config.nonBlock, config.timeout, inMsg->GetPriority()};
+    TaskConfig taskConfig { config.nonBlock, config.timeout, inMsg->GetPriority() };
     errCode = commAggrHandle_->ScheduleSendTask(dstTarget, buffer, FrameType::APPLICATION_MESSAGE, taskConfig, onEnd);
     if (errCode == E_OK) {
         // if ok, free inMsg, otherwise the caller should take over inMsg
@@ -144,13 +144,13 @@ int Communicator::SendMessage(const std::string &dstTarget, const Message *inMsg
     return errCode;
 }
 
-void Communicator::OnBufferReceive(const std::string &srcTarget, const SerialBuffer *inBuf)
+void Communicator::OnBufferReceive(const std::string& srcTarget, const SerialBuffer* inBuf)
 {
     std::lock_guard<std::mutex> messageHandleLockGuard(messageHandleMutex_);
     if (srcTarget.size() != 0 && inBuf != nullptr && onMessageHandle_) {
         int error = E_OK;
         // if error is not E_OK, null pointer will be returned
-        Message *message = ProtocolProto::ToMessage(inBuf, error);
+        Message* message = ProtocolProto::ToMessage(inBuf, error);
         delete inBuf;
         inBuf = nullptr;
         // message is not nullptr if error is E_OK or error is E_NOT_REGISTER.
@@ -177,7 +177,7 @@ void Communicator::OnBufferReceive(const std::string &srcTarget, const SerialBuf
     }
 }
 
-void Communicator::OnConnectChange(const std::string &target, bool isConnect)
+void Communicator::OnConnectChange(const std::string& target, bool isConnect)
 {
     std::lock_guard<std::mutex> connectHandleLockGuard(connectHandleMutex_);
     if (target.size() == 0) {
@@ -189,8 +189,8 @@ void Communicator::OnConnectChange(const std::string &target, bool isConnect)
     } else {
         onlineTargets_.erase(target);
     }
-    LOGI("[Comm][Connect] Label=%.3s, target=%s{private}, Online=%d", VEC_TO_STR(commLabel_), target.c_str(),
-        isConnect);
+    LOGI(
+        "[Comm][Connect] Label=%.3s, target=%s{private}, Online=%d", VEC_TO_STR(commLabel_), target.c_str(), isConnect);
     if (onConnectHandle_) {
         onConnectHandle_(target, isConnect);
     } else {
@@ -211,22 +211,22 @@ LabelType Communicator::GetCommunicatorLabel() const
     return commLabel_;
 }
 
-int Communicator::GetRemoteCommunicatorVersion(const std::string &target, uint16_t &outVersion) const
+int Communicator::GetRemoteCommunicatorVersion(const std::string& target, uint16_t& outVersion) const
 {
     return commAggrHandle_->GetRemoteCommunicatorVersion(target, outVersion);
 }
 
-void Communicator::TriggerVersionNegotiation(const std::string &dstTarget)
+void Communicator::TriggerVersionNegotiation(const std::string& dstTarget)
 {
     LOGI("[Comm][TrigVer] Do version negotiate with target=%s{private}.", dstTarget.c_str());
     int errCode = E_OK;
-    SerialBuffer *buffer = ProtocolProto::BuildEmptyFrameForVersionNegotiate(errCode);
+    SerialBuffer* buffer = ProtocolProto::BuildEmptyFrameForVersionNegotiate(errCode);
     if (errCode != E_OK) {
         LOGE("[Comm][TrigVer] Build empty frame fail, errCode=%d", errCode);
         return;
     }
 
-    TaskConfig config{true, 0, Priority::HIGH};
+    TaskConfig config { true, 0, Priority::HIGH };
     errCode = commAggrHandle_->ScheduleSendTask(dstTarget, buffer, FrameType::EMPTY, config);
     if (errCode != E_OK) {
         LOGE("[Comm][TrigVer] Send empty frame fail, errCode=%d", errCode);
@@ -236,7 +236,7 @@ void Communicator::TriggerVersionNegotiation(const std::string &dstTarget)
     }
 }
 
-void Communicator::TriggerUnknownMessageFeedback(const std::string &dstTarget, Message* &oriMsg)
+void Communicator::TriggerUnknownMessageFeedback(const std::string& dstTarget, Message*& oriMsg)
 {
     if (oriMsg == nullptr || oriMsg->GetMessageType() != TYPE_REQUEST) {
         LOGI("[Comm][TrigFeedback] Do nothing for unknown message with type not request.");
@@ -251,7 +251,7 @@ void Communicator::TriggerUnknownMessageFeedback(const std::string &dstTarget, M
     oriMsg->SetErrorNo(E_FEEDBACK_UNKNOWN_MESSAGE);
 
     int errCode = E_OK;
-    SerialBuffer *buffer = ProtocolProto::BuildFeedbackMessageFrame(oriMsg, commLabel_, errCode);
+    SerialBuffer* buffer = ProtocolProto::BuildFeedbackMessageFrame(oriMsg, commLabel_, errCode);
     delete oriMsg;
     oriMsg = nullptr;
     if (errCode != E_OK) {
@@ -259,7 +259,7 @@ void Communicator::TriggerUnknownMessageFeedback(const std::string &dstTarget, M
         return;
     }
 
-    TaskConfig config{true, 0, Priority::HIGH};
+    TaskConfig config { true, 0, Priority::HIGH };
     errCode = commAggrHandle_->ScheduleSendTask(dstTarget, buffer, FrameType::APPLICATION_MESSAGE, config);
     if (errCode != E_OK) {
         LOGE("[Comm][TrigFeedback] Send unknown message feedback frame fail, errCode=%d", errCode);

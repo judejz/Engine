@@ -301,8 +301,7 @@ static napi_value JSSnapshotGet(napi_env env, napi_callback_info info)
 
     auto delegate = EngineHelper::GetCurrentDelegateSafely();
     if (!delegate) {
-        TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-            "Can't get delegate of ace_engine. param: %{public}s",
+        TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT, "Can't get delegate of ace_engine. param: %{public}s",
             componentId.c_str());
         auto callback = helper.CreateCallback(&result);
         callback(nullptr, ERROR_CODE_INTERNAL_ERROR, nullptr);
@@ -375,8 +374,7 @@ static napi_value JSSnapshotGetSync(napi_env env, napi_callback_info info)
 
     auto delegate = EngineHelper::GetCurrentDelegateSafely();
     if (!delegate) {
-        TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT,
-            "Can't get delegate of ace_engine. param: %{public}s",
+        TAG_LOGW(AceLogTag::ACE_COMPONENT_SNAPSHOT, "Can't get delegate of ace_engine. param: %{public}s",
             componentId.c_str());
         NapiThrow(env, "Delegate is null", ERROR_CODE_INTERNAL_ERROR);
         napi_close_escapable_handle_scope(env, scope);
@@ -386,19 +384,19 @@ static napi_value JSSnapshotGetSync(napi_env env, napi_callback_info info)
     NG::SnapshotOptions options;
     helper.ParseParamForGet(options);
 
-    auto pair = delegate->GetSyncSnapshot(componentId,  options);
-    
+    auto pair = delegate->GetSyncSnapshot(componentId, options);
+
     switch (pair.first) {
-        case ERROR_CODE_NO_ERROR :
+        case ERROR_CODE_NO_ERROR:
 #ifdef PIXEL_MAP_SUPPORTED
             result = Media::PixelMapNapi::CreatePixelMap(env, pair.second);
 #endif
             break;
-        case ERROR_CODE_INTERNAL_ERROR :
+        case ERROR_CODE_INTERNAL_ERROR:
             napi_get_null(env, &result);
             NapiThrow(env, "Internal error!", ERROR_CODE_INTERNAL_ERROR);
             break;
-        case ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT :
+        case ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT:
             napi_get_null(env, &result);
             NapiThrow(env, "ComponentSnapshot timeout!", ERROR_CODE_COMPONENT_SNAPSHOT_TIMEOUT);
             break;

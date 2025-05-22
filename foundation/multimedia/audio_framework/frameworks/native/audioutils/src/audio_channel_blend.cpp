@@ -30,20 +30,19 @@ AudioBlend::AudioBlend()
 }
 
 AudioBlend::AudioBlend(ChannelBlendMode blendMode, uint8_t format, uint8_t channel)
-    :blendMode_(blendMode), format_(format), channels_(channel)
-{
-}
+    : blendMode_(blendMode), format_(format), channels_(channel)
+{}
 
 void AudioBlend::SetParams(ChannelBlendMode blendMode, uint8_t format, uint8_t channel)
 {
-    AUDIO_DEBUG_LOG("SetParams blendMode_:%{public}d format_:%{public}d channels_:%{public}d",
-        blendMode_, format_, channels_);
+    AUDIO_DEBUG_LOG(
+        "SetParams blendMode_:%{public}d format_:%{public}d channels_:%{public}d", blendMode_, format_, channels_);
     blendMode_ = blendMode;
     format_ = format;
     channels_ = channel;
 }
 
-void AudioBlend::Process(uint8_t *buffer, size_t bufferSize)
+void AudioBlend::Process(uint8_t* buffer, size_t bufferSize)
 {
     switch (format_) {
         case AudioSampleFormat::SAMPLE_U8:
@@ -64,7 +63,7 @@ void AudioBlend::Process(uint8_t *buffer, size_t bufferSize)
 }
 
 template<typename T>
-void AudioBlend::ProcessWithBlendMode(T *buffer, size_t bufferSize)
+void AudioBlend::ProcessWithBlendMode(T* buffer, size_t bufferSize)
 {
     if (channels_ == 0) {
         return;
@@ -87,14 +86,14 @@ void AudioBlend::ProcessWithBlendMode(T *buffer, size_t bufferSize)
     }
 }
 
-template <typename T>
+template<typename T>
 void AudioBlend::BlendLR(T& left, T& right)
 {
     left = left / 2 + right / 2;
     right = left;
 }
 
-template <>
+template<>
 void AudioBlend::BlendLR(int24_t& left, int24_t& right)
 {
     left.value[0] = left.value[0] / 2 + right.value[0] / 2;
@@ -105,8 +104,8 @@ void AudioBlend::BlendLR(int24_t& left, int24_t& right)
     right.value[2] = left.value[2];
 }
 
-template <typename T>
-void AudioBlend::ProcessBlendLRModeWithFormat(T *buffer, size_t count, AudioChannel channel)
+template<typename T>
+void AudioBlend::ProcessBlendLRModeWithFormat(T* buffer, size_t count, AudioChannel channel)
 {
     for (uint32_t i = count; i > 0; i--) {
         switch (channel) {
@@ -133,8 +132,8 @@ void AudioBlend::ProcessBlendLRModeWithFormat(T *buffer, size_t count, AudioChan
     }
 }
 
-template <typename T>
-void AudioBlend::ProcessAllLeftModeWithFormat(T *buffer, size_t count, AudioChannel channel)
+template<typename T>
+void AudioBlend::ProcessAllLeftModeWithFormat(T* buffer, size_t count, AudioChannel channel)
 {
     for (uint32_t i = count; i > 0; i--) {
         switch (channel) {
@@ -161,8 +160,8 @@ void AudioBlend::ProcessAllLeftModeWithFormat(T *buffer, size_t count, AudioChan
     }
 }
 
-template <typename T>
-void AudioBlend::ProcessAllRightModeWithFormat(T *buffer, size_t count, AudioChannel channel)
+template<typename T>
+void AudioBlend::ProcessAllRightModeWithFormat(T* buffer, size_t count, AudioChannel channel)
 {
     for (uint32_t i = count; i > 0; i--) {
         switch (channel) {
@@ -189,19 +188,19 @@ void AudioBlend::ProcessAllRightModeWithFormat(T *buffer, size_t count, AudioCha
     }
 }
 
-template void AudioBlend::ProcessBlendLRModeWithFormat(uint8_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessBlendLRModeWithFormat(int16_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessBlendLRModeWithFormat(int24_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessBlendLRModeWithFormat(int32_t *buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessBlendLRModeWithFormat(uint8_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessBlendLRModeWithFormat(int16_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessBlendLRModeWithFormat(int24_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessBlendLRModeWithFormat(int32_t* buffer, size_t count, AudioChannel channel);
 
-template void AudioBlend::ProcessAllLeftModeWithFormat(uint8_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessAllLeftModeWithFormat(int16_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessAllLeftModeWithFormat(int24_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessAllLeftModeWithFormat(int32_t *buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllLeftModeWithFormat(uint8_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllLeftModeWithFormat(int16_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllLeftModeWithFormat(int24_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllLeftModeWithFormat(int32_t* buffer, size_t count, AudioChannel channel);
 
-template void AudioBlend::ProcessAllRightModeWithFormat(uint8_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessAllRightModeWithFormat(int16_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessAllRightModeWithFormat(int24_t *buffer, size_t count, AudioChannel channel);
-template void AudioBlend::ProcessAllRightModeWithFormat(int32_t *buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllRightModeWithFormat(uint8_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllRightModeWithFormat(int16_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllRightModeWithFormat(int24_t* buffer, size_t count, AudioChannel channel);
+template void AudioBlend::ProcessAllRightModeWithFormat(int32_t* buffer, size_t count, AudioChannel channel);
 } // namespace AudioStandard
 } // namespace OHOS

@@ -38,22 +38,22 @@ class AudioBlend {
 public:
     AudioBlend();
     AudioBlend(ChannelBlendMode blendMode, uint8_t format, uint8_t channel);
-    void Process(uint8_t *buffer, size_t bufferSize);
+    void Process(uint8_t* buffer, size_t bufferSize);
     void SetParams(ChannelBlendMode blendMode, uint8_t format, uint8_t channel);
 
 private:
-    template <typename T>
-    void BlendLR(T& left, T& right);
-    template <>
-    void BlendLR(int24_t& left, int24_t& right);
-    template <typename T>
-    void ProcessBlendLRModeWithFormat(T *buffer, size_t count, AudioChannel channel);
-    template <typename T>
-    void ProcessAllLeftModeWithFormat(T *buffer, size_t count, AudioChannel channel);
-    template <typename T>
-    void ProcessAllRightModeWithFormat(T *buffer, size_t count, AudioChannel channel);
     template<typename T>
-    void ProcessWithBlendMode(T *buffer, size_t bufferSize);
+    void BlendLR(T& left, T& right);
+    template<>
+    void BlendLR(int24_t& left, int24_t& right);
+    template<typename T>
+    void ProcessBlendLRModeWithFormat(T* buffer, size_t count, AudioChannel channel);
+    template<typename T>
+    void ProcessAllLeftModeWithFormat(T* buffer, size_t count, AudioChannel channel);
+    template<typename T>
+    void ProcessAllRightModeWithFormat(T* buffer, size_t count, AudioChannel channel);
+    template<typename T>
+    void ProcessWithBlendMode(T* buffer, size_t bufferSize);
 
     ChannelBlendMode blendMode_;
     uint8_t format_;

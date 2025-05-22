@@ -28,7 +28,7 @@ public:
      * note that term **CodeEnumType** should not be changed
      */
     using CodeEnumType = IApplicationAgentInterfaceCode;
-    static inline const std::string codeEnumTypeName_{"IApplicationAgentInterfaceCode"};
+    static inline const std::string codeEnumTypeName_ { "IApplicationAgentInterfaceCode" };
 
     /* specify constructor and destructor here */
     IApplicationAgentInterfaceCodeAccessVerifier();

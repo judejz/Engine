@@ -26,7 +26,7 @@ NetDnsResultCallbackStub::NetDnsResultCallbackStub()
 }
 
 int32_t NetDnsResultCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETNATIVE_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NetDnsResultCallbackStub::GetDescriptor();
@@ -48,12 +48,12 @@ int32_t NetDnsResultCallbackStub::OnRemoteRequest(
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetDnsResultCallbackStub::CmdDnsResultReport(MessageParcel &data, MessageParcel &reply)
+int32_t NetDnsResultCallbackStub::CmdDnsResultReport(MessageParcel& data, MessageParcel& reply)
 {
     std::list<NetDnsResultReport> dnsResultReport;
 
     uint32_t size = data.ReadUint32();
-    
+
     for (uint32_t i = 0; i < size; ++i) {
         NetDnsResultReport report;
         if (!NetDnsResultReport::Unmarshalling(data, report)) {

@@ -1011,7 +1011,7 @@ HWTEST_F(FrameNodeTestNg, FindChildByNameTest002, TestSize.Level1)
 
 /**
  * @tc.name: SetOnSizeChangeCallback001
- * @tc.desc: Test SetOnSizeChangeCallback 
+ * @tc.desc: Test SetOnSizeChangeCallback
  * @tc.type: FUNC
  */
 HWTEST_F(FrameNodeTestNg, SetOnSizeChangeCallback001, TestSize.Level1)
@@ -1254,7 +1254,7 @@ HWTEST_F(FrameNodeTestNg, GetPreviewOptionFromModifier001, TestSize.Level1)
     /**
      * @tc.steps: step3. set opacity.
      */
-    dragPreviewOption.options.opacity= -50.0f;
+    dragPreviewOption.options.opacity = -50.0f;
     frameNode->SetDragPreviewOptions(dragPreviewOption);
     /**
      * @tc.steps: step4. call UpdatePreviewOptionFromModifier
@@ -1379,7 +1379,7 @@ HWTEST_F(FrameNodeTestNg, GetPreviewOptionFromModifier004, TestSize.Level1)
     /**
      * @tc.steps: step3. set opacity.
      */
-    dragPreviewOption.options.opacity= 0.0f;
+    dragPreviewOption.options.opacity = 0.0f;
     frameNode->SetDragPreviewOptions(dragPreviewOption);
     /**
      * @tc.steps: step4. call UpdatePreviewOptionFromModifier
@@ -1680,7 +1680,7 @@ HWTEST_F(FrameNodeTestNg, GetPreviewOptionFromModifier011, TestSize.Level1)
     /**
      * @tc.steps: step3. set opacity.
      */
-    dragPreviewOption.options.opacity= 2.0f;
+    dragPreviewOption.options.opacity = 2.0f;
     frameNode->SetDragPreviewOptions(dragPreviewOption);
     /**
      * @tc.steps: step4. call UpdatePreviewOptionFromModifier
@@ -1717,7 +1717,7 @@ HWTEST_F(FrameNodeTestNg, GetPreviewOptionFromModifier012, TestSize.Level1)
     /**
      * @tc.steps: step3. set opacity.
      */
-    dragPreviewOption.options.opacity= 50.0f;
+    dragPreviewOption.options.opacity = 50.0f;
     frameNode->SetDragPreviewOptions(dragPreviewOption);
     /**
      * @tc.steps: step4. call UpdatePreviewOptionFromModifier
@@ -1754,7 +1754,7 @@ HWTEST_F(FrameNodeTestNg, GetPreviewOptionFromModifier013, TestSize.Level1)
     /**
      * @tc.steps: step3. set opacity.
      */
-    dragPreviewOption.options.opacity= 60.0f;
+    dragPreviewOption.options.opacity = 60.0f;
     frameNode->SetDragPreviewOptions(dragPreviewOption);
     /**
      * @tc.steps: step4. call UpdatePreviewOptionFromModifier
@@ -1791,7 +1791,7 @@ HWTEST_F(FrameNodeTestNg, GetPreviewOptionFromModifier014, TestSize.Level1)
     /**
      * @tc.steps: step3. set opacity.
      */
-    dragPreviewOption.options.opacity= -60.0f;
+    dragPreviewOption.options.opacity = -60.0f;
     frameNode->SetDragPreviewOptions(dragPreviewOption);
     /**
      * @tc.steps: step4. call UpdatePreviewOptionFromModifier

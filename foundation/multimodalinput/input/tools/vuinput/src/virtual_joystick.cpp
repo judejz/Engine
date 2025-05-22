@@ -25,27 +25,19 @@ constexpr int32_t ABS_MAX_RZ = 255;
 constexpr int32_t ABS_FLAT_RZ = 15;
 constexpr int32_t ABS_MIN_HAT = -1;
 
-AbsInfo absInfos[] = {
-    { ABS_X, 0, ABS_MAX_XY, ABS_FUZZ, ABS_FLAT },
-    { ABS_Y, 0, ABS_MAX_XY, ABS_FUZZ, ABS_FLAT },
-    { ABS_RZ, 0, ABS_MAX_RZ, 0, ABS_FLAT_RZ },
-    { ABS_THROTTLE, 0, ABS_MAX_RZ, 0, ABS_FLAT_RZ },
-    { ABS_HAT0X, ABS_MIN_HAT, 1, 0, 0 },
-    { ABS_HAT0Y, ABS_MIN_HAT, 1, 0, 0 }
-};
+AbsInfo absInfos[] = { { ABS_X, 0, ABS_MAX_XY, ABS_FUZZ, ABS_FLAT }, { ABS_Y, 0, ABS_MAX_XY, ABS_FUZZ, ABS_FLAT },
+    { ABS_RZ, 0, ABS_MAX_RZ, 0, ABS_FLAT_RZ }, { ABS_THROTTLE, 0, ABS_MAX_RZ, 0, ABS_FLAT_RZ },
+    { ABS_HAT0X, ABS_MIN_HAT, 1, 0, 0 }, { ABS_HAT0Y, ABS_MIN_HAT, 1, 0, 0 } };
 } // namespace
 
 VirtualJoystick::VirtualJoystick() : VirtualDevice("Virtual Joystick", BUS_USB, 0x44f, 0xb10a)
 {
     eventTypes_ = { EV_KEY, EV_ABS };
     abs_ = { ABS_X, ABS_Y, ABS_RZ, ABS_THROTTLE, ABS_HAT0X, ABS_HAT0Y };
-    keys_ = {
-        BTN_TRIGGER, BTN_THUMB, BTN_THUMB2, BTN_TOP, BTN_TOP2,
-        BTN_PINKIE, BTN_BASE, BTN_BASE2, BTN_BASE3, BTN_BASE4,
-        BTN_BASE5, BTN_BASE6, BTN_DEAD
-    };
+    keys_ = { BTN_TRIGGER, BTN_THUMB, BTN_THUMB2, BTN_TOP, BTN_TOP2, BTN_PINKIE, BTN_BASE, BTN_BASE2, BTN_BASE3,
+        BTN_BASE4, BTN_BASE5, BTN_BASE6, BTN_DEAD };
 
-    for (const auto &item : absInfos) {
+    for (const auto& item : absInfos) {
         SetAbsValue(item);
     }
 }

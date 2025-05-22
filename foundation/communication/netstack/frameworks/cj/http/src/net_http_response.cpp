@@ -22,14 +22,14 @@
 namespace OHOS::NetStack::Http {
 HttpResponse::HttpResponse() : responseCode_(0) {}
 
-void HttpResponse::AppendResult(const void *data, size_t length)
+void HttpResponse::AppendResult(const void* data, size_t length)
 {
-    result_.append(static_cast<const char *>(data), length);
+    result_.append(static_cast<const char*>(data), length);
 }
 
-void HttpResponse::AppendRawHeader(const void *data, size_t length)
+void HttpResponse::AppendRawHeader(const void* data, size_t length)
 {
-    rawHeader_.append(static_cast<const char *>(data), length);
+    rawHeader_.append(static_cast<const char*>(data), length);
 }
 
 void HttpResponse::SetResponseCode(uint32_t responseCode)
@@ -40,7 +40,7 @@ void HttpResponse::SetResponseCode(uint32_t responseCode)
 void HttpResponse::ParseHeaders()
 {
     std::vector<std::string> vec = CommonUtils::Split(rawHeader_, HTTP_LINE_SEPARATOR);
-    for (const auto &header : vec) {
+    for (const auto& header : vec) {
         if (CommonUtils::Strip(header).empty()) {
             continue;
         }
@@ -49,8 +49,7 @@ void HttpResponse::ParseHeaders()
             NETSTACK_LOGI("HEAD: %{public}s", CommonUtils::Strip(header).c_str());
             continue;
         }
-        if (CommonUtils::ToLower(CommonUtils::Strip(header.substr(0, index))) ==
-            RESPONSE_KEY_SET_COOKIE) {
+        if (CommonUtils::ToLower(CommonUtils::Strip(header.substr(0, index))) == RESPONSE_KEY_SET_COOKIE) {
             setCookie_.push_back(CommonUtils::Strip(header.substr(index + 1)));
             continue;
         }
@@ -59,12 +58,12 @@ void HttpResponse::ParseHeaders()
     }
 }
 
-void HttpResponse::AppendCookies(const void *data, size_t length)
+void HttpResponse::AppendCookies(const void* data, size_t length)
 {
-    cookies_.append(static_cast<const char *>(data), length);
+    cookies_.append(static_cast<const char*>(data), length);
 }
 
-const std::string &HttpResponse::GetResult() const
+const std::string& HttpResponse::GetResult() const
 {
     return result_;
 }
@@ -74,62 +73,62 @@ uint32_t HttpResponse::GetResponseCode() const
     return responseCode_;
 }
 
-const std::map<std::string, std::string> &HttpResponse::GetHeader() const
+const std::map<std::string, std::string>& HttpResponse::GetHeader() const
 {
     return header_;
 }
 
-const std::vector<std::string> &HttpResponse::GetsetCookie() const
+const std::vector<std::string>& HttpResponse::GetsetCookie() const
 {
     return setCookie_;
 }
 
-const std::string &HttpResponse::GetCookies() const
+const std::string& HttpResponse::GetCookies() const
 {
     return cookies_;
 }
 
-void HttpResponse::SetRawHeader(const std::string &header)
+void HttpResponse::SetRawHeader(const std::string& header)
 {
     rawHeader_ = header;
 }
 
-const std::string &HttpResponse::GetRawHeader() const
+const std::string& HttpResponse::GetRawHeader() const
 {
     return rawHeader_;
 }
 
-void HttpResponse::SetResult(const std::string &res)
+void HttpResponse::SetResult(const std::string& res)
 {
     result_ = res;
 }
 
-void HttpResponse::SetCookies(const std::string &cookies)
+void HttpResponse::SetCookies(const std::string& cookies)
 {
     cookies_ = cookies;
 }
 
-void HttpResponse::SetResponseTime(const std::string &time)
+void HttpResponse::SetResponseTime(const std::string& time)
 {
     responseTime_ = time;
 }
 
-const std::string &HttpResponse::GetResponseTime() const
+const std::string& HttpResponse::GetResponseTime() const
 {
     return responseTime_;
 }
 
-void HttpResponse::SetRequestTime(const std::string &time)
+void HttpResponse::SetRequestTime(const std::string& time)
 {
     requestTime_ = time;
 }
 
-const std::string &HttpResponse::GetRequestTime() const
+const std::string& HttpResponse::GetRequestTime() const
 {
     return requestTime_;
 }
 
-void HttpResponse::SetWarning(const std::string &val)
+void HttpResponse::SetWarning(const std::string& val)
 {
     header_[WARNING] = val;
 }

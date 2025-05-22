@@ -29,9 +29,10 @@ public:
     void OnRequestCallBack(const AAFwk::Want& want, const std::string& name, const std::string& data) override;
     void OnReturnRequest(const AAFwk::Want& want, const std::string& source, const std::string& data,
         const std::string& extraData) override;
+
 private:
     static inline BrokerDelegator<UIServiceProxy> delegator_;
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // OHOS_AAFWK_UI_SERVICE_PROXY_H
+} // namespace Ace
+} // namespace OHOS
+#endif // OHOS_AAFWK_UI_SERVICE_PROXY_H

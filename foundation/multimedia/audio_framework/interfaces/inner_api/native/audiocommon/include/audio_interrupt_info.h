@@ -23,11 +23,7 @@ namespace OHOS {
 namespace AudioStandard {
 static constexpr int32_t MAX_SOURCE_TYPE_NUM = 20;
 
-enum ActionTarget {
-    CURRENT = 0,
-    INCOMING,
-    BOTH
-};
+enum ActionTarget { CURRENT = 0, INCOMING, BOTH };
 
 enum AudioFocuState {
     ACTIVE = 0,
@@ -37,10 +33,7 @@ enum AudioFocuState {
     PLACEHOLDER = 4,
 };
 
-enum InterruptMode {
-    SHARE_MODE = 0,
-    INDEPENDENT_MODE = 1
-};
+enum InterruptMode { SHARE_MODE = 0, INDEPENDENT_MODE = 1 };
 
 /**
  * Enumerates the audio interrupt request type.
@@ -52,10 +45,7 @@ enum InterruptRequestType {
 /**
  * Enumerates audio interrupt request result type.
  */
-enum InterruptRequestResultType {
-    INTERRUPT_REQUEST_GRANT = 0,
-    INTERRUPT_REQUEST_REJECT = 1
-};
+enum InterruptRequestResultType { INTERRUPT_REQUEST_GRANT = 0, INTERRUPT_REQUEST_REJECT = 1 };
 
 enum InterruptType {
     INTERRUPT_TYPE_BEGIN = 1,
@@ -113,10 +103,7 @@ enum AudioInterruptChangeType {
 
 // Below APIs are added to handle compilation error in call manager
 // Once call manager adapt to new interrupt APIs, this will be removed
-enum InterruptActionType {
-    TYPE_ACTIVATED = 0,
-    TYPE_INTERRUPT = 1
-};
+enum InterruptActionType { TYPE_ACTIVATED = 0, TYPE_INTERRUPT = 1 };
 
 struct InterruptAction {
     InterruptActionType actionType;
@@ -140,17 +127,17 @@ struct AudioFocusType {
     AudioStreamType streamType;
     SourceType sourceType;
     bool isPlay;
-    bool operator==(const AudioFocusType &value) const
+    bool operator==(const AudioFocusType& value) const
     {
         return streamType == value.streamType && sourceType == value.sourceType && isPlay == value.isPlay;
     }
 
-    bool operator<(const AudioFocusType &value) const
+    bool operator<(const AudioFocusType& value) const
     {
         return streamType < value.streamType || (streamType == value.streamType && sourceType < value.sourceType);
     }
 
-    bool operator>(const AudioFocusType &value) const
+    bool operator>(const AudioFocusType& value) const
     {
         return streamType > value.streamType || (streamType == value.streamType && sourceType > value.sourceType);
     }
@@ -165,15 +152,16 @@ public:
     bool pauseWhenDucked = false;
     int32_t pid { -1 };
     InterruptMode mode { SHARE_MODE };
-    bool parallelPlayFlag {false};
+    bool parallelPlayFlag { false };
     AudioFocusConcurrency currencySources;
 
     AudioInterrupt() = default;
-    AudioInterrupt(StreamUsage streamUsage_, ContentType contentType_, AudioFocusType audioFocusType_,
-        uint32_t sessionId_) : streamUsage(streamUsage_), contentType(contentType_), audioFocusType(audioFocusType_),
-        sessionId(sessionId_) {}
+    AudioInterrupt(
+        StreamUsage streamUsage_, ContentType contentType_, AudioFocusType audioFocusType_, uint32_t sessionId_)
+        : streamUsage(streamUsage_), contentType(contentType_), audioFocusType(audioFocusType_), sessionId(sessionId_)
+    {}
     ~AudioInterrupt() = default;
-    static bool Marshalling(Parcel &parcel, const AudioInterrupt &interrupt)
+    static bool Marshalling(Parcel& parcel, const AudioInterrupt& interrupt)
     {
         bool res = parcel.WriteInt32(static_cast<int32_t>(interrupt.streamUsage));
         res = res && parcel.WriteInt32(static_cast<int32_t>(interrupt.contentType));
@@ -192,7 +180,7 @@ public:
         }
         return res;
     }
-    static void Unmarshalling(Parcel &parcel, AudioInterrupt &interrupt)
+    static void Unmarshalling(Parcel& parcel, AudioInterrupt& interrupt)
     {
         interrupt.streamUsage = static_cast<StreamUsage>(parcel.ReadInt32());
         interrupt.contentType = static_cast<ContentType>(parcel.ReadInt32());

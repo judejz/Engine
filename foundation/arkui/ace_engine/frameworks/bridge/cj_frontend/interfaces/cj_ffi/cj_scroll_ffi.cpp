@@ -185,11 +185,10 @@ void FfiOHOSAceFrameworkScrollScrollBarColor(uint32_t color)
     ScrollModel::GetInstance()->SetScrollBarColor(Color(color));
 }
 
-
 void FfiOHOSAceFrameworkScrollSetOnScrollFrameBegin(double (*callback)(double offset, int32_t state))
 {
-    auto lambda = [callback = CJLambda::Create(callback)](const Dimension& offset, const ScrollState& state)
-     -> ScrollFrameResult {
+    auto lambda = [callback = CJLambda::Create(callback)](
+                      const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         auto res = callback(offset.Value(), static_cast<int32_t>(state));
         ScrollFrameResult scrollRes { .offset = Dimension { res, DimensionUnit::VP } };
         return scrollRes;
@@ -205,8 +204,8 @@ void FfiOHOSAceFrameworkScrollScrollBarWidth(double width, int32_t unit)
 
 void FfiOHOSAceFrameworkScrollNestedScroll(int32_t scrollForward, int32_t scrollBackward)
 {
-    NestedScrollOptions localNestedScrollOptions = {.forward = NestedScrollMode(scrollForward),
-        .backward = NestedScrollMode(scrollBackward)};
+    NestedScrollOptions localNestedScrollOptions = { .forward = NestedScrollMode(scrollForward),
+        .backward = NestedScrollMode(scrollBackward) };
     ScrollModel::GetInstance()->SetNestedScroll(localNestedScrollOptions);
 }
 
@@ -264,8 +263,7 @@ void FfiOHOSAceFrameworkScrollerScrollToByCurve(
     }
 }
 
-void FfiOHOSAceFrameworkScrollerScrollBy(
-    int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit)
+void FfiOHOSAceFrameworkScrollerScrollBy(int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit)
 {
     Dimension xValue(xOffset, static_cast<DimensionUnit>(xUnit));
     Dimension yValue(yOffset, static_cast<DimensionUnit>(yUnit));

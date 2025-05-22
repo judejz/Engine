@@ -147,6 +147,6 @@ HWTEST(TestSyncManager, sync_manager_life_func, TestSize.Level1)
     int64_t seekTime = syncManager->GetSeekTime();
     ASSERT_NE(seekTime, 0);
 }
-}  // namespace Test
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

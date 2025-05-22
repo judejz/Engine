@@ -36,14 +36,8 @@ struct AsyncIdInfo {
 
 class NativeCallbackScope {
 public:
-    enum Flags {
-        NO_FLAGS = 0,
-        SKIP_ASYNC_HOOKS = 1,
-        SKIP_TASK_QUEUES = 2
-    };
-    NativeCallbackScope(NativeEngine* env,
-                        const AsyncIdInfo& asyncIdInfo,
-                        int flags = NO_FLAGS);
+    enum Flags { NO_FLAGS = 0, SKIP_ASYNC_HOOKS = 1, SKIP_TASK_QUEUES = 2 };
+    NativeCallbackScope(NativeEngine* env, const AsyncIdInfo& asyncIdInfo, int flags = NO_FLAGS);
     virtual ~NativeCallbackScope();
     void Close();
 
@@ -60,7 +54,7 @@ private:
     bool closed_ = false;
     bool failed_ = false;
     NativeEngine* env_ = nullptr;
-    AsyncIdInfo asyncIdInfo_ = {0, 0};
+    AsyncIdInfo asyncIdInfo_ = { 0, 0 };
     bool skipHooks_ = false;
     bool skipTaskQueues_ = false;
     bool pushedIds_ = false;

@@ -35,8 +35,9 @@ public:
      * @param functionType The function type, async or sync
      * @return The resource if resource exist, else errcode and errmessage.
      */
-    napi_value ContextGetResource(napi_env env, napi_callback_info info, const std::string &functionName,
-        FunctionType functionType);
+    napi_value ContextGetResource(
+        napi_env env, napi_callback_info info, const std::string& functionName, FunctionType functionType);
+
 private:
     std::shared_ptr<ResourceManagerNapiBase> napiBase_;
 };

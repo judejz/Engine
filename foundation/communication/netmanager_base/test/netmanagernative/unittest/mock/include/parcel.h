@@ -30,11 +30,11 @@ public:
 
     virtual bool WriteBool(bool) = 0;
 
-    virtual bool WriteString(const std::string &) = 0;
+    virtual bool WriteString(const std::string&) = 0;
 
     virtual bool ReadUint32(uint32_t) = 0;
 
-    virtual bool ReadString(const std::string &) = 0;
+    virtual bool ReadString(const std::string&) = 0;
 
     virtual bool ReadUint16(uint16_t) = 0;
 
@@ -45,7 +45,7 @@ class Parcelable {
 public:
     Parcelable() = default;
     virtual ~Parcelable() = default;
-    virtual bool Marshalling(Parcel &parcel) const = 0;
+    virtual bool Marshalling(Parcel& parcel) const = 0;
 };
-}  // namespace OHOS::NetsysNative
+} // namespace OHOS::NetsysNative
 #endif

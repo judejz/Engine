@@ -31,20 +31,11 @@
 
 namespace DistributedDB {
 AbilitySyncRequestPacket::AbilitySyncRequestPacket()
-    : protocolVersion_(ABILITY_SYNC_VERSION_V1),
-      sendCode_(E_OK),
-      softwareVersion_(SOFTWARE_VERSION_CURRENT),
-      secLabel_(0),
-      secFlag_(0),
-      schemaType_(0),
-      dbCreateTime_(0),
-      schemaVersion_(0)
-{
-}
+    : protocolVersion_(ABILITY_SYNC_VERSION_V1), sendCode_(E_OK), softwareVersion_(SOFTWARE_VERSION_CURRENT),
+      secLabel_(0), secFlag_(0), schemaType_(0), dbCreateTime_(0), schemaVersion_(0)
+{}
 
-AbilitySyncRequestPacket::~AbilitySyncRequestPacket()
-{
-}
+AbilitySyncRequestPacket::~AbilitySyncRequestPacket() {}
 
 void AbilitySyncRequestPacket::SetProtocolVersion(uint32_t protocolVersion)
 {
@@ -76,7 +67,7 @@ uint32_t AbilitySyncRequestPacket::GetSoftwareVersion() const
     return softwareVersion_;
 }
 
-void AbilitySyncRequestPacket::SetSchema(const std::string &schema)
+void AbilitySyncRequestPacket::SetSchema(const std::string& schema)
 {
     schema_ = schema;
 }
@@ -130,7 +121,7 @@ uint32_t AbilitySyncRequestPacket::CalculateLen() const
 {
     uint64_t len = 0;
     len += Parcel::GetUInt32Len(); // protocolVersion_
-    len += Parcel::GetIntLen(); // sendCode_
+    len += Parcel::GetIntLen();    // sendCode_
     len += Parcel::GetUInt32Len(); // softwareVersion_
     uint32_t schemaLen = Parcel::GetStringLen(schema_);
     if (schemaLen == 0) {
@@ -138,12 +129,12 @@ uint32_t AbilitySyncRequestPacket::CalculateLen() const
         return 0;
     }
     len += schemaLen;
-    len += Parcel::GetIntLen(); // secLabel_
-    len += Parcel::GetIntLen(); // secFlag_
-    len += Parcel::GetUInt32Len(); // schemaType_
-    len += Parcel::GetUInt64Len(); // dbCreateTime_
+    len += Parcel::GetIntLen();                 // secLabel_
+    len += Parcel::GetIntLen();                 // secFlag_
+    len += Parcel::GetUInt32Len();              // schemaType_
+    len += Parcel::GetUInt64Len();              // dbCreateTime_
     len += DbAbility::CalculateLen(dbAbility_); // dbAbility_
-    len += Parcel::GetUInt64Len(); // schema version add in 109
+    len += Parcel::GetUInt64Len();              // schema version add in 109
     // the reason why not 8-byte align is that old version is not 8-byte align
     // so it is not possible to set 8-byte align for high version.
     if (len > INT32_MAX) {
@@ -158,7 +149,7 @@ DbAbility AbilitySyncRequestPacket::GetDbAbility() const
     return dbAbility_;
 }
 
-void AbilitySyncRequestPacket::SetDbAbility(const DbAbility &dbAbility)
+void AbilitySyncRequestPacket::SetDbAbility(const DbAbility& dbAbility)
 {
     dbAbility_ = dbAbility;
 }
@@ -174,22 +165,12 @@ uint64_t AbilitySyncRequestPacket::GetSchemaVersion() const
 }
 
 AbilitySyncAckPacket::AbilitySyncAckPacket()
-    : protocolVersion_(ABILITY_SYNC_VERSION_V1),
-      softwareVersion_(SOFTWARE_VERSION_CURRENT),
-      ackCode_(E_OK),
-      secLabel_(0),
-      secFlag_(0),
-      schemaType_(0),
-      permitSync_(0),
-      requirePeerConvert_(0),
-      dbCreateTime_(0),
+    : protocolVersion_(ABILITY_SYNC_VERSION_V1), softwareVersion_(SOFTWARE_VERSION_CURRENT), ackCode_(E_OK),
+      secLabel_(0), secFlag_(0), schemaType_(0), permitSync_(0), requirePeerConvert_(0), dbCreateTime_(0),
       schemaVersion_(0)
-{
-}
+{}
 
-AbilitySyncAckPacket::~AbilitySyncAckPacket()
-{
-}
+AbilitySyncAckPacket::~AbilitySyncAckPacket() {}
 
 void AbilitySyncAckPacket::SetProtocolVersion(uint32_t protocolVersion)
 {
@@ -221,7 +202,7 @@ int32_t AbilitySyncAckPacket::GetAckCode() const
     return ackCode_;
 }
 
-void AbilitySyncAckPacket::SetSchema(const std::string &schema)
+void AbilitySyncAckPacket::SetSchema(const std::string& schema)
 {
     schema_ = schema;
 }
@@ -313,12 +294,12 @@ uint32_t AbilitySyncAckPacket::CalculateLen() const
         return 0;
     }
     len += schemaLen;
-    len += Parcel::GetIntLen(); // secLabel_
-    len += Parcel::GetIntLen(); // secFlag_
-    len += Parcel::GetUInt32Len(); // schemaType_
-    len += Parcel::GetUInt32Len(); // permitSync_
-    len += Parcel::GetUInt32Len(); // requirePeerConvert_
-    len += Parcel::GetUInt64Len(); // dbCreateTime_
+    len += Parcel::GetIntLen();                 // secLabel_
+    len += Parcel::GetIntLen();                 // secFlag_
+    len += Parcel::GetUInt32Len();              // schemaType_
+    len += Parcel::GetUInt32Len();              // permitSync_
+    len += Parcel::GetUInt32Len();              // requirePeerConvert_
+    len += Parcel::GetUInt64Len();              // dbCreateTime_
     len += DbAbility::CalculateLen(dbAbility_); // dbAbility_
     len += SchemaNegotiate::CalculateParcelLen(relationalSyncOpinion_);
     len += Parcel::GetUInt64Len(); // schemaVersion_
@@ -334,12 +315,12 @@ DbAbility AbilitySyncAckPacket::GetDbAbility() const
     return dbAbility_;
 }
 
-void AbilitySyncAckPacket::SetDbAbility(const DbAbility &dbAbility)
+void AbilitySyncAckPacket::SetDbAbility(const DbAbility& dbAbility)
 {
     dbAbility_ = dbAbility;
 }
 
-void AbilitySyncAckPacket::SetRelationalSyncOpinion(const RelationalSyncOpinion &relationalSyncOpinion)
+void AbilitySyncAckPacket::SetRelationalSyncOpinion(const RelationalSyncOpinion& relationalSyncOpinion)
 {
     relationalSyncOpinion_ = relationalSyncOpinion;
 }
@@ -350,12 +331,8 @@ RelationalSyncOpinion AbilitySyncAckPacket::GetRelationalSyncOpinion() const
 }
 
 AbilitySync::AbilitySync()
-    : communicator_(nullptr),
-      storageInterface_(nullptr),
-      metadata_(nullptr),
-      syncFinished_(false)
-{
-}
+    : communicator_(nullptr), storageInterface_(nullptr), metadata_(nullptr), syncFinished_(false)
+{}
 
 AbilitySync::~AbilitySync()
 {
@@ -364,8 +341,8 @@ AbilitySync::~AbilitySync()
     metadata_ = nullptr;
 }
 
-int AbilitySync::Initialize(ICommunicator *inCommunicator, ISyncInterface *inStorage,
-    const std::shared_ptr<Metadata> &inMetadata, const std::string &deviceId)
+int AbilitySync::Initialize(ICommunicator* inCommunicator, ISyncInterface* inStorage,
+    const std::shared_ptr<Metadata>& inMetadata, const std::string& deviceId)
 {
     if (inCommunicator == nullptr || inStorage == nullptr || deviceId.empty() || inMetadata == nullptr) {
         return -E_INVALID_ARGS;
@@ -378,14 +355,14 @@ int AbilitySync::Initialize(ICommunicator *inCommunicator, ISyncInterface *inSto
 }
 
 int AbilitySync::SyncStart(uint32_t sessionId, uint32_t sequenceId, uint16_t remoteCommunicatorVersion,
-    const CommErrHandler &handler, const ISyncTaskContext *context)
+    const CommErrHandler& handler, const ISyncTaskContext* context)
 {
     AbilitySyncRequestPacket packet;
     int errCode = SetAbilityRequestBodyInfo(remoteCommunicatorVersion, context, packet);
     if (errCode != E_OK) {
         return errCode;
     }
-    Message *message = new (std::nothrow) Message(ABILITY_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(ABILITY_SYNC_MESSAGE);
     if (message == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -411,13 +388,13 @@ int AbilitySync::SyncStart(uint32_t sessionId, uint32_t sequenceId, uint16_t rem
     return errCode;
 }
 
-int AbilitySync::AckRecv(const Message *message, ISyncTaskContext *context)
+int AbilitySync::AckRecv(const Message* message, ISyncTaskContext* context)
 {
     int errCode = AckMsgCheck(message, context);
     if (errCode != E_OK) {
         return errCode;
     }
-    const AbilitySyncAckPacket *packet = message->GetObject<AbilitySyncAckPacket>();
+    const AbilitySyncAckPacket* packet = message->GetObject<AbilitySyncAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -428,9 +405,9 @@ int AbilitySync::AckRecv(const Message *message, ISyncTaskContext *context)
     } else {
         std::string schema = packet->GetSchema();
         uint8_t schemaType = packet->GetSchemaType();
-        bool isCompatible = static_cast<SyncGenericInterface *>(storageInterface_)->CheckCompatible(schema, schemaType);
+        bool isCompatible = static_cast<SyncGenericInterface*>(storageInterface_)->CheckCompatible(schema, schemaType);
         if (!isCompatible) {
-            (static_cast<SingleVerSyncTaskContext *>(context))->SetTaskErrCode(-E_SCHEMA_MISMATCH);
+            (static_cast<SingleVerSyncTaskContext*>(context))->SetTaskErrCode(-E_SCHEMA_MISMATCH);
             LOGE("[AbilitySync][AckRecv] scheme check failed");
             return -E_SCHEMA_MISMATCH;
         }
@@ -440,12 +417,12 @@ int AbilitySync::AckRecv(const Message *message, ISyncTaskContext *context)
     return errCode;
 }
 
-int AbilitySync::RequestRecv(const Message *message, ISyncTaskContext *context)
+int AbilitySync::RequestRecv(const Message* message, ISyncTaskContext* context)
 {
     if (message == nullptr || context == nullptr) {
         return -E_INVALID_ARGS;
     }
-    const AbilitySyncRequestPacket *packet = message->GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet = message->GetObject<AbilitySyncRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -458,16 +435,16 @@ int AbilitySync::RequestRecv(const Message *message, ISyncTaskContext *context)
 
     std::string schema = packet->GetSchema();
     uint8_t schemaType = packet->GetSchemaType();
-    bool isCompatible = static_cast<SyncGenericInterface *>(storageInterface_)->CheckCompatible(schema, schemaType);
+    bool isCompatible = static_cast<SyncGenericInterface*>(storageInterface_)->CheckCompatible(schema, schemaType);
     if (!isCompatible) {
-        (static_cast<SingleVerSyncTaskContext *>(context))->SetTaskErrCode(-E_SCHEMA_MISMATCH);
+        (static_cast<SingleVerSyncTaskContext*>(context))->SetTaskErrCode(-E_SCHEMA_MISMATCH);
     }
     uint32_t remoteSoftwareVersion = packet->GetSoftwareVersion();
     context->SetRemoteSoftwareVersion(remoteSoftwareVersion);
     return HandleRequestRecv(message, context, isCompatible);
 }
 
-int AbilitySync::AckNotifyRecv(const Message *message, ISyncTaskContext *context)
+int AbilitySync::AckNotifyRecv(const Message* message, ISyncTaskContext* context)
 {
     if (message == nullptr || context == nullptr) {
         return -E_INVALID_ARGS;
@@ -477,7 +454,7 @@ int AbilitySync::AckNotifyRecv(const Message *message, ISyncTaskContext *context
         context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_EARLIEST);
         return -E_FEEDBACK_UNKNOWN_MESSAGE;
     }
-    const AbilitySyncAckPacket *packet = message->GetObject<AbilitySyncAckPacket>();
+    const AbilitySyncAckPacket* packet = message->GetObject<AbilitySyncAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -493,8 +470,8 @@ int AbilitySync::AckNotifyRecv(const Message *message, ISyncTaskContext *context
     errCode = HandleVersionV3AckSchemaParam(packet, sendPacket, context, false, schemaSyncStatus);
     errCode = errCode == -E_ABILITY_SYNC_FINISHED ? E_OK : errCode;
     int ackCode = errCode;
-    LOGI("[AckNotifyRecv] receive dev = %s ack notify, remoteSoftwareVersion = %u, ackCode = %d",
-        STR_MASK(deviceId_), remoteSoftwareVersion, errCode);
+    LOGI("[AckNotifyRecv] receive dev = %s ack notify, remoteSoftwareVersion = %u, ackCode = %d", STR_MASK(deviceId_),
+        remoteSoftwareVersion, errCode);
     if (errCode == E_OK) {
         ackCode = AbilitySync::LAST_NOTIFY;
     }
@@ -507,7 +484,7 @@ bool AbilitySync::GetAbilitySyncFinishedStatus() const
     return syncFinished_;
 }
 
-void AbilitySync::SetAbilitySyncFinishedStatus(bool syncFinished, ISyncTaskContext &context)
+void AbilitySync::SetAbilitySyncFinishedStatus(bool syncFinished, ISyncTaskContext& context)
 {
     syncFinished_ = syncFinished;
     if (context.GetRemoteSoftwareVersion() < SOFTWARE_VERSION_RELEASE_9_0) {
@@ -523,10 +500,10 @@ void AbilitySync::SetAbilitySyncFinishedStatus(bool syncFinished, ISyncTaskConte
     }
 }
 
-bool AbilitySync::SecLabelCheck(const AbilitySyncRequestPacket *packet) const
+bool AbilitySync::SecLabelCheck(const AbilitySyncRequestPacket* packet) const
 {
     SecurityOption option;
-    int errCode = (static_cast<SyncGenericInterface *>(storageInterface_))->GetSecurityOption(option);
+    int errCode = (static_cast<SyncGenericInterface*>(storageInterface_))->GetSecurityOption(option);
     int32_t remoteSecLabel = TransformSecLabelIfNeed(packet->GetSecLabel(), option.securityLabel);
     LOGI("[AbilitySync][RequestRecv] remote label:%d local l:%d, f:%d, errCode:%d", remoteSecLabel,
         option.securityLabel, option.securityFlag, errCode);
@@ -555,37 +532,35 @@ bool AbilitySync::SecLabelCheck(const AbilitySyncRequestPacket *packet) const
     if (remoteSecLabel == option.securityLabel) {
         return true;
     }
-    LOGE("[AbilitySync][RequestRecv] check error remote:%d , %d local:%d , %d",
-         remoteSecLabel, packet->GetSecFlag(), option.securityLabel, option.securityFlag);
+    LOGE("[AbilitySync][RequestRecv] check error remote:%d , %d local:%d , %d", remoteSecLabel, packet->GetSecFlag(),
+        option.securityLabel, option.securityFlag);
     return false;
 }
 
-void AbilitySync::HandleVersionV3RequestParam(const AbilitySyncRequestPacket *packet, ISyncTaskContext *context)
+void AbilitySync::HandleVersionV3RequestParam(const AbilitySyncRequestPacket* packet, ISyncTaskContext* context)
 {
     int32_t remoteSecLabel = packet->GetSecLabel();
     int32_t remoteSecFlag = packet->GetSecFlag();
     DbAbility remoteDbAbility = packet->GetDbAbility();
-    (static_cast<SingleVerSyncTaskContext *>(context))->SetDbAbility(remoteDbAbility);
-    (static_cast<SingleVerSyncTaskContext *>(context))->SetRemoteSeccurityOption({remoteSecLabel, remoteSecFlag});
-    (static_cast<SingleVerSyncTaskContext *>(context))->SetReceivcPermitCheck(false);
+    (static_cast<SingleVerSyncTaskContext*>(context))->SetDbAbility(remoteDbAbility);
+    (static_cast<SingleVerSyncTaskContext*>(context))->SetRemoteSeccurityOption({ remoteSecLabel, remoteSecFlag });
+    (static_cast<SingleVerSyncTaskContext*>(context))->SetReceivcPermitCheck(false);
     LOGI("[AbilitySync][HandleVersionV3RequestParam] remoteSecLabel = %d, remoteSecFlag = %d, remoteSchemaType = %u",
         remoteSecLabel, remoteSecFlag, packet->GetSchemaType());
 }
 
-void AbilitySync::HandleVersionV3AckSecOptionParam(const AbilitySyncAckPacket *packet,
-    ISyncTaskContext *context)
+void AbilitySync::HandleVersionV3AckSecOptionParam(const AbilitySyncAckPacket* packet, ISyncTaskContext* context)
 {
     int32_t remoteSecLabel = packet->GetSecLabel();
     int32_t remoteSecFlag = packet->GetSecFlag();
-    SecurityOption secOption = {remoteSecLabel, remoteSecFlag};
-    (static_cast<SingleVerSyncTaskContext *>(context))->SetRemoteSeccurityOption(secOption);
-    (static_cast<SingleVerSyncTaskContext *>(context))->SetSendPermitCheck(false);
+    SecurityOption secOption = { remoteSecLabel, remoteSecFlag };
+    (static_cast<SingleVerSyncTaskContext*>(context))->SetRemoteSeccurityOption(secOption);
+    (static_cast<SingleVerSyncTaskContext*>(context))->SetSendPermitCheck(false);
     LOGI("[AbilitySync][AckRecv] remoteSecLabel = %d, remoteSecFlag = %d", remoteSecLabel, remoteSecFlag);
 }
 
-int AbilitySync::HandleVersionV3AckSchemaParam(const AbilitySyncAckPacket *recvPacket,
-    AbilitySyncAckPacket &sendPacket,  ISyncTaskContext *context, bool sendOpinion,
-    std::pair<bool, bool> &schemaSyncStatus)
+int AbilitySync::HandleVersionV3AckSchemaParam(const AbilitySyncAckPacket* recvPacket, AbilitySyncAckPacket& sendPacket,
+    ISyncTaskContext* context, bool sendOpinion, std::pair<bool, bool>& schemaSyncStatus)
 {
     if (IsSingleRelationalVer()) {
         return HandleRelationAckSchemaParam(recvPacket, sendPacket, context, sendOpinion, schemaSyncStatus);
@@ -593,10 +568,9 @@ int AbilitySync::HandleVersionV3AckSchemaParam(const AbilitySyncAckPacket *recvP
     return HandleKvAckSchemaParam(recvPacket, context, sendPacket, schemaSyncStatus);
 }
 
-void AbilitySync::GetPacketSecOption(const ISyncTaskContext *context, SecurityOption &option) const
+void AbilitySync::GetPacketSecOption(const ISyncTaskContext* context, SecurityOption& option) const
 {
-    int errCode =
-        (static_cast<SyncGenericInterface *>(storageInterface_))->GetSecurityOption(option);
+    int errCode = (static_cast<SyncGenericInterface*>(storageInterface_))->GetSecurityOption(option);
     if (errCode == -E_NOT_SUPPORT) {
         LOGE("[AbilitySync][SyncStart] GetSecOpt not surpport sec classification");
         option.securityLabel = NOT_SUPPORT_SEC_CLASSIFICATION;
@@ -607,24 +581,24 @@ void AbilitySync::GetPacketSecOption(const ISyncTaskContext *context, SecurityOp
     if (context == nullptr) {
         return;
     }
-    auto remoteSecOption = (static_cast<const SingleVerSyncTaskContext *>(context))->GetRemoteSeccurityOption();
+    auto remoteSecOption = (static_cast<const SingleVerSyncTaskContext*>(context))->GetRemoteSeccurityOption();
     option.securityLabel = TransformSecLabelIfNeed(option.securityLabel, remoteSecOption.securityLabel);
 }
 
 int AbilitySync::RegisterTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *inMsg) { return CalculateLen(inMsg); };
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
+    func.computeFunc = [](const Message* inMsg) { return CalculateLen(inMsg); };
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
         return Serialization(buffer, length, inMsg);
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
         return DeSerialization(buffer, length, inMsg);
     };
     return MessageTransform::RegTransformFunction(ABILITY_SYNC_MESSAGE, func);
 }
 
-uint32_t AbilitySync::CalculateLen(const Message *inMsg)
+uint32_t AbilitySync::CalculateLen(const Message* inMsg)
 {
     if ((inMsg == nullptr) || (inMsg->GetMessageId() != ABILITY_SYNC_MESSAGE)) {
         return 0;
@@ -657,7 +631,7 @@ uint32_t AbilitySync::CalculateLen(const Message *inMsg)
     return len;
 }
 
-int AbilitySync::Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int AbilitySync::Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || (inMsg == nullptr)) {
         return -E_INVALID_ARGS;
@@ -674,7 +648,7 @@ int AbilitySync::Serialization(uint8_t *buffer, uint32_t length, const Message *
     }
 }
 
-int AbilitySync::DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int AbilitySync::DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || (inMsg == nullptr)) {
         return -E_INVALID_ARGS;
@@ -691,9 +665,9 @@ int AbilitySync::DeSerialization(const uint8_t *buffer, uint32_t length, Message
     }
 }
 
-int AbilitySync::RequestPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int AbilitySync::RequestPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
-    const AbilitySyncRequestPacket *packet = inMsg->GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet = inMsg->GetObject<AbilitySyncRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -702,9 +676,9 @@ int AbilitySync::RequestPacketCalculateLen(const Message *inMsg, uint32_t &len)
     return E_OK;
 }
 
-int AbilitySync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int AbilitySync::AckPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
-    const AbilitySyncAckPacket *packet = inMsg->GetObject<AbilitySyncAckPacket>();
+    const AbilitySyncAckPacket* packet = inMsg->GetObject<AbilitySyncAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -713,9 +687,9 @@ int AbilitySync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
     return E_OK;
 }
 
-int AbilitySync::RequestPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int AbilitySync::RequestPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
-    const AbilitySyncRequestPacket *packet = inMsg->GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet = inMsg->GetObject<AbilitySyncRequestPacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -737,9 +711,9 @@ int AbilitySync::RequestPacketSerialization(uint8_t *buffer, uint32_t length, co
     return E_OK;
 }
 
-int AbilitySync::AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int AbilitySync::AckPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
-    const AbilitySyncAckPacket *packet = inMsg->GetObject<AbilitySyncAckPacket>();
+    const AbilitySyncAckPacket* packet = inMsg->GetObject<AbilitySyncAckPacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -771,14 +745,14 @@ int AbilitySync::AckPacketSerialization(uint8_t *buffer, uint32_t length, const 
     return E_OK;
 }
 
-int AbilitySync::RequestPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int AbilitySync::RequestPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
-    auto *packet = new (std::nothrow) AbilitySyncRequestPacket();
+    auto* packet = new (std::nothrow) AbilitySyncRequestPacket();
     if (packet == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
 
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     uint32_t version = 0;
     uint32_t softwareVersion = 0;
     std::string schema;
@@ -819,8 +793,8 @@ ERROR_OUT:
     return errCode;
 }
 
-int AbilitySync::RequestPacketDeSerializationTailPart(Parcel &parcel, AbilitySyncRequestPacket *packet,
-    uint32_t version)
+int AbilitySync::RequestPacketDeSerializationTailPart(
+    Parcel& parcel, AbilitySyncRequestPacket* packet, uint32_t version)
 {
     if (!parcel.IsError() && version > SOFTWARE_VERSION_RELEASE_2_0) {
         int32_t secLabel = 0;
@@ -857,7 +831,7 @@ int AbilitySync::RequestPacketDeSerializationTailPart(Parcel &parcel, AbilitySyn
     return E_OK;
 }
 
-int AbilitySync::AckPacketDeSerializationTailPart(Parcel &parcel, AbilitySyncAckPacket *packet, uint32_t version)
+int AbilitySync::AckPacketDeSerializationTailPart(Parcel& parcel, AbilitySyncAckPacket* packet, uint32_t version)
 {
     if (!parcel.IsError() && version > SOFTWARE_VERSION_RELEASE_2_0) {
         int32_t secLabel = 0;
@@ -907,14 +881,14 @@ int AbilitySync::AckPacketDeSerializationTailPart(Parcel &parcel, AbilitySyncAck
     return E_OK;
 }
 
-int AbilitySync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int AbilitySync::AckPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
-    auto *packet = new (std::nothrow) AbilitySyncAckPacket();
+    auto* packet = new (std::nothrow) AbilitySyncAckPacket();
     if (packet == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
 
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     uint32_t version = 0;
     uint32_t softwareVersion = 0;
     int32_t ackCode = E_OK;
@@ -957,12 +931,11 @@ ERROR_OUT:
     return errCode;
 }
 
-int AbilitySync::SetAbilityRequestBodyInfo(uint16_t remoteCommunicatorVersion, const ISyncTaskContext *context,
-    AbilitySyncRequestPacket &packet) const
+int AbilitySync::SetAbilityRequestBodyInfo(
+    uint16_t remoteCommunicatorVersion, const ISyncTaskContext* context, AbilitySyncRequestPacket& packet) const
 {
     uint64_t dbCreateTime;
-    int errCode =
-        (static_cast<SyncGenericInterface *>(storageInterface_))->GetDatabaseCreateTimestamp(dbCreateTime);
+    int errCode = (static_cast<SyncGenericInterface*>(storageInterface_))->GetDatabaseCreateTimestamp(dbCreateTime);
     if (errCode != E_OK) {
         LOGE("[AbilitySync][FillAbilityRequest] GetDatabaseCreateTimestamp failed, err %d", errCode);
         return errCode;
@@ -972,11 +945,11 @@ int AbilitySync::SetAbilityRequestBodyInfo(uint16_t remoteCommunicatorVersion, c
     std::string schemaStr;
     uint32_t schemaType = 0;
     if (IsSingleKvVer()) {
-        SchemaObject schemaObj = (static_cast<SingleVerKvDBSyncInterface *>(storageInterface_))->GetSchemaInfo();
+        SchemaObject schemaObj = (static_cast<SingleVerKvDBSyncInterface*>(storageInterface_))->GetSchemaInfo();
         schemaStr = schemaObj.ToSchemaString();
         schemaType = static_cast<uint32_t>(schemaObj.GetSchemaType());
     } else if (IsSingleRelationalVer()) {
-        auto schemaObj = (static_cast<RelationalDBSyncInterface *>(storageInterface_))->GetSchemaInfo();
+        auto schemaObj = (static_cast<RelationalDBSyncInterface*>(storageInterface_))->GetSchemaInfo();
         schemaStr = schemaObj.ToSchemaString();
         schemaType = static_cast<uint32_t>(schemaObj.GetSchemaType());
     }
@@ -1012,8 +985,8 @@ int AbilitySync::SetAbilityRequestBodyInfo(uint16_t remoteCommunicatorVersion, c
     return E_OK;
 }
 
-int AbilitySync::SetAbilityAckBodyInfo(const ISyncTaskContext *context, int ackCode, bool isAckNotify,
-    AbilitySyncAckPacket &ackPacket) const
+int AbilitySync::SetAbilityAckBodyInfo(
+    const ISyncTaskContext* context, int ackCode, bool isAckNotify, AbilitySyncAckPacket& ackPacket) const
 {
     ackPacket.SetProtocolVersion(ABILITY_SYNC_VERSION_V1);
     ackPacket.SetSoftwareVersion(SOFTWARE_VERSION_CURRENT);
@@ -1023,8 +996,7 @@ int AbilitySync::SetAbilityAckBodyInfo(const ISyncTaskContext *context, int ackC
         ackPacket.SetSecLabel(option.securityLabel);
         ackPacket.SetSecFlag(option.securityFlag);
         uint64_t dbCreateTime = 0;
-        int errCode =
-            (static_cast<SyncGenericInterface *>(storageInterface_))->GetDatabaseCreateTimestamp(dbCreateTime);
+        int errCode = (static_cast<SyncGenericInterface*>(storageInterface_))->GetDatabaseCreateTimestamp(dbCreateTime);
         if (errCode != E_OK) {
             LOGE("[AbilitySync][SyncStart] GetDatabaseCreateTimestamp failed, err %d", errCode);
             ackCode = errCode;
@@ -1047,22 +1019,22 @@ int AbilitySync::SetAbilityAckBodyInfo(const ISyncTaskContext *context, int ackC
     return E_OK;
 }
 
-void AbilitySync::SetAbilityAckSchemaInfo(AbilitySyncAckPacket &ackPacket, const ISchema &schemaObj)
+void AbilitySync::SetAbilityAckSchemaInfo(AbilitySyncAckPacket& ackPacket, const ISchema& schemaObj)
 {
     ackPacket.SetSchema(schemaObj.ToSchemaString());
     ackPacket.SetSchemaType(static_cast<uint32_t>(schemaObj.GetSchemaType()));
 }
 
-void AbilitySync::SetAbilityAckSyncOpinionInfo(AbilitySyncAckPacket &ackPacket, SyncOpinion localOpinion)
+void AbilitySync::SetAbilityAckSyncOpinionInfo(AbilitySyncAckPacket& ackPacket, SyncOpinion localOpinion)
 {
     ackPacket.SetPermitSync(localOpinion.permitSync);
     ackPacket.SetRequirePeerConvert(localOpinion.requirePeerConvert);
 }
 
-int AbilitySync::GetDbAbilityInfo(DbAbility &dbAbility)
+int AbilitySync::GetDbAbilityInfo(DbAbility& dbAbility)
 {
     int errCode = E_OK;
-    for (const auto &item : SyncConfig::ABILITYBITS) {
+    for (const auto& item : SyncConfig::ABILITYBITS) {
         errCode = dbAbility.SetAbilityItem(item, SUPPORT_MARK);
         if (errCode != E_OK) {
             return errCode;
@@ -1071,7 +1043,7 @@ int AbilitySync::GetDbAbilityInfo(DbAbility &dbAbility)
     return errCode;
 }
 
-int AbilitySync::AckMsgCheck(const Message *message, ISyncTaskContext *context) const
+int AbilitySync::AckMsgCheck(const Message* message, ISyncTaskContext* context) const
 {
     if (message == nullptr || context == nullptr) {
         return -E_INVALID_ARGS;
@@ -1087,7 +1059,7 @@ int AbilitySync::AckMsgCheck(const Message *message, ISyncTaskContext *context) 
         context->SetTaskErrCode(-E_FEEDBACK_COMMUNICATOR_NOT_FOUND);
         return -E_FEEDBACK_COMMUNICATOR_NOT_FOUND;
     }
-    const AbilitySyncAckPacket *packet = message->GetObject<AbilitySyncAckPacket>();
+    const AbilitySyncAckPacket* packet = message->GetObject<AbilitySyncAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1113,9 +1085,9 @@ bool AbilitySync::IsSingleRelationalVer() const
 #endif
 }
 
-int AbilitySync::HandleRequestRecv(const Message *message, ISyncTaskContext *context, bool isCompatible)
+int AbilitySync::HandleRequestRecv(const Message* message, ISyncTaskContext* context, bool isCompatible)
 {
-    const AbilitySyncRequestPacket *packet = message->GetObject<AbilitySyncRequestPacket>();
+    const AbilitySyncRequestPacket* packet = message->GetObject<AbilitySyncRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1123,8 +1095,8 @@ int AbilitySync::HandleRequestRecv(const Message *message, ISyncTaskContext *con
     int ackCode;
     std::string schema = packet->GetSchema();
     if (remoteSoftwareVersion <= SOFTWARE_VERSION_RELEASE_2_0) {
-        LOGI("[AbilitySync][RequestRecv] remote version = %u, CheckSchemaCompatible = %d",
-            remoteSoftwareVersion, isCompatible);
+        LOGI("[AbilitySync][RequestRecv] remote version = %u, CheckSchemaCompatible = %d", remoteSoftwareVersion,
+            isCompatible);
         return SendAckWithEmptySchema(context, message, E_OK, false);
     }
     HandleVersionV3RequestParam(packet, context);
@@ -1151,25 +1123,25 @@ int AbilitySync::HandleRequestRecv(const Message *message, ISyncTaskContext *con
     return ackCode != E_OK ? ackCode : errCode;
 }
 
-int AbilitySync::SendAck(const ISyncTaskContext *context, const Message *message, int ackCode, bool isAckNotify,
-    AbilitySyncAckPacket &ackPacket)
+int AbilitySync::SendAck(const ISyncTaskContext* context, const Message* message, int ackCode, bool isAckNotify,
+    AbilitySyncAckPacket& ackPacket)
 {
     int errCode = SetAbilityAckBodyInfo(context, ackCode, isAckNotify, ackPacket);
     if (errCode != E_OK) {
         return errCode;
     }
     if (IsSingleRelationalVer()) {
-        auto schemaObj = (static_cast<RelationalDBSyncInterface *>(storageInterface_))->GetSchemaInfo();
+        auto schemaObj = (static_cast<RelationalDBSyncInterface*>(storageInterface_))->GetSchemaInfo();
         SetAbilityAckSchemaInfo(ackPacket, schemaObj);
     } else if (IsSingleKvVer()) {
-        SchemaObject schemaObject = static_cast<SingleVerKvDBSyncInterface *>(storageInterface_)->GetSchemaInfo();
+        SchemaObject schemaObject = static_cast<SingleVerKvDBSyncInterface*>(storageInterface_)->GetSchemaInfo();
         SetAbilityAckSchemaInfo(ackPacket, schemaObject);
     }
     return SendAck(message, ackPacket, isAckNotify);
 }
 
-int AbilitySync::SendAckWithEmptySchema(const ISyncTaskContext *context, const Message *message, int ackCode,
-    bool isAckNotify)
+int AbilitySync::SendAckWithEmptySchema(
+    const ISyncTaskContext* context, const Message* message, int ackCode, bool isAckNotify)
 {
     AbilitySyncAckPacket ackPacket;
     int errCode = SetAbilityAckBodyInfo(context, ackCode, isAckNotify, ackPacket);
@@ -1180,9 +1152,9 @@ int AbilitySync::SendAckWithEmptySchema(const ISyncTaskContext *context, const M
     return SendAck(message, ackPacket, isAckNotify);
 }
 
-int AbilitySync::SendAck(const Message *inMsg, const AbilitySyncAckPacket &ackPacket, bool isAckNotify)
+int AbilitySync::SendAck(const Message* inMsg, const AbilitySyncAckPacket& ackPacket, bool isAckNotify)
 {
-    Message *ackMessage = new (std::nothrow) Message(ABILITY_SYNC_MESSAGE);
+    Message* ackMessage = new (std::nothrow) Message(ABILITY_SYNC_MESSAGE);
     if (ackMessage == nullptr) {
         LOGE("[AbilitySync][SendAck] message create failed, may be memleak!");
         return -E_OUT_OF_MEMORY;
@@ -1209,47 +1181,44 @@ int AbilitySync::SendAck(const Message *inMsg, const AbilitySyncAckPacket &ackPa
     return errCode;
 }
 
-SyncOpinion AbilitySync::MakeKvSyncOpinion(const AbilitySyncRequestPacket *packet,
-    const std::string &remoteSchema, ISyncTaskContext *context)
+SyncOpinion AbilitySync::MakeKvSyncOpinion(
+    const AbilitySyncRequestPacket* packet, const std::string& remoteSchema, ISyncTaskContext* context)
 {
     uint8_t remoteSchemaType = packet->GetSchemaType();
-    SchemaObject localSchema = (static_cast<SingleVerKvDBSyncInterface *>(storageInterface_))->GetSchemaInfo();
+    SchemaObject localSchema = (static_cast<SingleVerKvDBSyncInterface*>(storageInterface_))->GetSchemaInfo();
     SyncOpinion localSyncOpinion = SchemaNegotiate::MakeLocalSyncOpinion(localSchema, remoteSchema, remoteSchemaType);
     if (IsBothKvAndOptAbilitySync(context->GetRemoteSoftwareVersion(), localSchema.GetSchemaType(), remoteSchemaType)) {
         // both kv no need convert
         SyncStrategy localStrategy;
         localStrategy.permitSync = true;
-        (static_cast<SingleVerKvSyncTaskContext *>(context))->SetSyncStrategy(localStrategy, true);
+        (static_cast<SingleVerKvSyncTaskContext*>(context))->SetSyncStrategy(localStrategy, true);
         SetAbilitySyncFinishedStatus(true, *context);
     }
     return localSyncOpinion;
 }
 
-RelationalSyncOpinion AbilitySync::MakeRelationSyncOpinion(const AbilitySyncRequestPacket *packet,
-    const std::string &remoteSchema) const
+RelationalSyncOpinion AbilitySync::MakeRelationSyncOpinion(
+    const AbilitySyncRequestPacket* packet, const std::string& remoteSchema) const
 {
     uint8_t remoteSchemaType = packet->GetSchemaType();
-    RelationalSchemaObject localSchema = (static_cast<RelationalDBSyncInterface *>(storageInterface_))->GetSchemaInfo();
+    RelationalSchemaObject localSchema = (static_cast<RelationalDBSyncInterface*>(storageInterface_))->GetSchemaInfo();
     return SchemaNegotiate::MakeLocalSyncOpinion(localSchema, remoteSchema, remoteSchemaType);
 }
 
-int AbilitySync::HandleKvAckSchemaParam(const AbilitySyncAckPacket *recvPacket,
-    ISyncTaskContext *context, AbilitySyncAckPacket &sendPacket, std::pair<bool, bool> &schemaSyncStatus)
+int AbilitySync::HandleKvAckSchemaParam(const AbilitySyncAckPacket* recvPacket, ISyncTaskContext* context,
+    AbilitySyncAckPacket& sendPacket, std::pair<bool, bool>& schemaSyncStatus)
 {
     std::string remoteSchema = recvPacket->GetSchema();
     uint8_t remoteSchemaType = recvPacket->GetSchemaType();
     bool permitSync = static_cast<bool>(recvPacket->GetPermitSync());
     bool requirePeerConvert = static_cast<bool>(recvPacket->GetRequirePeerConvert());
-    SyncOpinion remoteOpinion = {permitSync, requirePeerConvert, true};
-    SchemaObject localSchema = (static_cast<SingleVerKvDBSyncInterface *>(storageInterface_))->GetSchemaInfo();
+    SyncOpinion remoteOpinion = { permitSync, requirePeerConvert, true };
+    SchemaObject localSchema = (static_cast<SingleVerKvDBSyncInterface*>(storageInterface_))->GetSchemaInfo();
     SyncOpinion syncOpinion = SchemaNegotiate::MakeLocalSyncOpinion(localSchema, remoteSchema, remoteSchemaType);
     SyncStrategy localStrategy = SchemaNegotiate::ConcludeSyncStrategy(syncOpinion, remoteOpinion);
     SetAbilityAckSyncOpinionInfo(sendPacket, syncOpinion);
-    (static_cast<SingleVerKvSyncTaskContext *>(context))->SetSyncStrategy(localStrategy, true);
-    schemaSyncStatus = {
-        localStrategy.permitSync,
-        true
-    };
+    (static_cast<SingleVerKvSyncTaskContext*>(context))->SetSyncStrategy(localStrategy, true);
+    schemaSyncStatus = { localStrategy.permitSync, true };
     if (localStrategy.permitSync) {
         RecordAbilitySyncFinish(recvPacket->GetSchemaVersion(), *context);
     }
@@ -1259,50 +1228,44 @@ int AbilitySync::HandleKvAckSchemaParam(const AbilitySyncAckPacket *recvPacket,
     return E_OK;
 }
 
-int AbilitySync::HandleRelationAckSchemaParam(const AbilitySyncAckPacket *recvPacket, AbilitySyncAckPacket &sendPacket,
-    ISyncTaskContext *context, bool sendOpinion, std::pair<bool, bool> &schemaSyncStatus)
+int AbilitySync::HandleRelationAckSchemaParam(const AbilitySyncAckPacket* recvPacket, AbilitySyncAckPacket& sendPacket,
+    ISyncTaskContext* context, bool sendOpinion, std::pair<bool, bool>& schemaSyncStatus)
 {
     std::string remoteSchema = recvPacket->GetSchema();
     uint8_t remoteSchemaType = recvPacket->GetSchemaType();
-    auto localSchema = (static_cast<RelationalDBSyncInterface *>(storageInterface_))->GetSchemaInfo();
+    auto localSchema = (static_cast<RelationalDBSyncInterface*>(storageInterface_))->GetSchemaInfo();
     auto localOpinion = SchemaNegotiate::MakeLocalSyncOpinion(localSchema, remoteSchema, remoteSchemaType);
-    auto localStrategy = SchemaNegotiate::ConcludeSyncStrategy(localOpinion,
-        recvPacket->GetRelationalSyncOpinion());
-    (static_cast<SingleVerRelationalSyncTaskContext *>(context))->SetRelationalSyncStrategy(localStrategy, true);
+    auto localStrategy = SchemaNegotiate::ConcludeSyncStrategy(localOpinion, recvPacket->GetRelationalSyncOpinion());
+    (static_cast<SingleVerRelationalSyncTaskContext*>(context))->SetRelationalSyncStrategy(localStrategy, true);
     bool permitSync = std::any_of(localStrategy.begin(), localStrategy.end(),
-        [] (const std::pair<std::string, SyncStrategy> &it) {
-        return it.second.permitSync;
-        });
+        [](const std::pair<std::string, SyncStrategy>& it) { return it.second.permitSync; });
     if (permitSync) {
-        int innerErrCode = (static_cast<RelationalDBSyncInterface *>(storageInterface_)->SaveRemoteDeviceSchema(
-            deviceId_, remoteSchema, remoteSchemaType));
+        int innerErrCode = (static_cast<RelationalDBSyncInterface*>(storageInterface_)
+                                ->SaveRemoteDeviceSchema(deviceId_, remoteSchema, remoteSchemaType));
         if (innerErrCode != E_OK) {
             LOGE("[AbilitySync][AckRecv] save remote device Schema failed,errCode=%d", innerErrCode);
             return innerErrCode;
         }
     }
-    int errCode = (static_cast<RelationalDBSyncInterface *>(storageInterface_))->
-        CreateDistributedDeviceTable(context->GetDeviceId(), localStrategy);
+    int errCode = (static_cast<RelationalDBSyncInterface*>(storageInterface_))
+                      ->CreateDistributedDeviceTable(context->GetDeviceId(), localStrategy);
     if (errCode != E_OK) {
         LOGE("[AbilitySync][AckRecv] create distributed device table failed,errCode=%d", errCode);
     }
     if (sendOpinion) {
         sendPacket.SetRelationalSyncOpinion(localOpinion);
     }
-    auto singleVerContext = static_cast<SingleVerSyncTaskContext *>(context);
+    auto singleVerContext = static_cast<SingleVerSyncTaskContext*>(context);
     auto strategy = localStrategy.find(singleVerContext->GetQuery().GetRelationTableName());
-    schemaSyncStatus = {
-        !(strategy == localStrategy.end()) && strategy->second.permitSync,
-        true
-    };
+    schemaSyncStatus = { !(strategy == localStrategy.end()) && strategy->second.permitSync, true };
     if (permitSync) {
         RecordAbilitySyncFinish(recvPacket->GetSchemaVersion(), *context);
     }
     return errCode;
 }
 
-int AbilitySync::AckRecvWithHighVersion(const Message *message, ISyncTaskContext *context,
-    const AbilitySyncAckPacket *packet)
+int AbilitySync::AckRecvWithHighVersion(
+    const Message* message, ISyncTaskContext* context, const AbilitySyncAckPacket* packet)
 {
     HandleVersionV3AckSecOptionParam(packet, context);
     AbilitySyncAckPacket ackPacket;
@@ -1318,7 +1281,7 @@ int AbilitySync::AckRecvWithHighVersion(const Message *message, ISyncTaskContext
     }
     errCode = HandleVersionV3AckSchemaParam(packet, ackPacket, context, true, schemaSyncStatus);
     DbAbility remoteDbAbility = packet->GetDbAbility();
-    auto singleVerContext = static_cast<SingleVerSyncTaskContext *>(context);
+    auto singleVerContext = static_cast<SingleVerSyncTaskContext*>(context);
     singleVerContext->SetDbAbility(remoteDbAbility);
     if (errCode == -E_ABILITY_SYNC_FINISHED) {
         return errCode;
@@ -1348,10 +1311,10 @@ int32_t AbilitySync::TransformSecLabelIfNeed(int32_t originLabel, int targetLabe
 bool AbilitySync::IsBothKvAndOptAbilitySync(uint32_t remoteVersion, SchemaType localType, uint8_t remoteType)
 {
     return remoteVersion >= SOFTWARE_VERSION_RELEASE_8_0 && localType == SchemaType::NONE &&
-        static_cast<SchemaType>(remoteType) == SchemaType::NONE;
+           static_cast<SchemaType>(remoteType) == SchemaType::NONE;
 }
 
-void AbilitySync::InitAbilitySyncFinishStatus(ISyncTaskContext &context)
+void AbilitySync::InitAbilitySyncFinishStatus(ISyncTaskContext& context)
 {
     if (!metadata_->IsAbilitySyncFinish(context.GetDeviceId())) {
         return;
@@ -1365,7 +1328,7 @@ void AbilitySync::InitAbilitySyncFinishStatus(ISyncTaskContext &context)
     InitRemoteDBAbility(context);
 }
 
-void AbilitySync::InitRemoteDBAbility(ISyncTaskContext &context)
+void AbilitySync::InitRemoteDBAbility(ISyncTaskContext& context)
 {
     DbAbility ability;
     int errCode = GetDbAbilityInfo(ability);
@@ -1375,7 +1338,7 @@ void AbilitySync::InitRemoteDBAbility(ISyncTaskContext &context)
     context.SetDbAbility(ability);
 }
 
-void AbilitySync::RecordAbilitySyncFinish(uint64_t remoteSchemaVersion, ISyncTaskContext &context)
+void AbilitySync::RecordAbilitySyncFinish(uint64_t remoteSchemaVersion, ISyncTaskContext& context)
 {
     SetAbilitySyncFinishedStatus(true, context);
     if (context.GetRemoteSoftwareVersion() >= SOFTWARE_VERSION_RELEASE_9_0) {

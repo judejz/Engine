@@ -31,7 +31,8 @@ using namespace OHOS::FFI;
 // namespace {
 // const std::vector<TextCase> TEXT_CASES = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
 // const std::vector<TextOverflow> TEXT_OVERFLOWS = { TextOverflow::CLIP, TextOverflow::ELLIPSIS, TextOverflow::NONE };
-// const std::vector<TextOverflow> TEXT_OVERFLOWS_NEW = { TextOverflow::CLIP, TextOverflow::ELLIPSIS, TextOverflow::NONE,
+// const std::vector<TextOverflow> TEXT_OVERFLOWS_NEW = { TextOverflow::CLIP, TextOverflow::ELLIPSIS,
+// TextOverflow::NONE,
 //     TextOverflow::MARQUEE };
 // const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 // const std::vector<TextAlign> TEXT_ALIGNS = { TextAlign::START, TextAlign::CENTER, TextAlign::END, TextAlign::LEFT,
@@ -40,7 +41,8 @@ using namespace OHOS::FFI;
 //     TextDecoration::OVERLINE, TextDecoration::LINE_THROUGH };
 // const std::vector<WordBreak> WORD_BREAK = { WordBreak::NORMAL, WordBreak::BREAK_ALL, WordBreak::BREAK_WORD,
 //     WordBreak::HYPHENATION };
-// const std::vector<LineBreakStrategy> LINE_BREAK_STRATEGY = { LineBreakStrategy::GREEDY, LineBreakStrategy::HIGH_QUALITY,
+// const std::vector<LineBreakStrategy> LINE_BREAK_STRATEGY = { LineBreakStrategy::GREEDY,
+// LineBreakStrategy::HIGH_QUALITY,
 //     LineBreakStrategy::BALANCED };
 // const std::vector<CopyOptions> COPY_OPTIONS = { CopyOptions::None, CopyOptions::InApp, CopyOptions::Local };
 // const std::vector<TextSelectableMode> TEXT_SELECTABLE_MODE = { TextSelectableMode::SELECTABLE_UNFOCUSABLE,
@@ -53,7 +55,8 @@ using namespace OHOS::FFI;
 // const std::vector<NG::TextResponseType> TEXT_RESPONSE_TYPE = { NG::TextResponseType::RIGHT_CLICK,
 //     NG::TextResponseType::LONG_PRESS, NG::TextResponseType::SELECTED_BY_MOUSE };
 // const std::vector<TextDecorationStyle> TEXT_DECORATIONS_STYLE = { TextDecorationStyle::SOLID,
-//     TextDecorationStyle::DOUBLE, TextDecorationStyle::DOTTED, TextDecorationStyle::DASHED, TextDecorationStyle::WAVY };
+//     TextDecorationStyle::DOUBLE, TextDecorationStyle::DOTTED, TextDecorationStyle::DASHED, TextDecorationStyle::WAVY
+//     };
 // } // namespace
 
 namespace OHOS::Ace::Framework {

@@ -23,9 +23,7 @@ using panda::StringRef;
 using panda::SymbolRef;
 
 FunctionRef::SendablePropertiesInfos NativeSendable::CreateSendablePropertiesInfos(
-    napi_env env,
-    const NapiPropertyDescriptor* properties,
-    size_t propertiesLength)
+    napi_env env, const NapiPropertyDescriptor* properties, size_t propertiesLength)
 {
     FunctionRef::SendablePropertiesInfos infos;
 
@@ -35,11 +33,11 @@ FunctionRef::SendablePropertiesInfos NativeSendable::CreateSendablePropertiesInf
         } else if (properties[i].attributes & NATIVE_INSTANCE) {
             InitSendablePropertiesInfo(env, infos.instancePropertiesInfo, properties[i]);
         } else if (properties[i].attributes & NATIVE_INSTANCE_OBJECT) {
-            InitSendablePropertiesInfo(env, infos.instancePropertiesInfo, properties[i],
-                                       FunctionRef::SendableType::OBJECT);
+            InitSendablePropertiesInfo(
+                env, infos.instancePropertiesInfo, properties[i], FunctionRef::SendableType::OBJECT);
         } else if (properties[i].attributes & NATIVE_INSTANCE_GENERIC) {
-            InitSendablePropertiesInfo(env, infos.instancePropertiesInfo, properties[i],
-                                       FunctionRef::SendableType::GENERIC);
+            InitSendablePropertiesInfo(
+                env, infos.instancePropertiesInfo, properties[i], FunctionRef::SendableType::GENERIC);
         } else {
             InitSendablePropertiesInfo(env, infos.nonStaticPropertiesInfo, properties[i]);
         }
@@ -48,10 +46,8 @@ FunctionRef::SendablePropertiesInfos NativeSendable::CreateSendablePropertiesInf
     return infos;
 }
 
-void NativeSendable::InitSendablePropertiesInfo(napi_env env,
-                                                FunctionRef::SendablePropertiesInfo& info,
-                                                NapiPropertyDescriptor propertyDescriptor,
-                                                FunctionRef::SendableType type)
+void NativeSendable::InitSendablePropertiesInfo(napi_env env, FunctionRef::SendablePropertiesInfo& info,
+    NapiPropertyDescriptor propertyDescriptor, FunctionRef::SendableType type)
 {
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = engine->GetEcmaVm();
@@ -82,11 +78,8 @@ void NativeSendable::InitSendablePropertiesInfo(napi_env env,
     }
 }
 
-void NativeSendable::NapiDefineSendabledProperty(napi_env env,
-                                                 Local<ObjectRef>& obj,
-                                                 NapiPropertyDescriptor& propertyDescriptor,
-                                                 Local<JSValueRef>& propertyName,
-                                                 bool& result)
+void NativeSendable::NapiDefineSendabledProperty(napi_env env, Local<ObjectRef>& obj,
+    NapiPropertyDescriptor& propertyDescriptor, Local<JSValueRef>& propertyName, bool& result)
 {
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = engine->GetEcmaVm();

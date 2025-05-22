@@ -27,10 +27,11 @@ public:
     explicit KvDBObserverHandle(uint32_t mode);
     ~KvDBObserverHandle();
     DISABLE_COPY_ASSIGN_MOVE(KvDBObserverHandle);
-    void InsertListener(NotificationChain::Listener *listener);
+    void InsertListener(NotificationChain::Listener* listener);
     uint32_t GetObserverMode() const;
+
 private:
-    std::list<NotificationChain::Listener *> listeners_;
+    std::list<NotificationChain::Listener*> listeners_;
     uint32_t mode_;
 };
 } // namespace DistributedDB

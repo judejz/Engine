@@ -46,7 +46,7 @@ struct {
     jmethodID getHttpAuthCredentials;
     jobject globalRef;
 } g_webWebviewClass;
-}
+} // namespace
 
 bool WebDataBaseJni::Register(void* env)
 {
@@ -71,17 +71,16 @@ void WebDataBaseJni::NativeInit(JNIEnv* env, jobject jobj)
     CHECK_NULL_VOID(g_webWebviewClass.globalRef);
     jclass cls = env->GetObjectClass(jobj);
     CHECK_NULL_VOID(cls);
-    g_webWebviewClass.existHttpAuthCredentials = env->GetMethodID(cls, METHOD_EXIST_HTTP_AUTH_CREDENTIALS,
-        SIGNATURE_EXIST);
+    g_webWebviewClass.existHttpAuthCredentials =
+        env->GetMethodID(cls, METHOD_EXIST_HTTP_AUTH_CREDENTIALS, SIGNATURE_EXIST);
     CHECK_NULL_VOID(g_webWebviewClass.existHttpAuthCredentials);
-    g_webWebviewClass.deleteHttpAuthCredentials = env->GetMethodID(cls, METHOD_DELETE_HTTP_AUTH_CREDENTIALS,
-        SIGNATURE_DELETE);
+    g_webWebviewClass.deleteHttpAuthCredentials =
+        env->GetMethodID(cls, METHOD_DELETE_HTTP_AUTH_CREDENTIALS, SIGNATURE_DELETE);
     CHECK_NULL_VOID(g_webWebviewClass.deleteHttpAuthCredentials);
-    g_webWebviewClass.saveHttpAuthCredentials = env->GetMethodID(cls, METHOD_SAVE_HTTP_AUTH_CREDENTIALS,
-    SIGNATURE_SAVE);
+    g_webWebviewClass.saveHttpAuthCredentials =
+        env->GetMethodID(cls, METHOD_SAVE_HTTP_AUTH_CREDENTIALS, SIGNATURE_SAVE);
     CHECK_NULL_VOID(g_webWebviewClass.saveHttpAuthCredentials);
-    g_webWebviewClass.getHttpAuthCredentials = env->GetMethodID(cls, METHOD_GET_HTTP_AUTH_CREDENTIALS,
-    SIGNATURE_GET);
+    g_webWebviewClass.getHttpAuthCredentials = env->GetMethodID(cls, METHOD_GET_HTTP_AUTH_CREDENTIALS, SIGNATURE_GET);
     CHECK_NULL_VOID(g_webWebviewClass.getHttpAuthCredentials);
     env->DeleteLocalRef(cls);
 }
@@ -114,8 +113,8 @@ ErrCode WebDataBaseJni::DeleteHttpAuthCredentials()
     return NO_ERROR;
 }
 
-ErrCode WebDataBaseJni::SaveHttpAuthCredentials(const std::string& host, const std::string& realm,
-    const std::string& username, const char* password)
+ErrCode WebDataBaseJni::SaveHttpAuthCredentials(
+    const std::string& host, const std::string& realm, const std::string& username, const char* password)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
@@ -127,8 +126,8 @@ ErrCode WebDataBaseJni::SaveHttpAuthCredentials(const std::string& host, const s
     CHECK_NULL_RETURN(jUsername, INIT_ERROR);
     jstring jPassword = env->NewStringUTF(password);
     CHECK_NULL_RETURN(jPassword, INIT_ERROR);
-    env->CallVoidMethod(g_webWebviewClass.globalRef, g_webWebviewClass.saveHttpAuthCredentials, jHost, jRealm,
-        jUsername, jPassword);
+    env->CallVoidMethod(
+        g_webWebviewClass.globalRef, g_webWebviewClass.saveHttpAuthCredentials, jHost, jRealm, jUsername, jPassword);
     if (env->ExceptionCheck()) {
         LOGE("WebDataBaseJni JNI: call SaveHttpAuthCredentials has exception");
         env->ExceptionDescribe();
@@ -138,8 +137,8 @@ ErrCode WebDataBaseJni::SaveHttpAuthCredentials(const std::string& host, const s
     return NO_ERROR;
 }
 
-ErrCode WebDataBaseJni::GetHttpAuthCredentials(const std::string& host, const std::string& realm,
-    std::string& username, char* password, uint32_t passwordSize)
+ErrCode WebDataBaseJni::GetHttpAuthCredentials(
+    const std::string& host, const std::string& realm, std::string& username, char* password, uint32_t passwordSize)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     CHECK_NULL_RETURN(env, INIT_ERROR);
@@ -147,8 +146,8 @@ ErrCode WebDataBaseJni::GetHttpAuthCredentials(const std::string& host, const st
     CHECK_NULL_RETURN(jHost, INIT_ERROR);
     jstring jRealm = env->NewStringUTF(realm.c_str());
     CHECK_NULL_RETURN(jRealm, INIT_ERROR);
-    jobject jResult = env->CallObjectMethod(g_webWebviewClass.globalRef,
-        g_webWebviewClass.getHttpAuthCredentials, jHost, jRealm);
+    jobject jResult =
+        env->CallObjectMethod(g_webWebviewClass.globalRef, g_webWebviewClass.getHttpAuthCredentials, jHost, jRealm);
     if (env->ExceptionCheck()) {
         LOGE("WebDataBaseJni JNI: call GetHttpAuthCredentials has exception");
         env->ExceptionDescribe();
@@ -199,4 +198,4 @@ std::string WebDataBaseJni::GetPassword(JNIEnv* env, jclass cls, jobject jobj)
     }
     return result;
 }
-}
+} // namespace OHOS::Plugin

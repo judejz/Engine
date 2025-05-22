@@ -32,9 +32,7 @@ FontCollection::FontCollection(bool createWithICU)
     collection_ = std::make_shared<FontCollectionTxt>(createWithICU);
 }
 
-FontCollection::~FontCollection()
-{
-}
+FontCollection::~FontCollection() {}
 
 void FontCollection::LoadSystemFont()
 {
@@ -51,9 +49,7 @@ void FontCollection::RegisterTestFonts()
     collection_->RegisterTestFonts();
 }
 
-void FontCollection::LoadFontFromList(const uint8_t* font_data,
-                                      int length,
-                                      std::string family_name)
+void FontCollection::LoadFontFromList(const uint8_t* font_data, int length, std::string family_name)
 {
     collection_->LoadFontFromList(font_data, length, family_name);
 }

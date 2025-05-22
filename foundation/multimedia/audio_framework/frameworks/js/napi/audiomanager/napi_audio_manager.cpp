@@ -47,29 +47,28 @@ using namespace std;
 using namespace HiviewDFX;
 static __thread napi_ref g_managerConstructor = nullptr;
 
-NapiAudioManager::NapiAudioManager()
-    : audioMngr_(nullptr), env_(nullptr) {}
+NapiAudioManager::NapiAudioManager() : audioMngr_(nullptr), env_(nullptr) {}
 
 NapiAudioManager::~NapiAudioManager()
 {
     AUDIO_DEBUG_LOG("NapiAudioManager::~NapiAudioManager()");
 }
 
-NapiAudioManager* NapiAudioManager::GetParamWithSync(const napi_env &env, napi_callback_info info,
-    size_t &argc, napi_value *args)
+NapiAudioManager* NapiAudioManager::GetParamWithSync(
+    const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args)
 {
     napi_status status;
-    NapiAudioManager *napiAudioManager = nullptr;
+    NapiAudioManager* napiAudioManager = nullptr;
     napi_value jsThis = nullptr;
 
     status = napi_get_cb_info(env, info, &argc, args, &jsThis, nullptr);
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok && jsThis != nullptr, nullptr,
-        "GetParamWithSync fail to napi_get_cb_info");
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok && jsThis != nullptr, nullptr, "GetParamWithSync fail to napi_get_cb_info");
 
-    status = napi_unwrap(env, jsThis, (void **)&napiAudioManager);
+    status = napi_unwrap(env, jsThis, (void**)&napiAudioManager);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "napi_unwrap failed");
-    CHECK_AND_RETURN_RET_LOG(napiAudioManager != nullptr && napiAudioManager->audioMngr_ !=
-        nullptr, napiAudioManager, "GetParamWithSync fail to napi_unwrap");
+    CHECK_AND_RETURN_RET_LOG(napiAudioManager != nullptr && napiAudioManager->audioMngr_ != nullptr, napiAudioManager,
+        "GetParamWithSync fail to napi_unwrap");
     return napiAudioManager;
 }
 
@@ -84,8 +83,8 @@ bool NapiAudioManager::CheckContextStatus(std::shared_ptr<AudioManagerAsyncConte
     return true;
 }
 
-bool NapiAudioManager::CheckAudioManagerStatus(NapiAudioManager *napi,
-    std::shared_ptr<AudioManagerAsyncContext> context)
+bool NapiAudioManager::CheckAudioManagerStatus(
+    NapiAudioManager* napi, std::shared_ptr<AudioManagerAsyncContext> context)
 {
     CHECK_AND_RETURN_RET_LOG(napi != nullptr, false, "napi object is nullptr.");
     if (napi->audioMngr_ == nullptr) {
@@ -96,7 +95,7 @@ bool NapiAudioManager::CheckAudioManagerStatus(NapiAudioManager *napi,
     return true;
 }
 
-napi_status NapiAudioManager::InitNapiAudioManager(napi_env env, napi_value &constructor)
+napi_status NapiAudioManager::InitNapiAudioManager(napi_env env, napi_value& constructor)
 {
     napi_property_descriptor audio_svc_mngr_properties[] = {
         DECLARE_NAPI_FUNCTION("setVolume", SetVolume),
@@ -135,9 +134,8 @@ napi_status NapiAudioManager::InitNapiAudioManager(napi_env env, napi_value &con
         DECLARE_NAPI_FUNCTION("disableSafeMediaVolume", DisableSafeMediaVolume),
     };
 
-    napi_status status = napi_define_class(env, NAPI_AUDIO_MNGR_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH,
-        Construct, nullptr,
-        sizeof(audio_svc_mngr_properties) / sizeof(audio_svc_mngr_properties[PARAM0]),
+    napi_status status = napi_define_class(env, NAPI_AUDIO_MNGR_CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Construct,
+        nullptr, sizeof(audio_svc_mngr_properties) / sizeof(audio_svc_mngr_properties[PARAM0]),
         audio_svc_mngr_properties, &constructor);
     return status;
 }
@@ -161,13 +159,12 @@ napi_value NapiAudioManager::Init(napi_env env, napi_value exports)
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_create_reference fail");
     status = napi_set_named_property(env, exports, NAPI_AUDIO_MNGR_CLASS_NAME.c_str(), constructor);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_set_named_property fail");
-    status = napi_define_properties(env, exports, sizeof(static_prop) / sizeof(static_prop[PARAM0]),
-        static_prop);
+    status = napi_define_properties(env, exports, sizeof(static_prop) / sizeof(static_prop[PARAM0]), static_prop);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "napi_define_properties fail");
     return exports;
 }
 
-void NapiAudioManager::Destructor(napi_env env, void *nativeObject, void *finalizeHint)
+void NapiAudioManager::Destructor(napi_env env, void* nativeObject, void* finalizeHint)
 {
     if (nativeObject != nullptr) {
         auto obj = static_cast<NapiAudioManager*>(nativeObject);
@@ -193,8 +190,8 @@ napi_value NapiAudioManager::Construct(napi_env env, napi_callback_info info)
             managerNapi->audioMngr_ = AudioSystemManager::GetInstance();
             managerNapi->cachedClientId_ = getpid();
 
-            status = napi_wrap(env, jsThis, static_cast<void*>(managerNapi.get()),
-                               NapiAudioManager::Destructor, nullptr, nullptr);
+            status = napi_wrap(
+                env, jsThis, static_cast<void*>(managerNapi.get()), NapiAudioManager::Destructor, nullptr, nullptr);
             if (status != napi_ok) {
                 ObjectRefMap<NapiAudioManager>::Erase(managerNapi.get());
                 return undefinedResult;
@@ -340,7 +337,7 @@ napi_value NapiAudioManager::SetVolume(napi_env env, napi_callback_info info)
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_TWO, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->volType, argv[PARAM0]);
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed", NAPI_ERR_INVALID_PARAM);
@@ -360,9 +357,8 @@ napi_value NapiAudioManager::SetVolume(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->intValue = napiAudioManager->audioMngr_->SetVolume(
             NapiAudioEnum::GetNativeAudioVolumeType(context->volType), context->volLevel);
         if (context->intValue != SUCCESS) {
@@ -370,9 +366,7 @@ napi_value NapiAudioManager::SetVolume(napi_env env, napi_callback_info info)
         }
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetVolume", executor, complete);
 }
 
@@ -385,7 +379,7 @@ napi_value NapiAudioManager::GetVolume(napi_env env, napi_callback_info info)
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->volType, argv[PARAM0]);
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed", NAPI_ERR_INVALID_PARAM);
@@ -398,16 +392,14 @@ napi_value NapiAudioManager::GetVolume(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        context->volLevel = napiAudioManager->audioMngr_->GetVolume(
-            NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        context->volLevel =
+            napiAudioManager->audioMngr_->GetVolume(NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueInt32(env, context->volLevel, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueInt32(env, context->volLevel, output); };
     return NapiAsyncWork::Enqueue(env, context, "GetVolume", executor, complete);
 }
 
@@ -420,7 +412,7 @@ napi_value NapiAudioManager::GetMaxVolume(napi_env env, napi_callback_info info)
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->volType, argv[PARAM0]);
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed", NAPI_ERR_INVALID_PARAM);
@@ -433,16 +425,14 @@ napi_value NapiAudioManager::GetMaxVolume(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        context->intValue = napiAudioManager->audioMngr_->GetMaxVolume(
-            NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        context->intValue =
+            napiAudioManager->audioMngr_->GetMaxVolume(NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueInt32(env, context->intValue, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueInt32(env, context->intValue, output); };
     return NapiAsyncWork::Enqueue(env, context, "GetMaxVolume", executor, complete);
 }
 
@@ -455,7 +445,7 @@ napi_value NapiAudioManager::GetMinVolume(napi_env env, napi_callback_info info)
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->volType, argv[PARAM0]);
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed", NAPI_ERR_INVALID_PARAM);
@@ -468,16 +458,14 @@ napi_value NapiAudioManager::GetMinVolume(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        context->intValue = napiAudioManager->audioMngr_->GetMinVolume(
-            NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        context->intValue =
+            napiAudioManager->audioMngr_->GetMinVolume(NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueInt32(env, context->intValue, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueInt32(env, context->intValue, output); };
     return NapiAsyncWork::Enqueue(env, context, "GetMinVolume", executor, complete);
 }
 
@@ -490,11 +478,11 @@ napi_value NapiAudioManager::GetDevices(napi_env env, napi_callback_info info)
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->deviceFlag, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get deviceFlag failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "get deviceFlag failed", NAPI_ERR_INVALID_PARAM);
         NAPI_CHECK_ARGS_RETURN_VOID(context, NapiAudioEnum::IsLegalInputArgumentDeviceFlag(context->deviceFlag),
             "get deviceFlag unsupport", NAPI_ERR_UNSUPPORTED);
     };
@@ -504,14 +492,13 @@ napi_value NapiAudioManager::GetDevices(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        context->deviceDescriptors = napiAudioManager->audioMngr_->GetDevices(
-            static_cast<DeviceFlag>(context->deviceFlag));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        context->deviceDescriptors =
+            napiAudioManager->audioMngr_->GetDevices(static_cast<DeviceFlag>(context->deviceFlag));
     };
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         NapiParamUtils::SetDeviceDescriptors(env, context->deviceDescriptors, output);
     };
     return NapiAsyncWork::Enqueue(env, context, "GetDevices", executor, complete);
@@ -526,11 +513,10 @@ napi_value NapiAudioManager::SetStreamMute(napi_env env, napi_callback_info info
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_TWO, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->volType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed", NAPI_ERR_INVALID_PARAM);
         NAPI_CHECK_ARGS_RETURN_VOID(context, NapiAudioEnum::IsLegalInputArgumentVolType(context->volType),
             "get volType unsupport", NAPI_ERR_UNSUPPORTED);
         context->status = NapiParamUtils::GetValueBoolean(env, context->isMute, argv[PARAM1]);
@@ -542,17 +528,14 @@ napi_value NapiAudioManager::SetStreamMute(napi_env env, napi_callback_info info
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->intValue = napiAudioManager->audioMngr_->SetMute(
             NapiAudioEnum::GetNativeAudioVolumeType(context->volType), context->isMute);
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "SetMute failed", NAPI_ERR_SYSTEM);
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetStreamMute", executor, complete);
 }
 
@@ -565,11 +548,10 @@ napi_value NapiAudioManager::IsStreamMute(napi_env env, napi_callback_info info)
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->volType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed", NAPI_ERR_INVALID_PARAM);
         NAPI_CHECK_ARGS_RETURN_VOID(context, NapiAudioEnum::IsLegalInputArgumentVolType(context->volType),
             "get volType unsupport", NAPI_ERR_UNSUPPORTED);
     };
@@ -579,16 +561,14 @@ napi_value NapiAudioManager::IsStreamMute(napi_env env, napi_callback_info info)
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        context->isMute = napiAudioManager->audioMngr_->IsStreamMute(
-            NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        context->isMute =
+            napiAudioManager->audioMngr_->IsStreamMute(NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueBoolean(env, context->isMute, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueBoolean(env, context->isMute, output); };
     return NapiAsyncWork::Enqueue(env, context, "IsStreamMute", executor, complete);
 }
 
@@ -601,11 +581,10 @@ napi_value NapiAudioManager::IsStreamActive(napi_env env, napi_callback_info inf
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->volType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get volType failed", NAPI_ERR_INVALID_PARAM);
         NAPI_CHECK_ARGS_RETURN_VOID(context, NapiAudioEnum::IsLegalInputArgumentVolType(context->volType),
             "get volType unsupport", NAPI_ERR_UNSUPPORTED);
     };
@@ -615,16 +594,14 @@ napi_value NapiAudioManager::IsStreamActive(napi_env env, napi_callback_info inf
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        context->isActive = napiAudioManager->audioMngr_->IsStreamActive(
-            NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        context->isActive =
+            napiAudioManager->audioMngr_->IsStreamActive(NapiAudioEnum::GetNativeAudioVolumeType(context->volType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueBoolean(env, context->isActive, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueBoolean(env, context->isActive, output); };
     return NapiAsyncWork::Enqueue(env, context, "IsStreamActive", executor, complete);
 }
 
@@ -637,11 +614,10 @@ napi_value NapiAudioManager::SetRingerMode(napi_env env, napi_callback_info info
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->ringMode, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get ringMode failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get ringMode failed", NAPI_ERR_INVALID_PARAM);
         NAPI_CHECK_ARGS_RETURN_VOID(context, NapiAudioEnum::IsLegalInputArgumentRingMode(context->ringMode),
             "get ringMode unsupport", NAPI_ERR_UNSUPPORTED);
     };
@@ -651,16 +627,12 @@ napi_value NapiAudioManager::SetRingerMode(napi_env env, napi_callback_info info
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        napiAudioManager->audioMngr_->SetRingerMode(
-            NapiAudioEnum::GetNativeAudioRingerMode(context->ringMode));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        napiAudioManager->audioMngr_->SetRingerMode(NapiAudioEnum::GetNativeAudioRingerMode(context->ringMode));
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetRingerMode", executor, complete);
 }
 
@@ -679,15 +651,13 @@ napi_value NapiAudioManager::GetRingerMode(napi_env env, napi_callback_info info
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->ringMode = NapiAudioEnum::GetJsAudioRingMode(napiAudioManager->audioMngr_->GetRingerMode());
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueInt32(env, context->ringMode, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueInt32(env, context->ringMode, output); };
     return NapiAsyncWork::Enqueue(env, context, "GetRingerMode", executor, complete);
 }
 
@@ -700,11 +670,10 @@ napi_value NapiAudioManager::SetAudioScene(napi_env env, napi_callback_info info
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->scene, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get scene failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get scene failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -712,16 +681,13 @@ napi_value NapiAudioManager::SetAudioScene(napi_env env, napi_callback_info info
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->intValue = napiAudioManager->audioMngr_->SetAudioScene(static_cast<AudioScene>(context->scene));
         NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "SetAudioScene failed", NAPI_ERR_SYSTEM);
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetAudioScene", executor, complete);
 }
 
@@ -740,9 +706,8 @@ napi_value NapiAudioManager::GetAudioScene(napi_env env, napi_callback_info info
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         AudioScene audioScene = napiAudioManager->audioMngr_->GetAudioScene();
         if (audioScene == AUDIO_SCENE_VOICE_RINGING) {
             audioScene = AUDIO_SCENE_RINGING;
@@ -750,9 +715,8 @@ napi_value NapiAudioManager::GetAudioScene(napi_env env, napi_callback_info info
         context->intValue = audioScene;
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueInt32(env, context->intValue, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueInt32(env, context->intValue, output); };
     return NapiAsyncWork::Enqueue(env, context, "GetAudioScene", executor, complete);
 }
 
@@ -761,7 +725,7 @@ napi_value NapiAudioManager::GetAudioSceneSync(napi_env env, napi_callback_info 
     AUDIO_INFO_LOG("GetRenderRateSync");
     napi_value result = nullptr;
     size_t argc = PARAM0;
-    auto *napiAudioManager = GetParamWithSync(env, info, argc, nullptr);
+    auto* napiAudioManager = GetParamWithSync(env, info, argc, nullptr);
     if (argc > PARAM0) {
         NapiAudioError::ThrowError(env, NAPI_ERROR_INVALID_PARAM);
         return result;
@@ -785,16 +749,15 @@ napi_value NapiAudioManager::SetDeviceActive(napi_env env, napi_callback_info in
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_TWO, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->deviceType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get deviceType failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "get deviceType failed", NAPI_ERR_INVALID_PARAM);
         NAPI_CHECK_ARGS_RETURN_VOID(context, NapiAudioEnum::IsLegalInputArgumentActiveDeviceType(context->deviceType),
             "invaild deviceType", NAPI_ERR_UNSUPPORTED);
         context->status = NapiParamUtils::GetValueBoolean(env, context->isActive, argv[PARAM1]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get isActive failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get isActive failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -802,18 +765,14 @@ napi_value NapiAudioManager::SetDeviceActive(napi_env env, napi_callback_info in
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->intValue = napiAudioManager->audioMngr_->SetDeviceActive(
             static_cast<ActiveDeviceType>(context->deviceType), context->isActive);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "SetDeviceActive failed",
-            NAPI_ERR_SYSTEM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "SetDeviceActive failed", NAPI_ERR_SYSTEM);
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetDeviceActive", executor, complete);
 }
 
@@ -826,11 +785,11 @@ napi_value NapiAudioManager::IsDeviceActive(napi_env env, napi_callback_info inf
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->deviceType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get deviceType failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "get deviceType failed", NAPI_ERR_INVALID_PARAM);
         NAPI_CHECK_ARGS_RETURN_VOID(context, NapiAudioEnum::IsLegalInputArgumentActiveDeviceType(context->deviceType),
             "invaild deviceType", NAPI_ERR_UNSUPPORTED);
     };
@@ -840,16 +799,14 @@ napi_value NapiAudioManager::IsDeviceActive(napi_env env, napi_callback_info inf
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
-        context->isActive = napiAudioManager->audioMngr_->IsDeviceActive(
-            static_cast<ActiveDeviceType>(context->deviceType));
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
+        context->isActive =
+            napiAudioManager->audioMngr_->IsDeviceActive(static_cast<ActiveDeviceType>(context->deviceType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueBoolean(env, context->isActive, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueBoolean(env, context->isActive, output); };
     return NapiAsyncWork::Enqueue(env, context, "IsDeviceActive", executor, complete);
 }
 
@@ -862,14 +819,12 @@ napi_value NapiAudioManager::SetAudioParameter(napi_env env, napi_callback_info 
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_TWO, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->key = NapiParamUtils::GetStringArgument(env, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, !context->key.empty(), "get key failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, !context->key.empty(), "get key failed", NAPI_ERR_INVALID_PARAM);
         context->valueStr = NapiParamUtils::GetStringArgument(env, argv[PARAM1]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, !context->valueStr.empty(), "get valueStr failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, !context->valueStr.empty(), "get valueStr failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -877,15 +832,12 @@ napi_value NapiAudioManager::SetAudioParameter(napi_env env, napi_callback_info 
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         napiAudioManager->audioMngr_->SetAudioParameter(context->key, context->valueStr);
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetAudioParameter", executor, complete);
 }
 
@@ -898,11 +850,10 @@ napi_value NapiAudioManager::GetAudioParameter(napi_env env, napi_callback_info 
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->key = NapiParamUtils::GetStringArgument(env, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, !context->key.empty(), "get key failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, !context->key.empty(), "get key failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -910,15 +861,13 @@ napi_value NapiAudioManager::GetAudioParameter(napi_env env, napi_callback_info 
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->valueStr = napiAudioManager->audioMngr_->GetAudioParameter(context->key);
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueString(env, context->valueStr, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueString(env, context->valueStr, output); };
     return NapiAsyncWork::Enqueue(env, context, "GetAudioParameter", executor, complete);
 }
 
@@ -934,9 +883,9 @@ napi_value NapiAudioManager::SetExtraParameters(napi_env env, napi_callback_info
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
-        NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_TWO, "mandatory parameters are left unspecified",
-            NAPI_ERR_INPUT_INVALID);
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, argc >= ARGS_TWO, "mandatory parameters are left unspecified", NAPI_ERR_INPUT_INVALID);
 
         napi_valuetype valueType = napi_undefined;
         napi_typeof(env, argv[PARAM0], &valueType);
@@ -948,8 +897,8 @@ napi_value NapiAudioManager::SetExtraParameters(napi_env env, napi_callback_info
         NAPI_CHECK_ARGS_RETURN_VOID(context, valueType == napi_object,
             "incorrect parameter types: The type of kvpairs must be Record<string, string>", NAPI_ERR_INPUT_INVALID);
         context->status = NapiParamUtils::GetExtraParametersSubKV(env, context->subKvpairs, argv[PARAM1]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get sub key and value failed",
-            NAPI_ERR_INPUT_INVALID);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "get sub key and value failed", NAPI_ERR_INPUT_INVALID);
     };
     context->GetCbInfo(env, info, inputParser);
     if (context->status != napi_ok) {
@@ -959,9 +908,9 @@ napi_value NapiAudioManager::SetExtraParameters(napi_env env, napi_callback_info
 
     auto executor = [context]() {
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
-        auto obj = reinterpret_cast<NapiAudioManager *>(context->native);
+        auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
+        auto* napiAudioManager = objectGuard.GetPtr();
         CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
 
         NAPI_CHECK_ARGS_RETURN_VOID(context, !context->key.empty(),
@@ -969,15 +918,13 @@ napi_value NapiAudioManager::SetExtraParameters(napi_env env, napi_callback_info
         NAPI_CHECK_ARGS_RETURN_VOID(context, !context->subKvpairs.empty(),
             "parameter verification failed: sub key and value is empty", NAPI_ERR_INVALID_PARAM);
         context->intValue = napiAudioManager->audioMngr_->SetExtraParameters(context->key, context->subKvpairs);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue != ERR_PERMISSION_DENIED, "permission denied",
-            NAPI_ERR_NO_PERMISSION);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "SetExtraParameters failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->intValue != ERR_PERMISSION_DENIED, "permission denied", NAPI_ERR_NO_PERMISSION);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->intValue == SUCCESS, "SetExtraParameters failed", NAPI_ERR_INVALID_PARAM);
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetExtraParameters", executor, complete);
 }
 
@@ -993,16 +940,16 @@ napi_value NapiAudioManager::GetExtraParameters(napi_env env, napi_callback_info
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
-        NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "mandatory parameters are left unspecified",
-            NAPI_ERR_INPUT_INVALID);
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, argc >= ARGS_ONE, "mandatory parameters are left unspecified", NAPI_ERR_INPUT_INVALID);
 
         napi_valuetype valueType = napi_undefined;
         napi_typeof(env, argv[PARAM0], &valueType);
         NAPI_CHECK_ARGS_RETURN_VOID(context, valueType == napi_string,
             "incorrect parameter types: The type of mainKey must be string", NAPI_ERR_INPUT_INVALID);
         context->key = NapiParamUtils::GetStringArgument(env, argv[PARAM0]);
-        
+
         if (argc > ARGS_ONE) {
             napi_typeof(env, argv[PARAM1], &valueType);
             NAPI_CHECK_ARGS_RETURN_VOID(context, valueType == napi_object,
@@ -1021,20 +968,20 @@ napi_value NapiAudioManager::GetExtraParameters(napi_env env, napi_callback_info
 
     auto executor = [context]() {
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
-        auto obj = reinterpret_cast<NapiAudioManager *>(context->native);
+        auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
+        auto* napiAudioManager = objectGuard.GetPtr();
         CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
 
         NAPI_CHECK_ARGS_RETURN_VOID(context, !context->key.empty(),
             "parameter verification failed: get main key failed", NAPI_ERR_INVALID_PARAM);
-        context->intValue = napiAudioManager->audioMngr_->GetExtraParameters(
-            context->key, context->subKeys, context->subKvpairs);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "GetExtraParameters failed",
-            NAPI_ERR_INVALID_PARAM);
+        context->intValue =
+            napiAudioManager->audioMngr_->GetExtraParameters(context->key, context->subKeys, context->subKvpairs);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->intValue == SUCCESS, "GetExtraParameters failed", NAPI_ERR_INVALID_PARAM);
     };
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         NapiParamUtils::SetExtraAudioParametersInfo(env, context->subKvpairs, output);
     };
     return NapiAsyncWork::Enqueue(env, context, "GetExtraParameters", executor, complete);
@@ -1049,11 +996,10 @@ napi_value NapiAudioManager::SetMicrophoneMute(napi_env env, napi_callback_info 
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueBoolean(env, context->isMute, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get isMute failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get isMute failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -1061,17 +1007,13 @@ napi_value NapiAudioManager::SetMicrophoneMute(napi_env env, napi_callback_info 
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->intValue = napiAudioManager->audioMngr_->SetMicrophoneMute(context->isMute);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "SetMicrophoneMute failed",
-            NAPI_ERR_SYSTEM);
+        NAPI_CHECK_ARGS_RETURN_VOID(context, context->intValue == SUCCESS, "SetMicrophoneMute failed", NAPI_ERR_SYSTEM);
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "SetMicrophoneMute", executor, complete);
 }
 
@@ -1090,15 +1032,13 @@ napi_value NapiAudioManager::IsMicrophoneMute(napi_env env, napi_callback_info i
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->isMute = napiAudioManager->audioMngr_->IsMicrophoneMute();
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueBoolean(env, context->isMute, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueBoolean(env, context->isMute, output); };
     return NapiAsyncWork::Enqueue(env, context, "IsMicrophoneMute", executor, complete);
 }
 
@@ -1111,11 +1051,11 @@ napi_value NapiAudioManager::RequestIndependentInterrupt(napi_env env, napi_call
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->focusType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get focusType failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "get focusType failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -1123,16 +1063,14 @@ napi_value NapiAudioManager::RequestIndependentInterrupt(napi_env env, napi_call
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->isTrue = napiAudioManager->audioMngr_->RequestIndependentInterrupt(
             NapiAudioEnum::GetNativeFocusType(context->focusType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueBoolean(env, context->isTrue, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueBoolean(env, context->isTrue, output); };
     return NapiAsyncWork::Enqueue(env, context, "RequestIndependentInterrupt", executor, complete);
 }
 
@@ -1145,11 +1083,11 @@ napi_value NapiAudioManager::AbandonIndependentInterrupt(napi_env env, napi_call
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc >= ARGS_ONE, "invalid arguments", NAPI_ERR_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueInt32(env, context->focusType, argv[PARAM0]);
-        NAPI_CHECK_ARGS_RETURN_VOID(context, context->status == napi_ok, "get focusType failed",
-            NAPI_ERR_INVALID_PARAM);
+        NAPI_CHECK_ARGS_RETURN_VOID(
+            context, context->status == napi_ok, "get focusType failed", NAPI_ERR_INVALID_PARAM);
     };
     context->GetCbInfo(env, info, inputParser);
 
@@ -1157,16 +1095,14 @@ napi_value NapiAudioManager::AbandonIndependentInterrupt(napi_env env, napi_call
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->isTrue = napiAudioManager->audioMngr_->AbandonIndependentInterrupt(
             NapiAudioEnum::GetNativeFocusType(context->focusType));
     };
 
-    auto complete = [env, context](napi_value &output) {
-        NapiParamUtils::SetValueBoolean(env, context->isTrue, output);
-    };
+    auto complete = [env, context](
+                        napi_value& output) { NapiParamUtils::SetValueBoolean(env, context->isTrue, output); };
     return NapiAsyncWork::Enqueue(env, context, "AbandonIndependentInterrupt", executor, complete);
 }
 
@@ -1185,9 +1121,8 @@ napi_value NapiAudioManager::DisableSafeMediaVolume(napi_env env, napi_callback_
         CHECK_AND_RETURN_LOG(CheckContextStatus(context), "context object state is error.");
         auto obj = reinterpret_cast<NapiAudioManager*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiAudioManager = objectGuard.GetPtr();
-        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context),
-            "audio manager state is error.");
+        auto* napiAudioManager = objectGuard.GetPtr();
+        CHECK_AND_RETURN_LOG(CheckAudioManagerStatus(napiAudioManager, context), "audio manager state is error.");
         context->intValue = napiAudioManager->audioMngr_->DisableSafeMediaVolume();
         if (context->intValue == ERR_PERMISSION_DENIED) {
             context->SignError(NAPI_ERR_NO_PERMISSION);
@@ -1196,24 +1131,22 @@ napi_value NapiAudioManager::DisableSafeMediaVolume(napi_env env, napi_callback_
         }
     };
 
-    auto complete = [env](napi_value &output) {
-        output = NapiParamUtils::GetUndefinedValue(env);
-    };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     return NapiAsyncWork::Enqueue(env, context, "DisableSafeMediaVolume", executor, complete);
 }
 
-napi_value NapiAudioManager::RegisterCallback(napi_env env, napi_value jsThis,
-    napi_value *argv, const std::string &cbName)
+napi_value NapiAudioManager::RegisterCallback(
+    napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName)
 {
     napi_value undefinedResult = nullptr;
-    NapiAudioManager *napiAudioManager = nullptr;
-    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiAudioManager));
-    CHECK_AND_RETURN_RET_LOG(status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM),
-        "status error");
-    CHECK_AND_RETURN_RET_LOG(napiAudioManager != nullptr, NapiAudioError::ThrowErrorAndReturn(env,
-        NAPI_ERR_NO_MEMORY), "napiAudioManager is nullptr");
-    CHECK_AND_RETURN_RET_LOG(napiAudioManager->audioMngr_ != nullptr, NapiAudioError::ThrowErrorAndReturn(
-        env, NAPI_ERR_NO_MEMORY), "audioMngr_ is nullptr");
+    NapiAudioManager* napiAudioManager = nullptr;
+    napi_status status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiAudioManager));
+    CHECK_AND_RETURN_RET_LOG(
+        status == napi_ok, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_SYSTEM), "status error");
+    CHECK_AND_RETURN_RET_LOG(napiAudioManager != nullptr, NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY),
+        "napiAudioManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(napiAudioManager->audioMngr_ != nullptr,
+        NapiAudioError::ThrowErrorAndReturn(env, NAPI_ERR_NO_MEMORY), "audioMngr_ is nullptr");
 
     if (!cbName.compare(INTERRUPT_CALLBACK_NAME)) {
         RegisterInterruptCallback(env, argv, napiAudioManager);
@@ -1228,8 +1161,8 @@ napi_value NapiAudioManager::RegisterCallback(napi_env env, napi_value jsThis,
     return undefinedResult;
 }
 
-template<typename T> void NapiAudioManager::RegisterInterruptCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager)
+template<typename T>
+void NapiAudioManager::RegisterInterruptCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager)
 {
     napi_valuetype paramArg1 = napi_undefined;
     napi_typeof(env, argv[PARAM1], &paramArg1);
@@ -1246,8 +1179,8 @@ template<typename T> void NapiAudioManager::RegisterInterruptCallback(napi_env e
     }
     if (napiAudioManager->interruptCallbackNapi_ == nullptr) {
         napiAudioManager->interruptCallbackNapi_ = std::make_shared<NapiAudioManagerInterruptCallback>(env);
-        int32_t ret = napiAudioManager->audioMngr_->
-            SetAudioManagerInterruptCallback(napiAudioManager->interruptCallbackNapi_);
+        int32_t ret =
+            napiAudioManager->audioMngr_->SetAudioManagerInterruptCallback(napiAudioManager->interruptCallbackNapi_);
         CHECK_AND_RETURN_LOG(ret == SUCCESS, "SetAudioManagerInterruptCallback Failed");
     }
     std::lock_guard<std::mutex> lock(napiAudioManager->interruptCallbackNapi_->cbMutex_);
@@ -1261,15 +1194,15 @@ template<typename T> void NapiAudioManager::RegisterInterruptCallback(napi_env e
     AUDIO_INFO_LOG("SetAudioManagerInterruptCallback and RequestAudioFocus is successful");
 }
 
-template<typename T> void NapiAudioManager::RegisterRingerModeCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager)
+template<typename T>
+void NapiAudioManager::RegisterRingerModeCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager)
 {
     if (napiAudioManager->ringerModecallbackNapi_ == nullptr) {
         napiAudioManager->ringerModecallbackNapi_ = std::make_shared<NapiAudioRingerModeCallback>(env);
         int32_t ret = napiAudioManager->audioMngr_->SetRingerModeCallback(
             napiAudioManager->cachedClientId_, napiAudioManager->ringerModecallbackNapi_);
-        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, NapiAudioError::ThrowError(env, ret),
-            "SetRingerModeCallback Failed %{public}d", ret);
+        CHECK_AND_RETURN_RET_LOG(
+            ret == SUCCESS, NapiAudioError::ThrowError(env, ret), "SetRingerModeCallback Failed %{public}d", ret);
     }
 
     std::shared_ptr<NapiAudioRingerModeCallback> cb =
@@ -1277,13 +1210,13 @@ template<typename T> void NapiAudioManager::RegisterRingerModeCallback(napi_env 
     cb->SaveCallbackReference(RINGERMODE_CALLBACK_NAME, argv[PARAM1]);
 }
 
-template<typename T> void NapiAudioManager::RegisterVolumeChangeCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager)
+template<typename T>
+void NapiAudioManager::RegisterVolumeChangeCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager)
 {
     if (napiAudioManager->volumeKeyEventCallbackNapi_ == nullptr) {
         napiAudioManager->volumeKeyEventCallbackNapi_ = std::make_shared<NapiAudioVolumeKeyEvent>(env);
-        int32_t ret = napiAudioManager->audioMngr_->RegisterVolumeKeyEventCallback(napiAudioManager->cachedClientId_,
-            napiAudioManager->volumeKeyEventCallbackNapi_, API_8);
+        int32_t ret = napiAudioManager->audioMngr_->RegisterVolumeKeyEventCallback(
+            napiAudioManager->cachedClientId_, napiAudioManager->volumeKeyEventCallbackNapi_, API_8);
         CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, NapiAudioError::ThrowError(env, ret),
             "RegisterVolumeKeyEventCallback Failed %{public}d", ret);
     }
@@ -1292,14 +1225,14 @@ template<typename T> void NapiAudioManager::RegisterVolumeChangeCallback(napi_en
     cb->SaveCallbackReference(VOLUME_CHANGE_CALLBACK_NAME, argv[PARAM1]);
 }
 
-template<typename T> void NapiAudioManager::RegisterDeviceChangeCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager)
+template<typename T>
+void NapiAudioManager::RegisterDeviceChangeCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager)
 {
     if (napiAudioManager->deviceChangeCallbackNapi_ == nullptr) {
         napiAudioManager->deviceChangeCallbackNapi_ = std::make_shared<NapiAudioManagerCallback>(env);
     }
-    int32_t ret = napiAudioManager->audioMngr_->SetDeviceChangeCallback(DeviceFlag::ALL_DEVICES_FLAG,
-        napiAudioManager->deviceChangeCallbackNapi_);
+    int32_t ret = napiAudioManager->audioMngr_->SetDeviceChangeCallback(
+        DeviceFlag::ALL_DEVICES_FLAG, napiAudioManager->deviceChangeCallbackNapi_);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, NapiAudioError::ThrowError(env, ret),
         "NapiAudioManager: SetDeviceChangeCallback Failed %{public}d", ret);
     std::shared_ptr<NapiAudioManagerCallback> cb =
@@ -1314,7 +1247,7 @@ napi_value NapiAudioManager::On(napi_env env, napi_callback_info info)
 
     constexpr size_t minArgCount = ARGS_TWO;
     size_t argCount = ARGS_THREE;
-    napi_value argv[minArgCount + PARAM1] = {nullptr, nullptr, nullptr};
+    napi_value argv[minArgCount + PARAM1] = { nullptr, nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argCount, argv, &jsThis, nullptr);
     if (status != napi_ok || argCount < minArgCount) {
@@ -1343,8 +1276,9 @@ napi_value NapiAudioManager::On(napi_env env, napi_callback_info info)
     return RegisterCallback(env, jsThis, argv, callbackName);
 }
 
-template<typename T> void NapiAudioManager::UnregisterInterruptCallback(napi_env env, const T &argv,
-    const size_t argCount, NapiAudioManager *napiAudioManager)
+template<typename T>
+void NapiAudioManager::UnregisterInterruptCallback(
+    napi_env env, const T& argv, const size_t argCount, NapiAudioManager* napiAudioManager)
 {
     napi_valuetype paramArg1 = napi_undefined;
     napi_valuetype handler = napi_undefined;
@@ -1353,8 +1287,7 @@ template<typename T> void NapiAudioManager::UnregisterInterruptCallback(napi_env
         NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID);
         return;
     }
-    if ((argCount == ARGS_THREE) &&
-        (napi_typeof(env, argv[PARAM2], &handler) != napi_ok || handler != napi_function)) {
+    if ((argCount == ARGS_THREE) && (napi_typeof(env, argv[PARAM2], &handler) != napi_ok || handler != napi_function)) {
         AUDIO_ERR_LOG("Off type mismatch for parameter 3");
         NapiAudioError::ThrowError(env, NAPI_ERR_INPUT_INVALID);
         return;
@@ -1379,8 +1312,7 @@ template<typename T> void NapiAudioManager::UnregisterInterruptCallback(napi_env
             AUDIO_ERR_LOG("Off AbandonAudioFocus Failed");
         }
         ret = napiAudioManager->audioMngr_->UnsetAudioManagerInterruptCallback();
-        CHECK_AND_RETURN_LOG(ret == SUCCESS,
-            "Off UnsetAudioManagerInterruptCallback Failed");
+        CHECK_AND_RETURN_LOG(ret == SUCCESS, "Off UnsetAudioManagerInterruptCallback Failed");
         if (napiAudioManager->interruptCallbackNapi_ != nullptr) {
             std::lock_guard<std::mutex> lock(napiAudioManager->interruptCallbackNapi_->cbMutex_);
             napiAudioManager->interruptCallbackNapi_.reset();
@@ -1390,8 +1322,7 @@ template<typename T> void NapiAudioManager::UnregisterInterruptCallback(napi_env
     }
 }
 
-void NapiAudioManager::UnregisterDeviceChangeCallback(napi_env env, napi_value callback,
-    NapiAudioManager *audioMgrNapi)
+void NapiAudioManager::UnregisterDeviceChangeCallback(napi_env env, napi_value callback, NapiAudioManager* audioMgrNapi)
 {
     if (audioMgrNapi == nullptr) {
         AUDIO_ERR_LOG("audioMgrNapi is nullptr");
@@ -1420,7 +1351,7 @@ napi_value NapiAudioManager::Off(napi_env env, napi_callback_info info)
 
     constexpr size_t minArgCount = ARGS_ONE;
     size_t argCount = ARGS_THREE;
-    napi_value argv[minArgCount + PARAM2] = {nullptr, nullptr, nullptr};
+    napi_value argv[minArgCount + PARAM2] = { nullptr, nullptr, nullptr };
     napi_value jsThis = nullptr;
     napi_status status = napi_get_cb_info(env, info, &argCount, argv, &jsThis, nullptr);
     if (status != napi_ok || argCount < minArgCount) {
@@ -1437,8 +1368,8 @@ napi_value NapiAudioManager::Off(napi_env env, napi_callback_info info)
     std::string callbackName = NapiParamUtils::GetStringArgument(env, argv[PARAM0]);
     AUDIO_INFO_LOG("Off callbackName: %{public}s", callbackName.c_str());
 
-    NapiAudioManager *napiAudioManager = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&napiAudioManager));
+    NapiAudioManager* napiAudioManager = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&napiAudioManager));
 
     if (!callbackName.compare(INTERRUPT_CALLBACK_NAME) && argCount > ARGS_ONE) {
         UnregisterInterruptCallback(env, argv, argCount, napiAudioManager);
@@ -1449,5 +1380,5 @@ napi_value NapiAudioManager::Off(napi_env env, napi_callback_info info)
     }
     return undefinedResult;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

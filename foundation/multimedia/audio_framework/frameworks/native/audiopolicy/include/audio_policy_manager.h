@@ -53,8 +53,8 @@ public:
 
     int32_t GetMinVolumeLevel(AudioVolumeType volumeType);
 
-    int32_t SetSystemVolumeLevel(AudioVolumeType volumeType, int32_t volumeLevel, bool isLegacy = false,
-        int32_t volumeFlag = 0);
+    int32_t SetSystemVolumeLevel(
+        AudioVolumeType volumeType, int32_t volumeLevel, bool isLegacy = false, int32_t volumeFlag = 0);
 
     int32_t GetSystemVolumeLevel(AudioVolumeType volumeType);
 
@@ -70,13 +70,13 @@ public:
 
     bool IsStreamActive(AudioVolumeType volumeType);
 
-    int32_t SelectOutputDevice(sptr<AudioRendererFilter> audioRendererFilter,
-        std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors);
+    int32_t SelectOutputDevice(
+        sptr<AudioRendererFilter> audioRendererFilter, std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors);
 
     std::string GetSelectedDeviceInfo(int32_t uid, int32_t pid, AudioStreamType streamType);
 
-    int32_t SelectInputDevice(sptr<AudioCapturerFilter> audioCapturerFilter,
-        std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors);
+    int32_t SelectInputDevice(
+        sptr<AudioCapturerFilter> audioCapturerFilter, std::vector<sptr<AudioDeviceDescriptor>> audioDeviceDescriptors);
 
     std::vector<sptr<AudioDeviceDescriptor>> GetDevices(DeviceFlag deviceFlag);
 
@@ -113,162 +113,159 @@ public:
     bool GetPersistentMicMuteState();
 
     bool IsMicrophoneMuteLegacy();
-    
+
     bool IsMicrophoneMute();
 
     AudioScene GetAudioScene();
 
     int32_t SetDeviceChangeCallback(const int32_t clientId, const DeviceFlag flag,
-        const std::shared_ptr<AudioManagerDeviceChangeCallback> &callback);
+        const std::shared_ptr<AudioManagerDeviceChangeCallback>& callback);
 
-    int32_t UnsetDeviceChangeCallback(const int32_t clientId, DeviceFlag flag,
-        std::shared_ptr<AudioManagerDeviceChangeCallback> &cb);
+    int32_t UnsetDeviceChangeCallback(
+        const int32_t clientId, DeviceFlag flag, std::shared_ptr<AudioManagerDeviceChangeCallback>& cb);
 
-    int32_t SetRingerModeCallback(const int32_t clientId,
-        const std::shared_ptr<AudioRingerModeCallback> &callback, API_VERSION api_v = API_9);
+    int32_t SetRingerModeCallback(
+        const int32_t clientId, const std::shared_ptr<AudioRingerModeCallback>& callback, API_VERSION api_v = API_9);
 
     int32_t UnsetRingerModeCallback(const int32_t clientId);
 
-    int32_t UnsetRingerModeCallback(const int32_t clientId,
-        const std::shared_ptr<AudioRingerModeCallback> &callback);
+    int32_t UnsetRingerModeCallback(const int32_t clientId, const std::shared_ptr<AudioRingerModeCallback>& callback);
 
-    int32_t SetMicStateChangeCallback(const int32_t clientId,
-        const std::shared_ptr<AudioManagerMicStateChangeCallback> &callback);
+    int32_t SetMicStateChangeCallback(
+        const int32_t clientId, const std::shared_ptr<AudioManagerMicStateChangeCallback>& callback);
 
-    int32_t UnsetMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback> &callback);
+    int32_t UnsetMicStateChangeCallback(const std::shared_ptr<AudioManagerMicStateChangeCallback>& callback);
 
-    int32_t SetAudioInterruptCallback(const uint32_t sessionID,
-        const std::shared_ptr<AudioInterruptCallback> &callback, const int32_t zoneID = 0);
+    int32_t SetAudioInterruptCallback(
+        const uint32_t sessionID, const std::shared_ptr<AudioInterruptCallback>& callback, const int32_t zoneID = 0);
 
     int32_t UnsetAudioInterruptCallback(const uint32_t sessionID, const int32_t zoneID = 0);
 
-    int32_t ActivateAudioInterrupt(const AudioInterrupt &audioInterrupt, const int32_t zoneID = 0);
+    int32_t ActivateAudioInterrupt(const AudioInterrupt& audioInterrupt, const int32_t zoneID = 0);
 
-    int32_t DeactivateAudioInterrupt(const AudioInterrupt &audioInterrupt, const int32_t zoneID = 0);
+    int32_t DeactivateAudioInterrupt(const AudioInterrupt& audioInterrupt, const int32_t zoneID = 0);
 
-    int32_t SetAudioManagerInterruptCallback(const int32_t clientId,
-        const std::shared_ptr<AudioInterruptCallback> &callback);
+    int32_t SetAudioManagerInterruptCallback(
+        const int32_t clientId, const std::shared_ptr<AudioInterruptCallback>& callback);
 
     int32_t UnsetAudioManagerInterruptCallback(const int32_t clientId);
 
-    int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt);
+    int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt);
 
-    int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt);
+    int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt);
 
     AudioStreamType GetStreamInFocus(const int32_t zoneID = 0);
 
-    int32_t GetSessionInfoInFocus(AudioInterrupt &audioInterrupt, const int32_t zoneID = 0);
+    int32_t GetSessionInfoInFocus(AudioInterrupt& audioInterrupt, const int32_t zoneID = 0);
 
-    int32_t ActivateAudioSession(const AudioSessionStrategy &strategy);
+    int32_t ActivateAudioSession(const AudioSessionStrategy& strategy);
 
     int32_t DeactivateAudioSession();
 
     bool IsAudioSessionActivated();
 
-    int32_t SetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &audioSessionCallback);
+    int32_t SetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& audioSessionCallback);
 
     int32_t UnsetAudioSessionCallback();
 
-    int32_t UnsetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback> &audioSessionCallback);
+    int32_t UnsetAudioSessionCallback(const std::shared_ptr<AudioSessionCallback>& audioSessionCallback);
 
-    int32_t SetVolumeKeyEventCallback(const int32_t clientPid,
-        const std::shared_ptr<VolumeKeyEventCallback> &callback, API_VERSION api_v = API_9);
+    int32_t SetVolumeKeyEventCallback(
+        const int32_t clientPid, const std::shared_ptr<VolumeKeyEventCallback>& callback, API_VERSION api_v = API_9);
 
-    int32_t UnsetVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback> &callback);
+    int32_t UnsetVolumeKeyEventCallback(const std::shared_ptr<VolumeKeyEventCallback>& callback);
 
-    bool CheckRecordingCreate(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-        SourceType sourceType = SOURCE_TYPE_MIC);
+    bool CheckRecordingCreate(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, SourceType sourceType = SOURCE_TYPE_MIC);
 
-    bool CheckRecordingStateChange(uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid,
-        AudioPermissionState state);
+    bool CheckRecordingStateChange(
+        uint32_t appTokenId, uint64_t appFullTokenId, int32_t appUid, AudioPermissionState state);
 
-    int32_t ReconfigureAudioChannel(const uint32_t &count, DeviceType deviceType);
+    int32_t ReconfigureAudioChannel(const uint32_t& count, DeviceType deviceType);
 
     int32_t GetAudioLatencyFromXml();
 
     uint32_t GetSinkLatencyFromXml();
 
-    int32_t GetPreferredOutputStreamType(AudioRendererInfo &rendererInfo);
+    int32_t GetPreferredOutputStreamType(AudioRendererInfo& rendererInfo);
 
-    int32_t GetPreferredInputStreamType(AudioCapturerInfo &capturerInfo);
+    int32_t GetPreferredInputStreamType(AudioCapturerInfo& capturerInfo);
 
-    int32_t RegisterAudioRendererEventListener(const std::shared_ptr<AudioRendererStateChangeCallback> &callback);
-
-    int32_t UnregisterAudioRendererEventListener(
-        const std::vector<std::shared_ptr<AudioRendererStateChangeCallback>> &callbacks);
+    int32_t RegisterAudioRendererEventListener(const std::shared_ptr<AudioRendererStateChangeCallback>& callback);
 
     int32_t UnregisterAudioRendererEventListener(
-        const std::shared_ptr<AudioRendererStateChangeCallback> &callback);
+        const std::vector<std::shared_ptr<AudioRendererStateChangeCallback>>& callbacks);
 
-    int32_t RegisterAudioCapturerEventListener(const int32_t clientPid,
-        const std::shared_ptr<AudioCapturerStateChangeCallback> &callback);
+    int32_t UnregisterAudioRendererEventListener(const std::shared_ptr<AudioRendererStateChangeCallback>& callback);
+
+    int32_t RegisterAudioCapturerEventListener(
+        const int32_t clientPid, const std::shared_ptr<AudioCapturerStateChangeCallback>& callback);
 
     int32_t UnregisterAudioCapturerEventListener(const int32_t clientPid);
 
     int32_t RegisterDeviceChangeWithInfoCallback(
-        const uint32_t sessionID, const std::weak_ptr<DeviceChangeWithInfoCallback> &callback);
-    
+        const uint32_t sessionID, const std::weak_ptr<DeviceChangeWithInfoCallback>& callback);
+
     int32_t UnregisterDeviceChangeWithInfoCallback(const uint32_t sessionID);
 
-    int32_t RegisterTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo,
-        const std::shared_ptr<AudioClientTracker> &clientTrackerObj);
+    int32_t RegisterTracker(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo,
+        const std::shared_ptr<AudioClientTracker>& clientTrackerObj);
 
-    int32_t UpdateTracker(AudioMode &mode, AudioStreamChangeInfo &streamChangeInfo);
+    int32_t UpdateTracker(AudioMode& mode, AudioStreamChangeInfo& streamChangeInfo);
 
     int32_t GetCurrentRendererChangeInfos(
-        std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos);
+        std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos);
 
     int32_t GetCurrentCapturerChangeInfos(
-        std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos);
+        std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos);
 
-    int32_t UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState,
-                                    StreamUsage streamUsage);
+    int32_t UpdateStreamState(const int32_t clientUid, StreamSetState streamSetState, StreamUsage streamUsage);
 
-    int32_t GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>> &infos);
+    int32_t GetVolumeGroupInfos(std::string networkId, std::vector<sptr<VolumeGroupInfo>>& infos);
 
-    int32_t GetNetworkIdByGroupId(int32_t groupId, std::string &networkId);
+    int32_t GetNetworkIdByGroupId(int32_t groupId, std::string& networkId);
 
-    bool IsAudioRendererLowLatencySupported(const AudioStreamInfo &audioStreamInfo);
+    bool IsAudioRendererLowLatencySupported(const AudioStreamInfo& audioStreamInfo);
 
-    std::vector<sptr<AudioDeviceDescriptor>> GetPreferredOutputDeviceDescriptors(AudioRendererInfo &rendererInfo);
+    std::vector<sptr<AudioDeviceDescriptor>> GetPreferredOutputDeviceDescriptors(AudioRendererInfo& rendererInfo);
 
-    std::vector<sptr<AudioDeviceDescriptor>> GetPreferredInputDeviceDescriptors(AudioCapturerInfo &captureInfo);
+    std::vector<sptr<AudioDeviceDescriptor>> GetPreferredInputDeviceDescriptors(AudioCapturerInfo& captureInfo);
 
-    int32_t SetPreferredOutputDeviceChangeCallback(const int32_t clientId,
-        const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback> &callback);
+    int32_t SetPreferredOutputDeviceChangeCallback(
+        const int32_t clientId, const std::shared_ptr<AudioPreferredOutputDeviceChangeCallback>& callback);
 
     int32_t SetPreferredInputDeviceChangeCallback(
-        const std::shared_ptr<AudioPreferredInputDeviceChangeCallback> &callback);
+        const std::shared_ptr<AudioPreferredInputDeviceChangeCallback>& callback);
 
     int32_t UnsetPreferredOutputDeviceChangeCallback(const int32_t clientId);
 
     int32_t UnsetPreferredInputDeviceChangeCallback();
 
-    int32_t GetAudioFocusInfoList(std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList,
-        const int32_t zoneID = 0);
+    int32_t GetAudioFocusInfoList(
+        std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList, const int32_t zoneID = 0);
 
-    int32_t RegisterFocusInfoChangeCallback(const int32_t clientId,
-        const std::shared_ptr<AudioFocusInfoChangeCallback> &callback);
+    int32_t RegisterFocusInfoChangeCallback(
+        const int32_t clientId, const std::shared_ptr<AudioFocusInfoChangeCallback>& callback);
 
     int32_t UnregisterFocusInfoChangeCallback(const int32_t clientId);
 
     static void AudioPolicyServerDied(pid_t pid);
 
-    int32_t SetSystemSoundUri(const std::string &key, const std::string &uri);
+    int32_t SetSystemSoundUri(const std::string& key, const std::string& uri);
 
-    std::string GetSystemSoundUri(const std::string &key);
+    std::string GetSystemSoundUri(const std::string& key);
 
     float GetMinStreamVolume(void);
 
     float GetMaxStreamVolume(void);
-    int32_t RegisterAudioPolicyServerDiedCb(const int32_t clientPid,
-        const std::weak_ptr<AudioRendererPolicyServiceDiedCallback> &callback);
+    int32_t RegisterAudioPolicyServerDiedCb(
+        const int32_t clientPid, const std::weak_ptr<AudioRendererPolicyServiceDiedCallback>& callback);
     int32_t UnregisterAudioPolicyServerDiedCb(const int32_t clientPid);
 
     int32_t RegisterAudioStreamPolicyServerDiedCb(
-        const std::shared_ptr<AudioStreamPolicyServiceDiedCallback> &callback);
+        const std::shared_ptr<AudioStreamPolicyServiceDiedCallback>& callback);
     int32_t UnregisterAudioStreamPolicyServerDiedCb(
-        const std::shared_ptr<AudioStreamPolicyServiceDiedCallback> &callback);
+        const std::shared_ptr<AudioStreamPolicyServiceDiedCallback>& callback);
 
     bool IsVolumeUnadjustable();
 
@@ -280,13 +277,13 @@ public:
 
     int32_t GetMaxRendererInstances();
 
-    int32_t QueryEffectSceneMode(SupportedEffectConfig &supportedEffectConfig);
+    int32_t QueryEffectSceneMode(SupportedEffectConfig& supportedEffectConfig);
 
-    int32_t SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig &config, uint32_t appTokenId);
+    int32_t SetPlaybackCapturerFilterInfos(const AudioPlaybackCaptureConfig& config, uint32_t appTokenId);
 
     int32_t SetCaptureSilentState(bool state);
 
-    int32_t GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor> &desc);
+    int32_t GetHardwareOutputSamplingRate(const sptr<AudioDeviceDescriptor>& desc);
 
     void RecoverAudioPolicyCallbackClient();
 
@@ -294,11 +291,11 @@ public:
 
     std::vector<sptr<MicrophoneDescriptor>> GetAvailableMicrophones();
 
-    int32_t SetDeviceAbsVolumeSupported(const std::string &macAddress, const bool support);
+    int32_t SetDeviceAbsVolumeSupported(const std::string& macAddress, const bool support);
 
     bool IsAbsVolumeScene();
 
-    int32_t SetA2dpDeviceVolume(const std::string &macAddress, const int32_t volume, const bool updateUi);
+    int32_t SetA2dpDeviceVolume(const std::string& macAddress, const int32_t volume, const bool updateUi);
 
     std::vector<std::unique_ptr<AudioDeviceDescriptor>> GetAvailableDevices(AudioDeviceUsage usage);
 
@@ -313,7 +310,7 @@ public:
 
     int32_t SetSpatializationEnabled(const bool enable);
 
-    int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool enable);
+    int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable);
 
     bool IsHeadTrackingEnabled();
 
@@ -321,13 +318,13 @@ public:
 
     int32_t SetHeadTrackingEnabled(const bool enable);
 
-    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool enable);
+    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable);
 
     int32_t RegisterSpatializationEnabledEventListener(
-        const std::shared_ptr<AudioSpatializationEnabledChangeCallback> &callback);
+        const std::shared_ptr<AudioSpatializationEnabledChangeCallback>& callback);
 
     int32_t RegisterHeadTrackingEnabledEventListener(
-        const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback> &callback);
+        const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback>& callback);
 
     int32_t UnregisterSpatializationEnabledEventListener();
 
@@ -346,21 +343,21 @@ public:
     int32_t UpdateSpatialDeviceState(const AudioSpatialDeviceState audioSpatialDeviceState);
 
     int32_t RegisterSpatializationStateEventListener(const uint32_t sessionID, const StreamUsage streamUsage,
-        const std::shared_ptr<AudioSpatializationStateChangeCallback> &callback);
+        const std::shared_ptr<AudioSpatializationStateChangeCallback>& callback);
 
     int32_t ConfigDistributedRoutingRole(sptr<AudioDeviceDescriptor> descriptor, CastType type);
 
-    int32_t SetDistributedRoutingRoleCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback> &callback);
+    int32_t SetDistributedRoutingRoleCallback(const std::shared_ptr<AudioDistributedRoutingRoleCallback>& callback);
 
     int32_t UnsetDistributedRoutingRoleCallback();
 
     int32_t UnregisterSpatializationStateEventListener(const uint32_t sessionID);
 
-    int32_t CreateAudioInterruptZone(const std::set<int32_t> &pids, const int32_t zoneID);
+    int32_t CreateAudioInterruptZone(const std::set<int32_t>& pids, const int32_t zoneID);
 
-    int32_t AddAudioInterruptZonePids(const std::set<int32_t> &pids, const int32_t zoneID);
+    int32_t AddAudioInterruptZonePids(const std::set<int32_t>& pids, const int32_t zoneID);
 
-    int32_t RemoveAudioInterruptZonePids(const std::set<int32_t> &pids, const int32_t zoneID);
+    int32_t RemoveAudioInterruptZonePids(const std::set<int32_t>& pids, const int32_t zoneID);
 
     int32_t ReleaseAudioInterruptZone(const int32_t zoneID);
 
@@ -372,10 +369,10 @@ public:
 
     ConverterConfig GetConverterConfig();
 
-    void FetchOutputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo,
-        const AudioStreamDeviceChangeReasonExt reason);
+    void FetchOutputDeviceForTrack(
+        AudioStreamChangeInfo& streamChangeInfo, const AudioStreamDeviceChangeReasonExt reason);
 
-    void FetchInputDeviceForTrack(AudioStreamChangeInfo &streamChangeInfo);
+    void FetchInputDeviceForTrack(AudioStreamChangeInfo& streamChangeInfo);
 
     bool IsHighResolutionExist();
 
@@ -389,14 +386,14 @@ public:
 
     int32_t DisableSafeMediaVolume();
 
-    bool IsHeadTrackingDataRequested(const std::string &macAddress);
+    bool IsHeadTrackingDataRequested(const std::string& macAddress);
 
-    int32_t RegisterHeadTrackingDataRequestedEventListener(const std::string &macAddress,
-        const std::shared_ptr<HeadTrackingDataRequestedChangeCallback> &callback);
+    int32_t RegisterHeadTrackingDataRequestedEventListener(
+        const std::string& macAddress, const std::shared_ptr<HeadTrackingDataRequestedChangeCallback>& callback);
 
-    int32_t UnregisterHeadTrackingDataRequestedEventListener(const std::string &macAddress);
+    int32_t UnregisterHeadTrackingDataRequestedEventListener(const std::string& macAddress);
 
-    int32_t SetAudioDeviceRefinerCallback(const std::shared_ptr<AudioDeviceRefiner> &callback);
+    int32_t SetAudioDeviceRefinerCallback(const std::shared_ptr<AudioDeviceRefiner>& callback);
 
     int32_t UnsetAudioDeviceRefinerCallback();
 
@@ -404,23 +401,24 @@ public:
 
     int32_t MoveToNewPipe(const uint32_t sessionId, const AudioPipeType pipeType);
 
-    int32_t SetAudioConcurrencyCallback(const uint32_t sessionID,
-        const std::shared_ptr<AudioConcurrencyCallback> &callback);
+    int32_t SetAudioConcurrencyCallback(
+        const uint32_t sessionID, const std::shared_ptr<AudioConcurrencyCallback>& callback);
 
     int32_t UnsetAudioConcurrencyCallback(const uint32_t sessionID);
 
-    int32_t ActivateAudioConcurrency(const AudioPipeType &pipeType);
+    int32_t ActivateAudioConcurrency(const AudioPipeType& pipeType);
 
-    int32_t InjectInterruption(const std::string networkId, InterruptEvent &event);
+    int32_t InjectInterruption(const std::string networkId, InterruptEvent& event);
 
-    int32_t SetDefaultOutputDevice(const DeviceType deviceType, const uint32_t sessionID,
-        const StreamUsage streamUsage, bool isRunning);
+    int32_t SetDefaultOutputDevice(
+        const DeviceType deviceType, const uint32_t sessionID, const StreamUsage streamUsage, bool isRunning);
+
 private:
     AudioPolicyManager() {}
     ~AudioPolicyManager() {}
 
-    int32_t RegisterPolicyCallbackClientFunc(const sptr<IAudioPolicy> &gsp);
-    int32_t SetClientCallbacksEnable(const CallbackChange &callbackchange, const bool &enable);
+    int32_t RegisterPolicyCallbackClientFunc(const sptr<IAudioPolicy>& gsp);
+    int32_t SetClientCallbacksEnable(const CallbackChange& callbackchange, const bool& enable);
 
     std::mutex listenerStubMutex_;
     std::mutex registerCallbackMutex_;
@@ -438,7 +436,7 @@ private:
 
     std::array<CallbackChangeInfo, CALLBACK_MAX> callbackChangeInfos_ = {};
 };
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS
 
 #endif // ST_AUDIO_POLICY_MANAGER_H

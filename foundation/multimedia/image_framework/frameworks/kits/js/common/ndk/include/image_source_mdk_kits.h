@@ -50,7 +50,7 @@ struct ImageSourceArgs {
     napi_env inEnv;
     napi_value inVal;
     int32_t inInt32;
-    napi_value *outVal;
+    napi_value* outVal;
     uint32_t* outUint32;
 };
 

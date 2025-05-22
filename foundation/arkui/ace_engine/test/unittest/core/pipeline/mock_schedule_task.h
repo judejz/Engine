@@ -35,6 +35,7 @@ public:
     {
         return nanoTimestamp_;
     }
+
 private:
     uint64_t nanoTimestamp_ = 0;
 };

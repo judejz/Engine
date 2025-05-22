@@ -691,9 +691,9 @@ void JSCanvasRenderer::JsPutImageData(const JSCallbackInfo& info)
             uint32_t idx = static_cast<uint32_t>(4 * (j + imgWidth * i));
             if (bufferLength > static_cast<int32_t>(idx + ALPHA_INDEX)) {
                 uint8_t alpha = buffer[idx + 3]; // idx + 3: The 4th byte format: alpha
-                uint8_t red = buffer[idx]; // idx: the 1st byte format: red
+                uint8_t red = buffer[idx];       // idx: the 1st byte format: red
                 uint8_t green = buffer[idx + 1]; // idx + 1: The 2nd byte format: green
-                uint8_t blue = buffer[idx + 2]; // idx + 2: The 3rd byte format: blue
+                uint8_t blue = buffer[idx + 2];  // idx + 2: The 3rd byte format: blue
                 imageData.data.emplace_back(Color::FromARGB(alpha, red, green, blue).GetValue());
             }
         }

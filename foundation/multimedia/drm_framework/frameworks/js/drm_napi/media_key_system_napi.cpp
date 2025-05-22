@@ -69,12 +69,11 @@ napi_value MediaKeySystemNapi::Init(napi_env env, napi_value exports)
         DECLARE_NAPI_FUNCTION("off", UnsetEventCallback),
     };
 
-    napi_property_descriptor drm_static_properties[] = {
-        DECLARE_NAPI_STATIC_FUNCTION("createMediaKeySystem", CreateMediaKeySystemInstance),
+    napi_property_descriptor drm_static_properties[] = { DECLARE_NAPI_STATIC_FUNCTION(
+                                                             "createMediaKeySystem", CreateMediaKeySystemInstance),
         DECLARE_NAPI_STATIC_FUNCTION("isMediaKeySystemSupported", IsMediaKeySystemSupported),
         DECLARE_NAPI_STATIC_FUNCTION("getMediaKeySystems", GetMediaKeySystems),
-        DECLARE_NAPI_STATIC_FUNCTION("getMediaKeySystemUuid", GetMediaKeySystemUuid)
-    };
+        DECLARE_NAPI_STATIC_FUNCTION("getMediaKeySystemUuid", GetMediaKeySystemUuid) };
 
     status = napi_define_class(env, MEDIA_KEY_SYSTEM_NAPI_CLASS_NAME, NAPI_AUTO_LENGTH, MediaKeySystemNapiConstructor,
         nullptr, sizeof(properties) / sizeof(properties[PARAM0]), properties, &ctorObj);
@@ -83,8 +82,8 @@ napi_value MediaKeySystemNapi::Init(napi_env env, napi_value exports)
     DRM_CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "Failed to create napi reference");
     status = napi_set_named_property(env, exports, MEDIA_KEY_SYSTEM_NAPI_CLASS_NAME, ctorObj);
     DRM_CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "Failed to set napi named property");
-    status = napi_define_properties(env, exports, sizeof(drm_static_properties) / sizeof(drm_static_properties[0]),
-        drm_static_properties);
+    status = napi_define_properties(
+        env, exports, sizeof(drm_static_properties) / sizeof(drm_static_properties[0]), drm_static_properties);
     DRM_CHECK_AND_RETURN_RET_LOG(status == napi_ok, nullptr, "Failed to define static DrmNapi function");
     return exports;
 }
@@ -112,7 +111,7 @@ napi_value MediaKeySystemNapi::MediaKeySystemNapiConstructor(napi_env env, napi_
         obj->mediaKeySystemImpl_ = MediaKeySystemNapi::sMediaKeySystemImpl_;
         obj->mediaKeySystemCallbackNapi_ = new (std::nothrow) MediaKeySystemCallbackNapi(env);
         obj->mediaKeySystemImpl_->SetCallback(obj->mediaKeySystemCallbackNapi_);
-        status = napi_wrap(env, jsThis, reinterpret_cast<void *>(obj.get()),
+        status = napi_wrap(env, jsThis, reinterpret_cast<void*>(obj.get()),
             MediaKeySystemNapi::MediaKeySystemNapiDestructor, nullptr, nullptr);
         if (status == napi_ok) {
             ObjectRefMap<MediaKeySystemNapi>::Insert(obj.get());
@@ -137,7 +136,7 @@ napi_value MediaKeySystemNapi::CreateMediaKeySystemInstance(napi_env env, napi_c
     status = napi_get_reference_value(env, sConstructor_, &ctor);
     if (status == napi_ok) {
         size_t argc = ARGS_ONE;
-        napi_value argv[ARGS_ONE] = {0};
+        napi_value argv[ARGS_ONE] = { 0 };
         napi_value thisVar = nullptr;
         DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
         std::string drmSchemaName;
@@ -150,8 +149,8 @@ napi_value MediaKeySystemNapi::CreateMediaKeySystemInstance(napi_env env, napi_c
             return result;
         }
         drmSchemaName = std::string(nameBuffer);
-        int32_t ret = MediaKeySystemFactoryImpl::GetInstance()->CreateMediaKeySystem(drmSchemaName,
-            &MediaKeySystemNapi::sMediaKeySystemImpl_);
+        int32_t ret = MediaKeySystemFactoryImpl::GetInstance()->CreateMediaKeySystem(
+            drmSchemaName, &MediaKeySystemNapi::sMediaKeySystemImpl_);
         if (ret != DRM_OK) {
             NapiDrmError::ThrowError(env, "create MediaKeySystem failed.", ret);
             DRM_ERR_LOG("CreateMediaKeySystem failed!");
@@ -170,11 +169,11 @@ napi_value MediaKeySystemNapi::CreateMediaKeySystemInstance(napi_env env, napi_c
     return result;
 }
 
-void MediaKeySystemNapi::MediaKeySystemNapiDestructor(napi_env env, void *nativeObject, void *finalize)
+void MediaKeySystemNapi::MediaKeySystemNapiDestructor(napi_env env, void* nativeObject, void* finalize)
 {
     DrmTrace trace("MediaKeySystemNapi::MediaKeySystemNapiDestructor");
     DRM_INFO_LOG("MediaKeySystemNapiDestructor enter.");
-    MediaKeySystemNapi *mediaKeySystemNapi = reinterpret_cast<MediaKeySystemNapi *>(nativeObject);
+    MediaKeySystemNapi* mediaKeySystemNapi = reinterpret_cast<MediaKeySystemNapi*>(nativeObject);
     ObjectRefMap<MediaKeySystemNapi>::DecreaseRef(mediaKeySystemNapi);
 }
 
@@ -183,7 +182,7 @@ napi_value MediaKeySystemNapi::IsMediaKeySystemSupported(napi_env env, napi_call
     DRM_INFO_LOG("IsMediaKeySystemSupported enter.");
     napi_value result = nullptr;
     size_t argc = ARGS_THREE;
-    napi_value argv[ARGS_THREE] = {0, 0, 0};
+    napi_value argv[ARGS_THREE] = { 0, 0, 0 };
     napi_value thisVar = nullptr;
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -249,15 +248,14 @@ napi_value MediaKeySystemNapi::IsMediaKeySystemSupported(napi_env env, napi_call
     return result;
 }
 
-static napi_value mapToJsArray(napi_env env, std::map<std::string, std::string> &mediaKeySystemNames)
+static napi_value mapToJsArray(napi_env env, std::map<std::string, std::string>& mediaKeySystemNames)
 {
     DRM_INFO_LOG("mapToJsArray enter.");
     napi_value jsArray;
     int32_t i = 0;
     if (napi_create_array_with_length(env, mediaKeySystemNames.size(), &jsArray) != napi_ok) {
         DRM_ERR_LOG("napi_create_array_with_length failed");
-        NapiDrmError::ThrowError(env, "napi_create_array_with_length failed",
-            DRM_UNKNOWN_ERROR);
+        NapiDrmError::ThrowError(env, "napi_create_array_with_length failed", DRM_UNKNOWN_ERROR);
         return nullptr;
     }
 
@@ -296,7 +294,7 @@ napi_value MediaKeySystemNapi::GetMediaKeySystemUuid(napi_env env, napi_callback
     DRM_INFO_LOG("GetMediaKeySystemUuid enter");
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
     char nameStr[PATH_MAX];
@@ -336,13 +334,13 @@ napi_value MediaKeySystemNapi::CreateMediaKeySession(napi_env env, napi_callback
     napi_status status;
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     int32_t jsContentProtectionLevel = 0;
     IMediaKeySessionService::ContentProtectionLevel securityLevel =
         IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_UNKNOWN;
     sptr<MediaKeySessionImpl> keySessionImpl = nullptr;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
     if (argc != ARGS_ZERO) {
@@ -352,17 +350,16 @@ napi_value MediaKeySystemNapi::CreateMediaKeySession(napi_env env, napi_callback
             NapiDrmError::ThrowError(env, "napi_get_value_int32 failed", DRM_UNKNOWN_ERROR);
             return result;
         }
-        securityLevel =
-            static_cast<IMediaKeySessionService::ContentProtectionLevel>(jsContentProtectionLevel);
+        securityLevel = static_cast<IMediaKeySessionService::ContentProtectionLevel>(jsContentProtectionLevel);
         if (securityLevel <= IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_UNKNOWN ||
             securityLevel >= IMediaKeySessionService::ContentProtectionLevel::CONTENT_PROTECTION_LEVEL_MAX) {
-            NapiDrmError::ThrowError(env, "The param ContentProtectionLevel exceeds reasonable range.",
-                DRM_INVALID_PARAM);
+            NapiDrmError::ThrowError(
+                env, "The param ContentProtectionLevel exceeds reasonable range.", DRM_INVALID_PARAM);
             DRM_ERR_LOG("securityLevel is error!");
             return result;
         }
     }
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->CreateMediaKeySession(
             (IMediaKeySessionService::ContentProtectionLevel)securityLevel, &keySessionImpl);
@@ -385,7 +382,7 @@ napi_value MediaKeySystemNapi::SetConfigurationString(napi_env env, napi_callbac
     DRM_INFO_LOG("SetConfiguration enter.");
     napi_value result = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
     std::string name;
@@ -394,7 +391,7 @@ napi_value MediaKeySystemNapi::SetConfigurationString(napi_env env, napi_callbac
     size_t nameBufferLen = 0;
     char valueBuffer[PATH_MAX];
     size_t valueBufferLen = 0;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
     napi_get_undefined(env, &result);
 
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -419,7 +416,7 @@ napi_value MediaKeySystemNapi::SetConfigurationString(napi_env env, napi_callbac
         NapiDrmError::ThrowError(env, "The param value length is 0.", DRM_INVALID_PARAM);
         return result;
     }
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->SetConfigurationString(name, value);
         if (ret != napi_ok) {
@@ -440,13 +437,13 @@ napi_value MediaKeySystemNapi::GetConfigurationString(napi_env env, napi_callbac
     DRM_INFO_LOG("GetConfiguration enter");
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
     char nameStr[PATH_MAX];
     size_t nameStrLength = 0;
     std::string value;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
     napi_get_undefined(env, &result);
 
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -459,7 +456,7 @@ napi_value MediaKeySystemNapi::GetConfigurationString(napi_env env, napi_callbac
         return result;
     }
     std::string name = std::string(nameStr);
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->GetConfigurationString(name, value);
         if (ret != napi_ok) {
@@ -482,19 +479,19 @@ napi_value MediaKeySystemNapi::SetConfigurationByteArray(napi_env env, napi_call
     DRM_INFO_LOG("SetConfigurationByteArray enter.");
     napi_value result = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
     std::string name;
     char nameBuffer[PATH_MAX];
     size_t nameBufferLen = 0;
     bool isTypeArray;
-    void *valueData = nullptr;
+    void* valueData = nullptr;
     size_t valueDataLen;
     size_t offset;
     napi_value arraybuffer = nullptr;
     napi_typedarray_type type;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
 
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -519,9 +516,9 @@ napi_value MediaKeySystemNapi::SetConfigurationByteArray(napi_env env, napi_call
         NapiDrmError::ThrowError(env, "The param value is missing or too long.", DRM_INVALID_PARAM);
         return result;
     }
-    uint8_t *valueDataPtr = reinterpret_cast<uint8_t *>(valueData);
+    uint8_t* valueDataPtr = reinterpret_cast<uint8_t*>(valueData);
     std::vector<uint8_t> value(valueDataPtr, valueDataPtr + valueDataLen);
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->SetConfigurationByteArray(name, value);
         if (ret != napi_ok) {
@@ -542,13 +539,13 @@ napi_value MediaKeySystemNapi::GetConfigurationByteArray(napi_env env, napi_call
     DRM_INFO_LOG("GetConfigurationByteArray enter");
     napi_value result = nullptr;
     size_t argc = ARGS_TWO;
-    napi_value argv[ARGS_TWO] = {0};
+    napi_value argv[ARGS_TWO] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
     char nameStr[PATH_MAX];
     size_t nameStrLength = 0;
     std::vector<uint8_t> value;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
     napi_get_undefined(env, &result);
 
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -561,7 +558,7 @@ napi_value MediaKeySystemNapi::GetConfigurationByteArray(napi_env env, napi_call
         return result;
     }
     std::string name = std::string(nameStr);
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->GetConfigurationByteArray(name, value);
         if (ret != napi_ok) {
@@ -589,22 +586,22 @@ napi_value MediaKeySystemNapi::GetMaxContentProtectionLevel(napi_env env, napi_c
     DRM_INFO_LOG("GetMaxContentProtectionLevel enter.");
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
 
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
     NAPI_ASSERT(env, argc <= ARGS_ONE, "requires one parameters maximum");
     IMediaKeySessionService::ContentProtectionLevel level = IMediaKeySessionService::CONTENT_PROTECTION_LEVEL_UNKNOWN;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->GetMaxContentProtectionLevel(&level);
         if (ret != napi_ok) {
             DRM_ERR_LOG("GetCertificateStatus failed!");
-            NapiDrmError::ThrowError(env, "GetMaxContentProtectionLevel failed, service error.",
-                DRM_SERVICE_FATAL_ERROR);
+            NapiDrmError::ThrowError(
+                env, "GetMaxContentProtectionLevel failed, service error.", DRM_SERVICE_FATAL_ERROR);
             return result;
         }
     } else {
@@ -617,8 +614,8 @@ napi_value MediaKeySystemNapi::GetMaxContentProtectionLevel(napi_env env, napi_c
     return result;
 }
 
-bool MediaKeySystemNapi::CheckMediaKeySystemStatus(MediaKeySystemNapi *napi,
-    std::shared_ptr<MediaKeySystemAsyncContext> context)
+bool MediaKeySystemNapi::CheckMediaKeySystemStatus(
+    MediaKeySystemNapi* napi, std::shared_ptr<MediaKeySystemAsyncContext> context)
 {
     DRM_NAPI_CHECK_AND_RETURN_LOG(napi != nullptr, false, "napi object is nullptr.");
     if (napi->mediaKeySystemImpl_ == nullptr) {
@@ -653,11 +650,11 @@ napi_value MediaKeySystemNapi::GenerateKeySystemRequest(napi_env env, napi_callb
 
     auto executor = [context]() {
         DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(CheckContextStatus(context), "context object state is error.");
-        auto obj = reinterpret_cast<MediaKeySystemNapi *>(context->native);
+        auto obj = reinterpret_cast<MediaKeySystemNapi*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiMediaKeySystem = objectGuard.GetPtr();
-        DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(CheckMediaKeySystemStatus(napiMediaKeySystem, context),
-            "context object state is error.");
+        auto* napiMediaKeySystem = objectGuard.GetPtr();
+        DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(
+            CheckMediaKeySystemStatus(napiMediaKeySystem, context), "context object state is error.");
         context->intValue = napiMediaKeySystem->mediaKeySystemImpl_->GenerateKeySystemRequest(
             context->provisionRequest.data, context->provisionRequest.defaultURL);
         if (context->intValue != 0) {
@@ -665,7 +662,7 @@ napi_value MediaKeySystemNapi::GenerateKeySystemRequest(napi_env env, napi_callb
         }
     };
 
-    auto complete = [env, context](napi_value &output) {
+    auto complete = [env, context](napi_value& output) {
         NapiParamUtils::SetProvisionRequest(env, context->provisionRequest, output);
     };
     return NapiAsyncWork::Enqueue(env, context, "GenerateKeySystemRequest", executor, complete);
@@ -674,8 +671,9 @@ napi_value MediaKeySystemNapi::GenerateKeySystemRequest(napi_env env, napi_callb
 napi_value MediaKeySystemNapi::ProcessKeySystemResponse(napi_env env, napi_callback_info info)
 {
     DRM_INFO_LOG("ProcessKeySystemResponse enter.");
-    int64_t beginTime = std::chrono::duration_cast<std::chrono::milliseconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+    int64_t beginTime =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+            .count();
     DrmTrace trace("MediaKeySystemNapi::ProcessKeySystemResponse");
     auto context = std::make_shared<MediaKeySystemAsyncContext>();
     if (context == nullptr) {
@@ -684,7 +682,7 @@ napi_value MediaKeySystemNapi::ProcessKeySystemResponse(napi_env env, napi_callb
         return NapiParamUtils::GetUndefinedValue(env);
     }
 
-    auto inputParser = [env, context](size_t argc, napi_value *argv) {
+    auto inputParser = [env, context](size_t argc, napi_value* argv) {
         NAPI_CHECK_ARGS_RETURN_VOID(context, argc == ARGS_ONE, "invalid arguments", DRM_INVALID_PARAM);
         context->status = NapiParamUtils::GetValueUint8Array(env, context->response, argv[PARAM0]);
         NAPI_CHECK_STATUS_RETURN_VOID(context, "ProcessKeySystemResponse failed.", DRM_INVALID_PARAM);
@@ -694,23 +692,23 @@ napi_value MediaKeySystemNapi::ProcessKeySystemResponse(napi_env env, napi_callb
 
     auto executor = [context]() {
         DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(CheckContextStatus(context), "context object state is error.");
-        auto obj = reinterpret_cast<MediaKeySystemNapi *>(context->native);
+        auto obj = reinterpret_cast<MediaKeySystemNapi*>(context->native);
         ObjectRefMap objectGuard(obj);
-        auto *napiMediaKeySystem = objectGuard.GetPtr();
-        DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(CheckMediaKeySystemStatus(napiMediaKeySystem, context),
-            "context object state is error.");
+        auto* napiMediaKeySystem = objectGuard.GetPtr();
+        DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(
+            CheckMediaKeySystemStatus(napiMediaKeySystem, context), "context object state is error.");
         context->intValue = napiMediaKeySystem->mediaKeySystemImpl_->ProcessKeySystemResponse(context->response);
         if (context->intValue != DRM_OK) {
             context->SignError(DRM_SERVICE_FATAL_ERROR);
         }
     };
 
-    auto complete = [env](napi_value &output) { output = NapiParamUtils::GetUndefinedValue(env); };
+    auto complete = [env](napi_value& output) { output = NapiParamUtils::GetUndefinedValue(env); };
     ConfigParser::WriteEndEvent(0, 0, std::string("processKeySystemResponse"), beginTime);
     return NapiAsyncWork::Enqueue(env, context, "ProcessKeySystemResponse", executor, complete);
 }
 
-static napi_value vectorToJsArray(napi_env env, std::vector<IMediaKeySystemService::MetircKeyValue> &metrics)
+static napi_value vectorToJsArray(napi_env env, std::vector<IMediaKeySystemService::MetircKeyValue>& metrics)
 {
     DRM_INFO_LOG("vectorToJsArray enter.");
     napi_value jsArray;
@@ -739,11 +737,11 @@ napi_value MediaKeySystemNapi::GetStatistics(napi_env env, napi_callback_info in
     napi_value thisVar = nullptr;
     napi_status status;
     std::vector<IMediaKeySystemService::MetircKeyValue> metrics;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
     napi_get_undefined(env, &result);
 
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->GetStatistics(metrics);
         if (ret != napi_ok) {
@@ -770,11 +768,11 @@ napi_value MediaKeySystemNapi::GetCertificateStatus(napi_env env, napi_callback_
     napi_value thisVar = nullptr;
     napi_status status;
     IMediaKeySystemService::CertificateStatus certStatus;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
 
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->GetCertificateStatus(&certStatus);
         if (ret != napi_ok) {
@@ -844,13 +842,13 @@ napi_value MediaKeySystemNapi::GetOfflineMediaKeyIds(napi_env env, napi_callback
     napi_value argv[ARGS_ZERO];
     napi_value thisVar = nullptr;
     napi_status status;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
 
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
     NAPI_ASSERT(env, argc >= ARGS_ZERO, "requires 0 parameters maximum");
     std::vector<std::vector<uint8_t>> licenseIds;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->GetOfflineMediaKeyIds(licenseIds);
         if (ret != napi_ok) {
@@ -873,16 +871,16 @@ napi_value MediaKeySystemNapi::GetOfflineMediaKeyStatus(napi_env env, napi_callb
     DRM_INFO_LOG("GetOfflineMediaKeyStatus enter");
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
-    void *licenseId = nullptr;
+    void* licenseId = nullptr;
     size_t licenseIdLen;
     size_t offset;
     napi_value arraybuffer = nullptr;
     napi_typedarray_type type;
     bool isTypeArray;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
 
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -899,11 +897,11 @@ napi_value MediaKeySystemNapi::GetOfflineMediaKeyStatus(napi_env env, napi_callb
         NapiDrmError::ThrowError(env, "The param mediaKeyId is invalid.", DRM_INVALID_PARAM);
         return result;
     }
-    uint8_t *licenseIdPtr = reinterpret_cast<uint8_t *>(licenseId);
+    uint8_t* licenseIdPtr = reinterpret_cast<uint8_t*>(licenseId);
     std::vector<uint8_t> licenseIdVec(licenseIdPtr, licenseIdPtr + licenseIdLen);
     IMediaKeySessionService::OfflineMediaKeyStatus offlineMediaKeyStatus =
         IMediaKeySessionService::OFFLINELICENSESTATUS_UNKNOWN;
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret =
             mediaKeySystemNapi->mediaKeySystemImpl_->GetOfflineMediaKeyStatus(licenseIdVec, offlineMediaKeyStatus);
@@ -927,16 +925,16 @@ napi_value MediaKeySystemNapi::ClearOfflineMediaKeys(napi_env env, napi_callback
     DRM_INFO_LOG("ClearOfflineMediaKeys enter.");
     napi_value result = nullptr;
     size_t argc = ARGS_ONE;
-    napi_value argv[ARGS_ONE] = {0};
+    napi_value argv[ARGS_ONE] = { 0 };
     napi_value thisVar = nullptr;
     napi_status status;
     bool isTypeArray;
-    void *licenseId = nullptr;
+    void* licenseId = nullptr;
     size_t licenseIdLen;
     size_t offset;
     napi_value arraybuffer = nullptr;
     napi_typedarray_type type;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
 
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
@@ -953,9 +951,9 @@ napi_value MediaKeySystemNapi::ClearOfflineMediaKeys(napi_env env, napi_callback
         NapiDrmError::ThrowError(env, "ClearOfflineMediaKeys failed, unknown error.", DRM_UNKNOWN_ERROR);
         return result;
     }
-    uint8_t *licenseIdPtr = reinterpret_cast<uint8_t *>(licenseId);
+    uint8_t* licenseIdPtr = reinterpret_cast<uint8_t*>(licenseId);
     std::vector<uint8_t> licenseIdVec(licenseIdPtr, licenseIdPtr + licenseIdLen);
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->ClearOfflineMediaKeys(licenseIdVec);
         if (ret != napi_ok) {
@@ -983,12 +981,12 @@ napi_value MediaKeySystemNapi::Destroy(napi_env env, napi_callback_info info)
     size_t argc = ARGS_ZERO;
     napi_value argv[ARGS_ZERO];
     napi_value thisVar = nullptr;
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
 
     napi_get_undefined(env, &result);
     DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar);
     napi_get_undefined(env, &result);
-    status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr && mediaKeySystemNapi->mediaKeySystemImpl_ != nullptr) {
         int32_t ret = mediaKeySystemNapi->mediaKeySystemImpl_->Release();
         if (ret != napi_ok) {
@@ -1048,8 +1046,8 @@ napi_value MediaKeySystemNapi::SetEventCallback(napi_env env, napi_callback_info
         return result;
     }
 
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr) {
         char buffer[PATH_MAX];
         napi_get_value_string_utf8(env, argv[PARAM0], buffer, PATH_MAX, &length);
@@ -1090,10 +1088,10 @@ napi_value MediaKeySystemNapi::UnsetEventCallback(napi_env env, napi_callback_in
         return result;
     }
 
-    MediaKeySystemNapi *mediaKeySystemNapi = nullptr;
+    MediaKeySystemNapi* mediaKeySystemNapi = nullptr;
     char buffer[PATH_MAX];
     size_t length = 0;
-    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&mediaKeySystemNapi));
+    napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&mediaKeySystemNapi));
     if (status == napi_ok && mediaKeySystemNapi != nullptr) {
         napi_get_value_string_utf8(env, argv[PARAM0], buffer, PATH_MAX, &length);
         std::string eventType = std::string(buffer);

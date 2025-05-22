@@ -29,7 +29,7 @@ public:
     virtual ~NapiAudioRendererDeviceChangeCallback();
     void AddCallbackReference(napi_value args);
     void RemoveCallbackReference(napi_env env, napi_value args);
-    void OnOutputDeviceChange(const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReason reason) override;
+    void OnOutputDeviceChange(const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason) override;
     void RemoveAllCallbacks();
     int32_t GetCallbackListSize() const;
 
@@ -41,7 +41,7 @@ private:
     };
 
     static void WorkCallbackCompleted(uv_work_t* work, int status);
-    void OnJsCallbackRendererDeviceInfo(napi_ref method, const DeviceInfo &deviceInfo);
+    void OnJsCallbackRendererDeviceInfo(napi_ref method, const DeviceInfo& deviceInfo);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
@@ -54,7 +54,7 @@ public:
     virtual ~NapiAudioRendererOutputDeviceChangeWithInfoCallback();
     void AddCallbackReference(napi_value args);
     void RemoveCallbackReference(napi_env env, napi_value args);
-    void OnOutputDeviceChange(const DeviceInfo &deviceInfo, const AudioStreamDeviceChangeReason reason) override;
+    void OnOutputDeviceChange(const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason) override;
     void RemoveAllCallbacks();
     int32_t GetCallbackListSize() const;
 
@@ -67,13 +67,13 @@ private:
     };
 
     static void WorkCallbackCompleted(uv_work_t* work, int status);
-    void OnJsCallbackOutputDeviceInfo(napi_ref method, const DeviceInfo &deviceInfo,
-        const AudioStreamDeviceChangeReason reason);
+    void OnJsCallbackOutputDeviceInfo(
+        napi_ref method, const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
     std::list<napi_ref> callbacks_ {};
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // NAPI_AUDIO_RENDERER_DEVICE_CHANGE_CALLBACK_H

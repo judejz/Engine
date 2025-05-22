@@ -17,7 +17,6 @@
 #include <random>
 #include <string>
 
-
 #include "refbase.h"
 #include "render_context/render_context.h"
 #include "transaction/rs_transaction.h"
@@ -59,7 +58,7 @@ public:
 
         sptr<WindowOption> option(new WindowOption());
         option->SetDisplayId(DEFAULT_DISPLAY_ID);
-        option->SetWindowRect( {WINDOW_LEFT, WINDOW_TOP, WINDOW_WIDTH, WINDOW_HEIGHT} );
+        option->SetWindowRect({ WINDOW_LEFT, WINDOW_TOP, WINDOW_WIDTH, WINDOW_HEIGHT });
         option->SetWindowType(WindowType::APP_MAIN_WINDOW_BASE);
         option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
         option->SetWindowName("scale_demo");

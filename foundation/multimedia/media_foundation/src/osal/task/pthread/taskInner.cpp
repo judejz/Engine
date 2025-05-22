@@ -31,7 +31,7 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 namespace OHOS {
 namespace Media {
 namespace {
-    constexpr int64_t INVALID_DELAY_TIME_US = 10000000; // 10s
+constexpr int64_t INVALID_DELAY_TIME_US = 10000000; // 10s
 }
 static std::atomic<int32_t> singletonTaskId = 0;
 
@@ -46,12 +46,12 @@ static int64_t GetNowUs()
     return std::chrono::duration_cast<std::chrono::microseconds>(now.time_since_epoch()).count();
 }
 
-TaskInner::TaskInner(const std::string& name, const std::string& groupId, TaskType type, TaskPriority priority,
-    bool singleLoop)
+TaskInner::TaskInner(
+    const std::string& name, const std::string& groupId, TaskType type, TaskPriority priority, bool singleLoop)
     : name_(std::move(name)), runningState_(RunningState::PAUSED), singleLoop_(singleLoop)
 {
-    MEDIA_LOG_I(">> " PUBLIC_LOG_S " groupId:" PUBLIC_LOG_S " type:%{public}d ctor",
-        name_.c_str(), groupId.c_str(), type);
+    MEDIA_LOG_I(
+        ">> " PUBLIC_LOG_S " groupId:" PUBLIC_LOG_S " type:%{public}d ctor", name_.c_str(), groupId.c_str(), type);
     if (type == TaskType::SINGLETON) {
         std::string newName = name_ + std::to_string(++singletonTaskId);
         pipelineThread_ = PipeLineThreadPool::GetInstance().FindThread(newName, type, priority);
@@ -90,8 +90,8 @@ void TaskInner::UpdateDelayTime(int64_t delayUs)
         MEDIA_LOG_D("task " PUBLIC_LOG_S " UpdateDelayTime do nothing", name_.c_str());
         return;
     }
-    MEDIA_LOG_D("task " PUBLIC_LOG_S " UpdateDelayTime enter topProcessUs:" PUBLIC_LOG_D64
-        ", delayUs:" PUBLIC_LOG_D64, name_.c_str(), topProcessUs_, delayUs);
+    MEDIA_LOG_D("task " PUBLIC_LOG_S " UpdateDelayTime enter topProcessUs:" PUBLIC_LOG_D64 ", delayUs:" PUBLIC_LOG_D64,
+        name_.c_str(), topProcessUs_, delayUs);
     pipelineThread_->LockJobState();
     AutoLock lock(stateMutex_);
     if (runningState_ != RunningState::STARTED) {
@@ -100,8 +100,8 @@ void TaskInner::UpdateDelayTime(int64_t delayUs)
     }
     topProcessUs_ = GetNowUs() + delayUs;
     pipelineThread_->UnLockJobState(true);
-    MEDIA_LOG_D("task " PUBLIC_LOG_S " UpdateDelayTime exit topProcessUs:" PUBLIC_LOG_D64,
-        name_.c_str(), topProcessUs_);
+    MEDIA_LOG_D(
+        "task " PUBLIC_LOG_S " UpdateDelayTime exit topProcessUs:" PUBLIC_LOG_D64, name_.c_str(), topProcessUs_);
 }
 
 void TaskInner::Start()
@@ -169,8 +169,7 @@ void TaskInner::Pause()
     if (pipelineThread_->IsRunningInSelf()) {
         RunningState state = runningState_.load();
         if (state == RunningState::STARTED) {
-            MEDIA_LOG_I_FALSE_D_T(isStateLogEnabled_.load(),
-                PUBLIC_LOG_S " Pause done in self task", name_.c_str());
+            MEDIA_LOG_I_FALSE_D_T(isStateLogEnabled_.load(), PUBLIC_LOG_S " Pause done in self task", name_.c_str());
             runningState_ = RunningState::PAUSED;
             topProcessUs_ = -1;
             return;
@@ -202,8 +201,8 @@ void TaskInner::PauseAsync()
     if (pipelineThread_->IsRunningInSelf()) {
         RunningState state = runningState_.load();
         if (state == RunningState::STARTED) {
-            MEDIA_LOG_I_FALSE_D_T(isStateLogEnabled_.load(),
-                PUBLIC_LOG_S " PauseAsync done in self task", name_.c_str());
+            MEDIA_LOG_I_FALSE_D_T(
+                isStateLogEnabled_.load(), PUBLIC_LOG_S " PauseAsync done in self task", name_.c_str());
             runningState_ = RunningState::PAUSED;
             topProcessUs_ = -1;
             return;
@@ -266,11 +265,11 @@ void TaskInner::UpdateTop()
     } else {
         int64_t msgProcessTime = msgQueue_.begin()->first;
         int64_t jobProcessTime = jobQueue_.begin()->first;
-        int64_t nowUs =  GetNowUs();
+        int64_t nowUs = GetNowUs();
         if (msgProcessTime <= nowUs || msgProcessTime <= jobProcessTime) {
             topProcessUs_ = msgProcessTime;
             topIsJob_ = false;
-        } else  {
+        } else {
             topProcessUs_ = jobProcessTime;
             topIsJob_ = true;
         }

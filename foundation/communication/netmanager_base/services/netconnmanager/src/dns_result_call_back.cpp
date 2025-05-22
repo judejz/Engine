@@ -21,24 +21,26 @@ namespace OHOS {
 namespace NetManagerStandard {
 constexpr double FAIL_RATE = 0.6;
 constexpr int32_t MAX_FAIL_VALUE = 3;
-int32_t NetDnsResultCallback::OnDnsResultReport(uint32_t size,
-    const std::list<NetsysNative::NetDnsResultReport> netDnsResultReport)
+int32_t NetDnsResultCallback::OnDnsResultReport(
+    uint32_t size, const std::list<NetsysNative::NetDnsResultReport> netDnsResultReport)
 {
     NETMGR_LOG_D("Dns Result Report interface is called");
     netDnsResult_.Clear();
     IterateDnsReportResults(netDnsResultReport);
     netDnsResult_.Iterate([this](int32_t netid, NetDnsResult dnsResult) {
         double failRate = static_cast<double>(dnsResult.failReports_) / dnsResult.totalReports_;
-        NETMGR_LOG_I("Reports: netId:%{public}d fail-total:%{public}d-%{public}d",
-                     netid, dnsResult.totalReports_, dnsResult.failReports_);
+        NETMGR_LOG_I("Reports: netId:%{public}d fail-total:%{public}d-%{public}d", netid, dnsResult.totalReports_,
+            dnsResult.failReports_);
         if (failRate > FAIL_RATE) {
             uint32_t failValue_ = 0;
             RequestNetDetection(failValue_, netid);
             NETMGR_LOG_D("Netdetection for dns fail, netId:%{public}d,totalReports:%{public}d, failReports:%{public}d,"
-                         "failValue:%{public}d", netid, dnsResult.totalReports_, dnsResult.failReports_, failValue_);
+                         "failValue:%{public}d",
+                netid, dnsResult.totalReports_, dnsResult.failReports_, failValue_);
         } else {
             NETMGR_LOG_D("Netdetection for dns success, netId:%{public}d, totalReports:%{public}d,"
-                         "failReports:%{public}d", netid, dnsResult.totalReports_, dnsResult.failReports_);
+                         "failReports:%{public}d",
+                netid, dnsResult.totalReports_, dnsResult.failReports_);
             failCount_.EnsureInsert(netid, 0);
             int32_t result = NetConnService::GetInstance()->NetDetectionForDnsHealth(netid, true);
             if (result != 0) {
@@ -49,7 +51,7 @@ int32_t NetDnsResultCallback::OnDnsResultReport(uint32_t size,
     return NETMANAGER_SUCCESS;
 }
 
-void NetDnsResultCallback::RequestNetDetection(uint32_t &failValue_, uint32_t netid)
+void NetDnsResultCallback::RequestNetDetection(uint32_t& failValue_, uint32_t netid)
 {
     if (!failCount_.Find(netid, failValue_)) {
         failValue_ = 1;
@@ -57,8 +59,8 @@ void NetDnsResultCallback::RequestNetDetection(uint32_t &failValue_, uint32_t ne
     } else {
         failValue_++;
         if (failValue_ >= MAX_FAIL_VALUE) {
-            NETMGR_LOG_I("netId:%{public}d start net detection with DNS fail value failValue:%{public}d",
-                         netid, failValue_);
+            NETMGR_LOG_I(
+                "netId:%{public}d start net detection with DNS fail value failValue:%{public}d", netid, failValue_);
             NetConnService::GetInstance()->NetDetectionForDnsHealth(netid, false);
             failCount_.EnsureInsert(netid, 0);
         } else {
@@ -67,7 +69,7 @@ void NetDnsResultCallback::RequestNetDetection(uint32_t &failValue_, uint32_t ne
     }
 }
 
-void NetDnsResultCallback::GetDumpMessageForDnsResult(std::string &message)
+void NetDnsResultCallback::GetDumpMessageForDnsResult(std::string& message)
 {
     message.append("Dns result Info:\n");
     netDnsResult_.Iterate([&message](int32_t netid, NetDnsResult dnsResult) {
@@ -77,17 +79,16 @@ void NetDnsResultCallback::GetDumpMessageForDnsResult(std::string &message)
     });
 }
 
-void NetDnsResultCallback::IterateDnsReportResults(
-    const std::list<NetsysNative::NetDnsResultReport> netDnsResultReport)
+void NetDnsResultCallback::IterateDnsReportResults(const std::list<NetsysNative::NetDnsResultReport> netDnsResultReport)
 {
     int32_t defaultNetid = 0;
     int32_t result = NetConnService::GetInstance()->GetDefaultNet(defaultNetid);
     NETMGR_LOG_D("GetDefaultNet result: %{public}d, defaultNetid: %{public}d", result, defaultNetid);
-    for (auto &it : netDnsResultReport) {
-        NETMGR_LOG_D("netId_: %{public}d, queryResult_: %{public}d, pid_ : %{public}d",
-                     it.netid_, it.queryresult_, it.pid_);
+    for (auto& it : netDnsResultReport) {
+        NETMGR_LOG_D(
+            "netId_: %{public}d, queryResult_: %{public}d, pid_ : %{public}d", it.netid_, it.queryresult_, it.pid_);
         NetDnsResult existResult;
-        bool ret =  netDnsResult_.Find(it.netid_, existResult);
+        bool ret = netDnsResult_.Find(it.netid_, existResult);
         if (!ret && it.netid_ == 0) {
             NetDnsResult newDefaultResult;
             if (!netDnsResult_.Find(defaultNetid, newDefaultResult)) {

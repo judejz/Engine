@@ -24,7 +24,7 @@
 
 using namespace OHOS::DistributedKv;
 namespace OHOS {
-void BlobSelfOption(const Blob &blob)
+void BlobSelfOption(const Blob& blob)
 {
     blob.Empty();
     blob.Size();
@@ -33,7 +33,7 @@ void BlobSelfOption(const Blob &blob)
     blob.RawSize();
 }
 
-void BlobEachOtherOption(const Blob &blob1, const Blob &blob2)
+void BlobEachOtherOption(const Blob& blob1, const Blob& blob2)
 {
     blob1.Compare(blob2);
     Blob blobOut;
@@ -41,7 +41,7 @@ void BlobEachOtherOption(const Blob &blob1, const Blob &blob2)
     blob1.StartsWith(blob2);
 }
 
-void BlobOption(const Blob &blob)
+void BlobOption(const Blob& blob)
 {
     BlobSelfOption(blob);
     Blob blobTmp(blob);
@@ -56,10 +56,10 @@ void BlobOption(const Blob &blob)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    std::string fuzzStr(reinterpret_cast<const char *>(data), size);
+    std::string fuzzStr(reinterpret_cast<const char*>(data), size);
     std::vector<uint8_t> fuzzVec(fuzzStr.begin(), fuzzStr.end());
 
     int count = 10;
@@ -80,7 +80,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     Blob blob7 = blob6;
     blob7 = Blob(blob6);
     auto buffer = std::make_unique<uint8_t[]>(count);
-    uint8_t *writePtr = buffer.get();
+    uint8_t* writePtr = buffer.get();
     Blob blob8(fuzzStr);
     blob8.WriteToBuffer(writePtr, count);
     OHOS::BlobOption(blob8);

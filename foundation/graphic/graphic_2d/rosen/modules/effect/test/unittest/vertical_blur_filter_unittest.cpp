@@ -41,9 +41,7 @@ HWTEST_F(VerticalBlurFilterUnittest, SetValue001, TestSize.Level1)
      * @tc.steps: step2. Call SetValue to set the necessary values
      */
     auto weight = new float[3];
-    std::shared_ptr<float> sWeight(weight, [] (float *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<float> sWeight(weight, [](float* ptr) { delete[] ptr; });
     auto push = sWeight.get();
     push[0] = 10;
     push[1] = 100;
@@ -72,9 +70,7 @@ HWTEST_F(VerticalBlurFilterUnittest, SetValue002, TestSize.Level1)
      * @tc.steps: step2. Call SetValue to set the necessary values
      */
     auto offset = new float[3];
-    std::shared_ptr<float> sOffset(offset, [] (float *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<float> sOffset(offset, [](float* ptr) { delete[] ptr; });
     auto push = sOffset.get();
     push[0] = 10;
     push[1] = 100;
@@ -103,9 +99,7 @@ HWTEST_F(VerticalBlurFilterUnittest, SetValue003, TestSize.Level1)
      * @tc.steps: step2. Call SetValue to set the necessary values
      */
     auto others = new float[3];
-    std::shared_ptr<float> sOthers(others, [] (float *ptr) {
-        delete[] ptr;
-    });
+    std::shared_ptr<float> sOthers(others, [](float* ptr) { delete[] ptr; });
     auto push = sOthers.get();
     push[0] = 10;
     push[1] = 100;

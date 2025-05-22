@@ -25,7 +25,7 @@ namespace OHOS {
 namespace Media {
 static constexpr int32_t FORMAT_BUF_SIZE = 254;
 
-ImageFuncTimer::ImageFuncTimer(const std::string &desc) : desc_(desc)
+ImageFuncTimer::ImageFuncTimer(const std::string& desc) : desc_(desc)
 {
 #if !defined(_WIN32) && !defined(_APPLE)
     startTime_ = ImageUtils::GetNowTimeMicroSeconds();
@@ -42,7 +42,7 @@ ImageFuncTimer::~ImageFuncTimer()
 #endif
 }
 
-ImageFuncTimer::ImageFuncTimer(const char *fmt, ...)
+ImageFuncTimer::ImageFuncTimer(const char* fmt, ...)
 {
 #if !defined(_WIN32) && !defined(_APPLE)
     if (fmt == nullptr) {

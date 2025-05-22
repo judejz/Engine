@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace ACELite {
-std::vector<std::string> Split(const std::string &str, const std::string &sep)
+std::vector<std::string> Split(const std::string& str, const std::string& sep)
 {
     std::string s = str;
     std::vector<std::string> res;
@@ -38,7 +38,7 @@ std::vector<std::string> Split(const std::string &str, const std::string &sep)
     return res;
 }
 
-std::string Strip(const std::string &str, char ch)
+std::string Strip(const std::string& str, char ch)
 {
     int64_t i = 0;
     while (i < str.size() && str[i] == ch) {
@@ -54,19 +54,19 @@ std::string Strip(const std::string &str, char ch)
     return "";
 }
 
-bool MethodForGet(const std::string &method)
+bool MethodForGet(const std::string& method)
 {
     return (method == HttpConstant::HTTP_METHOD_HEAD || method == HttpConstant::HTTP_METHOD_OPTIONS ||
             method == HttpConstant::HTTP_METHOD_DELETE || method == HttpConstant::HTTP_METHOD_TRACE ||
             method == HttpConstant::HTTP_METHOD_GET);
 }
 
-bool MethodForPost(const std::string &method)
+bool MethodForPost(const std::string& method)
 {
     return (method == HttpConstant::HTTP_METHOD_POST || method == HttpConstant::HTTP_METHOD_PUT);
 }
 
-std::string MakeUrl(const std::string &url, std::string param, const std::string &extraParam)
+std::string MakeUrl(const std::string& url, std::string param, const std::string& extraParam)
 {
     if (param.empty()) {
         param += extraParam;
@@ -82,7 +82,7 @@ std::string MakeUrl(const std::string &url, std::string param, const std::string
     return url + HttpConstant::HTTP_URL_PARAM_SEPARATOR + param;
 }
 
-bool EncodeUrlParam(CURL *curl, std::string &url)
+bool EncodeUrlParam(CURL* curl, std::string& url)
 {
     auto index = url.find(HttpConstant::HTTP_URL_PARAM_SEPARATOR);
     if (index == std::string::npos) {

@@ -27,7 +27,7 @@
 #include "meta/mime_type.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_MUXER, "HiStreamer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_MUXER, "HiStreamer" };
 
 using namespace OHOS::Media;
 using namespace OHOS::Media::Plugins;
@@ -35,15 +35,15 @@ using namespace Ffmpeg;
 
 std::map<std::string, std::shared_ptr<AVOutputFormat>> g_pluginOutputFmt;
 
-std::set<std::string> g_supportedMuxer = {"mp4", "ipod", "amr", "mp3", "wav"};
-constexpr uint8_t START_CODE[] = {0x00, 0x00, 0x01};
+std::set<std::string> g_supportedMuxer = { "mp4", "ipod", "amr", "mp3", "wav" };
+constexpr uint8_t START_CODE[] = { 0x00, 0x00, 0x01 };
 constexpr float LATITUDE_MIN = -90.0f;
 constexpr float LATITUDE_MAX = 90.0f;
 constexpr float LONGITUDE_MIN = -180.0f;
 constexpr float LONGITUDE_MAX = 180.0f;
 const std::string TIMED_METADATA_HANDLER_NAME = "timed_metadata";
 
-bool IsMuxerSupported(const char *name)
+bool IsMuxerSupported(const char* name)
 {
     return g_supportedMuxer.count(name) == 1;
 }
@@ -134,8 +134,8 @@ bool UpdatePluginCapability(const AVOutputFormat* oFmt, MuxerPluginDef& pluginDe
 
 Status RegisterMuxerPlugins(const std::shared_ptr<Register>& reg)
 {
-    const AVOutputFormat *outputFormat = nullptr;
-    void *ite = nullptr;
+    const AVOutputFormat* outputFormat = nullptr;
+    void* ite = nullptr;
     while ((outputFormat = av_muxer_iterate(&ite))) {
         if (!IsMuxerSupported(outputFormat->name)) {
             continue;
@@ -162,14 +162,14 @@ Status RegisterMuxerPlugins(const std::shared_ptr<Register>& reg)
             continue;
         }
         g_pluginOutputFmt[pluginName] = std::shared_ptr<AVOutputFormat>(
-            const_cast<AVOutputFormat*>(outputFormat), [](AVOutputFormat *ptr) {}); // do not delete
+            const_cast<AVOutputFormat*>(outputFormat), [](AVOutputFormat* ptr) {}); // do not delete
     }
     return Status::OK;
 }
 
-PLUGIN_DEFINITION(FFmpegMuxer, LicenseType::LGPL, RegisterMuxerPlugins, [] {g_pluginOutputFmt.clear();})
+PLUGIN_DEFINITION(FFmpegMuxer, LicenseType::LGPL, RegisterMuxerPlugins, [] { g_pluginOutputFmt.clear(); })
 
-void ResetCodecParameter(AVCodecParameters *par)
+void ResetCodecParameter(AVCodecParameters* par)
 {
     av_freep(&par->extradata);
     (void)memset_s(par, sizeof(*par), 0, sizeof(*par));
@@ -184,16 +184,15 @@ void ResetCodecParameter(AVCodecParameters *par)
     par->color_trc = AVCOL_TRC_UNSPECIFIED;
     par->color_space = AVCOL_SPC_UNSPECIFIED;
     par->chroma_location = AVCHROMA_LOC_UNSPECIFIED;
-    par->sample_aspect_ratio = AVRational {0, 1};
+    par->sample_aspect_ratio = AVRational { 0, 1 };
 }
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace Ffmpeg {
-FFmpegMuxerPlugin::FFmpegMuxerPlugin(std::string name)
-    : MuxerPlugin(std::move(name)), isWriteHeader_(false)
+FFmpegMuxerPlugin::FFmpegMuxerPlugin(std::string name) : MuxerPlugin(std::move(name)), isWriteHeader_(false)
 {
     MEDIA_LOG_D("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 #ifndef _WIN32
@@ -202,7 +201,7 @@ FFmpegMuxerPlugin::FFmpegMuxerPlugin(std::string name)
 #endif
     av_log_set_callback(FfmpegLogPrint);
     auto pkt = av_packet_alloc();
-    cachePacket_ = std::shared_ptr<AVPacket> (pkt, [] (AVPacket *packet) {av_packet_free(&packet);});
+    cachePacket_ = std::shared_ptr<AVPacket>(pkt, [](AVPacket* packet) { av_packet_free(&packet); });
     outputFormat_ = g_pluginOutputFmt[pluginName_];
     auto fmt = avformat_alloc_context();
     fmt->pb = nullptr;
@@ -210,7 +209,7 @@ FFmpegMuxerPlugin::FFmpegMuxerPlugin(std::string name)
     fmt->flags = static_cast<uint32_t>(fmt->flags) | static_cast<uint32_t>(AVFMT_FLAG_CUSTOM_IO);
     fmt->io_open = IoOpen;
     fmt->io_close = IoClose;
-    formatContext_ = std::shared_ptr<AVFormatContext>(fmt, [](AVFormatContext *ptr) {
+    formatContext_ = std::shared_ptr<AVFormatContext>(fmt, [](AVFormatContext* ptr) {
         if (ptr) {
             DeInitAvIoCtx(ptr->pb);
             avformat_free_context(ptr);
@@ -233,7 +232,7 @@ FFmpegMuxerPlugin::~FFmpegMuxerPlugin()
 #endif
 }
 
-Status FFmpegMuxerPlugin::SetDataSink(const std::shared_ptr<DataSink> &dataSink)
+Status FFmpegMuxerPlugin::SetDataSink(const std::shared_ptr<DataSink>& dataSink)
 {
     FALSE_RETURN_V_MSG_E(dataSink != nullptr, Status::ERROR_INVALID_PARAMETER, "data sink is null");
     DeInitAvIoCtx(formatContext_->pb);
@@ -243,7 +242,7 @@ Status FFmpegMuxerPlugin::SetDataSink(const std::shared_ptr<DataSink> &dataSink)
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetParameter(const std::shared_ptr<Meta> &param)
+Status FFmpegMuxerPlugin::SetParameter(const std::shared_ptr<Meta>& param)
 {
     Status ret = Status::NO_ERROR;
     int32_t dataInt = 0;
@@ -268,8 +267,8 @@ Status FFmpegMuxerPlugin::SetRotation(std::shared_ptr<Meta> param)
 {
     if (param->Find(Tag::VIDEO_ROTATION) != param->end()) {
         param->Get<Tag::VIDEO_ROTATION>(rotation_); // rotation
-        if (rotation_ != VIDEO_ROTATION_0 && rotation_ != VIDEO_ROTATION_90 &&
-            rotation_ != VIDEO_ROTATION_180 && rotation_ != VIDEO_ROTATION_270) {
+        if (rotation_ != VIDEO_ROTATION_0 && rotation_ != VIDEO_ROTATION_90 && rotation_ != VIDEO_ROTATION_180 &&
+            rotation_ != VIDEO_ROTATION_270) {
             MEDIA_LOG_W("Invalid rotation: %{public}d, keep default 0", rotation_);
             rotation_ = VIDEO_ROTATION_0;
             return Status::ERROR_INVALID_DATA;
@@ -282,21 +281,19 @@ Status FFmpegMuxerPlugin::SetLocation(std::shared_ptr<Meta> param)
 {
     float latitude = 0.0f;
     float longitude = 0.0f;
-    if (param->Find(Tag::MEDIA_LATITUDE) == param->end() &&
-        param->Find(Tag::MEDIA_LONGITUDE) == param->end()) {
+    if (param->Find(Tag::MEDIA_LATITUDE) == param->end() && param->Find(Tag::MEDIA_LONGITUDE) == param->end()) {
         return Status::NO_ERROR;
-    } else if (param->Find(Tag::MEDIA_LATITUDE) != param->end() &&
-        param->Find(Tag::MEDIA_LONGITUDE) != param->end()) {
-        param->Get<Tag::MEDIA_LATITUDE>(latitude); // latitude
+    } else if (param->Find(Tag::MEDIA_LATITUDE) != param->end() && param->Find(Tag::MEDIA_LONGITUDE) != param->end()) {
+        param->Get<Tag::MEDIA_LATITUDE>(latitude);   // latitude
         param->Get<Tag::MEDIA_LONGITUDE>(longitude); // longitude
     } else {
         MEDIA_LOG_W("the latitude and longitude are all required");
         return Status::ERROR_INVALID_DATA;
     }
-    FALSE_RETURN_V_MSG_E(latitude >= LATITUDE_MIN && latitude <= LATITUDE_MAX,
-        Status::ERROR_INVALID_DATA, "latitude must be in [-90, 90]!");
-    FALSE_RETURN_V_MSG_E(longitude >= LONGITUDE_MIN && longitude <= LONGITUDE_MAX,
-        Status::ERROR_INVALID_DATA, "longitude must be in [-180, 180]!");
+    FALSE_RETURN_V_MSG_E(latitude >= LATITUDE_MIN && latitude <= LATITUDE_MAX, Status::ERROR_INVALID_DATA,
+        "latitude must be in [-90, 90]!");
+    FALSE_RETURN_V_MSG_E(longitude >= LONGITUDE_MIN && longitude <= LONGITUDE_MAX, Status::ERROR_INVALID_DATA,
+        "longitude must be in [-180, 180]!");
     std::string location = std::to_string(longitude) + " ";
     location += std::to_string(latitude) + " ";
     location += std::to_string(0.0f);
@@ -307,23 +304,23 @@ Status FFmpegMuxerPlugin::SetLocation(std::shared_ptr<Meta> param)
 Status FFmpegMuxerPlugin::SetMetaData(std::shared_ptr<Meta> param)
 {
     static std::map<TagType, std::string> table = {
-        {Tag::MEDIA_TITLE, "title"},
-        {Tag::MEDIA_ARTIST, "artist"},
-        {Tag::MEDIA_ALBUM, "album"},
-        {Tag::MEDIA_ALBUM_ARTIST, "album_artist"},
-        {Tag::MEDIA_DATE, "date"},
-        {Tag::MEDIA_COMMENT, "comment"},
-        {Tag::MEDIA_GENRE, "genre"},
-        {Tag::MEDIA_COPYRIGHT, "copyright"},
-        {Tag::MEDIA_LANGUAGE, "language"},
-        {Tag::MEDIA_DESCRIPTION, "description"},
-        {Tag::MEDIA_LYRICS, "lyrics"},
-        {Tag::MEDIA_AUTHOR, "author"},
-        {Tag::MEDIA_COMPOSER, "composer"},
-        {Tag::MEDIA_CREATION_TIME, "creation_time"},
+        { Tag::MEDIA_TITLE, "title" },
+        { Tag::MEDIA_ARTIST, "artist" },
+        { Tag::MEDIA_ALBUM, "album" },
+        { Tag::MEDIA_ALBUM_ARTIST, "album_artist" },
+        { Tag::MEDIA_DATE, "date" },
+        { Tag::MEDIA_COMMENT, "comment" },
+        { Tag::MEDIA_GENRE, "genre" },
+        { Tag::MEDIA_COPYRIGHT, "copyright" },
+        { Tag::MEDIA_LANGUAGE, "language" },
+        { Tag::MEDIA_DESCRIPTION, "description" },
+        { Tag::MEDIA_LYRICS, "lyrics" },
+        { Tag::MEDIA_AUTHOR, "author" },
+        { Tag::MEDIA_COMPOSER, "composer" },
+        { Tag::MEDIA_CREATION_TIME, "creation_time" },
     };
     av_dict_set(&formatContext_->metadata, "creation_time", "now", 0);
-    for (auto& key: table) {
+    for (auto& key : table) {
         std::string value;
         if (param->GetData(key.first, value)) {
             av_dict_set(&formatContext_->metadata, key.second.c_str(), value.c_str(), 0);
@@ -332,13 +329,13 @@ Status FFmpegMuxerPlugin::SetMetaData(std::shared_ptr<Meta> param)
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetUserMeta(const std::shared_ptr<Meta> &userMeta)
+Status FFmpegMuxerPlugin::SetUserMeta(const std::shared_ptr<Meta>& userMeta)
 {
     std::vector<std::string> keys;
     userMeta->GetKeys(keys);
     FALSE_RETURN_V_MSG_E(keys.size() > 0, Status::ERROR_INVALID_DATA, "user meta is empty!");
     av_dict_set(&formatContext_->metadata, "moov_level_meta_flag", "1", 0);
-    for (auto& k: keys) {
+    for (auto& k : keys) {
         if (k.compare(0, 16, "com.openharmony.") != 0) { // 16 "com.openharmony." length
             MEDIA_LOG_E("the meta key %{public}s must com.openharmony.xxx!", k.c_str());
             continue;
@@ -366,9 +363,9 @@ Status FFmpegMuxerPlugin::SetUserMeta(const std::shared_ptr<Meta> &userMeta)
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetCodecParameterOfTrack(AVStream *stream, const std::shared_ptr<Meta> &trackDesc)
+Status FFmpegMuxerPlugin::SetCodecParameterOfTrack(AVStream* stream, const std::shared_ptr<Meta>& trackDesc)
 {
-    AVCodecParameters *par = stream->codecpar;
+    AVCodecParameters* par = stream->codecpar;
     if (trackDesc->Find(Tag::MEDIA_BITRATE) != trackDesc->end()) {
         trackDesc->Get<Tag::MEDIA_BITRATE>(par->bit_rate); // bit rate
     }
@@ -402,12 +399,12 @@ Status FFmpegMuxerPlugin::SetCodecParameterOfTrack(AVStream *stream, const std::
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetCodecParameterExtra(AVStream *stream, const uint8_t *extraData, int32_t extraDataSize)
+Status FFmpegMuxerPlugin::SetCodecParameterExtra(AVStream* stream, const uint8_t* extraData, int32_t extraDataSize)
 {
     FALSE_RETURN_V_MSG_E(extraDataSize != 0, Status::ERROR_INVALID_DATA, "codec config size is zero!");
 
-    AVCodecParameters *par = stream->codecpar;
-    par->extradata = static_cast<uint8_t *>(av_mallocz(extraDataSize + AV_INPUT_BUFFER_PADDING_SIZE));
+    AVCodecParameters* par = stream->codecpar;
+    par->extradata = static_cast<uint8_t*>(av_mallocz(extraDataSize + AV_INPUT_BUFFER_PADDING_SIZE));
     FALSE_RETURN_V_MSG_E(par->extradata != nullptr, Status::ERROR_NO_MEMORY, "codec config malloc failed!");
     par->extradata_size = extraDataSize;
     errno_t rc = memcpy_s(par->extradata, par->extradata_size, extraData, extraDataSize);
@@ -416,7 +413,7 @@ Status FFmpegMuxerPlugin::SetCodecParameterExtra(AVStream *stream, const uint8_t
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetCodecParameterColor(AVStream* stream, const std::shared_ptr<Meta> &trackDesc)
+Status FFmpegMuxerPlugin::SetCodecParameterColor(AVStream* stream, const std::shared_ptr<Meta>& trackDesc)
 {
     AVCodecParameters* par = stream->codecpar;
     if (trackDesc->Find(Tag::VIDEO_COLOR_PRIMARIES) != trackDesc->end() ||
@@ -432,7 +429,8 @@ Status FFmpegMuxerPlugin::SetCodecParameterColor(AVStream* stream, const std::sh
         trackDesc->Get<Tag::VIDEO_COLOR_MATRIX_COEFF>(colorMatrixCoeff);
         trackDesc->Get<Tag::VIDEO_COLOR_RANGE>(colorRange);
         MEDIA_LOG_D("color info.: primary %{public}d, transfer %{public}d, matrix coeff %{public}d,"
-            " range %{public}d,", colorPrimaries, colorTransfer, colorMatrixCoeff, colorRange);
+                    " range %{public}d,",
+            colorPrimaries, colorTransfer, colorMatrixCoeff, colorRange);
 
         auto colorPri = ColorPrimary2AVColorPrimaries(colorPrimaries);
         FALSE_RETURN_V_MSG_E(colorPri.first, Status::ERROR_INVALID_PARAMETER,
@@ -452,7 +450,7 @@ Status FFmpegMuxerPlugin::SetCodecParameterColor(AVStream* stream, const std::sh
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetCodecParameterTimedMeta(AVStream* stream, const std::shared_ptr<Meta> &trackDesc)
+Status FFmpegMuxerPlugin::SetCodecParameterTimedMeta(AVStream* stream, const std::shared_ptr<Meta>& trackDesc)
 {
     av_dict_set(&stream->metadata, "handler_name", TIMED_METADATA_HANDLER_NAME.c_str(), 0);
     if (trackDesc->Find(Tag::TIMED_METADATA_SRC_TRACK) != trackDesc->end()) {
@@ -489,7 +487,8 @@ Status FFmpegMuxerPlugin::SetCodecParameterColorByParser(AVStream* stream)
         uint8_t colorTransfer = hevcParser_->GetColorTransfer();
         uint8_t colorMatrixCoeff = hevcParser_->GetColorMatrixCoeff();
         MEDIA_LOG_D("color info.: primary %{public}d, transfer %{public}d, matrix coeff %{public}d,"
-            " range %{public}d,", colorPrimaries, colorTransfer, colorMatrixCoeff, colorRange);
+                    " range %{public}d,",
+            colorPrimaries, colorTransfer, colorMatrixCoeff, colorRange);
 
         auto colorPri = ColorPrimary2AVColorPrimaries(static_cast<ColorPrimary>(colorPrimaries));
         FALSE_RETURN_V_MSG_E(colorPri.first, Status::ERROR_INVALID_PARAMETER,
@@ -509,7 +508,7 @@ Status FFmpegMuxerPlugin::SetCodecParameterColorByParser(AVStream* stream)
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetCodecParameterCuva(AVStream* stream, const std::shared_ptr<Meta> &trackDesc)
+Status FFmpegMuxerPlugin::SetCodecParameterCuva(AVStream* stream, const std::shared_ptr<Meta>& trackDesc)
 {
     if (trackDesc->Find(Tag::VIDEO_IS_HDR_VIVID) != trackDesc->end()) {
         trackDesc->Get<Tag::VIDEO_IS_HDR_VIVID>(isHdrVivid_);
@@ -521,7 +520,7 @@ Status FFmpegMuxerPlugin::SetCodecParameterCuva(AVStream* stream, const std::sha
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::SetCodecParameterCuvaByParser(AVStream *stream)
+Status FFmpegMuxerPlugin::SetCodecParameterCuvaByParser(AVStream* stream)
 {
     if (!isHdrVivid_) {
         if (hevcParser_->IsHdrVivid()) {
@@ -537,34 +536,34 @@ Status FFmpegMuxerPlugin::SetDisplayMatrix(AVStream* stream)
     uint32_t displayMatrix[9] = {
         0x00010000, 0, 0, // matrix A B U
         0, 0x00010000, 0, // matrix C D V
-        0, 0, 0x40000000 // matrix X Y W
+        0, 0, 0x40000000  // matrix X Y W
     };
     if (rotation_ == VIDEO_ROTATION_90) {
-        displayMatrix[0] = 0; // matrix A, index 0
-        displayMatrix[1] = 0x00010000; // matrix B, index 1
-        displayMatrix[3] = 0xFFFF0000; // matrix C, index 3
-        displayMatrix[4] = 0; // matrix D, index 4
+        displayMatrix[0] = 0;                                                     // matrix A, index 0
+        displayMatrix[1] = 0x00010000;                                            // matrix B, index 1
+        displayMatrix[3] = 0xFFFF0000;                                            // matrix C, index 3
+        displayMatrix[4] = 0;                                                     // matrix D, index 4
         displayMatrix[6] = static_cast<uint32_t>(stream->codecpar->height) << 16; // matrix X, index 6, shift 16
     } else if (rotation_ == VIDEO_ROTATION_180) {
-        displayMatrix[0] = 0xFFFF0000; // matrix A, index 0
-        displayMatrix[4] = 0xFFFF0000; // matrix D, index 4
-        displayMatrix[6] = static_cast<uint32_t>(stream->codecpar->width) << 16; // matrix X, index 6, shift 16
+        displayMatrix[0] = 0xFFFF0000;                                            // matrix A, index 0
+        displayMatrix[4] = 0xFFFF0000;                                            // matrix D, index 4
+        displayMatrix[6] = static_cast<uint32_t>(stream->codecpar->width) << 16;  // matrix X, index 6, shift 16
         displayMatrix[7] = static_cast<uint32_t>(stream->codecpar->height) << 16; // matrix Y, index 7, shift 16
     } else if (rotation_ == VIDEO_ROTATION_270) {
-        displayMatrix[0] = 0; // matrix A, index 0
-        displayMatrix[1] = 0xFFFF0000; // matrix B, index 1
-        displayMatrix[3] = 0x00010000; // matrix C, index 3
-        displayMatrix[4] = 0; // matrix D, index 4
+        displayMatrix[0] = 0;                                                    // matrix A, index 0
+        displayMatrix[1] = 0xFFFF0000;                                           // matrix B, index 1
+        displayMatrix[3] = 0x00010000;                                           // matrix C, index 3
+        displayMatrix[4] = 0;                                                    // matrix D, index 4
         displayMatrix[7] = static_cast<uint32_t>(stream->codecpar->width) << 16; // matrix Y, index 7, shift 16
     }
-    uint8_t *data = av_stream_new_side_data(stream, AV_PKT_DATA_DISPLAYMATRIX, sizeof(displayMatrix));
+    uint8_t* data = av_stream_new_side_data(stream, AV_PKT_DATA_DISPLAYMATRIX, sizeof(displayMatrix));
     FALSE_RETURN_V_MSG_E(data != nullptr, Status::ERROR_NO_MEMORY, "alloc failed");
     errno_t rc = memcpy_s(data, sizeof(displayMatrix), displayMatrix, sizeof(displayMatrix));
     FALSE_RETURN_V_MSG_E(rc == EOK, Status::ERROR_UNKNOWN, "memcpy_s failed");
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::AddAudioTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc, AVCodecID codeID)
+Status FFmpegMuxerPlugin::AddAudioTrack(int32_t& trackIndex, const std::shared_ptr<Meta>& trackDesc, AVCodecID codeID)
 {
     int32_t sampleRate = 0;
     int32_t channels = 0;
@@ -572,16 +571,16 @@ Status FFmpegMuxerPlugin::AddAudioTrack(int32_t &trackIndex, const std::shared_p
     FALSE_RETURN_V_MSG_E(ret && sampleRate > 0, Status::ERROR_MISMATCHED_TYPE,
         "get audio sample_rate failed! sampleRate:%{public}d", sampleRate);
     ret = trackDesc->Get<Tag::AUDIO_CHANNEL_COUNT>(channels); // channels
-    FALSE_RETURN_V_MSG_E(ret && channels > 0, Status::ERROR_MISMATCHED_TYPE,
-        "get audio channels failed! channels:%{public}d", channels);
+    FALSE_RETURN_V_MSG_E(
+        ret && channels > 0, Status::ERROR_MISMATCHED_TYPE, "get audio channels failed! channels:%{public}d", channels);
     if (codeID == AV_CODEC_ID_PCM_U8) {
         AudioSampleFormat sampleFormat = INVALID_WIDTH;
         ret = trackDesc->Get<Tag::AUDIO_SAMPLE_FORMAT>(sampleFormat); // sampleFormat
         FALSE_RETURN_V_MSG_E(ret, Status::ERROR_MISMATCHED_TYPE, "get audio sample format failed!");
         ret = Raw2CodecId(sampleFormat, codeID);
         FALSE_RETURN_V_MSG_E(ret, Status::ERROR_INVALID_DATA,
-            "this mimeType do not support! mimeType:%{public}s, sampleFormat:%{public}d",
-            MimeType::AUDIO_RAW, sampleFormat);
+            "this mimeType do not support! mimeType:%{public}s, sampleFormat:%{public}d", MimeType::AUDIO_RAW,
+            sampleFormat);
     }
 
     auto st = avformat_new_stream(formatContext_.get(), nullptr);
@@ -602,8 +601,8 @@ Status FFmpegMuxerPlugin::AddAudioTrack(int32_t &trackIndex, const std::shared_p
         AudioChannelLayout channelLayout = UNKNOWN;
         trackDesc->Get<Tag::AUDIO_CHANNEL_LAYOUT>(channelLayout);
         auto ffChannelLayout = FFMpegConverter::ConvertOHAudioChannelLayoutToFFMpeg(channelLayout);
-        MEDIA_LOG_D("channelLayout:" PUBLIC_LOG_D64 ", ffChannelLayout:" PUBLIC_LOG_U64,
-            channelLayout, ffChannelLayout);
+        MEDIA_LOG_D(
+            "channelLayout:" PUBLIC_LOG_D64 ", ffChannelLayout:" PUBLIC_LOG_U64, channelLayout, ffChannelLayout);
         FALSE_RETURN_V_MSG_E(ffChannelLayout != AV_CH_LAYOUT_NATIVE, Status::ERROR_INVALID_DATA,
             "the value of channelLayout is not supported, " PUBLIC_LOG_D64, channelLayout);
         st->codecpar->channel_layout = ffChannelLayout;
@@ -612,8 +611,8 @@ Status FFmpegMuxerPlugin::AddAudioTrack(int32_t &trackIndex, const std::shared_p
     return SetCodecParameterOfTrack(st, trackDesc);
 }
 
-Status FFmpegMuxerPlugin::AddVideoTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc,
-                                        AVCodecID codeID, bool isCover)
+Status FFmpegMuxerPlugin::AddVideoTrack(
+    int32_t& trackIndex, const std::shared_ptr<Meta>& trackDesc, AVCodecID codeID, bool isCover)
 {
     constexpr int32_t maxLength = 65535;
     constexpr int32_t maxVideoDelay = 16;
@@ -622,7 +621,7 @@ Status FFmpegMuxerPlugin::AddVideoTrack(int32_t &trackIndex, const std::shared_p
     bool ret = trackDesc->Get<Tag::VIDEO_WIDTH>(width); // width
     FALSE_RETURN_V_MSG_E(ret && width > 0 && width <= maxLength, Status::ERROR_INVALID_PARAMETER,
         "get video width failed! width:%{public}d", width);
-    ret =  trackDesc->Get<Tag::VIDEO_HEIGHT>(height); // height
+    ret = trackDesc->Get<Tag::VIDEO_HEIGHT>(height); // height
     FALSE_RETURN_V_MSG_E((ret && height > 0 && height <= maxLength), Status::ERROR_INVALID_PARAMETER,
         "get video height failed! height:%{public}d", height);
 
@@ -651,10 +650,11 @@ Status FFmpegMuxerPlugin::AddVideoTrack(int32_t &trackIndex, const std::shared_p
         trackDesc->Get<Tag::VIDEO_FRAME_RATE>(frameRate); // video frame rate
         FALSE_RETURN_V_MSG_E(frameRate > 0, Status::ERROR_MISMATCHED_TYPE,
             "get video frame rate failed! video frame rate:%{public}lf", frameRate);
-        st->avg_frame_rate = {static_cast<int32_t>(frameRate), 1};
+        st->avg_frame_rate = { static_cast<int32_t>(frameRate), 1 };
     }
     FALSE_RETURN_V_MSG_E((videoDelay > 0 && videoDelay <= maxVideoDelay && frameRate > 0) || videoDelay == 0,
-        Status::ERROR_MISMATCHED_TYPE, "If the video delayed, the frame rate is required. "
+        Status::ERROR_MISMATCHED_TYPE,
+        "If the video delayed, the frame rate is required. "
         "The delay is greater than or equal to 0 and less than or equal to 16.");
 
     auto retColor = SetCodecParameterColor(st, trackDesc);
@@ -665,7 +665,7 @@ Status FFmpegMuxerPlugin::AddVideoTrack(int32_t &trackIndex, const std::shared_p
 }
 
 Status FFmpegMuxerPlugin::AddTimedMetaTrack(
-    int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc, AVCodecID codeID)
+    int32_t& trackIndex, const std::shared_ptr<Meta>& trackDesc, AVCodecID codeID)
 {
     auto st = avformat_new_stream(formatContext_.get(), nullptr);
     FALSE_RETURN_V_MSG_E(st != nullptr, Status::ERROR_NO_MEMORY, "avformat_new_stream failed!");
@@ -680,14 +680,14 @@ Status FFmpegMuxerPlugin::AddTimedMetaTrack(
         trackDesc->Get<Tag::VIDEO_FRAME_RATE>(frameRate); // video frame rate
         FALSE_RETURN_V_MSG_E(frameRate > 0, Status::ERROR_MISMATCHED_TYPE,
             "get video frame rate failed! video frame rate:%{public}lf", frameRate);
-        st->avg_frame_rate = {static_cast<int32_t>(frameRate), 1};
+        st->avg_frame_rate = { static_cast<int32_t>(frameRate), 1 };
     }
 
     SetCodecParameterTimedMeta(st, trackDesc);
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::AddTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc)
+Status FFmpegMuxerPlugin::AddTrack(int32_t& trackIndex, const std::shared_ptr<Meta>& trackDesc)
 {
     FALSE_RETURN_V_MSG_E(!isWriteHeader_, Status::ERROR_WRONG_STATE, "AddTrack failed! muxer has start!");
     FALSE_RETURN_V_MSG_E(outputFormat_ != nullptr, Status::ERROR_NULL_POINTER, "AVOutputFormat is nullptr");
@@ -756,15 +756,14 @@ Status FFmpegMuxerPlugin::Start()
         for (uint32_t i = 0; i < formatContext_->nb_streams; i++) {
             if (formatContext_->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_VIDEO) {
                 av_dict_set(&formatContext_->streams[i]->metadata, "rotate", rotate.c_str(), 0);
-                FALSE_LOG_MSG(SetDisplayMatrix(formatContext_->streams[i]) == Status::NO_ERROR,
-                    "set rotation failed!");
+                FALSE_LOG_MSG(SetDisplayMatrix(formatContext_->streams[i]) == Status::NO_ERROR, "set rotation failed!");
             }
         }
     }
     if (av_dict_get(formatContext_->metadata, "creation_time", nullptr, 0) == nullptr) {
         av_dict_set(&formatContext_->metadata, "creation_time", "now", 0);
     }
-    AVDictionary *options = nullptr;
+    AVDictionary* options = nullptr;
     std::string optionName {};
     HandleOptions(optionName);
     if (optionName.size() != 0) {
@@ -800,15 +799,16 @@ Status FFmpegMuxerPlugin::Reset()
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample)
+Status FFmpegMuxerPlugin::WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer>& sample)
 {
     FALSE_RETURN_V_MSG_E(isWriteHeader_, Status::ERROR_WRONG_STATE, "WriteSample failed! Did not write header!");
-    FALSE_RETURN_V_MSG_E(sample != nullptr && sample->memory_ != nullptr, Status::ERROR_NULL_POINTER,
-        "av_write_frame sample is null!");
-    FALSE_RETURN_V_MSG_E(trackIndex < formatContext_->nb_streams, Status::ERROR_INVALID_PARAMETER,
-        "track index is invalid!");
+    FALSE_RETURN_V_MSG_E(
+        sample != nullptr && sample->memory_ != nullptr, Status::ERROR_NULL_POINTER, "av_write_frame sample is null!");
+    FALSE_RETURN_V_MSG_E(
+        trackIndex < formatContext_->nb_streams, Status::ERROR_INVALID_PARAMETER, "track index is invalid!");
     MEDIA_LOG_D("WriteSample track:" PUBLIC_LOG_U32 ", pts:" PUBLIC_LOG_D64 ", size:" PUBLIC_LOG_D32
-        ", flags:" PUBLIC_LOG_U32, trackIndex, sample->pts_, sample->memory_->GetSize(), sample->flag_);
+                ", flags:" PUBLIC_LOG_U32,
+        trackIndex, sample->pts_, sample->memory_->GetSize(), sample->flag_);
 
     std::lock_guard<std::mutex> lock(mutex_);
     auto st = formatContext_->streams[trackIndex];
@@ -818,7 +818,7 @@ Status FFmpegMuxerPlugin::WriteSample(uint32_t trackIndex, const std::shared_ptr
     return WriteNormal(trackIndex, sample);
 }
 
-Status FFmpegMuxerPlugin::WriteNormal(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample)
+Status FFmpegMuxerPlugin::WriteNormal(uint32_t trackIndex, const std::shared_ptr<AVBuffer>& sample)
 {
     auto st = formatContext_->streams[trackIndex];
     (void)memset_s(cachePacket_.get(), sizeof(AVPacket), 0, sizeof(AVPacket));
@@ -850,35 +850,34 @@ Status FFmpegMuxerPlugin::WriteNormal(uint32_t trackIndex, const std::shared_ptr
     auto ret = av_write_frame(formatContext_.get(), cachePacket_.get());
     av_packet_unref(cachePacket_.get());
     if (ret < 0) {
-        MEDIA_LOG_E("write sample buffer failed, " PUBLIC_LOG_S ". track id: " PUBLIC_LOG_U32
-            ", pts: " PUBLIC_LOG_D64 ", flag: " PUBLIC_LOG_U32 ", size: " PUBLIC_LOG_D32,
+        MEDIA_LOG_E("write sample buffer failed, " PUBLIC_LOG_S ". track id: " PUBLIC_LOG_U32 ", pts: " PUBLIC_LOG_D64
+                    ", flag: " PUBLIC_LOG_U32 ", size: " PUBLIC_LOG_D32,
             AVStrError(ret).c_str(), trackIndex, sample->pts_, sample->flag_, sample->memory_->GetSize());
         return Status::ERROR_UNKNOWN;
     }
     return Status::NO_ERROR;
 }
 
-Status FFmpegMuxerPlugin::WriteVideoSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample)
+Status FFmpegMuxerPlugin::WriteVideoSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer>& sample)
 {
     auto st = formatContext_->streams[trackIndex];
     if (videoTracksInfo_[trackIndex].isFirstFrame_) {
         videoTracksInfo_[trackIndex].isFirstFrame_ = false;
-        if (!IsAvccSample(sample->memory_->GetAddr(), sample->memory_->GetSize(),
-            videoTracksInfo_[trackIndex].nalSizeLen_)) {
+        if (!IsAvccSample(
+                sample->memory_->GetAddr(), sample->memory_->GetSize(), videoTracksInfo_[trackIndex].nalSizeLen_)) {
             FALSE_RETURN_V_MSG_E(sample->flag_ & static_cast<uint32_t>(AVBufferFlag::CODEC_DATA),
-                Status::ERROR_INVALID_DATA,
-                "first frame flag of annex-b stream need AVCODEC_BUFFER_FLAGS_CODEC_DATA!");
+                Status::ERROR_INVALID_DATA, "first frame flag of annex-b stream need AVCODEC_BUFFER_FLAGS_CODEC_DATA!");
             if (st->codecpar->codec_id == AV_CODEC_ID_HEVC) {
-                uint8_t *extra = nullptr;
+                uint8_t* extra = nullptr;
                 int32_t size = 0;
                 videoTracksInfo_[trackIndex].isNeedTransData_ = true;
                 hevcParser_->ParseExtraData(sample->memory_->GetAddr(), sample->memory_->GetSize(), &extra, &size);
                 FALSE_RETURN_V_MSG_E(SetCodecParameterExtra(st, extra, size) == Status::NO_ERROR,
                     Status::ERROR_INVALID_DATA, "set codec config failed!");
-                FALSE_RETURN_V_MSG_E(SetCodecParameterColorByParser(st) == Status::NO_ERROR,
-                    Status::ERROR_INVALID_DATA, "set color failed!");
-                FALSE_RETURN_V_MSG_E(SetCodecParameterCuvaByParser(st) == Status::NO_ERROR,
-                    Status::ERROR_INVALID_DATA, "set cuva flag failed!");
+                FALSE_RETURN_V_MSG_E(SetCodecParameterColorByParser(st) == Status::NO_ERROR, Status::ERROR_INVALID_DATA,
+                    "set color failed!");
+                FALSE_RETURN_V_MSG_E(SetCodecParameterCuvaByParser(st) == Status::NO_ERROR, Status::ERROR_INVALID_DATA,
+                    "set cuva flag failed!");
             }
             if (!(sample->flag_ & static_cast<uint32_t>(AVBufferFlag::SYNC_FRAME)) &&
                 (st->codecpar->codec_id == AV_CODEC_ID_H264)) {
@@ -887,9 +886,9 @@ Status FFmpegMuxerPlugin::WriteVideoSample(uint32_t trackIndex, const std::share
                 return Status::NO_ERROR;
             }
         } else {
-            FALSE_RETURN_V_MSG_E(!videoTracksInfo_[trackIndex].extraData_.empty(),
-                Status::ERROR_INVALID_DATA, "non annexb stream must set codec config!");
-            auto &extra = videoTracksInfo_[trackIndex].extraData_;
+            FALSE_RETURN_V_MSG_E(!videoTracksInfo_[trackIndex].extraData_.empty(), Status::ERROR_INVALID_DATA,
+                "non annexb stream must set codec config!");
+            auto& extra = videoTracksInfo_[trackIndex].extraData_;
             SetCodecParameterExtra(st, extra.data(), extra.size());
         }
     }
@@ -905,12 +904,12 @@ Status FFmpegMuxerPlugin::WriteVideoSample(uint32_t trackIndex, const std::share
     return WriteNormal(trackIndex, sample);
 }
 
-std::vector<uint8_t> FFmpegMuxerPlugin::TransAnnexbToMp4(const uint8_t *sample, int32_t size)
+std::vector<uint8_t> FFmpegMuxerPlugin::TransAnnexbToMp4(const uint8_t* sample, int32_t size)
 {
     std::vector<uint8_t> data;
-    uint8_t *nalStart = const_cast<uint8_t *>(sample);
-    uint8_t *end = nalStart + size;
-    uint8_t *nalEnd = nullptr;
+    uint8_t* nalStart = const_cast<uint8_t*>(sample);
+    uint8_t* end = nalStart + size;
+    uint8_t* nalEnd = nullptr;
     int32_t startCodeLen = 0;
     uint32_t naluSize = 0;
 
@@ -928,18 +927,18 @@ std::vector<uint8_t> FFmpegMuxerPlugin::TransAnnexbToMp4(const uint8_t *sample, 
     return data;
 }
 
-uint8_t *FFmpegMuxerPlugin::FindNalStartCode(const uint8_t *buf, const uint8_t *end, int32_t &startCodeLen)
+uint8_t* FFmpegMuxerPlugin::FindNalStartCode(const uint8_t* buf, const uint8_t* end, int32_t& startCodeLen)
 {
     startCodeLen = sizeof(START_CODE);
-    auto *iter = std::search(buf, end, START_CODE, START_CODE + startCodeLen);
+    auto* iter = std::search(buf, end, START_CODE, START_CODE + startCodeLen);
     if (iter != end) {
         if (iter > buf && *(iter - 1) == 0x00) {
             ++startCodeLen;
-            return const_cast<uint8_t *>(iter - 1);
+            return const_cast<uint8_t*>(iter - 1);
         }
     }
 
-    return const_cast<uint8_t *>(iter);
+    return const_cast<uint8_t*>(iter);
 }
 
 bool FFmpegMuxerPlugin::IsAvccSample(const uint8_t* sample, int32_t size, int32_t nalSizeLen)
@@ -964,13 +963,13 @@ bool FFmpegMuxerPlugin::IsAvccSample(const uint8_t* sample, int32_t size, int32_
     return curPos == cmpSize;
 }
 
-Status FFmpegMuxerPlugin::SetNalSizeLen(AVStream *stream, const std::vector<uint8_t> &codecConfig)
+Status FFmpegMuxerPlugin::SetNalSizeLen(AVStream* stream, const std::vector<uint8_t>& codecConfig)
 {
     const int32_t h264NalSizeIndex = 4;
     const int32_t hevcNalSizeIndex = 21;
     const size_t h264CodecConfigSize = 6;
     const size_t hevcCodecConfigSize = 23;
-    AVCodecParameters *par = stream->codecpar;
+    AVCodecParameters* par = stream->codecpar;
     if (par->codec_id == AV_CODEC_ID_H264 && codecConfig.size() > h264CodecConfigSize) {
         videoTracksInfo_[stream->index].nalSizeLen_ = static_cast<int32_t>(codecConfig[h264NalSizeIndex] & 0x03) + 1;
     } else if (par->codec_id == AV_CODEC_ID_HEVC && codecConfig.size() > hevcCodecConfigSize) {
@@ -987,15 +986,15 @@ AVIOContext* FFmpegMuxerPlugin::InitAvIoCtx(const std::shared_ptr<DataSink>& dat
     if (dataSink == nullptr) {
         return nullptr;
     }
-    IOContext *ioContext = new IOContext();
+    IOContext* ioContext = new IOContext();
     ioContext->dataSink_ = dataSink;
     ioContext->pos_ = 0;
     ioContext->end_ = dataSink->Seek(0ll, SEEK_END);
 
     constexpr int bufferSize = 4 * 1024; // 4096
     auto buffer = static_cast<unsigned char*>(av_malloc(bufferSize));
-    AVIOContext *avioContext = avio_alloc_context(buffer, bufferSize, writeFlags, static_cast<void*>(ioContext),
-                                                  IoRead, IoWrite, IoSeek);
+    AVIOContext* avioContext =
+        avio_alloc_context(buffer, bufferSize, writeFlags, static_cast<void*>(ioContext), IoRead, IoWrite, IoSeek);
     if (avioContext == nullptr) {
         delete ioContext;
         av_free(buffer);
@@ -1005,7 +1004,7 @@ AVIOContext* FFmpegMuxerPlugin::InitAvIoCtx(const std::shared_ptr<DataSink>& dat
     return avioContext;
 }
 
-void FFmpegMuxerPlugin::DeInitAvIoCtx(AVIOContext *ptr)
+void FFmpegMuxerPlugin::DeInitAvIoCtx(AVIOContext* ptr)
 {
     if (ptr != nullptr) {
         delete static_cast<IOContext*>(ptr->opaque);
@@ -1016,7 +1015,7 @@ void FFmpegMuxerPlugin::DeInitAvIoCtx(AVIOContext *ptr)
     }
 }
 
-int32_t FFmpegMuxerPlugin::IoRead(void *opaque, uint8_t *buf, int bufSize)
+int32_t FFmpegMuxerPlugin::IoRead(void* opaque, uint8_t* buf, int bufSize)
 {
     auto ioCtx = static_cast<IOContext*>(opaque);
     if (ioCtx != nullptr && ioCtx->dataSink_ != nullptr) {
@@ -1037,7 +1036,7 @@ int32_t FFmpegMuxerPlugin::IoRead(void *opaque, uint8_t *buf, int bufSize)
     return -1;
 }
 
-int32_t FFmpegMuxerPlugin::IoWrite(void *opaque, uint8_t *buf, int bufSize)
+int32_t FFmpegMuxerPlugin::IoWrite(void* opaque, uint8_t* buf, int bufSize)
 {
     auto ioCtx = static_cast<IOContext*>(opaque);
     if (ioCtx != nullptr && ioCtx->dataSink_ != nullptr) {
@@ -1058,7 +1057,7 @@ int32_t FFmpegMuxerPlugin::IoWrite(void *opaque, uint8_t *buf, int bufSize)
     return -1;
 }
 
-int64_t FFmpegMuxerPlugin::IoSeek(void *opaque, int64_t offset, int whence)
+int64_t FFmpegMuxerPlugin::IoSeek(void* opaque, int64_t offset, int whence)
 {
     auto ioContext = static_cast<IOContext*>(opaque);
     int64_t newPos = 0;
@@ -1083,8 +1082,8 @@ int64_t FFmpegMuxerPlugin::IoSeek(void *opaque, int64_t offset, int whence)
     return newPos;
 }
 
-int32_t FFmpegMuxerPlugin::IoOpen(AVFormatContext *s, AVIOContext **pb,
-                                  const char *url, int flags, AVDictionary **options)
+int32_t FFmpegMuxerPlugin::IoOpen(
+    AVFormatContext* s, AVIOContext** pb, const char* url, int flags, AVDictionary** options)
 {
     MEDIA_LOG_D("IoOpen flags %{public}d", flags);
     *pb = InitAvIoCtx(static_cast<IOContext*>(s->pb->opaque)->dataSink_, 0);
@@ -1095,12 +1094,12 @@ int32_t FFmpegMuxerPlugin::IoOpen(AVFormatContext *s, AVIOContext **pb,
     return 0;
 }
 
-void FFmpegMuxerPlugin::IoClose(AVFormatContext *s, AVIOContext *pb)
+void FFmpegMuxerPlugin::IoClose(AVFormatContext* s, AVIOContext* pb)
 {
     avio_flush(pb);
     DeInitAvIoCtx(pb);
 }
 } // namespace Ffmpeg
-} // namespace Plugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

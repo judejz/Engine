@@ -24,18 +24,16 @@
 #include "runtime_context.h"
 
 namespace DistributedDB {
-int VirtualCommunicatorAggregator::Initialize(IAdapter *inAdapter,
-    const std::shared_ptr<DBStatusAdapter> &statusAdapter)
+int VirtualCommunicatorAggregator::Initialize(
+    IAdapter* inAdapter, const std::shared_ptr<DBStatusAdapter>& statusAdapter)
 {
     return E_OK;
 }
 
-void VirtualCommunicatorAggregator::Finalize()
-{
-}
+void VirtualCommunicatorAggregator::Finalize() {}
 
 // If not success, return nullptr and set outErrorNo
-ICommunicator *VirtualCommunicatorAggregator::AllocCommunicator(uint64_t commLabel, int &outErrorNo)
+ICommunicator* VirtualCommunicatorAggregator::AllocCommunicator(uint64_t commLabel, int& outErrorNo)
 {
     if (isEnable_) {
         return AllocCommunicator(remoteDeviceId_, outErrorNo);
@@ -43,7 +41,7 @@ ICommunicator *VirtualCommunicatorAggregator::AllocCommunicator(uint64_t commLab
     return nullptr;
 }
 
-ICommunicator *VirtualCommunicatorAggregator::AllocCommunicator(const LabelType &commLabel, int &outErrorNo)
+ICommunicator* VirtualCommunicatorAggregator::AllocCommunicator(const LabelType& commLabel, int& outErrorNo)
 {
     LOGI("[VirtualCommunicatorAggregator][Alloc] Label=%.6s.", VEC_TO_STR(commLabel));
     if (commLabel.size() != COMM_LABEL_LENGTH) {
@@ -57,10 +55,10 @@ ICommunicator *VirtualCommunicatorAggregator::AllocCommunicator(const LabelType 
     return nullptr;
 }
 
-void VirtualCommunicatorAggregator::ReleaseCommunicator(ICommunicator *inCommunicator)
+void VirtualCommunicatorAggregator::ReleaseCommunicator(ICommunicator* inCommunicator)
 {
     // Called in main thread only
-    VirtualCommunicator *communicator = static_cast<VirtualCommunicator *>(inCommunicator);
+    VirtualCommunicator* communicator = static_cast<VirtualCommunicator*>(inCommunicator);
     OfflineDevice(communicator->GetDeviceId());
     {
         std::lock_guard<std::mutex> lock(communicatorsLock_);
@@ -70,35 +68,35 @@ void VirtualCommunicatorAggregator::ReleaseCommunicator(ICommunicator *inCommuni
     communicator = nullptr;
 }
 
-int VirtualCommunicatorAggregator::RegCommunicatorLackCallback(const CommunicatorLackCallback &onCommLack,
-    const Finalizer &inOper)
+int VirtualCommunicatorAggregator::RegCommunicatorLackCallback(
+    const CommunicatorLackCallback& onCommLack, const Finalizer& inOper)
 {
     onCommLack_ = onCommLack;
     return E_OK;
 }
 
-int VirtualCommunicatorAggregator::RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper)
+int VirtualCommunicatorAggregator::RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper)
 {
     onConnect_ = onConnect;
     RunOnConnectCallback("deviceId", true);
     return E_OK;
 }
 
-void VirtualCommunicatorAggregator::RunCommunicatorLackCallback(const LabelType &commLabel)
+void VirtualCommunicatorAggregator::RunCommunicatorLackCallback(const LabelType& commLabel)
 {
     if (onCommLack_) {
         onCommLack_(commLabel, userId_);
     }
 }
 
-void VirtualCommunicatorAggregator::RunOnConnectCallback(const std::string &target, bool isConnect)
+void VirtualCommunicatorAggregator::RunOnConnectCallback(const std::string& target, bool isConnect)
 {
     if (onConnect_) {
         onConnect_(target, isConnect);
     }
 }
 
-int VirtualCommunicatorAggregator::GetLocalIdentity(std::string &outTarget) const
+int VirtualCommunicatorAggregator::GetLocalIdentity(std::string& outTarget) const
 {
     std::lock_guard<std::mutex> lock(localDeviceIdMutex_);
     if (localDeviceId_.empty()) {
@@ -109,70 +107,70 @@ int VirtualCommunicatorAggregator::GetLocalIdentity(std::string &outTarget) cons
     return E_OK;
 }
 
-void VirtualCommunicatorAggregator::SetLocalDeviceId(const std::string &deviceId)
+void VirtualCommunicatorAggregator::SetLocalDeviceId(const std::string& deviceId)
 {
     std::lock_guard<std::mutex> lock(localDeviceIdMutex_);
     localDeviceId_ = deviceId;
 }
 
-void VirtualCommunicatorAggregator::OnlineDevice(const std::string &deviceId) const
+void VirtualCommunicatorAggregator::OnlineDevice(const std::string& deviceId) const
 {
     if (!isEnable_) {
         return;
     }
 
     // Called in main thread only
-    for (const auto &iter : communicators_) {
-        VirtualCommunicator *communicatorTmp = static_cast<VirtualCommunicator *>(iter.second);
+    for (const auto& iter : communicators_) {
+        VirtualCommunicator* communicatorTmp = static_cast<VirtualCommunicator*>(iter.second);
         if (iter.first != deviceId) {
             communicatorTmp->CallbackOnConnect(deviceId, true);
         }
     }
 }
 
-void VirtualCommunicatorAggregator::OfflineDevice(const std::string &deviceId) const
+void VirtualCommunicatorAggregator::OfflineDevice(const std::string& deviceId) const
 {
     if (!isEnable_) {
         return;
     }
 
     // Called in main thread only
-    for (const auto &iter : communicators_) {
-        VirtualCommunicator *communicatorTmp = static_cast<VirtualCommunicator *>(iter.second);
+    for (const auto& iter : communicators_) {
+        VirtualCommunicator* communicatorTmp = static_cast<VirtualCommunicator*>(iter.second);
         if (iter.first != deviceId) {
             communicatorTmp->CallbackOnConnect(deviceId, false);
         }
     }
 }
 
-ICommunicator *VirtualCommunicatorAggregator::AllocCommunicator(const std::string &deviceId, int &outErrorNo)
+ICommunicator* VirtualCommunicatorAggregator::AllocCommunicator(const std::string& deviceId, int& outErrorNo)
 {
     // Called in main thread only
-    VirtualCommunicator *communicator = new (std::nothrow) VirtualCommunicator(deviceId, this);
+    VirtualCommunicator* communicator = new (std::nothrow) VirtualCommunicator(deviceId, this);
     if (communicator == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
     }
     {
         std::lock_guard<std::mutex> lock(communicatorsLock_);
-        communicators_.insert(std::pair<std::string, VirtualCommunicator *>(deviceId, communicator));
+        communicators_.insert(std::pair<std::string, VirtualCommunicator*>(deviceId, communicator));
     }
     OnlineDevice(deviceId);
     return communicator;
 }
 
-ICommunicator *VirtualCommunicatorAggregator::GetCommunicator(const std::string &deviceId) const
+ICommunicator* VirtualCommunicatorAggregator::GetCommunicator(const std::string& deviceId) const
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
     auto iter = communicators_.find(deviceId);
     if (iter != communicators_.end()) {
-        VirtualCommunicator *communicator = static_cast<VirtualCommunicator *>(iter->second);
+        VirtualCommunicator* communicator = static_cast<VirtualCommunicator*>(iter->second);
         return communicator;
     }
     return nullptr;
 }
 
-void VirtualCommunicatorAggregator::DispatchMessage(const std::string &srcTarget, const std::string &dstTarget,
-    const Message *inMsg, const OnSendEnd &onEnd)
+void VirtualCommunicatorAggregator::DispatchMessage(
+    const std::string& srcTarget, const std::string& dstTarget, const Message* inMsg, const OnSendEnd& onEnd)
 {
     if (VirtualCommunicatorAggregator::GetBlockValue()) {
         std::unique_lock<std::mutex> lock(blockLock_);
@@ -191,14 +189,14 @@ void VirtualCommunicatorAggregator::DispatchMessage(const std::string &srcTarget
     DispatchMessageInner(srcTarget, dstTarget, inMsg, onEnd);
 }
 
-void VirtualCommunicatorAggregator::DispatchMessageInner(const std::string &srcTarget, const std::string &dstTarget,
-    const Message *inMsg, const OnSendEnd &onEnd)
+void VirtualCommunicatorAggregator::DispatchMessageInner(
+    const std::string& srcTarget, const std::string& dstTarget, const Message* inMsg, const OnSendEnd& onEnd)
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
     auto iter = communicators_.find(dstTarget);
     if (iter != communicators_.end()) {
         LOGI("[VirtualCommunicatorAggregator] DispatchMessage, find dstTarget %s", dstTarget.c_str());
-        VirtualCommunicator *communicator = static_cast<VirtualCommunicator *>(iter->second);
+        VirtualCommunicator* communicator = static_cast<VirtualCommunicator*>(iter->second);
         if (!communicator->IsEnabled()) {
             LOGE("[VirtualCommunicatorAggregator] DispatchMessage, find dstTarget %s disabled", dstTarget.c_str());
             delete inMsg;
@@ -206,12 +204,12 @@ void VirtualCommunicatorAggregator::DispatchMessageInner(const std::string &srcT
             return CallSendEnd(-E_PERIPHERAL_INTERFACE_FAIL, onEnd);
         }
         uint32_t messageId = inMsg->GetMessageId();
-        Message *msg = const_cast<Message *>(inMsg);
+        Message* msg = const_cast<Message*>(inMsg);
         msg->SetTarget(srcTarget);
         RefObject::IncObjRef(communicator);
         auto onDispatch = onDispatch_;
         bool isNeedDelay = ((sendDelayTime_ > 0) && (delayTimes_ > 0) && (messageId == delayMessageId_) &&
-            (delayDevices_.count(dstTarget) > 0) && (skipTimes_ == 0));
+                            (delayDevices_.count(dstTarget) > 0) && (skipTimes_ == 0));
         uint32_t sendDelayTime = sendDelayTime_;
         std::thread thread([communicator, srcTarget, dstTarget, msg, isNeedDelay, sendDelayTime, onDispatch]() {
             if (isNeedDelay) {
@@ -259,27 +257,25 @@ void VirtualCommunicatorAggregator::Enable()
     isEnable_ = true;
 }
 
-void VirtualCommunicatorAggregator::CallSendEnd(int errCode, const OnSendEnd &onEnd)
+void VirtualCommunicatorAggregator::CallSendEnd(int errCode, const OnSendEnd& onEnd)
 {
     if (onEnd) {
-        (void)RuntimeContext::GetInstance()->ScheduleTask([errCode, onEnd]() {
-            onEnd(errCode);
-        });
+        (void)RuntimeContext::GetInstance()->ScheduleTask([errCode, onEnd]() { onEnd(errCode); });
     }
 }
 
 void VirtualCommunicatorAggregator::RegOnDispatch(
-    const std::function<void(const std::string&, Message *inMsg)> &onDispatch)
+    const std::function<void(const std::string&, Message* inMsg)>& onDispatch)
 {
     onDispatch_ = onDispatch;
 }
 
-void VirtualCommunicatorAggregator::SetCurrentUserId(const std::string &userId)
+void VirtualCommunicatorAggregator::SetCurrentUserId(const std::string& userId)
 {
     userId_ = userId;
 }
 
-void VirtualCommunicatorAggregator::SetTimeout(const std::string &deviceId, uint32_t timeout)
+void VirtualCommunicatorAggregator::SetTimeout(const std::string& deviceId, uint32_t timeout)
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
     if (communicators_.find(deviceId) != communicators_.end()) {
@@ -287,8 +283,8 @@ void VirtualCommunicatorAggregator::SetTimeout(const std::string &deviceId, uint
     }
 }
 
-void VirtualCommunicatorAggregator::SetDropMessageTypeByDevice(const std::string &deviceId, MessageId msgid,
-    uint32_t dropTimes)
+void VirtualCommunicatorAggregator::SetDropMessageTypeByDevice(
+    const std::string& deviceId, MessageId msgid, uint32_t dropTimes)
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
     if (communicators_.find(deviceId) != communicators_.end()) {
@@ -296,7 +292,7 @@ void VirtualCommunicatorAggregator::SetDropMessageTypeByDevice(const std::string
     }
 }
 
-void VirtualCommunicatorAggregator::SetDeviceMtuSize(const std::string &deviceId, uint32_t mtuSize)
+void VirtualCommunicatorAggregator::SetDeviceMtuSize(const std::string& deviceId, uint32_t mtuSize)
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
     if (communicators_.find(deviceId) != communicators_.end()) {
@@ -305,7 +301,7 @@ void VirtualCommunicatorAggregator::SetDeviceMtuSize(const std::string &deviceId
 }
 
 void VirtualCommunicatorAggregator::SetSendDelayInfo(uint32_t sendDelayTime, uint32_t delayMessageId,
-    uint32_t delayTimes, uint32_t skipTimes, std::set<std::string> &delayDevices)
+    uint32_t delayTimes, uint32_t skipTimes, std::set<std::string>& delayDevices)
 {
     sendDelayTime_ = sendDelayTime;
     delayMessageId_ = delayMessageId;
@@ -323,7 +319,7 @@ void VirtualCommunicatorAggregator::ResetSendDelayInfo()
     delayDevices_.clear();
 }
 
-void VirtualCommunicatorAggregator::DelayTimeHandle(uint32_t messageId, const std::string &dstTarget)
+void VirtualCommunicatorAggregator::DelayTimeHandle(uint32_t messageId, const std::string& dstTarget)
 {
     if ((skipTimes_ == 0) && delayTimes_ > 0 && (messageId == delayMessageId_) &&
         (delayDevices_.count(dstTarget) > 0)) {
@@ -338,7 +334,7 @@ std::set<std::string> VirtualCommunicatorAggregator::GetOnlineDevices()
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
     std::set<std::string> onlineDevices;
-    for (const auto &item: communicators_) {
+    for (const auto& item : communicators_) {
         onlineDevices.insert(item.first);
     }
     return onlineDevices;
@@ -347,7 +343,7 @@ std::set<std::string> VirtualCommunicatorAggregator::GetOnlineDevices()
 void VirtualCommunicatorAggregator::DisableCommunicator()
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
-    for (const auto &communicator: communicators_) {
+    for (const auto& communicator : communicators_) {
         communicator.second->Disable();
     }
 }
@@ -355,13 +351,13 @@ void VirtualCommunicatorAggregator::DisableCommunicator()
 void VirtualCommunicatorAggregator::EnableCommunicator()
 {
     std::lock_guard<std::mutex> lock(communicatorsLock_);
-    for (const auto &communicator: communicators_) {
+    for (const auto& communicator : communicators_) {
         communicator.second->Disable();
     }
 }
 
 void VirtualCommunicatorAggregator::RegBeforeDispatch(
-    const std::function<void(const std::string &, const Message *)> &beforeDispatch)
+    const std::function<void(const std::string&, const Message*)>& beforeDispatch)
 {
     beforeDispatch_ = beforeDispatch;
 }

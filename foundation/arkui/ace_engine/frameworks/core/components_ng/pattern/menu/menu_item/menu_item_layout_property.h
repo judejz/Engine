@@ -134,8 +134,8 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(LabelFontStyle, LabelFontSize, Dimension, PROPERTY_UPDATE_MEASURE);
     ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(LabelFontStyle, LabelFontColor, Color, PROPERTY_UPDATE_MEASURE);
     ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(LabelFontStyle, LabelFontWeight, FontWeight, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(LabelFontStyle, LabelFontFamily, std::vector<std::string>,
-        PROPERTY_UPDATE_MEASURE);
+    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(
+        LabelFontStyle, LabelFontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
     ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(LabelFontStyle, LabelItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
 
     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override
@@ -166,25 +166,24 @@ public:
         auto defaultFontColor = theme ? theme->GetMenuFontColor() : Color::BLACK;
         auto contentFontJsonObject = JsonUtil::Create(true);
         contentFontJsonObject->Put("size", GetFontSize().value_or(defaultFontSize).ToString().c_str());
-        contentFontJsonObject->Put("weight",
-            V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::REGULAR)).c_str());
-        contentFontJsonObject->Put("style",
-            V2::ConvertWrapFontStyleToStirng(GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)).c_str());
+        contentFontJsonObject->Put(
+            "weight", V2::ConvertWrapFontWeightToStirng(GetFontWeight().value_or(FontWeight::REGULAR)).c_str());
+        contentFontJsonObject->Put(
+            "style", V2::ConvertWrapFontStyleToStirng(GetItalicFontStyle().value_or(Ace::FontStyle::NORMAL)).c_str());
         contentFontJsonObject->Put("family", V2::ConvertFontFamily(GetFontFamilyValue({})).c_str());
         json->PutExtAttr("contentFont", contentFontJsonObject, filter);
-        json->PutExtAttr("contentFontColor",
-            GetFontColor().value_or(defaultFontColor).ColorToString().c_str(), filter);
+        json->PutExtAttr("contentFontColor", GetFontColor().value_or(defaultFontColor).ColorToString().c_str(), filter);
         auto labelFontJsonObject = JsonUtil::Create(true);
         labelFontJsonObject->Put("size", GetLabelFontSize().value_or(defaultFontSize).ToString().c_str());
-        labelFontJsonObject->Put("weight",
-            V2::ConvertWrapFontWeightToStirng(GetLabelFontWeight().value_or(FontWeight::REGULAR)).c_str());
+        labelFontJsonObject->Put(
+            "weight", V2::ConvertWrapFontWeightToStirng(GetLabelFontWeight().value_or(FontWeight::REGULAR)).c_str());
         labelFontJsonObject->Put("style",
             V2::ConvertWrapFontStyleToStirng(GetLabelItalicFontStyle().value_or(Ace::FontStyle::NORMAL)).c_str());
         labelFontJsonObject->Put("family", V2::ConvertFontFamily(GetLabelFontFamilyValue({})).c_str());
         json->PutExtAttr("labelFont", labelFontJsonObject, filter);
         auto defaultLabelFontColor = theme ? theme->GetSecondaryFontColor() : Color::GRAY;
-        json->PutExtAttr("labelFontColor",
-            GetLabelFontColor().value_or(defaultLabelFontColor).ColorToString().c_str(), filter);
+        json->PutExtAttr(
+            "labelFontColor", GetLabelFontColor().value_or(defaultLabelFontColor).ColorToString().c_str(), filter);
         json->PutFixedAttr("label", GetContent().value_or("").c_str(), filter, FIXED_ATTR_CONTENT);
     }
 

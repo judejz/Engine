@@ -136,8 +136,7 @@ void FfiOHOSAceFrameworkSelectSetArrowPosition(int32_t value)
     SelectModel::GetInstance()->SetArrowPosition(static_cast<ArrowPosition>(value));
 }
 
-void FfiOHOSAceFrameworkSelectSetMenuAlign(
-    int32_t value, double dx, int32_t dxUnit, double dy, int32_t dyUnit)
+void FfiOHOSAceFrameworkSelectSetMenuAlign(int32_t value, double dx, int32_t dxUnit, double dy, int32_t dyUnit)
 {
     Dimension dimensionX(dx, static_cast<DimensionUnit>(dxUnit));
     Dimension dimensionY(dy, static_cast<DimensionUnit>(dyUnit));
@@ -194,8 +193,8 @@ void FfiOHOSAceFrameworkSelectSetMenuBackgroundBlurStyle(int32_t value)
 
 void FfiOHOSAceFrameworkSelectOnSelect(void (*callback)(int32_t index, const char* value))
 {
-    auto onSelect = [lambda = CJLambda::Create(callback)](int32_t index,
-        const std::string& value) -> void { lambda(index, value.c_str()); };
+    auto onSelect = [lambda = CJLambda::Create(callback)](
+                        int32_t index, const std::string& value) -> void { lambda(index, value.c_str()); };
     SelectModel::GetInstance()->SetOnSelect(std::move(onSelect));
 }
 }

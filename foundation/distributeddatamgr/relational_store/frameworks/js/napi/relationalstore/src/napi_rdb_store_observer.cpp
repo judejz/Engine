@@ -31,11 +31,9 @@ NapiRdbStoreObserver::NapiRdbStoreObserver(napi_value callback, std::shared_ptr<
     napi_create_reference(uvQueue_->GetEnv(), callback, 1, &callback_);
 }
 
-NapiRdbStoreObserver::~NapiRdbStoreObserver() noexcept
-{
-}
+NapiRdbStoreObserver::~NapiRdbStoreObserver() noexcept {}
 
-void NapiRdbStoreObserver::OnChange(const std::vector<std::string> &devices)
+void NapiRdbStoreObserver::OnChange(const std::vector<std::string>& devices)
 {
     LOG_INFO("NapiRdbStoreObserver::OnChange begin");
     auto uvQueue = uvQueue_;
@@ -50,13 +48,13 @@ void NapiRdbStoreObserver::OnChange(const std::vector<std::string> &devices)
         napi_get_reference_value(env, observer->callback_, &callback);
         return callback;
     } },
-        [devices](napi_env env, int &argc, napi_value *argv) {
+        [devices](napi_env env, int& argc, napi_value* argv) {
             argc = 1;
             argv[0] = JSUtils::Convert2JSValue(env, devices);
         });
 }
 
-void NapiRdbStoreObserver::OnChange(const Origin &origin, const PrimaryFields &fields, ChangeInfo &&changeInfo)
+void NapiRdbStoreObserver::OnChange(const Origin& origin, const PrimaryFields& fields, ChangeInfo&& changeInfo)
 {
     if (mode_ != DistributedRdb::CLOUD_DETAIL && mode_ != DistributedRdb::LOCAL_DETAIL) {
         RdbStoreObserver::OnChange(origin, fields, std::move(changeInfo));
@@ -80,7 +78,7 @@ void NapiRdbStoreObserver::OnChange(const Origin &origin, const PrimaryFields &f
         napi_get_reference_value(env, observer->callback_, &callback);
         return callback;
     } },
-        [infos = std::move(infos)](napi_env env, int &argc, napi_value *argv) {
+        [infos = std::move(infos)](napi_env env, int& argc, napi_value* argv) {
             argc = 1;
             argv[0] = JSUtils::Convert2JSValue(env, infos);
         });
@@ -100,11 +98,10 @@ void NapiRdbStoreObserver::OnChange()
         napi_get_reference_value(env, observer->callback_, &callback);
         return callback;
     } },
-        [](napi_env env, int &argc, napi_value *argv) {});
+        [](napi_env env, int& argc, napi_value* argv) {});
 }
 
-
-NapiRdbStoreObserver::JSChangeInfo::JSChangeInfo(const Origin &origin, ChangeInfo::iterator info)
+NapiRdbStoreObserver::JSChangeInfo::JSChangeInfo(const Origin& origin, ChangeInfo::iterator info)
 {
     table = info->first;
     type = origin.dataType;

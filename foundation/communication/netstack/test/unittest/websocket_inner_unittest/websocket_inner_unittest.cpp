@@ -46,15 +46,15 @@ OpenOptions openOptions;
 
 CloseOption closeOptions;
 
-static void OnMessage(WebSocketClient *client, const std::string &data, size_t length) {}
+static void OnMessage(WebSocketClient* client, const std::string& data, size_t length) {}
 
-static void OnOpen(WebSocketClient *client, OpenResult openResult) {}
+static void OnOpen(WebSocketClient* client, OpenResult openResult) {}
 
-static void OnError(WebSocketClient *client, ErrorResult error) {}
+static void OnError(WebSocketClient* client, ErrorResult error) {}
 
-static void OnClose(WebSocketClient *client, CloseResult closeResult) {}
+static void OnClose(WebSocketClient* client, CloseResult closeResult) {}
 
-WebSocketClient *client = new WebSocketClient();
+WebSocketClient* client = new WebSocketClient();
 
 HWTEST_F(WebSocketTest, WebSocketRegistcallback001, TestSize.Level1)
 {
@@ -80,10 +80,10 @@ HWTEST_F(WebSocketTest, WebSocketConnect002, TestSize.Level1)
 HWTEST_F(WebSocketTest, WebSocketSend003, TestSize.Level1)
 {
     int32_t ret;
-    const char *data = "Hello, world!";
+    const char* data = "Hello, world!";
     int32_t length = std::strlen(data);
     client->Connect("www.baidu.com", openOptions);
-    ret = client->Send(const_cast<char *>(data), length);
+    ret = client->Send(const_cast<char*>(data), length);
     EXPECT_EQ(ret, 0);
 }
 
@@ -107,19 +107,19 @@ HWTEST_F(WebSocketTest, WebSocketDestroy005, TestSize.Level1)
 
 HWTEST_F(WebSocketTest, WebSocketBranchTest001, TestSize.Level1)
 {
-    const char *data = "test data";
-    char *testData = nullptr;
+    const char* data = "test data";
+    char* testData = nullptr;
     size_t length = 0;
     int32_t ret = client->Send(testData, length);
     EXPECT_EQ(ret, WebSocketErrorCode::WEBSOCKET_SEND_DATA_NULL);
 
-    ret = client->Send(const_cast<char *>(data), TEST_MAX_DATA_LENGTH);
+    ret = client->Send(const_cast<char*>(data), TEST_MAX_DATA_LENGTH);
     EXPECT_EQ(ret, WebSocketErrorCode::WEBSOCKET_DATA_LENGTH_EXCEEDS);
 
     CloseOption options;
     options.reason = "";
     options.code = 0;
-    WebSocketClient *client = new WebSocketClient();
+    WebSocketClient* client = new WebSocketClient();
     EXPECT_TRUE(client->GetClientContext() != nullptr);
     client->GetClientContext()->openStatus = TEST_LENGTH;
     ret = client->Close(options);
@@ -132,9 +132,9 @@ HWTEST_F(WebSocketTest, WebSocketBranchTest001, TestSize.Level1)
 HWTEST_F(WebSocketTest, WebSocketBranchTest002, TestSize.Level1)
 {
     client->clientContext = nullptr;
-    const char *data = "test data";
+    const char* data = "test data";
     size_t length = 0;
-    int32_t ret = client->Send(const_cast<char *>(data), length);
+    int32_t ret = client->Send(const_cast<char*>(data), length);
     EXPECT_EQ(ret, WebSocketErrorCode::WEBSOCKET_ERROR_NO_CLIENTCONTEX);
 
     CloseOption options;

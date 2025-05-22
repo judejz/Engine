@@ -529,8 +529,8 @@ void FlexLayoutAlgorithm::MeasureAndCleanMagicNodes(
                 secondaryMeasureList_.emplace_back(child);
             }
             if (magicNodeSize != magicNodes_.size()) {
-                LOGE("magicNodes changed during use. oldsize: %{public}zu ,newsize: %{public}zu ",
-                    magicNodeSize, magicNodes_.size());
+                LOGE("magicNodes changed during use. oldsize: %{public}zu ,newsize: %{public}zu ", magicNodeSize,
+                    magicNodes_.size());
                 break;
             }
             ++iter;
@@ -870,8 +870,9 @@ void FlexLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     InitFlexProperties(layoutWrapper);
     Axis axis = (direction_ == FlexDirection::ROW || direction_ == FlexDirection::ROW_REVERSE) ? Axis::HORIZONTAL
                                                                                                : Axis::VERTICAL;
-    auto realSize = CreateIdealSizeByPercentRef(layoutConstraint.value(), axis, measureType, needToConstraint,
-        rawConstraint).ConvertToSizeT();
+    auto realSize =
+        CreateIdealSizeByPercentRef(layoutConstraint.value(), axis, measureType, needToConstraint, rawConstraint)
+            .ConvertToSizeT();
     if (children.empty()) {
         layoutWrapper->GetGeometryNode()->SetFrameSize(realSize);
         return;

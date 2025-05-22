@@ -18,12 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerClient" };
 }
 
 namespace OHOS {
 namespace Media {
-std::shared_ptr<PlayerClient> PlayerClient::Create(const sptr<IStandardPlayerService> &ipcProxy)
+std::shared_ptr<PlayerClient> PlayerClient::Create(const sptr<IStandardPlayerService>& ipcProxy)
 {
     std::shared_ptr<PlayerClient> player = std::make_shared<PlayerClient>(ipcProxy);
 
@@ -33,8 +33,7 @@ std::shared_ptr<PlayerClient> PlayerClient::Create(const sptr<IStandardPlayerSer
     return player;
 }
 
-PlayerClient::PlayerClient(const sptr<IStandardPlayerService> &ipcProxy)
-    : playerProxy_(ipcProxy)
+PlayerClient::PlayerClient(const sptr<IStandardPlayerService>& ipcProxy) : playerProxy_(ipcProxy)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -54,7 +53,7 @@ PlayerClient::~PlayerClient()
 int32_t PlayerClient::CreateListenerObject()
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    listenerStub_ = new(std::nothrow) PlayerListenerStub();
+    listenerStub_ = new (std::nothrow) PlayerListenerStub();
     CHECK_AND_RETURN_RET_LOG(listenerStub_ != nullptr, MSERR_NO_MEMORY, "failed to new PlayerListenerStub object");
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
 
@@ -74,12 +73,11 @@ void PlayerClient::MediaServerDied()
         listenerStub_ = nullptr;
     }
     if (callback_ != nullptr) {
-        callback_->OnError(MSERR_SERVICE_DIED,
-            "mediaserver is died, please create a new playback instance again");
+        callback_->OnError(MSERR_SERVICE_DIED, "mediaserver is died, please create a new playback instance again");
     }
 }
 
-int32_t PlayerClient::SetSource(const std::string &url)
+int32_t PlayerClient::SetSource(const std::string& url)
 {
     MEDIA_LOGD("PlayerClient:0x%{public}06" PRIXPTR " SetSource url in", FAKE_POINTER(this));
     std::lock_guard<std::mutex> lock(mutex_);
@@ -87,14 +85,14 @@ int32_t PlayerClient::SetSource(const std::string &url)
     return playerProxy_->SetSource(url);
 }
 
-int32_t PlayerClient::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t PlayerClient::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     MEDIA_LOGD("PlayerClient:0x%{public}06" PRIXPTR " SetSource dataSrc in", FAKE_POINTER(this));
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     CHECK_AND_RETURN_RET_LOG(dataSrc != nullptr, MSERR_NO_MEMORY, "data source is nullptr");
 
-    dataSrcStub_ = new(std::nothrow) MediaDataSourceStub(dataSrc);
+    dataSrcStub_ = new (std::nothrow) MediaDataSourceStub(dataSrc);
     CHECK_AND_RETURN_RET_LOG(dataSrcStub_ != nullptr, MSERR_NO_MEMORY, "failed to new dataSrcStub object");
 
     sptr<IRemoteObject> object = dataSrcStub_->AsObject();
@@ -118,7 +116,7 @@ int32_t PlayerClient::DisableWhenOK(int32_t ret)
     return ret;
 }
 
-int32_t PlayerClient::AddSubSource(const std::string &url)
+int32_t PlayerClient::AddSubSource(const std::string& url)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -237,35 +235,35 @@ int32_t PlayerClient::Seek(int32_t mSeconds, PlayerSeekMode mode)
     return playerProxy_->Seek(mSeconds, mode);
 }
 
-int32_t PlayerClient::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerClient::GetCurrentTime(int32_t& currentTime)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerProxy_->GetCurrentTime(currentTime);
 }
 
-int32_t PlayerClient::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerClient::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerProxy_->GetVideoTrackInfo(videoTrack);
 }
 
-int32_t PlayerClient::GetPlaybackInfo(Format &playbackInfo)
+int32_t PlayerClient::GetPlaybackInfo(Format& playbackInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerProxy_->GetPlaybackInfo(playbackInfo);
 }
 
-int32_t PlayerClient::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerClient::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerProxy_->GetAudioTrackInfo(audioTrack);
 }
 
-int32_t PlayerClient::GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack)
+int32_t PlayerClient::GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -293,7 +291,7 @@ int32_t PlayerClient::SetPlaybackSpeed(PlaybackRateMode mode)
     return playerProxy_->SetPlaybackSpeed(mode);
 }
 
-int32_t PlayerClient::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy)
+int32_t PlayerClient::SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy)
 {
     MEDIA_LOGD("PlayerClient:0x%{public}06" PRIXPTR " SetMediaSource in", FAKE_POINTER(this));
     std::lock_guard<std::mutex> lock(mutex_);
@@ -302,7 +300,7 @@ int32_t PlayerClient::SetMediaSource(const std::shared_ptr<AVMediaSource> &media
     return playerProxy_->SetMediaSource(mediaSource, strategy);
 }
 
-int32_t PlayerClient::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerClient::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -316,7 +314,7 @@ int32_t PlayerClient::SelectBitRate(uint32_t bitRate)
     return playerProxy_->SelectBitRate(bitRate);
 }
 
-int32_t PlayerClient::GetDuration(int32_t &duration)
+int32_t PlayerClient::GetDuration(int32_t& duration)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
@@ -354,14 +352,14 @@ int32_t PlayerClient::SetLooping(bool loop)
     return playerProxy_->SetLooping(loop);
 }
 
-int32_t PlayerClient::SetParameter(const Format &param)
+int32_t PlayerClient::SetParameter(const Format& param)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerProxy_->SetParameter(param);
 }
 
-int32_t PlayerClient::SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback)
+int32_t PlayerClient::SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_NO_MEMORY, "input param callback is nullptr..");
@@ -388,15 +386,14 @@ int32_t PlayerClient::DeselectTrack(int32_t index)
     return playerProxy_->DeselectTrack(index);
 }
 
-int32_t PlayerClient::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerClient::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerProxy_ != nullptr, MSERR_SERVICE_DIED, "player service does not exist..");
     return playerProxy_->GetCurrentTrack(trackType, index);
 }
 
-
-int32_t PlayerClient::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy, bool svp)
+int32_t PlayerClient::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
     MEDIA_LOGI("PlayerClient SetDecryptConfig");
 #ifdef SUPPORT_DRM

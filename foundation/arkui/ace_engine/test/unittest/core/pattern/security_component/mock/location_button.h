@@ -20,9 +20,8 @@
 namespace OHOS {
 namespace Security {
 namespace SecurityComponent {
-class LocationButton : public SecCompBase {
-};
-}  // namespace SecurityComponent
-}  // namespace Security
-}  // namespace OHOS
-#endif  // ACE_MOCK_SECURITY_COMPONENT_LOCATION_BUTTON_H
+class LocationButton : public SecCompBase {};
+} // namespace SecurityComponent
+} // namespace Security
+} // namespace OHOS
+#endif // ACE_MOCK_SECURITY_COMPONENT_LOCATION_BUTTON_H

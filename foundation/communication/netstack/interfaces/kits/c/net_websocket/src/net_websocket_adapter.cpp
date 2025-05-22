@@ -20,10 +20,10 @@
 
 namespace OHOS::NetStack::WebSocketClient {
 
-std::map<WebSocket *, WebSocketClient *> g_clientMap;
+std::map<WebSocket*, WebSocketClient*> g_clientMap;
 std::map<std::string, std::string> globalheaders;
 
-WebSocketClient *GetInnerClientAdapter(WebSocket *key)
+WebSocketClient* GetInnerClientAdapter(WebSocket* key)
 {
     auto it = g_clientMap.find(key);
     if (it != g_clientMap.end()) {
@@ -33,25 +33,23 @@ WebSocketClient *GetInnerClientAdapter(WebSocket *key)
     }
 }
 
-WebSocket *GetNdkClientAdapter(const WebSocketClient *websocketClient)
+WebSocket* GetNdkClientAdapter(const WebSocketClient* websocketClient)
 {
-    auto it = std::find_if(g_clientMap.begin(), g_clientMap.end(), [&websocketClient](const auto& pair) {
-        return pair.second == websocketClient;
-    });
+    auto it = std::find_if(g_clientMap.begin(), g_clientMap.end(),
+        [&websocketClient](const auto& pair) { return pair.second == websocketClient; });
     if (it != g_clientMap.end()) {
         return it->first;
     }
     return nullptr;
 }
 
-int32_t Conv2RequestOptions(struct OpenOptions *openOptions,
-                            struct WebSocket_RequestOptions requestOptions)
+int32_t Conv2RequestOptions(struct OpenOptions* openOptions, struct WebSocket_RequestOptions requestOptions)
 {
     if (openOptions == nullptr) {
         return -1;
     }
 
-    struct WebSocket_Header *currentHeader = requestOptions.headers;
+    struct WebSocket_Header* currentHeader = requestOptions.headers;
 
     while (currentHeader != nullptr) {
         std::string fieldName(currentHeader->fieldName);
@@ -63,29 +61,28 @@ int32_t Conv2RequestOptions(struct OpenOptions *openOptions,
     return 0;
 }
 
-int32_t Conv2CloseOptions(struct CloseOption *closeOption,
-                          struct WebSocket_CloseOption requestOptions)
+int32_t Conv2CloseOptions(struct CloseOption* closeOption, struct WebSocket_CloseOption requestOptions)
 {
     closeOption->code = requestOptions.code;
     closeOption->reason = requestOptions.reason;
     return 0;
 }
 
-int32_t Conv2CloseResult(struct CloseResult closeResult, struct WebSocket_CloseResult *webSocketCloseResult)
+int32_t Conv2CloseResult(struct CloseResult closeResult, struct WebSocket_CloseResult* webSocketCloseResult)
 {
     webSocketCloseResult->code = closeResult.code;
     webSocketCloseResult->reason = closeResult.reason;
     return 0;
 }
 
-int32_t Conv2ErrorResult(struct ErrorResult error, struct WebSocket_ErrorResult *webSocketErrorResult)
+int32_t Conv2ErrorResult(struct ErrorResult error, struct WebSocket_ErrorResult* webSocketErrorResult)
 {
     webSocketErrorResult->errorCode = error.errorCode;
     webSocketErrorResult->errorMessage = error.errorMessage;
     return 0;
 }
 
-int32_t Conv2OpenResult(struct OpenResult openResult, struct WebSocket_OpenResult *webSocketOpenResult)
+int32_t Conv2OpenResult(struct OpenResult openResult, struct WebSocket_OpenResult* webSocketOpenResult)
 {
     webSocketOpenResult->code = openResult.status;
     webSocketOpenResult->reason = openResult.message;

@@ -45,8 +45,7 @@ public:
      * @param sigma The standard deviation of the Gaussian blur to apply. Must be greater than 0
      * @param respectCTM If true, the blurry Sigma is modified by CTM
      */
-    static std::shared_ptr<TexgineMaskFilter> MakeBlur(TexgineBlurStyle style,
-        float sigma, bool respectCTM = true);
+    static std::shared_ptr<TexgineMaskFilter> MakeBlur(TexgineBlurStyle style, float sigma, bool respectCTM = true);
 
 private:
     std::shared_ptr<RSMaskFilter> filter_ = nullptr;

@@ -72,22 +72,20 @@ static void CheckSkColorSpaceEqual(sk_sp<SkColorSpace> cs0, sk_sp<SkColorSpace> 
 
 class ColorManagerTest : public testing::Test {
 public:
-    static constexpr HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, 0, "ColorManagerTest"};
+    static constexpr HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0, "ColorManagerTest" };
 
-    static void SetUpTestCase()
-    {}
+    static void SetUpTestCase() {}
 
-    static void TearDownTestCase()
-    {}
+    static void TearDownTestCase() {}
 };
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, sRGBTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4);
@@ -98,12 +96,12 @@ HWTEST_F(ColorManagerTest, sRGBTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to Display_P3
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to Display_P3
+ */
 HWTEST_F(ColorManagerTest, sRGBToDisplay_P3, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4);
@@ -114,12 +112,12 @@ HWTEST_F(ColorManagerTest, sRGBToDisplay_P3, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Display_P3 convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Display_P3 convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, Display_P3TosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, DISPLAY_P3);
@@ -130,12 +128,12 @@ HWTEST_F(ColorManagerTest, Display_P3TosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to Adobe
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to Adobe
+ */
 HWTEST_F(ColorManagerTest, sRGBToAdobe, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4);
@@ -146,12 +144,12 @@ HWTEST_F(ColorManagerTest, sRGBToAdobe, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Adobe convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Adobe convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, AdobeTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, ADOBE_RGB);
@@ -162,12 +160,12 @@ HWTEST_F(ColorManagerTest, AdobeTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to DCI_P3
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to DCI_P3
+ */
 HWTEST_F(ColorManagerTest, sRGBToDCI_P3, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, SRGB);
@@ -178,12 +176,12 @@ HWTEST_F(ColorManagerTest, sRGBToDCI_P3, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: DCI_P3 convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: DCI_P3 convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, DCI_P3TosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, DCI_P3);
@@ -194,16 +192,16 @@ HWTEST_F(ColorManagerTest, DCI_P3TosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Adobe convert to Display_P3
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Adobe convert to Display_P3
+ */
 HWTEST_F(ColorManagerTest, AdobeToDisplay_P3, Function | SmallTest | Level2)
 {
     auto convertor = ColorSpaceConvertor(ColorSpace(ADOBE_RGB), ColorSpace(DISPLAY_P3), GAMUT_MAP_CONSTANT);
-    std::array<float, 3> rgb = {0.1, 0.2, 0.3};
+    std::array<float, 3> rgb = { 0.1, 0.2, 0.3 };
     auto result = convertor.Convert(rgb);
     ASSERT_EQ(FloatEqual(result[0], 0.0375351f), true);
     ASSERT_EQ(FloatEqual(result[1], 0.182594f), true);
@@ -211,16 +209,16 @@ HWTEST_F(ColorManagerTest, AdobeToDisplay_P3, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Display_P3 convert to Adobe
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Display_P3 convert to Adobe
+ */
 HWTEST_F(ColorManagerTest, Display_P3ToAdobe, Function | SmallTest | Level2)
 {
     auto convertor = ColorSpaceConvertor(ColorSpace(DISPLAY_P3), ColorSpace(ADOBE_RGB), GAMUT_MAP_CONSTANT);
-    std::array<float, 3> rgb = {0.1, 0.2, 0.3};
+    std::array<float, 3> rgb = { 0.1, 0.2, 0.3 };
     auto result = convertor.Convert(rgb);
     ASSERT_EQ(FloatEqual(result[0], 0.139683f), true);
     ASSERT_EQ(FloatEqual(result[1], 0.215243f), true);
@@ -228,12 +226,12 @@ HWTEST_F(ColorManagerTest, Display_P3ToAdobe, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: DCI_P3 convert to Display_P3
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: DCI_P3 convert to Display_P3
+ */
 HWTEST_F(ColorManagerTest, DCI_P3ToDisplay_P3, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, DCI_P3);
@@ -244,12 +242,12 @@ HWTEST_F(ColorManagerTest, DCI_P3ToDisplay_P3, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: DISPLAY_P3 convert to DCI_P3
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: DISPLAY_P3 convert to DCI_P3
+ */
 HWTEST_F(ColorManagerTest, Display_P3ToDCI_P3, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, DISPLAY_P3);
@@ -260,12 +258,12 @@ HWTEST_F(ColorManagerTest, Display_P3ToDCI_P3, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Adobe convert to DCI_P3
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Adobe convert to DCI_P3
+ */
 HWTEST_F(ColorManagerTest, AdobeToDCI_P3, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, ADOBE_RGB);
@@ -276,12 +274,12 @@ HWTEST_F(ColorManagerTest, AdobeToDCI_P3, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: DCI_P3 convert to Adobe
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: DCI_P3 convert to Adobe
+ */
 HWTEST_F(ColorManagerTest, DCI_P3ToAdobe, Function | SmallTest | Level2)
 {
     Color color = Color(0.1, 0.2, 0.3, 0.4, DCI_P3);
@@ -292,12 +290,12 @@ HWTEST_F(ColorManagerTest, DCI_P3ToAdobe, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to BT709
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to BT709
+ */
 HWTEST_F(ColorManagerTest, sRGBToBT709, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -308,12 +306,12 @@ HWTEST_F(ColorManagerTest, sRGBToBT709, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: BT709 convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: BT709 convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, BT709TosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, BT709);
@@ -324,12 +322,12 @@ HWTEST_F(ColorManagerTest, BT709TosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to BT601_EBU
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to BT601_EBU
+ */
 HWTEST_F(ColorManagerTest, sRGBToBT601_EBU, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -340,12 +338,12 @@ HWTEST_F(ColorManagerTest, sRGBToBT601_EBU, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: BT601_EBU convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: BT601_EBU convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, BT601_EBUTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, BT601_EBU);
@@ -356,12 +354,12 @@ HWTEST_F(ColorManagerTest, BT601_EBUTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to BT601_SMPTE_C
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to BT601_SMPTE_C
+ */
 HWTEST_F(ColorManagerTest, sRGBToBT601_SMPTE_C, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -372,12 +370,12 @@ HWTEST_F(ColorManagerTest, sRGBToBT601_SMPTE_C, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: BT601_SMPTE_C convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: BT601_SMPTE_C convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, BT601_SMPTE_CTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, BT601_SMPTE_C);
@@ -388,12 +386,12 @@ HWTEST_F(ColorManagerTest, BT601_SMPTE_CTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to Linear_P3
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to Linear_P3
+ */
 HWTEST_F(ColorManagerTest, sRGBToLinear_P3, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -404,12 +402,12 @@ HWTEST_F(ColorManagerTest, sRGBToLinear_P3, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Linear_P3 convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Linear_P3 convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, Linear_P3TosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, LINEAR_P3);
@@ -420,12 +418,12 @@ HWTEST_F(ColorManagerTest, Linear_P3TosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to Linear_sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to Linear_sRGB
+ */
 HWTEST_F(ColorManagerTest, sRGBTosLinear_sRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -436,12 +434,12 @@ HWTEST_F(ColorManagerTest, sRGBTosLinear_sRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB_Linear convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB_Linear convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, Linear_sRGBTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, LINEAR_SRGB);
@@ -452,12 +450,12 @@ HWTEST_F(ColorManagerTest, Linear_sRGBTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to Linear_BT2020
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to Linear_BT2020
+ */
 HWTEST_F(ColorManagerTest, sRGBToLinear_BT2020, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -468,12 +466,12 @@ HWTEST_F(ColorManagerTest, sRGBToLinear_BT2020, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: Linear_BT2020 convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: Linear_BT2020 convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, Linear_BT2020TosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, LINEAR_BT2020);
@@ -484,12 +482,12 @@ HWTEST_F(ColorManagerTest, Linear_BT2020TosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to BT2020_HLG
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to BT2020_HLG
+ */
 HWTEST_F(ColorManagerTest, sRGBToBT2020_HLG, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -500,12 +498,12 @@ HWTEST_F(ColorManagerTest, sRGBToBT2020_HLG, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: BT2020_HLG convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: BT2020_HLG convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, BT2020_HLGTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, BT2020_HLG);
@@ -516,12 +514,12 @@ HWTEST_F(ColorManagerTest, BT2020_HLGTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to BT2020_PQ
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to BT2020_PQ
+ */
 HWTEST_F(ColorManagerTest, sRGBToBT2020_PQ, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -532,12 +530,12 @@ HWTEST_F(ColorManagerTest, sRGBToBT2020_PQ, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: BT2020_PQ convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: BT2020_PQ convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, BT2020_PQTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, BT2020_PQ);
@@ -548,12 +546,12 @@ HWTEST_F(ColorManagerTest, BT2020_PQTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to P3_HLG
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to P3_HLG
+ */
 HWTEST_F(ColorManagerTest, sRGBToP3_HLG, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -564,12 +562,12 @@ HWTEST_F(ColorManagerTest, sRGBToP3_HLG, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: P3_HLG convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: P3_HLG convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, P3_HLGTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, P3_HLG);
@@ -580,12 +578,12 @@ HWTEST_F(ColorManagerTest, P3_HLGTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: sRGB convert to P3_PQ
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: sRGB convert to P3_PQ
+ */
 HWTEST_F(ColorManagerTest, sRGBToP3_PQ, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, SRGB);
@@ -596,12 +594,12 @@ HWTEST_F(ColorManagerTest, sRGBToP3_PQ, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: P3_PQ convert to sRGB
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: P3_PQ convert to sRGB
+ */
 HWTEST_F(ColorManagerTest, P3_PQTosRGB, Function | SmallTest | Level2)
 {
     Color color = Color(0.2, 0.4, 0.6, 1.0, P3_PQ);
@@ -612,12 +610,12 @@ HWTEST_F(ColorManagerTest, P3_PQTosRGB, Function | SmallTest | Level2)
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: SkColorSpace to ColorSpace
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: SkColorSpace to ColorSpace
+ */
 HWTEST_F(ColorManagerTest, SkColorSpaceToColorSpace, Function | SmallTest | Level2)
 {
     sk_sp<SkColorSpace> skiaSrgb = SkColorSpace::MakeSRGB();
@@ -660,12 +658,12 @@ HWTEST_F(ColorManagerTest, SkColorSpaceToColorSpace, Function | SmallTest | Leve
 }
 
 /*
-* Function: ColorManagerTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: ColorSpace to SkColorSpace
-*/
+ * Function: ColorManagerTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: ColorSpace to SkColorSpace
+ */
 HWTEST_F(ColorManagerTest, ColorSpaceToSkColorSpace, Function | SmallTest | Level2)
 {
     auto skSrgb = ColorSpace(SRGB).ToSkColorSpace();
@@ -699,13 +697,10 @@ HWTEST_F(ColorManagerTest, ColorSpaceToSkColorSpace, Function | SmallTest | Leve
 HWTEST_F(ColorManagerTest, CreateColorSpace001, TestSize.Level1)
 {
     // customized parameters
-    ColorSpacePrimaries primaries{0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f};
-    TransferFunc transFunc{0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f};
-    Matrix3x3 toXYZ = {{
-        {0.1f, 0.2f, 0.3f},
-        {0.1f, 0.2f, 0.3f},
-        {0.1f, 0.2f, 0.3f}}};
-    std::array<float, DIMES_2> whitePoint{0.1f, 0.2f};
+    ColorSpacePrimaries primaries { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f, 0.8f };
+    TransferFunc transFunc { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.7f };
+    Matrix3x3 toXYZ = { { { 0.1f, 0.2f, 0.3f }, { 0.1f, 0.2f, 0.3f }, { 0.1f, 0.2f, 0.3f } } };
+    std::array<float, DIMES_2> whitePoint { 0.1f, 0.2f };
     float gamma = 0.1;
 
     std::shared_ptr<ColorSpace> cs = std::make_shared<ColorSpace>(primaries, transFunc);
@@ -763,14 +758,11 @@ HWTEST_F(ColorManagerTest, CreateColorSpace003, TestSize.Level1)
  */
 HWTEST_F(ColorManagerTest, VectorOperator, TestSize.Level1)
 {
-    const Vector3 v1 = {2.0f, 1.0f, 0.1f};
-    const Matrix3x3 m1 = {{
-        {1.0f, 0.0f, 0.0f},
-        {0.0f, 1.0f, 0.0f},
-        {0.0f, 0.0f, 1.0f}}};
+    const Vector3 v1 = { 2.0f, 1.0f, 0.1f };
+    const Matrix3x3 m1 = { { { 1.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } } };
 
     const Vector3 v2 = v1 * m1;
     ASSERT_EQ(v2, v1);
 }
-}
-}
+} // namespace ColorManager
+} // namespace OHOS

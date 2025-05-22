@@ -52,10 +52,8 @@ HWTEST_F(NativeGestureTest, NativeGestureTest001, TestSize.Level1)
     gestureAPI->addChildGesture(group, tapGesture);
     gestureAPI->addChildGesture(group, tapGesture1);
     gestureAPI->addChildGesture(group, longPressGesture);
-    auto onActionCallBack = [](ArkUI_GestureEvent *event, void *extraParam) {};
-    gestureAPI->setGestureEventTarget(
-        longPressGesture, GESTURE_EVENT_ACTION_ACCEPT,
-        gestureNode, onActionCallBack);
+    auto onActionCallBack = [](ArkUI_GestureEvent* event, void* extraParam) {};
+    gestureAPI->setGestureEventTarget(longPressGesture, GESTURE_EVENT_ACTION_ACCEPT, gestureNode, onActionCallBack);
     auto onInterruptCallback = [](ArkUI_GestureInterruptInfo* info) -> ArkUI_GestureInterruptResult {
         return GESTURE_INTERRUPT_RESULT_REJECT;
     };
@@ -90,4 +88,3 @@ HWTEST_F(NativeGestureTest, NativeGestureTest002, TestSize.Level1)
     gestureAPI->dispose(swipeGesture);
     gestureAPI->dispose(panGesture);
 }
-

@@ -20,8 +20,9 @@
 namespace OHOS {
 namespace Media {
 namespace Plugin {
-Muxer::Muxer (uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<MuxerPlugin> plugin)
-    : Base(pkgVer, apiVer, plugin), muxer_(std::move(plugin)) {}
+Muxer::Muxer(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<MuxerPlugin> plugin)
+    : Base(pkgVer, apiVer, plugin), muxer_(std::move(plugin))
+{}
 
 Status Muxer::SetTrackParameter(uint32_t trackId, Plugin::Tag tag, const Plugin::ValueType& value)
 {

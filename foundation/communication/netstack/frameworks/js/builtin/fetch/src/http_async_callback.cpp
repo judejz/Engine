@@ -27,10 +27,10 @@ namespace ACELite {
 
 HttpAsyncCallback::HttpAsyncCallback(JSIValue thisValue) : thisVal(thisValue) {}
 
-void HttpAsyncCallback::AsyncExecHttpRequest(void *data)
+void HttpAsyncCallback::AsyncExecHttpRequest(void* data)
 {
     std::unique_ptr<HttpAsyncCallback, decltype(&HttpAsyncCallback::AsyncCallbackDeleter)> asyncCallback(
-        static_cast<HttpAsyncCallback *>(data), HttpAsyncCallback::AsyncCallbackDeleter);
+        static_cast<HttpAsyncCallback*>(data), HttpAsyncCallback::AsyncCallbackDeleter);
     if (asyncCallback == nullptr) {
         return;
     }
@@ -46,7 +46,7 @@ void HttpAsyncCallback::AsyncExecHttpRequest(void *data)
     asyncCallback->OnComplete();
 }
 
-void HttpAsyncCallback::AsyncCallbackDeleter(HttpAsyncCallback *asyncCallback)
+void HttpAsyncCallback::AsyncCallbackDeleter(HttpAsyncCallback* asyncCallback)
 {
     if (asyncCallback->responseCallback[CB_SUCCESS]) {
         JSI::ReleaseValue(asyncCallback->responseCallback[CB_SUCCESS]);
@@ -60,7 +60,7 @@ void HttpAsyncCallback::AsyncCallbackDeleter(HttpAsyncCallback *asyncCallback)
     delete asyncCallback;
 }
 
-JSIValue HttpAsyncCallback::ResponseDataToJsValue(const ResponseData &responseData)
+JSIValue HttpAsyncCallback::ResponseDataToJsValue(const ResponseData& responseData)
 {
     JSIValue object = JSI::CreateObject();
     if (object == nullptr) {
@@ -74,14 +74,14 @@ JSIValue HttpAsyncCallback::ResponseDataToJsValue(const ResponseData &responseDa
     std::transform(responseType.begin(), responseType.end(), responseType.begin(), tolower);
 
     if (responseType == HttpConstant::HTTP_RESPONSE_TYPE_JSON) {
-        std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> jsonObj(JSI::JsonParse(responseData.GetData().c_str()),
-                                                                      JSI::ReleaseValue);
+        std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> jsonObj(
+            JSI::JsonParse(responseData.GetData().c_str()), JSI::ReleaseValue);
         if (jsonObj != nullptr && !JSI::ValueIsUndefined(jsonObj.get()) && JSI::ValueIsObject(jsonObj.get())) {
             JSI::SetNamedProperty(object, HttpConstant::KEY_HTTP_RESPONSE_DATA, jsonObj.get());
         }
     } else {
         JSI::SetStringPropertyWithBufferSize(object, HttpConstant::KEY_HTTP_RESPONSE_DATA,
-                                             responseData.GetData().c_str(), responseData.GetData().size());
+            responseData.GetData().c_str(), responseData.GetData().size());
     }
 
     std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> headers(JSI::CreateObject(), JSI::ReleaseValue);
@@ -89,7 +89,7 @@ JSIValue HttpAsyncCallback::ResponseDataToJsValue(const ResponseData &responseDa
         JSI::ReleaseValue(object);
         return JSI::CreateUndefined();
     }
-    for (const auto &p : responseData.GetHeaders()) {
+    for (const auto& p : responseData.GetHeaders()) {
         JSI::SetStringProperty(headers.get(), p.first.c_str(), p.second.c_str());
     }
     JSI::SetNamedProperty(object, HttpConstant::KEY_HTTP_RESPONSE_HEADERS, headers.get());
@@ -97,7 +97,7 @@ JSIValue HttpAsyncCallback::ResponseDataToJsValue(const ResponseData &responseDa
     return object;
 }
 
-void HttpAsyncCallback::OnSuccess(const ResponseData &responseData)
+void HttpAsyncCallback::OnSuccess(const ResponseData& responseData)
 {
     JSIValue success = responseCallback[CB_SUCCESS];
     if (success == nullptr || JSI::ValueIsUndefined(success) || !JSI::ValueIsFunction(success)) {
@@ -109,11 +109,11 @@ void HttpAsyncCallback::OnSuccess(const ResponseData &responseData)
         return;
     }
 
-    JSIValue arg[ARGC_ONE] = {obj.get()};
+    JSIValue arg[ARGC_ONE] = { obj.get() };
     JSI::CallFunction(success, thisVal, arg, ARGC_ONE);
 }
 
-void HttpAsyncCallback::OnFail(const char *errData, int32_t errCode)
+void HttpAsyncCallback::OnFail(const char* errData, int32_t errCode)
 {
     JSIValue fail = responseCallback[CB_FAIL];
     if (fail == nullptr || JSI::ValueIsUndefined(fail) || !JSI::ValueIsFunction(fail)) {
@@ -122,7 +122,7 @@ void HttpAsyncCallback::OnFail(const char *errData, int32_t errCode)
     std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> errInfo(JSI::CreateString(errData), JSI::ReleaseValue);
     std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> retCode(JSI::CreateNumber(errCode), JSI::ReleaseValue);
 
-    JSIValue argv[ARGC_TWO] = {errInfo.get(), retCode.get()};
+    JSIValue argv[ARGC_TWO] = { errInfo.get(), retCode.get() };
     JSI::CallFunction(fail, thisVal, argv, ARGC_TWO);
 }
 

@@ -14,7 +14,7 @@
  */
 #include "kv_store_observer_impl.h"
 
-void KvStoreObserverImpl::OnChange(const DistributedDB::KvStoreChangedData &data)
+void KvStoreObserverImpl::OnChange(const DistributedDB::KvStoreChangedData& data)
 {
     onChangeTime_ = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
     insertedEntries_ = data.GetEntriesInserted();
@@ -24,17 +24,17 @@ void KvStoreObserverImpl::OnChange(const DistributedDB::KvStoreChangedData &data
         insertedEntries_.size(), updatedEntries_.size(), deleteEntries_.size());
     if (isSaveCumulatedData_) {
         if (insertedEntries_.size() != 0) {
-            for (const auto &entry : insertedEntries_) {
+            for (const auto& entry : insertedEntries_) {
                 cumulatedInsertList_.push_back(entry);
             }
         }
         if (updatedEntries_.size() != 0) {
-            for (const auto &entry : updatedEntries_) {
+            for (const auto& entry : updatedEntries_) {
                 cumulatedUpdateList_.push_back(entry);
             }
         }
         if (deleteEntries_.size() != 0) {
-            for (const auto &entry : deleteEntries_) {
+            for (const auto& entry : deleteEntries_) {
                 cumulatedDeleteList_.push_back(entry);
             }
         }
@@ -54,11 +54,9 @@ KvStoreObserverImpl::KvStoreObserverImpl()
     Clear();
 }
 
-KvStoreObserverImpl::~KvStoreObserverImpl()
-{
-}
+KvStoreObserverImpl::~KvStoreObserverImpl() {}
 
-KvStoreObserverImpl::KvStoreObserverImpl(const KvStoreObserverImpl &other)
+KvStoreObserverImpl::KvStoreObserverImpl(const KvStoreObserverImpl& other)
 {
     insertedEntries_ = other.insertedEntries_;
     updatedEntries_ = other.updatedEntries_;
@@ -71,7 +69,7 @@ KvStoreObserverImpl::KvStoreObserverImpl(const KvStoreObserverImpl &other)
     cumulatedDeleteList_ = other.cumulatedDeleteList_;
 }
 
-KvStoreObserverImpl& KvStoreObserverImpl::operator=(const KvStoreObserverImpl &other)
+KvStoreObserverImpl& KvStoreObserverImpl::operator=(const KvStoreObserverImpl& other)
 {
     if (&other != this) {
         insertedEntries_ = other.insertedEntries_;
@@ -113,7 +111,7 @@ void KvStoreObserverImpl::WaitUntilReachChangeCount(unsigned int countGoal, uint
         return;
     }
     // Change count has not reach countGoal
-    auto waitChangeFunc = [this, countGoal]()->bool {
+    auto waitChangeFunc = [this, countGoal]() -> bool {
         MST_LOG("############################ realChanged=%d, countGoal=%u", this->changed_, countGoal);
         return this->changed_ >= countGoal;
     };
@@ -137,7 +135,7 @@ void KvStoreObserverImpl::WaitUntilReachRecordCount(unsigned int countExpect, Li
                 return;
             }
             // Change count has not reach countExpect
-            waitRecordsFunc = [this, countExpect]()->bool {
+            waitRecordsFunc = [this, countExpect]() -> bool {
                 MST_LOG("[NbObserver][Wait] #### this->cumulatedInsertList_.size()=%zu, countExpect=%d ####",
                     this->cumulatedInsertList_.size(), countExpect);
                 return this->cumulatedInsertList_.size() >= countExpect;
@@ -148,7 +146,7 @@ void KvStoreObserverImpl::WaitUntilReachRecordCount(unsigned int countExpect, Li
                 return;
             }
             // Change count has not reach countExpect
-            waitRecordsFunc = [this, countExpect]()->bool {
+            waitRecordsFunc = [this, countExpect]() -> bool {
                 MST_LOG("[NbObserver][Wait] #### this->cumulatedUpdateList_.size()=%zu, countExpect=%d ####",
                     this->cumulatedUpdateList_.size(), countExpect);
                 return this->cumulatedUpdateList_.size() >= countExpect;
@@ -159,7 +157,7 @@ void KvStoreObserverImpl::WaitUntilReachRecordCount(unsigned int countExpect, Li
                 return;
             }
             // Change count has not reach countExpect
-            waitRecordsFunc = [this, countExpect]()->bool {
+            waitRecordsFunc = [this, countExpect]() -> bool {
                 MST_LOG("[NbObserver][Wait] #### this->cumulatedDeleteList_.size()=%zu, countExpect=%d ####",
                     this->cumulatedDeleteList_.size(), countExpect);
                 return this->cumulatedDeleteList_.size() >= countExpect;

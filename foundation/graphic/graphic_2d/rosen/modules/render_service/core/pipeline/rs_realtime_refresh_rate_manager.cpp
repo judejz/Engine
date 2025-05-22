@@ -37,13 +37,13 @@ void RSRealtimeRefreshRateManager::SetShowRefreshRateEnabled(bool enable)
     if (enableState_ == enable) {
         return;
     }
-    RS_LOGI("RSRealtimeRefreshRateManager state change: %{public}d -> %{public}d",
-        static_cast<bool>(enableState_), enable);
+    RS_LOGI(
+        "RSRealtimeRefreshRateManager state change: %{public}d -> %{public}d", static_cast<bool>(enableState_), enable);
     enableState_ = enable;
 
     if (enableState_) {
         updateFpsThread_ = std::thread([&]() {
-            auto &hgmCore = HgmCore::Instance();
+            auto& hgmCore = HgmCore::Instance();
             uint32_t lastRefreshRate = 0;
             uint32_t lastRealtimeRefreshRate = 0;
             currRealtimeRefreshRate_ = 1;
@@ -90,4 +90,4 @@ void RSRealtimeRefreshRateManager::SetShowRefreshRateEnabled(bool enable)
         RS_LOGD("RSRealtimeRefreshRateManager: disable");
     }
 }
-}
+} // namespace OHOS::Rosen

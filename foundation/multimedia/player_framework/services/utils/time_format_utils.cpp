@@ -26,23 +26,23 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "TimeFormatUtils"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "TimeFormatUtils" };
 }
 
 namespace OHOS {
 namespace Media {
-std::string TimeFormatUtils::FormatDateTimeByTimeZone(const std::string &iso8601Str)
+std::string TimeFormatUtils::FormatDateTimeByTimeZone(const std::string& iso8601Str)
 {
     std::regex pattern(R"((\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(.\d{1,6})?((\+|-\d{4})?)Z?)");
     std::smatch match;
     if (!std::regex_match(iso8601Str, match, pattern)) {
-        return iso8601Str;  // not standard ISO8601 type string
+        return iso8601Str; // not standard ISO8601 type string
     }
 
     std::istringstream iss(iso8601Str);
     std::tm tm;
     if (!(iss >> std::get_time(&tm, "%Y-%m-%dT%H:%M:%S"))) {
-        return iso8601Str;  // cant prase time
+        return iso8601Str; // cant prase time
     }
 
     // time zone
@@ -62,7 +62,7 @@ std::string TimeFormatUtils::FormatDateTimeByTimeZone(const std::string &iso8601
 
     // convert time to localtime
     long timezone = 0;
-    std::tm *timeWithOffsetPtr = localtime(&tt);
+    std::tm* timeWithOffsetPtr = localtime(&tt);
     if (timeWithOffsetPtr == nullptr) {
         return "";
     }
@@ -73,7 +73,7 @@ std::string TimeFormatUtils::FormatDateTimeByTimeZone(const std::string &iso8601
     auto localTime =
         std::chrono::system_clock::from_time_t(std::mktime(&tm)) + std::chrono::seconds(timezone - diffTime);
     std::time_t localTimeT = std::chrono::system_clock::to_time_t(localTime);
-    std::tm *localTmPtr = std::localtime(&localTimeT);
+    std::tm* localTmPtr = std::localtime(&localTimeT);
     if (localTmPtr == nullptr) {
         return "";
     }
@@ -83,7 +83,7 @@ std::string TimeFormatUtils::FormatDateTimeByTimeZone(const std::string &iso8601
     return oss.str();
 }
 
-std::string TimeFormatUtils::FormatDataTimeByString(const std::string &dataTime)
+std::string TimeFormatUtils::FormatDataTimeByString(const std::string& dataTime)
 {
     if (dataTime.compare("") == 0) {
         return dataTime;
@@ -119,7 +119,7 @@ std::string TimeFormatUtils::FormatDataTimeByString(const std::string &dataTime)
     return data + time;
 }
 
-std::string TimeFormatUtils::ConvertTimestampToDatetime(const std::string &timestamp)
+std::string TimeFormatUtils::ConvertTimestampToDatetime(const std::string& timestamp)
 {
     if (timestamp.empty()) {
         MEDIA_LOGE("datetime is empty, format failed");
@@ -127,7 +127,7 @@ std::string TimeFormatUtils::ConvertTimestampToDatetime(const std::string &times
     }
 
     time_t ts = stoi(timestamp);
-    tm *pTime;
+    tm* pTime;
     char date[maxDateTimeSize];
     char time[maxDateTimeSize];
     pTime = localtime(&ts);
@@ -143,5 +143,5 @@ std::string TimeFormatUtils::ConvertTimestampToDatetime(const std::string &times
 
     return std::string(date) + " " + std::string(time);
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

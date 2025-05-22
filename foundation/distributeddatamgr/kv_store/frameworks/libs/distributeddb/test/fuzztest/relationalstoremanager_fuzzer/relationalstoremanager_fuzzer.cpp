@@ -32,9 +32,9 @@ constexpr const char* STORE_ID = "Relational_Store_ID";
 const std::string DEVICE_A = "DEVICE_A";
 std::string g_testDir;
 std::string g_dbDir;
-sqlite3 *g_db = nullptr;
+sqlite3* g_db = nullptr;
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-RelationalStoreDelegate *g_delegate = nullptr;
+RelationalStoreDelegate* g_delegate = nullptr;
 VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
 
 void Setup()
@@ -79,12 +79,10 @@ void CombineTest(const uint8_t* data, size_t size)
     g_mgr.OpenStore(g_dbDir + appId + DB_SUFFIX, storeId, {}, g_delegate);
     g_mgr.GetRelationalStoreIdentifier(userId, appId, storeId, instanceId % 2); // 2 is mod num for last parameter
     RuntimeConfig::SetProcessLabel(appId, userId);
-    RuntimeConfig::SetTranslateToDeviceIdCallback([](const std::string &oriDevId, const StoreInfo &info) {
-        return oriDevId + "_" + info.appId;
-    });
+    RuntimeConfig::SetTranslateToDeviceIdCallback(
+        [](const std::string& oriDevId, const StoreInfo& info) { return oriDevId + "_" + info.appId; });
 }
-}
-
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

@@ -35,55 +35,55 @@ using Strategy = OHOS::CloudData::Strategy;
 using CloudSyncInfo = OHOS::CloudData::CloudSyncInfo;
 
 template<>
-bool Marshalling(const Participant &input, MessageParcel &data);
+bool Marshalling(const Participant& input, MessageParcel& data);
 template<>
-bool Unmarshalling(Participant &output, MessageParcel &data);
+bool Unmarshalling(Participant& output, MessageParcel& data);
 
 template<>
-bool Marshalling(const Privilege &input, MessageParcel &data);
+bool Marshalling(const Privilege& input, MessageParcel& data);
 template<>
-bool Unmarshalling(Privilege &output, MessageParcel &data);
+bool Unmarshalling(Privilege& output, MessageParcel& data);
 
 template<>
-bool Marshalling(const Role &input, MessageParcel &data);
+bool Marshalling(const Role& input, MessageParcel& data);
 template<>
-bool Unmarshalling(Role &output, MessageParcel &data);
+bool Unmarshalling(Role& output, MessageParcel& data);
 
 template<>
-bool Marshalling(const Confirmation &input, MessageParcel &data);
+bool Marshalling(const Confirmation& input, MessageParcel& data);
 template<>
-bool Unmarshalling(Confirmation &output, MessageParcel &data);
+bool Unmarshalling(Confirmation& output, MessageParcel& data);
 
 template<>
-bool Marshalling(const SharingCode &input, MessageParcel &data);
+bool Marshalling(const SharingCode& input, MessageParcel& data);
 template<>
-bool Unmarshalling(SharingCode &output, MessageParcel &data);
+bool Unmarshalling(SharingCode& output, MessageParcel& data);
 
 template<>
-bool Marshalling(const Asset &input, MessageParcel &data);
+bool Marshalling(const Asset& input, MessageParcel& data);
 template<>
-bool Unmarshalling(Asset &output, MessageParcel &data);
+bool Unmarshalling(Asset& output, MessageParcel& data);
 template<>
-bool Marshalling(const ValueObject &input, MessageParcel &data);
+bool Marshalling(const ValueObject& input, MessageParcel& data);
 template<>
-bool Unmarshalling(ValueObject &output, MessageParcel &data);
+bool Unmarshalling(ValueObject& output, MessageParcel& data);
 template<>
-bool Marshalling(const ValuesBucket &input, MessageParcel &data);
+bool Marshalling(const ValuesBucket& input, MessageParcel& data);
 template<>
-bool Unmarshalling(ValuesBucket &output, MessageParcel &data);
+bool Unmarshalling(ValuesBucket& output, MessageParcel& data);
 
 template<>
-bool Unmarshalling(StatisticInfo &output, MessageParcel &data);
+bool Unmarshalling(StatisticInfo& output, MessageParcel& data);
 
 template<>
-bool Marshalling(const Strategy &input, MessageParcel &data);
+bool Marshalling(const Strategy& input, MessageParcel& data);
 
 template<>
-bool Marshalling(const CommonAsset &input, MessageParcel &data);
+bool Marshalling(const CommonAsset& input, MessageParcel& data);
 
 template<>
-bool Marshalling(const CloudSyncInfo &input, MessageParcel &data);
+bool Marshalling(const CloudSyncInfo& input, MessageParcel& data);
 template<>
-bool Unmarshalling(CloudSyncInfo &output, MessageParcel &data);
+bool Unmarshalling(CloudSyncInfo& output, MessageParcel& data);
 } // namespace OHOS::ITypesUtil
 #endif // OHOS_DISTRIBUTED_DATA_CLOUD_CLOUD_TYPES_UTIL_H

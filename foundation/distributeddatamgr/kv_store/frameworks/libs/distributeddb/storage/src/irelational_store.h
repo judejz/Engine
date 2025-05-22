@@ -31,12 +31,12 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(IRelationalStore);
 
     // Open the database.
-    virtual int Open(const RelationalDBProperties &properties) = 0;
+    virtual int Open(const RelationalDBProperties& properties) = 0;
 
     virtual void WakeUpSyncer() = 0;
 
     // Create a db connection.
-    virtual RelationalStoreConnection *GetDBConnection(int &errCode) = 0;
+    virtual RelationalStoreConnection* GetDBConnection(int& errCode) = 0;
 
     virtual std::string GetStorePath() const = 0;
 

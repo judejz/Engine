@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef  NOTIFY_CALLBACK_PROXY_H
-#define  NOTIFY_CALLBACK_PROXY_H
+#ifndef NOTIFY_CALLBACK_PROXY_H
+#define NOTIFY_CALLBACK_PROXY_H
 #include "iremote_proxy.h"
 
 #include "i_notify_callback.h"
@@ -22,20 +22,20 @@ namespace OHOS {
 namespace NetsysNative {
 class NotifyCallbackProxy : public IRemoteProxy<INotifyCallback> {
 public:
-    explicit NotifyCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit NotifyCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~NotifyCallbackProxy();
-    int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int flags,
-                                      int scope) override;
-    int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName, int flags,
-                                      int scope) override;
-    int32_t OnInterfaceAdded(const std::string &ifName) override;
-    int32_t OnInterfaceRemoved(const std::string &ifName) override;
-    int32_t OnInterfaceChanged(const std::string &ifName, bool up) override;
-    int32_t OnInterfaceLinkStateChanged(const std::string &ifName, bool up) override;
-    int32_t OnRouteChanged(bool updated, const std::string &route, const std::string &gateway,
-                           const std::string &ifName) override;
-    int32_t OnDhcpSuccess(sptr<DhcpResultParcel> &dhcpResult) override;
-    int32_t OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface) override;
+    int32_t OnInterfaceAddressUpdated(
+        const std::string& addr, const std::string& ifName, int flags, int scope) override;
+    int32_t OnInterfaceAddressRemoved(
+        const std::string& addr, const std::string& ifName, int flags, int scope) override;
+    int32_t OnInterfaceAdded(const std::string& ifName) override;
+    int32_t OnInterfaceRemoved(const std::string& ifName) override;
+    int32_t OnInterfaceChanged(const std::string& ifName, bool up) override;
+    int32_t OnInterfaceLinkStateChanged(const std::string& ifName, bool up) override;
+    int32_t OnRouteChanged(
+        bool updated, const std::string& route, const std::string& gateway, const std::string& ifName) override;
+    int32_t OnDhcpSuccess(sptr<DhcpResultParcel>& dhcpResult) override;
+    int32_t OnBandwidthReachedLimit(const std::string& limitName, const std::string& iface) override;
 
 private:
     static inline BrokerDelegator<NotifyCallbackProxy> delegator_;

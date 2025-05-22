@@ -54,20 +54,20 @@ void WaterFlowLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, cons
                                                 .ToString()
                                                 .c_str());
         jsonConstraintSize->Put("minHeight", itemLayoutConstraint_->minSize.value_or(CalcSize())
-                                                .Height()
-                                                .value_or(CalcLength(0, DimensionUnit::VP))
-                                                .ToString()
-                                                .c_str());
+                                                 .Height()
+                                                 .value_or(CalcLength(0, DimensionUnit::VP))
+                                                 .ToString()
+                                                 .c_str());
         jsonConstraintSize->Put("maxWidth", itemLayoutConstraint_->maxSize.value_or(CalcSize())
                                                 .Width()
                                                 .value_or(CalcLength(Infinity<double>(), DimensionUnit::VP))
                                                 .ToString()
                                                 .c_str());
         jsonConstraintSize->Put("maxHeight", itemLayoutConstraint_->maxSize.value_or(CalcSize())
-                                                .Height()
-                                                .value_or(CalcLength(Infinity<double>(), DimensionUnit::VP))
-                                                .ToString()
-                                                .c_str());
+                                                 .Height()
+                                                 .value_or(CalcLength(Infinity<double>(), DimensionUnit::VP))
+                                                 .ToString()
+                                                 .c_str());
         json->PutExtAttr("itemConstraintSize", jsonConstraintSize->ToString().c_str(), filter);
     } else {
         json->PutExtAttr("itemConstraintSize", "0", filter);

@@ -80,7 +80,7 @@ void DelegateTasks::ProcessTasks()
     CALL_DEBUG_ENTER;
     std::vector<TaskPtr> tasks;
     PopPendingTaskList(tasks);
-    for (const auto &it : tasks) {
+    for (const auto& it : tasks) {
         it->ProcessTask();
     }
 }
@@ -128,7 +128,7 @@ int32_t DelegateTasks::PostAsyncTask(DTaskCallback callback)
     return RET_OK;
 }
 
-void DelegateTasks::PopPendingTaskList(std::vector<TaskPtr> &tasks)
+void DelegateTasks::PopPendingTaskList(std::vector<TaskPtr>& tasks)
 {
     std::lock_guard<std::mutex> guard(mux_);
     static constexpr int32_t onceProcessTaskLimit = 10;
@@ -144,7 +144,7 @@ void DelegateTasks::PopPendingTaskList(std::vector<TaskPtr> &tasks)
     }
 }
 
-DelegateTasks::TaskPtr DelegateTasks::PostTask(DTaskCallback callback, Promise *promise)
+DelegateTasks::TaskPtr DelegateTasks::PostTask(DTaskCallback callback, Promise* promise)
 {
     if (IsCallFromWorkerThread()) {
         MMI_HILOGE("This interface cannot be called from a worker thread.");

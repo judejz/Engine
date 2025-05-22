@@ -37,19 +37,19 @@ public:
 namespace {
 using namespace testing::ext;
 
-static void OnOpen(struct WebSocket *client, WebSocket_OpenResult openResult) {}
+static void OnOpen(struct WebSocket* client, WebSocket_OpenResult openResult) {}
 
-static void OnMessage(struct WebSocket *client, char *data, uint32_t length) {}
+static void OnMessage(struct WebSocket* client, char* data, uint32_t length) {}
 
-static void OnError(struct WebSocket *client, WebSocket_ErrorResult error) {}
+static void OnError(struct WebSocket* client, WebSocket_ErrorResult error) {}
 
-static void OnClose(struct WebSocket *client, WebSocket_CloseResult closeResult) {}
+static void OnClose(struct WebSocket* client, WebSocket_CloseResult closeResult) {}
 
 HWTEST_F(WebSocketTest, WebSocketConstruct001, TestSize.Level1)
 {
     int32_t ret;
-    struct WebSocket *client = new WebSocket();
-    const char *url1 = "www.baidu.com";
+    struct WebSocket* client = new WebSocket();
+    const char* url1 = "www.baidu.com";
     struct WebSocket_Header header1;
     header1.fieldName = "Content-Type";
     header1.fieldValue = "application/json";
@@ -64,7 +64,7 @@ HWTEST_F(WebSocketTest, WebSocketConstruct001, TestSize.Level1)
 HWTEST_F(WebSocketTest, WebSocketAddHeader002, TestSize.Level1)
 {
     int32_t ret;
-    struct WebSocket *client = nullptr;
+    struct WebSocket* client = nullptr;
     struct WebSocket_Header header1;
     header1.fieldName = "Content-Type";
     header1.fieldValue = "application/json";
@@ -76,8 +76,8 @@ HWTEST_F(WebSocketTest, WebSocketAddHeader002, TestSize.Level1)
 HWTEST_F(WebSocketTest, WebSocketConnect003, TestSize.Level1)
 {
     int32_t ret;
-    struct WebSocket *client = new WebSocket();
-    const char *url1 = "www.baidu.com";
+    struct WebSocket* client = new WebSocket();
+    const char* url1 = "www.baidu.com";
     ret = OH_WebSocketClient_Connect(client, url1, client->requestOptions);
     OH_WebSocketClient_Destroy(client);
     EXPECT_EQ(ret, WebSocket_ErrCode::WEBSOCKET_CLIENT_NOT_CREATED);
@@ -86,17 +86,17 @@ HWTEST_F(WebSocketTest, WebSocketConnect003, TestSize.Level1)
 HWTEST_F(WebSocketTest, WebSocketSend004, TestSize.Level1)
 {
     int32_t ret;
-    struct WebSocket *client = nullptr;
-    const char *senddata = "Hello, I love China!";
+    struct WebSocket* client = nullptr;
+    const char* senddata = "Hello, I love China!";
     int sendLength = std::strlen(senddata);
-    ret = OH_WebSocketClient_Send(client, const_cast<char *>(senddata), sendLength);
+    ret = OH_WebSocketClient_Send(client, const_cast<char*>(senddata), sendLength);
     EXPECT_EQ(ret, WebSocket_ErrCode::WEBSOCKET_CLIENT_NULL);
 }
 
 HWTEST_F(WebSocketTest, WebSocketClose005, TestSize.Level1)
 {
     int32_t ret;
-    struct WebSocket *client = nullptr;
+    struct WebSocket* client = nullptr;
     struct WebSocket_CloseOption CloseOption;
     CloseOption.code = 1000;
     CloseOption.reason = " ";
@@ -107,7 +107,7 @@ HWTEST_F(WebSocketTest, WebSocketClose005, TestSize.Level1)
 HWTEST_F(WebSocketTest, WebSocketDestroy006, TestSize.Level1)
 {
     int32_t ret;
-    struct WebSocket *client = new WebSocket();
+    struct WebSocket* client = new WebSocket();
     ret = OH_WebSocketClient_Destroy(client);
     EXPECT_EQ(ret, WebSocket_ErrCode::WEBSOCKET_CLIENT_NOT_CREATED);
 }

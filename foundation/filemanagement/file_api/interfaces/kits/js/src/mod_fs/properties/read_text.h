@@ -33,7 +33,7 @@ struct AsyncReadTextArg {
     std::string buffer;
     int64_t len = 0;
 
-    explicit AsyncReadTextArg(NVal refReadBuf) : _refReadBuf(refReadBuf){};
+    explicit AsyncReadTextArg(NVal refReadBuf) : _refReadBuf(refReadBuf) {};
     ~AsyncReadTextArg() = default;
 };
 

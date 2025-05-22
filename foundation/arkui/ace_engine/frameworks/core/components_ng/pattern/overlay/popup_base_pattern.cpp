@@ -13,5 +13,4 @@
  * limitations under the License.
  */
 
-namespace OHOS::Ace::NG {
-} // namespace OHOS::Ace::NG
+namespace OHOS::Ace::NG {} // namespace OHOS::Ace::NG

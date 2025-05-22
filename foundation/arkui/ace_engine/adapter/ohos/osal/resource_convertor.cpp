@@ -86,8 +86,8 @@ Global::Resource::ColorMode ConvertColorModeToGlobal(ColorMode colorMode)
 
 Global::Resource::InputDevice ConvertInputDevice(bool deviceAccess)
 {
-    return deviceAccess ? Global::Resource::InputDevice::INPUTDEVICE_POINTINGDEVICE :
-        Global::Resource::InputDevice::INPUTDEVICE_NOT_SET;
+    return deviceAccess ? Global::Resource::InputDevice::INPUTDEVICE_POINTINGDEVICE
+                        : Global::Resource::InputDevice::INPUTDEVICE_NOT_SET;
 }
 
 std::shared_ptr<Global::Resource::ResConfig> ConvertConfigToGlobal(const ResourceConfiguration& config)

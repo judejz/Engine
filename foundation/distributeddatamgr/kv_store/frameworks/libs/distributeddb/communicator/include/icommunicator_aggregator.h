@@ -25,7 +25,7 @@
 namespace DistributedDB {
 class ICommunicator; // Forward Declaration
 // Return E_OK to indicate to retain received frame. Do not block during callback.
-using CommunicatorLackCallback = std::function<int(const LabelType &commLabel, const std::string &userId)>;
+using CommunicatorLackCallback = std::function<int(const LabelType& commLabel, const std::string& userId)>;
 
 class ICommunicatorAggregator : public virtual RefObject {
 public:
@@ -33,7 +33,7 @@ public:
     // The caller is the owner of inAdapter and responsible for manage its lifecycle.
     // The ICommunicatorAggregator is only the user of inAdapter
     // If Initialize fail, the ICommunicatorAggregator will rollback what had done to inAdapter so it can be reuse.
-    virtual int Initialize(IAdapter *inAdapter, const std::shared_ptr<DBStatusAdapter> &statusAdapter) = 0;
+    virtual int Initialize(IAdapter* inAdapter, const std::shared_ptr<DBStatusAdapter>& statusAdapter) = 0;
 
     // Call this method after Initialize successfully and before destroy the ICommunicatorAggregator
     // Emphasize again : DO NOT CALL Finalize IF Initialize FAIL.
@@ -42,12 +42,12 @@ public:
     virtual void Finalize() = 0;
 
     // If not success, return nullptr and set outErrorNo
-    virtual ICommunicator *AllocCommunicator(uint64_t commLabel, int &outErrorNo) = 0;
-    virtual ICommunicator *AllocCommunicator(const LabelType &commLabel, int &outErrorNo) = 0;
-    virtual void ReleaseCommunicator(ICommunicator *inCommunicator) = 0;
-    virtual int RegCommunicatorLackCallback(const CommunicatorLackCallback &onCommLack, const Finalizer &inOper) = 0;
-    virtual int RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper) = 0;
-    virtual int GetLocalIdentity(std::string &outTarget) const = 0;
+    virtual ICommunicator* AllocCommunicator(uint64_t commLabel, int& outErrorNo) = 0;
+    virtual ICommunicator* AllocCommunicator(const LabelType& commLabel, int& outErrorNo) = 0;
+    virtual void ReleaseCommunicator(ICommunicator* inCommunicator) = 0;
+    virtual int RegCommunicatorLackCallback(const CommunicatorLackCallback& onCommLack, const Finalizer& inOper) = 0;
+    virtual int RegOnConnectCallback(const OnConnectCallback& onConnect, const Finalizer& inOper) = 0;
+    virtual int GetLocalIdentity(std::string& outTarget) const = 0;
     virtual ~ICommunicatorAggregator() {};
 };
 } // namespace DistributedDB

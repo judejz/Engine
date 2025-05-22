@@ -36,21 +36,19 @@ constexpr int32_t BUFFER_CAPACITY_DEFAULT = 5120;
 const std::string AAC_MIME_TYPE = "audio/mp4a-latm";
 const std::string UNKNOW_MIME_TYPE = "audio/unknow";
 const std::string AAC_DEC_CODEC_NAME = "OH.Media.Codec.Decoder.Audio.AAC";
-}  // namespace
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 
 class AudioCodecCallback : public Media::AudioBaseCodecCallback {
 public:
-    AudioCodecCallback()
-    {}
-    virtual ~AudioCodecCallback()
-    {}
+    AudioCodecCallback() {}
+    virtual ~AudioCodecCallback() {}
 
     void OnError(Media::CodecErrorType errorType, int32_t errorCode) override;
 
-    void OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer) override;
+    void OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer) override;
 };
 
 void AudioCodecCallback::OnError(Media::CodecErrorType errorType, int32_t errorCode)
@@ -59,21 +57,19 @@ void AudioCodecCallback::OnError(Media::CodecErrorType errorType, int32_t errorC
     (void)errorCode;
 }
 
-void AudioCodecCallback::OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer)
+void AudioCodecCallback::OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer)
 {
     (void)outputBuffer;
 }
 
 class TestCodecCallback : public Media::CodecCallback {
 public:
-    TestCodecCallback()
-    {}
-    virtual ~TestCodecCallback()
-    {}
+    TestCodecCallback() {}
+    virtual ~TestCodecCallback() {}
 
     void OnError(Media::CodecErrorType errorType, int32_t errorCode) override;
 
-    void OnOutputFormatChanged(const std::shared_ptr<Meta> &format) override;
+    void OnOutputFormatChanged(const std::shared_ptr<Meta>& format) override;
 };
 
 void TestCodecCallback::OnError(Media::CodecErrorType errorType, int32_t errorCode)
@@ -82,7 +78,7 @@ void TestCodecCallback::OnError(Media::CodecErrorType errorType, int32_t errorCo
     (void)errorCode;
 }
 
-void TestCodecCallback::OnOutputFormatChanged(const std::shared_ptr<Meta> &format)
+void TestCodecCallback::OnOutputFormatChanged(const std::shared_ptr<Meta>& format)
 {
     (void)format;
 }
@@ -94,7 +90,7 @@ public:
     void SetUp();
     void TearDown();
 
-    std::shared_ptr<Plugins::CodecPlugin> CreatePlugin(const std::string &codecName);
+    std::shared_ptr<Plugins::CodecPlugin> CreatePlugin(const std::string& codecName);
 };
 
 void AudioMediaCodecUnitTest::SetUpTestCase(void)
@@ -117,7 +113,7 @@ void AudioMediaCodecUnitTest::TearDown(void)
     cout << "[TearDown]: over!!!" << endl;
 }
 
-std::shared_ptr<Plugins::CodecPlugin> AudioMediaCodecUnitTest::CreatePlugin(const std::string &codecName)
+std::shared_ptr<Plugins::CodecPlugin> AudioMediaCodecUnitTest::CreatePlugin(const std::string& codecName)
 {
     auto plugin = Plugins::PluginManagerV2::Instance().CreatePluginByName(codecName);
     if (plugin == nullptr) {
@@ -281,8 +277,7 @@ HWTEST_F(AudioMediaCodecUnitTest, FFmpegAACEncoderPlugin_02, TestSize.Level1)
     std::string codecName = "OH.Media.Codec.Encoder.Audio.AAC";
     auto plugin = CreatePlugin(codecName);
     EXPECT_NE(nullptr, plugin);
-    std::shared_ptr<AVAllocator> avAllocator =
-        AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, BUFFER_CAPACITY_SAMLL);
     inputBuffer->memory_ = nullptr;
     EXPECT_NE(Status::OK, plugin->QueueInputBuffer(inputBuffer));
@@ -293,8 +288,7 @@ HWTEST_F(AudioMediaCodecUnitTest, FFmpegAACEncoderPlugin_03, TestSize.Level1)
     std::string codecName = "OH.Media.Codec.Encoder.Audio.AAC";
     auto plugin = CreatePlugin(codecName);
     EXPECT_NE(nullptr, plugin);
-    std::shared_ptr<AVAllocator> avAllocator =
-        AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
+    std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, BUFFER_CAPACITY_SAMLL);
     inputBuffer->memory_->SetSize(0);
     inputBuffer->flag_ = 0;
@@ -405,7 +399,7 @@ HWTEST_F(AudioMediaCodecUnitTest, Mp3EncoderPlugin_01, TestSize.Level1)
     meta->Set<Tag::AUDIO_CHANNEL_COUNT>(CHANNEL_COUNT_STEREO);
     meta->Set<Tag::AUDIO_SAMPLE_FORMAT>(Plugins::AudioSampleFormat::SAMPLE_S16LE);
     meta->Set<Tag::AUDIO_SAMPLE_RATE>(SAMPLE_RATE_48k);
-    meta->Set<Tag::MEDIA_BITRATE>(320000);  // 320000: valid param
+    meta->Set<Tag::MEDIA_BITRATE>(320000);     // 320000: valid param
     meta->Set<Tag::AUDIO_MAX_INPUT_SIZE>(100); // 100: input buffer size
     EXPECT_EQ(Status::OK, plugin->SetParameter(meta));
 }
@@ -420,14 +414,14 @@ HWTEST_F(AudioMediaCodecUnitTest, Mp3EncoderPlugin_02, TestSize.Level1)
     auto meta = std::make_shared<Meta>();
     meta->Set<Tag::AUDIO_CHANNEL_COUNT>(CHANNEL_COUNT_STEREO);
     meta->Set<Tag::AUDIO_SAMPLE_FORMAT>(Plugins::AudioSampleFormat::SAMPLE_S16LE);
-    meta->Set<Tag::AUDIO_SAMPLE_RATE>(8000);  // sampleRate:8000 bitRate:80000 invalid
-    meta->Set<Tag::MEDIA_BITRATE>(80000);     // sampleRate:8000 bitRate:80000 invalid
+    meta->Set<Tag::AUDIO_SAMPLE_RATE>(8000); // sampleRate:8000 bitRate:80000 invalid
+    meta->Set<Tag::MEDIA_BITRATE>(80000);    // sampleRate:8000 bitRate:80000 invalid
     EXPECT_NE(Status::OK, plugin->SetParameter(meta));
-    meta->Set<Tag::AUDIO_SAMPLE_RATE>(22050);  // sampleRate:22050 bitRate:192000 invalid
-    meta->Set<Tag::MEDIA_BITRATE>(192000);     // sampleRate:22050 bitRate:192000 invalid
+    meta->Set<Tag::AUDIO_SAMPLE_RATE>(22050); // sampleRate:22050 bitRate:192000 invalid
+    meta->Set<Tag::MEDIA_BITRATE>(192000);    // sampleRate:22050 bitRate:192000 invalid
     EXPECT_NE(Status::OK, plugin->SetParameter(meta));
-    meta->Set<Tag::AUDIO_SAMPLE_RATE>(44100);  // sampleRate:44100 bitRate:16000 invalid
-    meta->Set<Tag::MEDIA_BITRATE>(16000);      // sampleRate:44100 bitRate:16000 invalid
+    meta->Set<Tag::AUDIO_SAMPLE_RATE>(44100); // sampleRate:44100 bitRate:16000 invalid
+    meta->Set<Tag::MEDIA_BITRATE>(16000);     // sampleRate:44100 bitRate:16000 invalid
     EXPECT_NE(Status::OK, plugin->SetParameter(meta));
 }
 
@@ -439,7 +433,7 @@ HWTEST_F(AudioMediaCodecUnitTest, Mp3EncoderPlugin_03, TestSize.Level1)
     EXPECT_EQ(Status::OK, plugin->Init());
     std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, BUFFER_CAPACITY_DEFAULT);
-    inputBuffer->memory_->SetSize(-1);  // -1: invalid param
+    inputBuffer->memory_->SetSize(-1); // -1: invalid param
     inputBuffer->flag_ = 0;
     EXPECT_NE(Status::OK, plugin->QueueInputBuffer(inputBuffer));
 }
@@ -452,7 +446,7 @@ HWTEST_F(AudioMediaCodecUnitTest, Mp3EncoderPlugin_04, TestSize.Level1)
     EXPECT_EQ(Status::OK, plugin->Init());
     std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, BUFFER_CAPACITY_DEFAULT);
-    inputBuffer->memory_->SetSize(0);  // 0: invalid param
+    inputBuffer->memory_->SetSize(0); // 0: invalid param
     inputBuffer->flag_ = 0;
     EXPECT_NE(Status::OK, plugin->QueueInputBuffer(inputBuffer));
 }
@@ -468,11 +462,11 @@ HWTEST_F(AudioMediaCodecUnitTest, Mp3EncoderPlugin_05, TestSize.Level1)
     meta->Set<Tag::AUDIO_CHANNEL_COUNT>(CHANNEL_COUNT_MONO);
     meta->Set<Tag::AUDIO_SAMPLE_FORMAT>(Plugins::AudioSampleFormat::SAMPLE_S16LE);
     meta->Set<Tag::AUDIO_SAMPLE_RATE>(SAMPLE_RATE_48k);
-    meta->Set<Tag::MEDIA_BITRATE>(64000);  // 64000: valid param
+    meta->Set<Tag::MEDIA_BITRATE>(64000); // 64000: valid param
     EXPECT_EQ(Status::OK, plugin->SetParameter(meta));
     std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, BUFFER_CAPACITY_DEFAULT);
-    inputBuffer->memory_->SetSize(3000);  // 3000: invalid param
+    inputBuffer->memory_->SetSize(3000); // 3000: invalid param
     inputBuffer->flag_ = 0;
     EXPECT_NE(Status::OK, plugin->QueueInputBuffer(inputBuffer));
 }
@@ -488,11 +482,11 @@ HWTEST_F(AudioMediaCodecUnitTest, Mp3EncoderPlugin_06, TestSize.Level1)
     meta->Set<Tag::AUDIO_CHANNEL_COUNT>(CHANNEL_COUNT_STEREO);
     meta->Set<Tag::AUDIO_SAMPLE_FORMAT>(Plugins::AudioSampleFormat::SAMPLE_S16LE);
     meta->Set<Tag::AUDIO_SAMPLE_RATE>(SAMPLE_RATE_48k);
-    meta->Set<Tag::MEDIA_BITRATE>(64000);  // 64000: valid param
+    meta->Set<Tag::MEDIA_BITRATE>(64000); // 64000: valid param
     EXPECT_EQ(Status::OK, plugin->SetParameter(meta));
     std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> inputBuffer = AVBuffer::CreateAVBuffer(avAllocator, BUFFER_CAPACITY_DEFAULT);
-    inputBuffer->memory_->SetSize(5000);  // 5000: invalid param
+    inputBuffer->memory_->SetSize(5000); // 5000: invalid param
     inputBuffer->flag_ = 0;
     EXPECT_NE(Status::OK, plugin->QueueInputBuffer(inputBuffer));
 }
@@ -513,11 +507,11 @@ HWTEST_F(AudioMediaCodecUnitTest, Mp3EncoderPlugin_07, TestSize.Level1)
     EXPECT_EQ(Status::OK, plugin->Prepare());
     std::shared_ptr<AVAllocator> avAllocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
     std::shared_ptr<AVBuffer> outputBuffer = AVBuffer::CreateAVBuffer(avAllocator, BUFFER_CAPACITY_DEFAULT);
-    outputBuffer->memory_->SetSize(0);  // invalid param
+    outputBuffer->memory_->SetSize(0); // invalid param
     outputBuffer->flag_ = 0;
     EXPECT_NE(Status::OK, plugin->QueueOutputBuffer(outputBuffer));
     EXPECT_EQ(Status::OK, plugin->Flush());
     EXPECT_EQ(Status::OK, plugin->Reset());
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

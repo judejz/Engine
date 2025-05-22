@@ -96,14 +96,14 @@ public:
 
     int32_t GetFocusedTabBarItemIndex() const
     {
-        return  index_;
+        return index_;
     }
 
     RefPtr<RenderNode> GetFocusedTabBarItem() const
     {
         auto size = static_cast<int32_t>(GetChildren().size());
 
-        int index = indicator_? index_ + 1 : index_;
+        int index = indicator_ ? index_ + 1 : index_;
         if (index < 0 || index >= size) {
             return nullptr;
         }

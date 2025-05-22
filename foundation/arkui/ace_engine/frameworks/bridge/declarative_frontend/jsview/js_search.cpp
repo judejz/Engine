@@ -285,7 +285,7 @@ void JSSearch::SetSearchButton(const JSCallbackInfo& info)
                 SearchModel::GetInstance()->SetSearchButtonFontColor(fontColor);
             }
         } else {
-                SearchModel::GetInstance()->SetSearchButtonFontColor(fontColor);
+            SearchModel::GetInstance()->SetSearchButtonFontColor(fontColor);
         }
     } else {
         SearchModel::GetInstance()->SetSearchButtonFontSize(theme->GetFontSize());
@@ -303,7 +303,7 @@ void JSSearch::SetSearchIcon(const JSCallbackInfo& info)
     }
     if (info[0]->IsObject()) {
         auto param = JSRef<JSObject>::Cast(info[0]);
-        bool isSymbolIcon = param->HasProperty("fontColor");  // only SymbolGlyph has fontColor property
+        bool isSymbolIcon = param->HasProperty("fontColor"); // only SymbolGlyph has fontColor property
         if (isSymbolIcon) {
             SetSearchSymbolIcon(info);
         } else {
@@ -482,7 +482,7 @@ void JSSearch::SetIconStyle(const JSCallbackInfo& info)
     }
 
     auto iconParam = JSRef<JSObject>::Cast(iconJsVal);
-    bool isSymbolIcon = iconParam->HasProperty("fontColor");  // only SymbolGlyph has fontColor property
+    bool isSymbolIcon = iconParam->HasProperty("fontColor"); // only SymbolGlyph has fontColor property
     if (isSymbolIcon) {
         SetCancelSymbolIcon(info);
     } else {
@@ -646,7 +646,7 @@ void JSSearch::SetTextFont(const JSCallbackInfo& info)
     CHECK_NULL_VOID(theme);
     auto themeFontSize = theme->GetFontSize();
     auto themeFontWeight = theme->GetFontWeight();
-    Font font {.fontWeight = themeFontWeight, .fontSize = themeFontSize, .fontStyle = Ace::FontStyle::NORMAL};
+    Font font { .fontWeight = themeFontWeight, .fontSize = themeFontSize, .fontStyle = Ace::FontStyle::NORMAL };
     if (info.Length() < 1 || !info[0]->IsObject()) {
         if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
             SearchModel::GetInstance()->SetTextFont(font);
@@ -757,10 +757,10 @@ void JSSearch::OnChange(const JSCallbackInfo& info)
 {
     auto jsValue = info[0];
     CHECK_NULL_VOID(jsValue->IsFunction());
-    auto jsChangeFunc = AceType::MakeRefPtr<JsCitedEventFunction<PreviewText, 2>>(
-        JSRef<JSFunc>::Cast(jsValue), CreateJsOnChangeObj);
+    auto jsChangeFunc =
+        AceType::MakeRefPtr<JsCitedEventFunction<PreviewText, 2>>(JSRef<JSFunc>::Cast(jsValue), CreateJsOnChangeObj);
     auto onChange = [execCtx = info.GetExecutionContext(), func = std::move(jsChangeFunc)](
-        const std::string& val, PreviewText& previewText) {
+                        const std::string& val, PreviewText& previewText) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onChange");
         func->Execute(val, previewText);
@@ -955,7 +955,7 @@ void JSSearch::SetCustomKeyboard(const JSCallbackInfo& info)
         return;
     }
     bool supportAvoidance = false;
-    if (info.Length() == 2 && info[1]->IsObject()) {  //  2 here refers to the number of parameters
+    if (info.Length() == 2 && info[1]->IsObject()) { //  2 here refers to the number of parameters
         auto paramObject = JSRef<JSObject>::Cast(info[1]);
         auto isSupportAvoidance = paramObject->GetProperty("supportAvoidance");
         if (!isSupportAvoidance->IsNull() && isSupportAvoidance->IsBoolean()) {

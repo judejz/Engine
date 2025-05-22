@@ -340,4 +340,4 @@ HWTEST_F(RSAnimationManagerTest, GetParticleAnimationsTest001, TestSize.Level1)
     auto res = rsAnimationManager.GetParticleAnimations();
     EXPECT_EQ(res, res);
 }
-}
+} // namespace OHOS::Rosen

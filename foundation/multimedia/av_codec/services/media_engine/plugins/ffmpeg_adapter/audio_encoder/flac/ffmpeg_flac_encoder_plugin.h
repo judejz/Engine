@@ -36,14 +36,14 @@ public:
     Status Stop() override;
     Status Release() override;
     Status Flush() override;
-    Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
-    Status GetParameter(std::shared_ptr<Meta> &parameter) override;
-    Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
-    Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outBuffer) override;
-    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
-    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
+    Status SetParameter(const std::shared_ptr<Meta>& parameter) override;
+    Status GetParameter(std::shared_ptr<Meta>& parameter) override;
+    Status QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer) override;
+    Status QueueOutputBuffer(std::shared_ptr<AVBuffer>& outBuffer) override;
+    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers) override;
+    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers) override;
 
-    Status SetDataCallback(DataCallback *dataCallback) override
+    Status SetDataCallback(DataCallback* dataCallback) override
     {
         dataCallback_ = dataCallback;
         basePlugin->SetCallback(dataCallback_);
@@ -51,15 +51,15 @@ public:
     }
 
 private:
-    Status CheckFormat(const std::shared_ptr<Meta> &format);
-    bool CheckBitRate(const std::shared_ptr<Meta> &format) const;
-    Status SetContext(const std::shared_ptr<Meta> &format);
-    void SetFormat(const std::shared_ptr<Meta> &format) noexcept;
+    Status CheckFormat(const std::shared_ptr<Meta>& format);
+    bool CheckBitRate(const std::shared_ptr<Meta>& format) const;
+    Status SetContext(const std::shared_ptr<Meta>& format);
+    void SetFormat(const std::shared_ptr<Meta>& format) noexcept;
     int32_t GetInputBufferSize();
     int32_t GetOutputBufferSize();
     int32_t channels_;
-    Meta audioParameter_ ;
-    DataCallback *dataCallback_{nullptr};
+    Meta audioParameter_;
+    DataCallback* dataCallback_ { nullptr };
     std::unique_ptr<FFmpegBaseEncoder> basePlugin;
 };
 } // namespace Ffmpeg

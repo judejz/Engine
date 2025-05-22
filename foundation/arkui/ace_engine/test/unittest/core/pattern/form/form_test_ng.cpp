@@ -895,7 +895,7 @@ HWTEST_F(FormTestNg, formModelNG, TestSize.Level1)
      */
     AAFwk::Want want;
     std::string formBindingDataStr;
-    auto numCallBack = [](int32_t errCode, int64_t& formId, std::string &errMsg) {
+    auto numCallBack = [](int32_t errCode, int64_t& formId, std::string& errMsg) {
         GTEST_LOG_(INFO) << "RequestPublishFormWithSnapshot callback";
         return;
     };
@@ -1078,7 +1078,7 @@ HWTEST_F(FormTestNg, FormSkeletonTest002, TestSize.Level1)
     pattern->cardInfo_.width = Dimension(cardWidth);
     pattern->cardInfo_.height = Dimension(cardHeight);
     pattern->cardInfo_.dimension = static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_2_4);
-    
+
     /**
      * @tc.steps: step3. Create a form skeleton view by LoadFormSkeleton.
      * @tc.expected: Create view success and mount to form node.
@@ -1382,18 +1382,16 @@ HWTEST_F(FormTestNg, AddFormChildNode, TestSize.Level1)
     RefPtr<FrameNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     ASSERT_NE(pattern, nullptr);
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     ASSERT_NE(textNode, nullptr);
     RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
     ASSERT_NE(columnNode, nullptr);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
-    RefPtr<FrameNode> disableStyleRootNode =
-        pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
-    RefPtr<FrameNode> disableStyleTextNode =
-        pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
+    RefPtr<FrameNode> disableStyleRootNode = pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
+    RefPtr<FrameNode> disableStyleTextNode = pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
     EXPECT_EQ(disableStyleRootNode, columnNode);
     EXPECT_EQ(disableStyleTextNode, textNode);
 }
@@ -1408,8 +1406,8 @@ HWTEST_F(FormTestNg, RemoveFormChildNode, TestSize.Level1)
     RefPtr<FrameNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     ASSERT_NE(pattern, nullptr);
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     ASSERT_NE(textNode, nullptr);
     RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
@@ -1418,10 +1416,8 @@ HWTEST_F(FormTestNg, RemoveFormChildNode, TestSize.Level1)
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
     pattern->RemoveFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
     pattern->RemoveFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
-    RefPtr<FrameNode> disableStyleRootNode =
-        pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
-    RefPtr<FrameNode> disableStyleTextNode =
-        pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
+    RefPtr<FrameNode> disableStyleRootNode = pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
+    RefPtr<FrameNode> disableStyleTextNode = pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
     EXPECT_EQ(disableStyleRootNode, nullptr);
     EXPECT_EQ(disableStyleTextNode, nullptr);
 }
@@ -1465,18 +1461,16 @@ HWTEST_F(FormTestNg, OnLanguageConfigurationUpdate, TestSize.Level1)
     RefPtr<FrameNode> frameNode = CreateFromNode();
     auto pattern = frameNode->GetPattern<FormPattern>();
     ASSERT_NE(pattern, nullptr);
-    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(V2::TEXT_ETS_TAG,
-        ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+    RefPtr<FrameNode> textNode = FrameNode::CreateFrameNode(
+        V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
     ASSERT_NE(textNode, nullptr);
     RefPtr<FrameNode> columnNode = FrameNode::CreateFrameNode(V2::COLUMN_ETS_TAG,
         ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<LinearLayoutPattern>(true));
     ASSERT_NE(columnNode, nullptr);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE, columnNode);
     pattern->AddFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE, textNode);
-    RefPtr<FrameNode> disableStyleRootNode =
-        pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
-    RefPtr<FrameNode> disableStyleTextNode =
-        pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
+    RefPtr<FrameNode> disableStyleRootNode = pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_ROOT_NODE);
+    RefPtr<FrameNode> disableStyleTextNode = pattern->GetFormChildNode(FormChildNodeType::FORM_FORBIDDEN_TEXT_NODE);
     pattern->EnableDrag();
     LOGI("OnLanguageConfigurationUpdate");
     pattern->OnLanguageConfigurationUpdate();

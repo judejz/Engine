@@ -72,8 +72,7 @@ void SubwindowAndroid::InitContainer()
     auto parentPipeline = parentContainer->GetPipelineContext();
     CHECK_NULL_VOID(parentPipeline);
     auto density = parentPipeline->GetDensity();
-    LOGI(
-        "UIContent Initialize: width: %{public}d, height: %{public}d, density: %{public}lf", width, height, density);
+    LOGI("UIContent Initialize: width: %{public}d, height: %{public}d, density: %{public}lf", width, height, density);
 
     // set view
     ViewportConfig config;
@@ -92,8 +91,7 @@ void SubwindowAndroid::InitContainer()
 void SubwindowAndroid::InitSubwindow(const RefPtr<Platform::AceContainerSG>& parentContainer)
 {
     if (window_) {
-        LOGI("The window has been created, windowName: %{public}s",
-            window_->GetWindowName().c_str());
+        LOGI("The window has been created, windowName: %{public}s", window_->GetWindowName().c_str());
         return;
     }
 
@@ -171,14 +169,13 @@ void SubwindowAndroid::ShowWindow(bool needFocus)
     SetHotAreas(rects, -1);
     auto retFocusable = window_->SetFocusable(needFocus);
     if (retFocusable != Rosen::WMError::WM_OK) {
-        LOGW(
-            "Subwindow id:%{public}u set focusable %{public}d failed with WMError: %{public}d", window_->GetWindowId(),
+        LOGW("Subwindow id:%{public}u set focusable %{public}d failed with WMError: %{public}d", window_->GetWindowId(),
             needFocus, static_cast<int32_t>(retFocusable));
     }
     auto ret = window_->ShowWindow();
     if (ret != Rosen::WMError::WM_OK) {
-        LOGW("Show subwindow id:%{public}u failed with WMError: %{public}d",
-            window_->GetWindowId(), static_cast<int32_t>(ret));
+        LOGW("Show subwindow id:%{public}u failed with WMError: %{public}d", window_->GetWindowId(),
+            static_cast<int32_t>(ret));
         return;
     }
     if (needFocus) {
@@ -208,11 +205,9 @@ void SubwindowAndroid::ResizeWindow()
     CHECK_NULL_VOID(defaultDisplayInfo);
     auto ret = window_->ResizeWindowTo(defaultDisplayInfo->GetWidth(), defaultDisplayInfo->GetHeight());
     if (ret != Rosen::WMError::WM_OK) {
-        LOGW("Resize window by default display failed with errCode: %{public}d",
-            static_cast<int32_t>(ret));
+        LOGW("Resize window by default display failed with errCode: %{public}d", static_cast<int32_t>(ret));
     } else {
-        LOGI(
-            "Resize window rect to x: %{public}d, y: %{public}d, width: %{public}u, height: %{public}u",
+        LOGI("Resize window rect to x: %{public}d, y: %{public}d, width: %{public}u, height: %{public}u",
             window_->GetRect().posX_, window_->GetRect().posY_, window_->GetRect().width_, window_->GetRect().height_);
     }
 }
@@ -305,8 +300,7 @@ void SubwindowAndroid::RectConverter(const Rect& rect, Rosen::Rect& rosenRect)
     rosenRect.posY_ = static_cast<int>(rect.GetOffset().GetY());
     rosenRect.width_ = static_cast<uint32_t>(rect.GetSize().Width());
     rosenRect.height_ = static_cast<uint32_t>(rect.GetSize().Height());
-    LOGI(
-        "Convert rect to rosenRect, x is %{public}d, y is %{public}d, width is %{public}d, height is %{public}d",
+    LOGI("Convert rect to rosenRect, x is %{public}d, y is %{public}d, width is %{public}d, height is %{public}d",
         rosenRect.posX_, rosenRect.posY_, rosenRect.width_, rosenRect.height_);
 }
 
@@ -728,4 +722,4 @@ void SubwindowAndroid::HideEventColumn()
     ContainerScope scope(parentContainerId_);
     manager->RemoveEventColumn();
 }
-} // namespace Ace
+} // namespace OHOS::Ace

@@ -19,12 +19,12 @@
 namespace DistributedDB {
 class CloudForcePushStrategy : public CloudSyncStrategy {
 public:
-    OpType TagSyncDataStatus(bool existInLocal, bool isCloudWin, const LogInfo &localInfo,
-        const LogInfo &cloudInfo) override;
+    OpType TagSyncDataStatus(
+        bool existInLocal, bool isCloudWin, const LogInfo& localInfo, const LogInfo& cloudInfo) override;
 
     bool JudgeUpdateCursor() override;
 
     bool JudgeUpload() override;
 };
-}
+} // namespace DistributedDB
 #endif // CLOUD_FORCE_PUSH_STRATEGY_H

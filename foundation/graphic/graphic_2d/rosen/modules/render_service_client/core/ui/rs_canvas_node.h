@@ -17,7 +17,6 @@
 
 #include "ui/rs_node.h"
 
-
 namespace OHOS {
 namespace Rosen {
 class RSNodeMap;
@@ -46,7 +45,7 @@ public:
     void SetFreeze(bool isFreeze) override;
 
     void SetHDRPresent(bool hdrPresent);
-    
+
     void SetBoundsChangedCallback(BoundsChangedCallback callback) override;
 
 protected:

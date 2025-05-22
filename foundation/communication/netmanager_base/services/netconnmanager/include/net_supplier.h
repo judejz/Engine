@@ -57,34 +57,34 @@ enum class NetTypeScoreValue : int32_t {
     WIFI_AWARE_VALUE = 10 * NET_TYPE_SCORE_INTERVAL
 };
 
-static inline NetTypeScore netTypeScore_ = {
-    {BEARER_CELLULAR, static_cast<int32_t>(NetTypeScoreValue::CELLULAR_VALUE)},
-    {BEARER_WIFI, static_cast<int32_t>(NetTypeScoreValue::WIFI_VALUE)},
-    {BEARER_BLUETOOTH, static_cast<int32_t>(NetTypeScoreValue::BLUETOOTH_VALUE)},
-    {BEARER_ETHERNET, static_cast<int32_t>(NetTypeScoreValue::ETHERNET_VALUE)},
-    {BEARER_VPN, static_cast<int32_t>(NetTypeScoreValue::VPN_VALUE)},
-    {BEARER_WIFI_AWARE, static_cast<int32_t>(NetTypeScoreValue::WIFI_AWARE_VALUE)}};
+static inline NetTypeScore netTypeScore_ = { { BEARER_CELLULAR,
+                                                 static_cast<int32_t>(NetTypeScoreValue::CELLULAR_VALUE) },
+    { BEARER_WIFI, static_cast<int32_t>(NetTypeScoreValue::WIFI_VALUE) },
+    { BEARER_BLUETOOTH, static_cast<int32_t>(NetTypeScoreValue::BLUETOOTH_VALUE) },
+    { BEARER_ETHERNET, static_cast<int32_t>(NetTypeScoreValue::ETHERNET_VALUE) },
+    { BEARER_VPN, static_cast<int32_t>(NetTypeScoreValue::VPN_VALUE) },
+    { BEARER_WIFI_AWARE, static_cast<int32_t>(NetTypeScoreValue::WIFI_AWARE_VALUE) } };
 
 class NetSupplier : public virtual RefBase {
 public:
-    NetSupplier(NetBearType bearerType, const std::string &netSupplierIdent, const std::set<NetCap> &netCaps);
+    NetSupplier(NetBearType bearerType, const std::string& netSupplierIdent, const std::set<NetCap>& netCaps);
     ~NetSupplier() = default;
     void InitNetScore();
     /**
      * Resets all attributes that may change in the supplier, such as detection progress and network quality.
      */
     void ResetNetSupplier();
-    bool operator==(const NetSupplier &netSupplier) const;
-    void SetNetwork(const std::shared_ptr<Network> &network);
-    void UpdateNetSupplierInfo(const NetSupplierInfo &netSupplierInfo);
-    int32_t UpdateNetLinkInfo(NetLinkInfo &netLinkInfo);
+    bool operator==(const NetSupplier& netSupplier) const;
+    void SetNetwork(const std::shared_ptr<Network>& network);
+    void UpdateNetSupplierInfo(const NetSupplierInfo& netSupplierInfo);
+    int32_t UpdateNetLinkInfo(NetLinkInfo& netLinkInfo);
     uint32_t GetSupplierId() const;
     NetBearType GetNetSupplierType() const;
     std::string GetNetSupplierIdent() const;
     bool CompareNetCaps(const std::set<NetCap> caps) const;
     bool HasNetCap(NetCap cap) const;
-    bool HasNetCaps(const std::set<NetCap> &caps) const;
-    const NetCaps &GetNetCaps() const;
+    bool HasNetCaps(const std::set<NetCap>& caps) const;
+    const NetCaps& GetNetCaps() const;
     NetAllCapabilities GetNetCapabilities() const;
     bool GetRoaming() const;
     int8_t GetStrength() const;
@@ -94,7 +94,7 @@ public:
     std::shared_ptr<Network> GetNetwork() const;
     int32_t GetNetId() const;
     sptr<NetHandle> GetNetHandle() const;
-    void GetHttpProxy(HttpProxy &httpProxy);
+    void GetHttpProxy(HttpProxy& httpProxy);
     void UpdateNetConnState(NetConnState netConnState);
     bool IsConnecting() const;
     bool IsConnected() const;
@@ -120,21 +120,21 @@ public:
      * @return the real score of current network supplier.
      */
     int32_t GetRealScore();
-    bool SupplierConnection(const std::set<NetCap> &netCaps, const NetRequest &netrequest = {});
-    bool SupplierDisconnection(const std::set<NetCap> &netCaps);
+    bool SupplierConnection(const std::set<NetCap>& netCaps, const NetRequest& netrequest = {});
+    bool SupplierDisconnection(const std::set<NetCap>& netCaps);
     void SetRestrictBackground(bool restrictBackground);
     bool GetRestrictBackground() const;
-    bool RequestToConnect(uint32_t reqId, const NetRequest &netrequest = {});
+    bool RequestToConnect(uint32_t reqId, const NetRequest& netrequest = {});
     int32_t SelectAsBestNetwork(uint32_t reqId);
     void ReceiveBestScore(uint32_t reqId, int32_t bestScore, uint32_t supplierId);
     int32_t CancelRequest(uint32_t reqId);
     void RemoveBestRequest(uint32_t reqId);
-    std::set<uint32_t> &GetBestRequestList();
+    std::set<uint32_t>& GetBestRequestList();
     void SetDefault();
     void ClearDefault();
     sptr<INetSupplierCallback> GetSupplierCallback();
-    void RegisterSupplierCallback(const sptr<INetSupplierCallback> &callback);
-    void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
+    void RegisterSupplierCallback(const sptr<INetSupplierCallback>& callback);
+    void UpdateGlobalHttpProxy(const HttpProxy& httpProxy);
     void SetSupplierType(int32_t type);
     std::string GetSupplierType();
     std::string TechToType(NetSlotTech type);

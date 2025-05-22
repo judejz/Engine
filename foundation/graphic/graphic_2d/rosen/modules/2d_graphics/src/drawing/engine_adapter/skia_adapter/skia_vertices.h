@@ -35,12 +35,11 @@ public:
         return AdapterType::SKIA_ADAPTER;
     }
 
-    bool MakeCopy(VertexMode mode, int vertexCount,
-        const Point positions[], const Point texs[], const ColorQuad colors[],
-        int indexCount, const uint16_t indices[]) override;
+    bool MakeCopy(VertexMode mode, int vertexCount, const Point positions[], const Point texs[],
+        const ColorQuad colors[], int indexCount, const uint16_t indices[]) override;
 
-    bool MakeCopy(VertexMode mode, int vertexCount,
-        const Point positions[], const Point texs[], const ColorQuad colors[]) override;
+    bool MakeCopy(VertexMode mode, int vertexCount, const Point positions[], const Point texs[],
+        const ColorQuad colors[]) override;
 
     const sk_sp<SkVertices> GetVertices() const;
 
@@ -68,7 +67,7 @@ public:
         ColorQuad* Colors() override;
 
         std::shared_ptr<VerticesImpl> Detach() override;
-    
+
     private:
         std::shared_ptr<SkVertices::Builder> skiaVerticesBuilder_;
     };

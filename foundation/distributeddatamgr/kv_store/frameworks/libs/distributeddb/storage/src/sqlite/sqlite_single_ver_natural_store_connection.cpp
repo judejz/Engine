@@ -31,26 +31,15 @@
 
 namespace DistributedDB {
 namespace {
-    enum class LocalOperType {
-        LOCAL_OPR_NONE = 0,
-        LOCAL_OPR_DEL = 1,
-        LOCAL_OPR_PUT = 2
-    };
-    const uint32_t MAX_AUTO_LIFE_CYCLE = 1800000; // half an hour.
-    const uint32_t MIN_AUTO_LIFE_CYCLE = 5000; // 5s.
-}
+enum class LocalOperType { LOCAL_OPR_NONE = 0, LOCAL_OPR_DEL = 1, LOCAL_OPR_PUT = 2 };
+const uint32_t MAX_AUTO_LIFE_CYCLE = 1800000; // half an hour.
+const uint32_t MIN_AUTO_LIFE_CYCLE = 5000;    // 5s.
+} // namespace
 
-SQLiteSingleVerNaturalStoreConnection::SQLiteSingleVerNaturalStoreConnection(SQLiteSingleVerNaturalStore *kvDB)
-    : SingleVerNaturalStoreConnection(kvDB),
-      cacheMaxSizeForNewResultSet_(DEFAULT_RESULT_SET_CACHE_MAX_SIZE),
-      conflictType_(0),
-      transactionEntryLen_(0),
-      currentMaxTimestamp_(0),
-      committedData_(nullptr),
-      localCommittedData_(nullptr),
-      transactionExeFlag_(false),
-      conflictListener_(nullptr),
-      writeHandle_(nullptr)
+SQLiteSingleVerNaturalStoreConnection::SQLiteSingleVerNaturalStoreConnection(SQLiteSingleVerNaturalStore* kvDB)
+    : SingleVerNaturalStoreConnection(kvDB), cacheMaxSizeForNewResultSet_(DEFAULT_RESULT_SET_CACHE_MAX_SIZE),
+      conflictType_(0), transactionEntryLen_(0), currentMaxTimestamp_(0), committedData_(nullptr),
+      localCommittedData_(nullptr), transactionExeFlag_(false), conflictListener_(nullptr), writeHandle_(nullptr)
 {}
 
 SQLiteSingleVerNaturalStoreConnection::~SQLiteSingleVerNaturalStoreConnection()
@@ -64,12 +53,12 @@ SQLiteSingleVerNaturalStoreConnection::~SQLiteSingleVerNaturalStoreConnection()
 inline bool SQLiteSingleVerNaturalStoreConnection::IsFileAccessControlled() const
 {
     return RuntimeContext::GetInstance()->IsAccessControlled() &&
-        kvDB_->GetMyProperties().GetSecLabel() > SecurityLabel::S2;
+           kvDB_->GetMyProperties().GetSecLabel() > SecurityLabel::S2;
 }
 
 int SQLiteSingleVerNaturalStoreConnection::CheckReadDataControlled() const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         LOGE("[SingleVerConnection] natural store is nullptr in CheckReadDataControlled.");
         return E_OK;
@@ -77,7 +66,7 @@ int SQLiteSingleVerNaturalStoreConnection::CheckReadDataControlled() const
     return naturalStore->CheckReadDataControlled();
 }
 
-int SQLiteSingleVerNaturalStoreConnection::Get(const IOption &option, const Key &key, Value &value) const
+int SQLiteSingleVerNaturalStoreConnection::Get(const IOption& option, const Key& key, Value& value) const
 {
     if (key.size() > DBConstant::MAX_KEY_SIZE || key.empty()) {
         return -E_INVALID_ARGS;
@@ -111,7 +100,7 @@ int SQLiteSingleVerNaturalStoreConnection::Get(const IOption &option, const Key 
         }
     }
 
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         DBDfxAdapter::FinishTracing();
         return errCode;
@@ -124,24 +113,24 @@ int SQLiteSingleVerNaturalStoreConnection::Get(const IOption &option, const Key 
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::Clear(const IOption &option)
+int SQLiteSingleVerNaturalStoreConnection::Clear(const IOption& option)
 {
     return -E_NOT_SUPPORT;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetEntries(const IOption &option, const Key &keyPrefix,
-    std::vector<Entry> &entries) const
+int SQLiteSingleVerNaturalStoreConnection::GetEntries(
+    const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     return GetEntriesInner(true, option, keyPrefix, entries);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetEntries(const IOption &option, const Query &query,
-    std::vector<Entry> &entries) const
+int SQLiteSingleVerNaturalStoreConnection::GetEntries(
+    const IOption& option, const Query& query, std::vector<Entry>& entries) const
 {
     if (option.dataType != IOption::SYNC_DATA) {
         return -E_NOT_SUPPORT;
     }
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -151,15 +140,14 @@ int SQLiteSingleVerNaturalStoreConnection::GetEntries(const IOption &option, con
         return errCode;
     }
     QueryObject queryObj(query);
-    if (((queryObj.GetSortType() != SortType::NONE) && !queryObj.IsQueryOnlyByKey())
-        || queryObj.IsQueryByRange()) {
+    if (((queryObj.GetSortType() != SortType::NONE) && !queryObj.IsQueryOnlyByKey()) || queryObj.IsQueryByRange()) {
         LOGE("[GetEntries][query] timestamp sort only support prefixKey and not support Range search");
         return -E_NOT_SUPPORT;
     }
 
     // In readOnly mode, forbidden all schema related query
     if (CheckWritePermission() == E_OK) {
-        const SchemaObject &schemaObjRef = naturalStore->GetSchemaObjectConstRef();
+        const SchemaObject& schemaObjRef = naturalStore->GetSchemaObjectConstRef();
         queryObj.SetSchema(schemaObjRef);
     }
     DBDfxAdapter::StartTracing();
@@ -173,7 +161,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetEntries(const IOption &option, con
         }
     }
 
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         DBDfxAdapter::FinishTracing();
         return errCode;
@@ -185,7 +173,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetEntries(const IOption &option, con
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetCount(const IOption &option, const Query &query, int &count) const
+int SQLiteSingleVerNaturalStoreConnection::GetCount(const IOption& option, const Query& query, int& count) const
 {
     if (option.dataType != IOption::SYNC_DATA) {
         return -E_NOT_SUPPORT;
@@ -196,19 +184,18 @@ int SQLiteSingleVerNaturalStoreConnection::GetCount(const IOption &option, const
         return errCode;
     }
 
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
     QueryObject queryObj(query);
-    if (((queryObj.GetSortType() != SortType::NONE) && !queryObj.IsQueryOnlyByKey())
-        || queryObj.IsQueryByRange()) {
+    if (((queryObj.GetSortType() != SortType::NONE) && !queryObj.IsQueryOnlyByKey()) || queryObj.IsQueryByRange()) {
         LOGE("[GetCount] get count query invalid");
         return -E_NOT_SUPPORT;
     }
     // In readOnly mode, forbidden all schema related query
     if (CheckWritePermission() == E_OK) {
-        const SchemaObject &schemaObjRef = naturalStore->GetSchemaObjectConstRef();
+        const SchemaObject& schemaObjRef = naturalStore->GetSchemaObjectConstRef();
         queryObj.SetSchema(schemaObjRef);
     }
     DBDfxAdapter::StartTracing();
@@ -222,7 +209,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetCount(const IOption &option, const
         }
     }
 
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         DBDfxAdapter::FinishTracing();
         return errCode;
@@ -233,7 +220,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetCount(const IOption &option, const
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PutBatch(const IOption &option, const std::vector<Entry> &entries)
+int SQLiteSingleVerNaturalStoreConnection::PutBatch(const IOption& option, const std::vector<Entry>& entries)
 {
     LOGD("[PutBatch] entries size is : %zu, dataType : %d", entries.size(), option.dataType);
     if (option.dataType == IOption::LOCAL_DATA) {
@@ -247,7 +234,7 @@ int SQLiteSingleVerNaturalStoreConnection::PutBatch(const IOption &option, const
     return SingleVerNaturalStoreConnection::PutBatch(option, entries);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::DeleteBatch(const IOption &option, const std::vector<Key> &keys)
+int SQLiteSingleVerNaturalStoreConnection::DeleteBatch(const IOption& option, const std::vector<Key>& keys)
 {
     if (option.dataType == IOption::LOCAL_DATA) {
         LOGD("[DeleteBatch] keys size is : %zu, dataType : %d", keys.size(), option.dataType);
@@ -261,13 +248,12 @@ int SQLiteSingleVerNaturalStoreConnection::DeleteBatch(const IOption &option, co
     return SingleVerNaturalStoreConnection::DeleteBatch(option, keys);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetSnapshot(IKvDBSnapshot *&snapshot) const
+int SQLiteSingleVerNaturalStoreConnection::GetSnapshot(IKvDBSnapshot*& snapshot) const
 {
     return -E_NOT_SUPPORT;
 }
 
-void SQLiteSingleVerNaturalStoreConnection::ReleaseSnapshot(IKvDBSnapshot *&snapshot)
-{}
+void SQLiteSingleVerNaturalStoreConnection::ReleaseSnapshot(IKvDBSnapshot*& snapshot) {}
 
 int SQLiteSingleVerNaturalStoreConnection::StartTransaction()
 {
@@ -319,16 +305,16 @@ bool SQLiteSingleVerNaturalStoreConnection::IsTransactionStarted() const
     return transactionExeFlag_.load();
 }
 
-int SQLiteSingleVerNaturalStoreConnection::Pragma(int cmd, void *parameter)
+int SQLiteSingleVerNaturalStoreConnection::Pragma(int cmd, void* parameter)
 {
     int errCode = E_OK;
     switch (cmd) {
         case PRAGMA_RM_DEVICE_DATA: {
-            SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+            SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
             if (naturalStore == nullptr) {
                 return -E_INVALID_DB;
             }
-            auto deviceName = static_cast<std::string *>(parameter);
+            auto deviceName = static_cast<std::string*>(parameter);
             errCode = naturalStore->RemoveDeviceData(*deviceName, false, false);
             break;
         }
@@ -336,25 +322,25 @@ int SQLiteSingleVerNaturalStoreConnection::Pragma(int cmd, void *parameter)
             if (parameter == nullptr) {
                 return -E_INVALID_ARGS;
             }
-            return CalcHashDevID(*(static_cast<PragmaDeviceIdentifier *>(parameter)));
+            return CalcHashDevID(*(static_cast<PragmaDeviceIdentifier*>(parameter)));
         }
         case PRAGMA_GET_DEVICE_IDENTIFIER_OF_ENTRY:
-            return GetDeviceIdentifier(static_cast<PragmaEntryDeviceIdentifier *>(parameter));
+            return GetDeviceIdentifier(static_cast<PragmaEntryDeviceIdentifier*>(parameter));
         case PRAGMA_PUBLISH_LOCAL:
             return PragmaPublish(parameter);
         case PRAGMA_UNPUBLISH_SYNC:
             errCode = PragmaUnpublish(parameter);
             break;
         case PRAGMA_SET_AUTO_LIFE_CYCLE:
-            return PragmaSetAutoLifeCycle(static_cast<uint32_t *>(parameter));
+            return PragmaSetAutoLifeCycle(static_cast<uint32_t*>(parameter));
         case PRAGMA_RESULT_SET_CACHE_MODE:
             return PragmaResultSetCacheMode(parameter);
         case PRAGMA_RESULT_SET_CACHE_MAX_SIZE:
             return PragmaResultSetCacheMaxSize(parameter);
         case PRAGMA_TRIGGER_TO_MIGRATE_DATA:
-            return PragmaTriggerToMigrateData(*static_cast<SecurityOption *>(parameter));
+            return PragmaTriggerToMigrateData(*static_cast<SecurityOption*>(parameter));
         case PRAGMA_SET_MAX_LOG_LIMIT:
-            return PragmaSetMaxLogSize(static_cast<uint64_t *>(parameter));
+            return PragmaSetMaxLogSize(static_cast<uint64_t*>(parameter));
         case PRAGMA_EXEC_CHECKPOINT:
             return ForceCheckPoint();
         default:
@@ -366,8 +352,8 @@ int SQLiteSingleVerNaturalStoreConnection::Pragma(int cmd, void *parameter)
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::TranslateObserverModeToEventTypes(unsigned mode,
-    std::list<int> &eventTypes) const
+int SQLiteSingleVerNaturalStoreConnection::TranslateObserverModeToEventTypes(
+    unsigned mode, std::list<int>& eventTypes) const
 {
     int errCode = E_OK;
     switch (mode) {
@@ -378,7 +364,7 @@ int SQLiteSingleVerNaturalStoreConnection::TranslateObserverModeToEventTypes(uns
             eventTypes.push_back(static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT));
             break;
         case (static_cast<unsigned>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT) |
-            static_cast<unsigned>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT)):
+              static_cast<unsigned>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT)):
             eventTypes.push_back(static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT));
             eventTypes.push_back(static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_SYNC_EVENT));
             break;
@@ -435,8 +421,7 @@ void SQLiteSingleVerNaturalStoreConnection::AddConflictNotifierCount(int target)
     }
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SetConflictNotifier(int conflictType,
-    const KvDBConflictAction &action)
+int SQLiteSingleVerNaturalStoreConnection::SetConflictNotifier(int conflictType, const KvDBConflictAction& action)
 {
     std::lock_guard<std::mutex> lock(conflictMutex_);
     if (!action && conflictListener_ == nullptr) {
@@ -452,7 +437,7 @@ int SQLiteSingleVerNaturalStoreConnection::SetConflictNotifier(int conflictType,
     }
 
     int targetType = 0;
-    NotificationChain::Listener *listener = nullptr;
+    NotificationChain::Listener* listener = nullptr;
     if (action) {
         int errCode = E_OK;
         Key key;
@@ -475,7 +460,7 @@ int SQLiteSingleVerNaturalStoreConnection::SetConflictNotifier(int conflictType,
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::Rekey(const CipherPassword &passwd)
+int SQLiteSingleVerNaturalStoreConnection::Rekey(const CipherPassword& passwd)
 {
     if (IsFileAccessControlled()) {
         LOGE("Forbid Rekey when screen locked and security label [%d]!", kvDB_->GetMyProperties().GetSecLabel());
@@ -495,7 +480,7 @@ int SQLiteSingleVerNaturalStoreConnection::Rekey(const CipherPassword &passwd)
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::Export(const std::string &filePath, const CipherPassword &passwd)
+int SQLiteSingleVerNaturalStoreConnection::Export(const std::string& filePath, const CipherPassword& passwd)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -509,7 +494,7 @@ int SQLiteSingleVerNaturalStoreConnection::Export(const std::string &filePath, c
     return kvDB_->Export(filePath, passwd);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::Import(const std::string &filePath, const CipherPassword &passwd)
+int SQLiteSingleVerNaturalStoreConnection::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (IsFileAccessControlled()) {
         LOGE("Forbid Import when screen locked and security label [%d]!", kvDB_->GetMyProperties().GetSecLabel());
@@ -531,8 +516,8 @@ int SQLiteSingleVerNaturalStoreConnection::Import(const std::string &filePath, c
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, const Key &keyPrefix,
-    IKvDBResultSet *&resultSet) const
+int SQLiteSingleVerNaturalStoreConnection::GetResultSet(
+    const IOption& option, const Key& keyPrefix, IKvDBResultSet*& resultSet) const
 {
     // need to check if the transaction started
     if (transactionExeFlag_.load()) {
@@ -553,13 +538,13 @@ int SQLiteSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, c
         return errCode;
     }
 
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
     bool isMemDb = naturalStore->GetMyProperties().GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     resultSet = new (std::nothrow) SQLiteSingleVerResultSet(naturalStore, keyPrefix,
-        SQLiteSingleVerResultSet::Option{cacheModeForNewResultSet_.load(), cacheMaxSizeForNewResultSet_.load()});
+        SQLiteSingleVerResultSet::Option { cacheModeForNewResultSet_.load(), cacheMaxSizeForNewResultSet_.load() });
     if (resultSet == nullptr) {
         LOGE("Create single version result set failed.");
         return -E_OUT_OF_MEMORY;
@@ -575,8 +560,8 @@ int SQLiteSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, c
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, const Query &query,
-    IKvDBResultSet *&resultSet) const
+int SQLiteSingleVerNaturalStoreConnection::GetResultSet(
+    const IOption& option, const Query& query, IKvDBResultSet*& resultSet) const
 {
     // need to check if the transaction started
     if (transactionExeFlag_.load()) {
@@ -597,21 +582,20 @@ int SQLiteSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, c
         return errCode;
     }
 
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>(); // Guarantee not nullptr
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>(); // Guarantee not nullptr
     QueryObject queryObj(query);
     // In readOnly mode, forbidden all schema related query
     if (CheckWritePermission() == E_OK) {
-        const SchemaObject &schemaObjRef = naturalStore->GetSchemaObjectConstRef();
+        const SchemaObject& schemaObjRef = naturalStore->GetSchemaObjectConstRef();
         queryObj.SetSchema(schemaObjRef);
     }
-    if (((queryObj.GetSortType() != SortType::NONE) && !queryObj.IsQueryOnlyByKey())
-        || queryObj.IsQueryByRange()) {
+    if (((queryObj.GetSortType() != SortType::NONE) && !queryObj.IsQueryOnlyByKey()) || queryObj.IsQueryByRange()) {
         LOGE("[GetResultSet][query] timestamp sort only support prefixKey and not support range search");
         return -E_NOT_SUPPORT;
     }
     bool isMemDb = naturalStore->GetMyProperties().GetBoolProp(KvDBProperties::MEMORY_MODE, false);
     resultSet = new (std::nothrow) SQLiteSingleVerResultSet(naturalStore, queryObj,
-        SQLiteSingleVerResultSet::Option{cacheModeForNewResultSet_.load(), cacheMaxSizeForNewResultSet_.load()});
+        SQLiteSingleVerResultSet::Option { cacheModeForNewResultSet_.load(), cacheMaxSizeForNewResultSet_.load() });
     if (resultSet == nullptr) {
         LOGE("Create single version result set failed.");
         return -E_OUT_OF_MEMORY;
@@ -627,7 +611,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetResultSet(const IOption &option, c
     return E_OK;
 }
 
-void SQLiteSingleVerNaturalStoreConnection::ReleaseResultSet(IKvDBResultSet *&resultSet)
+void SQLiteSingleVerNaturalStoreConnection::ReleaseResultSet(IKvDBResultSet*& resultSet)
 {
     std::lock_guard<std::mutex> lock(kvDbResultSetsMutex_);
     if (resultSet == nullptr) {
@@ -640,12 +624,12 @@ void SQLiteSingleVerNaturalStoreConnection::ReleaseResultSet(IKvDBResultSet *&re
     return;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier)
+int SQLiteSingleVerNaturalStoreConnection::RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier& notifier)
 {
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
     }
-    return static_cast<SQLiteSingleVerNaturalStore *>(kvDB_)->RegisterLifeCycleCallback(notifier);
+    return static_cast<SQLiteSingleVerNaturalStore*>(kvDB_)->RegisterLifeCycleCallback(notifier);
 }
 
 int SQLiteSingleVerNaturalStoreConnection::PreClose()
@@ -684,7 +668,7 @@ int SQLiteSingleVerNaturalStoreConnection::PreClose()
 int SQLiteSingleVerNaturalStoreConnection::CheckIntegrity() const
 {
     int errCode = E_OK;
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(true, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         LOGW("Failed to get the executor for the integrity check.");
         return errCode;
@@ -695,12 +679,12 @@ int SQLiteSingleVerNaturalStoreConnection::CheckIntegrity() const
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PragmaSetMaxLogSize(uint64_t *limit)
+int SQLiteSingleVerNaturalStoreConnection::PragmaSetMaxLogSize(uint64_t* limit)
 {
     if (limit == nullptr) {
         return -E_INVALID_ARGS;
     }
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         LOGE("[SingleVerConnection] db is nullptr for max log limit set.");
         return -E_INVALID_DB;
@@ -714,7 +698,7 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaSetMaxLogSize(uint64_t *limit)
 int SQLiteSingleVerNaturalStoreConnection::ForceCheckPoint() const
 {
     int errCode = E_OK;
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(true, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         LOGW("Failed to get the executor for the checkpoint.");
         return errCode;
@@ -779,7 +763,7 @@ int SQLiteSingleVerNaturalStoreConnection::CheckMonoStatus(OperatePerm perm)
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetDeviceIdentifier(PragmaEntryDeviceIdentifier *identifier)
+int SQLiteSingleVerNaturalStoreConnection::GetDeviceIdentifier(PragmaEntryDeviceIdentifier* identifier)
 {
     if (identifier == nullptr) {
         return -E_INVALID_ARGS;
@@ -790,7 +774,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetDeviceIdentifier(PragmaEntryDevice
     }
 
     int errCode = E_OK;
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -800,7 +784,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetDeviceIdentifier(PragmaEntryDevice
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PutBatchInner(const IOption &option, const std::vector<Entry> &entries)
+int SQLiteSingleVerNaturalStoreConnection::PutBatchInner(const IOption& option, const std::vector<Entry>& entries)
 {
     DBDfxAdapter::StartTracing();
     std::lock_guard<std::mutex> lock(transactionMutex_);
@@ -841,7 +825,7 @@ int SQLiteSingleVerNaturalStoreConnection::PutBatchInner(const IOption &option, 
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::DeleteBatchInner(const IOption &option, const std::vector<Key> &keys)
+int SQLiteSingleVerNaturalStoreConnection::DeleteBatchInner(const IOption& option, const std::vector<Key>& keys)
 {
     DBDfxAdapter::StartTracing();
     std::lock_guard<std::mutex> lock(transactionMutex_);
@@ -883,10 +867,10 @@ int SQLiteSingleVerNaturalStoreConnection::DeleteBatchInner(const IOption &optio
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SaveSyncEntries(const std::vector<Entry> &entries)
+int SQLiteSingleVerNaturalStoreConnection::SaveSyncEntries(const std::vector<Entry>& entries)
 {
     int errCode = E_OK;
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         errCode = SaveEntry(entry, false);
         if (errCode != E_OK) {
             break;
@@ -895,10 +879,10 @@ int SQLiteSingleVerNaturalStoreConnection::SaveSyncEntries(const std::vector<Ent
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SaveLocalEntries(const std::vector<Entry> &entries)
+int SQLiteSingleVerNaturalStoreConnection::SaveLocalEntries(const std::vector<Entry>& entries)
 {
     int errCode = E_OK;
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         errCode = SaveLocalEntry(entry, false);
         if (errCode != E_OK) {
             break;
@@ -907,10 +891,10 @@ int SQLiteSingleVerNaturalStoreConnection::SaveLocalEntries(const std::vector<En
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::DeleteSyncEntries(const std::vector<Key> &keys)
+int SQLiteSingleVerNaturalStoreConnection::DeleteSyncEntries(const std::vector<Key>& keys)
 {
     int errCode = E_OK;
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         Entry entry;
         DBCommon::CalcValueHash(key, entry.key);
         errCode = SaveEntry(entry, true);
@@ -922,11 +906,11 @@ int SQLiteSingleVerNaturalStoreConnection::DeleteSyncEntries(const std::vector<K
     return (errCode == -E_NOT_FOUND) ? E_OK : errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::DeleteLocalEntries(const std::vector<Key> &keys)
+int SQLiteSingleVerNaturalStoreConnection::DeleteLocalEntries(const std::vector<Key>& keys)
 {
     int errCode = E_OK;
-    for (const auto &key : keys) {
-        Entry entry = {key, Value()};
+    for (const auto& key : keys) {
+        Entry entry = { key, Value() };
         errCode = SaveLocalEntry(entry, true);
         if ((errCode != E_OK) && (errCode != -E_NOT_FOUND)) {
             LOGE("[DeleteLocalEntries] Delete data err:%d", errCode);
@@ -939,9 +923,9 @@ int SQLiteSingleVerNaturalStoreConnection::DeleteLocalEntries(const std::vector<
 // This function currently only be called in local procedure to change sync_data table, do not use in sync procedure.
 // It will check and amend value when need if it is a schema database. return error if some value disagree with the
 // schema. But in sync procedure, we just neglect the value that disagree with schema.
-int SQLiteSingleVerNaturalStoreConnection::SaveEntry(const Entry &entry, bool isDelete, Timestamp timestamp)
+int SQLiteSingleVerNaturalStoreConnection::SaveEntry(const Entry& entry, bool isDelete, Timestamp timestamp)
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -968,9 +952,9 @@ int SQLiteSingleVerNaturalStoreConnection::SaveEntry(const Entry &entry, bool is
     }
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SaveLocalEntry(const Entry &entry, bool isDelete)
+int SQLiteSingleVerNaturalStoreConnection::SaveLocalEntry(const Entry& entry, bool isDelete)
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -992,7 +976,7 @@ int SQLiteSingleVerNaturalStoreConnection::SaveLocalEntry(const Entry &entry, bo
     }
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SaveLocalItem(const LocalDataItem &dataItem) const
+int SQLiteSingleVerNaturalStoreConnection::SaveLocalItem(const LocalDataItem& dataItem) const
 {
     int errCode = E_OK;
     if ((dataItem.flag & DataItem::DELETE_FLAG) == 0) {
@@ -1006,9 +990,9 @@ int SQLiteSingleVerNaturalStoreConnection::SaveLocalItem(const LocalDataItem &da
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SaveLocalItemInCacheMode(const LocalDataItem &dataItem) const
+int SQLiteSingleVerNaturalStoreConnection::SaveLocalItemInCacheMode(const LocalDataItem& dataItem) const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1020,7 +1004,7 @@ int SQLiteSingleVerNaturalStoreConnection::SaveLocalItemInCacheMode(const LocalD
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SaveEntryNormally(DataItem &dataItem)
+int SQLiteSingleVerNaturalStoreConnection::SaveEntryNormally(DataItem& dataItem)
 {
     int errCode = writeHandle_->PrepareForSavingData(SingleVerDataType::SYNC_TYPE);
     if (errCode != E_OK) {
@@ -1029,7 +1013,7 @@ int SQLiteSingleVerNaturalStoreConnection::SaveEntryNormally(DataItem &dataItem)
     }
 
     Timestamp maxTimestamp = 0;
-    DeviceInfo deviceInfo = {true, ""};
+    DeviceInfo deviceInfo = { true, "" };
     errCode = writeHandle_->SaveSyncDataItem(dataItem, deviceInfo, maxTimestamp, committedData_);
     if (errCode == E_OK) {
         if (maxTimestamp > currentMaxTimestamp_) {
@@ -1041,7 +1025,7 @@ int SQLiteSingleVerNaturalStoreConnection::SaveEntryNormally(DataItem &dataItem)
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SaveEntryInCacheMode(DataItem &dataItem, uint64_t recordVersion)
+int SQLiteSingleVerNaturalStoreConnection::SaveEntryInCacheMode(DataItem& dataItem, uint64_t recordVersion)
 {
     int errCode = writeHandle_->PrepareForSavingCacheData(SingleVerDataType::SYNC_TYPE);
     if (errCode != E_OK) {
@@ -1050,7 +1034,7 @@ int SQLiteSingleVerNaturalStoreConnection::SaveEntryInCacheMode(DataItem &dataIt
     }
 
     Timestamp maxTimestamp = 0;
-    DeviceInfo deviceInfo = {true, ""};
+    DeviceInfo deviceInfo = { true, "" };
     QueryObject query(Query::Select());
     errCode = writeHandle_->SaveSyncDataItemInCacheMode(dataItem, deviceInfo, maxTimestamp, recordVersion, query);
     if (errCode == E_OK) {
@@ -1063,9 +1047,9 @@ int SQLiteSingleVerNaturalStoreConnection::SaveEntryInCacheMode(DataItem &dataIt
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::CheckDataStatus(const Key &key, const Value &value, bool isDelete) const
+int SQLiteSingleVerNaturalStoreConnection::CheckDataStatus(const Key& key, const Value& value, bool isDelete) const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1075,7 +1059,7 @@ int SQLiteSingleVerNaturalStoreConnection::CheckDataStatus(const Key &key, const
 
 int SQLiteSingleVerNaturalStoreConnection::CheckWritePermission() const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1086,14 +1070,14 @@ int SQLiteSingleVerNaturalStoreConnection::CheckWritePermission() const
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<Entry> &entries) const
+int SQLiteSingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<Entry>& entries) const
 {
     uint32_t len = 0;
     if (!CheckAndGetEntryLen(entries, DBConstant::MAX_TRANSACTION_KEY_VALUE_LENS, len)) {
         return -E_INVALID_ARGS;
     }
 
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1102,7 +1086,7 @@ int SQLiteSingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vect
         return -E_READ_ONLY;
     }
 
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         int errCode = naturalStore->CheckDataStatus(entry.key, entry.value, false);
         if (errCode != E_OK) {
             return errCode;
@@ -1111,13 +1095,13 @@ int SQLiteSingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vect
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::CheckSyncKeysValid(const std::vector<Key> &keys) const
+int SQLiteSingleVerNaturalStoreConnection::CheckSyncKeysValid(const std::vector<Key>& keys) const
 {
     uint32_t len = 0;
     if (!CheckAndGetKeyLen(keys, DBConstant::MAX_TRANSACTION_KEY_VALUE_LENS, len)) {
         return -E_INVALID_ARGS;
     }
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1126,7 +1110,7 @@ int SQLiteSingleVerNaturalStoreConnection::CheckSyncKeysValid(const std::vector<
         return -E_READ_ONLY;
     }
 
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         int errCode = naturalStore->CheckDataStatus(key, {}, true);
         if (errCode != E_OK) {
             return errCode;
@@ -1135,14 +1119,14 @@ int SQLiteSingleVerNaturalStoreConnection::CheckSyncKeysValid(const std::vector<
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::CheckLocalEntriesValid(const std::vector<Entry> &entries) const
+int SQLiteSingleVerNaturalStoreConnection::CheckLocalEntriesValid(const std::vector<Entry>& entries) const
 {
     uint32_t len = 0;
     if (!CheckAndGetEntryLen(entries, DBConstant::MAX_TRANSACTION_KEY_VALUE_LENS, len)) {
         return -E_INVALID_ARGS;
     }
 
-    GenericKvDB *naturalStore = GetDB<GenericKvDB>();
+    GenericKvDB* naturalStore = GetDB<GenericKvDB>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1151,7 +1135,7 @@ int SQLiteSingleVerNaturalStoreConnection::CheckLocalEntriesValid(const std::vec
         return -E_READ_ONLY;
     }
 
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         int errCode = naturalStore->GenericKvDB::CheckDataStatus(entry.key, entry.value, false);
         if (errCode != E_OK) {
             return errCode;
@@ -1160,13 +1144,13 @@ int SQLiteSingleVerNaturalStoreConnection::CheckLocalEntriesValid(const std::vec
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::CheckLocalKeysValid(const std::vector<Key> &keys) const
+int SQLiteSingleVerNaturalStoreConnection::CheckLocalKeysValid(const std::vector<Key>& keys) const
 {
     uint32_t len = 0;
     if (!CheckAndGetKeyLen(keys, DBConstant::MAX_TRANSACTION_KEY_VALUE_LENS, len)) {
         return -E_INVALID_ARGS;
     }
-    GenericKvDB *naturalStore = GetDB<GenericKvDB>();
+    GenericKvDB* naturalStore = GetDB<GenericKvDB>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1175,7 +1159,7 @@ int SQLiteSingleVerNaturalStoreConnection::CheckLocalKeysValid(const std::vector
         return -E_READ_ONLY;
     }
 
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         int errCode = naturalStore->GenericKvDB::CheckDataStatus(key, {}, true);
         if (errCode != E_OK) {
             return errCode;
@@ -1185,9 +1169,9 @@ int SQLiteSingleVerNaturalStoreConnection::CheckLocalKeysValid(const std::vector
 }
 
 void SQLiteSingleVerNaturalStoreConnection::CommitAndReleaseNotifyData(
-    SingleVerNaturalStoreCommitNotifyData *&committedData, bool isNeedCommit, int eventType)
+    SingleVerNaturalStoreCommitNotifyData*& committedData, bool isNeedCommit, int eventType)
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if ((naturalStore != nullptr) && (committedData != nullptr)) {
         if (isNeedCommit) {
             if (!committedData->IsChangedDataEmpty()) {
@@ -1215,7 +1199,7 @@ int SQLiteSingleVerNaturalStoreConnection::StartTransactionInner(TransactType tr
 int SQLiteSingleVerNaturalStoreConnection::StartTransactionInCacheMode(TransactType transType)
 {
     int errCode = E_OK;
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(true, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1238,7 +1222,7 @@ int SQLiteSingleVerNaturalStoreConnection::StartTransactionInCacheMode(TransactT
 int SQLiteSingleVerNaturalStoreConnection::StartTransactionNormally(TransactType transType)
 {
     int errCode = E_OK;
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(true, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1310,12 +1294,12 @@ int SQLiteSingleVerNaturalStoreConnection::CommitInner()
     transactionEntryLen_ = 0;
 
     if (!isCacheOrMigrating) {
-        CommitAndReleaseNotifyData(committedData_, true,
-            static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT));
+        CommitAndReleaseNotifyData(
+            committedData_, true, static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_PUT_EVENT));
         CommitAndReleaseNotifyData(localCommittedData_, true,
             static_cast<int>(SQLiteGeneralNSNotificationEventType::SQLITE_GENERAL_NS_LOCAL_PUT_EVENT));
     }
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1339,9 +1323,9 @@ int SQLiteSingleVerNaturalStoreConnection::RollbackInner()
     return errCode;
 }
 
-SQLiteSingleVerStorageExecutor *SQLiteSingleVerNaturalStoreConnection::GetExecutor(bool isWrite, int &errCode) const
+SQLiteSingleVerStorageExecutor* SQLiteSingleVerNaturalStoreConnection::GetExecutor(bool isWrite, int& errCode) const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         errCode = -E_NOT_INIT;
         LOGE("[SingleVerConnection] the store is null");
@@ -1356,7 +1340,7 @@ SQLiteSingleVerStorageExecutor *SQLiteSingleVerNaturalStoreConnection::GetExecut
 
 bool SQLiteSingleVerNaturalStoreConnection::IsCacheDBMode() const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         LOGE("[SingleVerConnection] the store is null");
         return false;
@@ -1366,7 +1350,7 @@ bool SQLiteSingleVerNaturalStoreConnection::IsCacheDBMode() const
 
 bool SQLiteSingleVerNaturalStoreConnection::IsExtendedCacheDBMode() const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         LOGE("[SingleVerConnection] the store is null");
         return false;
@@ -1374,17 +1358,17 @@ bool SQLiteSingleVerNaturalStoreConnection::IsExtendedCacheDBMode() const
     return naturalStore->IsExtendedCacheDBMode();
 }
 
-void SQLiteSingleVerNaturalStoreConnection::ReleaseExecutor(SQLiteSingleVerStorageExecutor *&executor) const
+void SQLiteSingleVerNaturalStoreConnection::ReleaseExecutor(SQLiteSingleVerStorageExecutor*& executor) const
 {
     kvDB_->ReEnableConnection(OperatePerm::NORMAL_WRITE);
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore != nullptr) {
         naturalStore->ReleaseHandle(executor);
     }
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PublishLocal(const Key &key, bool deleteLocal, bool updateTimestamp,
-    const KvStoreNbPublishAction &onConflict)
+int SQLiteSingleVerNaturalStoreConnection::PublishLocal(
+    const Key& key, bool deleteLocal, bool updateTimestamp, const KvStoreNbPublishAction& onConflict)
 {
     int errCode = CheckWritePermission();
     if (errCode != E_OK) {
@@ -1405,7 +1389,7 @@ int SQLiteSingleVerNaturalStoreConnection::PublishLocal(const Key &key, bool del
             return errCode;
         }
 
-        SingleVerNaturalStoreCommitNotifyData *localCommittedData = nullptr;
+        SingleVerNaturalStoreCommitNotifyData* localCommittedData = nullptr;
         if (deleteLocal) {
             localCommittedData = new (std::nothrow) SingleVerNaturalStoreCommitNotifyData;
             if (localCommittedData == nullptr) {
@@ -1438,20 +1422,20 @@ int SQLiteSingleVerNaturalStoreConnection::PublishLocal(const Key &key, bool del
 }
 
 int SQLiteSingleVerNaturalStoreConnection::PublishLocalCallback(bool updateTimestamp,
-    const SingleVerRecord &localRecord, const SingleVerRecord &syncRecord, const KvStoreNbPublishAction &onConflict)
+    const SingleVerRecord& localRecord, const SingleVerRecord& syncRecord, const KvStoreNbPublishAction& onConflict)
 {
     bool isLocalLastest = updateTimestamp ? true : (localRecord.timestamp > syncRecord.writeTimestamp);
     if ((syncRecord.flag & DataItem::DELETE_FLAG) == DataItem::DELETE_FLAG) {
-        onConflict({localRecord.key, localRecord.value}, nullptr, isLocalLastest);
+        onConflict({ localRecord.key, localRecord.value }, nullptr, isLocalLastest);
     } else {
-        Entry syncEntry = {syncRecord.key, syncRecord.value};
-        onConflict({localRecord.key, localRecord.value}, &syncEntry, isLocalLastest);
+        Entry syncEntry = { syncRecord.key, syncRecord.value };
+        onConflict({ localRecord.key, localRecord.value }, &syncEntry, isLocalLastest);
     }
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PublishInner(SingleVerNaturalStoreCommitNotifyData *committedData,
-    bool updateTimestamp, SingleVerRecord &localRecord, SingleVerRecord &syncRecord, bool &isNeedCallback)
+int SQLiteSingleVerNaturalStoreConnection::PublishInner(SingleVerNaturalStoreCommitNotifyData* committedData,
+    bool updateTimestamp, SingleVerRecord& localRecord, SingleVerRecord& syncRecord, bool& isNeedCallback)
 {
     Key hashKey;
     int errCode = DBCommon::CalcValueHash(localRecord.key, hashKey);
@@ -1460,8 +1444,8 @@ int SQLiteSingleVerNaturalStoreConnection::PublishInner(SingleVerNaturalStoreCom
     }
 
     if (committedData != nullptr) {
-        errCode = writeHandle_->DeleteLocalKvData(localRecord.key, committedData, localRecord.value,
-            localRecord.timestamp);
+        errCode =
+            writeHandle_->DeleteLocalKvData(localRecord.key, committedData, localRecord.value, localRecord.timestamp);
         if (errCode != E_OK) {
             LOGE("Delete local kv data err:%d", errCode);
             return errCode;
@@ -1486,24 +1470,24 @@ int SQLiteSingleVerNaturalStoreConnection::PublishInner(SingleVerNaturalStoreCom
         }
         // fix conflict with LAST_WIN policy
         if (updateTimestamp) { // local win
-            errCode = SaveEntry({localRecord.key, localRecord.value}, false);
+            errCode = SaveEntry({ localRecord.key, localRecord.value }, false);
         } else {
             if (localRecord.timestamp <= syncRecord.writeTimestamp) { // sync win
                 errCode = -E_STALE;
             } else {
-                errCode = SaveEntry({localRecord.key, localRecord.value}, false, localRecord.timestamp);
+                errCode = SaveEntry({ localRecord.key, localRecord.value }, false, localRecord.timestamp);
             }
         }
     } else {
         isNeedCallback = false;
         if (errCode == -E_NOT_FOUND) {
-            errCode = SaveEntry({localRecord.key, localRecord.value}, false, localRecord.timestamp);
+            errCode = SaveEntry({ localRecord.key, localRecord.value }, false, localRecord.timestamp);
         }
     }
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::UnpublishToLocal(const Key &key, bool deletePublic, bool updateTimestamp)
+int SQLiteSingleVerNaturalStoreConnection::UnpublishToLocal(const Key& key, bool deletePublic, bool updateTimestamp)
 {
     int errCode = CheckWritePermission();
     if (errCode != E_OK) {
@@ -1524,7 +1508,7 @@ int SQLiteSingleVerNaturalStoreConnection::UnpublishToLocal(const Key &key, bool
     Key hashKey;
     int innerErrCode = E_OK;
     SingleVerRecord syncRecord;
-    SingleVerNaturalStoreCommitNotifyData *localCommittedData = nullptr;
+    SingleVerNaturalStoreCommitNotifyData* localCommittedData = nullptr;
     errCode = DBCommon::CalcValueHash(key, hashKey);
     if (errCode != E_OK) {
         goto END;
@@ -1542,7 +1526,7 @@ int SQLiteSingleVerNaturalStoreConnection::UnpublishToLocal(const Key &key, bool
     }
 
     if (deletePublic && (syncRecord.flag & DataItem::DELETE_FLAG) != DataItem::DELETE_FLAG) {
-        errCode = SaveEntry({hashKey, {}}, true);
+        errCode = SaveEntry({ hashKey, {} }, true);
     }
 
 END:
@@ -1562,8 +1546,8 @@ END:
     return (errCode == E_OK) ? innerErrCode : errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::UnpublishInner(SingleVerNaturalStoreCommitNotifyData *&committedData,
-    const SingleVerRecord &syncRecord, bool updateTimestamp, int &innerErrCode)
+int SQLiteSingleVerNaturalStoreConnection::UnpublishInner(SingleVerNaturalStoreCommitNotifyData*& committedData,
+    const SingleVerRecord& syncRecord, bool updateTimestamp, int& innerErrCode)
 {
     int errCode = E_OK;
     int localOperation = static_cast<int>(LocalOperType::LOCAL_OPR_NONE);
@@ -1594,8 +1578,8 @@ int SQLiteSingleVerNaturalStoreConnection::UnpublishInner(SingleVerNaturalStoreC
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::UnpublishOper(SingleVerNaturalStoreCommitNotifyData *&committedData,
-    const SingleVerRecord &syncRecord, bool updateTimestamp, int operType)
+int SQLiteSingleVerNaturalStoreConnection::UnpublishOper(SingleVerNaturalStoreCommitNotifyData*& committedData,
+    const SingleVerRecord& syncRecord, bool updateTimestamp, int operType)
 {
     committedData = new (std::nothrow) SingleVerNaturalStoreCommitNotifyData;
     if (committedData == nullptr) {
@@ -1604,7 +1588,7 @@ int SQLiteSingleVerNaturalStoreConnection::UnpublishOper(SingleVerNaturalStoreCo
 
     int errCode = E_OK;
     if (operType == static_cast<int>(LocalOperType::LOCAL_OPR_PUT)) {
-        SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+        SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
         if (naturalStore == nullptr) {
             return -E_INVALID_DB;
         }
@@ -1615,8 +1599,8 @@ int SQLiteSingleVerNaturalStoreConnection::UnpublishOper(SingleVerNaturalStoreCo
         }
 
         Timestamp time = updateTimestamp ? naturalStore->GetCurrentTimestamp() : syncRecord.writeTimestamp;
-        errCode = writeHandle_->PutKvData(SingleVerDataType::LOCAL_TYPE_SQLITE, syncRecord.key, syncRecord.value, time,
-            committedData);
+        errCode = writeHandle_->PutKvData(
+            SingleVerDataType::LOCAL_TYPE_SQLITE, syncRecord.key, syncRecord.value, time, committedData);
     } else if (operType == static_cast<int>(LocalOperType::LOCAL_OPR_DEL)) {
         Timestamp localTimestamp = 0;
         Value value;
@@ -1626,7 +1610,7 @@ int SQLiteSingleVerNaturalStoreConnection::UnpublishOper(SingleVerNaturalStoreCo
     return errCode;
 }
 
-void SQLiteSingleVerNaturalStoreConnection::ReleaseCommitData(SingleVerNaturalStoreCommitNotifyData *&committedData)
+void SQLiteSingleVerNaturalStoreConnection::ReleaseCommitData(SingleVerNaturalStoreCommitNotifyData*& committedData)
 {
     if (committedData != nullptr) {
         committedData->DecObjRef(committedData);
@@ -1634,9 +1618,9 @@ void SQLiteSingleVerNaturalStoreConnection::ReleaseCommitData(SingleVerNaturalSt
     }
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PragmaPublish(void *parameter)
+int SQLiteSingleVerNaturalStoreConnection::PragmaPublish(void* parameter)
 {
-    PragmaPublishInfo *info = static_cast<PragmaPublishInfo *>(parameter);
+    PragmaPublishInfo* info = static_cast<PragmaPublishInfo*>(parameter);
     if (info == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1648,9 +1632,9 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaPublish(void *parameter)
     return PublishLocal(info->key, info->deleteLocal, info->updateTimestamp, info->action);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PragmaUnpublish(void *parameter)
+int SQLiteSingleVerNaturalStoreConnection::PragmaUnpublish(void* parameter)
 {
-    PragmaUnpublishInfo *info = static_cast<PragmaUnpublishInfo *>(parameter);
+    PragmaUnpublishInfo* info = static_cast<PragmaUnpublishInfo*>(parameter);
     if (info == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -1662,7 +1646,7 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaUnpublish(void *parameter)
     return UnpublishToLocal(info->key, info->isDeleteSync, info->isUpdateTime);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::PragmaSetAutoLifeCycle(const uint32_t *lifeTime)
+int SQLiteSingleVerNaturalStoreConnection::PragmaSetAutoLifeCycle(const uint32_t* lifeTime)
 {
     if (lifeTime == nullptr || *lifeTime > MAX_AUTO_LIFE_CYCLE || *lifeTime < MIN_AUTO_LIFE_CYCLE) {
         return -E_INVALID_ARGS;
@@ -1670,7 +1654,7 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaSetAutoLifeCycle(const uint32_t
     if (kvDB_ == nullptr) {
         return -E_INVALID_DB;
     }
-    return static_cast<SQLiteSingleVerNaturalStore *>(kvDB_)->SetAutoLifeCycleTime(*lifeTime);
+    return static_cast<SQLiteSingleVerNaturalStore*>(kvDB_)->SetAutoLifeCycleTime(*lifeTime);
 }
 
 int SQLiteSingleVerNaturalStoreConnection::PragmaResultSetCacheMode(PragmaData inMode)
@@ -1678,7 +1662,7 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaResultSetCacheMode(PragmaData i
     if (inMode == nullptr) {
         return -E_INVALID_ARGS;
     }
-    auto mode = *(static_cast<ResultSetCacheMode *>(inMode));
+    auto mode = *(static_cast<ResultSetCacheMode*>(inMode));
     if (mode != ResultSetCacheMode::CACHE_FULL_ENTRY && mode != ResultSetCacheMode::CACHE_ENTRY_ID_ONLY) {
         return -E_INVALID_ARGS;
     }
@@ -1691,7 +1675,7 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaResultSetCacheMaxSize(PragmaDat
     if (inSize == nullptr) {
         return -E_INVALID_ARGS;
     }
-    int size = *(static_cast<int *>(inSize));
+    int size = *(static_cast<int*>(inSize));
     if (size < RESULT_SET_CACHE_MAX_SIZE_MIN || size > RESULT_SET_CACHE_MAX_SIZE_MAX) {
         return -E_INVALID_ARGS;
     }
@@ -1700,7 +1684,7 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaResultSetCacheMaxSize(PragmaDat
 }
 
 // use for getkvstore migrating cache data
-int SQLiteSingleVerNaturalStoreConnection::PragmaTriggerToMigrateData(const SecurityOption &secOption) const
+int SQLiteSingleVerNaturalStoreConnection::PragmaTriggerToMigrateData(const SecurityOption& secOption) const
 {
     if ((secOption.securityLabel != S3) || (secOption.securityFlag != SECE)) {
         LOGD("Only S3 SECE data need migrate data!");
@@ -1708,17 +1692,17 @@ int SQLiteSingleVerNaturalStoreConnection::PragmaTriggerToMigrateData(const Secu
     }
 
     LOGI("Begin trigger the migration data while open the database!");
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_CONNECTION;
     }
     return naturalStore->TriggerToMigrateData();
 }
 
-int SQLiteSingleVerNaturalStoreConnection::CheckAmendValueContentForLocalProcedure(const Value &oriValue,
-    Value &amendValue) const
+int SQLiteSingleVerNaturalStoreConnection::CheckAmendValueContentForLocalProcedure(
+    const Value& oriValue, Value& amendValue) const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) { // Not Likely
         return -E_INVALID_DB;
     }
@@ -1726,9 +1710,9 @@ int SQLiteSingleVerNaturalStoreConnection::CheckAmendValueContentForLocalProcedu
     return naturalStore->CheckValueAndAmendIfNeed(ValueSource::FROM_LOCAL, oriValue, amendValue, useAmendValue);
 }
 
-bool SQLiteSingleVerNaturalStoreConnection::CheckLogOverLimit(SQLiteSingleVerStorageExecutor *executor) const
+bool SQLiteSingleVerNaturalStoreConnection::CheckLogOverLimit(SQLiteSingleVerStorageExecutor* executor) const
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr || executor == nullptr) { // Not Likely
         return false;
     }
@@ -1740,7 +1724,7 @@ bool SQLiteSingleVerNaturalStoreConnection::CheckLogOverLimit(SQLiteSingleVerSto
     return result;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::CalcHashDevID(PragmaDeviceIdentifier &pragmaDev)
+int SQLiteSingleVerNaturalStoreConnection::CalcHashDevID(PragmaDeviceIdentifier& pragmaDev)
 {
     if (pragmaDev.deviceID.empty()) {
         return -E_INVALID_ARGS;
@@ -1749,24 +1733,22 @@ int SQLiteSingleVerNaturalStoreConnection::CalcHashDevID(PragmaDeviceIdentifier 
     return E_OK;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetKeys(const IOption &option,
-    const Key &keyPrefix, std::vector<Key> &keys) const
+int SQLiteSingleVerNaturalStoreConnection::GetKeys(
+    const IOption& option, const Key& keyPrefix, std::vector<Key>& keys) const
 {
     keys.clear();
     std::vector<Entry> entries;
     int errCode = GetEntriesInner(false, option, keyPrefix, entries);
     if (errCode == E_OK) {
         keys.resize(entries.size());
-        std::transform(entries.begin(), entries.end(), keys.begin(), [](auto &entry) {
-            return std::move(entry.key);
-        });
+        std::transform(entries.begin(), entries.end(), keys.begin(), [](auto& entry) { return std::move(entry.key); });
     }
     keys.shrink_to_fit();
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetEntriesInner(bool isGetValue, const IOption &option,
-    const Key &keyPrefix, std::vector<Entry> &entries) const
+int SQLiteSingleVerNaturalStoreConnection::GetEntriesInner(
+    bool isGetValue, const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (keyPrefix.size() > DBConstant::MAX_KEY_SIZE) {
         return -E_INVALID_ARGS;
@@ -1798,7 +1780,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetEntriesInner(bool isGetValue, cons
         }
     }
 
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         LOGE("[SQLiteSingleVerNaturalStoreConnection]::[GetEntries] Get executor failed, errCode = [%d]", errCode);
         DBDfxAdapter::FinishTracing();
@@ -1811,7 +1793,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetEntriesInner(bool isGetValue, cons
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::UpdateKey(const DistributedDB::UpdateKeyCallback &callback)
+int SQLiteSingleVerNaturalStoreConnection::UpdateKey(const DistributedDB::UpdateKeyCallback& callback)
 {
     if (IsExtendedCacheDBMode()) {
         LOGE("[Connection] Not support update key in cache mode");
@@ -1827,7 +1809,7 @@ int SQLiteSingleVerNaturalStoreConnection::UpdateKey(const DistributedDB::Update
         }
     }
 
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(true, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         LOGE("[Connection]::[UpdateKey] Get executor failed, errCode = [%d]", errCode);
         return errCode;
@@ -1838,10 +1820,10 @@ int SQLiteSingleVerNaturalStoreConnection::UpdateKey(const DistributedDB::Update
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SetCloudDbSchema(const std::map<std::string, DataBaseSchema> &schema)
+int SQLiteSingleVerNaturalStoreConnection::SetCloudDbSchema(const std::map<std::string, DataBaseSchema>& schema)
 {
     int errCode = E_OK;
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(true, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(true, errCode);
     if (handle == nullptr) {
         LOGE("[Connection]::[UpdateKey] Get executor failed, errCode = [%d]", errCode);
         return errCode;
@@ -1873,8 +1855,8 @@ int SQLiteSingleVerNaturalStoreConnection::SetCloudDbSchema(const std::map<std::
     return naturalStore->SetCloudDbSchema(schema);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::RegisterObserverAction(const KvStoreObserver *observer,
-    const ObserverAction &action)
+int SQLiteSingleVerNaturalStoreConnection::RegisterObserverAction(
+    const KvStoreObserver* observer, const ObserverAction& action)
 {
     auto naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
@@ -1884,7 +1866,7 @@ int SQLiteSingleVerNaturalStoreConnection::RegisterObserverAction(const KvStoreO
     return naturalStore->RegisterObserverAction(observer, action);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::UnRegisterObserverAction(const KvStoreObserver *observer)
+int SQLiteSingleVerNaturalStoreConnection::UnRegisterObserverAction(const KvStoreObserver* observer)
 {
     auto naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
@@ -1894,9 +1876,9 @@ int SQLiteSingleVerNaturalStoreConnection::UnRegisterObserverAction(const KvStor
     return naturalStore->UnRegisterObserverAction(observer);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::RemoveDeviceData(const std::string &device, ClearMode mode)
+int SQLiteSingleVerNaturalStoreConnection::RemoveDeviceData(const std::string& device, ClearMode mode)
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1909,10 +1891,10 @@ int SQLiteSingleVerNaturalStoreConnection::RemoveDeviceData(const std::string &d
     return naturalStore->RemoveDeviceData(device, mode);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::RemoveDeviceData(const std::string &device, const std::string &user,
-    ClearMode mode)
+int SQLiteSingleVerNaturalStoreConnection::RemoveDeviceData(
+    const std::string& device, const std::string& user, ClearMode mode)
 {
-    SQLiteSingleVerNaturalStore *naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
+    SQLiteSingleVerNaturalStore* naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
         return -E_INVALID_DB;
     }
@@ -1925,8 +1907,8 @@ int SQLiteSingleVerNaturalStoreConnection::RemoveDeviceData(const std::string &d
     return naturalStore->RemoveDeviceData(device, user, mode);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetCloudVersion(const std::string &device,
-    std::map<std::string, std::string> &versionMap)
+int SQLiteSingleVerNaturalStoreConnection::GetCloudVersion(
+    const std::string& device, std::map<std::string, std::string>& versionMap)
 {
     auto naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
@@ -1935,7 +1917,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetCloudVersion(const std::string &de
     return naturalStore->GetCloudVersion(device, versionMap);
 }
 
-int SQLiteSingleVerNaturalStoreConnection::GetEntries(const std::string &device, std::vector<Entry> &entries) const
+int SQLiteSingleVerNaturalStoreConnection::GetEntries(const std::string& device, std::vector<Entry>& entries) const
 {
     int errCode = CheckReadDataControlled();
     if (errCode != E_OK) {
@@ -1957,7 +1939,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetEntries(const std::string &device,
         }
     }
 
-    SQLiteSingleVerStorageExecutor *handle = GetExecutor(false, errCode);
+    SQLiteSingleVerStorageExecutor* handle = GetExecutor(false, errCode);
     if (handle == nullptr) {
         LOGE("[SQLiteSingleVerNaturalStoreConnection]::[GetEntries] Get executor failed, errCode = [%d]", errCode);
         return errCode;
@@ -1968,7 +1950,7 @@ int SQLiteSingleVerNaturalStoreConnection::GetEntries(const std::string &device,
     return errCode;
 }
 
-int SQLiteSingleVerNaturalStoreConnection::SetCloudSyncConfig(const CloudSyncConfig &config)
+int SQLiteSingleVerNaturalStoreConnection::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
     auto naturalStore = GetDB<SQLiteSingleVerNaturalStore>();
     if (naturalStore == nullptr) {
@@ -1978,8 +1960,8 @@ int SQLiteSingleVerNaturalStoreConnection::SetCloudSyncConfig(const CloudSyncCon
     return naturalStore->SetCloudSyncConfig(config);
 }
 
-void SQLiteSingleVerNaturalStoreConnection::RecordTimeIntoDataItem(Timestamp existCreateTime, DataItem &dataItem,
-    SQLiteSingleVerNaturalStore &naturalStore)
+void SQLiteSingleVerNaturalStoreConnection::RecordTimeIntoDataItem(
+    Timestamp existCreateTime, DataItem& dataItem, SQLiteSingleVerNaturalStore& naturalStore)
 {
     dataItem.timestamp = naturalStore.GetCurrentTimestamp();
     if (currentMaxTimestamp_ > dataItem.timestamp) {
@@ -1996,4 +1978,4 @@ void SQLiteSingleVerNaturalStoreConnection::RecordTimeIntoDataItem(Timestamp exi
     dataItem.modifyTime = currentRawTime;
 }
 DEFINE_OBJECT_TAG_FACILITIES(SQLiteSingleVerNaturalStoreConnection)
-}
+} // namespace DistributedDB

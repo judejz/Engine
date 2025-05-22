@@ -45,7 +45,7 @@ public:
     /*
      * Override operator equal to save data.
      */
-    inline const ThreadLocalData<T> &operator=(const T &data)
+    inline const ThreadLocalData<T>& operator=(const T& data)
     {
         Save(data);
         return *this;
@@ -54,7 +54,7 @@ public:
     /*
      * Override operator equal to nullptr, which can used to discard the saved data.
      */
-    inline const ThreadLocalData<T> &operator=(std::nullptr_t)
+    inline const ThreadLocalData<T>& operator=(std::nullptr_t)
     {
         Discard();
         return *this;
@@ -72,7 +72,7 @@ private:
         }
     }
 
-    inline void Save(const T &data)
+    inline void Save(const T& data)
     {
         std::lock_guard<std::mutex> lock(mapLock_);
         dataMap_[std::this_thread::get_id()] = data;
@@ -87,7 +87,7 @@ private:
     mutable std::mutex mapLock_;
     std::unordered_map<std::thread::id, T> dataMap_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_THREAD_LOCAL_DATA_H
+#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_THREAD_LOCAL_DATA_H

@@ -32,7 +32,7 @@ namespace {
 const std::string RCD_TOP_LAYER_NAME = "RCDTopSurfaceNode";
 const std::string RCD_BOTTOM_LAYER_NAME = "RCDBottomSurfaceNode";
 const float REDRAW_DFX_ALPHA = 0.4f; // redraw dfx drawrect alpha
-}
+} // namespace
 void RSUniRenderEngine::DrawSurfaceNodeWithParams(RSPaintFilterCanvas& canvas, RSSurfaceRenderNode& node,
     BufferDrawParam& params, PreProcessFunc preProcess, PostProcessFunc postProcess)
 {
@@ -85,10 +85,11 @@ GraphicColorGamut RSUniRenderEngine::ComputeTargetColorGamut(const std::vector<L
 }
 #endif
 
-void RSUniRenderEngine::DrawLayers(RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU,
-    const ScreenInfo& screenInfo)
+void RSUniRenderEngine::DrawLayers(
+    RSPaintFilterCanvas& canvas, const std::vector<LayerInfoPtr>& layers, bool forceCPU, const ScreenInfo& screenInfo)
 {
-    std::map<std::string, bool> rcdLayersEnableMap = {{RCD_TOP_LAYER_NAME, false}, {RCD_BOTTOM_LAYER_NAME, false}};
+    std::map<std::string, bool> rcdLayersEnableMap = { { RCD_TOP_LAYER_NAME, false },
+        { RCD_BOTTOM_LAYER_NAME, false } };
 #ifdef USE_VIDEO_PROCESSING_ENGINE
     GraphicColorGamut colorGamut = ComputeTargetColorGamut(layers);
 #endif
@@ -121,8 +122,8 @@ void RSUniRenderEngine::DrawLayers(RSPaintFilterCanvas& canvas, const std::vecto
                 layerMatrix.scaleY, layerMatrix.transY, layerMatrix.pers0, layerMatrix.pers1, layerMatrix.pers2);
             Drawing::AutoCanvasRestore acr(canvas, true);
             canvas.ConcatMatrix(skMatrix);
-            Drawing::Rect drawRect = Drawing::Rect(0.f, 0.f,
-                static_cast<float>(boundsRect.w), static_cast<float>(boundsRect.h));
+            Drawing::Rect drawRect =
+                Drawing::Rect(0.f, 0.f, static_cast<float>(boundsRect.w), static_cast<float>(boundsRect.h));
             Drawing::Brush rectBrush;
             rectBrush.SetColor(Drawing::Color::COLOR_BLACK);
             canvas.AttachBrush(rectBrush);
@@ -150,8 +151,8 @@ void RSUniRenderEngine::DrawLayers(RSPaintFilterCanvas& canvas, const std::vecto
         // Dfx for redraw region
         if (RSSystemProperties::GetHwcRegionDfxEnabled()) {
             RectI dst(dstRect.x, dstRect.y, dstRect.w, dstRect.h);
-            RSUniRenderUtil::DrawRectForDfx(canvas, dst, Drawing::Color::COLOR_YELLOW, REDRAW_DFX_ALPHA,
-                layerSurface->GetName());
+            RSUniRenderUtil::DrawRectForDfx(
+                canvas, dst, Drawing::Color::COLOR_YELLOW, REDRAW_DFX_ALPHA, layerSurface->GetName());
         }
     }
 
@@ -166,8 +167,8 @@ void RSUniRenderEngine::DrawLayers(RSPaintFilterCanvas& canvas, const std::vecto
     }
 }
 
-void RSUniRenderEngine::DrawHdiLayerWithParams(RSPaintFilterCanvas& canvas, const LayerInfoPtr& layer,
-    BufferDrawParam& params)
+void RSUniRenderEngine::DrawHdiLayerWithParams(
+    RSPaintFilterCanvas& canvas, const LayerInfoPtr& layer, BufferDrawParam& params)
 {
     canvas.ConcatMatrix(params.matrix);
     if (!params.useCPU) {

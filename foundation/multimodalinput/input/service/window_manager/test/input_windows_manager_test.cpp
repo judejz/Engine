@@ -49,19 +49,19 @@ public:
             info.id = 1;
             info.pid = 1;
             info.uid = 1;
-            info.area = {1, 1, 1, 1};
+            info.area = { 1, 1, 1, 1 };
             info.defaultHotAreas = { info.area };
             info.pointerHotAreas = { info.area };
             info.agentWindowId = 1;
             info.flags = 1;
-            info.transform = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
+            info.transform = { 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f };
             info.pointerChangeAreas = { 1, 2, 1, 2, 1, 2, 1, 2, 1 };
             displayGroupInfo.windowsInfo.push_back(info);
         }
         for (uint32_t i = 0; i < num; i++) {
             DisplayInfo info;
             info.id = 1;
-            info.x =1;
+            info.x = 1;
             info.y = 1;
             info.width = 2;
             info.height = 2;
@@ -83,7 +83,6 @@ public:
 private:
     bool preHoverScrollState_ { true };
 };
-
 
 /**
  * @tc.name: InputWindowsManagerTest_GetClientFd_001
@@ -131,15 +130,15 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateWindow_002, Test
     window.id = 11;
     window.pid = 1221;
     window.uid = 1;
-    window.area = {1, 1, 1, 1};
+    window.area = { 1, 1, 1, 1 };
     window.defaultHotAreas = { window.area };
     window.pointerHotAreas = { window.area };
-    window.pointerChangeAreas = {1, 2, 1, 2};
+    window.pointerChangeAreas = { 1, 2, 1, 2 };
     window.displayId = 0;
     window.agentWindowId = 1;
     window.flags = 1;
     window.action = WINDOW_UPDATE_ACTION::UNKNOWN;
-    WinMgr->UpdateWindowInfo({0, 11, {window}});
+    WinMgr->UpdateWindowInfo({ 0, 11, { window } });
     ASSERT_EQ(WinMgr->GetWindowPid(11), -1);
 }
 
@@ -263,7 +262,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_InitMouseDownInfo_002,
 {
     WinMgr->mouseDownInfo_.id = 1;
     WinMgr->mouseDownInfo_.pid = 123;
-    WinMgr->mouseDownInfo_.defaultHotAreas.push_back({0, 0, 100, 100});
+    WinMgr->mouseDownInfo_.defaultHotAreas.push_back({ 0, 0, 100, 100 });
     WinMgr->InitMouseDownInfo();
     EXPECT_EQ(WinMgr->mouseDownInfo_.id, -1);
     EXPECT_EQ(WinMgr->mouseDownInfo_.pid, -1);
@@ -339,7 +338,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_GetWindowPid_001, Test
 {
     int32_t windowId = 100;
     std::vector<WindowInfo> windowsInfo;
-    int32_t ret = WinMgr->GetWindowPid(windowId,  windowsInfo);
+    int32_t ret = WinMgr->GetWindowPid(windowId, windowsInfo);
     EXPECT_EQ(ret, -1);
 }
 
@@ -380,8 +379,8 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_CheckFocusWindowChange
  */
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_CheckZorderWindowChange_001, TestSize.Level1)
 {
-    std::vector<WindowInfo> oldWindowsInfo = {{1}};
-    std::vector<WindowInfo> newWindowsInfo = {{2}};
+    std::vector<WindowInfo> oldWindowsInfo = { { 1 } };
+    std::vector<WindowInfo> newWindowsInfo = { { 2 } };
     ASSERT_NO_FATAL_FAILURE(WinMgr->CheckZorderWindowChange(oldWindowsInfo, newWindowsInfo));
 }
 
@@ -462,8 +461,8 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateWindowsInfoPerDi
     DisplayGroupInfo displayGroupInfo;
     displayGroupInfo.focusWindowId = 2;
     WinMgr->UpdateWindowsInfoPerDisplay(displayGroupInfo);
-    WindowInfo window1{1};
-    WindowInfo window2{2};
+    WindowInfo window1 { 1 };
+    WindowInfo window2 { 2 };
     displayGroupInfo.windowsInfo.push_back(window1);
     displayGroupInfo.windowsInfo.push_back(window2);
     WinMgr->UpdateDisplayInfo(displayGroupInfo);
@@ -620,7 +619,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_SetWindowPointerStyle_
     WinMgr->SetWindowPointerStyle(area, pid, windowId);
     assert(lastPointerStyle_.id == pointerStyle.id);
     assert(windowId != GLOBAL_WINDOW_ID && (pointerStyle.id == MOUSE_ICON::DEFAULT &&
-        mouseIcons[MOUSE_ICON(pointerStyle.id)].iconPath != defaultIconPath));
+                                               mouseIcons[MOUSE_ICON(pointerStyle.id)].iconPath != defaultIconPath));
     assert(WinMgr->GetPointerStyle(pid, GLOBAL_WINDOW_ID, style) == RET_OK);
     assert(lastPointerStyle_.id == style.id);
 }
@@ -682,29 +681,29 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_PrintWindowInfo_001, T
     windowInfo1.id = 1;
     windowInfo1.pid = 100;
     windowInfo1.uid = 200;
-    windowInfo1.area = {0, 0, 800, 600};
-    windowInfo1.defaultHotAreas = {{10, 10, 100, 100}, {200, 200, 50, 50}};
-    windowInfo1.pointerHotAreas = {{30, 30, 150, 150}, {400, 400, 70, 70}};
+    windowInfo1.area = { 0, 0, 800, 600 };
+    windowInfo1.defaultHotAreas = { { 10, 10, 100, 100 }, { 200, 200, 50, 50 } };
+    windowInfo1.pointerHotAreas = { { 30, 30, 150, 150 }, { 400, 400, 70, 70 } };
     windowInfo1.agentWindowId = 10;
     windowInfo1.flags = 1;
     windowInfo1.displayId = 3;
     windowInfo1.zOrder = 4.0f;
-    windowInfo1.pointerChangeAreas = {10, 20, 30};
-    windowInfo1.transform = {1.0f, 2.0f, 3.0f};
+    windowInfo1.pointerChangeAreas = { 10, 20, 30 };
+    windowInfo1.transform = { 1.0f, 2.0f, 3.0f };
     WindowInfo windowInfo2;
     windowInfo2.id = 2;
     windowInfo2.pid = 101;
     windowInfo2.uid = 201;
-    windowInfo2.area = {800, 600, 1024, 768};
-    windowInfo2.defaultHotAreas = {{50, 50, 200, 200}, {600, 600, 100, 100}};
-    windowInfo2.pointerHotAreas = {{70, 70, 250, 250}, {800, 800, 120, 120}};
+    windowInfo2.area = { 800, 600, 1024, 768 };
+    windowInfo2.defaultHotAreas = { { 50, 50, 200, 200 }, { 600, 600, 100, 100 } };
+    windowInfo2.pointerHotAreas = { { 70, 70, 250, 250 }, { 800, 800, 120, 120 } };
     windowInfo2.agentWindowId = 20;
     windowInfo2.flags = 2;
     windowInfo2.displayId = 4;
     windowInfo2.zOrder = 5.0f;
-    windowInfo2.pointerChangeAreas = {40, 50, 60};
-    windowInfo2.transform = {4.0f, 5.0f, 6.0f};
-    std::vector<WindowInfo> windowsInfo = {windowInfo1, windowInfo2};
+    windowInfo2.pointerChangeAreas = { 40, 50, 60 };
+    windowInfo2.transform = { 4.0f, 5.0f, 6.0f };
+    std::vector<WindowInfo> windowsInfo = { windowInfo1, windowInfo2 };
     ASSERT_NO_FATAL_FAILURE(WinMgr->PrintWindowInfo(windowsInfo));
 }
 
@@ -946,8 +945,8 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateSceneBoardPointe
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_SetGlobalDefaultPointerStyle_001, TestSize.Level1)
 {
     WinMgr->SetGlobalDefaultPointerStyle();
-    for (auto &iter : WinMgr->pointerStyle_) {
-        for (auto &item : iter.second) {
+    for (auto& iter : WinMgr->pointerStyle_) {
+        for (auto& item : iter.second) {
             EXPECT_NE(item.second.id, WinMgr->globalStyle_.id);
         }
     }
@@ -1023,7 +1022,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_IsInHotArea_001, TestS
     WinMgr->InitPointerStyle();
     int32_t x = 10;
     int32_t y = 20;
-    std::vector<Rect> rects = {{0, 0, 30, 40}};
+    std::vector<Rect> rects = { { 0, 0, 30, 40 } };
     WindowInfo window;
     bool ret = WinMgr->IsInHotArea(x, y, rects, window);
     EXPECT_TRUE(ret);
@@ -1047,7 +1046,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_InWhichHotArea_001, Te
 {
     int32_t x = 50;
     int32_t y = 50;
-    std::vector<Rect> rects = {{0, 0, 100, 100}, {100, 100, 200, 200}};
+    std::vector<Rect> rects = { { 0, 0, 100, 100 }, { 100, 100, 200, 200 } };
     PointerStyle pointerStyle;
     WinMgr->InWhichHotArea(x, y, rects, pointerStyle);
     ASSERT_EQ(pointerStyle.id, 6);
@@ -1279,7 +1278,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_SelectWindowInfo_001, 
     std::shared_ptr<PointerEvent> pointerEvent = PointerEvent::Create();
     ASSERT_NE(pointerEvent, nullptr);
     pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_BUTTON_DOWN);
-    pointerEvent->SetPressedKeys({1});
+    pointerEvent->SetPressedKeys({ 1 });
     pointerEvent->SetTargetDisplayId(0);
     pointerEvent->SetTargetWindowId(1);
     std::optional<WindowInfo> result = WinMgr->SelectWindowInfo(400, 300, pointerEvent);
@@ -1303,7 +1302,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_SelectWindowInfo_002, 
     std::shared_ptr<PointerEvent> pointerEvent = PointerEvent::Create();
     ASSERT_NE(pointerEvent, nullptr);
     pointerEvent->SetPointerAction(PointerEvent::POINTER_ACTION_BUTTON_DOWN);
-    pointerEvent->SetPressedKeys({1});
+    pointerEvent->SetPressedKeys({ 1 });
     pointerEvent->SetTargetDisplayId(0);
     pointerEvent->SetTargetWindowId(1);
     std::optional<WindowInfo> result = WinMgr->SelectWindowInfo(-123, -456, pointerEvent);
@@ -1324,9 +1323,9 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_SelectWindowInfo_002, 
  */
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_GetWindowInfo_001, TestSize.Level1)
 {
-    WindowInfo windowInfo1 = {1, WindowInfo::FLAG_BIT_UNTOUCHABLE, {}};
-    WindowInfo windowInfo2 = {2, 0, {}};
-    WinMgr->displayGroupInfo_.windowsInfo = {windowInfo1, windowInfo2};
+    WindowInfo windowInfo1 = { 1, WindowInfo::FLAG_BIT_UNTOUCHABLE, {} };
+    WindowInfo windowInfo2 = { 2, 0, {} };
+    WinMgr->displayGroupInfo_.windowsInfo = { windowInfo1, windowInfo2 };
     auto result = WinMgr->GetWindowInfo(0, 0);
     EXPECT_FALSE(result.has_value());
     int32_t ret1 = result->id;
@@ -1403,8 +1402,8 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdatePointerChangeAre
  */
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateTopBottomArea_001, TestSize.Level1)
 {
-    Rect windowArea = {0, 0, 100, 100};
-    std::vector<int32_t> pointerChangeAreas = {10, 20, 30, 40, 50, 60, 70, 80};
+    Rect windowArea = { 0, 0, 100, 100 };
+    std::vector<int32_t> pointerChangeAreas = { 10, 20, 30, 40, 50, 60, 70, 80 };
     std::vector<Rect> windowHotAreas;
     WinMgr->UpdateTopBottomArea(windowArea, pointerChangeAreas, windowHotAreas);
     int32_t ret1 = windowHotAreas.size();
@@ -1435,8 +1434,8 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateTopBottomArea_00
  */
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateTopBottomArea_002, TestSize.Level1)
 {
-    Rect windowArea = {0, 0, 100, 100};
-    std::vector<int32_t> pointerChangeAreas = {0, 0, 0, 0, 0, 0, 0, 0};
+    Rect windowArea = { 0, 0, 100, 100 };
+    std::vector<int32_t> pointerChangeAreas = { 0, 0, 0, 0, 0, 0, 0, 0 };
     std::vector<Rect> windowHotAreas;
     WinMgr->UpdateTopBottomArea(windowArea, pointerChangeAreas, windowHotAreas);
     int32_t ret1 = windowHotAreas.size();
@@ -1459,8 +1458,8 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateTopBottomArea_00
  */
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateLeftRightArea_001, TestSize.Level1)
 {
-    Rect windowArea = {0, 0, 100, 100};
-    std::vector<int32_t> pointerChangeAreas = {10, 20, 30, 40, 50, 60, 70, 80};
+    Rect windowArea = { 0, 0, 100, 100 };
+    std::vector<int32_t> pointerChangeAreas = { 10, 20, 30, 40, 50, 60, 70, 80 };
     std::vector<Rect> windowHotAreas;
     WinMgr->UpdateLeftRightArea(windowArea, pointerChangeAreas, windowHotAreas);
     int32_t ret1 = windowHotAreas.size();
@@ -1491,8 +1490,8 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateLeftRightArea_00
  */
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateLeftRightArea_002, TestSize.Level1)
 {
-    Rect windowArea = {0, 0, 100, 100};
-    std::vector<int32_t> pointerChangeAreas = {10, 0, 30, 40, 50, 60, 70, 80};
+    Rect windowArea = { 0, 0, 100, 100 };
+    std::vector<int32_t> pointerChangeAreas = { 10, 0, 30, 40, 50, 60, 70, 80 };
     std::vector<Rect> windowHotAreas;
     WinMgr->UpdateLeftRightArea(windowArea, pointerChangeAreas, windowHotAreas);
     int32_t ret1 = windowHotAreas.size();
@@ -1634,7 +1633,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_GetHoverScrollState_00
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_UpdateMouseTarget_001, TestSize.Level1)
 {
     std::shared_ptr<PointerEvent> pointerEvent = PointerEvent::Create();
-    int32_t result =WinMgr->UpdateMouseTarget(pointerEvent);
+    int32_t result = WinMgr->UpdateMouseTarget(pointerEvent);
     WinMgr->SetMouseFlag(true);
     WinMgr->SetMouseFlag(false);
     auto ret = WinMgr->GetMouseFlag();
@@ -1881,7 +1880,7 @@ HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_IsInsideDisplay_001, T
  */
 HWTEST_F(InputWindowsManagerTest, InputWindowsManagerTest_FindPhysicalDisplay_001, TestSize.Level1)
 {
-    DisplayInfo displayInfo = {10, 20};
+    DisplayInfo displayInfo = { 10, 20 };
     int32_t physicalX, physicalY, displayId;
     WinMgr->FindPhysicalDisplay(displayInfo, physicalX, physicalY, displayId);
     EXPECT_EQ(physicalX, RET_OK);

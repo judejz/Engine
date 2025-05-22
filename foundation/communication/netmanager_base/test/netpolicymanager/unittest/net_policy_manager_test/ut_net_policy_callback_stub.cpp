@@ -42,17 +42,17 @@ public:
         return 0;
     }
 
-    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies) override
+    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies) override
     {
         return 0;
     }
 
-    int32_t NetStrategySwitch(const std::string &simId, bool enable) override
+    int32_t NetStrategySwitch(const std::string& simId, bool enable) override
     {
         return 0;
     }
 
-    int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces) override
+    int32_t NetMeteredIfacesChange(std::vector<std::string>& ifaces) override
     {
         return 0;
     }
@@ -100,8 +100,8 @@ HWTEST_F(UtNetPolicyCallbackStubTest, OnNetUidPolicyChangeTest001, TestSize.Leve
     int32_t ret = instance_->OnRemoteRequest(100, data, reply, option);
     EXPECT_NE(ret, 0);
 
-    ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyCallbackInterfaceCode::NOTIFY_NET_UID_POLICY_CHANGE),
-                                     data, reply, option);
+    ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyCallbackInterfaceCode::NOTIFY_NET_UID_POLICY_CHANGE), data, reply, option);
     EXPECT_NE(ret, 0);
 
     MessageParcel dataOk;
@@ -114,8 +114,8 @@ HWTEST_F(UtNetPolicyCallbackStubTest, OnNetUidPolicyChangeTest001, TestSize.Leve
     if (!dataOk.WriteUint32(policy)) {
         return;
     }
-    ret = instance_->OnRemoteRequest(static_cast<uint32_t>(PolicyCallbackInterfaceCode::NOTIFY_NET_UID_POLICY_CHANGE),
-                                     dataOk, reply, option);
+    ret = instance_->OnRemoteRequest(
+        static_cast<uint32_t>(PolicyCallbackInterfaceCode::NOTIFY_NET_UID_POLICY_CHANGE), dataOk, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

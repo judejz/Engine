@@ -29,7 +29,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-Nat464Service::Nat464Service(int32_t netId, const std::string &v6Iface)
+Nat464Service::Nat464Service(int32_t netId, const std::string& v6Iface)
 {
     netId_ = netId;
     v6Iface_ = v6Iface;
@@ -40,7 +40,7 @@ Nat464Service::Nat464Service(int32_t netId, const std::string &v6Iface)
     serviceState_ = NAT464_SERVICE_STATE_IDLE;
 }
 
-void Nat464Service::MaybeUpdateV6Iface(const std::string &v6Iface)
+void Nat464Service::MaybeUpdateV6Iface(const std::string& v6Iface)
 {
     if (serviceState_ == NAT464_SERVICE_STATE_IDLE) {
         v6Iface_ = v6Iface;
@@ -50,8 +50,8 @@ void Nat464Service::MaybeUpdateV6Iface(const std::string &v6Iface)
 
 void Nat464Service::UpdateService(Nat464UpdateFlag updateFlag)
 {
-    auto handle = serviceUpdateQueue_.submit_h([this, updateFlag]() { UpdateServiceState(updateFlag); },
-                                               ffrt::task_attr().name("UpdateNat464ServiceState"));
+    auto handle = serviceUpdateQueue_.submit_h(
+        [this, updateFlag]() { UpdateServiceState(updateFlag); }, ffrt::task_attr().name("UpdateNat464ServiceState"));
     serviceUpdateQueue_.wait(handle);
 }
 
@@ -91,7 +91,7 @@ void Nat464Service::StartPrefixDiscovery()
 {
     NETMGR_LOG_I("start to discover prefix64 from DNS64 server");
     ffrt::submit([this]() { DiscoverPrefix(); }, {}, {},
-                 ffrt::task_attr().name(("Prefix64DiscoveryIter" + std::to_string(discoveryIter_)).c_str()));
+        ffrt::task_attr().name(("Prefix64DiscoveryIter" + std::to_string(discoveryIter_)).c_str()));
 }
 
 void Nat464Service::DiscoverPrefix()
@@ -116,14 +116,14 @@ void Nat464Service::DiscoverPrefix()
         discoveryIter_ += 1;
         discoveryCycleMs_ *= DISCOVERY_CYCLE_MULTIPLIER;
         ffrt::submit([this]() { DiscoverPrefix(); }, {}, {},
-                     ffrt::task_attr().name(("Prefix64DiscoveryIter" + std::to_string(discoveryIter_)).c_str()));
+            ffrt::task_attr().name(("Prefix64DiscoveryIter" + std::to_string(discoveryIter_)).c_str()));
     }
 }
 
 bool Nat464Service::GetPrefixFromDns64()
 {
     addrinfo hint = {};
-    addrinfo *result;
+    addrinfo* result;
     hint.ai_family = AF_INET6;
 
     queryparam qparam = {};
@@ -137,11 +137,11 @@ bool Nat464Service::GetPrefixFromDns64()
     }
 
     INetAddr prefixAddr;
-    for (addrinfo *tmp = result; tmp != nullptr; tmp = tmp->ai_next) {
+    for (addrinfo* tmp = result; tmp != nullptr; tmp = tmp->ai_next) {
         if (tmp->ai_family != AF_INET6) {
             continue;
         }
-        auto addr = reinterpret_cast<sockaddr_in6 *>(tmp->ai_addr);
+        auto addr = reinterpret_cast<sockaddr_in6*>(tmp->ai_addr);
         char addrstr[INET6_ADDRSTRLEN];
         inet_ntop(AF_INET6, &addr->sin6_addr, addrstr, sizeof(addrstr));
         prefixAddr.address_ = addrstr;

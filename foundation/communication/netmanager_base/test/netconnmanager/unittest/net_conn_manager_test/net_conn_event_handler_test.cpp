@@ -23,8 +23,8 @@ namespace {
 using namespace testing::ext;
 NetConnEventHandler::Callback g_testCallback = []() { std::cout << "Run event task" << std::endl; };
 constexpr int64_t TEST_DELAY_TIME = 112;
-constexpr const char *TEST_TASK_NAME = "test_task";
-constexpr const char *TEST_RUNNER_CREATE = "RUNNER_CREATE";
+constexpr const char* TEST_TASK_NAME = "test_task";
+constexpr const char* TEST_RUNNER_CREATE = "RUNNER_CREATE";
 } // namespace
 
 class NetConnEventHandlerTest : public testing::Test {

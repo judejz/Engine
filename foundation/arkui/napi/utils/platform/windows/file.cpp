@@ -20,7 +20,7 @@
 #include "utils/file.h"
 #include "utils/log.h"
 
-bool RealPath(const char *path, char *resolvedPath, size_t bufferSize)
+bool RealPath(const char* path, char* resolvedPath, size_t bufferSize)
 {
     if (path == nullptr || resolvedPath == nullptr) {
         return false;

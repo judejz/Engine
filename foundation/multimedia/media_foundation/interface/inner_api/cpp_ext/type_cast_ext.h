@@ -31,7 +31,7 @@ namespace Media {
  * @param t2 type
  * @return true if t1 and t2 are the same type. otherwise, false.
  */
-inline bool IsSameType(const std::type_info &t1, const std::type_info &t2) noexcept
+inline bool IsSameType(const std::type_info& t1, const std::type_info& t2) noexcept
 {
     if (t1 == t2) {
         return true;
@@ -56,12 +56,12 @@ inline bool IsSameType(std::string_view t1, std::string_view t2) noexcept
  * @param ptr pointer
  * @return cast result
  */
-template <typename T, typename U>
-inline std::shared_ptr<T> ReinterpretPointerCast(const std::shared_ptr<U> &ptr) noexcept
+template<typename T, typename U>
+inline std::shared_ptr<T> ReinterpretPointerCast(const std::shared_ptr<U>& ptr) noexcept
 {
-    return std::shared_ptr<T>(ptr, reinterpret_cast<T *>(ptr.get()));
+    return std::shared_ptr<T>(ptr, reinterpret_cast<T*>(ptr.get()));
 }
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_PLUGIN_TYPE_INFO_EXT_H

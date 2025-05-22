@@ -28,18 +28,17 @@ constexpr int OK = 0;
 constexpr int ERR = -1;
 
 // T inherits AysncContext
-template<class T> class NapiAsyncProxy {
+template<class T>
+class NapiAsyncProxy {
 public:
     constexpr static int RESULT_COUNT = 2;
-    using InputParser = void (*)(const napi_env &, const napi_value &, T *);
-    using NapiAsyncExecute = int (*)(T *);
-    using NapiAsyncComplete = int (*)(T *, napi_value &);
+    using InputParser = void (*)(const napi_env&, const napi_value&, T*);
+    using NapiAsyncExecute = int (*)(T*);
+    using NapiAsyncComplete = int (*)(T*, napi_value&);
 
     // AsyncContext base
     struct AysncContext {
-        AysncContext()
-        {
-        }
+        AysncContext() {}
         virtual ~AysncContext()
         {
             if (env == nullptr) {
@@ -56,7 +55,7 @@ public:
         NapiAsyncExecute execFunc = nullptr;
         int execStatus = ERR;
         NapiAsyncComplete completeFunc = nullptr;
-        void *boundObj = nullptr;
+        void* boundObj = nullptr;
     };
 
 public:
@@ -80,12 +79,12 @@ public:
         asyncContext = nullptr;
     }
 
-    static void DefParserThis(const napi_env &env, const napi_value &self, T *context)
+    static void DefParserThis(const napi_env& env, const napi_value& self, T* context)
     {
         napi_unwrap(env, self, &context->boundObj);
     }
 
-    void ParseInputs(const std::vector<InputParser> &parsers, InputParser parserThis = DefParserThis)
+    void ParseInputs(const std::vector<InputParser>& parsers, InputParser parserThis = DefParserThis)
     {
         if (asyncContext == nullptr) {
             return;
@@ -104,7 +103,7 @@ public:
                 }
                 break;
             }
-            auto *parserFunction = parsers[i];
+            auto* parserFunction = parsers[i];
             if (parserFunction != nullptr) {
                 parserFunction(asyncContext->env, args[i], this->asyncContext);
             }
@@ -129,48 +128,51 @@ public:
         napi_create_string_utf8(asyncContext->env, resourceName.c_str(), NAPI_AUTO_LENGTH, &resource);
         asyncContext->execFunc = execFunc;
         asyncContext->completeFunc = completeFunc;
-        NAPI_CALL_BASE(asyncContext->env, napi_create_async_work(asyncContext->env, nullptr, resource,
-            [](napi_env env, void *data) {
-                T *context = (T *)data;
-                context->execStatus = context->execFunc(context);
-            },
-            [](napi_env env, napi_status status, void *data) {
-                T *context = (T *)data;
-                napi_value output = nullptr;
-                int completeStatus = context->completeFunc(context, output);
-                napi_value result[RESULT_COUNT] = { 0 };
-                if (context->execStatus == OK && completeStatus == OK) {
-                    napi_get_undefined(env, &result[0]);
-                    result[1] = output;
-                } else {
-                    napi_value message = nullptr;
-                    napi_create_string_utf8(env, "async call failed", NAPI_AUTO_LENGTH, &message);
-                    napi_create_error(env, nullptr, message, &result[0]);
-                    napi_get_undefined(env, &result[1]);
-                }
-                if (context->deferred) {
-                    // promise
+        NAPI_CALL_BASE(asyncContext->env,
+            napi_create_async_work(
+                asyncContext->env, nullptr, resource,
+                [](napi_env env, void* data) {
+                    T* context = (T*)data;
+                    context->execStatus = context->execFunc(context);
+                },
+                [](napi_env env, napi_status status, void* data) {
+                    T* context = (T*)data;
+                    napi_value output = nullptr;
+                    int completeStatus = context->completeFunc(context, output);
+                    napi_value result[RESULT_COUNT] = { 0 };
                     if (context->execStatus == OK && completeStatus == OK) {
-                        napi_resolve_deferred(env, context->deferred, result[1]);
+                        napi_get_undefined(env, &result[0]);
+                        result[1] = output;
                     } else {
-                        napi_reject_deferred(env, context->deferred, result[0]);
+                        napi_value message = nullptr;
+                        napi_create_string_utf8(env, "async call failed", NAPI_AUTO_LENGTH, &message);
+                        napi_create_error(env, nullptr, message, &result[0]);
+                        napi_get_undefined(env, &result[1]);
                     }
-                } else {
-                    // callback
-                    napi_value callback = nullptr;
-                    napi_get_reference_value(env, context->callbackRef, &callback);
-                    napi_value callbackResult = nullptr;
-                    napi_call_function(env, nullptr, callback, RESULT_COUNT, result, &callbackResult);
-                }
-                delete context;
-            },
-            (void *)asyncContext, &asyncContext->work), ret);
+                    if (context->deferred) {
+                        // promise
+                        if (context->execStatus == OK && completeStatus == OK) {
+                            napi_resolve_deferred(env, context->deferred, result[1]);
+                        } else {
+                            napi_reject_deferred(env, context->deferred, result[0]);
+                        }
+                    } else {
+                        // callback
+                        napi_value callback = nullptr;
+                        napi_get_reference_value(env, context->callbackRef, &callback);
+                        napi_value callbackResult = nullptr;
+                        napi_call_function(env, nullptr, callback, RESULT_COUNT, result, &callbackResult);
+                    }
+                    delete context;
+                },
+                (void*)asyncContext, &asyncContext->work),
+            ret);
         NAPI_CALL_BASE(asyncContext->env, napi_queue_async_work(asyncContext->env, asyncContext->work), ret);
         return ret;
     }
 
 private:
-    T *asyncContext;
+    T* asyncContext;
 };
 } // namespace AppDataMgrJsKit
 } // namespace OHOS

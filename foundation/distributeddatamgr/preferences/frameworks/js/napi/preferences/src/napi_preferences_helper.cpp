@@ -37,13 +37,11 @@ struct HelperAysncContext : public BaseContext {
     std::string dataGroupId;
     std::shared_ptr<NativePreferences::Preferences> proxy;
 
-    HelperAysncContext()
-    {
-    }
-    virtual ~HelperAysncContext(){};
+    HelperAysncContext() {}
+    virtual ~HelperAysncContext() {};
 };
 
-int ParseParameters(const napi_env env, napi_value *argv, std::shared_ptr<HelperAysncContext> context)
+int ParseParameters(const napi_env env, napi_value* argv, std::shared_ptr<HelperAysncContext> context)
 {
     if (JSUtils::Convert2NativeValue(env, argv[1], context->name) != napi_ok) {
         napi_value temp = nullptr;
@@ -76,7 +74,7 @@ int ParseParameters(const napi_env env, napi_value *argv, std::shared_ptr<Helper
 napi_value GetPreferences(napi_env env, napi_callback_info info)
 {
     auto context = std::make_shared<HelperAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         PRE_CHECK_RETURN_VOID(ParseParameters(env, argv, context) == OK);
     };
@@ -86,10 +84,10 @@ napi_value GetPreferences(napi_env env, napi_callback_info info)
         context->proxy = PreferencesHelper::GetPreferences(options, errCode);
         return errCode;
     };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto output = [context](napi_env env, napi_value& result) {
         auto status = PreferencesProxy::NewInstance(env, context->proxy, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get instance when getting preferences."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get instance when getting preferences."));
     };
     context->SetAction(env, info, input, exec, output);
 
@@ -100,17 +98,15 @@ napi_value GetPreferences(napi_env env, napi_callback_info info)
 napi_value DeletePreferences(napi_env env, napi_callback_info info)
 {
     auto context = std::make_shared<HelperAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         PRE_CHECK_RETURN_VOID(ParseParameters(env, argv, context) == OK);
     };
-    auto exec = [context]() -> int {
-        return PreferencesHelper::DeletePreferences(context->path);
-    };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto exec = [context]() -> int { return PreferencesHelper::DeletePreferences(context->path); };
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when deleting preferences."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when deleting preferences."));
     };
     context->SetAction(env, info, input, exec, output);
 
@@ -121,17 +117,15 @@ napi_value DeletePreferences(napi_env env, napi_callback_info info)
 napi_value RemovePreferencesFromCache(napi_env env, napi_callback_info info)
 {
     auto context = std::make_shared<HelperAysncContext>();
-    auto input = [context](napi_env env, size_t argc, napi_value *argv, napi_value self) {
+    auto input = [context](napi_env env, size_t argc, napi_value* argv, napi_value self) {
         PRE_CHECK_RETURN_VOID_SET(argc == 2, std::make_shared<ParamNumError>("2 or 3"));
         PRE_CHECK_RETURN_VOID(ParseParameters(env, argv, context) == OK);
     };
-    auto exec = [context]() -> int {
-        return PreferencesHelper::RemovePreferencesFromCache(context->path);
-    };
-    auto output = [context](napi_env env, napi_value &result) {
+    auto exec = [context]() -> int { return PreferencesHelper::RemovePreferencesFromCache(context->path); };
+    auto output = [context](napi_env env, napi_value& result) {
         napi_status status = napi_get_undefined(env, &result);
-        PRE_CHECK_RETURN_VOID_SET(status == napi_ok,
-            std::make_shared<InnerError>("Failed to get undefined when removing preferences."));
+        PRE_CHECK_RETURN_VOID_SET(
+            status == napi_ok, std::make_shared<InnerError>("Failed to get undefined when removing preferences."));
     };
     context->SetAction(env, info, input, exec, output);
 

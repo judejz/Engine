@@ -45,8 +45,8 @@ napi_value JsKVStoreResultSet::Constructor(napi_env env)
         };
         return properties;
     };
-    return JSUtil::DefineClass(env, "ohos.data.distributedKVStore", "KVStoreResultSet", lambda,
-        JsKVStoreResultSet::New);
+    return JSUtil::DefineClass(
+        env, "ohos.data.distributedKVStore", "KVStoreResultSet", lambda, JsKVStoreResultSet::New);
 }
 
 napi_value JsKVStoreResultSet::New(napi_env env, napi_callback_info info)
@@ -57,7 +57,7 @@ napi_value JsKVStoreResultSet::New(napi_env env, napi_callback_info info)
     NAPI_ASSERT(env, ctxt->status == napi_ok, "invalid arguments!");
 
     JsKVStoreResultSet* resultSet = new (std::nothrow) JsKVStoreResultSet();
-    NAPI_ASSERT(env, resultSet !=nullptr, "no memory for resultSet");
+    NAPI_ASSERT(env, resultSet != nullptr, "no memory for resultSet");
 
     auto finalize = [](napi_env env, void* data, void* hint) {
         ZLOGD("kvStoreResultSet finalize.");
@@ -167,8 +167,8 @@ napi_value JsKVStoreResultSet::Move(napi_env env, napi_callback_info info) /* bo
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &offset](size_t argc, napi_value* argv) {
         // required 1 arguments :: <offset>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = napi_get_value_int32(env, argv[0], reinterpret_cast<int32_t*>(&offset));
     };
     ctxt->GetCbInfoSync(env, info, input);
@@ -189,14 +189,14 @@ napi_value JsKVStoreResultSet::MoveToPosition(napi_env env, napi_callback_info i
     auto ctxt = std::make_shared<ContextBase>();
     auto input = [env, ctxt, &position](size_t argc, napi_value* argv) {
         // required 1 arguments :: <position>
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::INVALID_ARGUMENT,
-            "Parameter error:Mandatory parameters are left unspecified");
+        ASSERT_BUSINESS_ERR(
+            ctxt, argc >= 1, Status::INVALID_ARGUMENT, "Parameter error:Mandatory parameters are left unspecified");
         ctxt->status = napi_get_value_int32(env, argv[0], reinterpret_cast<int32_t*>(&position));
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_NULL(!ctxt->isThrowError, "MoveToPosition exit");
-    ASSERT_ERR(env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT,
-        "Parameter error:params position must be number");
+    ASSERT_ERR(
+        env, ctxt->status == napi_ok, Status::INVALID_ARGUMENT, "Parameter error:params position must be number");
     ZLOGD("KVStoreResultSet::MoveToPosition(%{public}d)", position);
 
     auto resultSet = reinterpret_cast<JsKVStoreResultSet*>(ctxt->native)->GetInstance();

@@ -28,7 +28,7 @@ namespace OHOS {
 namespace RdbJsKit {
 static __thread napi_ref constructor_ = nullptr;
 
-void SetGlobalNamedProperty(napi_env env, const char *name, napi_value constructor)
+void SetGlobalNamedProperty(napi_env env, const char* name, napi_value constructor)
 {
     napi_value global = nullptr;
     napi_status status = napi_get_global(env, &global);
@@ -130,7 +130,7 @@ napi_value RdbPredicatesProxy::InnerNew(napi_env env, napi_callback_info info, i
         std::string tableName = JSUtils::Convert2String(env, args[0]);
         RDB_NAPI_ASSERT_FROMV9(
             env, !tableName.empty(), std::make_shared<ParamTypeError>("name", "a non empty string."), version);
-        auto *proxy = new (std::nothrow) RdbPredicatesProxy(tableName);
+        auto* proxy = new (std::nothrow) RdbPredicatesProxy(tableName);
         if (proxy == nullptr) {
             LOG_ERROR("RdbPredicatesProxy::InnerNew new failed, proxy is nullptr");
             return nullptr;
@@ -173,8 +173,8 @@ napi_value RdbPredicatesProxy::NewInstance(napi_env env, std::shared_ptr<NativeR
         return nullptr;
     }
 
-    RdbPredicatesProxy *proxy = nullptr;
-    status = napi_unwrap(env, instance, reinterpret_cast<void **>(&proxy));
+    RdbPredicatesProxy* proxy = nullptr;
+    status = napi_unwrap(env, instance, reinterpret_cast<void**>(&proxy));
     if (status != napi_ok) {
         LOG_ERROR("RdbPredicatesProxy::NewInstance native instance is nullptr! napi_status:%{public}d!", status);
         return instance;
@@ -184,9 +184,9 @@ napi_value RdbPredicatesProxy::NewInstance(napi_env env, std::shared_ptr<NativeR
     return instance;
 }
 
-void RdbPredicatesProxy::Destructor(napi_env env, void *nativeObject, void *)
+void RdbPredicatesProxy::Destructor(napi_env env, void* nativeObject, void*)
 {
-    RdbPredicatesProxy *proxy = static_cast<RdbPredicatesProxy *>(nativeObject);
+    RdbPredicatesProxy* proxy = static_cast<RdbPredicatesProxy*>(nativeObject);
     delete proxy;
 }
 
@@ -195,28 +195,27 @@ RdbPredicatesProxy::~RdbPredicatesProxy()
     LOG_DEBUG("RdbPredicatesProxy destructor");
 }
 
-RdbPredicatesProxy::RdbPredicatesProxy(std::string &tableName)
+RdbPredicatesProxy::RdbPredicatesProxy(std::string& tableName)
     : predicates_(std::make_shared<NativeRdb::RdbPredicates>(tableName))
-{
-}
+{}
 
 std::shared_ptr<NativeRdb::RdbPredicates> RdbPredicatesProxy::GetNativePredicates(napi_env env, napi_callback_info info)
 {
-    RdbPredicatesProxy *predicatesProxy = nullptr;
+    RdbPredicatesProxy* predicatesProxy = nullptr;
     napi_value thiz = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &thiz, nullptr);
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     return predicatesProxy->predicates_;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldArrayByName(napi_env env, napi_callback_info info, napi_value &thiz,
-    std::vector<std::string> &fieldarray, const std::string fieldName, const std::string fieldType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldArrayByName(napi_env env, napi_callback_info info, napi_value& thiz,
+    std::vector<std::string>& fieldarray, const std::string fieldName, const std::string fieldType)
 {
     size_t argc = 1;
     napi_value args[1] = { nullptr };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *predicatesProxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    RdbPredicatesProxy* predicatesProxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     int version = predicatesProxy->apiversion;
     RDB_NAPI_ASSERT_FROMV9(env, argc == 1, std::make_shared<ParamNumError>("1"), version);
 
@@ -224,145 +223,144 @@ RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldArrayByName(napi_env env, napi
     if (ret != napi_ok && fieldName == "devices") {
         std::string field;
         ret = JSUtils::Convert2Value(env, args[0], field);
-        RDB_NAPI_ASSERT_FROMV9(env, ret == napi_ok,
-            std::make_shared<ParamTypeError>(fieldName, "a " + fieldType + " array."), version);
+        RDB_NAPI_ASSERT_FROMV9(
+            env, ret == napi_ok, std::make_shared<ParamTypeError>(fieldName, "a " + fieldType + " array."), version);
         fieldarray.push_back(field);
     }
-    RDB_NAPI_ASSERT_FROMV9(env, ret == napi_ok,
-        std::make_shared<ParamTypeError>(fieldName, "a " + fieldType + " array."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, ret == napi_ok, std::make_shared<ParamTypeError>(fieldName, "a " + fieldType + " array."), version);
     return predicatesProxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldByName(
-    napi_env env, napi_callback_info info, napi_value &thiz, std::string &field, const std::string fieldName)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldByName(
+    napi_env env, napi_callback_info info, napi_value& thiz, std::string& field, const std::string fieldName)
 {
     size_t argc = 1;
     napi_value args[1] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *predicatesProxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    RdbPredicatesProxy* predicatesProxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     int version = predicatesProxy->apiversion;
     RDB_NAPI_ASSERT_FROMV9(env, argc == 1, std::make_shared<ParamNumError>("1"), version);
 
     field = JSUtils::Convert2String(env, args[0]);
-    RDB_NAPI_ASSERT_FROMV9(env,  !field.empty(),
-        std::make_shared<ParamTypeError>(fieldName, "a non empty string."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, !field.empty(), std::make_shared<ParamTypeError>(fieldName, "a non empty string."), version);
     return predicatesProxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseInt32FieldByName(
-    napi_env env, napi_callback_info info, napi_value &thiz, int32_t &field, const std::string fieldName)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseInt32FieldByName(
+    napi_env env, napi_callback_info info, napi_value& thiz, int32_t& field, const std::string fieldName)
 {
     size_t argc = 1;
     napi_value args[1] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *predicatesProxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    RdbPredicatesProxy* predicatesProxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     int version = predicatesProxy->apiversion;
     RDB_NAPI_ASSERT_FROMV9(env, argc == 1, std::make_shared<ParamNumError>("1"), version);
 
     napi_status status = napi_get_value_int32(env, args[0], &field);
-    RDB_NAPI_ASSERT_FROMV9(env,  status == napi_ok,
-        std::make_shared<ParamTypeError>(fieldName, "a number."), version);
+    RDB_NAPI_ASSERT_FROMV9(env, status == napi_ok, std::make_shared<ParamTypeError>(fieldName, "a number."), version);
     return predicatesProxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndValueArray(napi_env env, napi_callback_info info,
-    napi_value &thiz, std::string &field, std::vector<ValueObject> &values, const std::string valueType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldAndValueArray(napi_env env, napi_callback_info info, napi_value& thiz,
+    std::string& field, std::vector<ValueObject>& values, const std::string valueType)
 {
     size_t argc = 2;
     napi_value args[2] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *predicatesProxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    RdbPredicatesProxy* predicatesProxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     int version = predicatesProxy->apiversion;
     // Ensure that argc contains 2 parameters
     RDB_NAPI_ASSERT_FROMV9(env, argc == 2, std::make_shared<ParamNumError>("2"), version);
 
     field = JSUtils::Convert2String(env, args[0]);
-    RDB_NAPI_ASSERT_FROMV9(env,  !field.empty(),
-        std::make_shared<ParamTypeError>("field", "a non empty string."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, !field.empty(), std::make_shared<ParamTypeError>("field", "a non empty string."), version);
 
     int32_t ret = JSUtils::Convert2Value(env, args[1], values);
-    RDB_NAPI_ASSERT_FROMV9(env, ret == napi_ok,
-        std::make_shared<ParamTypeError>("value", "a " + valueType + " array."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, ret == napi_ok, std::make_shared<ParamTypeError>("value", "a " + valueType + " array."), version);
     return predicatesProxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndValue(napi_env env, napi_callback_info info, napi_value &thiz,
-    std::string &field, ValueObject &value, const std::string valueType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldAndValue(napi_env env, napi_callback_info info, napi_value& thiz,
+    std::string& field, ValueObject& value, const std::string valueType)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     size_t argc = 2;
     // 2 represents the number of parameters
     napi_value args[2] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *predicatesProxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    RdbPredicatesProxy* predicatesProxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     int version = predicatesProxy->apiversion;
     // 2 represents the number of parameters
     RDB_NAPI_ASSERT_FROMV9(env, argc == 2, std::make_shared<ParamNumError>("2"), version);
 
     // args[0] represents the first parameter
     field = JSUtils::Convert2String(env, args[0]);
-    RDB_NAPI_ASSERT_FROMV9(env,  !field.empty(),
-        std::make_shared<ParamTypeError>("field", "a non empty string."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, !field.empty(), std::make_shared<ParamTypeError>("field", "a non empty string."), version);
 
     // args[1] represents the second parameter
     int ret = JSUtils::Convert2Value(env, args[1], value.value);
-    RDB_NAPI_ASSERT_FROMV9(env, ret == napi_ok,
-        std::make_shared<ParamTypeError>("value", "a non empty string."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, ret == napi_ok, std::make_shared<ParamTypeError>("value", "a non empty string."), version);
     return predicatesProxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldAndStringValue(napi_env env, napi_callback_info info,
-    napi_value &thiz, std::string &field, std::string &value, const std::string valueType)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldAndStringValue(napi_env env, napi_callback_info info,
+    napi_value& thiz, std::string& field, std::string& value, const std::string valueType)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     size_t argc = 2;
     napi_value args[2] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *predicatesProxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    RdbPredicatesProxy* predicatesProxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     int version = predicatesProxy->apiversion;
     // 2 represents the number of parameters
     RDB_NAPI_ASSERT_FROMV9(env, argc == 2, std::make_shared<ParamNumError>("2"), version);
 
     field = JSUtils::Convert2String(env, args[0]);
-    RDB_NAPI_ASSERT_FROMV9(env, !field.empty(),
-        std::make_shared<ParamTypeError>("field", "a non empty string."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, !field.empty(), std::make_shared<ParamTypeError>("field", "a non empty string."), version);
 
     value = JSUtils::Convert2String(env, args[1]);
     return predicatesProxy;
 }
 
-RdbPredicatesProxy *RdbPredicatesProxy::ParseFieldLowAndHigh(
-    napi_env env, napi_callback_info info, napi_value &thiz, std::string &field, ValueObject &low, ValueObject &high)
+RdbPredicatesProxy* RdbPredicatesProxy::ParseFieldLowAndHigh(
+    napi_env env, napi_callback_info info, napi_value& thiz, std::string& field, ValueObject& low, ValueObject& high)
 {
     size_t argc = 3;
     // 3 represents the number of parameters
     napi_value args[3] = { 0 };
     napi_get_cb_info(env, info, &argc, args, &thiz, nullptr);
-    RdbPredicatesProxy *predicatesProxy = nullptr;
-    napi_unwrap(env, thiz, reinterpret_cast<void **>(&predicatesProxy));
+    RdbPredicatesProxy* predicatesProxy = nullptr;
+    napi_unwrap(env, thiz, reinterpret_cast<void**>(&predicatesProxy));
     int version = predicatesProxy->apiversion;
     // 3 represents the number of parameters
     RDB_NAPI_ASSERT_FROMV9(env, argc == 3, std::make_shared<ParamNumError>("3"), version);
 
     // args[0] represents the first parameter
     field = JSUtils::Convert2String(env, args[0]);
-    RDB_NAPI_ASSERT_FROMV9(env, !field.empty(),
-        std::make_shared<ParamTypeError>("field", "a non empty string."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, !field.empty(), std::make_shared<ParamTypeError>("field", "a non empty string."), version);
 
     // args[1] represents the second parameter
     int32_t ret = JSUtils::Convert2Value(env, args[1], low);
-    RDB_NAPI_ASSERT_FROMV9(env, ret == napi_ok,
-        std::make_shared<ParamTypeError>("low", "a non empty ValueType."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, ret == napi_ok, std::make_shared<ParamTypeError>("low", "a non empty ValueType."), version);
 
     // args[2] represents the third parameter
     ret = JSUtils::Convert2Value(env, args[2], high);
-    RDB_NAPI_ASSERT_FROMV9(env, ret == napi_ok,
-        std::make_shared<ParamTypeError>("high", "a non empty ValueType."), version);
+    RDB_NAPI_ASSERT_FROMV9(
+        env, ret == napi_ok, std::make_shared<ParamTypeError>("high", "a non empty ValueType."), version);
 
     return predicatesProxy;
 }
@@ -569,7 +567,7 @@ napi_value RdbPredicatesProxy::GreaterThanOrEqualTo(napi_env env, napi_callback_
     napi_value thiz = nullptr;
     std::string field = "";
     ValueObject value;
-    RdbPredicatesProxy *predicatesProxy = ParseFieldAndValue(env, info, thiz, field, value, "ValueType");
+    RdbPredicatesProxy* predicatesProxy = ParseFieldAndValue(env, info, thiz, field, value, "ValueType");
     RDB_CHECK_RETURN_NULLPTR(predicatesProxy != nullptr && predicatesProxy->predicates_ != nullptr,
         "RdbPredicatesProxy predicatesProxy or predicates_ is nullptr");
     predicatesProxy->predicates_->GreaterThanOrEqualTo(field, value);
@@ -581,7 +579,7 @@ napi_value RdbPredicatesProxy::LessThanOrEqualTo(napi_env env, napi_callback_inf
     napi_value thiz = nullptr;
     std::string field = "";
     ValueObject value;
-    RdbPredicatesProxy *predicatesProxy = ParseFieldAndValue(env, info, thiz, field, value, "ValueType");
+    RdbPredicatesProxy* predicatesProxy = ParseFieldAndValue(env, info, thiz, field, value, "ValueType");
     RDB_CHECK_RETURN_NULLPTR(predicatesProxy != nullptr && predicatesProxy->predicates_ != nullptr,
         "RdbPredicatesProxy predicatesProxy or predicates_ is nullptr");
     predicatesProxy->predicates_->LessThanOrEqualTo(field, value);
@@ -774,7 +772,7 @@ napi_value RdbPredicatesProxy::SetJoinCount(napi_env env, napi_callback_info inf
 {
     napi_value thiz = nullptr;
     int32_t joinCount = 0;
-    RdbPredicatesProxy *predicatesProxy = ParseInt32FieldByName(env, info, thiz, joinCount, "joinCount");
+    RdbPredicatesProxy* predicatesProxy = ParseInt32FieldByName(env, info, thiz, joinCount, "joinCount");
     RDB_CHECK_RETURN_NULLPTR(predicatesProxy != nullptr && predicatesProxy->predicates_ != nullptr,
         "RdbPredicatesProxy predicatesProxy or predicates_ is nullptr");
     predicatesProxy->predicates_->SetJoinCount(joinCount);
@@ -816,7 +814,7 @@ napi_value RdbPredicatesProxy::SetJoinConditions(napi_env env, napi_callback_inf
 {
     napi_value thiz = nullptr;
     std::vector<std::string> joinConditions;
-    RdbPredicatesProxy *predicatesProxy =
+    RdbPredicatesProxy* predicatesProxy =
         ParseFieldArrayByName(env, info, thiz, joinConditions, "joinConditions", "string");
     RDB_CHECK_RETURN_NULLPTR(predicatesProxy != nullptr && predicatesProxy->predicates_ != nullptr,
         "RdbPredicatesProxy predicatesProxy or predicates_ is nullptr");
@@ -828,7 +826,7 @@ napi_value RdbPredicatesProxy::SetJoinTableNames(napi_env env, napi_callback_inf
 {
     napi_value thiz = nullptr;
     std::vector<std::string> joinNames;
-    RdbPredicatesProxy *predicatesProxy = ParseFieldArrayByName(env, info, thiz, joinNames, "joinNames", "string");
+    RdbPredicatesProxy* predicatesProxy = ParseFieldArrayByName(env, info, thiz, joinNames, "joinNames", "string");
     RDB_CHECK_RETURN_NULLPTR(predicatesProxy != nullptr && predicatesProxy->predicates_ != nullptr,
         "RdbPredicatesProxy predicatesProxy or predicates_ is nullptr");
     predicatesProxy->predicates_->SetJoinTableNames(joinNames);
@@ -839,7 +837,7 @@ napi_value RdbPredicatesProxy::SetJoinTypes(napi_env env, napi_callback_info inf
 {
     napi_value thiz = nullptr;
     std::vector<std::string> joinTypes;
-    RdbPredicatesProxy *predicatesProxy = ParseFieldArrayByName(env, info, thiz, joinTypes, "joinTypes", "string");
+    RdbPredicatesProxy* predicatesProxy = ParseFieldArrayByName(env, info, thiz, joinTypes, "joinTypes", "string");
     RDB_CHECK_RETURN_NULLPTR(predicatesProxy != nullptr && predicatesProxy->predicates_ != nullptr,
         "RdbPredicatesProxy predicatesProxy or predicates_ is nullptr");
     predicatesProxy->predicates_->SetJoinTypes(joinTypes);
@@ -856,7 +854,7 @@ napi_value RdbPredicatesProxy::InDevices(napi_env env, napi_callback_info info)
 {
     napi_value thiz = nullptr;
     std::vector<std::string> devices;
-    RdbPredicatesProxy *predicatesProxy = ParseFieldArrayByName(env, info, thiz, devices, "devices", "string");
+    RdbPredicatesProxy* predicatesProxy = ParseFieldArrayByName(env, info, thiz, devices, "devices", "string");
     RDB_CHECK_RETURN_NULLPTR(predicatesProxy != nullptr && predicatesProxy->predicates_ != nullptr,
         "RdbPredicatesProxy predicatesProxy or predicates_ is nullptr");
     predicatesProxy->predicates_->InDevices(devices);

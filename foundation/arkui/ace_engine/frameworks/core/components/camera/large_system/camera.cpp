@@ -45,7 +45,7 @@ const char CAMERA_CHANGE_COMPONENT_ID_FUNCTION[] = "changeCameraComponentId";
 const char CAMERA_CHANGE_COMPONENT_ID[] = "compenentId";
 const char CAMERA_CHANGE_TYPE[] = "changeType";
 
-}
+} // namespace
 
 void Camera::Release(const std::function<void(bool)>& onRelease)
 {
@@ -61,15 +61,16 @@ void Camera::Create(const std::function<void(int64_t)>& onCreate)
         return;
     }
 
-    auto platformTaskExecutor =
-        SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate] {
-        auto camera = weak.Upgrade();
-        if (camera) {
-            camera->CreateCamera(onCreate);
-        }
-    }, "ArkUICameraCreate");
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), onCreate] {
+            auto camera = weak.Upgrade();
+            if (camera) {
+                camera->CreateCamera(onCreate);
+            }
+        },
+        "ArkUICameraCreate");
 }
 
 void Camera::CreateCamera(const std::function<void(int64_t)>& onCreate)
@@ -99,22 +100,19 @@ void Camera::CreateCamera(const std::function<void(int64_t)>& onCreate)
     if (onCreate) {
         onCreate(id_);
     }
-    resRegister->RegisterEvent(
-        MakeEventHash(CAMERA_ON_TAKE_PHOTO), [weak = WeakClaim(this)](const std::string& param) {
+    resRegister->RegisterEvent(MakeEventHash(CAMERA_ON_TAKE_PHOTO), [weak = WeakClaim(this)](const std::string& param) {
         auto camera = weak.Upgrade();
         if (camera) {
             camera->OnTakePhoto(param);
         }
     });
-    resRegister->RegisterEvent(
-        MakeEventHash(CAMERA_PERMISSION), [weak = WeakClaim(this)](const std::string& param) {
+    resRegister->RegisterEvent(MakeEventHash(CAMERA_PERMISSION), [weak = WeakClaim(this)](const std::string& param) {
         auto camera = weak.Upgrade();
         if (camera) {
             camera->OnError(param);
         }
     });
-    resRegister->RegisterEvent(
-        MakeEventHash(CAMERA_ON_PREPARE), [weak = WeakClaim(this)](const std::string& param) {
+    resRegister->RegisterEvent(MakeEventHash(CAMERA_ON_PREPARE), [weak = WeakClaim(this)](const std::string& param) {
         auto camera = weak.Upgrade();
         if (camera) {
             camera->OnPrepare(param);
@@ -147,14 +145,15 @@ void Camera::AddTakePhotoListener(TakePhotoListener&& listener)
         return;
     }
 
-    auto platformTaskExecutor =
-        SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), listener = std::move(listener)]() mutable {
-        auto camera = weak.Upgrade();
-        if (camera) {
-            camera->OnAddTakePhotoListener(std::move(listener));
-        }
-    }, "ArkUICameraAddTakePhotoListener");
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
+            auto camera = weak.Upgrade();
+            if (camera) {
+                camera->OnAddTakePhotoListener(std::move(listener));
+            }
+        },
+        "ArkUICameraAddTakePhotoListener");
 }
 
 void Camera::OnAddTakePhotoListener(TakePhotoListener&& listener)
@@ -170,14 +169,15 @@ void Camera::AddErrorListener(ErrorListener&& listener)
         return;
     }
 
-    auto platformTaskExecutor =
-        SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), listener = std::move(listener)]() mutable {
-        auto camera = weak.Upgrade();
-        if (camera) {
-            camera->OnAddErrorListener(std::move(listener));
-        }
-    }, "ArkUICameraAddErrorListener");
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), listener = std::move(listener)]() mutable {
+            auto camera = weak.Upgrade();
+            if (camera) {
+                camera->OnAddErrorListener(std::move(listener));
+            }
+        },
+        "ArkUICameraAddErrorListener");
 }
 
 void Camera::OnAddErrorListener(ErrorListener&& listener)
@@ -268,8 +268,8 @@ void Camera::OnPrepare(const std::string& param)
 void Camera::SetPreViewSize(int32_t width, int32_t height)
 {
     std::stringstream paramStream;
-    paramStream << CAMERA_PREVIEW_WIDTH << PARAM_EQUALS << width << PARAM_AND
-                << CAMERA_PREVIEW_HEIGHT << PARAM_EQUALS << height;
+    paramStream << CAMERA_PREVIEW_WIDTH << PARAM_EQUALS << width << PARAM_AND << CAMERA_PREVIEW_HEIGHT << PARAM_EQUALS
+                << height;
     std::string param = paramStream.str();
     CallResRegisterMethod(
         MakeMethodHash(CAMERA_SET_PREVIEW_SIZE), param, [weak = WeakClaim(this)](std::string& result) {
@@ -284,8 +284,8 @@ void Camera::ChangeCameraComponentId(bool changType, std::string id)
 {
     LOGI("ChangeCameraComponentId: changType %{private}d.", changType);
     std::stringstream paramStream;
-    paramStream << CAMERA_CHANGE_COMPONENT_ID << PARAM_EQUALS << id << PARAM_AND << CAMERA_CHANGE_TYPE
-                << PARAM_EQUALS << (changType ? "1" : "0");
+    paramStream << CAMERA_CHANGE_COMPONENT_ID << PARAM_EQUALS << id << PARAM_AND << CAMERA_CHANGE_TYPE << PARAM_EQUALS
+                << (changType ? "1" : "0");
     std::string param = paramStream.str();
     CallResRegisterMethod(MakeMethodHash(CAMERA_CHANGE_COMPONENT_ID_FUNCTION), param, nullptr);
 }

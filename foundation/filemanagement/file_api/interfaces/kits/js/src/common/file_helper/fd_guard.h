@@ -24,11 +24,11 @@ public:
     explicit FDGuard(int fd);
     FDGuard(int fd, bool autoClose);
 
-    FDGuard(const FDGuard &fdg) = delete;
-    FDGuard &operator=(const FDGuard &fdg) = delete;
+    FDGuard(const FDGuard& fdg) = delete;
+    FDGuard& operator=(const FDGuard& fdg) = delete;
 
-    FDGuard(FDGuard &&fdg);
-    FDGuard &operator=(FDGuard &&fdg);
+    FDGuard(FDGuard&& fdg);
+    FDGuard& operator=(FDGuard&& fdg);
 
     operator bool() const;
 

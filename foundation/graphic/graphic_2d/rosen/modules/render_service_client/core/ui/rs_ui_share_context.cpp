@@ -43,5 +43,5 @@ EGLContext RSUIShareContext::GetRsRenderContext() const
     return context->GetEGLContext();
 #endif
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

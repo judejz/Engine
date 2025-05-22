@@ -63,8 +63,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest001, TestSize.Level1)
 HWTEST_F(NodeExtenedTest, NodeExtenedTest002, TestSize.Level1)
 {
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nullptr, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nullptr, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
 }
 
@@ -97,8 +97,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest004, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
 
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
 
     DisposeNode(nodeHandle);
@@ -116,8 +116,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest005, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->type = ArkUI_NodeType::ARKUI_NODE_CUSTOM;
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
@@ -136,8 +136,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest006, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
 
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_TYPE_NOT_SUPPORTED);
 
     DisposeNode(nodeHandle);
@@ -155,8 +155,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest007, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->type = ArkUI_NodeType::ARKUI_NODE_CUSTOM;
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_LAYOUT);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
@@ -175,8 +175,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest008, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->type = ArkUI_NodeType::ARKUI_NODE_CUSTOM;
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_DRAW,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_DRAW, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_DRAW);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
@@ -195,8 +195,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest009, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->type = ArkUI_NodeType::ARKUI_NODE_CUSTOM;
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle,
-        ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW, 0, userData);
+    int32_t ret = RegisterNodeCustomEvent(
+        nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_FOREGROUND_DRAW);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
@@ -215,8 +215,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest010, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->type = ArkUI_NodeType::ARKUI_NODE_CUSTOM;
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle,
-        ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW, 0, userData);
+    int32_t ret = RegisterNodeCustomEvent(
+        nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
@@ -273,8 +273,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest013, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->type = ArkUI_NodeType::ARKUI_NODE_CUSTOM;
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE);
     ASSERT_EQ(nodeHandle->extraCustomData, nullptr);
@@ -293,8 +293,8 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest014, TestSize.Level1)
     ASSERT_NE(nodeHandle, nullptr);
     nodeHandle->type = ArkUI_NodeType::ARKUI_NODE_CUSTOM;
     void* userData = nullptr;
-    int32_t ret = RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE,
-                                          0, userData);
+    int32_t ret =
+        RegisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_MEASURE, 0, userData);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     UnregisterNodeCustomEvent(nodeHandle, ArkUI_NodeCustomEventType::ARKUI_NODE_CUSTOM_EVENT_ON_OVERLAY_DRAW);
     ASSERT_NE(nodeHandle->extraCustomData, nullptr);
@@ -448,7 +448,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest023, TestSize.Level1)
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_PARAM_INVALID);
     ArkUI_NodeHandle nodeHandle = CreateNode(ArkUI_NodeType::ARKUI_NODE_SWIPER);
     ASSERT_NE(nodeHandle, nullptr);
-    struct ArkUI_LayoutConstraint layoutConstraint = {0, 0, 0, 0, 0, 0};
+    struct ArkUI_LayoutConstraint layoutConstraint = { 0, 0, 0, 0, 0, 0 };
     ret = GetLayoutConstraint(nodeHandle, &layoutConstraint);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);
@@ -475,7 +475,7 @@ HWTEST_F(NodeExtenedTest, NodeExtenedTest025, TestSize.Level1)
 {
     ArkUI_NodeHandle nodeHandle = CreateNode(ArkUI_NodeType::ARKUI_NODE_SWIPER);
     ASSERT_NE(nodeHandle, nullptr);
-    struct ArkUI_LayoutConstraint layoutConstraint = {0, 0, 0, 0, 0, 0};
+    struct ArkUI_LayoutConstraint layoutConstraint = { 0, 0, 0, 0, 0, 0 };
     int32_t ret = MeasureNode(nodeHandle, &layoutConstraint);
     ASSERT_EQ(ret, OHOS::Ace::ERROR_CODE_NO_ERROR);
     DisposeNode(nodeHandle);

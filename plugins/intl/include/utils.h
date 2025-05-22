@@ -21,8 +21,8 @@
 namespace OHOS {
 namespace Global {
 namespace I18n {
-void Split(const std::string &src, const std::string &sep, std::vector<std::string> &dest);
-int32_t ConvertString2Int(const std::string &numberStr, int32_t& status);
+void Split(const std::string& src, const std::string& sep, std::vector<std::string>& dest);
+int32_t ConvertString2Int(const std::string& numberStr, int32_t& status);
 } // namespace I18n
 } // namespace Global
 } // namespace OHOS

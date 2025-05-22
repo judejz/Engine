@@ -30,8 +30,8 @@ namespace OHOS::Plugin {
 namespace {
 const char CLASS_NAME[] = "ohos/ace/plugin/audiorenderer/AudioRendererPlugin";
 
-static const JNINativeMethod METHODS[] = {
-    { "nativeInit", "()V", reinterpret_cast<void*>(AudioRendererJni::NativeInit) },
+static const JNINativeMethod METHODS[] = { { "nativeInit", "()V",
+                                               reinterpret_cast<void*>(AudioRendererJni::NativeInit) },
     { "nativeOnMarkerReached", "(JI)V", reinterpret_cast<void*>(AudioRendererJni::NativeOnMarkerReached) },
     { "nativeOnPeriodicNotification", "(JI)V",
         reinterpret_cast<void*>(AudioRendererJni::NativeOnPeriodicNotification) },

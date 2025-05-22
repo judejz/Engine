@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 #define LOG_TAG "NapiQueue"
 #include "napi_queue.h"
 
@@ -73,11 +73,11 @@ void ContextBase::GetCbInfo(napi_env envi, napi_callback_info info, NapiCbInfoPa
     }
 }
 
-napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string &name,
+napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt, const std::string& name,
     NapiAsyncExecute execute, NapiAsyncComplete complete)
 {
     LOG_DEBUG("name=%{public}s", name.c_str());
-    AsyncContext *aCtx = new (std::nothrow) AsyncContext;
+    AsyncContext* aCtx = new (std::nothrow) AsyncContext;
     if (aCtx == nullptr) {
         return nullptr;
     }
@@ -97,21 +97,21 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
     napi_create_string_utf8(env, name.c_str(), NAPI_AUTO_LENGTH, &resource);
     napi_create_async_work(
         env, nullptr, resource,
-        [](napi_env env, void *data) {
+        [](napi_env env, void* data) {
             ASSERT_VOID(data != nullptr, "napi_async_execute_callback nullptr");
-            auto actx = static_cast<AsyncContext *>(data);
+            auto actx = static_cast<AsyncContext*>(data);
             ASSERT_VOID(actx->ctx != nullptr, "napi_async_execute_callback nullptr");
             LOG_DEBUG("napi_async_execute_callback ctxt->status=%{public}d", actx->ctx->status);
             if (actx->execute && actx->ctx->status == napi_ok) {
                 actx->execute();
             }
         },
-        [](napi_env env, napi_status status, void *data) {
+        [](napi_env env, napi_status status, void* data) {
             ASSERT_VOID(data != nullptr, "napi_async_complete_callback nullptr");
-            auto actx = static_cast<AsyncContext *>(data);
+            auto actx = static_cast<AsyncContext*>(data);
             ASSERT_VOID(actx->ctx != nullptr, "napi_async_complete_callback nullptr");
-            LOG_DEBUG("napi_async_complete_callback status=%{public}d, ctxt->status=%{public}d",
-                status, actx->ctx->status);
+            LOG_DEBUG(
+                "napi_async_complete_callback status=%{public}d, ctxt->status=%{public}d", status, actx->ctx->status);
             if ((status != napi_ok) && (actx->ctx->status == napi_ok)) {
                 actx->ctx->status = status;
             }
@@ -122,7 +122,7 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
             GenerateOutput(*actx, output);
             delete actx;
         },
-        reinterpret_cast<void *>(aCtx), &aCtx->work);
+        reinterpret_cast<void*>(aCtx), &aCtx->work);
     auto status = napi_queue_async_work_with_qos(env, aCtx->work, napi_qos_user_initiated);
     if (status != napi_ok) {
         napi_get_undefined(env, &promise);
@@ -131,7 +131,7 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
     return promise;
 }
 
-void NapiQueue::GenerateOutput(AsyncContext &ctx, napi_value output)
+void NapiQueue::GenerateOutput(AsyncContext& ctx, napi_value output)
 {
     napi_value result[RESULT_ALL] = { nullptr };
     if (ctx.ctx->status == napi_ok) {

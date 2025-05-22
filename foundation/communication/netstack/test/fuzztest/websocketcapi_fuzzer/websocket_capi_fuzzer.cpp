@@ -31,14 +31,15 @@
 namespace OHOS {
 namespace NetStack {
 namespace WebSocketClient {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 size_t g_baseFuzzSize = 0;
 size_t g_baseFuzzPos = 0;
 constexpr size_t STR_LEN = 255;
 const int32_t LWS_CLOSE_STATUS_NORMAL = 1000;
-template <class T> T GetData()
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_baseFuzzData == nullptr || g_baseFuzzSize <= g_baseFuzzPos || objectSize > g_baseFuzzSize - g_baseFuzzPos) {
         return object;
@@ -51,7 +52,7 @@ template <class T> T GetData()
     return object;
 }
 
-void SetGlobalFuzzData(const uint8_t *data, size_t size)
+void SetGlobalFuzzData(const uint8_t* data, size_t size)
 {
     g_baseFuzzData = data;
     g_baseFuzzSize = size;
@@ -73,14 +74,14 @@ std::string GetStringFromData(int strlen)
     return str;
 }
 
-void SetAddHeaderTest(const uint8_t *data, size_t size)
+void SetAddHeaderTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
     std::string str = GetStringFromData(STR_LEN);
-    struct WebSocket *client = nullptr;
+    struct WebSocket* client = nullptr;
     struct WebSocket_Header header1;
     header1.fieldName = str.c_str();
     header1.fieldValue = str.c_str();
@@ -88,61 +89,61 @@ void SetAddHeaderTest(const uint8_t *data, size_t size)
     OH_WebSocketClient_AddHeader(client, header1);
 }
 
-void SetRequestOptionsTest(const uint8_t *data, size_t size)
+void SetRequestOptionsTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
-    struct WebSocket *client = new WebSocket();
-    const char *url1 = "www.baidu.com";
+    struct WebSocket* client = new WebSocket();
+    const char* url1 = "www.baidu.com";
 
     OH_WebSocketClient_Connect(client, url1, client->requestOptions);
 }
 
-void SetConnectUrlTest(const uint8_t *data, size_t size)
+void SetConnectUrlTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
     std::string str = GetStringFromData(STR_LEN);
-    struct WebSocket *client = new WebSocket();
-    const char *url1 = str.c_str();
+    struct WebSocket* client = new WebSocket();
+    const char* url1 = str.c_str();
     OH_WebSocketClient_Connect(client, url1, client->requestOptions);
 }
 
-void SetSendDataTest(const uint8_t *data, size_t size)
+void SetSendDataTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
-    struct WebSocket *client = new WebSocket();
-    const char *senddata = "Hello, world,websocket!";
+    struct WebSocket* client = new WebSocket();
+    const char* senddata = "Hello, world,websocket!";
     int32_t sendLength = std::strlen(senddata);
-    OH_WebSocketClient_Send(client, const_cast<char *>(senddata), sendLength);
+    OH_WebSocketClient_Send(client, const_cast<char*>(senddata), sendLength);
 }
 
-void SetSendDataLengthTest(const uint8_t *data, size_t size)
+void SetSendDataLengthTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
-    struct WebSocket *client = new WebSocket();
-    const char *senddata = "Hello, world,websocket!";
+    struct WebSocket* client = new WebSocket();
+    const char* senddata = "Hello, world,websocket!";
     int32_t sendLength = size;
-    OH_WebSocketClient_Send(client, const_cast<char *>(senddata), sendLength);
+    OH_WebSocketClient_Send(client, const_cast<char*>(senddata), sendLength);
 }
 
-void SetCloseOptionTest(const uint8_t *data, size_t size)
+void SetCloseOptionTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size < 1)) {
         return;
     }
     SetGlobalFuzzData(data, size);
-    struct WebSocket *client = new WebSocket();
+    struct WebSocket* client = new WebSocket();
 
     struct WebSocket_CloseOption CloseOption;
     CloseOption.code = LWS_CLOSE_STATUS_NORMAL;
@@ -155,7 +156,7 @@ void SetCloseOptionTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetStack::WebSocketClient::SetAddHeaderTest(data, size);

@@ -38,7 +38,7 @@ struct ResMgrDataContext {
     bool bValue_;
     uint32_t colorValue_;
 
-    typedef napi_value (*CreateNapiValue)(napi_env env, ResMgrDataContext &context);
+    typedef napi_value (*CreateNapiValue)(napi_env env, ResMgrDataContext& context);
     CreateNapiValue createValueFunc_;
     std::string value_;
     std::vector<std::string> arrayValue_;
@@ -63,11 +63,13 @@ struct ResMgrDataContext {
     std::shared_ptr<ResourceManager::Resource> resource_;
     std::shared_ptr<ResConfig> overrideResConfig_;
 
-    ResMgrDataContext() : work_(nullptr), resId_(0), param_(0), iValue_(0), fValue_(0.0f), bValue_(false),
-        colorValue_(0), createValueFunc_(nullptr), len_(0), deferred_(nullptr), callbackRef_(nullptr), success_(true),
-        errCode_(0), density_(0), iconType_(0), symbolValue_(0) {}
+    ResMgrDataContext()
+        : work_(nullptr), resId_(0), param_(0), iValue_(0), fValue_(0.0f), bValue_(false), colorValue_(0),
+          createValueFunc_(nullptr), len_(0), deferred_(nullptr), callbackRef_(nullptr), success_(true), errCode_(0),
+          density_(0), iconType_(0), symbolValue_(0)
+    {}
 
-    void SetErrorMsg(const std::string &msg, bool withResId = false, int32_t errCode = 0)
+    void SetErrorMsg(const std::string& msg, bool withResId = false, int32_t errCode = 0)
     {
         errMsg_ = msg;
         success_ = false;
@@ -83,8 +85,8 @@ struct ResMgrDataContext {
     {
         GET_PARAMS(env, info, 2); // 2 means get two params
 
-        std::shared_ptr<ResourceManagerAddon> *addonPtr = nullptr;
-        napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&addonPtr));
+        std::shared_ptr<ResourceManagerAddon>* addonPtr = nullptr;
+        napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void**>(&addonPtr));
         if (status != napi_ok) {
             HiLog::Error(LABEL, "Failed to unwrap");
             return nullptr;

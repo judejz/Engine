@@ -95,7 +95,6 @@ HWTEST_F(FormRenderTest, FormRenderTest001, TestSize.Level1)
     formRendererGroup->UpdateConfiguration(nullptr);
     EXPECT_FALSE(isEmpty);
 
-
     /**
      * @tc.steps: step3. call formRenderer's AddForm
      * @tc.expected: step3. uiContent's relevant methods are called & formRenderer's property are set
@@ -109,9 +108,10 @@ HWTEST_F(FormRenderTest, FormRenderTest001, TestSize.Level1)
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), UpdateFormSharedImage(_)).WillOnce(Return());
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), UpdateFormData(_)).WillOnce(Return());
 
-    EXPECT_CALL(*((MockUIContent *)(formRenderer->uiContent_.get())),
-        PreInitializeForm(An<OHOS::Rosen::Window *>(), "", _)).WillOnce(Return());
-    EXPECT_CALL(*((MockUIContent *)(formRenderer->uiContent_.get())), RunFormPage()).Times(Exactly(1));
+    EXPECT_CALL(
+        *((MockUIContent*)(formRenderer->uiContent_.get())), PreInitializeForm(An<OHOS::Rosen::Window*>(), "", _))
+        .WillOnce(Return());
+    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), RunFormPage()).Times(Exactly(1));
 
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), SetActionEventHandler(_)).WillOnce(Return());
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), SetErrorEventHandler(_)).WillOnce(Return());
@@ -199,7 +199,8 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
     OHOS::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
-    auto formRenderer = formRendererGroup->formRenderer_;;
+    auto formRenderer = formRendererGroup->formRenderer_;
+    ;
     EXPECT_TRUE(formRenderer);
     formRenderer->uiContent_ = UIContent::Create(nullptr, nullptr);
     EXPECT_TRUE(formRenderer->uiContent_);
@@ -223,8 +224,9 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
     renderDelegate->SetErrorEventHandler(std::move(onError));
 
     std::string onSurfaceChangeEventKey;
-    auto onSurfaceChange = [&onSurfaceChangeEventKey](float /* width */,
-                        float /* height */, float /* borderWidth */) { onSurfaceChangeEventKey = CHECK_KEY; };
+    auto onSurfaceChange = [&onSurfaceChangeEventKey](float /* width */, float /* height */, float /* borderWidth */) {
+        onSurfaceChangeEventKey = CHECK_KEY;
+    };
     renderDelegate->SetSurfaceChangeEventHandler(std::move(onSurfaceChange));
 
     /**
@@ -236,9 +238,10 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), UpdateFormSharedImage(_)).WillOnce(Return());
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), UpdateFormData(_)).WillOnce(Return());
 
-    EXPECT_CALL(*((MockUIContent *)(formRenderer->uiContent_.get())),
-        PreInitializeForm(An<OHOS::Rosen::Window *>(), "", _)).WillOnce(Return());
-    EXPECT_CALL(*((MockUIContent *)(formRenderer->uiContent_.get())), RunFormPage()).Times(Exactly(1));
+    EXPECT_CALL(
+        *((MockUIContent*)(formRenderer->uiContent_.get())), PreInitializeForm(An<OHOS::Rosen::Window*>(), "", _))
+        .WillOnce(Return());
+    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), RunFormPage()).Times(Exactly(1));
 
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), SetActionEventHandler(_)).WillOnce(Return());
     EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), SetErrorEventHandler(_)).WillOnce(Return());
@@ -291,8 +294,7 @@ HWTEST_F(FormRenderTest, FormRenderTest002, TestSize.Level1)
      * @tc.expected: step4. uiContent.ProcessPointerEvent has been called
      */
     std::shared_ptr<OHOS::MMI::PointerEvent> event;
-    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), ProcessPointerEvent(event))
-        .WillOnce(Return(true));
+    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), ProcessPointerEvent(event)).WillOnce(Return(true));
     SerializedGesture serializedGesture;
     formRendererDispatcher->DispatchPointerEvent(event, serializedGesture);
     std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -429,7 +431,8 @@ HWTEST_F(FormRenderTest, FormRenderTest010, TestSize.Level1)
     want.SetParam(FORM_RENDERER_PROCESS_ON_ADD_SURFACE, renderDelegate->AsObject());
     OHOS::AppExecFwk::FormJsInfo formJsInfo;
     formRendererGroup->AddForm(want, formJsInfo);
-    auto formRenderer = formRendererGroup->formRenderer_;;
+    auto formRenderer = formRendererGroup->formRenderer_;
+    ;
     EXPECT_TRUE(formRenderer);
     formRenderer->RunFormPage(want, formJsInfo);
     formRenderer->uiContent_ = UIContent::Create(nullptr, nullptr);
@@ -548,7 +551,7 @@ HWTEST_F(FormRenderTest, FormRenderTest014, TestSize.Level1)
     EXPECT_TRUE(formRenderer);
     formRenderer->uiContent_ = UIContent::Create(nullptr, nullptr);
     EXPECT_TRUE(formRenderer->uiContent_);
-    FormRenderDelegateRecipient::RemoteDiedHandler handler = [](){};
+    FormRenderDelegateRecipient::RemoteDiedHandler handler = []() {};
     auto formRenderDelegateRecipient = new FormRenderDelegateRecipient(handler);
     formRenderDelegateRecipient->OnRemoteDied(nullptr);
     formRenderDelegateRecipient->OnRemoteDied(renderDelegate->AsObject());
@@ -765,7 +768,8 @@ HWTEST_F(FormRenderTest, FormRenderTest021, TestSize.Level1)
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
     std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
-    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode()).Times(Exactly(2))
+    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode())
+        .Times(Exactly(2))
         .WillOnce(Return(rsNode));
     formRenderer->OnSurfaceReuse(formJsInfo);
 }
@@ -799,8 +803,9 @@ HWTEST_F(FormRenderTest, FormRenderTest022, TestSize.Level1)
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
     std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
-    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode()).Times(Exactly(2)).
-        WillOnce(Return(rsNode));
+    EXPECT_CALL(*((MockUIContent*)(formRenderer->uiContent_.get())), GetFormRootNode())
+        .Times(Exactly(2))
+        .WillOnce(Return(rsNode));
     formRenderer->OnSurfaceDetach();
 }
 

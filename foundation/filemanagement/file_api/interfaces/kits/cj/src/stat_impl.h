@@ -35,7 +35,10 @@ constexpr int S_PREMISSION = 00000777;
 
 class StatImpl : public OHOS::FFI::FFIData {
 public:
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+    OHOS::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
 
     explicit StatImpl(uv_stat_t stat) : real_(std::move(stat)) {}
 
@@ -132,7 +135,7 @@ private:
     }
 };
 
-}
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS
 #endif // OHOS_FILE_FS_STAT_IMPL_H

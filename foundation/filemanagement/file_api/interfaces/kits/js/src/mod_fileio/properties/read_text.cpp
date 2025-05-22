@@ -124,8 +124,8 @@ napi_value ReadText::Sync(napi_env env, napi_callback_info info)
     return NVal::CreateUTF8String(env, readbuf.get(), ret).val_;
 }
 
-static UniError AsyncExec(const std::string &path, std::shared_ptr<AsyncReadTextArg> arg, int64_t position,
-    bool hasLen, size_t len)
+static UniError AsyncExec(
+    const std::string& path, std::shared_ptr<AsyncReadTextArg> arg, int64_t position, bool hasLen, size_t len)
 {
     if (arg == nullptr) {
         return UniError(ENOMEM);
@@ -190,10 +190,8 @@ napi_value ReadText::Async(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    auto cbExec =
-        [path = string(path.get()), arg, position = position, hasLen = hasLen, len = len](napi_env env) -> UniError {
-        return AsyncExec(path, arg, position, hasLen, len);
-    };
+    auto cbExec = [path = string(path.get()), arg, position = position, hasLen = hasLen, len = len](
+                      napi_env env) -> UniError { return AsyncExec(path, arg, position, hasLen, len); };
 
     auto cbComplete = [arg](napi_env env, UniError err) -> NVal {
         if (err) {
@@ -204,8 +202,8 @@ napi_value ReadText::Async(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-        !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule("FileIOReadText", cbExec, cbComplete).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD)]);

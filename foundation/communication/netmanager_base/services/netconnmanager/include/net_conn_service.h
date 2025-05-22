@@ -67,13 +67,13 @@ class NetConnService : public SystemAbility,
 public:
     class NetConnListener : public EventFwk::CommonEventSubscriber {
     public:
-        NetConnListener(const EventFwk::CommonEventSubscribeInfo &subscribeInfo, EventReceiver receiver);
-        void OnReceiveEvent(const EventFwk::CommonEventData &data) override;
+        NetConnListener(const EventFwk::CommonEventSubscribeInfo& subscribeInfo, EventReceiver receiver);
+        void OnReceiveEvent(const EventFwk::CommonEventData& data) override;
 
     private:
         EventReceiver eventReceiver_;
     };
-    static std::shared_ptr<NetConnService> &GetInstance()
+    static std::shared_ptr<NetConnService>& GetInstance()
     {
         static std::shared_ptr<NetConnService> instance = std::make_shared<NetConnService>();
         return instance;
@@ -106,8 +106,8 @@ public:
      *
      * @return function result
      */
-    int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident, const std::set<NetCap> &netCaps,
-                                uint32_t &supplierId) override;
+    int32_t RegisterNetSupplier(NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps,
+        uint32_t& supplierId) override;
 
     /**
      * The interface is unregister the network
@@ -126,7 +126,7 @@ public:
      *
      * @return Returns 0, unregister the network successfully, otherwise it will fail
      */
-    int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback> &callback) override;
+    int32_t RegisterNetSupplierCallback(uint32_t supplierId, const sptr<INetSupplierCallback>& callback) override;
 
     /**
      * Register net connection callback
@@ -147,8 +147,8 @@ public:
      *
      * @return Returns 0, successfully register net connection callback, otherwise it will failed
      */
-    int32_t RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> callback,
-                                    const uint32_t &timeoutMS) override;
+    int32_t RegisterNetConnCallback(const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback> callback,
+        const uint32_t& timeoutMS) override;
 
     /**
      * Request net connection callback by NetSpecifier
@@ -160,15 +160,15 @@ public:
      * @return Returns 0, successfully register net connection callback, otherwise it will failed
      */
     int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback,
-                                    const uint32_t timeoutMS) override;
+        const uint32_t timeoutMS) override;
     /**
      * Unregister net connection callback
      *
      * @return Returns 0, successfully unregister net connection callback, otherwise it will fail
      */
-    int32_t UnregisterNetConnCallback(const sptr<INetConnCallback> &callback) override;
+    int32_t UnregisterNetConnCallback(const sptr<INetConnCallback>& callback) override;
 
-    int32_t UpdateNetStateForTest(const sptr<NetSpecifier> &netSpecifier, int32_t netState) override;
+    int32_t UpdateNetStateForTest(const sptr<NetSpecifier>& netSpecifier, int32_t netState) override;
     /**
      * The interface is update network connection status information
      *
@@ -177,7 +177,7 @@ public:
      *
      * @return Returns 0, successfully update the network connection status information, otherwise it will fail
      */
-    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo) override;
+    int32_t UpdateNetSupplierInfo(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo) override;
 
     /**
      * The interface is update network link attribute information
@@ -187,7 +187,7 @@ public:
      *
      * @return Returns 0, successfully update the network link attribute information, otherwise it will fail
      */
-    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo) override;
+    int32_t UpdateNetLinkInfo(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo) override;
 
     /**
      * The interface names which NetBearType is equal than bearerType
@@ -196,7 +196,7 @@ public:
      * @param ifaceNames save the obtained ifaceNames
      * @return Returns 0, successfully get the network link attribute iface name, otherwise it will fail
      */
-    int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string> &ifaceNames) override;
+    int32_t GetIfaceNames(NetBearType bearerType, std::list<std::string>& ifaceNames) override;
 
     /**
      * The interface is get the iface name for network
@@ -206,7 +206,7 @@ public:
      * @param ifaceName save the obtained ifaceName
      * @return Returns 0, successfully get the network link attribute iface name, otherwise it will fail
      */
-    int32_t GetIfaceNameByType(NetBearType bearerType, const std::string &ident, std::string &ifaceName) override;
+    int32_t GetIfaceNameByType(NetBearType bearerType, const std::string& ident, std::string& ifaceName) override;
 
     /**
      * The interface is to get all iface and ident maps
@@ -217,8 +217,8 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetIfaceNameIdentMaps(NetBearType bearerType,
-                                  SafeMap<std::string, std::string> &ifaceNameIdentMaps) override;
+    int32_t GetIfaceNameIdentMaps(
+        NetBearType bearerType, SafeMap<std::string, std::string>& ifaceNameIdentMaps) override;
 
     /**
      * register network detection return result method
@@ -227,7 +227,7 @@ public:
      * @param callback The callback of INetDetectionCallback interface
      * @return int32_t  Returns 0, unregister the network successfully, otherwise it will fail
      */
-    int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback) override;
+    int32_t RegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback) override;
 
     /**
      * unregister network detection return result method
@@ -236,7 +236,7 @@ public:
      * @param callback  The callback of INetDetectionCallback interface
      * @return int32_t  Returns 0, unregister the network successfully, otherwise it will fail
      */
-    int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback) override;
+    int32_t UnRegisterNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback) override;
 
     /**
      * The interface of network detection called by the application
@@ -245,15 +245,15 @@ public:
      * @return int32_t Whether the network probe is successful
      */
     int32_t NetDetection(int32_t netId) override;
-    int32_t GetDefaultNet(int32_t &netId) override;
-    int32_t HasDefaultNet(bool &flag) override;
-    int32_t GetAddressesByName(const std::string &host, int32_t netId, std::vector<INetAddr> &addrList) override;
-    int32_t GetAddressByName(const std::string &host, int32_t netId, INetAddr &addr) override;
-    int32_t GetSpecificNet(NetBearType bearerType, std::list<int32_t> &netIdList) override;
-    int32_t GetAllNets(std::list<int32_t> &netIdList) override;
-    int32_t GetSpecificUidNet(int32_t uid, int32_t &netId) override;
-    int32_t GetConnectionProperties(int32_t netId, NetLinkInfo &info) override;
-    int32_t GetNetCapabilities(int32_t netId, NetAllCapabilities &netAllCap) override;
+    int32_t GetDefaultNet(int32_t& netId) override;
+    int32_t HasDefaultNet(bool& flag) override;
+    int32_t GetAddressesByName(const std::string& host, int32_t netId, std::vector<INetAddr>& addrList) override;
+    int32_t GetAddressByName(const std::string& host, int32_t netId, INetAddr& addr) override;
+    int32_t GetSpecificNet(NetBearType bearerType, std::list<int32_t>& netIdList) override;
+    int32_t GetAllNets(std::list<int32_t>& netIdList) override;
+    int32_t GetSpecificUidNet(int32_t uid, int32_t& netId) override;
+    int32_t GetConnectionProperties(int32_t netId, NetLinkInfo& info) override;
+    int32_t GetNetCapabilities(int32_t netId, NetAllCapabilities& netAllCap) override;
     int32_t BindSocket(int32_t socketFd, int32_t netId) override;
     void HandleDetectionResult(uint32_t supplierId, NetDetectionStatus netState);
     int32_t RestrictBackgroundChanged(bool isRestrictBackground);
@@ -271,14 +271,14 @@ public:
      * @param args unused
      * @return Returns 0, successfully get dump info, otherwise it will fail
      */
-    int32_t Dump(int32_t fd, const std::vector<std::u16string> &args) override;
+    int32_t Dump(int32_t fd, const std::vector<std::u16string>& args) override;
     /**
      * Is default network metered
      *
      * @param save the metered state
      * @return Returns 0, Successfully get whether the default network is metered, otherwise it will fail
      */
-    int32_t IsDefaultNetMetered(bool &isMetered) override;
+    int32_t IsDefaultNetMetered(bool& isMetered) override;
 
     /**
      * Set http proxy server
@@ -286,7 +286,7 @@ public:
      * @param httpProxy the http proxy server
      * @return NETMANAGER_SUCCESS if OK, NET_CONN_ERR_HTTP_PROXY_INVALID if httpProxy is null string
      */
-    int32_t SetGlobalHttpProxy(const HttpProxy &httpProxy) override;
+    int32_t SetGlobalHttpProxy(const HttpProxy& httpProxy) override;
 
     /**
      * Get http proxy server
@@ -294,7 +294,7 @@ public:
      * @param httpProxy output param, the http proxy server
      * @return NETMANAGER_SUCCESS if OK, NET_CONN_ERR_NO_HTTP_PROXY if httpProxy is null string
      */
-    int32_t GetGlobalHttpProxy(HttpProxy &httpProxy) override;
+    int32_t GetGlobalHttpProxy(HttpProxy& httpProxy) override;
 
     /**
      * Obtains the default proxy settings.
@@ -308,7 +308,7 @@ public:
      * @param httpProxy output param, the http proxy server
      * @return Returns NETMANAGER_SUCCESS even if HttpProxy is empty
      */
-    int32_t GetDefaultHttpProxy(int32_t bindNetId, HttpProxy &httpProxy) override;
+    int32_t GetDefaultHttpProxy(int32_t bindNetId, HttpProxy& httpProxy) override;
 
     /**
      * Get net id by identifier
@@ -317,7 +317,7 @@ public:
      * @param netIdList output param, the net id list
      * @return NETMANAGER_SUCCESS if OK, ERR_NO_NET_IDENT if ident is null string
      */
-    int32_t GetNetIdByIdentifier(const std::string &ident, std::list<int32_t> &netIdList) override;
+    int32_t GetNetIdByIdentifier(const std::string& ident, std::list<int32_t>& netIdList) override;
 
     /**
      * Activate network timeout
@@ -335,32 +335,28 @@ public:
     int32_t NetDetectionForDnsHealth(int32_t netId, bool dnsHealthSuccess);
 
     int32_t SetAppNet(int32_t netId) override;
-    int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback> &callback) override;
-    int32_t GetNetInterfaceConfiguration(const std::string &iface, NetInterfaceConfiguration &config) override;
-    int32_t AddNetworkRoute(int32_t netId, const std::string &ifName,
-                            const std::string &destination, const std::string &nextHop) override;
-    int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName,
-                               const std::string &destination, const std::string &nextHop) override;
-    int32_t AddInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength) override;
-    int32_t DelInterfaceAddress(const std::string &ifName, const std::string &ipAddr,
-                                int32_t prefixLength) override;
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                         const std::string &ifName) override;
+    int32_t RegisterNetInterfaceCallback(const sptr<INetInterfaceStateCallback>& callback) override;
+    int32_t GetNetInterfaceConfiguration(const std::string& iface, NetInterfaceConfiguration& config) override;
+    int32_t AddNetworkRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop) override;
+    int32_t RemoveNetworkRoute(
+        int32_t netId, const std::string& ifName, const std::string& destination, const std::string& nextHop) override;
+    int32_t AddInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength) override;
+    int32_t DelInterfaceAddress(const std::string& ifName, const std::string& ipAddr, int32_t prefixLength) override;
+    int32_t AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) override;
+    int32_t DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) override;
     int32_t RegisterSlotType(uint32_t supplierId, int32_t type) override;
-    int32_t GetSlotType(std::string &type) override;
+    int32_t GetSlotType(std::string& type) override;
     int32_t FactoryResetNetwork() override;
-    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback) override;
+    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback) override;
     int32_t IsPreferCellularUrl(const std::string& url, bool& preferCellular) override;
     int32_t RegisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) override;
     int32_t UnregisterPreAirplaneCallback(const sptr<IPreAirplaneCallback> callback) override;
-    bool IsAddrInOtherNetwork(const std::string &ifaceName, int32_t netId, const INetAddr &netAddr);
-    bool IsIfaceNameInUse(const std::string &ifaceName, int32_t netId);
+    bool IsAddrInOtherNetwork(const std::string& ifaceName, int32_t netId, const INetAddr& netAddr);
+    bool IsIfaceNameInUse(const std::string& ifaceName, int32_t netId);
     int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId) override;
     std::string GetNetCapabilitiesAsString(const uint32_t supplierId);
-    int32_t EnableVnicNetwork(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids) override;
+    int32_t EnableVnicNetwork(const sptr<NetLinkInfo>& netLinkInfo, const std::set<int32_t>& uids) override;
     int32_t DisableVnicNetwork() override;
 
 private:
@@ -368,20 +364,20 @@ private:
     public:
         NetInterfaceStateCallback() = default;
         ~NetInterfaceStateCallback() = default;
-        int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int flags,
-                                          int scope) override;
-        int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName, int flags,
-                                          int scope) override;
-        int32_t OnInterfaceAdded(const std::string &iface) override;
-        int32_t OnInterfaceRemoved(const std::string &iface) override;
-        int32_t OnInterfaceChanged(const std::string &iface, bool up) override;
-        int32_t OnInterfaceLinkStateChanged(const std::string &iface, bool up) override;
-        int32_t OnRouteChanged(bool updated, const std::string &route, const std::string &gateway,
-                               const std::string &ifName) override;
-        int32_t OnDhcpSuccess(NetsysControllerCallback::DhcpResult &dhcpResult) override;
-        int32_t OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface) override;
+        int32_t OnInterfaceAddressUpdated(
+            const std::string& addr, const std::string& ifName, int flags, int scope) override;
+        int32_t OnInterfaceAddressRemoved(
+            const std::string& addr, const std::string& ifName, int flags, int scope) override;
+        int32_t OnInterfaceAdded(const std::string& iface) override;
+        int32_t OnInterfaceRemoved(const std::string& iface) override;
+        int32_t OnInterfaceChanged(const std::string& iface, bool up) override;
+        int32_t OnInterfaceLinkStateChanged(const std::string& iface, bool up) override;
+        int32_t OnRouteChanged(
+            bool updated, const std::string& route, const std::string& gateway, const std::string& ifName) override;
+        int32_t OnDhcpSuccess(NetsysControllerCallback::DhcpResult& dhcpResult) override;
+        int32_t OnBandwidthReachedLimit(const std::string& limitName, const std::string& iface) override;
 
-        int32_t RegisterInterfaceCallback(const sptr<INetInterfaceStateCallback> &callback);
+        int32_t RegisterInterfaceCallback(const sptr<INetInterfaceStateCallback>& callback);
 
     private:
         std::mutex mutex_;
@@ -389,8 +385,8 @@ private:
     };
 
 protected:
-    void OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
-    void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string &deviceId) override;
+    void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
+    void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
 
 private:
     enum RegisterType {
@@ -399,78 +395,76 @@ private:
         REQUEST,
     };
     bool Init();
-    void GetHttpUrlFromConfig(std::string &httpUrl);
-    std::list<sptr<NetSupplier>> GetNetSupplierFromList(NetBearType bearerType, const std::string &ident = "");
-    sptr<NetSupplier> GetNetSupplierFromList(NetBearType bearerType, const std::string &ident,
-                                             const std::set<NetCap> &netCaps);
-    int32_t ActivateNetwork(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> &callback,
-                            const uint32_t &timeoutMS, const int32_t registerType = REGISTER,
-                            const uint32_t callingUid = 0);
-    void CallbackForSupplier(sptr<NetSupplier> &supplier, CallbackType type);
-    void CallbackForAvailable(sptr<NetSupplier> &supplier, const sptr<INetConnCallback> &callback);
-    uint32_t FindBestNetworkForRequest(sptr<NetSupplier> &supplier, std::shared_ptr<NetActivate> &netActivateNetwork);
-    uint32_t FindInternalNetworkForRequest(std::shared_ptr<NetActivate> &netActivateNetwork,
-                                           sptr<NetSupplier> &supplier);
+    void GetHttpUrlFromConfig(std::string& httpUrl);
+    std::list<sptr<NetSupplier>> GetNetSupplierFromList(NetBearType bearerType, const std::string& ident = "");
+    sptr<NetSupplier> GetNetSupplierFromList(
+        NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps);
+    int32_t ActivateNetwork(const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback>& callback,
+        const uint32_t& timeoutMS, const int32_t registerType = REGISTER, const uint32_t callingUid = 0);
+    void CallbackForSupplier(sptr<NetSupplier>& supplier, CallbackType type);
+    void CallbackForAvailable(sptr<NetSupplier>& supplier, const sptr<INetConnCallback>& callback);
+    uint32_t FindBestNetworkForRequest(sptr<NetSupplier>& supplier, std::shared_ptr<NetActivate>& netActivateNetwork);
+    uint32_t FindInternalNetworkForRequest(
+        std::shared_ptr<NetActivate>& netActivateNetwork, sptr<NetSupplier>& supplier);
     void SendRequestToAllNetwork(std::shared_ptr<NetActivate> request, const uint32_t callingUid = 0);
     void SendBestScoreAllNetwork(uint32_t reqId, int32_t bestScore, uint32_t supplierId);
     void SendAllRequestToNetwork(sptr<NetSupplier> supplier);
     void FindBestNetworkForAllRequest();
-    void MakeDefaultNetWork(sptr<NetSupplier> &oldService, sptr<NetSupplier> &newService);
-    void NotFindBestSupplier(uint32_t reqId, const std::shared_ptr<NetActivate> &active,
-                             const sptr<NetSupplier> &supplier, const sptr<INetConnCallback> &callback);
+    void MakeDefaultNetWork(sptr<NetSupplier>& oldService, sptr<NetSupplier>& newService);
+    void NotFindBestSupplier(uint32_t reqId, const std::shared_ptr<NetActivate>& active,
+        const sptr<NetSupplier>& supplier, const sptr<INetConnCallback>& callback);
     void CreateDefaultRequest();
-    int32_t RegUnRegNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback> &callback, bool isReg);
+    int32_t RegUnRegNetDetectionCallback(int32_t netId, const sptr<INetDetectionCallback>& callback, bool isReg);
     int32_t GenerateNetId();
     int32_t GenerateInternalNetId();
-    bool FindSameCallback(const sptr<INetConnCallback> &callback, uint32_t &reqId);
-    bool FindSameCallback(const sptr<INetConnCallback> &callback, uint32_t &reqId, RegisterType &registerType);
-    void GetDumpMessage(std::string &message);
+    bool FindSameCallback(const sptr<INetConnCallback>& callback, uint32_t& reqId);
+    bool FindSameCallback(const sptr<INetConnCallback>& callback, uint32_t& reqId, RegisterType& registerType);
+    void GetDumpMessage(std::string& message);
     sptr<NetSupplier> FindNetSupplier(uint32_t supplierId);
-    int32_t RegisterNetSupplierAsync(NetBearType bearerType, const std::string &ident, const std::set<NetCap> &netCaps,
-                                     uint32_t &supplierId);
+    int32_t RegisterNetSupplierAsync(
+        NetBearType bearerType, const std::string& ident, const std::set<NetCap>& netCaps, uint32_t& supplierId);
     int32_t UnregisterNetSupplierAsync(uint32_t supplierId);
-    int32_t RegisterNetSupplierCallbackAsync(uint32_t supplierId, const sptr<INetSupplierCallback> &callback);
-    int32_t RegisterNetConnCallbackAsync(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> &callback,
-                                         const uint32_t &timeoutMS, const uint32_t callingUid);
-    int32_t RequestNetConnectionAsync(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> &callback,
-                                         const uint32_t &timeoutMS, const uint32_t callingUid);
-    int32_t UnregisterNetConnCallbackAsync(const sptr<INetConnCallback> &callback, const uint32_t callingUid);
-    int32_t RegUnRegNetDetectionCallbackAsync(int32_t netId, const sptr<INetDetectionCallback> &callback, bool isReg);
-    int32_t UpdateNetStateForTestAsync(const sptr<NetSpecifier> &netSpecifier, int32_t netState);
-    int32_t UpdateNetSupplierInfoAsync(uint32_t supplierId, const sptr<NetSupplierInfo> &netSupplierInfo);
-    int32_t UpdateNetLinkInfoAsync(uint32_t supplierId, const sptr<NetLinkInfo> &netLinkInfo);
+    int32_t RegisterNetSupplierCallbackAsync(uint32_t supplierId, const sptr<INetSupplierCallback>& callback);
+    int32_t RegisterNetConnCallbackAsync(const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback>& callback,
+        const uint32_t& timeoutMS, const uint32_t callingUid);
+    int32_t RequestNetConnectionAsync(const sptr<NetSpecifier>& netSpecifier, const sptr<INetConnCallback>& callback,
+        const uint32_t& timeoutMS, const uint32_t callingUid);
+    int32_t UnregisterNetConnCallbackAsync(const sptr<INetConnCallback>& callback, const uint32_t callingUid);
+    int32_t RegUnRegNetDetectionCallbackAsync(int32_t netId, const sptr<INetDetectionCallback>& callback, bool isReg);
+    int32_t UpdateNetStateForTestAsync(const sptr<NetSpecifier>& netSpecifier, int32_t netState);
+    int32_t UpdateNetSupplierInfoAsync(uint32_t supplierId, const sptr<NetSupplierInfo>& netSupplierInfo);
+    int32_t UpdateNetLinkInfoAsync(uint32_t supplierId, const sptr<NetLinkInfo>& netLinkInfo);
     int32_t NetDetectionAsync(int32_t netId);
     int32_t RestrictBackgroundChangedAsync(bool restrictBackground);
     int32_t UpdateSupplierScoreAsync(NetBearType bearerType, bool isBetter, uint32_t& supplierId);
-    void SendHttpProxyChangeBroadcast(const HttpProxy &httpProxy);
+    void SendHttpProxyChangeBroadcast(const HttpProxy& httpProxy);
     void RequestAllNetworkExceptDefault();
-    void LoadGlobalHttpProxy(HttpProxy &httpProxy);
-    void UpdateGlobalHttpProxy(const HttpProxy &httpProxy);
+    void LoadGlobalHttpProxy(HttpProxy& httpProxy);
+    void UpdateGlobalHttpProxy(const HttpProxy& httpProxy);
     void ActiveHttpProxy();
-    void DecreaseNetConnCallbackCntForUid(const uint32_t callingUid,
-        const RegisterType registerType = REGISTER);
-    int32_t IncreaseNetConnCallbackCntForUid(const uint32_t callingUid,
-        const RegisterType registerType = REGISTER);
+    void DecreaseNetConnCallbackCntForUid(const uint32_t callingUid, const RegisterType registerType = REGISTER);
+    int32_t IncreaseNetConnCallbackCntForUid(const uint32_t callingUid, const RegisterType registerType = REGISTER);
 
     void OnNetSysRestart();
 
     bool IsSupplierMatchRequestAndNetwork(sptr<NetSupplier> ns);
     std::vector<std::string> GetPreferredUrl();
-    bool IsValidDecValue(const std::string &inputValue);
+    bool IsValidDecValue(const std::string& inputValue);
     int32_t GetDelayNotifyTime();
     int32_t NetDetectionForDnsHealthSync(int32_t netId, bool dnsHealthSuccess);
     std::vector<sptr<NetSupplier>> FindSupplierWithInternetByBearerType(NetBearType bearerType);
-    int32_t GetCallingUserId(int32_t &userId);
+    int32_t GetCallingUserId(int32_t& userId);
     inline bool IsPrimaryUserId(const int32_t userId)
     {
         return userId == PRIMARY_USER_ID;
     }
     uint32_t FindSupplierToReduceScore(std::vector<sptr<NetSupplier>>& suppliers, uint32_t& supplierId);
-    int32_t EnableVnicNetworkAsync(const sptr<NetLinkInfo> &netLinkInfo, const std::set<int32_t> &uids);
+    int32_t EnableVnicNetworkAsync(const sptr<NetLinkInfo>& netLinkInfo, const std::set<int32_t>& uids);
     int32_t DisableVnicNetworkAsync();
 
     // for NET_CAPABILITY_INTERNAL_DEFAULT
     bool IsInRequestNetUids(int32_t uid);
+
 private:
     enum ServiceRunningState {
         STATE_STOPPED = 0,
@@ -513,38 +507,38 @@ private:
 private:
     class ConnCallbackDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
-        explicit ConnCallbackDeathRecipient(NetConnService &client) : client_(client) {}
+        explicit ConnCallbackDeathRecipient(NetConnService& client) : client_(client) {}
         ~ConnCallbackDeathRecipient() override = default;
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) override
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) override
         {
             client_.OnRemoteDied(remote);
         }
 
     private:
-        NetConnService &client_;
+        NetConnService& client_;
     };
     class NetSupplierCallbackDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
-        explicit NetSupplierCallbackDeathRecipient(NetConnService &client) : client_(client) {}
+        explicit NetSupplierCallbackDeathRecipient(NetConnService& client) : client_(client) {}
         ~NetSupplierCallbackDeathRecipient() override = default;
-        void OnRemoteDied(const wptr<IRemoteObject> &remote) override
+        void OnRemoteDied(const wptr<IRemoteObject>& remote) override
         {
             client_.OnNetSupplierRemoteDied(remote);
         }
- 
+
     private:
-        NetConnService &client_;
+        NetConnService& client_;
     };
- 
-    void OnRemoteDied(const wptr<IRemoteObject> &remoteObject);
-    void OnNetSupplierRemoteDied(const wptr<IRemoteObject> &remoteObject);
-    void AddClientDeathRecipient(const sptr<INetConnCallback> &callback);
-    void AddNetSupplierDeathRecipient(const sptr<INetSupplierCallback> &callback);
-    void RemoveNetSupplierDeathRecipient(const sptr<INetSupplierCallback> &callback);
-    void RemoveClientDeathRecipient(const sptr<INetConnCallback> &callback);
+
+    void OnRemoteDied(const wptr<IRemoteObject>& remoteObject);
+    void OnNetSupplierRemoteDied(const wptr<IRemoteObject>& remoteObject);
+    void AddClientDeathRecipient(const sptr<INetConnCallback>& callback);
+    void AddNetSupplierDeathRecipient(const sptr<INetSupplierCallback>& callback);
+    void RemoveNetSupplierDeathRecipient(const sptr<INetSupplierCallback>& callback);
+    void RemoveClientDeathRecipient(const sptr<INetConnCallback>& callback);
     void RemoveALLClientDeathRecipient();
-    void OnReceiveEvent(const EventFwk::CommonEventData &data);
-    void SubscribeCommonEvent(const std::string &eventName, EventReceiver receiver);
+    void OnReceiveEvent(const EventFwk::CommonEventData& data);
+    void SubscribeCommonEvent(const std::string& eventName, EventReceiver receiver);
     std::mutex remoteMutex_;
     sptr<IRemoteObject::DeathRecipient> deathRecipient_ = nullptr;
     sptr<IRemoteObject::DeathRecipient> netSuplierDeathRecipient_ = nullptr;

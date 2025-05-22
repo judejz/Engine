@@ -22,7 +22,7 @@ namespace OHOS {
 namespace Rosen {
 class RSCanvasListener {
 public:
-    explicit RSCanvasListener(Drawing::Canvas &canvas) : canvas_(canvas) {}
+    explicit RSCanvasListener(Drawing::Canvas& canvas) : canvas_(canvas) {}
     virtual ~RSCanvasListener() = default;
     virtual void Draw() {}
     virtual bool IsValid() const
@@ -30,7 +30,7 @@ public:
         return false;
     }
 
-    virtual const char *Name() const
+    virtual const char* Name() const
     {
         return "RSCanvasListener";
     }
@@ -48,8 +48,8 @@ public:
     virtual void DrawPath(const Drawing::Path& path) {};
     virtual void DrawBackground(const Drawing::Brush& brush) {};
     virtual void DrawShadow(const Drawing::Path& path, const Drawing::Point3& planeParams,
-        const Drawing::Point3& devLightPos, Drawing::scalar lightRadius,
-        Drawing::Color ambientColor, Drawing::Color spotColor, Drawing::ShadowFlags flag) {};
+        const Drawing::Point3& devLightPos, Drawing::scalar lightRadius, Drawing::Color ambientColor,
+        Drawing::Color spotColor, Drawing::ShadowFlags flag) {};
     virtual void DrawShadowStyle(const Drawing::Path& path, const Drawing::Point3& planeParams,
         const Drawing::Point3& devLightPos, Drawing::scalar lightRadius, Drawing::Color ambientColor,
         Drawing::Color spotColor, Drawing::ShadowFlags flag, bool isLimitElevation) {};
@@ -58,13 +58,13 @@ public:
 
     // image
     virtual void DrawBitmap(const Drawing::Bitmap& bitmap, const Drawing::scalar px, const Drawing::scalar py) {};
-    virtual void DrawImage(const Drawing::Image& image,
-        const Drawing::scalar px, const Drawing::scalar py, const Drawing::SamplingOptions& sampling) {};
-    virtual void DrawImageRect(const Drawing::Image& image,
-        const Drawing::Rect& src, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling,
+    virtual void DrawImage(const Drawing::Image& image, const Drawing::scalar px, const Drawing::scalar py,
+        const Drawing::SamplingOptions& sampling) {};
+    virtual void DrawImageRect(const Drawing::Image& image, const Drawing::Rect& src, const Drawing::Rect& dst,
+        const Drawing::SamplingOptions& sampling,
         Drawing::SrcRectConstraint constraint = Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT) {};
-    virtual void DrawImageRect(const Drawing::Image& image,
-        const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) {};
+    virtual void DrawImageRect(
+        const Drawing::Image& image, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) {};
     virtual void DrawPicture(const Drawing::Picture& picture) {};
 
     virtual void Clear(Drawing::ColorQuad color) {};
@@ -76,7 +76,7 @@ public:
     virtual void DetachBrush() {};
 
 protected:
-    Drawing::Canvas &canvas_;
+    Drawing::Canvas& canvas_;
 };
 } // namespace Rosen
 } // namespace OHOS

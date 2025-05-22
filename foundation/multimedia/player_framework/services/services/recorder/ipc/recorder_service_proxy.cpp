@@ -19,12 +19,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderServiceProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-RecorderServiceProxy::RecorderServiceProxy(const sptr<IRemoteObject> &impl)
+RecorderServiceProxy::RecorderServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardRecorderService>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -35,7 +35,7 @@ RecorderServiceProxy::~RecorderServiceProxy()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t RecorderServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t RecorderServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -46,13 +46,13 @@ int32_t RecorderServiceProxy::SetListenerObject(const sptr<IRemoteObject> &objec
 
     (void)data.WriteRemoteObject(object);
     int error = Remote()->SendRequest(SET_LISTENER_OBJ, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetListenerObject failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetListenerObject failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetVideoSource(VideoSourceType source, int32_t &sourceId)
+int32_t RecorderServiceProxy::SetVideoSource(VideoSourceType source, int32_t& sourceId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -63,8 +63,8 @@ int32_t RecorderServiceProxy::SetVideoSource(VideoSourceType source, int32_t &so
 
     data.WriteInt32(source);
     int error = Remote()->SendRequest(SET_VIDEO_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoSource failed, error: %{public}d", error);
 
     sourceId = reply.ReadInt32();
     return reply.ReadInt32();
@@ -82,8 +82,8 @@ int32_t RecorderServiceProxy::SetVideoEncoder(int32_t sourceId, VideoCodecFormat
     data.WriteInt32(sourceId);
     data.WriteInt32(encoder);
     int error = Remote()->SendRequest(SET_VIDEO_ENCODER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoEncoder failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoEncoder failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -101,8 +101,8 @@ int32_t RecorderServiceProxy::SetVideoSize(int32_t sourceId, int32_t width, int3
     data.WriteInt32(width);
     data.WriteInt32(height);
     int error = Remote()->SendRequest(SET_VIDEO_SIZE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoSize failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoSize failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -119,8 +119,8 @@ int32_t RecorderServiceProxy::SetVideoFrameRate(int32_t sourceId, int32_t frameR
     data.WriteInt32(sourceId);
     data.WriteInt32(frameRate);
     int error = Remote()->SendRequest(SET_VIDEO_FARAME_RATE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoFrameRate failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoFrameRate failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -137,8 +137,8 @@ int32_t RecorderServiceProxy::SetVideoEncodingBitRate(int32_t sourceId, int32_t 
     data.WriteInt32(sourceId);
     data.WriteInt32(rate);
     int error = Remote()->SendRequest(SET_VIDEO_ENCODING_BIT_RATE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoEncodingBitRate failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoEncodingBitRate failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -155,8 +155,8 @@ int32_t RecorderServiceProxy::SetVideoIsHdr(int32_t sourceId, bool isHdr)
     data.WriteInt32(sourceId);
     data.WriteBool(isHdr);
     int error = Remote()->SendRequest(SET_VIDEO_IS_HDR, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoIsHdr failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoIsHdr failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -173,8 +173,8 @@ int32_t RecorderServiceProxy::SetVideoEnableTemporalScale(int32_t sourceId, bool
     data.WriteInt32(sourceId);
     data.WriteBool(enableTemporalScale);
     int error = Remote()->SendRequest(SET_VIDEO_ENABLE_TEMPORAL_SCALE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoEnableTemporalScale failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoEnableTemporalScale failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -190,13 +190,13 @@ int32_t RecorderServiceProxy::SetMetaConfigs(int32_t sourceId)
 
     data.WriteInt32(sourceId);
     int error = Remote()->SendRequest(SET_META_CONFIGS, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMetaConfigs failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMetaConfigs failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetMetaSource(MetaSourceType source, int32_t &sourceId)
+int32_t RecorderServiceProxy::SetMetaSource(MetaSourceType source, int32_t& sourceId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -207,14 +207,14 @@ int32_t RecorderServiceProxy::SetMetaSource(MetaSourceType source, int32_t &sour
 
     data.WriteInt32(source);
     int error = Remote()->SendRequest(SET_META_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMetaSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMetaSource failed, error: %{public}d", error);
 
     sourceId = reply.ReadInt32();
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetMetaMimeType(int32_t sourceId, const std::string_view &type)
+int32_t RecorderServiceProxy::SetMetaMimeType(int32_t sourceId, const std::string_view& type)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -226,13 +226,13 @@ int32_t RecorderServiceProxy::SetMetaMimeType(int32_t sourceId, const std::strin
     data.WriteInt32(sourceId);
     data.WriteCString(type.data());
     int error = Remote()->SendRequest(SET_META_MIME_TYPE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMetaMimeType failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMetaMimeType failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetMetaTimedKey(int32_t sourceId, const std::string_view &timedKey)
+int32_t RecorderServiceProxy::SetMetaTimedKey(int32_t sourceId, const std::string_view& timedKey)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -244,13 +244,13 @@ int32_t RecorderServiceProxy::SetMetaTimedKey(int32_t sourceId, const std::strin
     data.WriteInt32(sourceId);
     data.WriteCString(timedKey.data());
     int error = Remote()->SendRequest(SET_META_TIMED_KEY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMetaTimedKey failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMetaTimedKey failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view &srcTrackMime)
+int32_t RecorderServiceProxy::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view& srcTrackMime)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -262,8 +262,8 @@ int32_t RecorderServiceProxy::SetMetaSourceTrackMime(int32_t sourceId, const std
     data.WriteInt32(sourceId);
     data.WriteCString(srcTrackMime.data());
     int error = Remote()->SendRequest(SET_META_TRACK_SRC_MIME_TYPE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMetaSourceTrackMime failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMetaSourceTrackMime failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -280,8 +280,8 @@ int32_t RecorderServiceProxy::SetCaptureRate(int32_t sourceId, double fps)
     data.WriteInt32(sourceId);
     data.WriteDouble(fps);
     int error = Remote()->SendRequest(SET_CAPTURE_RATE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetCaptureRate failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetCaptureRate failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -297,8 +297,7 @@ sptr<OHOS::Surface> RecorderServiceProxy::GetSurface(int32_t sourceId)
 
     data.WriteInt32(sourceId);
     int error = Remote()->SendRequest(GET_SURFACE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr,
-        "GetSurface failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr, "GetSurface failed, error: %{public}d", error);
 
     sptr<IRemoteObject> object = reply.ReadRemoteObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to read surface object");
@@ -320,8 +319,7 @@ sptr<OHOS::Surface> RecorderServiceProxy::GetMetaSurface(int32_t sourceId)
 
     data.WriteInt32(sourceId);
     int error = Remote()->SendRequest(GET_META_SURFACE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr,
-        "GetMetaSurface failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, nullptr, "GetMetaSurface failed, error: %{public}d", error);
 
     sptr<IRemoteObject> object = reply.ReadRemoteObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "failed to read surface object");
@@ -332,7 +330,7 @@ sptr<OHOS::Surface> RecorderServiceProxy::GetMetaSurface(int32_t sourceId)
     return OHOS::Surface::CreateSurfaceAsProducer(producer);
 }
 
-int32_t RecorderServiceProxy::SetAudioSource(AudioSourceType source, int32_t &sourceId)
+int32_t RecorderServiceProxy::SetAudioSource(AudioSourceType source, int32_t& sourceId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -343,8 +341,8 @@ int32_t RecorderServiceProxy::SetAudioSource(AudioSourceType source, int32_t &so
 
     data.WriteInt32(static_cast<int32_t>(source));
     int error = Remote()->SendRequest(SET_AUDIO_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetAudioSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetAudioSource failed, error: %{public}d", error);
 
     sourceId = reply.ReadInt32();
     return reply.ReadInt32();
@@ -362,8 +360,8 @@ int32_t RecorderServiceProxy::SetAudioEncoder(int32_t sourceId, AudioCodecFormat
     data.WriteInt32(sourceId);
     data.WriteInt32(static_cast<int32_t>(encoder));
     int error = Remote()->SendRequest(SET_AUDIO_ENCODER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetAudioEncoder failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetAudioEncoder failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -380,8 +378,8 @@ int32_t RecorderServiceProxy::SetAudioSampleRate(int32_t sourceId, int32_t rate)
     data.WriteInt32(sourceId);
     data.WriteInt32(rate);
     int error = Remote()->SendRequest(SET_AUDIO_SAMPLE_RATE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetAudioSampleRate failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetAudioSampleRate failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -398,8 +396,8 @@ int32_t RecorderServiceProxy::SetAudioChannels(int32_t sourceId, int32_t num)
     data.WriteInt32(sourceId);
     data.WriteInt32(num);
     int error = Remote()->SendRequest(SET_AUDIO_CHANNELS, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetAudioChannels failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetAudioChannels failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -416,13 +414,13 @@ int32_t RecorderServiceProxy::SetAudioEncodingBitRate(int32_t sourceId, int32_t 
     data.WriteInt32(sourceId);
     data.WriteInt32(bitRate);
     int error = Remote()->SendRequest(SET_AUDIO_ENCODING_BIT_RATE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetAudioEncodingBitRate failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetAudioEncodingBitRate failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetDataSource(DataSourceType dataType, int32_t &sourceId)
+int32_t RecorderServiceProxy::SetDataSource(DataSourceType dataType, int32_t& sourceId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -433,14 +431,14 @@ int32_t RecorderServiceProxy::SetDataSource(DataSourceType dataType, int32_t &so
 
     data.WriteInt32(static_cast<int32_t>(dataType));
     int error = Remote()->SendRequest(SET_DATA_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetDataSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetDataSource failed, error: %{public}d", error);
 
     sourceId = reply.ReadInt32();
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetUserCustomInfo(Meta &userCustomInfo)
+int32_t RecorderServiceProxy::SetUserCustomInfo(Meta& userCustomInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -455,13 +453,13 @@ int32_t RecorderServiceProxy::SetUserCustomInfo(Meta &userCustomInfo)
         return MSERR_INVALID_OPERATION;
     }
     int error = Remote()->SendRequest(SET_USER_CUSTOM_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetUserCustomInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetUserCustomInfo failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::SetGenre(std::string &genre)
+int32_t RecorderServiceProxy::SetGenre(std::string& genre)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -472,8 +470,7 @@ int32_t RecorderServiceProxy::SetGenre(std::string &genre)
 
     data.WriteString(genre);
     int error = Remote()->SendRequest(SET_GENRE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetGenre failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetGenre failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -489,8 +486,8 @@ int32_t RecorderServiceProxy::SetMaxDuration(int32_t duration)
 
     data.WriteInt32(duration);
     int error = Remote()->SendRequest(SET_MAX_DURATION, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMaxDuration failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMaxDuration failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -506,8 +503,8 @@ int32_t RecorderServiceProxy::SetOutputFormat(OutputFormatType format)
 
     data.WriteInt32(static_cast<int32_t>(format));
     int error = Remote()->SendRequest(SET_OUTPUT_FORMAT, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetOutputFormat failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetOutputFormat failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -523,8 +520,8 @@ int32_t RecorderServiceProxy::SetOutputFile(int32_t fd)
 
     (void)data.WriteFileDescriptor(fd);
     int error = Remote()->SendRequest(SET_OUTPUT_FILE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetOutputFile failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetOutputFile failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -534,15 +531,15 @@ int32_t RecorderServiceProxy::SetFileGenerationMode(FileGenerationMode mode)
     MessageParcel data;
     MessageParcel reply;
     MessageOption option;
- 
+
     bool token = data.WriteInterfaceToken(RecorderServiceProxy::GetDescriptor());
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
- 
+
     (void)data.WriteInt32(static_cast<int32_t>(mode));
     int error = Remote()->SendRequest(SET_FILE_GENERATION_MODE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetFileGenerationMode failed, error: %{public}d", error);
- 
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetFileGenerationMode failed, error: %{public}d", error);
+
     return reply.ReadInt32();
 }
 
@@ -557,8 +554,8 @@ int32_t RecorderServiceProxy::SetNextOutputFile(int32_t fd)
 
     (void)data.WriteFileDescriptor(fd);
     int error = Remote()->SendRequest(SET_NEXT_OUTPUT_FILE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetNextOutputFile failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetNextOutputFile failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -574,8 +571,8 @@ int32_t RecorderServiceProxy::SetMaxFileSize(int64_t size)
 
     data.WriteInt64(size);
     int error = Remote()->SendRequest(SET_MAX_FILE_SIZE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMaxFileSize failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMaxFileSize failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -619,8 +616,7 @@ int32_t RecorderServiceProxy::Prepare()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(PREPARE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Prepare failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Prepare failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -635,8 +631,7 @@ int32_t RecorderServiceProxy::Start()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(START, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Start failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Start failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -651,8 +646,7 @@ int32_t RecorderServiceProxy::Pause()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(PAUSE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Pause failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Pause failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -667,8 +661,7 @@ int32_t RecorderServiceProxy::Resume()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(RESUME, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Resume failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Resume failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -684,8 +677,7 @@ int32_t RecorderServiceProxy::Stop(bool block)
 
     data.WriteBool(block);
     int error = Remote()->SendRequest(STOP, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Stop failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Stop failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -700,8 +692,7 @@ int32_t RecorderServiceProxy::Reset()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(RESET, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Reset failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Reset failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -716,8 +707,7 @@ int32_t RecorderServiceProxy::Release()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(RELEASE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Release failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Release failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -735,8 +725,8 @@ int32_t RecorderServiceProxy::SetFileSplitDuration(FileSplitType type, int64_t t
     data.WriteInt64(timestamp);
     data.WriteUint32(duration);
     int error = Remote()->SendRequest(SET_FILE_SPLIT_DURATION, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetFileSplitDuration failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetFileSplitDuration failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -751,12 +741,12 @@ int32_t RecorderServiceProxy::DestroyStub()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(DESTROY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "DestroyStub failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "DestroyStub failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
-int32_t RecorderServiceProxy::GetAVRecorderConfig(ConfigMap &configMap)
+int32_t RecorderServiceProxy::GetAVRecorderConfig(ConfigMap& configMap)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -766,8 +756,8 @@ int32_t RecorderServiceProxy::GetAVRecorderConfig(ConfigMap &configMap)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(GET_AV_RECORDER_CONFIG, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetAVRecorderConfig failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetAVRecorderConfig failed, error: %{public}d", error);
 
     configMap["audioBitrate"] = reply.ReadInt32();
     configMap["audioChannels"] = reply.ReadInt32();
@@ -790,7 +780,7 @@ int32_t RecorderServiceProxy::GetAVRecorderConfig(ConfigMap &configMap)
     return MSERR_OK;
 }
 
-int32_t RecorderServiceProxy::GetLocation(Location &location)
+int32_t RecorderServiceProxy::GetLocation(Location& location)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -800,15 +790,15 @@ int32_t RecorderServiceProxy::GetLocation(Location &location)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(GET_LOCATION, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetAVRecorderConfig failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetAVRecorderConfig failed, error: %{public}d", error);
 
     location.latitude = reply.ReadFloat();
     location.longitude = reply.ReadFloat();
     return MSERR_OK;
 }
 
-int32_t RecorderServiceProxy::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo)
+int32_t RecorderServiceProxy::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -818,13 +808,13 @@ int32_t RecorderServiceProxy::GetCurrentCapturerChangeInfo(AudioRecorderChangeIn
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(GET_AUDIO_CAPTURER_CHANGE_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetCurrentCapturerChangeInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetCurrentCapturerChangeInfo failed, error: %{public}d", error);
     changeInfo.Unmarshalling(reply);
     return reply.ReadInt32();
 }
 
-int32_t RecorderServiceProxy::GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo)
+int32_t RecorderServiceProxy::GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -834,8 +824,8 @@ int32_t RecorderServiceProxy::GetAvailableEncoder(std::vector<EncoderCapabilityD
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(GET_AVAILABLE_ENCODER, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetAvailableEncoder failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetAvailableEncoder failed, error: %{public}d", error);
     int32_t encoderCnt = reply.ReadInt32();
     for (int32_t i = 0; i < encoderCnt; i++) {
         EncoderCapabilityData codecData;
@@ -855,8 +845,8 @@ int32_t RecorderServiceProxy::GetMaxAmplitude()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int error = Remote()->SendRequest(GET_MAX_AMPLITUDE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetMaxAmplitude failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetMaxAmplitude failed, error: %{public}d", error);
     int32_t amplitude = reply.ReadInt32();
     MEDIA_LOGI("GetMaxAmplitude amplitude result: %d", amplitude);
     return amplitude;

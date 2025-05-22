@@ -38,12 +38,12 @@ public:
     RdbStoreProxy();
     ~RdbStoreProxy();
     RdbStoreProxy(std::shared_ptr<NativeRdb::RdbStore> rdbStore);
-    RdbStoreProxy &operator=(std::shared_ptr<NativeRdb::RdbStore> rdbStore);
+    RdbStoreProxy& operator=(std::shared_ptr<NativeRdb::RdbStore> rdbStore);
     bool IsSystemAppCalled();
 
 private:
     static Descriptor GetDescriptors();
-    static void AddSyncFunctions(std::vector<napi_property_descriptor> &properties);
+    static void AddSyncFunctions(std::vector<napi_property_descriptor>& properties);
     static napi_value Initialize(napi_env env, napi_callback_info info);
     static napi_value Delete(napi_env env, napi_callback_info info);
     static napi_value Update(napi_env env, napi_callback_info info);
@@ -80,7 +80,7 @@ private:
     std::mutex mutex_;
     bool isSystemAppCalled_ = false;
     std::shared_ptr<AppDataMgrJsKit::UvQueue> queue_;
-    
+
     static constexpr int WAIT_TIME_DEFAULT = 2;
     static constexpr int WAIT_TIME_LIMIT = 300;
 };

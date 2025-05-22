@@ -65,4 +65,4 @@ public:
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_EVENT_FOCUS_HUB_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_EVENT_FOCUS_HUB_TEST_NG_H

@@ -30,17 +30,13 @@ class RdbSqlUtilsTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
-void RdbSqlUtilsTest::SetUpTestCase(void)
-{
-}
+void RdbSqlUtilsTest::SetUpTestCase(void) {}
 
-void RdbSqlUtilsTest::TearDownTestCase(void)
-{
-}
+void RdbSqlUtilsTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: RdbStore_SqliteUtils_001

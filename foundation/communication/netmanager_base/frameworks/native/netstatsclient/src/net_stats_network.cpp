@@ -20,7 +20,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 
-bool NetStatsNetwork::Marshalling(Parcel &parcel) const
+bool NetStatsNetwork::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteUint32(type_)) {
         return false;
@@ -37,7 +37,7 @@ bool NetStatsNetwork::Marshalling(Parcel &parcel) const
     return true;
 }
 
-bool NetStatsNetwork::Marshalling(Parcel &parcel, const sptr<NetStatsNetwork> &object)
+bool NetStatsNetwork::Marshalling(Parcel& parcel, const sptr<NetStatsNetwork>& object)
 {
     if (object == nullptr) {
         NETMGR_LOG_E("NetStatsNetwork object ptr is nullptr");
@@ -58,7 +58,7 @@ bool NetStatsNetwork::Marshalling(Parcel &parcel, const sptr<NetStatsNetwork> &o
     return true;
 }
 
-sptr<NetStatsNetwork> NetStatsNetwork::Unmarshalling(Parcel &parcel)
+sptr<NetStatsNetwork> NetStatsNetwork::Unmarshalling(Parcel& parcel)
 {
     sptr<NetStatsNetwork> ptr = new (std::nothrow) NetStatsNetwork();
     if (ptr == nullptr) {

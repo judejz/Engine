@@ -28,13 +28,9 @@ using namespace testing::ext;
 /*========================================================*/
 /*                     HDecoderCallback                   */
 /*========================================================*/
-void HDecoderCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
-{
-}
+void HDecoderCallback::OnError(AVCodecErrorType errorType, int32_t errorCode) {}
 
-void HDecoderCallback::OnOutputFormatChanged(const Format &format)
-{
-}
+void HDecoderCallback::OnOutputFormatChanged(const Format& format) {}
 
 void HDecoderCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer)
 {
@@ -43,29 +39,21 @@ void HDecoderCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AV
     signal_->inputCond_.notify_all();
 }
 
-void HDecoderCallback::OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer)
-{
-}
+void HDecoderCallback::OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) {}
 
 /*========================================================*/
 /*               HDecoderPreparingUnitTest                */
 /*========================================================*/
-void HDecoderPreparingUnitTest::SetUpTestCase(void)
-{
-}
+void HDecoderPreparingUnitTest::SetUpTestCase(void) {}
 
-void HDecoderPreparingUnitTest::TearDownTestCase(void)
-{
-}
+void HDecoderPreparingUnitTest::TearDownTestCase(void) {}
 
 void HDecoderPreparingUnitTest::SetUp(void)
 {
     TLOGI("----- %s -----", ::testing::UnitTest::GetInstance()->current_test_info()->name());
 }
 
-void HDecoderPreparingUnitTest::TearDown(void)
-{
-}
+void HDecoderPreparingUnitTest::TearDown(void) {}
 
 sptr<Surface> HDecoderPreparingUnitTest::CreateOutputSurface()
 {
@@ -88,7 +76,7 @@ HWTEST_F(HDecoderPreparingUnitTest, create_by_avc_name, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj != nullptr);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 }
@@ -97,7 +85,7 @@ HWTEST_F(HDecoderPreparingUnitTest, create_by_hevc_name, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 }
@@ -113,7 +101,7 @@ HWTEST_F(HDecoderPreparingUnitTest, set_empty_callback, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     int32_t ret = testObj->SetCallback(nullptr);
@@ -124,7 +112,7 @@ HWTEST_F(HDecoderPreparingUnitTest, set_valid_callback, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     shared_ptr<HDecoderSignal> signal = make_shared<HDecoderSignal>();
@@ -138,7 +126,7 @@ HWTEST_F(HDecoderPreparingUnitTest, set_empty_output_surface, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     int32_t ret = testObj->SetOutputSurface(nullptr);
@@ -149,7 +137,7 @@ HWTEST_F(HDecoderPreparingUnitTest, set_valid_output_surface, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     sptr<Surface> surface = CreateOutputSurface();
@@ -162,7 +150,7 @@ HWTEST_F(HDecoderPreparingUnitTest, configure_ok, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     Format format;
@@ -179,7 +167,7 @@ HWTEST_F(HDecoderPreparingUnitTest, configure_with_frame_rate, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     Format format;
@@ -197,7 +185,7 @@ HWTEST_F(HDecoderPreparingUnitTest, configure_no_width, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     Format format;
@@ -212,7 +200,7 @@ HWTEST_F(HDecoderPreparingUnitTest, configure_no_height, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     Format format;
@@ -227,7 +215,7 @@ HWTEST_F(HDecoderPreparingUnitTest, configure_no_color_format, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     Format format;
@@ -243,7 +231,7 @@ HWTEST_F(HDecoderPreparingUnitTest, get_output_format_before_configure, TestSize
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -256,7 +244,7 @@ HWTEST_F(HDecoderPreparingUnitTest, get_output_format_after_configure, TestSize.
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -295,7 +283,7 @@ HWTEST_F(HDecoderPreparingUnitTest, unsupported_op_create_input_surface, TestSiz
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -308,7 +296,7 @@ HWTEST_F(HDecoderPreparingUnitTest, create_multiple_instance, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj1 = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj1);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj1->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -324,13 +312,9 @@ HWTEST_F(HDecoderPreparingUnitTest, create_multiple_instance, TestSize.Level1)
 /*========================================================*/
 /*              HDecoderUserCallingUnitTest               */
 /*========================================================*/
-void HDecoderUserCallingUnitTest::SetUpTestCase(void)
-{
-}
+void HDecoderUserCallingUnitTest::SetUpTestCase(void) {}
 
-void HDecoderUserCallingUnitTest::TearDownTestCase(void)
-{
-}
+void HDecoderUserCallingUnitTest::TearDownTestCase(void) {}
 
 void HDecoderUserCallingUnitTest::SetUp(void)
 {
@@ -338,9 +322,7 @@ void HDecoderUserCallingUnitTest::SetUp(void)
     signal_ = make_shared<HDecoderSignal>();
 }
 
-void HDecoderUserCallingUnitTest::TearDown(void)
-{
-}
+void HDecoderUserCallingUnitTest::TearDown(void) {}
 
 void HDecoderUserCallingUnitTest::Listener::OnBufferAvailable()
 {
@@ -409,7 +391,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, set_callback_when_codec_is_running, TestSi
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -430,7 +412,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, configure_when_codec_is_running, TestSize.
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -451,7 +433,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, set_parameters_when_codec_is_running, Test
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -475,7 +457,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, set_parameters_ok, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -499,7 +481,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, set_parameters_nok, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -523,7 +505,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, set_consumer_surface, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
     sptr<Surface> consumerSurface = Surface::CreateSurfaceAsConsumer();
@@ -539,7 +521,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_normal, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -558,7 +540,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_without_setting_callback, TestSize.L
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -576,7 +558,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_without_setting_output_surface, Test
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -594,7 +576,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_without_setting_configure, TestSize.
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -612,7 +594,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_stop_start, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -637,7 +619,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_release_start, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -659,7 +641,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_and_not_release, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -676,7 +658,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, stop_without_start, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -695,7 +677,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, stop_without_configure_and_start, TestSize
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -708,7 +690,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, release_without_start, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -724,7 +706,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, release_without_configure_and_start, TestS
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -737,7 +719,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_flush, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -760,7 +742,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, reset_without_start, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -779,7 +761,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, reset_after_start, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -801,7 +783,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_reset_start, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -828,7 +810,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, start_reset_configure_start, TestSize.Leve
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -857,7 +839,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, combo_op_1, TestSize.Level1)
     // start - stop - start - stop - start - release
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/hevc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -891,7 +873,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, combo_op_2, TestSize.Level1)
     // start - Reset - start - Reset - start - stop - start - release
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -935,7 +917,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, get_input_buffer_ok, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -950,7 +932,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, get_input_buffer_ok, TestSize.Level1)
     std::shared_ptr<AVBuffer> buffer;
     {
         unique_lock<mutex> lk(signal_->inputMtx_);
-        signal_->inputCond_.wait(lk, [this] {return !signal_->inputList_.empty();});
+        signal_->inputCond_.wait(lk, [this] { return !signal_->inputList_.empty(); });
         std::tie(bufferIndex, buffer) = signal_->inputList_.front();
         signal_->inputList_.pop_front();
     }
@@ -965,7 +947,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, queue_input_buffer_invalid_index, TestSize
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -978,7 +960,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, queue_input_buffer_invalid_index, TestSize
 
     {
         unique_lock<mutex> lk(signal_->inputMtx_);
-        signal_->inputCond_.wait(lk, [this] {return !signal_->inputList_.empty();});
+        signal_->inputCond_.wait(lk, [this] { return !signal_->inputList_.empty(); });
     }
     ret = testObj->QueueInputBuffer(0);
     EXPECT_NE(AVCS_ERR_OK, ret);
@@ -991,7 +973,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, queue_input_buffer_ok, TestSize.Level1)
 {
     std::shared_ptr<HCodec> testObj = HCodec::Create(GetCodecName(false, "video/avc"));
     ASSERT_TRUE(testObj);
-    Media::Meta meta{};
+    Media::Meta meta {};
     int32_t err = testObj->Init(meta);
     ASSERT_TRUE(err == AVCS_ERR_OK);
 
@@ -1005,7 +987,7 @@ HWTEST_F(HDecoderUserCallingUnitTest, queue_input_buffer_ok, TestSize.Level1)
     uint32_t bufferIndex = 0;
     {
         unique_lock<mutex> lk(signal_->inputMtx_);
-        signal_->inputCond_.wait(lk, [this] {return !signal_->inputList_.empty();});
+        signal_->inputCond_.wait(lk, [this] { return !signal_->inputList_.empty(); });
         std::tie(bufferIndex, std::ignore) = signal_->inputList_.front();
         signal_->inputList_.pop_front();
     }
@@ -1016,4 +998,4 @@ HWTEST_F(HDecoderUserCallingUnitTest, queue_input_buffer_ok, TestSize.Level1)
     ret = testObj->Release();
     EXPECT_EQ(AVCS_ERR_OK, ret);
 }
-}
+} // namespace OHOS::MediaAVCodec

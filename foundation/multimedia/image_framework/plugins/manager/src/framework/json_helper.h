@@ -23,19 +23,18 @@ namespace OHOS {
 namespace MultimediaPlugin {
 class JsonHelper final {
 public:
-    static uint32_t CheckElementExistence(const nlohmann::json &jsonObject, const std::string &key);
-    static uint32_t GetStringValue(const nlohmann::json &jsonString, std::string &value);
-    static uint32_t GetStringValue(const nlohmann::json &jsonObject, const std::string &key, std::string &value);
-    static uint32_t GetUint32Value(const nlohmann::json &jsonNum, uint32_t &value);
-    static uint32_t GetUint32Value(const nlohmann::json &jsonObject, const std::string &key, uint32_t &value);
-    static uint32_t GetUint16Value(const nlohmann::json &jsonObject, const std::string &key, uint16_t &value);
-    static uint32_t GetArraySize(const nlohmann::json &jsonObject, const std::string &key, size_t &size);
+    static uint32_t CheckElementExistence(const nlohmann::json& jsonObject, const std::string& key);
+    static uint32_t GetStringValue(const nlohmann::json& jsonString, std::string& value);
+    static uint32_t GetStringValue(const nlohmann::json& jsonObject, const std::string& key, std::string& value);
+    static uint32_t GetUint32Value(const nlohmann::json& jsonNum, uint32_t& value);
+    static uint32_t GetUint32Value(const nlohmann::json& jsonObject, const std::string& key, uint32_t& value);
+    static uint32_t GetUint16Value(const nlohmann::json& jsonObject, const std::string& key, uint16_t& value);
+    static uint32_t GetArraySize(const nlohmann::json& jsonObject, const std::string& key, size_t& size);
 
 private:
-    static const nlohmann::json &GetJsonElement(const nlohmann::json &jsonObject,
-                                                const std::string &key,
-                                                uint32_t &errorCode);
-    static void PrintElementMissingLog(const std::string &identifier, const std::string &key, uint32_t errorCode);
+    static const nlohmann::json& GetJsonElement(
+        const nlohmann::json& jsonObject, const std::string& key, uint32_t& errorCode);
+    static void PrintElementMissingLog(const std::string& identifier, const std::string& key, uint32_t errorCode);
     static nlohmann::json nullJson_;
 };
 } // namespace MultimediaPlugin

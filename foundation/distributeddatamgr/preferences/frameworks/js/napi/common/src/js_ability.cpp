@@ -33,8 +33,8 @@ CONTEXT_MODE GetContextMode(napi_env env, napi_value value)
     return gContextNode;
 }
 
-std::shared_ptr<JSError> GetContextInfo(napi_env env, napi_value value,
-    const std::string &dataGroupId, ContextInfo &contextInfo)
+std::shared_ptr<JSError> GetContextInfo(
+    napi_env env, napi_value value, const std::string& dataGroupId, ContextInfo& contextInfo)
 {
     if (GetContextMode(env, value) == STAGE) {
         if (auto stageContext = AbilityRuntime::GetStageModeContext(env, value)) {

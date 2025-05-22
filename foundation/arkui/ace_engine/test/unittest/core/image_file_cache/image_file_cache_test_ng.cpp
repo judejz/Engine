@@ -57,10 +57,8 @@ void ImageFileCacheTestNg::SetUp()
     ImageFileCache::GetInstance().cacheFileSize_ = 0;
 }
 
-void ImageFileCacheTestNg::TearDown()
-{
-}
-    
+void ImageFileCacheTestNg::TearDown() {}
+
 void ImageFileCacheTestNg::TearDownTestSuite()
 {
     MockImagePacker::mockImagePacker_ = nullptr;
@@ -68,9 +66,7 @@ void ImageFileCacheTestNg::TearDownTestSuite()
 }
 
 // wait for load task to finish
-void ImageFileCacheTestNg::WaitForAsyncTasks()
-{
-}
+void ImageFileCacheTestNg::WaitForAsyncTasks() {}
 
 /**
  * @tc.name: WriteCacheFileFunc001
@@ -87,7 +83,7 @@ HWTEST_F(ImageFileCacheTestNg, WriteCacheFileFunc001, TestSize.Level1)
     /**
      * @tc.steps: step1. construct a data.
      */
-    std::vector<uint8_t> imageData = {1, 2, 3, 4, 5, 6};
+    std::vector<uint8_t> imageData = { 1, 2, 3, 4, 5, 6 };
     std::string url = "http:/testfilecache002/image";
     std::string fileCacheKey = std::to_string(std::hash<std::string> {}(url));
 
@@ -143,7 +139,7 @@ HWTEST_F(ImageFileCacheTestNg, WriteCacheFileFunc002, TestSize.Level1)
     /**
      * @tc.steps: step1. construct a data.
      */
-    std::vector<uint8_t> imageData = {1, 2, 3, 4, 5, 6};
+    std::vector<uint8_t> imageData = { 1, 2, 3, 4, 5, 6 };
     std::string url = "http:/testfilecache002/image";
     std::string fileCacheKey = std::to_string(std::hash<std::string> {}(url));
 
@@ -186,8 +182,8 @@ HWTEST_F(ImageFileCacheTestNg, WriteCacheFileFunc003, TestSize.Level1)
     /**
      * @tc.steps: step1. construct a data.
      */
-    std::vector<uint8_t> imageData = {1, 2, 3, 4, 5, 6};
-    std::vector<uint8_t> imageDataWithSuffix = {1, 2, 3, 4, 5, 6, 7};
+    std::vector<uint8_t> imageData = { 1, 2, 3, 4, 5, 6 };
+    std::vector<uint8_t> imageDataWithSuffix = { 1, 2, 3, 4, 5, 6, 7 };
     std::string url = "http:/testfilecache002/image";
     std::string fileCacheKey = std::to_string(std::hash<std::string> {}(url));
 
@@ -226,7 +222,7 @@ HWTEST_F(ImageFileCacheTestNg, WriteCacheFileFunc004, TestSize.Level1)
     /**
      * @tc.steps: step1. construct a data.
      */
-    std::vector<uint8_t> imageData = {1, 2, 3, 4, 5, 6};
+    std::vector<uint8_t> imageData = { 1, 2, 3, 4, 5, 6 };
     std::string url = "http:/testfilecache002/image";
     std::string fileCacheKey = std::to_string(std::hash<std::string> {}(url));
 

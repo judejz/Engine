@@ -28,16 +28,16 @@ using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    const string AUDIO_CAPTURE_FILE1 = "/data/audiocapturetest_blocking.pcm";
-    const string AUDIO_CAPTURE_FILE2 = "/data/audiocapturetest_nonblocking.pcm";
-    const string AUDIO_TIME_STABILITY_TEST_FILE = "/data/audiocapture_getaudiotime_stability_test.pcm";
-    const string AUDIO_PLAYBACK_CAPTURER_TEST_FILE = "/data/audiocapturer_playbackcapturer_test.pcm";
-    const int32_t READ_BUFFERS_COUNT = 128;
-    const int32_t VALUE_ZERO = 0;
-    const int32_t VALUE_HUNDRED = 100;
-    const int32_t STRESS_TEST_COUNTS = 200;
-    const int32_t VALUE_THOUSAND = 1000;
-    const int32_t CAPTURER_FLAG = 0;
+const string AUDIO_CAPTURE_FILE1 = "/data/audiocapturetest_blocking.pcm";
+const string AUDIO_CAPTURE_FILE2 = "/data/audiocapturetest_nonblocking.pcm";
+const string AUDIO_TIME_STABILITY_TEST_FILE = "/data/audiocapture_getaudiotime_stability_test.pcm";
+const string AUDIO_PLAYBACK_CAPTURER_TEST_FILE = "/data/audiocapturer_playbackcapturer_test.pcm";
+const int32_t READ_BUFFERS_COUNT = 128;
+const int32_t VALUE_ZERO = 0;
+const int32_t VALUE_HUNDRED = 100;
+const int32_t STRESS_TEST_COUNTS = 200;
+const int32_t VALUE_THOUSAND = 1000;
+const int32_t CAPTURER_FLAG = 0;
 } // namespace
 
 void AudioCapturerUnitTest::SetUpTestCase(void) {}
@@ -45,7 +45,7 @@ void AudioCapturerUnitTest::TearDownTestCase(void) {}
 void AudioCapturerUnitTest::SetUp(void) {}
 void AudioCapturerUnitTest::TearDown(void) {}
 
-int32_t AudioCapturerUnitTest::InitializeCapturer(unique_ptr<AudioCapturer> &audioCapturer)
+int32_t AudioCapturerUnitTest::InitializeCapturer(unique_ptr<AudioCapturer>& audioCapturer)
 {
     AudioCapturerParams capturerParams;
     capturerParams.audioSampleFormat = SAMPLE_S16LE;
@@ -56,7 +56,7 @@ int32_t AudioCapturerUnitTest::InitializeCapturer(unique_ptr<AudioCapturer> &aud
     return audioCapturer->SetParams(capturerParams);
 }
 
-void AudioCapturerUnitTest::InitializeCapturerOptions(AudioCapturerOptions &capturerOptions)
+void AudioCapturerUnitTest::InitializeCapturerOptions(AudioCapturerOptions& capturerOptions)
 {
     capturerOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_96000;
     capturerOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -67,7 +67,7 @@ void AudioCapturerUnitTest::InitializeCapturerOptions(AudioCapturerOptions &capt
     return;
 }
 
-void AudioCapturerUnitTest::InitializePlaybackCapturerOptions(AudioCapturerOptions &capturerOptions)
+void AudioCapturerUnitTest::InitializePlaybackCapturerOptions(AudioCapturerOptions& capturerOptions)
 {
     capturerOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_48000;
     capturerOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -78,7 +78,7 @@ void AudioCapturerUnitTest::InitializePlaybackCapturerOptions(AudioCapturerOptio
     return;
 }
 
-static void StartCaptureThread(AudioCapturer *audioCapturer, const string filePath)
+static void StartCaptureThread(AudioCapturer* audioCapturer, const string filePath)
 {
     ASSERT_NE(audioCapturer, nullptr);
     int32_t ret = -1;
@@ -89,7 +89,7 @@ static void StartCaptureThread(AudioCapturer *audioCapturer, const string filePa
 
     auto buffer = std::make_unique<uint8_t[]>(bufferLen);
     ASSERT_NE(nullptr, buffer);
-    FILE *capFile = fopen(filePath.c_str(), "wb");
+    FILE* capFile = fopen(filePath.c_str(), "wb");
     ASSERT_NE(nullptr, capFile);
 
     size_t size = 1;
@@ -112,10 +112,10 @@ static void StartCaptureThread(AudioCapturer *audioCapturer, const string filePa
 }
 
 /**
-* @tc.name  : Test GetSupportedFormats API
-* @tc.number: Audio_Capturer_GetSupportedFormats_001
-* @tc.desc  : Test GetSupportedFormats interface. Returns supported Formats on success.
-*/
+ * @tc.name  : Test GetSupportedFormats API
+ * @tc.number: Audio_Capturer_GetSupportedFormats_001
+ * @tc.desc  : Test GetSupportedFormats interface. Returns supported Formats on success.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetSupportedFormats_001, TestSize.Level0)
 {
     vector<AudioSampleFormat> supportedFormatList = AudioCapturer::GetSupportedFormats();
@@ -123,10 +123,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetSupportedFormats_001, TestSize.L
 }
 
 /**
-* @tc.name  : Test GetSupportedChannels API
-* @tc.number: Audio_Capturer_GetSupportedChannels_001
-* @tc.desc  : Test GetSupportedChannels interface. Returns supported Channels on success.
-*/
+ * @tc.name  : Test GetSupportedChannels API
+ * @tc.number: Audio_Capturer_GetSupportedChannels_001
+ * @tc.desc  : Test GetSupportedChannels interface. Returns supported Channels on success.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetSupportedChannels_001, TestSize.Level0)
 {
     vector<AudioChannel> supportedChannelList = AudioCapturer::GetSupportedChannels();
@@ -134,22 +134,21 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetSupportedChannels_001, TestSize.
 }
 
 /**
-* @tc.name  : Test GetSupportedEncodingTypes API
-* @tc.number: Audio_Capturer_GetSupportedEncodingTypes_001
-* @tc.desc  : Test GetSupportedEncodingTypes interface. Returns supported Encoding types on success.
-*/
+ * @tc.name  : Test GetSupportedEncodingTypes API
+ * @tc.number: Audio_Capturer_GetSupportedEncodingTypes_001
+ * @tc.desc  : Test GetSupportedEncodingTypes interface. Returns supported Encoding types on success.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetSupportedEncodingTypes_001, TestSize.Level0)
 {
-    vector<AudioEncodingType> supportedEncodingTypes
-                                        = AudioCapturer::GetSupportedEncodingTypes();
+    vector<AudioEncodingType> supportedEncodingTypes = AudioCapturer::GetSupportedEncodingTypes();
     EXPECT_EQ(AUDIO_SUPPORTED_ENCODING_TYPES.size(), supportedEncodingTypes.size());
 }
 
 /**
-* @tc.name  : Test GetSupportedSamplingRates API
-* @tc.number: Audio_Capturer_GetSupportedSamplingRates_001
-* @tc.desc  : Test GetSupportedSamplingRates interface. Returns supported Sampling rates on success.
-*/
+ * @tc.name  : Test GetSupportedSamplingRates API
+ * @tc.number: Audio_Capturer_GetSupportedSamplingRates_001
+ * @tc.desc  : Test GetSupportedSamplingRates interface. Returns supported Sampling rates on success.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetSupportedSamplingRates_001, TestSize.Level0)
 {
     vector<AudioSamplingRate> supportedSamplingRates = AudioCapturer::GetSupportedSamplingRates();
@@ -157,10 +156,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetSupportedSamplingRates_001, Test
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_001
-* @tc.desc  : Test Create interface with STREAM_MUSIC. Returns audioCapturer instance, if create is successful.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_001
+ * @tc.desc  : Test Create interface with STREAM_MUSIC. Returns audioCapturer instance, if create is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_001, TestSize.Level0)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -168,10 +167,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_001, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_002
-* @tc.desc  : Test Create interface with STREAM_RING. Returns audioCapturer instance, if create is successful.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_002
+ * @tc.desc  : Test Create interface with STREAM_RING. Returns audioCapturer instance, if create is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_002, TestSize.Level0)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_RING);
@@ -179,11 +178,11 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_002, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_003
-* @tc.desc  : Test Create interface with STREAM_VOICE_CALL. Returns audioCapturer instance if create is successful.
-*             Note: instance will be created but functional support for STREAM_VOICE_CALL not available yet.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_003
+ * @tc.desc  : Test Create interface with STREAM_VOICE_CALL. Returns audioCapturer instance if create is successful.
+ *             Note: instance will be created but functional support for STREAM_VOICE_CALL not available yet.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_003, TestSize.Level0)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_VOICE_CALL);
@@ -191,11 +190,11 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_003, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_004
-* @tc.desc  : Test Create interface with STREAM_SYSTEM. Returns audioCapturer instance, if create is successful.
-*             Note: instance will be created but functional support for STREAM_SYSTEM not available yet.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_004
+ * @tc.desc  : Test Create interface with STREAM_SYSTEM. Returns audioCapturer instance, if create is successful.
+ *             Note: instance will be created but functional support for STREAM_SYSTEM not available yet.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_004, TestSize.Level0)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_SYSTEM);
@@ -203,11 +202,11 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_004, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_005
-* @tc.desc  : Test Create interface with STREAM_BLUETOOTH_SCO. Returns audioCapturer instance, if create is successful.
-*             Note: instance will be created but functional support for STREAM_BLUETOOTH_SCO not available yet
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_005
+ * @tc.desc  : Test Create interface with STREAM_BLUETOOTH_SCO. Returns audioCapturer instance, if create is successful.
+ *             Note: instance will be created but functional support for STREAM_BLUETOOTH_SCO not available yet
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_005, TestSize.Level0)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_BLUETOOTH_SCO);
@@ -215,11 +214,11 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_005, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_006
-* @tc.desc  : Test Create interface with STREAM_ALARM. Returns audioCapturer instance, if create is successful.
-*             Note: instance will be created but functional support for STREAM_ALARM not available yet.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_006
+ * @tc.desc  : Test Create interface with STREAM_ALARM. Returns audioCapturer instance, if create is successful.
+ *             Note: instance will be created but functional support for STREAM_ALARM not available yet.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_006, TestSize.Level0)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_ALARM);
@@ -227,11 +226,11 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_006, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_007
-* @tc.desc  : Test Create interface with STREAM_NOTIFICATION. Returns audioCapturer instance, if create is successful.
-*             Note: instance will be created but functional support for STREAM_NOTIFICATION not available yet.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_007
+ * @tc.desc  : Test Create interface with STREAM_NOTIFICATION. Returns audioCapturer instance, if create is successful.
+ *             Note: instance will be created but functional support for STREAM_NOTIFICATION not available yet.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_007, TestSize.Level0)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_NOTIFICATION);
@@ -239,17 +238,17 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_007, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_008
-* @tc.desc  : Test Create interface with AudioCapturerOptions below.
-*             Returns audioCapturer instance, if create is successful.
-*             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_96000;
-*             capturerOptions.streamInfo.encoding = ENCODING_PCM;
-*             capturerOptions.streamInfo.format = SAMPLE_U8;
-*             capturerOptions.streamInfo.channels = MONO;
-*             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_MIC;
-*             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_008
+ * @tc.desc  : Test Create interface with AudioCapturerOptions below.
+ *             Returns audioCapturer instance, if create is successful.
+ *             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_96000;
+ *             capturerOptions.streamInfo.encoding = ENCODING_PCM;
+ *             capturerOptions.streamInfo.format = SAMPLE_U8;
+ *             capturerOptions.streamInfo.channels = MONO;
+ *             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_MIC;
+ *             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_008, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -266,17 +265,17 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_008, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_009
-* @tc.desc  : Test Create interface with AudioCapturerOptions below.
-*             Returns audioCapturer instance, if create is successful.
-*             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_96000;
-*             capturerOptions.streamInfo.encoding = ENCODING_PCM;
-*             capturerOptions.streamInfo.format = SAMPLE_U8;
-*             capturerOptions.streamInfo.channels = MONO;
-*             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_VOICE_COMMUNICATION;
-*             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_009
+ * @tc.desc  : Test Create interface with AudioCapturerOptions below.
+ *             Returns audioCapturer instance, if create is successful.
+ *             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_96000;
+ *             capturerOptions.streamInfo.encoding = ENCODING_PCM;
+ *             capturerOptions.streamInfo.format = SAMPLE_U8;
+ *             capturerOptions.streamInfo.channels = MONO;
+ *             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_VOICE_COMMUNICATION;
+ *             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_009, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -293,17 +292,17 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_009, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_010
-* @tc.desc  : Test Create interface with AudioCapturerOptions below.
-*             Returns audioCapturer instance, if create is successful.
-*             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_96000;
-*             capturerOptions.streamInfo.encoding = ENCODING_PCM;
-*             capturerOptions.streamInfo.format = SAMPLE_S32LE;
-*             capturerOptions.streamInfo.channels = MONO;
-*             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_VOICE_COMMUNICATION;
-*             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_010
+ * @tc.desc  : Test Create interface with AudioCapturerOptions below.
+ *             Returns audioCapturer instance, if create is successful.
+ *             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_96000;
+ *             capturerOptions.streamInfo.encoding = ENCODING_PCM;
+ *             capturerOptions.streamInfo.format = SAMPLE_S32LE;
+ *             capturerOptions.streamInfo.channels = MONO;
+ *             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_VOICE_COMMUNICATION;
+ *             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_010, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -320,17 +319,17 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_010, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_011
-* @tc.desc  : Test Create interface with AudioCapturerOptions below.
-*             Returns audioCapturer instance, if create is successful.
-*             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_64000;
-*             capturerOptions.streamInfo.encoding = ENCODING_PCM;
-*             capturerOptions.streamInfo.format = SAMPLE_S32LE;
-*             capturerOptions.streamInfo.channels = STEREO;
-*             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_MIC;
-*             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_011
+ * @tc.desc  : Test Create interface with AudioCapturerOptions below.
+ *             Returns audioCapturer instance, if create is successful.
+ *             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_64000;
+ *             capturerOptions.streamInfo.encoding = ENCODING_PCM;
+ *             capturerOptions.streamInfo.format = SAMPLE_S32LE;
+ *             capturerOptions.streamInfo.channels = STEREO;
+ *             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_MIC;
+ *             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_011, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -347,17 +346,17 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_011, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_012
-* @tc.desc  : Test Create interface with AudioCapturerOptions below.
-*             Returns audioCapturer instance, if create is successful.
-*             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_44100;
-*             capturerOptions.streamInfo.encoding = ENCODING_PCM;
-*             capturerOptions.streamInfo.format = SAMPLE_S16LE;
-*             capturerOptions.streamInfo.channels = STEREO;
-*             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_MIC;
-*             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_012
+ * @tc.desc  : Test Create interface with AudioCapturerOptions below.
+ *             Returns audioCapturer instance, if create is successful.
+ *             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_44100;
+ *             capturerOptions.streamInfo.encoding = ENCODING_PCM;
+ *             capturerOptions.streamInfo.format = SAMPLE_S16LE;
+ *             capturerOptions.streamInfo.channels = STEREO;
+ *             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_MIC;
+ *             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_012, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -374,10 +373,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_012, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_013
-* @tc.desc  : Test Create interface with STREAM_MUSIC and appInfo. Returns audioCapturer instance, if successful.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_013
+ * @tc.desc  : Test Create interface with STREAM_MUSIC and appInfo. Returns audioCapturer instance, if successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_013, TestSize.Level0)
 {
     AppInfo appInfo = {};
@@ -396,10 +395,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_013, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_014
-* @tc.desc  : Test Create interface with STREAM_MUSIC and appInfo. Returns audioCapturer instance, if successful.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_014
+ * @tc.desc  : Test Create interface with STREAM_MUSIC and appInfo. Returns audioCapturer instance, if successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_014, TestSize.Level0)
 {
     AppInfo appInfo = {};
@@ -554,17 +553,17 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_020, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_021
-* @tc.desc  : Test Create interface with AudioCapturerOptions below.
-*             Returns audioCapturer instance, if create is successful.
-*             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_48000;
-*             capturerOptions.streamInfo.encoding = ENCODING_PCM;
-*             capturerOptions.streamInfo.format = SAMPLE_S32LE;
-*             capturerOptions.streamInfo.channels = STEREO;
-*             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_PLAYBACK_CAPTURE;
-*             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_021
+ * @tc.desc  : Test Create interface with AudioCapturerOptions below.
+ *             Returns audioCapturer instance, if create is successful.
+ *             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_48000;
+ *             capturerOptions.streamInfo.encoding = ENCODING_PCM;
+ *             capturerOptions.streamInfo.format = SAMPLE_S32LE;
+ *             capturerOptions.streamInfo.channels = STEREO;
+ *             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_PLAYBACK_CAPTURE;
+ *             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_021, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -581,17 +580,17 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_021, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_022
-* @tc.desc  : Test Create interface with AudioCapturerOptions below.
-*             Returns audioCapturer instance, if create is successful.
-*             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_48000;
-*             capturerOptions.streamInfo.encoding = ENCODING_PCM;
-*             capturerOptions.streamInfo.format = SAMPLE_S32LE;
-*             capturerOptions.streamInfo.channels = STEREO;
-*             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_PLAYBACK_CAPTURE;
-*             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_022
+ * @tc.desc  : Test Create interface with AudioCapturerOptions below.
+ *             Returns audioCapturer instance, if create is successful.
+ *             capturerOptions.streamInfo.samplingRate = SAMPLE_RATE_48000;
+ *             capturerOptions.streamInfo.encoding = ENCODING_PCM;
+ *             capturerOptions.streamInfo.format = SAMPLE_S32LE;
+ *             capturerOptions.streamInfo.channels = STEREO;
+ *             capturerOptions.capturerInfo.sourceType = SOURCE_TYPE_PLAYBACK_CAPTURE;
+ *             capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_022, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -608,10 +607,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_022, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test Create API via legal input.
-* @tc.number: Audio_Capturer_Create_023
-* @tc.desc  : Test Create interface with parameter: silentCapture in AudioPlaybackCaptureConfig.
-*/
+ * @tc.name  : Test Create API via legal input.
+ * @tc.number: Audio_Capturer_Create_023
+ * @tc.desc  : Test Create interface with parameter: silentCapture in AudioPlaybackCaptureConfig.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_023, TestSize.Level0)
 {
     AudioCapturerOptions capturerOptions;
@@ -660,10 +659,8 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_025, TestSize.Level0)
     capturerOptions.streamInfo.channels = AudioChannel::MONO;
     capturerOptions.capturerInfo.capturerFlags = CAPTURER_FLAG;
 
-    std::vector<SourceType> sourceTypeList = {
-        SourceType::SOURCE_TYPE_MIC,
-        SourceType::SOURCE_TYPE_VOICE_COMMUNICATION
-    };
+    std::vector<SourceType> sourceTypeList = { SourceType::SOURCE_TYPE_MIC,
+        SourceType::SOURCE_TYPE_VOICE_COMMUNICATION };
     for (int32_t i = 0; i < sourceTypeList.size(); i++) {
         capturerOptions.capturerInfo.sourceType = sourceTypeList[i];
         unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(capturerOptions);
@@ -692,14 +689,14 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Create_026, TestSize.Level0)
 }
 
 /**
-* @tc.name  : Test SetParams API via legal input
-* @tc.number: Audio_Capturer_SetParams_001
-* @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
-*             capturerParams.audioSampleFormat = SAMPLE_S16LE;
-*             capturerParams.samplingRate = SAMPLE_RATE_44100;
-*             capturerParams.audioChannel = STEREO;
-*             capturerParams.audioEncoding = ENCODING_PCM;
-*/
+ * @tc.name  : Test SetParams API via legal input
+ * @tc.number: Audio_Capturer_SetParams_001
+ * @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
+ *             capturerParams.audioSampleFormat = SAMPLE_S16LE;
+ *             capturerParams.samplingRate = SAMPLE_RATE_44100;
+ *             capturerParams.audioChannel = STEREO;
+ *             capturerParams.audioEncoding = ENCODING_PCM;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_001, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -717,14 +714,14 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetParams API via legal input.
-* @tc.number: Audio_Capturer_SetParams_002
-* @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
-*             capturerParams.audioSampleFormat = SAMPLE_S16LE;
-*             capturerParams.samplingRate = SAMPLE_RATE_8000;
-*             capturerParams.audioChannel = MONO;
-*             capturerParams.audioEncoding = ENCODING_PCM;
-*/
+ * @tc.name  : Test SetParams API via legal input.
+ * @tc.number: Audio_Capturer_SetParams_002
+ * @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
+ *             capturerParams.audioSampleFormat = SAMPLE_S16LE;
+ *             capturerParams.samplingRate = SAMPLE_RATE_8000;
+ *             capturerParams.audioChannel = MONO;
+ *             capturerParams.audioEncoding = ENCODING_PCM;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_002, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -742,14 +739,14 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetParams API via legal input.
-* @tc.number: Audio_Capturer_SetParams_003
-* @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
-*             capturerParams.audioSampleFormat = SAMPLE_S16LE;
-*             capturerParams.samplingRate = SAMPLE_RATE_11025;
-*             capturerParams.audioChannel = STEREO;
-*             capturerParams.audioEncoding = ENCODING_PCM;
-*/
+ * @tc.name  : Test SetParams API via legal input.
+ * @tc.number: Audio_Capturer_SetParams_003
+ * @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
+ *             capturerParams.audioSampleFormat = SAMPLE_S16LE;
+ *             capturerParams.samplingRate = SAMPLE_RATE_11025;
+ *             capturerParams.audioChannel = STEREO;
+ *             capturerParams.audioEncoding = ENCODING_PCM;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_003, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -767,14 +764,14 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetParams API via legal input.
-* @tc.number: Audio_Capturer_SetParams_004
-* @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
-*             capturerParams.audioSampleFormat = SAMPLE_S16LE;
-*             capturerParams.samplingRate = SAMPLE_RATE_22050;
-*             capturerParams.audioChannel = MONO;
-*             capturerParams.audioEncoding = ENCODING_PCM;
-*/
+ * @tc.name  : Test SetParams API via legal input.
+ * @tc.number: Audio_Capturer_SetParams_004
+ * @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
+ *             capturerParams.audioSampleFormat = SAMPLE_S16LE;
+ *             capturerParams.samplingRate = SAMPLE_RATE_22050;
+ *             capturerParams.audioChannel = MONO;
+ *             capturerParams.audioEncoding = ENCODING_PCM;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_004, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -792,14 +789,14 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetParams API via legal input.
-* @tc.number: Audio_Capturer_SetParams_005
-* @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
-*             capturerParams.audioSampleFormat = SAMPLE_S16LE;
-*             capturerParams.samplingRate = SAMPLE_RATE_96000;
-*             capturerParams.audioChannel = MONO;
-*             capturerParams.audioEncoding = ENCODING_PCM;
-*/
+ * @tc.name  : Test SetParams API via legal input.
+ * @tc.number: Audio_Capturer_SetParams_005
+ * @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
+ *             capturerParams.audioSampleFormat = SAMPLE_S16LE;
+ *             capturerParams.samplingRate = SAMPLE_RATE_96000;
+ *             capturerParams.audioChannel = MONO;
+ *             capturerParams.audioEncoding = ENCODING_PCM;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_005, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -816,14 +813,14 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetParams API via legal input.
-* @tc.number: Audio_Capturer_SetParams_006
-* @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
-*             capturerParams.audioSampleFormat = SAMPLE_S24LE;
-*             capturerParams.samplingRate = SAMPLE_RATE_64000;
-*             capturerParams.audioChannel = MONO;
-*             capturerParams.audioEncoding = ENCODING_PCM;
-*/
+ * @tc.name  : Test SetParams API via legal input.
+ * @tc.number: Audio_Capturer_SetParams_006
+ * @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
+ *             capturerParams.audioSampleFormat = SAMPLE_S24LE;
+ *             capturerParams.samplingRate = SAMPLE_RATE_64000;
+ *             capturerParams.audioChannel = MONO;
+ *             capturerParams.audioEncoding = ENCODING_PCM;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_006, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -840,14 +837,14 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_006, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetParams API via illegal input.
-* @tc.number: Audio_Capturer_SetParams_007
-* @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
-*             capturerParams.audioSampleFormat = SAMPLE_S16LE;
-*             capturerParams.samplingRate = SAMPLE_RATE_16000;
-*             capturerParams.audioChannel = STEREO;
-*             capturerParams.audioEncoding = ENCODING_PCM;
-*/
+ * @tc.name  : Test SetParams API via illegal input.
+ * @tc.number: Audio_Capturer_SetParams_007
+ * @tc.desc  : Test SetParams interface. Returns 0 {SUCCESS}, if the setting is successful.
+ *             capturerParams.audioSampleFormat = SAMPLE_S16LE;
+ *             capturerParams.samplingRate = SAMPLE_RATE_16000;
+ *             capturerParams.audioChannel = STEREO;
+ *             capturerParams.audioEncoding = ENCODING_PCM;
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_007, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -865,10 +862,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_007, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test SetParams API stability.
-* @tc.number: Audio_Capturer_SetParams_Stability_001
-* @tc.desc  : Test SetParams interface stability.
-*/
+ * @tc.name  : Test SetParams API stability.
+ * @tc.number: Audio_Capturer_SetParams_Stability_001
+ * @tc.desc  : Test SetParams interface stability.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_Stability_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -894,10 +891,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_SetParams_Stability_001, TestSize.L
 }
 
 /**
-* @tc.name  : Test GetParams API via legal input.
-* @tc.number: Audio_Capturer_GetParams_001
-* @tc.desc  : Test GetParams interface. Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetParams API via legal input.
+ * @tc.number: Audio_Capturer_GetParams_001
+ * @tc.desc  : Test GetParams interface. Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -924,10 +921,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetParams API via legal state, CAPTURER_RUNNING: GetParams after Start.
-* @tc.number: Audio_Capturer_GetParams_002
-* @tc.desc  : Test GetParams interface. Returns 0 {SUCCESS} if the getting is successful.
-*/
+ * @tc.name  : Test GetParams API via legal state, CAPTURER_RUNNING: GetParams after Start.
+ * @tc.number: Audio_Capturer_GetParams_002
+ * @tc.desc  : Test GetParams interface. Returns 0 {SUCCESS} if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -953,10 +950,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetParams API via illegal state, CAPTURER_NEW: Call GetParams without SetParams.
-* @tc.number: Audio_Capturer_GetParams_003
-* @tc.desc  : Test GetParams interface. Returns error code, if the capturer state is CAPTURER_NEW.
-*/
+ * @tc.name  : Test GetParams API via illegal state, CAPTURER_NEW: Call GetParams without SetParams.
+ * @tc.number: Audio_Capturer_GetParams_003
+ * @tc.desc  : Test GetParams interface. Returns error code, if the capturer state is CAPTURER_NEW.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_003, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -975,10 +972,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetParams API via illegal state, CAPTURER_RELEASED: Call GetParams after Release.
-* @tc.number: Audio_Capturer_GetParams_004
-* @tc.desc  : Test GetParams interface. Returns error code, if the capturer state is CAPTURER_RELEASED.
-*/
+ * @tc.name  : Test GetParams API via illegal state, CAPTURER_RELEASED: Call GetParams after Release.
+ * @tc.number: Audio_Capturer_GetParams_004
+ * @tc.desc  : Test GetParams interface. Returns error code, if the capturer state is CAPTURER_RELEASED.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -997,10 +994,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetParams API via legal state, CAPTURER_STOPPED: GetParams after Stop.
-* @tc.number: Audio_Capturer_GetParams_005
-* @tc.desc  : Test GetParams interface. Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetParams API via legal state, CAPTURER_STOPPED: GetParams after Stop.
+ * @tc.number: Audio_Capturer_GetParams_005
+ * @tc.desc  : Test GetParams interface. Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_005, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1024,10 +1021,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetParams API stability.
-* @tc.number: Audio_Capturer_GetParams_Stability_001
-* @tc.desc  : Test GetParams interface stability.
-*/
+ * @tc.name  : Test GetParams API stability.
+ * @tc.number: Audio_Capturer_GetParams_Stability_001
+ * @tc.desc  : Test GetParams interface stability.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetParams_Stability_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1074,10 +1071,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioStreamId_001, TestSize.Leve
 }
 
 /**
-* @tc.name  : Test GetBufferSize API via legal input.
-* @tc.number: Audio_Capturer_GetBufferSize_001
-* @tc.desc  : Test GetBufferSize interface. Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetBufferSize API via legal input.
+ * @tc.number: Audio_Capturer_GetBufferSize_001
+ * @tc.desc  : Test GetBufferSize interface. Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1095,10 +1092,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetBufferSize API via illegal state, CAPTURER_NEW: without initializing the capturer.
-* @tc.number: Audio_Capturer_GetBufferSize_002
-* @tc.desc  : Test GetBufferSize interface. Returns SUCCESS, if the capturer state is CAPTURER_NEW.
-*/
+ * @tc.name  : Test GetBufferSize API via illegal state, CAPTURER_NEW: without initializing the capturer.
+ * @tc.number: Audio_Capturer_GetBufferSize_002
+ * @tc.desc  : Test GetBufferSize interface. Returns SUCCESS, if the capturer state is CAPTURER_NEW.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1111,10 +1108,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetBufferSize API via illegal state, CAPTURER_RELEASED: call Release before GetBufferSize
-* @tc.number: Audio_Capturer_GetBufferSize_003
-* @tc.desc  : Test GetBufferSize interface. Returns error code, if the capturer state is CAPTURER_RELEASED.
-*/
+ * @tc.name  : Test GetBufferSize API via illegal state, CAPTURER_RELEASED: call Release before GetBufferSize
+ * @tc.number: Audio_Capturer_GetBufferSize_003
+ * @tc.desc  : Test GetBufferSize interface. Returns error code, if the capturer state is CAPTURER_RELEASED.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_003, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1133,10 +1130,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetBufferSize API via legal state, CAPTURER_STOPPED: call Stop before GetBufferSize
-* @tc.number: Audio_Capturer_GetBufferSize_004
-* @tc.desc  : Test GetBufferSize interface. Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetBufferSize API via legal state, CAPTURER_STOPPED: call Stop before GetBufferSize
+ * @tc.number: Audio_Capturer_GetBufferSize_004
+ * @tc.desc  : Test GetBufferSize interface. Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1160,10 +1157,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetBufferSize API via legal state, CAPTURER_RUNNING: call Start before GetBufferSize
-* @tc.number: Audio_Capturer_GetBufferSize_005
-* @tc.desc  : test GetBufferSize interface. Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetBufferSize API via legal state, CAPTURER_RUNNING: call Start before GetBufferSize
+ * @tc.number: Audio_Capturer_GetBufferSize_005
+ * @tc.desc  : test GetBufferSize interface. Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_005, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1184,10 +1181,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetBufferSize_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetFrameCount API via legal input.
-* @tc.number: Audio_Capturer_GetFrameCount_001
-* @tc.desc  : test GetFrameCount interface, Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetFrameCount API via legal input.
+ * @tc.number: Audio_Capturer_GetFrameCount_001
+ * @tc.desc  : test GetFrameCount interface, Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1205,10 +1202,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetFrameCount API via illegal state, CAPTURER_NEW: without initialiing the capturer.
-* @tc.number: Audio_Capturer_GetFrameCount_002
-* @tc.desc  : Test GetFrameCount interface. Returns SUCCESS, if the capturer state is CAPTURER_NEW.
-*/
+ * @tc.name  : Test GetFrameCount API via illegal state, CAPTURER_NEW: without initialiing the capturer.
+ * @tc.number: Audio_Capturer_GetFrameCount_002
+ * @tc.desc  : Test GetFrameCount interface. Returns SUCCESS, if the capturer state is CAPTURER_NEW.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1221,10 +1218,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetFrameCount API via legal state, CAPTURER_RUNNING: call Start before GetFrameCount.
-* @tc.number: Audio_Capturer_GetFrameCount_003
-* @tc.desc  : Test GetFrameCount interface. Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetFrameCount API via legal state, CAPTURER_RUNNING: call Start before GetFrameCount.
+ * @tc.number: Audio_Capturer_GetFrameCount_003
+ * @tc.desc  : Test GetFrameCount interface. Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_003, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1245,10 +1242,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetFrameCount API via legal state, CAPTURER_STOPPED: call Stop before GetFrameCount
-* @tc.number: Audio_Capturer_GetFrameCount_004
-* @tc.desc  : Test GetFrameCount interface. Returns 0 {SUCCESS}, if the getting is successful.
-*/
+ * @tc.name  : Test GetFrameCount API via legal state, CAPTURER_STOPPED: call Stop before GetFrameCount
+ * @tc.number: Audio_Capturer_GetFrameCount_004
+ * @tc.desc  : Test GetFrameCount interface. Returns 0 {SUCCESS}, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1272,10 +1269,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetFrameCount API via illegal state, CAPTURER_RELEASED: call Release before GetFrameCount
-* @tc.number: Audio_Capturer_GetFrameCount_005
-* @tc.desc  : Test GetFrameCount interface.  Returns error code, if the state is CAPTURER_RELEASED.
-*/
+ * @tc.name  : Test GetFrameCount API via illegal state, CAPTURER_RELEASED: call Release before GetFrameCount
+ * @tc.number: Audio_Capturer_GetFrameCount_005
+ * @tc.desc  : Test GetFrameCount interface.  Returns error code, if the state is CAPTURER_RELEASED.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_005, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1294,10 +1291,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetFrameCount_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Start API via legal state, CAPTURER_PREPARED.
-* @tc.number: Audio_Capturer_Start_001
-* @tc.desc  : Test Start interface. Returns true if start is successful.
-*/
+ * @tc.name  : Test Start API via legal state, CAPTURER_PREPARED.
+ * @tc.number: Audio_Capturer_Start_001
+ * @tc.desc  : Test Start interface. Returns true if start is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_001, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1313,10 +1310,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Start API via illegal state, CAPTURER_NEW: without initializing the capturer.
-* @tc.number: Audio_Capturer_Start_002
-* @tc.desc  : Test Start interface. Returns false, if the capturer state is CAPTURER_NEW.
-*/
+ * @tc.name  : Test Start API via illegal state, CAPTURER_NEW: without initializing the capturer.
+ * @tc.number: Audio_Capturer_Start_002
+ * @tc.desc  : Test Start interface. Returns false, if the capturer state is CAPTURER_NEW.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_002, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -1327,10 +1324,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Start API via illegal state, CAPTURER_RELEASED: call Start after Release
-* @tc.number: Audio_Capturer_Start_003
-* @tc.desc  : Test Start interface. Returns false, if the capturer state is CAPTURER_RELEASED.
-*/
+ * @tc.name  : Test Start API via illegal state, CAPTURER_RELEASED: call Start after Release
+ * @tc.number: Audio_Capturer_Start_003
+ * @tc.desc  : Test Start interface. Returns false, if the capturer state is CAPTURER_RELEASED.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_003, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1349,10 +1346,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Start API via legal state, CAPTURER_STOPPED: Start Stop and then Start again
-* @tc.number: Audio_Capturer_Start_004
-* @tc.desc  : Test Start interface. Returns true, if the start is successful.
-*/
+ * @tc.name  : Test Start API via legal state, CAPTURER_STOPPED: Start Stop and then Start again
+ * @tc.number: Audio_Capturer_Start_004
+ * @tc.desc  : Test Start interface. Returns true, if the start is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_004, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1374,10 +1371,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Start API via illegal state, CAPTURER_RUNNING : call Start repeatedly
-* @tc.number: Audio_Capturer_Start_005
-* @tc.desc  : Test Start interface. Returns false, if the capturer state is CAPTURER_RUNNING.
-*/
+ * @tc.name  : Test Start API via illegal state, CAPTURER_RUNNING : call Start repeatedly
+ * @tc.number: Audio_Capturer_Start_005
+ * @tc.desc  : Test Start interface. Returns false, if the capturer state is CAPTURER_RUNNING.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_005, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1396,10 +1393,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Start API via legal state, CAPTURER_PREPARED.
-* @tc.number: Audio_Capturer_Start_006
-* @tc.desc  : Test Start interface. Returns true if start is successful.
-*/
+ * @tc.name  : Test Start API via legal state, CAPTURER_PREPARED.
+ * @tc.number: Audio_Capturer_Start_006
+ * @tc.desc  : Test Start interface. Returns true if start is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_006, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1420,10 +1417,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Start_006, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via isBlockingRead = true.
-* @tc.number: Audio_Capturer_Read_001
-* @tc.desc  : Test Read interface. Returns number of bytes read, if the read is successful.
-*/
+ * @tc.name  : Test Read API via isBlockingRead = true.
+ * @tc.number: Audio_Capturer_Read_001
+ * @tc.desc  : Test Read interface. Returns number of bytes read, if the read is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1441,9 +1438,9 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_001, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
-    FILE *capFile = fopen(AUDIO_CAPTURE_FILE1.c_str(), "wb");
+    FILE* capFile = fopen(AUDIO_CAPTURE_FILE1.c_str(), "wb");
     ASSERT_NE(nullptr, capFile);
 
     size_t size = 1;
@@ -1469,10 +1466,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via isBlockingRead = false.
-* @tc.number: Audio_Capturer_Read_002
-* @tc.desc  : Test Read interface. Returns number of bytes read, if the read is successful.
-*/
+ * @tc.name  : Test Read API via isBlockingRead = false.
+ * @tc.number: Audio_Capturer_Read_002
+ * @tc.desc  : Test Read interface. Returns number of bytes read, if the read is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1490,9 +1487,9 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_002, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
-    FILE *capFile = fopen(AUDIO_CAPTURE_FILE2.c_str(), "wb");
+    FILE* capFile = fopen(AUDIO_CAPTURE_FILE2.c_str(), "wb");
     ASSERT_NE(nullptr, capFile);
 
     size_t size = 1;
@@ -1518,11 +1515,11 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via illegl state, CAPTURER_NEW : without Initializing the capturer.
-* @tc.number: Audio_Capturer_Read_003
-* @tc.desc  : Test Read interface. Returns SUCCESS, if the capturer state is CAPTURER_NEW.
-*           : bufferLen is 0 here, so audioCapturer->Read returns ERR_INVALID_PARAM.
-*/
+ * @tc.name  : Test Read API via illegl state, CAPTURER_NEW : without Initializing the capturer.
+ * @tc.number: Audio_Capturer_Read_003
+ * @tc.desc  : Test Read interface. Returns SUCCESS, if the capturer state is CAPTURER_NEW.
+ *           : bufferLen is 0 here, so audioCapturer->Read returns ERR_INVALID_PARAM.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_003, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1537,7 +1534,7 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_003, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     int32_t bytesRead = audioCapturer->Read(*buffer, bufferLen, isBlockingRead);
@@ -1551,10 +1548,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via illegl state, CAPTURER_PREPARED : Read without Start.
-* @tc.number: Audio_Capturer_Read_004
-* @tc.desc  : Test Read interface. Returns error code, if the capturer state is not CAPTURER_RUNNING.
-*/
+ * @tc.name  : Test Read API via illegl state, CAPTURER_PREPARED : Read without Start.
+ * @tc.number: Audio_Capturer_Read_004
+ * @tc.desc  : Test Read interface. Returns error code, if the capturer state is not CAPTURER_RUNNING.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1569,7 +1566,7 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_004, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     int32_t bytesRead = audioCapturer->Read(*buffer, bufferLen, isBlockingRead);
@@ -1583,10 +1580,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via illegal input, bufferLength = 0.
-* @tc.number: Audio_Capturer_Read_005
-* @tc.desc  : Test Read interface. Returns error code, if the bufferLength <= 0.
-*/
+ * @tc.name  : Test Read API via illegal input, bufferLength = 0.
+ * @tc.number: Audio_Capturer_Read_005
+ * @tc.desc  : Test Read interface. Returns error code, if the bufferLength <= 0.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_005, TestSize.Level1)
 {
     bool isBlockingRead = true;
@@ -1601,7 +1598,7 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_005, TestSize.Level1)
 
     size_t bufferLen = 0;
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     int32_t bytesRead = audioCapturer->Read(*buffer, bufferLen, isBlockingRead);
@@ -1615,10 +1612,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via illegal state, CAPTURER_STOPPED: Read after Stop.
-* @tc.number: Audio_Capturer_Read_006
-* @tc.desc  : Test Read interface. Returns error code, if the capturer state is not CAPTURER_RUNNING.
-*/
+ * @tc.name  : Test Read API via illegal state, CAPTURER_STOPPED: Read after Stop.
+ * @tc.number: Audio_Capturer_Read_006
+ * @tc.desc  : Test Read interface. Returns error code, if the capturer state is not CAPTURER_RUNNING.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_006, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1636,7 +1633,7 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_006, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     bool isStopped = audioCapturer->Stop();
@@ -1651,10 +1648,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_006, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via illegal state, CAPTURER_RELEASED: Read after Release.
-* @tc.number: Audio_Capturer_Read_007
-* @tc.desc  : Test Read interface. Returns error code, if the capturer state is not CAPTURER_RUNNING.
-*/
+ * @tc.name  : Test Read API via illegal state, CAPTURER_RELEASED: Read after Release.
+ * @tc.number: Audio_Capturer_Read_007
+ * @tc.desc  : Test Read interface. Returns error code, if the capturer state is not CAPTURER_RUNNING.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_007, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1672,7 +1669,7 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_007, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
 
     bool isReleased = audioCapturer->Release();
@@ -1685,10 +1682,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_007, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test Read API via isBlockingRead = true.
-* @tc.number: Audio_Capturer_Read_008
-* @tc.desc  : Test Read interface. Returns number of bytes read, if the read is successful.
-*/
+ * @tc.name  : Test Read API via isBlockingRead = true.
+ * @tc.number: Audio_Capturer_Read_008
+ * @tc.desc  : Test Read interface. Returns number of bytes read, if the read is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_008, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1707,9 +1704,9 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_008, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
-    FILE *capFile = fopen(AUDIO_PLAYBACK_CAPTURER_TEST_FILE.c_str(), "wb");
+    FILE* capFile = fopen(AUDIO_PLAYBACK_CAPTURER_TEST_FILE.c_str(), "wb");
     ASSERT_NE(nullptr, capFile);
 
     size_t size = 1;
@@ -1735,10 +1732,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_Read_008, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetAudioTime API via legal input.
-* @tc.number: Audio_Capturer_GetAudioTime_001
-* @tc.desc  : Test GetAudioTime interface. Returns true, if the getting is successful.
-*/
+ * @tc.name  : Test GetAudioTime API via legal input.
+ * @tc.number: Audio_Capturer_GetAudioTime_001
+ * @tc.desc  : Test GetAudioTime interface. Returns true, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1756,7 +1753,7 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_001, TestSize.Level1)
     ret = audioCapturer->GetBufferSize(bufferLen);
     EXPECT_EQ(SUCCESS, ret);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
     ASSERT_NE(nullptr, buffer);
     int32_t bytesRead = audioCapturer->Read(*buffer, bufferLen, isBlockingRead);
     EXPECT_GE(bytesRead, VALUE_ZERO);
@@ -1775,10 +1772,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetAudioTime API via illegal state, CAPTURER_NEW: GetAudioTime without initializing the capturer.
-* @tc.number: Audio_Capturer_GetAudioTime_002
-* @tc.desc  : Test GetAudioTime interface. Returns false, if the capturer state is CAPTURER_NEW.
-*/
+ * @tc.name  : Test GetAudioTime API via illegal state, CAPTURER_NEW: GetAudioTime without initializing the capturer.
+ * @tc.number: Audio_Capturer_GetAudioTime_002
+ * @tc.desc  : Test GetAudioTime interface. Returns false, if the capturer state is CAPTURER_NEW.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_002, TestSize.Level1)
 {
     unique_ptr<AudioCapturer> audioCapturer = AudioCapturer::Create(STREAM_MUSIC);
@@ -1790,10 +1787,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetAudioTime API via legal state, CAPTURER_RUNNING.
-* @tc.number: Audio_Capturer_GetAudioTime_003
-* @tc.desc  : test GetAudioTime interface. Returns true, if the getting is successful.
-*/
+ * @tc.name  : Test GetAudioTime API via legal state, CAPTURER_RUNNING.
+ * @tc.number: Audio_Capturer_GetAudioTime_003
+ * @tc.desc  : test GetAudioTime interface. Returns true, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_003, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1813,10 +1810,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetAudioTime API via legal state, CAPTURER_STOPPED.
-* @tc.number: Audio_Capturer_GetAudioTime_004
-* @tc.desc  : Test GetAudioTime interface.  Returns true, if the getting is successful.
-*/
+ * @tc.name  : Test GetAudioTime API via legal state, CAPTURER_STOPPED.
+ * @tc.number: Audio_Capturer_GetAudioTime_004
+ * @tc.desc  : Test GetAudioTime interface.  Returns true, if the getting is successful.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_004, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1839,10 +1836,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetAudioTime API via illegal state, CAPTURER_RELEASED: GetAudioTime after Release.
-* @tc.number: Audio_Capturer_GetAudioTime_005
-* @tc.desc  : Test GetAudioTime interface. Returns false, if the capturer state is CAPTURER_RELEASED
-*/
+ * @tc.name  : Test GetAudioTime API via illegal state, CAPTURER_RELEASED: GetAudioTime after Release.
+ * @tc.number: Audio_Capturer_GetAudioTime_005
+ * @tc.desc  : Test GetAudioTime interface. Returns false, if the capturer state is CAPTURER_RELEASED
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_005, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1866,10 +1863,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test GetAudioTime API stability.
-* @tc.number: Audio_Capturer_GetAudioTime_Stability_001
-* @tc.desc  : Test GetAudioTime interface stability.
-*/
+ * @tc.name  : Test GetAudioTime API stability.
+ * @tc.number: Audio_Capturer_GetAudioTime_Stability_001
+ * @tc.desc  : Test GetAudioTime interface stability.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_Stability_001, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;
@@ -1899,10 +1896,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_GetAudioTime_Stability_001, TestSiz
 }
 
 /**
-* @tc.name  : Test IsDeviceChanged API via different device type.
-* @tc.number: Audio_Capturer_IsDeviceChanged_001
-* @tc.desc  : Test IsDeviceChanged API via device type DEVICE_TYPE_INVALID, return true because different device types.
-*/
+ * @tc.name  : Test IsDeviceChanged API via different device type.
+ * @tc.number: Audio_Capturer_IsDeviceChanged_001
+ * @tc.desc  : Test IsDeviceChanged API via device type DEVICE_TYPE_INVALID, return true because different device types.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_IsDeviceChanged_001, TestSize.Level1)
 {
     AppInfo appInfo = {};
@@ -1937,10 +1934,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_IsDeviceChanged_001, TestSize.Level
 }
 
 /**
-* @tc.name  : Test IsDeviceChanged API via same device type.
-* @tc.number: Audio_Capturer_IsDeviceChanged_002
-* @tc.desc  : Test IsDeviceChanged API via same device, return false.
-*/
+ * @tc.name  : Test IsDeviceChanged API via same device type.
+ * @tc.number: Audio_Capturer_IsDeviceChanged_002
+ * @tc.desc  : Test IsDeviceChanged API via same device, return false.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_IsDeviceChanged_002, TestSize.Level1)
 {
     AppInfo appInfo = {};
@@ -1957,10 +1954,10 @@ HWTEST(AudioCapturerUnitTest, Audio_Capturer_IsDeviceChanged_002, TestSize.Level
 }
 
 /**
-* @tc.name  : Test IsDeviceChanged API via lots of calls.
-* @tc.number: Audio_Capturer_IsDeviceChanged_003
-* @tc.desc  : Test IsDeviceChanged API 200 times.
-*/
+ * @tc.name  : Test IsDeviceChanged API via lots of calls.
+ * @tc.number: Audio_Capturer_IsDeviceChanged_003
+ * @tc.desc  : Test IsDeviceChanged API 200 times.
+ */
 HWTEST(AudioCapturerUnitTest, Audio_Capturer_IsDeviceChanged_003, TestSize.Level1)
 {
     AppInfo appInfo = {};

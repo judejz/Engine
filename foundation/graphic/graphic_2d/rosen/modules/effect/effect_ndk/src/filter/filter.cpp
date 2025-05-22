@@ -20,8 +20,7 @@
 
 namespace OHOS {
 namespace Rosen {
-Filter::Filter(std::shared_ptr<OHOS::Media::PixelMap> pixelMap) : srcPixelMap_(pixelMap)
-{}
+Filter::Filter(std::shared_ptr<OHOS::Media::PixelMap> pixelMap) : srcPixelMap_(pixelMap) {}
 
 void Filter::Render(bool forceCPU)
 {
@@ -31,7 +30,7 @@ void Filter::Render(bool forceCPU)
     }
     skImage.ForceCPU(forceCPU);
     skImage.Draw();
-    dstPixelMap_ =  skImage.GetPixelMap();
+    dstPixelMap_ = skImage.GetPixelMap();
 }
 
 void Filter::AddNextFilter(sk_sp<SkImageFilter> filter)

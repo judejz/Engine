@@ -450,7 +450,6 @@ HWTEST_F(RSDrawCmdTest, Playback008, TestSize.Level1)
     Drawing::Rect rect;
     drawSurfaceBufferOpItem.Playback(&canvas, &rect);
     ASSERT_EQ(drawSurfaceBufferOpItem.nativeWindowBuffer_, nullptr);
-  
 
     if (drawSurfaceBufferOpItem.nativeWindowBuffer_) {
         std::cerr << "1" << std::endl;
@@ -483,8 +482,7 @@ HWTEST_F(RSDrawCmdTest, Playback009, TestSize.Level1)
         drawSurfaceBufferOpItem.CreateBitmapFormat(OH_NativeBuffer_Format::NATIVEBUFFER_PIXEL_FMT_RGBA_8888);
     ASSERT_EQ(bitmapFormat.colorType, Drawing::ColorType::COLORTYPE_RGBA_8888);
     ASSERT_EQ(bitmapFormat.alphaType, Drawing::AlphaType::ALPHATYPE_PREMUL);
-    bitmapFormat =
-        drawSurfaceBufferOpItem.CreateBitmapFormat(OH_NativeBuffer_Format::NATIVEBUFFER_PIXEL_FMT_RGBX_8888);
+    bitmapFormat = drawSurfaceBufferOpItem.CreateBitmapFormat(OH_NativeBuffer_Format::NATIVEBUFFER_PIXEL_FMT_RGBX_8888);
     ASSERT_EQ(bitmapFormat.colorType, Drawing::ColorType::COLORTYPE_RGB_888X);
     ASSERT_EQ(bitmapFormat.alphaType, Drawing::AlphaType::ALPHATYPE_OPAQUE);
 }

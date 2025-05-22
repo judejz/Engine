@@ -64,13 +64,12 @@ int64_t HlsPlayListDownloader::GetDuration() const
 }
 
 Seekable HlsPlayListDownloader::GetSeekable() const
-{   
-    
+{
     // need wait master_ not null
-    while (true) {   
+    while (true) {
         if (master_ && master_->isSimple_) {
             break;
-        }       
+        }
         OSAL::SleepFor(1);
     }
     return master_->bLive_ ? Seekable::UNSEEKABLE : Seekable::SEEKABLE;
@@ -81,7 +80,7 @@ void HlsPlayListDownloader::NotifyListChange()
     auto files = currentVariant_->m3u8_->files_;
     auto playList = std::vector<PlayInfo>();
     playList.reserve(files.size());
-    for (auto &file: files) {
+    for (auto& file : files) {
         PlayInfo palyInfo;
         palyInfo.url_ = file->uri_;
         palyInfo.duration_ = file->duration_;
@@ -91,7 +90,7 @@ void HlsPlayListDownloader::NotifyListChange()
 }
 
 void HlsPlayListDownloader::ParseManifest()
-{   
+{
     if (!master_) {
         master_ = std::make_shared<M3U8MasterPlaylist>(playList_, url_);
         currentVariant_ = master_->defaultVariant_;
@@ -103,11 +102,11 @@ void HlsPlayListDownloader::ParseManifest()
         }
         updateTask_->Start();
     } else {
-        if (master_->isSimple_) {   
+        if (master_->isSimple_) {
             bool ret = currentVariant_->m3u8_->Update(playList_);
             if (ret) {
-               NotifyListChange();
-            }            
+                NotifyListChange();
+            }
         } else {
             currentVariant_ = master_->defaultVariant_;
             bool ret = currentVariant_->m3u8_->Update(playList_);
@@ -117,20 +116,20 @@ void HlsPlayListDownloader::ParseManifest()
                 NotifyListChange();
             }
         }
-    }   
+    }
 }
 
 void HlsPlayListDownloader::SelectBitRate(uint32_t bitRate)
-{   
-    for (const auto &item : master_->variants_) {
-        if (item->bandWidth_ == bitRate) {   
+{
+    for (const auto& item : master_->variants_) {
+        if (item->bandWidth_ == bitRate) {
             currentVariant_ = item;
             break;
         }
     }
 }
 
-bool HlsPlayListDownloader::IsBitrateSame(uint32_t bitRate) 
+bool HlsPlayListDownloader::IsBitrateSame(uint32_t bitRate)
 {
     if (bitRate == currentVariant_->bandWidth_) {
         return true;
@@ -141,14 +140,14 @@ bool HlsPlayListDownloader::IsBitrateSame(uint32_t bitRate)
 std::vector<uint32_t> HlsPlayListDownloader::GetBitRates()
 {
     std::vector<uint32_t> bitRates;
-    for (const auto &item : master_->variants_) {
-        if (item->bandWidth_) {   
+    for (const auto& item : master_->variants_) {
+        if (item->bandWidth_) {
             bitRates.push_back(item->bandWidth_);
         }
     }
     return bitRates;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

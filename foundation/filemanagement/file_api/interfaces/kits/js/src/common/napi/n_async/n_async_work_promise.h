@@ -28,7 +28,7 @@ public:
     NVal Schedule(std::string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete) final;
 
 private:
-    NAsyncContextPromise *ctx_;
+    NAsyncContextPromise* ctx_;
 };
 } // namespace DistributedFS
 } // namespace OHOS

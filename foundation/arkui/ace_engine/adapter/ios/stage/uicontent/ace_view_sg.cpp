@@ -34,8 +34,7 @@
 #include "core/image/image_cache.h"
 
 namespace OHOS::Ace::Platform {
-namespace {
-} // namespace
+namespace {} // namespace
 
 AceViewSG* AceViewSG::CreateView(int32_t instanceId)
 {
@@ -258,11 +257,9 @@ void AceViewSG::DispatchEventToPerf(const TouchEvent& pointerEvent)
 
 void AceViewSG::DispatchEventToPerf(const KeyEvent& keyEvent)
 {
-    if (keyEvent.code != KeyCode::KEY_VOLUME_DOWN
-        && keyEvent.code != KeyCode::KEY_VOLUME_UP
-        && keyEvent.code != KeyCode::KEY_POWER
-        && keyEvent.code != KeyCode::KEY_META_LEFT
-        && keyEvent.code != KeyCode::KEY_ESCAPE) {
+    if (keyEvent.code != KeyCode::KEY_VOLUME_DOWN && keyEvent.code != KeyCode::KEY_VOLUME_UP &&
+        keyEvent.code != KeyCode::KEY_POWER && keyEvent.code != KeyCode::KEY_META_LEFT &&
+        keyEvent.code != KeyCode::KEY_ESCAPE) {
         return;
     }
     if (!PerfMonitor::GetPerfMonitor()) {

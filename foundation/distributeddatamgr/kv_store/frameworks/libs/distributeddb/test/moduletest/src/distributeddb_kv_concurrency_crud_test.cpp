@@ -46,14 +46,10 @@ const unsigned long LONG_TIME_TEST_SECONDS = 10;
 #endif
 const unsigned long LONG_TIME_INTERVAL_MILLSECONDS = 5;
 
-KvStoreDelegate *g_kvStoreConcurDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_concurManager = nullptr;
+KvStoreDelegate* g_kvStoreConcurDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_concurManager = nullptr;
 
-enum ReadOrWriteTag {
-    READ = 0,
-    WRITE = 1,
-    DELETE = 2
-};
+enum ReadOrWriteTag { READ = 0, WRITE = 1, DELETE = 2 };
 
 struct ConcurParam {
     unsigned int threadId_;
@@ -64,7 +60,7 @@ struct ConcurParam {
 // the thread runnnig methods
 void ConcurOperThread(ConcurParam* args)
 {
-    auto paramsPtr = static_cast<ConcurParam *>(args);
+    auto paramsPtr = static_cast<ConcurParam*>(args);
     DBStatus status;
     Value valueResult;
     string strKey, strValue;
@@ -76,8 +72,8 @@ void ConcurOperThread(ConcurParam* args)
             EXPECT_TRUE(DistributedTestTools::IsValueEquals(valueResult, paramsPtr->entryPtr_->value));
         }
     } else if (paramsPtr->tag_ == WRITE) {
-        status = DistributedTestTools::Put(*g_kvStoreConcurDelegate,
-            paramsPtr->entryPtr_->key, paramsPtr->entryPtr_->value);
+        status =
+            DistributedTestTools::Put(*g_kvStoreConcurDelegate, paramsPtr->entryPtr_->key, paramsPtr->entryPtr_->value);
         ASSERT_EQ(status, DBStatus::OK);
         Uint8VecToString(paramsPtr->entryPtr_->key, strKey);
         Uint8VecToString(paramsPtr->entryPtr_->value, strValue);
@@ -101,19 +97,19 @@ void ConcurOperThread(ConcurParam* args)
     }
 }
 
-double KvCalculateTime(ConcurParam *&kvThreadParam, const Entry entryCurrent, const SysTime &start, SysDurTime dur)
+double KvCalculateTime(ConcurParam*& kvThreadParam, const Entry entryCurrent, const SysTime& start, SysDurTime dur)
 {
     SysTime end;
     kvThreadParam->entryPtr_->key = entryCurrent.key;
     kvThreadParam->entryPtr_->value = entryCurrent.value;
-    std::thread thread = std::thread(ConcurOperThread, reinterpret_cast<ConcurParam *>(kvThreadParam));
+    std::thread thread = std::thread(ConcurOperThread, reinterpret_cast<ConcurParam*>(kvThreadParam));
     thread.join();
 
     std::this_thread::sleep_for(std::chrono::duration<float, std::milli>(LONG_TIME_INTERVAL_MILLSECONDS));
     end = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
     dur = std::chrono::duration_cast<chrono::microseconds>(end - start);
-    double operInterval = static_cast<double>(dur.count()) * chrono::microseconds::period::num
-        / chrono::microseconds::period::den;
+    double operInterval =
+        static_cast<double>(dur.count()) * chrono::microseconds::period::num / chrono::microseconds::period::den;
     delete kvThreadParam->entryPtr_;
     kvThreadParam->entryPtr_ = nullptr;
     delete kvThreadParam;
@@ -127,31 +123,27 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
-void DistributeddbKvConcurrencyCrudTest::SetUpTestCase(void)
-{
-}
+void DistributeddbKvConcurrencyCrudTest::SetUpTestCase(void) {}
 
-void DistributeddbKvConcurrencyCrudTest::TearDownTestCase(void)
-{
-}
+void DistributeddbKvConcurrencyCrudTest::TearDownTestCase(void) {}
 
 void DistributeddbKvConcurrencyCrudTest::SetUp(void)
 {
     MST_LOG("SetUpTest before all cases local[%d].", IS_LOCAL);
     RemoveDir(DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 
-    g_kvStoreConcurDelegate = DistributedTestTools::GetDelegateSuccess(g_concurManager,
-        g_kvdbParameter1, g_kvOption);
+    g_kvStoreConcurDelegate = DistributedTestTools::GetDelegateSuccess(g_concurManager, g_kvdbParameter1, g_kvOption);
     ASSERT_TRUE(g_concurManager != nullptr && g_kvStoreConcurDelegate != nullptr);
 }
 
@@ -239,7 +231,7 @@ void StartRandThread()
     double operInterval = 0.0;
     start = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
     while (operInterval < static_cast<double>(LONG_TIME_TEST_SECONDS)) {
-        ConcurParam *threadParam = new (std::nothrow) ConcurParam;
+        ConcurParam* threadParam = new (std::nothrow) ConcurParam;
         ASSERT_NE(threadParam, nullptr);
         threadParam->entryPtr_ = new (std::nothrow) DistributedDB::Entry;
         ASSERT_NE(threadParam->entryPtr_, nullptr);
@@ -321,5 +313,5 @@ HWTEST_F(DistributeddbKvConcurrencyCrudTest, ReadWrite004, TestSize.Level3)
     DistributedTestTools::Clear(*g_kvStoreConcurDelegate);
 }
 #endif
-}
+} // namespace DistributeddbKvConcurrencyCrud
 #endif // OMIT_MULTI_VER

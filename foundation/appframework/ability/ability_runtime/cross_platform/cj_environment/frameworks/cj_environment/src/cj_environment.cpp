@@ -38,12 +38,13 @@ const char FINI_CJRUNTIME_SYMBOL_NAME[] = "FiniCJRuntime";
 const char INIT_CJLIBRARY_SYMBOL_NAME[] = "InitCJLibrary";
 const char REGISTER_EVENTHANDLER_CALLBACKS_NAME[] = "RegisterEventHandlerCallbacks";
 
-using InitCJRuntimeType = int(*)(const struct RuntimeParam*);;
-using InitUISchedulerType = void*(*)();
-using RunUISchedulerType = int(*)(unsigned long long);
-using FiniCJRuntimeType = int(*)();
-using InitCJLibraryType = int(*)(const char*);
-using RegisterEventHandlerType = void(*)(PostTaskType, HasHigherPriorityType);
+using InitCJRuntimeType = int (*)(const struct RuntimeParam*);
+;
+using InitUISchedulerType = void* (*)();
+using RunUISchedulerType = int (*)(unsigned long long);
+using FiniCJRuntimeType = int (*)();
+using InitCJLibraryType = int (*)(const char*);
+using RegisterEventHandlerType = void (*)(PostTaskType, HasHigherPriorityType);
 
 #ifdef __OHOS__
 const char REGISTER_UNCAUGHT_EXCEPTION_NAME[] = "RegisterUncaughtExceptionHandler";
@@ -144,10 +145,10 @@ bool HasHigherPriorityTaskWrapper()
 }
 } // namespace
 
-const char *CJEnvironment::cjAppNSName = "cj_app";
-const char *CJEnvironment::cjSDKNSName = "cj_sdk";
-const char *CJEnvironment::cjSysNSName = "cj_system";
-const char *CJEnvironment::cjChipSDKNSName = "cj_chipsdk";
+const char* CJEnvironment::cjAppNSName = "cj_app";
+const char* CJEnvironment::cjSDKNSName = "cj_sdk";
+const char* CJEnvironment::cjSysNSName = "cj_system";
+const char* CJEnvironment::cjChipSDKNSName = "cj_chipsdk";
 
 CJRuntimeAPI CJEnvironment::lazyApis_ {};
 
@@ -164,7 +165,7 @@ CJEnvironment* CJEnvironment::GetInstance()
 
 bool CJEnvironment::LoadRuntimeApis()
 {
-    static bool isRuntimeApiLoaded {false};
+    static bool isRuntimeApiLoaded { false };
     if (isRuntimeApiLoaded) {
         return true;
     }
@@ -194,12 +195,9 @@ bool CJEnvironment::LoadRuntimeApis()
         return false;
     }
 #undef RTLIB_NAME
-    if (!LoadSymbolInitCJRuntime(dso, lazyApis_) ||
-        !LoadSymbolInitUIScheduler(dso, lazyApis_) ||
-        !LoadSymbolRunUIScheduler(dso, lazyApis_) ||
-        !LoadSymbolFiniCJRuntime(dso, lazyApis_) ||
-        !LoadSymbolInitCJLibrary(dso, lazyApis_) ||
-        !LoadSymbolRegisterEventHandlerCallbacks(dso, lazyApis_)) {
+    if (!LoadSymbolInitCJRuntime(dso, lazyApis_) || !LoadSymbolInitUIScheduler(dso, lazyApis_) ||
+        !LoadSymbolRunUIScheduler(dso, lazyApis_) || !LoadSymbolFiniCJRuntime(dso, lazyApis_) ||
+        !LoadSymbolInitCJLibrary(dso, lazyApis_) || !LoadSymbolRegisterEventHandlerCallbacks(dso, lazyApis_)) {
         HILOG_ERROR("load symbol failed");
         return false;
     }
@@ -478,46 +476,29 @@ bool CJEnvironment::StartDebugger()
 CJEnvMethods* OHOS_GetCJEnvInstance()
 {
     static CJEnvMethods gCJEnvMethods {
-        .initCJAppNS = [](const std::string& path) {
-            CJEnvironment::GetInstance()->InitCJAppNS(path);
-        },
-        .initCJSDKNS = [](const std::string& path) {
-            CJEnvironment::GetInstance()->InitCJSDKNS(path);
-        },
-        .initCJSysNS = [](const std::string& path) {
-            CJEnvironment::GetInstance()->InitCJSysNS(path);
-        },
-        .initCJChipSDKNS = [](const std::string& path) {
-            CJEnvironment::GetInstance()->InitCJChipSDKNS(path);
-        },
-        .startRuntime = [] {
-            return CJEnvironment::GetInstance()->StartRuntime();
-        },
-        .startUIScheduler = [] {
-            return CJEnvironment::GetInstance()->StartUIScheduler();
-        },
-        .loadCJModule = [](const char* dllName) {
-            return CJEnvironment::GetInstance()->LoadCJLibrary(dllName);
-        },
-        .loadLibrary = [](uint32_t kind, const char* dllName) {
-            return CJEnvironment::GetInstance()->LoadCJLibrary(static_cast<CJEnvironment::LibraryKind>(kind), dllName);
-        },
-        .getSymbol = [](void* handle, const char* dllName) {
-            return CJEnvironment::GetInstance()->GetSymbol(handle, dllName);
-        },
-        .loadCJLibrary = [](const char* dllName) {
-            return CJEnvironment::GetInstance()->LoadCJLibrary(dllName);
-        },
-        .startDebugger = []() {
-            return CJEnvironment::GetInstance()->StartDebugger();
-        },
-        .registerCJUncaughtExceptionHandler = [](const CJUncaughtExceptionInfo& handle) {
-            return CJEnvironment::GetInstance()->RegisterCJUncaughtExceptionHandler(handle);
-        },
-        .setSanitizerKindRuntimeVersion = [](SanitizerKind kind) {
-            return CJEnvironment::GetInstance()->SetSanitizerKindRuntimeVersion(kind);
-        }
+        .initCJAppNS = [](const std::string& path) { CJEnvironment::GetInstance()->InitCJAppNS(path); },
+        .initCJSDKNS = [](const std::string& path) { CJEnvironment::GetInstance()->InitCJSDKNS(path); },
+        .initCJSysNS = [](const std::string& path) { CJEnvironment::GetInstance()->InitCJSysNS(path); },
+        .initCJChipSDKNS = [](const std::string& path) { CJEnvironment::GetInstance()->InitCJChipSDKNS(path); },
+        .startRuntime = [] { return CJEnvironment::GetInstance()->StartRuntime(); },
+        .startUIScheduler = [] { return CJEnvironment::GetInstance()->StartUIScheduler(); },
+        .loadCJModule = [](const char* dllName) { return CJEnvironment::GetInstance()->LoadCJLibrary(dllName); },
+        .loadLibrary =
+            [](uint32_t kind, const char* dllName) {
+                return CJEnvironment::GetInstance()->LoadCJLibrary(
+                    static_cast<CJEnvironment::LibraryKind>(kind), dllName);
+            },
+        .getSymbol = [](void* handle,
+                         const char* dllName) { return CJEnvironment::GetInstance()->GetSymbol(handle, dllName); },
+        .loadCJLibrary = [](const char* dllName) { return CJEnvironment::GetInstance()->LoadCJLibrary(dllName); },
+        .startDebugger = []() { return CJEnvironment::GetInstance()->StartDebugger(); },
+        .registerCJUncaughtExceptionHandler =
+            [](const CJUncaughtExceptionInfo& handle) {
+                return CJEnvironment::GetInstance()->RegisterCJUncaughtExceptionHandler(handle);
+            },
+        .setSanitizerKindRuntimeVersion =
+            [](SanitizerKind kind) { return CJEnvironment::GetInstance()->SetSanitizerKindRuntimeVersion(kind); }
     };
     return &gCJEnvMethods;
 }
-}
+} // namespace OHOS

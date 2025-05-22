@@ -29,18 +29,17 @@ void AudioConcurrencyService::DispatchConcurrencyEventWithSessionId(uint32_t ses
 {
     std::lock_guard<std::mutex> lock(cbMapMutex_);
     AUDIO_DEBUG_LOG("DispatchConcurrencyEventWithSessionId %{public}d", sessionID);
-    CHECK_AND_RETURN_LOG(concurrencyClients_.find(sessionID) != concurrencyClients_.end(),
-        "session %{public}u not exist", sessionID);
+    CHECK_AND_RETURN_LOG(
+        concurrencyClients_.find(sessionID) != concurrencyClients_.end(), "session %{public}u not exist", sessionID);
     concurrencyClients_[sessionID]->OnConcedeStream();
 }
 
 AudioConcurrencyService::AudioConcurrencyDeathRecipient::AudioConcurrencyDeathRecipient(
-    const std::shared_ptr<AudioConcurrencyService> &service, uint32_t sessionID)
+    const std::shared_ptr<AudioConcurrencyService>& service, uint32_t sessionID)
     : service_(service), sessionID_(sessionID)
-{
-}
+{}
 
-void AudioConcurrencyService::AudioConcurrencyDeathRecipient::OnRemoteDied(const wptr<IRemoteObject> &remote)
+void AudioConcurrencyService::AudioConcurrencyDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 {
     std::shared_ptr<AudioConcurrencyService> service = service_.lock();
     if (service != nullptr) {
@@ -49,8 +48,8 @@ void AudioConcurrencyService::AudioConcurrencyDeathRecipient::OnRemoteDied(const
 }
 
 AudioConcurrencyService::AudioConcurrencyClient::AudioConcurrencyClient(
-    const std::shared_ptr<AudioConcurrencyCallback> &callback, const sptr<IRemoteObject> &object,
-    const sptr<AudioConcurrencyDeathRecipient> &deathRecipient, uint32_t sessionID)
+    const std::shared_ptr<AudioConcurrencyCallback>& callback, const sptr<IRemoteObject>& object,
+    const sptr<AudioConcurrencyDeathRecipient>& deathRecipient, uint32_t sessionID)
     : callback_(callback), object_(object), deathRecipient_(deathRecipient), sessionID_(sessionID)
 {
     AUDIO_DEBUG_LOG("callback ctor, sessionID %{public}u", sessionID_);
@@ -64,8 +63,8 @@ AudioConcurrencyService::AudioConcurrencyClient::~AudioConcurrencyClient()
     }
 }
 
-int32_t AudioConcurrencyService::SetAudioConcurrencyCallback(const uint32_t sessionID,
-    const sptr<IRemoteObject> &object)
+int32_t AudioConcurrencyService::SetAudioConcurrencyCallback(
+    const uint32_t sessionID, const sptr<IRemoteObject>& object)
 {
     std::lock_guard<std::mutex> lock(cbMapMutex_);
 
@@ -80,8 +79,8 @@ int32_t AudioConcurrencyService::SetAudioConcurrencyCallback(const uint32_t sess
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERR_INVALID_PARAM, "AudioConcurrencyService create cb failed");
 
     if (concurrencyClients_.find(sessionID) == concurrencyClients_.end()) {
-        sptr<AudioConcurrencyDeathRecipient> deathRecipient = new
-            AudioConcurrencyDeathRecipient(shared_from_this(), sessionID);
+        sptr<AudioConcurrencyDeathRecipient> deathRecipient =
+            new AudioConcurrencyDeathRecipient(shared_from_this(), sessionID);
         object->AddDeathRecipient(deathRecipient);
         std::shared_ptr<AudioConcurrencyClient> client =
             std::make_shared<AudioConcurrencyClient>(callback, object, deathRecipient, sessionID);
@@ -128,32 +127,36 @@ void AudioConcurrencyService::AudioConcurrencyClient::OnConcedeStream()
 }
 
 int32_t AudioConcurrencyService::ActivateAudioConcurrency(AudioPipeType incomingPipeType,
-    const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos,
-    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos)
+    const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos,
+    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
 {
     AUDIO_DEBUG_LOG("ActivateAudioConcurrency incoming pipe %{public}d", incomingPipeType);
     if (concurrencyCfgMap_.empty()) {
         return SUCCESS;
     }
     for (auto it = audioRendererChangeInfos.begin(); it != audioRendererChangeInfos.end(); it++) {
-        if ((*it)->rendererInfo.pipeType == incomingPipeType && (incomingPipeType == PIPE_TYPE_OFFLOAD ||
-            incomingPipeType == PIPE_TYPE_MULTICHANNEL)) {
+        if ((*it)->rendererInfo.pipeType == incomingPipeType &&
+            (incomingPipeType == PIPE_TYPE_OFFLOAD || incomingPipeType == PIPE_TYPE_MULTICHANNEL)) {
             continue;
         }
-        CHECK_AND_RETURN_RET_LOG(concurrencyCfgMap_[std::make_pair((*it)->rendererInfo.pipeType, incomingPipeType)] !=
-            CONCEDE_INCOMING, ERR_CONCEDE_INCOMING_STREAM, "existing session %{public}d, "
-            "pipe %{public}d, concede incoming pipe %{public}d", (*it)->sessionId, (*it)->rendererInfo.pipeType,
-            incomingPipeType);
+        CHECK_AND_RETURN_RET_LOG(
+            concurrencyCfgMap_[std::make_pair((*it)->rendererInfo.pipeType, incomingPipeType)] != CONCEDE_INCOMING,
+            ERR_CONCEDE_INCOMING_STREAM,
+            "existing session %{public}d, "
+            "pipe %{public}d, concede incoming pipe %{public}d",
+            (*it)->sessionId, (*it)->rendererInfo.pipeType, incomingPipeType);
     }
     for (auto it = audioCapturerChangeInfos.begin(); it != audioCapturerChangeInfos.end(); it++) {
-        CHECK_AND_RETURN_RET_LOG(concurrencyCfgMap_[std::make_pair((*it)->capturerInfo.pipeType, incomingPipeType)] !=
-            CONCEDE_INCOMING, ERR_CONCEDE_INCOMING_STREAM, "existing session %{public}d, "
-            "pipe %{public}d, concede incoming pipe %{public}d", (*it)->sessionId, (*it)->capturerInfo.pipeType,
-            incomingPipeType);
+        CHECK_AND_RETURN_RET_LOG(
+            concurrencyCfgMap_[std::make_pair((*it)->capturerInfo.pipeType, incomingPipeType)] != CONCEDE_INCOMING,
+            ERR_CONCEDE_INCOMING_STREAM,
+            "existing session %{public}d, "
+            "pipe %{public}d, concede incoming pipe %{public}d",
+            (*it)->sessionId, (*it)->capturerInfo.pipeType, incomingPipeType);
     }
     for (auto it = audioRendererChangeInfos.begin(); it != audioRendererChangeInfos.end(); it++) {
-        if ((*it)->rendererInfo.pipeType == incomingPipeType && (incomingPipeType == PIPE_TYPE_OFFLOAD ||
-            incomingPipeType == PIPE_TYPE_MULTICHANNEL)) {
+        if ((*it)->rendererInfo.pipeType == incomingPipeType &&
+            (incomingPipeType == PIPE_TYPE_OFFLOAD || incomingPipeType == PIPE_TYPE_MULTICHANNEL)) {
             continue;
         }
         ConcurrencyAction action = concurrencyCfgMap_[std::make_pair((*it)->rendererInfo.pipeType, incomingPipeType)];

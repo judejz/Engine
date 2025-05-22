@@ -62,8 +62,8 @@ public:
 class MediaCodecParameterWithAttrCallbackMock : public NoCopyable {
 public:
     virtual ~MediaCodecParameterWithAttrCallbackMock() = default;
-    virtual void OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<FormatMock> attribute,
-                                           std::shared_ptr<FormatMock> parameter) = 0;
+    virtual void OnInputParameterWithAttrAvailable(
+        uint32_t index, std::shared_ptr<FormatMock> attribute, std::shared_ptr<FormatMock> parameter) = 0;
 };
 
 class VideoDecMock : public NoCopyable {
@@ -81,7 +81,7 @@ public:
     virtual int32_t Reset() = 0;
     virtual std::shared_ptr<FormatMock> GetOutputDescription() = 0;
     virtual int32_t SetParameter(std::shared_ptr<FormatMock> format) = 0;
-    virtual int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr) = 0;
+    virtual int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr) = 0;
     virtual int32_t RenderOutputData(uint32_t index) = 0;
     virtual int32_t FreeOutputData(uint32_t index) = 0;
     virtual int32_t PushInputBuffer(uint32_t index) = 0;
@@ -111,7 +111,7 @@ public:
     virtual int32_t SetParameter(std::shared_ptr<FormatMock> format) = 0;
     virtual int32_t FreeOutputData(uint32_t index) = 0;
     virtual int32_t NotifyEos() = 0;
-    virtual int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr) = 0;
+    virtual int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr) = 0;
     virtual int32_t PushInputBuffer(uint32_t index) = 0;
     virtual int32_t PushInputParameter(uint32_t index) = 0;
     virtual int32_t FreeOutputBuffer(uint32_t index) = 0;
@@ -122,10 +122,10 @@ public:
 
 class __attribute__((visibility("default"))) VCodecMockFactory {
 public:
-    static std::shared_ptr<VideoDecMock> CreateVideoDecMockByMime(const std::string &mime);
-    static std::shared_ptr<VideoDecMock> CreateVideoDecMockByName(const std::string &name);
-    static std::shared_ptr<VideoEncMock> CreateVideoEncMockByMime(const std::string &mime);
-    static std::shared_ptr<VideoEncMock> CreateVideoEncMockByName(const std::string &name);
+    static std::shared_ptr<VideoDecMock> CreateVideoDecMockByMime(const std::string& mime);
+    static std::shared_ptr<VideoDecMock> CreateVideoDecMockByName(const std::string& name);
+    static std::shared_ptr<VideoEncMock> CreateVideoEncMockByMime(const std::string& mime);
+    static std::shared_ptr<VideoEncMock> CreateVideoEncMockByName(const std::string& name);
 
 private:
     VCodecMockFactory() = delete;
@@ -134,10 +134,9 @@ private:
 
 namespace VCodecTestParam {
 enum VCodecTestCode : int32_t { HW_AVC, HW_HEVC, HW_HDR, SW_AVC };
-const std::map<int32_t, std::string> decSourcePathMap_ = {{HW_AVC, "/data/test/media/720_1280_25_avcc.h264"},
-                                                          {HW_HEVC, "/data/test/media/720_1280_25_avcc.h265"},
-                                                          {HW_HDR, "/data/test/media/720_1280_25_avcc.hdr.h265"},
-                                                          {SW_AVC, "/data/test/media/720_1280_25_avcc.h264"}};
+const std::map<int32_t, std::string> decSourcePathMap_ = { { HW_AVC, "/data/test/media/720_1280_25_avcc.h264" },
+    { HW_HEVC, "/data/test/media/720_1280_25_avcc.h265" }, { HW_HDR, "/data/test/media/720_1280_25_avcc.hdr.h265" },
+    { SW_AVC, "/data/test/media/720_1280_25_avcc.h264" } };
 constexpr uint32_t DEFAULT_BITRATE = 12000;
 
 constexpr uint32_t DEFAULT_WIDTH = 720;

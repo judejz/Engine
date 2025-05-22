@@ -23,8 +23,7 @@
 namespace OHOS::Ace {
 class DrawingLatticePreview : public DrawingLattice {
 public:
-    explicit DrawingLatticePreview(std::shared_ptr<Rosen::Drawing::Lattice> lattice)
-        : lattice_(std::move(lattice)) {}
+    explicit DrawingLatticePreview(std::shared_ptr<Rosen::Drawing::Lattice> lattice) : lattice_(std::move(lattice)) {}
     ~DrawingLatticePreview() override = default;
     void* GetDrawingLatticeSptrAddr() override;
 

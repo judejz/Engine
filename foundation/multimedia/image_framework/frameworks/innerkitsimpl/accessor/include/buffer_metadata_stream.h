@@ -56,7 +56,7 @@ public:
      * @param size The size of the original data.
      * @param mode The memory mode to be used for the BufferMetadataStream.
      */
-    BufferMetadataStream(byte *originData, size_t size, MemoryMode mode);
+    BufferMetadataStream(byte* originData, size_t size, MemoryMode mode);
 
     /* *
      * @brief Destructs the BufferMetadataStream object.
@@ -71,7 +71,7 @@ public:
      * @return The number of bytes written. Returns -1 if an error occurred
      * during writing.
      */
-    virtual ssize_t Write(uint8_t *data, ssize_t size) override;
+    virtual ssize_t Write(uint8_t* data, ssize_t size) override;
 
     /* *
      * @brief Reads data from the BufferMetadataStream.
@@ -79,7 +79,7 @@ public:
      * @param size The size of the data.
      * @return The number of bytes read. Returns -1 if the buffer pointer is null.
      */
-    virtual ssize_t Read(uint8_t *buf, ssize_t size) override;
+    virtual ssize_t Read(uint8_t* buf, ssize_t size) override;
 
     /* *
      * @brief Reads a byte from the BufferMetadataStream.
@@ -146,7 +146,7 @@ public:
      * can be both read and written. If it is managed, it depends on
      * the read/write properties of the managed memory.
      */
-    virtual byte *GetAddr(bool isWriteable = false) override;
+    virtual byte* GetAddr(bool isWriteable = false) override;
 
     /* *
      * Transfer the content of the source MetadataStream to the current
@@ -159,7 +159,7 @@ public:
      * @param src The source MetadataStream, this function will read data from this
      * MetadataStream.
      */
-    virtual bool CopyFrom(MetadataStream &src) override;
+    virtual bool CopyFrom(MetadataStream& src) override;
 
     /* *
      * Get the size sof the BufferMetadataStream.
@@ -173,7 +173,7 @@ public:
      *
      * @return Returns the pointer to the released memory.
      */
-    byte *Release();
+    byte* Release();
 
 private:
     /*
@@ -200,7 +200,7 @@ private:
      * @brief Closes the BufferImageStream.
      */
     virtual void Close() override;
-    bool ReadAndWriteData(MetadataStream &src);
+    bool ReadAndWriteData(MetadataStream& src);
     void HandleWriteFailure();
 
     /* *
@@ -225,13 +225,13 @@ private:
     /* *
      * @brief The memory buffer of the BufferImageStream.
      */
-    byte *buffer_;
+    byte* buffer_;
 
     /* *
      * @brief The original pointer saved when constructed with originData.
      * It is needed when closing to determine whether to release the buffer.
      */
-    byte *originData_;
+    byte* originData_;
 
     /* *
      * @brief The pre-allocated memory capacity of the buffer.

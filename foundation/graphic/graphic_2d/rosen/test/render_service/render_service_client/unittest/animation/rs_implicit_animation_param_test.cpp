@@ -158,8 +158,8 @@ HWTEST_F(RSImplicitAnimationParamTest, AddKeyframe001, TestSize.Level1)
     RSAnimationTimingCurve timingCurve = RSAnimationTimingCurve::EASE_IN_OUT;
     float fraction = 0.1f;
     int duration = 1000;
-    auto animationParam = std::make_shared<RSImplicitKeyframeAnimationParam>(
-        timingProtocol, timingCurve, fraction, duration);
+    auto animationParam =
+        std::make_shared<RSImplicitKeyframeAnimationParam>(timingProtocol, timingCurve, fraction, duration);
 
     int startDuration = 500;
     auto property = std::make_shared<RSAnimatableProperty<float>>(100.f);

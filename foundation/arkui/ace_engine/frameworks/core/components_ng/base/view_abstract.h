@@ -73,8 +73,8 @@ struct OptionParam {
     OptionParam(const std::string& valueParam, const std::function<void()>& actionParam)
         : value(valueParam), icon(""), enabled(true), action(actionParam)
     {}
-    OptionParam(const std::string& valueParam, const std::string& iconParam,
-        const std::function<void()>& actionParam, const std::function<void(WeakPtr<NG::FrameNode>)> symbol)
+    OptionParam(const std::string& valueParam, const std::string& iconParam, const std::function<void()>& actionParam,
+        const std::function<void(WeakPtr<NG::FrameNode>)> symbol)
         : value(valueParam), icon(iconParam), enabled(true), action(actionParam), symbol(symbol)
     {}
     OptionParam(const std::string& valueParam, const std::string& iconParam, bool enabledParam,
@@ -134,7 +134,7 @@ public:
     static void SetBackgroundImageSize(const BackgroundImageSize& bgImgSize);
     static void SetBackgroundImagePosition(const BackgroundImagePosition& bgImgPosition);
     static void SetBackgroundBlurStyle(const BlurStyleOption& bgBlurStyle);
-    static void SetMotionBlur(const MotionBlurOption &motionBlurOption);
+    static void SetMotionBlur(const MotionBlurOption& motionBlurOption);
     static void SetBackgroundEffect(const EffectOption& effectOption);
     static void SetBackgroundImageResizableSlice(const ImageResizableSlice& slice);
     static void SetForegroundEffect(float radius);
@@ -142,22 +142,22 @@ public:
     static void SetSphericalEffect(double radio);
     static void SetPixelStretchEffect(PixStretchEffectOption& option);
     static void SetLightUpEffect(double radio);
-    static void SetPadding(const CalcLength &value);
-    static void SetPadding(const PaddingProperty &value);
-    static void SetMargin(const CalcLength &value);
-    static void SetMargin(const PaddingProperty &value);
-    static void SetBorderRadius(const BorderRadiusProperty &value);
-    static void SetBorderRadius(const Dimension &value);
-    static void SetBorderColor(const Color &value);
-    static void SetBorderColor(const BorderColorProperty &value);
-    static void SetBorderWidth(const Dimension &value);
-    static void SetBorderWidth(const BorderWidthProperty &value);
-    static void SetBorderStyle(const BorderStyle &value);
-    static void SetBorderStyle(const BorderStyleProperty &value);
-    static void SetDashGap(const Dimension &value);
-    static void SetDashGap(const BorderWidthProperty &value);
-    static void SetDashWidth(const Dimension &value);
-    static void SetDashWidth(const BorderWidthProperty &value);
+    static void SetPadding(const CalcLength& value);
+    static void SetPadding(const PaddingProperty& value);
+    static void SetMargin(const CalcLength& value);
+    static void SetMargin(const PaddingProperty& value);
+    static void SetBorderRadius(const BorderRadiusProperty& value);
+    static void SetBorderRadius(const Dimension& value);
+    static void SetBorderColor(const Color& value);
+    static void SetBorderColor(const BorderColorProperty& value);
+    static void SetBorderWidth(const Dimension& value);
+    static void SetBorderWidth(const BorderWidthProperty& value);
+    static void SetBorderStyle(const BorderStyle& value);
+    static void SetBorderStyle(const BorderStyleProperty& value);
+    static void SetDashGap(const Dimension& value);
+    static void SetDashGap(const BorderWidthProperty& value);
+    static void SetDashWidth(const Dimension& value);
+    static void SetDashWidth(const BorderWidthProperty& value);
     static void SetOpacity(double opacity);
     static void SetAllowDrop(const std::set<std::string>& allowDrop);
     static void SetDrawModifier(const RefPtr<NG::DrawModifier>& drawModifier);
@@ -192,14 +192,14 @@ public:
     static void SetBackgroundAlign(const Alignment& align);
 
     // decoration
-    static void SetBackdropBlur(const Dimension &radius, const BlurOption& blurOption);
+    static void SetBackdropBlur(const Dimension& radius, const BlurOption& blurOption);
     static void SetLinearGradientBlur(const NG::LinearGradientBlurPara& blurPara);
     static void SetDynamicLightUp(float rate, float lightUpDegree);
     static void SetBgDynamicBrightness(const BrightnessOption& brightnessOption);
     static void SetFgDynamicBrightness(const BrightnessOption& brightnessOption);
     static void SetDynamicDim(float DimDegree);
-    static void SetFrontBlur(const Dimension &radius, const BlurOption &blurOption);
-    static void SetBackShadow(const Shadow &shadow);
+    static void SetFrontBlur(const Dimension& radius, const BlurOption& blurOption);
+    static void SetBackShadow(const Shadow& shadow);
     static void SetBlendMode(BlendMode blendMode);
     static void SetBlendApplyType(BlendApplyType blendApplyType);
 
@@ -213,7 +213,7 @@ public:
     static void SetHueRotate(float value);
     static void SetColorBlend(const Color& value);
     static void SetSystemBarEffect(bool systemBarEffect);
-    static void SetSystemBarEffect(FrameNode *frameNode, bool enable);
+    static void SetSystemBarEffect(FrameNode* frameNode, bool enable);
 
     // gradient
     static void SetLinearGradient(const NG::Gradient& gradient);
@@ -222,7 +222,7 @@ public:
 
     // layout
     static void SetAlign(Alignment alignment);
-    static void SetAlignRules(const std::map<AlignDirection, AlignRule> &alignRules);
+    static void SetAlignRules(const std::map<AlignDirection, AlignRule>& alignRules);
     static void SetChainStyle(const ChainInfo& chainInfo);
     static void SetBias(const BiasPair& biasPair);
     static void SetVisibility(VisibleType visible);
@@ -253,17 +253,17 @@ public:
     static void SetTransformMatrix(const Matrix4& matrix);
 
     // event
-    static void SetOnClick(GestureEventFunc&& clickEventFunc,
-        double distanceThreshold = std::numeric_limits<double>::infinity());
-    static void SetOnGestureJudgeBegin(GestureJudgeFunc &&gestureJudgeFunc);
-    static void SetOnTouchIntercept(TouchInterceptFunc &&touchInterceptFunc);
+    static void SetOnClick(
+        GestureEventFunc&& clickEventFunc, double distanceThreshold = std::numeric_limits<double>::infinity());
+    static void SetOnGestureJudgeBegin(GestureJudgeFunc&& gestureJudgeFunc);
+    static void SetOnTouchIntercept(TouchInterceptFunc&& touchInterceptFunc);
     static void SetShouldBuiltInRecognizerParallelWith(
         NG::ShouldBuiltInRecognizerParallelWithFunc&& shouldBuiltInRecognizerParallelWithFunc);
     static void SetOnGestureRecognizerJudgeBegin(GestureRecognizerJudgeFunc&& gestureRecognizerJudgeFunc);
     static void SetOnTouch(TouchEventFunc&& touchEventFunc);
     static void SetOnMouse(OnMouseEventFunc&& onMouseEventFunc);
     static void SetOnHover(OnHoverFunc&& onHoverEventFunc);
-    static void SetOnAccessibilityHover(OnAccessibilityHoverFunc &&onAccessibilityHoverEventFunc);
+    static void SetOnAccessibilityHover(OnAccessibilityHoverFunc&& onAccessibilityHoverEventFunc);
     static void SetHoverEffect(HoverEffectType hoverEffect);
     static void SetHoverEffectAuto(HoverEffectType hoverEffect);
     static void SetEnabled(bool enabled);
@@ -276,17 +276,18 @@ public:
     static void SetDefaultFocus(bool isSet);
     static void SetGroupDefaultFocus(bool isSet);
     static void SetFocusBoxStyle(const NG::FocusBoxStyle& style);
-    static void SetOnAppear(std::function<void()> &&onAppear);
-    static void SetOnDisappear(std::function<void()> &&onDisappear);
-    static void SetOnAttach(std::function<void()> &&onAttach);
-    static void SetOnDetach(std::function<void()> &&onDetach);
-    static void SetOnAreaChanged(std::function<void(const RectF &oldRect, const OffsetF &oldOrigin, const RectF &rect,
-        const OffsetF &origin)> &&onAreaChanged);
-    static void SetOnVisibleChange(std::function<void(bool, double)> &&onVisibleChange,
-        const std::vector<double> &ratioList);
-    static void SetOnSizeChanged(std::function<void(const RectF &oldRect, const RectF &rect)> &&onSizeChanged);
-    static void SetResponseRegion(const std::vector<DimensionRect> &responseRegion);
-    static void SetMouseResponseRegion(const std::vector<DimensionRect> &mouseResponseRegion);
+    static void SetOnAppear(std::function<void()>&& onAppear);
+    static void SetOnDisappear(std::function<void()>&& onDisappear);
+    static void SetOnAttach(std::function<void()>&& onAttach);
+    static void SetOnDetach(std::function<void()>&& onDetach);
+    static void SetOnAreaChanged(
+        std::function<void(const RectF& oldRect, const OffsetF& oldOrigin, const RectF& rect, const OffsetF& origin)>&&
+            onAreaChanged);
+    static void SetOnVisibleChange(
+        std::function<void(bool, double)>&& onVisibleChange, const std::vector<double>& ratioList);
+    static void SetOnSizeChanged(std::function<void(const RectF& oldRect, const RectF& rect)>&& onSizeChanged);
+    static void SetResponseRegion(const std::vector<DimensionRect>& responseRegion);
+    static void SetMouseResponseRegion(const std::vector<DimensionRect>& mouseResponseRegion);
     static void SetTouchable(bool touchable);
     static void SetHitTestMode(HitTestMode hitTestMode);
     static void SetOnTouchTestFunc(NG::OnChildTouchTestFunc&& onChildTouchTest);
@@ -294,19 +295,18 @@ public:
     static void SetDragPreviewOptions(const DragPreviewOption& previewOption);
     static void SetOnDragStart(
         std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragStart);
-    static void SetOnPreDrag(
-        std::function<void(const PreDragStatus)> &&onPreDragFunc);
+    static void SetOnPreDrag(std::function<void(const PreDragStatus)>&& onPreDragFunc);
     static void SetOnPreDrag(FrameNode* frameNode, std::function<void(const PreDragStatus)>&& onPreDragFunc);
     static void SetOnDragEnter(
         std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter);
     static void SetOnDragLeave(
         std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave);
     static void SetOnDragMove(
-        std::function<void(const RefPtr<OHOS::Ace::DragEvent> &, const std::string &)> &&onDragMove);
-    static void SetOnDrop(std::function<void(const RefPtr<OHOS::Ace::DragEvent> &, const std::string &)> &&onDrop);
+        std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove);
+    static void SetOnDrop(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDrop);
     static void SetOnDrop(FrameNode* frameNode, NG::OnDragDropFunc&& onDrop);
 
-    static void SetOnDragEnd(std::function<void(const RefPtr<OHOS::Ace::DragEvent> &)> &&onDragEnd);
+    static void SetOnDragEnd(std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>&& onDragEnd);
     static void SetOnDragEnd(
         FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>&& onDragEnd);
     static void SetMonopolizeEvents(bool monopolizeEvents);
@@ -327,7 +327,7 @@ public:
 
     // Bind properties
     static void BindPopup(
-        const RefPtr<PopupParam>& param, const RefPtr<FrameNode>& targetNode, const RefPtr<UINode> &customNode);
+        const RefPtr<PopupParam>& param, const RefPtr<FrameNode>& targetNode, const RefPtr<UINode>& customNode);
     static void DismissDialog();
     static void DismissPopup();
     static void BindMenuWithItems(std::vector<OptionParam>&& params, const RefPtr<FrameNode>& targetNode,
@@ -345,24 +345,23 @@ public:
     // inspector debugLine
     static void SetDebugLine(const std::string& line);
     // transition
-    static void SetTransition(const TransitionOptions &options);
+    static void SetTransition(const TransitionOptions& options);
     static void CleanTransition();
     static void SetChainedTransition(
         const RefPtr<NG::ChainedTransitionEffect>& effect, NG::TransitionFinishCallback&& finishCallback = nullptr);
     // sharedTransition
     static void SetSharedTransition(const std::string& shareId, const std::shared_ptr<SharedTransitionOption>& option);
     // geometryTransition
-    static void SetGeometryTransition(const std::string &id,
-        bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
+    static void SetGeometryTransition(
+        const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
     // clip and mask
     static void SetClipShape(const RefPtr<BasicShape>& basicShape);
     static void SetClipEdge(bool isClip);
     static void SetMask(const RefPtr<BasicShape>& basicShape);
     // overlay
     static void SetOverlay(const NG::OverlayOptions& overlay);
-    static void SetOverlayBuilder(std::function<void()>&& buildFunc,
-        const std::optional<Alignment>& align, const std::optional<Dimension>& offsetX,
-        const std::optional<Dimension>& offsetY);
+    static void SetOverlayBuilder(std::function<void()>&& buildFunc, const std::optional<Alignment>& align,
+        const std::optional<Dimension>& offsetX, const std::optional<Dimension>& offsetY);
     static void SetOverlayComponentContent(const RefPtr<NG::FrameNode>& contentNode,
         const std::optional<Alignment>& align, const std::optional<Dimension>& offsetX,
         const std::optional<Dimension>& offsetY);
@@ -436,8 +435,8 @@ public:
     static void SetLightIlluminated(uint32_t value);
     static void SetIlluminatedBorderWidth(const Dimension& value);
     static void SetBloom(float value);
-    static void SetLightPosition(FrameNode* frameNode,
-        const CalcDimension& positionX, const CalcDimension& positionY, const CalcDimension& positionZ);
+    static void SetLightPosition(FrameNode* frameNode, const CalcDimension& positionX, const CalcDimension& positionY,
+        const CalcDimension& positionZ);
     static void SetLightIntensity(FrameNode* frameNode, float value);
     static void SetLightColor(FrameNode* frameNode, const Color& value);
     static void SetLightIlluminated(FrameNode* frameNode, uint32_t value);
@@ -477,7 +476,7 @@ public:
     static void SetOpacity(FrameNode* frameNode, double opacity);
     static void SetZIndex(FrameNode* frameNode, int32_t value);
     static void SetAlign(FrameNode* frameNode, Alignment alignment);
-    static void SetBackdropBlur(FrameNode* frameNode, const Dimension& radius, const BlurOption &blurOption);
+    static void SetBackdropBlur(FrameNode* frameNode, const Dimension& radius, const BlurOption& blurOption);
     static void SetInvert(FrameNode* frameNode, const InvertVariant& invert);
     static void SetSepia(FrameNode* frameNode, const Dimension& sepia);
     static void SetSaturate(FrameNode* frameNode, const Dimension& saturate);
@@ -485,7 +484,7 @@ public:
     static void SetGrayScale(FrameNode* frameNode, const Dimension& grayScale);
     static void SetContrast(FrameNode* frameNode, const Dimension& contrast);
     static void SetBrightness(FrameNode* frameNode, const Dimension& brightness);
-    static void SetFrontBlur(FrameNode* frameNode, const Dimension& radius, const BlurOption &blurOption);
+    static void SetFrontBlur(FrameNode* frameNode, const Dimension& radius, const BlurOption& blurOption);
     static void SetHueRotate(FrameNode* frameNode, float hueRotate);
     static void SetLinearGradient(FrameNode* frameNode, const NG::Gradient& gradient);
     static void SetSweepGradient(FrameNode* frameNode, const NG::Gradient& gradient);
@@ -510,10 +509,10 @@ public:
     static void SetTranslate(FrameNode* frameNode, const NG::TranslateOptions& value);
     static void SetScale(FrameNode* frameNode, const NG::VectorF& value);
     static void SetPivot(FrameNode* frameNode, const DimensionOffset& value);
-    static void SetGeometryTransition(FrameNode* frameNode, const std::string& id,
-        bool followWithoutTransition, bool doRegisterSharedTransition);
-    static const std::string GetGeometryTransition(FrameNode* frameNode,
-        bool* followWithoutTransition, bool* doRegisterSharedTransition);
+    static void SetGeometryTransition(
+        FrameNode* frameNode, const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition);
+    static const std::string GetGeometryTransition(
+        FrameNode* frameNode, bool* followWithoutTransition, bool* doRegisterSharedTransition);
     static void SetRotate(FrameNode* frameNode, const NG::Vector5F& value);
     static void SetClipEdge(FrameNode* frameNode, bool isClip);
     static void SetClipShape(FrameNode* frameNode, const RefPtr<BasicShape>& basicShape);
@@ -569,8 +568,8 @@ public:
     static void SetTabIndex(FrameNode* frameNode, int32_t index);
     static void SetObscured(FrameNode* frameNode, const std::vector<ObscuredReasons>& reasons);
     static void SetForegroundEffect(FrameNode* frameNode, float radius);
-    static void SetMotionBlur(FrameNode* frameNode, const MotionBlurOption &motionBlurOption);
-    static void SetBackgroundEffect(FrameNode* frameNode, const EffectOption &effectOption);
+    static void SetMotionBlur(FrameNode* frameNode, const MotionBlurOption& motionBlurOption);
+    static void SetBackgroundEffect(FrameNode* frameNode, const EffectOption& effectOption);
     static void SetBackgroundImageResizableSlice(FrameNode* frameNode, const ImageResizableSlice& slice);
     static void SetDynamicLightUp(FrameNode* frameNode, float rate, float lightUpDegree);
     static void SetBgDynamicBrightness(FrameNode* frameNode, const BrightnessOption& brightnessOption);
@@ -598,17 +597,18 @@ public:
     static void SetKeyboardShortcut(FrameNode* frameNode, const std::string& value,
         const std::vector<ModifierKey>& keys, std::function<void()>&& onKeyboardShortcutAction);
 
-    static void SetOnAppear(FrameNode* frameNode, std::function<void()> &&onAppear);
-    static void SetOnDisappear(FrameNode* frameNode, std::function<void()> &&onDisappear);
-    static void SetOnAttach(FrameNode* frameNode, std::function<void()> &&onAttach);
-    static void SetOnDetach(FrameNode* frameNode, std::function<void()> &&onDetach);
-    static void SetOnAreaChanged(FrameNode* frameNode, std::function<void(const RectF &oldRect,
-        const OffsetF &oldOrigin, const RectF &rect, const OffsetF &origin)> &&onAreaChanged);
-    static void SetOnFocus(FrameNode* frameNode, OnFocusFunc &&onFocusCallback);
-    static void SetOnBlur(FrameNode* frameNode, OnBlurFunc &&onBlurCallback);
+    static void SetOnAppear(FrameNode* frameNode, std::function<void()>&& onAppear);
+    static void SetOnDisappear(FrameNode* frameNode, std::function<void()>&& onDisappear);
+    static void SetOnAttach(FrameNode* frameNode, std::function<void()>&& onAttach);
+    static void SetOnDetach(FrameNode* frameNode, std::function<void()>&& onDetach);
+    static void SetOnAreaChanged(FrameNode* frameNode,
+        std::function<void(const RectF& oldRect, const OffsetF& oldOrigin, const RectF& rect, const OffsetF& origin)>&&
+            onAreaChanged);
+    static void SetOnFocus(FrameNode* frameNode, OnFocusFunc&& onFocusCallback);
+    static void SetOnBlur(FrameNode* frameNode, OnBlurFunc&& onBlurCallback);
     static void SetOnClick(FrameNode* frameNode, GestureEventFunc&& clickEventFunc,
         double distanceThreshold = std::numeric_limits<double>::infinity());
-    static void SetOnTouch(FrameNode* frameNode, TouchEventFunc &&touchEventFunc);
+    static void SetOnTouch(FrameNode* frameNode, TouchEventFunc&& touchEventFunc);
     static void SetOnDragStart(FrameNode* frameNode,
         std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragStart);
     static void SetOnDragEnter(FrameNode* frameNode,
@@ -617,9 +617,9 @@ public:
         std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove);
     static void SetOnDragLeave(FrameNode* frameNode,
         std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave);
-    static void SetOnMouse(FrameNode* frameNode, OnMouseEventFunc &&onMouseEventFunc);
-    static void SetOnHover(FrameNode* frameNode, OnHoverFunc &&onHoverEventFunc);
-    static void SetOnKeyEvent(FrameNode* frameNode, OnKeyCallbackFunc &&onKeyCallback);
+    static void SetOnMouse(FrameNode* frameNode, OnMouseEventFunc&& onMouseEventFunc);
+    static void SetOnHover(FrameNode* frameNode, OnHoverFunc&& onHoverEventFunc);
+    static void SetOnKeyEvent(FrameNode* frameNode, OnKeyCallbackFunc&& onKeyCallback);
     static void SetOnGestureJudgeBegin(FrameNode* frameNode, GestureJudgeFunc&& gestureJudgeFunc);
     static void SetOnSizeChanged(
         FrameNode* frameNode, std::function<void(const RectF& oldRect, const RectF& rect)>&& onSizeChanged);
@@ -720,7 +720,7 @@ public:
     static TranslateOptions GetTranslate(FrameNode* frameNode);
     static float GetAspectRatio(FrameNode* frameNode);
     static BlendApplyType GetBlendApplyType(FrameNode* frameNode);
-    static void SetOnTouchIntercept(FrameNode* frameNode, TouchInterceptFunc &&touchInterceptFunc);
+    static void SetOnTouchIntercept(FrameNode* frameNode, TouchInterceptFunc&& touchInterceptFunc);
     static float GetLayoutWeight(FrameNode* frameNode);
     static int32_t GetDisplayIndex(FrameNode* frameNode);
     static NG::BorderWidthProperty GetOuterBorderWidth(FrameNode* frameNode);
@@ -732,12 +732,12 @@ public:
     static void SetFocusScopeId(const std::string& focusScopeId, bool isGroup);
     static void SetFocusScopePriority(const std::string& focusScopeId, const uint32_t focusPriority);
     static void SetFocusScopeId(FrameNode* frameNode, const std::string& focusScopeId, bool isGroup);
-    static void SetFocusScopePriority(FrameNode* frameNode, const std::string& focusScopeId,
-        const uint32_t focusPriority);
+    static void SetFocusScopePriority(
+        FrameNode* frameNode, const std::string& focusScopeId, const uint32_t focusPriority);
     static void ResetBias(FrameNode* frameNode);
     static void ResetAlignRules(FrameNode* frameNode);
-    static void SetOnVisibleChange(FrameNode* frameNode, std::function<void(bool, double)> &&onVisibleChange,
-        const std::vector<double> &ratioList);
+    static void SetOnVisibleChange(FrameNode* frameNode, std::function<void(bool, double)>&& onVisibleChange,
+        const std::vector<double>& ratioList);
     static Color GetColorBlend(FrameNode* frameNode);
     static void ResetAreaChanged(FrameNode* frameNode);
     static void ResetVisibleChange(FrameNode* frameNode);
@@ -755,9 +755,8 @@ public:
 private:
     static void AddDragFrameNodeToManager();
     static void AddDragFrameNodeToManager(FrameNode* frameNode);
-    static void AddOverlayToFrameNode(const RefPtr<NG::FrameNode>& overlayNode,
-        const std::optional<Alignment>& align, const std::optional<Dimension>& offsetX,
-        const std::optional<Dimension>& offsetY);
+    static void AddOverlayToFrameNode(const RefPtr<NG::FrameNode>& overlayNode, const std::optional<Alignment>& align,
+        const std::optional<Dimension>& offsetX, const std::optional<Dimension>& offsetY);
 };
 } // namespace OHOS::Ace::NG
 

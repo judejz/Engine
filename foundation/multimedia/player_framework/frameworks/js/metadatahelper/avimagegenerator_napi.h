@@ -36,7 +36,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
     static napi_value JsCreateAVImageGenerator(napi_env env, napi_callback_info info);
     static napi_value JsFetchFrameAtTime(napi_env env, napi_callback_info info);
     static napi_value JsRelease(napi_env env, napi_callback_info info);
@@ -52,29 +52,29 @@ private:
     static napi_value JsSetAVFileDescriptor(napi_env env, napi_callback_info info);
 
     static AVImageGeneratorNapi* GetJsInstance(napi_env env, napi_callback_info info);
-    static AVImageGeneratorNapi* GetJsInstanceWithParameter(napi_env env, napi_callback_info info,
-        size_t &argc, napi_value *argv);
-    static void CreatePixelMapComplete(napi_env env, napi_status status, void *data);
-    static void CommonCallbackRoutine(napi_env env, AVImageGeneratorAsyncContext* &asyncContext,
-                                      const napi_value &valueParam);
+    static AVImageGeneratorNapi* GetJsInstanceWithParameter(
+        napi_env env, napi_callback_info info, size_t& argc, napi_value* argv);
+    static void CreatePixelMapComplete(napi_env env, napi_status status, void* data);
+    static void CommonCallbackRoutine(
+        napi_env env, AVImageGeneratorAsyncContext*& asyncContext, const napi_value& valueParam);
 
     static bool CheckSystemApp(napi_env env);
 
     AVImageGeneratorNapi();
     ~AVImageGeneratorNapi() override;
-    void SaveCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref);
+    void SaveCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref);
     void ClearCallbackReference();
-    void ClearCallbackReference(const std::string &callbackName);
+    void ClearCallbackReference(const std::string& callbackName);
     void StartListenCurrentResource();
     void PauseListenCurrentResource();
-    void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string &errorMsg);
+    void OnErrorCb(MediaServiceExtErrCodeAPI9 errorCode, const std::string& errorMsg);
     void SetSource(std::string url);
     void ResetUserParameters();
 
     std::shared_ptr<TaskHandler<TaskRet>> FetchFrameAtTimeTask(
-        std::unique_ptr<AVImageGeneratorAsyncContext> &promiseCtx);
-    int32_t GetFetchFrameArgs(std::unique_ptr<AVImageGeneratorAsyncContext> &asyncCtx,
-        napi_env env, napi_value timeUs, napi_value option, napi_value format);
+        std::unique_ptr<AVImageGeneratorAsyncContext>& promiseCtx);
+    int32_t GetFetchFrameArgs(std::unique_ptr<AVImageGeneratorAsyncContext>& asyncCtx, napi_env env, napi_value timeUs,
+        napi_value option, napi_value format);
     std::shared_ptr<TaskHandler<TaskRet>> ReleaseTask();
     void SetAVFileDescriptorTask(std::shared_ptr<AVMetadataHelper>& avHelper, AVFileDescriptor& fileDescriptor);
 
@@ -110,7 +110,7 @@ struct AVImageGeneratorAsyncContext : public MediaAsyncContext {
     explicit AVImageGeneratorAsyncContext(napi_env env) : MediaAsyncContext(env) {}
     ~AVImageGeneratorAsyncContext() = default;
 
-    AVImageGeneratorNapi *napi = nullptr;
+    AVImageGeneratorNapi* napi = nullptr;
     std::string opt_ = "";
     std::shared_ptr<TaskHandler<TaskRet>> task_ = nullptr;
     std::shared_ptr<PixelMap> pixel_ = nullptr;

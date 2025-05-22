@@ -24,16 +24,16 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const uint8_t* g_data = nullptr;
-    size_t g_size = 0;
-    size_t g_pos;
-    constexpr size_t STRING_LEN = 10;
+const uint8_t* g_data = nullptr;
+size_t g_size = 0;
+size_t g_pos;
+constexpr size_t STRING_LEN = 10;
 } // namespace
 
 /*
-* describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
-* tips: only support basic type
-*/
+ * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
+ * tips: only support basic type
+ */
 template<class T>
 T GetData()
 {
@@ -64,7 +64,7 @@ bool RSScreenCapabilityFuzzTest(const uint8_t* data, size_t size)
     RSScreenCapability screenCapability;
     std::string capName(STRING_LEN, GetData<char>());
     RSScreenProps prop = RSScreenProps(capName, GetData<uint32_t>(), GetData<uint64_t>());
-    std::vector<RSScreenProps> props = {prop};
+    std::vector<RSScreenProps> props = { prop };
     screenCapability.SetName(capName);
     screenCapability.SetType(GetData<ScreenInterfaceType>());
     screenCapability.SetPhyWidth(GetData<uint32_t>());
@@ -132,8 +132,8 @@ bool RSScreenPropsFuzzTest(const uint8_t* data, size_t size)
 
     return true;
 }
-} // Rosen
-} // OHOS
+} // namespace Rosen
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -143,4 +143,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::RSScreenPropsFuzzTest(data, size);
     return 0;
 }
-

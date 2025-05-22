@@ -117,18 +117,18 @@ tuple<bool, unique_ptr<char[]>, size_t> NVal::ToUTF16String() const
         return { false, nullptr, 0 };
     }
 
-    strLen = reinterpret_cast<char *>(str.get() + strLen) - reinterpret_cast<char *>(str.get());
-    auto strRet = unique_ptr<char[]>(reinterpret_cast<char *>(str.release()));
-    return {true, move(strRet), strLen};
+    strLen = reinterpret_cast<char*>(str.get() + strLen) - reinterpret_cast<char*>(str.get());
+    auto strRet = unique_ptr<char[]>(reinterpret_cast<char*>(str.release()));
+    return { true, move(strRet), strLen };
 #else
     // Note that quickjs doesn't support utf16
     return ToUTF8String();
 #endif
 }
 
-tuple<bool, void *> NVal::ToPointer() const
+tuple<bool, void*> NVal::ToPointer() const
 {
-    void *res = nullptr;
+    void* res = nullptr;
     napi_status status = napi_get_value_external(env_, val_, &res);
     return make_tuple(status == napi_ok, res);
 }
@@ -215,23 +215,23 @@ tuple<bool, vector<string>, uint32_t> NVal::ToStringArray()
     return make_tuple(status == napi_ok, stringArray, size);
 }
 
-tuple<bool, void *, size_t> NVal::ToArraybuffer() const
+tuple<bool, void*, size_t> NVal::ToArraybuffer() const
 {
-    void *buf = nullptr;
+    void* buf = nullptr;
     size_t bufLen = 0;
     bool status = napi_get_arraybuffer_info(env_, val_, &buf, &bufLen);
     return make_tuple(status == napi_ok, buf, bufLen);
 }
 
-tuple<bool, void *, size_t> NVal::ToTypedArray() const
+tuple<bool, void*, size_t> NVal::ToTypedArray() const
 {
     napi_typedarray_type type;
     napi_value in_array_buffer = nullptr;
     size_t byte_offset;
     size_t length;
-    void *data = nullptr;
+    void* data = nullptr;
     napi_status status =
-        napi_get_typedarray_info(env_, val_, &type, &length, (void **)&data, &in_array_buffer, &byte_offset);
+        napi_get_typedarray_info(env_, val_, &type, &length, (void**)&data, &in_array_buffer, &byte_offset);
     return make_tuple(status == napi_ok, data, length);
 }
 
@@ -254,18 +254,18 @@ NVal NVal::GetProp(string propName) const
 #endif
 {
     if (!HasProp(propName)) {
-        return {env_, nullptr};
+        return { env_, nullptr };
     }
 
     napi_value prop = nullptr;
     napi_status status = napi_get_named_property(env_, val_, propName.c_str(), &prop);
     if (status != napi_ok) {
-        return {env_, nullptr};
+        return { env_, nullptr };
     }
     return NVal(env_, prop);
 }
 
-bool NVal::AddProp(vector<napi_property_descriptor> &&propVec) const
+bool NVal::AddProp(vector<napi_property_descriptor>&& propVec) const
 {
     if (!TypeIs(napi_valuetype::napi_object)) {
         HILOGE("INNER BUG. Prop should only be added to objects");
@@ -299,7 +299,7 @@ NVal NVal::CreateUndefined(napi_env env)
 {
     napi_value res = nullptr;
     napi_get_undefined(env, &res);
-    return {env, res};
+    return { env, res };
 }
 
 NVal NVal::CreateBigInt64(napi_env env, int64_t val)
@@ -313,60 +313,60 @@ NVal NVal::CreateInt64(napi_env env, int64_t val)
 {
     napi_value res = nullptr;
     napi_create_int64(env, val, &res);
-    return {env, res};
+    return { env, res };
 }
 
 NVal NVal::CreateInt32(napi_env env, int32_t val)
 {
     napi_value res = nullptr;
     napi_create_int32(env, val, &res);
-    return {env, res};
+    return { env, res };
 }
 
 NVal NVal::CreateUint32(napi_env env, int32_t val)
 {
     napi_value res = nullptr;
     napi_create_uint32(env, val, &res);
-    return {env, res};
+    return { env, res };
 }
 
 NVal NVal::CreateObject(napi_env env)
 {
     napi_value res = nullptr;
     napi_create_object(env, &res);
-    return {env, res};
+    return { env, res };
 }
 
 NVal NVal::CreateBool(napi_env env, bool val)
 {
     napi_value res = nullptr;
     napi_get_boolean(env, val, &res);
-    return {env, res};
+    return { env, res };
 }
 
 NVal NVal::CreateUTF8String(napi_env env, std::string str)
 {
     napi_value res = nullptr;
     napi_create_string_utf8(env, str.c_str(), str.length(), &res);
-    return {env, res};
+    return { env, res };
 }
 
-NVal NVal::CreateUTF8String(napi_env env, const char *str, ssize_t len)
+NVal NVal::CreateUTF8String(napi_env env, const char* str, ssize_t len)
 {
     napi_value res = nullptr;
     napi_create_string_utf8(env, str, len, &res);
-    return {env, res};
+    return { env, res };
 }
 
-NVal NVal::CreateUint8Array(napi_env env, void *buf, size_t bufLen)
+NVal NVal::CreateUint8Array(napi_env env, void* buf, size_t bufLen)
 {
     napi_value output_buffer = nullptr;
     napi_create_external_arraybuffer(
-        env, buf, bufLen, [](napi_env env, void *finalize_data, void *finalize_hint) { free(finalize_data); }, NULL,
+        env, buf, bufLen, [](napi_env env, void* finalize_data, void* finalize_hint) { free(finalize_data); }, NULL,
         &output_buffer);
     napi_value output_array = nullptr;
     napi_create_typedarray(env, napi_uint8_array, bufLen, output_buffer, 0, &output_array);
-    return {env, output_array};
+    return { env, output_array };
 }
 
 NVal NVal::CreateArrayString(napi_env env, vector<string> strs)
@@ -378,50 +378,50 @@ NVal NVal::CreateArrayString(napi_env env, vector<string> strs)
         napi_create_string_utf8(env, strs[i].c_str(), strs[i].length(), &filename);
         napi_set_element(env, res, i, filename);
     }
-    return {env, res};
+    return { env, res };
 }
 
-tuple<NVal, void *> NVal::CreateArrayBuffer(napi_env env, size_t len)
+tuple<NVal, void*> NVal::CreateArrayBuffer(napi_env env, size_t len)
 {
     napi_value val;
-    void *buf = nullptr;
+    void* buf = nullptr;
     napi_create_arraybuffer(env, len, &buf, &val);
-    return {{env, val}, {buf}};
+    return { { env, val }, { buf } };
 }
 
-napi_property_descriptor NVal::DeclareNapiProperty(const char *name, napi_value val)
+napi_property_descriptor NVal::DeclareNapiProperty(const char* name, napi_value val)
 {
-    return {(name), nullptr, nullptr, nullptr, nullptr, val, napi_default, nullptr};
+    return { (name), nullptr, nullptr, nullptr, nullptr, val, napi_default, nullptr };
 }
 
-napi_property_descriptor NVal::DeclareNapiStaticProperty(const char *name, napi_value val)
+napi_property_descriptor NVal::DeclareNapiStaticProperty(const char* name, napi_value val)
 {
-    return {(name), nullptr, nullptr, nullptr, nullptr, val, napi_static, nullptr};
+    return { (name), nullptr, nullptr, nullptr, nullptr, val, napi_static, nullptr };
 }
 
-napi_property_descriptor NVal::DeclareNapiFunction(const char *name, napi_callback func)
+napi_property_descriptor NVal::DeclareNapiFunction(const char* name, napi_callback func)
 {
-    return {(name), nullptr, (func), nullptr, nullptr, nullptr, napi_default, nullptr};
+    return { (name), nullptr, (func), nullptr, nullptr, nullptr, napi_default, nullptr };
 }
 
-napi_property_descriptor NVal::DeclareNapiStaticFunction(const char *name, napi_callback func)
+napi_property_descriptor NVal::DeclareNapiStaticFunction(const char* name, napi_callback func)
 {
-    return {(name), nullptr, (func), nullptr, nullptr, nullptr, napi_static, nullptr};
+    return { (name), nullptr, (func), nullptr, nullptr, nullptr, napi_static, nullptr };
 }
 
-napi_property_descriptor NVal::DeclareNapiGetter(const char *name, napi_callback getter)
+napi_property_descriptor NVal::DeclareNapiGetter(const char* name, napi_callback getter)
 {
-    return {(name), nullptr, nullptr, (getter), nullptr, nullptr, napi_default, nullptr};
+    return { (name), nullptr, nullptr, (getter), nullptr, nullptr, napi_default, nullptr };
 }
 
-napi_property_descriptor NVal::DeclareNapiSetter(const char *name, napi_callback setter)
+napi_property_descriptor NVal::DeclareNapiSetter(const char* name, napi_callback setter)
 {
-    return {(name), nullptr, nullptr, nullptr, (setter), nullptr, napi_default, nullptr};
+    return { (name), nullptr, nullptr, nullptr, (setter), nullptr, napi_default, nullptr };
 }
 
-napi_property_descriptor NVal::DeclareNapiGetterSetter(const char *name, napi_callback getter, napi_callback setter)
+napi_property_descriptor NVal::DeclareNapiGetterSetter(const char* name, napi_callback getter, napi_callback setter)
 {
-    return {(name), nullptr, nullptr, (getter), (setter), nullptr, napi_default, nullptr};
+    return { (name), nullptr, nullptr, (getter), (setter), nullptr, napi_default, nullptr };
 }
 } // namespace LibN
 } // namespace FileManagement

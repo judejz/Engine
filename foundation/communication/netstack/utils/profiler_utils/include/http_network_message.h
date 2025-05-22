@@ -25,20 +25,20 @@ class HttpNetworkMessage : public INetworkMessage {
 public:
     HttpNetworkMessage() = delete;
 #if HAS_NETMANAGER_BASE
-    HttpNetworkMessage(std::string requestId, Http::HttpRequestOptions &request, Http::HttpResponse &response,
-                       CURL *handle);
+    HttpNetworkMessage(
+        std::string requestId, Http::HttpRequestOptions& request, Http::HttpResponse& response, CURL* handle);
 #endif
     ~HttpNetworkMessage() override;
     DfxMessage Parse() override;
 
 private:
 #if HAS_NETMANAGER_BASE
-    CURL *handle_ = nullptr;
+    CURL* handle_ = nullptr;
 #endif
     TimeInfo timeInfo_;
     Http::HttpRequestOptions request_;
     Http::HttpResponse response_;
 };
-}
+} // namespace OHOS::NetStack
 
-#endif //NETSTACK_HTTP_NETWORK_MESSAGE_H
+#endif // NETSTACK_HTTP_NETWORK_MESSAGE_H

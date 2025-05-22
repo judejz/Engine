@@ -29,13 +29,13 @@ class Html;
 class HtmlNapi {
 public:
     static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
+    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out);
     std::shared_ptr<Html> value_;
 
 private:
     static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static HtmlNapi *GetHtml(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
+    static void Destructor(napi_env env, void* data, void* hint);
+    static HtmlNapi* GetHtml(napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
 
     static napi_value GetHtmlContent(napi_env env, napi_callback_info info);
     static napi_value SetHtmlContent(napi_env env, napi_callback_info info);

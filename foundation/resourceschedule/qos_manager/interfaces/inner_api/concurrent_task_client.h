@@ -62,8 +62,7 @@ public:
      * @param ddlReply Indicates the setStatus of rate.
      * @param mapPayload Indicates the context info of the frame rate data.
      */
-    void QueryDeadline(int queryItem, DeadlineReply& ddlReply,
-                       const std::unordered_map<pid_t, uint32_t>& mapPayload);
+    void QueryDeadline(int queryItem, DeadlineReply& ddlReply, const std::unordered_map<pid_t, uint32_t>& mapPayload);
 
     /**
      * @brief Receive game scene info provided by rss.
@@ -72,8 +71,8 @@ public:
      * @param ddlReply Indicates the setStatus.
      * @param mapPayload Indicates the context info of game.
      */
-    void QueryDeadline(int queryItem, DeadlineReply& ddlReply,
-        const std::unordered_map<std::string, std::string>& mapPayload);
+    void QueryDeadline(
+        int queryItem, DeadlineReply& ddlReply, const std::unordered_map<std::string, std::string>& mapPayload);
 
     /**
      * @brief Report auth request data to the concurrent task service.

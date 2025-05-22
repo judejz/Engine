@@ -32,7 +32,7 @@ using namespace OHOS::FileManagement::LibN;
 
 thread_local OptionArgs g_optionArgs;
 
-static bool CheckSuffix(const vector<string> &suffixs)
+static bool CheckSuffix(const vector<string>& suffixs)
 {
     for (string suffix : suffixs) {
         if (suffix.length() <= 1 || suffix.length() > MAX_SUFFIX_LENGTH) {
@@ -50,7 +50,7 @@ static bool CheckSuffix(const vector<string> &suffixs)
     return true;
 }
 
-static bool GetFileFilterParam(const NVal &argv, FileFilter *filter)
+static bool GetFileFilterParam(const NVal& argv, FileFilter* filter)
 {
     bool ret = false;
     if (argv.HasProp("suffix") && !argv.GetProp("suffix").TypeIs(napi_undefined)) {
@@ -100,7 +100,7 @@ static bool GetFileFilterParam(const NVal &argv, FileFilter *filter)
     return true;
 }
 
-static bool GetOptionParam(const NVal &argv, OptionArgs *optionArgs)
+static bool GetOptionParam(const NVal& argv, OptionArgs* optionArgs)
 {
     bool succ = false;
     if (argv.HasProp("listNum")) {
@@ -132,7 +132,7 @@ static bool GetOptionParam(const NVal &argv, OptionArgs *optionArgs)
     return true;
 }
 
-static bool GetOptionArg(napi_env env, const NFuncArg &funcArg, OptionArgs &optionArgs, const string &path)
+static bool GetOptionArg(napi_env env, const NFuncArg& funcArg, OptionArgs& optionArgs, const string& path)
 {
     optionArgs.Clear();
     optionArgs.path = path;
@@ -150,7 +150,7 @@ static bool GetOptionArg(napi_env env, const NFuncArg &funcArg, OptionArgs &opti
     return false;
 }
 
-static bool FilterSuffix(const vector<string> &suffixs, const struct dirent &filename)
+static bool FilterSuffix(const vector<string>& suffixs, const struct dirent& filename)
 {
     if (filename.d_type == DT_DIR) {
         return true;
@@ -160,7 +160,7 @@ static bool FilterSuffix(const vector<string> &suffixs, const struct dirent &fil
         return false;
     }
     string suffixStr = string(filename.d_name).substr(found);
-    for (const auto &iter : suffixs) {
+    for (const auto& iter : suffixs) {
         if (iter == suffixStr) {
             return true;
         }
@@ -168,9 +168,9 @@ static bool FilterSuffix(const vector<string> &suffixs, const struct dirent &fil
     return false;
 }
 
-static bool FilterDisplayname(const vector<string> &displaynames, const struct dirent &filename)
+static bool FilterDisplayname(const vector<string>& displaynames, const struct dirent& filename)
 {
-    for (const auto &iter : displaynames) {
+    for (const auto& iter : displaynames) {
         int ret = fnmatch(iter.c_str(), filename.d_name, FNM_PATHNAME | FNM_PERIOD);
         if (ret == 0) {
             return true;
@@ -179,7 +179,7 @@ static bool FilterDisplayname(const vector<string> &displaynames, const struct d
     return false;
 }
 
-static bool FilterFilesizeOver(const int64_t fFileSizeOver, const struct dirent &filename)
+static bool FilterFilesizeOver(const int64_t fFileSizeOver, const struct dirent& filename)
 {
     if (fFileSizeOver < 0) {
         return true;
@@ -197,7 +197,7 @@ static bool FilterFilesizeOver(const int64_t fFileSizeOver, const struct dirent 
     return false;
 }
 
-static bool FilterLastModifyTime(const double lastModifiedAfter, const struct dirent &filename)
+static bool FilterLastModifyTime(const double lastModifiedAfter, const struct dirent& filename)
 {
     if (lastModifiedAfter < 0) {
         return true;
@@ -215,7 +215,7 @@ static bool FilterLastModifyTime(const double lastModifiedAfter, const struct di
     return false;
 }
 
-static bool FilterResult(const struct dirent &filename)
+static bool FilterResult(const struct dirent& filename)
 {
     vector<string> fSuffixs = g_optionArgs.filter.GetSuffix();
     if (!FilterSuffix(fSuffixs, filename) && fSuffixs.size() > 0) {
@@ -237,7 +237,7 @@ static bool FilterResult(const struct dirent &filename)
     return true;
 }
 
-static int32_t FilterFunc(const struct dirent *filename)
+static int32_t FilterFunc(const struct dirent* filename)
 {
     if (string_view(filename->d_name) == "." || string_view(filename->d_name) == "..") {
         return FILTER_DISMATCH;
@@ -251,7 +251,7 @@ static int32_t FilterFunc(const struct dirent *filename)
     return FILTER_DISMATCH;
 }
 
-static void Deleter(struct NameListArg *arg)
+static void Deleter(struct NameListArg* arg)
 {
     for (int i = 0; i < arg->direntNum; i++) {
         free((arg->namelist)[i]);
@@ -260,7 +260,7 @@ static void Deleter(struct NameListArg *arg)
     free(arg->namelist);
 }
 
-static int FilterFileRes(const string &path, vector<string> &dirents)
+static int FilterFileRes(const string& path, vector<string>& dirents)
 {
     unique_ptr<struct NameListArg, decltype(Deleter)*> pNameList = { new (nothrow) struct NameListArg, Deleter };
     if (!pNameList) {
@@ -279,7 +279,7 @@ static int FilterFileRes(const string &path, vector<string> &dirents)
     return ERRNO_NOERR;
 }
 
-static int RecursiveFunc(const string &path, vector<string> &dirents)
+static int RecursiveFunc(const string& path, vector<string>& dirents)
 {
     unique_ptr<struct NameListArg, decltype(Deleter)*> pNameList = { new (nothrow) struct NameListArg, Deleter };
     if (!pNameList) {
@@ -308,7 +308,7 @@ static int RecursiveFunc(const string &path, vector<string> &dirents)
     return ERRNO_NOERR;
 }
 
-static napi_value DoListFileVector2NV(napi_env env, const string &path, vector<string> &dirents, bool recursion)
+static napi_value DoListFileVector2NV(napi_env env, const string& path, vector<string>& dirents, bool recursion)
 {
     if (recursion) {
         for (size_t i = 0; i < dirents.size(); i++) {
@@ -381,8 +381,8 @@ napi_value ListFile::Async(napi_env env, napi_callback_info info)
     auto cbExec = [arg, optionArgsTmp]() -> NError {
         g_optionArgs = optionArgsTmp;
         int ret = 0;
-        ret = g_optionArgs.recursion ? RecursiveFunc(g_optionArgs.path, arg->dirents) :
-            FilterFileRes(g_optionArgs.path, arg->dirents);
+        ret = g_optionArgs.recursion ? RecursiveFunc(g_optionArgs.path, arg->dirents)
+                                     : FilterFileRes(g_optionArgs.path, arg->dirents);
         g_optionArgs.Clear();
         return ret ? NError(ret) : NError(ERRNO_NOERR);
     };
@@ -396,8 +396,8 @@ napi_value ListFile::Async(napi_env env, napi_callback_info info)
 
     NVal thisVar(env, funcArg.GetThisVar());
 
-    if (funcArg.GetArgc() == NARG_CNT::ONE || (funcArg.GetArgc() == NARG_CNT::TWO &&
-           !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::ONE ||
+        (funcArg.GetArgc() == NARG_CNT::TWO && !NVal(env, funcArg[NARG_POS::SECOND]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(LIST_FILE_PRODUCE_NAME, cbExec, cbCompl).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::TWO) ? NARG_POS::SECOND : NARG_POS::THIRD)]);

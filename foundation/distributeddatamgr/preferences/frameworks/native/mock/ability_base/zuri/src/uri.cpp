@@ -16,6 +16,6 @@
 #include "uri.h"
 
 namespace OHOS {
-Uri::Uri(const std::string &uriString) {}
+Uri::Uri(const std::string& uriString) {}
 Uri::~Uri() {}
 } // namespace OHOS

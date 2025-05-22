@@ -27,10 +27,7 @@
 
 namespace DistributedDB {
 SingleVerSyncTaskContext::SingleVerSyncTaskContext()
-    : SyncTaskContext(),
-      token_(nullptr),
-      endMark_(0),
-      needClearRemoteStaleData_(false)
+    : SyncTaskContext(), token_(nullptr), endMark_(0), needClearRemoteStaleData_(false)
 {}
 
 SingleVerSyncTaskContext::~SingleVerSyncTaskContext()
@@ -39,11 +36,10 @@ SingleVerSyncTaskContext::~SingleVerSyncTaskContext()
     subManager_ = nullptr;
 }
 
-int SingleVerSyncTaskContext::Initialize(const std::string &deviceId, ISyncInterface *syncInterface,
-    const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator)
+int SingleVerSyncTaskContext::Initialize(const std::string& deviceId, ISyncInterface* syncInterface,
+    const std::shared_ptr<Metadata>& metadata, ICommunicator* communicator)
 {
-    if (deviceId.empty() || syncInterface == nullptr || metadata == nullptr ||
-        communicator == nullptr) {
+    if (deviceId.empty() || syncInterface == nullptr || metadata == nullptr || communicator == nullptr) {
         return -E_INVALID_ARGS;
     }
     stateMachine_ = new (std::nothrow) SingleVerSyncStateMachine;
@@ -53,8 +49,8 @@ int SingleVerSyncTaskContext::Initialize(const std::string &deviceId, ISyncInter
     deviceId_ = deviceId;
     std::vector<uint8_t> dbIdentifier = syncInterface->GetIdentifier();
     dbIdentifier.resize(3); // only show 3 bytes
-    syncActionName_ = DBDfxAdapter::SYNC_ACTION + "_" +
-        DBCommon::VectorToHexString(dbIdentifier) + "_" + deviceId_.c_str();
+    syncActionName_ =
+        DBDfxAdapter::SYNC_ACTION + "_" + DBCommon::VectorToHexString(dbIdentifier) + "_" + deviceId_.c_str();
     TimerAction timeOutCallback;
     int errCode = stateMachine_->Initialize(this, syncInterface, metadata, communicator);
     if (errCode != E_OK) {
@@ -68,9 +64,8 @@ int SingleVerSyncTaskContext::Initialize(const std::string &deviceId, ISyncInter
         LOGE("[SingleVerSyncTaskContext] timeHelper Initialize failed, err %d.", errCode);
         goto ERROR_OUT;
     }
-    timeOutCallback = [stateMachine = static_cast<SingleVerSyncStateMachine *>(stateMachine_)](TimerId timerId) {
-        return stateMachine->TimeoutCallback(timerId);
-    };
+    timeOutCallback = [stateMachine = static_cast<SingleVerSyncStateMachine*>(stateMachine_)](
+                          TimerId timerId) { return stateMachine->TimeoutCallback(timerId); };
     SetTimeoutCallback(timeOutCallback);
 
     syncInterface_ = syncInterface;
@@ -89,7 +84,7 @@ ERROR_OUT:
     return errCode;
 }
 
-int SingleVerSyncTaskContext::AddSyncOperation(SyncOperation *operation)
+int SingleVerSyncTaskContext::AddSyncOperation(SyncOperation* operation)
 {
     if (operation == nullptr) {
         return -E_INVALID_ARGS;
@@ -100,26 +95,26 @@ int SingleVerSyncTaskContext::AddSyncOperation(SyncOperation *operation)
         std::lock_guard<std::mutex> lock(targetQueueLock_);
         bool isQuerySync = operation->IsQuerySync();
         std::string queryId = operation->GetQueryId();
-        auto iter = std::find_if(requestTargetQueue_.begin(), requestTargetQueue_.end(),
-            [isQuerySync, queryId](const ISyncTarget *target) {
-            if (target == nullptr) {
-                return false;
-            }
-            if (isQuerySync) {
-                SyncOperation *tmpOperation = nullptr;
-                target->GetSyncOperation(tmpOperation);
-                return (tmpOperation != nullptr && tmpOperation->GetQueryId() == queryId) && target->IsAutoSync();
-            }
-            return target->IsAutoSync();
-        });
+        auto iter = std::find_if(
+            requestTargetQueue_.begin(), requestTargetQueue_.end(), [isQuerySync, queryId](const ISyncTarget* target) {
+                if (target == nullptr) {
+                    return false;
+                }
+                if (isQuerySync) {
+                    SyncOperation* tmpOperation = nullptr;
+                    target->GetSyncOperation(tmpOperation);
+                    return (tmpOperation != nullptr && tmpOperation->GetQueryId() == queryId) && target->IsAutoSync();
+                }
+                return target->IsAutoSync();
+            });
         if (iter != requestTargetQueue_.end()) {
-            static_cast<SingleVerSyncTarget *>(*iter)->SetEndWaterMark(timeHelper_->GetTime());
+            static_cast<SingleVerSyncTarget*>(*iter)->SetEndWaterMark(timeHelper_->GetTime());
             operation->SetStatus(deviceId_, SyncOperation::OP_FINISHED_ALL);
             return E_OK;
         }
     }
 
-    auto *newTarget = new (std::nothrow) SingleVerSyncTarget;
+    auto* newTarget = new (std::nothrow) SingleVerSyncTarget;
     if (newTarget == nullptr) {
         return -E_OUT_OF_MEMORY;
     }
@@ -141,7 +136,7 @@ WaterMark SingleVerSyncTaskContext::GetEndMark() const
     return endMark_;
 }
 
-void SingleVerSyncTaskContext::GetContinueToken(ContinueToken &outToken) const
+void SingleVerSyncTaskContext::GetContinueToken(ContinueToken& outToken) const
 {
     outToken = token_;
 }
@@ -155,19 +150,19 @@ void SingleVerSyncTaskContext::SetContinueToken(ContinueToken token)
 void SingleVerSyncTaskContext::ReleaseContinueToken()
 {
     if (token_ != nullptr) {
-        static_cast<SyncGenericInterface *>(syncInterface_)->ReleaseContinueToken(token_);
+        static_cast<SyncGenericInterface*>(syncInterface_)->ReleaseContinueToken(token_);
         token_ = nullptr;
     }
 }
 
-int SingleVerSyncTaskContext::PopResponseTarget(SingleVerSyncTarget &target)
+int SingleVerSyncTaskContext::PopResponseTarget(SingleVerSyncTarget& target)
 {
     std::lock_guard<std::mutex> lock(targetQueueLock_);
     LOGD("[SingleVerSyncTaskContext] GetFrontExtWaterMark size = %zu", responseTargetQueue_.size());
     if (!responseTargetQueue_.empty()) {
-        ISyncTarget *tmpTarget = responseTargetQueue_.front();
+        ISyncTarget* tmpTarget = responseTargetQueue_.front();
         responseTargetQueue_.pop_front();
-        target = *(static_cast<SingleVerSyncTarget *>(tmpTarget));
+        target = *(static_cast<SingleVerSyncTarget*>(tmpTarget));
         delete tmpTarget;
         tmpTarget = nullptr;
         return E_OK;
@@ -191,9 +186,9 @@ uint32_t SingleVerSyncTaskContext::GetResponseSessionId() const
     return responseSessionId_;
 }
 
-void SingleVerSyncTaskContext::CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam)
+void SingleVerSyncTaskContext::CopyTargetData(const ISyncTarget* target, const TaskParam& taskParam)
 {
-    const SingleVerSyncTarget *targetTmp = static_cast<const SingleVerSyncTarget *>(target);
+    const SingleVerSyncTarget* targetTmp = static_cast<const SingleVerSyncTarget*>(target);
     SyncTaskContext::CopyTargetData(target, taskParam);
     mode_ = targetTmp->GetMode();
     endMark_ = targetTmp->GetEndWaterMark();
@@ -248,30 +243,30 @@ void SingleVerSyncTaskContext::Abort(int status)
 void SingleVerSyncTaskContext::ClearAllSyncTask()
 {
     // clear request queue sync task and responsequeue first.
-    std::list<ISyncTarget *> targetQueue;
+    std::list<ISyncTarget*> targetQueue;
     {
         std::lock_guard<std::mutex> lock(targetQueueLock_);
         LOGI("[SingleVerSyncTaskContext] request taskcount=%zu, responsecount=%zu", requestTargetQueue_.size(),
             responseTargetQueue_.size());
         while (!requestTargetQueue_.empty()) {
-            ISyncTarget *tmpTarget = requestTargetQueue_.front();
+            ISyncTarget* tmpTarget = requestTargetQueue_.front();
             requestTargetQueue_.pop_front();
-            SyncOperation *tmpInfOperation = nullptr;
+            SyncOperation* tmpInfOperation = nullptr;
             tmpTarget->GetSyncOperation(tmpInfOperation);
             RefObject::IncObjRef(tmpInfOperation);
             targetQueue.push_back(tmpTarget);
         }
         while (!responseTargetQueue_.empty()) {
-            ISyncTarget *tmpTarget = responseTargetQueue_.front();
+            ISyncTarget* tmpTarget = responseTargetQueue_.front();
             responseTargetQueue_.pop_front();
             delete tmpTarget;
             tmpTarget = nullptr;
         }
     }
     while (!targetQueue.empty()) {
-        ISyncTarget *target = targetQueue.front();
+        ISyncTarget* target = targetQueue.front();
         targetQueue.pop_front();
-        SyncOperation *tmpOperation = nullptr;
+        SyncOperation* tmpOperation = nullptr;
         target->GetSyncOperation(tmpOperation);
         if (tmpOperation == nullptr) {
             LOGE("[ClearAllSyncTask] tmpOperation is nullptr");
@@ -374,16 +369,14 @@ bool SingleVerSyncTaskContext::FindResponseSyncTarget(uint32_t responseSessionId
 {
     std::lock_guard<std::mutex> lock(targetQueueLock_);
     auto iter = std::find_if(responseTargetQueue_.begin(), responseTargetQueue_.end(),
-        [responseSessionId](const ISyncTarget *target) {
-            return target->GetResponseSessionId() == responseSessionId;
-        });
+        [responseSessionId](const ISyncTarget* target) { return target->GetResponseSessionId() == responseSessionId; });
     if (iter == responseTargetQueue_.end()) {
         return false;
     }
     return true;
 }
 
-void SingleVerSyncTaskContext::SetQuery(const QuerySyncObject &query)
+void SingleVerSyncTaskContext::SetQuery(const QuerySyncObject& query)
 {
     std::lock_guard<std::mutex> autoLock(queryMutex_);
     query_ = query;
@@ -409,7 +402,7 @@ std::set<CompressAlgorithm> SingleVerSyncTaskContext::GetRemoteCompressAlgo() co
 {
     std::lock_guard<std::mutex> autoLock(remoteDbAbilityLock_);
     std::set<CompressAlgorithm> compressAlgoSet;
-    for (const auto &algo : SyncConfig::COMPRESSALGOMAP) {
+    for (const auto& algo : SyncConfig::COMPRESSALGOMAP) {
         if (remoteDbAbility_.GetAbilityItem(algo.second) == SUPPORT_MARK) {
             compressAlgoSet.insert(static_cast<CompressAlgorithm>(algo.first));
         }
@@ -419,13 +412,13 @@ std::set<CompressAlgorithm> SingleVerSyncTaskContext::GetRemoteCompressAlgo() co
 
 std::string SingleVerSyncTaskContext::GetRemoteCompressAlgoStr() const
 {
-    static std::map<CompressAlgorithm, std::string> algoMap = {{CompressAlgorithm::ZLIB, "zlib"}};
+    static std::map<CompressAlgorithm, std::string> algoMap = { { CompressAlgorithm::ZLIB, "zlib" } };
     std::set<CompressAlgorithm> remoteCompressAlgoSet = GetRemoteCompressAlgo();
     if (remoteCompressAlgoSet.empty()) {
         return "none";
     }
     std::string currentAlgoStr;
-    for (const auto &algo : remoteCompressAlgoSet) {
+    for (const auto& algo : remoteCompressAlgoSet) {
         auto iter = algoMap.find(algo);
         if (iter != algoMap.end()) {
             currentAlgoStr += algoMap[algo] + ",";
@@ -437,14 +430,14 @@ std::string SingleVerSyncTaskContext::GetRemoteCompressAlgoStr() const
     return currentAlgoStr.substr(0, currentAlgoStr.length() - 1);
 }
 
-void SingleVerSyncTaskContext::SetDbAbility(DbAbility &remoteDbAbility)
+void SingleVerSyncTaskContext::SetDbAbility(DbAbility& remoteDbAbility)
 {
     {
         std::lock_guard<std::mutex> autoLock(remoteDbAbilityLock_);
         remoteDbAbility_ = remoteDbAbility;
     }
     LOGI("[SingleVerSyncTaskContext] set dev=%s compressAlgo=%s, IsSupAllPredicateQuery=%u,"
-        "IsSupSubscribeQuery=%u, inKeys=%u",
+         "IsSupSubscribeQuery=%u, inKeys=%u",
         STR_MASK(GetDeviceId()), GetRemoteCompressAlgoStr().c_str(),
         remoteDbAbility.GetAbilityItem(SyncConfig::ALLPREDICATEQUERY),
         remoteDbAbility.GetAbilityItem(SyncConfig::SUBSCRIBEQUERY),
@@ -458,7 +451,7 @@ CompressAlgorithm SingleVerSyncTaskContext::ChooseCompressAlgo() const
         return CompressAlgorithm::NONE;
     }
     std::set<CompressAlgorithm> localAlgorithmSet;
-    (void)(static_cast<SyncGenericInterface *>(syncInterface_))->GetCompressionAlgo(localAlgorithmSet);
+    (void)(static_cast<SyncGenericInterface*>(syncInterface_))->GetCompressionAlgo(localAlgorithmSet);
     std::set<CompressAlgorithm> algoIntersection;
     set_intersection(remoteAlgo.begin(), remoteAlgo.end(), localAlgorithmSet.begin(), localAlgorithmSet.end(),
         inserter(algoIntersection, algoIntersection.begin()));
@@ -468,13 +461,13 @@ CompressAlgorithm SingleVerSyncTaskContext::ChooseCompressAlgo() const
     return *(algoIntersection.begin());
 }
 
-bool SingleVerSyncTaskContext::IsNotSupportAbility(const AbilityItem &abilityItem) const
+bool SingleVerSyncTaskContext::IsNotSupportAbility(const AbilityItem& abilityItem) const
 {
     std::lock_guard<std::mutex> autoLock(remoteDbAbilityLock_);
     return remoteDbAbility_.GetAbilityItem(abilityItem) != SUPPORT_MARK;
 }
 
-void SingleVerSyncTaskContext::SetSubscribeManager(std::shared_ptr<SubscribeManager> &subManager)
+void SingleVerSyncTaskContext::SetSubscribeManager(std::shared_ptr<SubscribeManager>& subManager)
 {
     subManager_ = subManager;
 }
@@ -487,7 +480,7 @@ DEFINE_OBJECT_TAG_FACILITIES(SingleVerSyncTaskContext)
 
 bool SingleVerSyncTaskContext::IsCurrentSyncTaskCanBeSkipped() const
 {
-    SyncOperation *operation = GetAndIncSyncOperation();
+    SyncOperation* operation = GetAndIncSyncOperation();
     bool res = IsCurrentSyncTaskCanBeSkippedInner(operation);
     RefObject::DecObjRef(operation);
     return res;
@@ -508,20 +501,20 @@ void SingleVerSyncTaskContext::SaveLastPushTaskExecStatus(int finalStatus)
     }
 }
 
-int SingleVerSyncTaskContext::GetCorrectedSendWaterMarkForCurrentTask(const SyncOperation *operation,
-    uint64_t &waterMark) const
+int SingleVerSyncTaskContext::GetCorrectedSendWaterMarkForCurrentTask(
+    const SyncOperation* operation, uint64_t& waterMark) const
 {
     if (operation != nullptr && operation->IsQuerySync()) {
         LOGD("Is QuerySync");
-        int errCode = static_cast<SingleVerSyncStateMachine *>(stateMachine_)->GetSendQueryWaterMark(
-            operation->GetQueryId(), deviceId_,
-            lastFullSyncTaskStatus_ == SyncOperation::OP_FINISHED_ALL, waterMark);
+        int errCode = static_cast<SingleVerSyncStateMachine*>(stateMachine_)
+                          ->GetSendQueryWaterMark(operation->GetQueryId(), deviceId_,
+                              lastFullSyncTaskStatus_ == SyncOperation::OP_FINISHED_ALL, waterMark);
         if (errCode != E_OK) {
             return errCode;
         }
     } else {
         LOGD("Not QuerySync");
-        static_cast<SingleVerSyncStateMachine *>(stateMachine_)->GetLocalWaterMark(deviceId_, waterMark);
+        static_cast<SingleVerSyncStateMachine*>(stateMachine_)->GetLocalWaterMark(deviceId_, waterMark);
     }
     return E_OK;
 }
@@ -538,7 +531,7 @@ void SingleVerSyncTaskContext::SetCommNormal(bool isCommNormal)
     isCommNormal_ = isCommNormal;
 }
 
-bool SingleVerSyncTaskContext::IsCurrentSyncTaskCanBeSkippedInner(const SyncOperation *operation) const
+bool SingleVerSyncTaskContext::IsCurrentSyncTaskCanBeSkippedInner(const SyncOperation* operation) const
 {
     if (mode_ == SyncModeType::PUSH) {
         if (lastFullSyncTaskStatus_ != SyncOperation::OP_FINISHED_ALL) {

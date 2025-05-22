@@ -85,9 +85,9 @@ protected:
 class PlayerCallbackTest : public PlayerCallback, public NoCopyable, public PlayerSignal {
 public:
     ~PlayerCallbackTest() {}
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody) override;
-    void SeekNotify(int32_t extra, const Format &infoBody);
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    void OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody) override;
+    void SeekNotify(int32_t extra, const Format& infoBody);
     void Notify(PlayerStates currentState);
     void SetSeekDoneFlag(bool seekDoneFlag);
     void SetSpeedDoneFlag(bool speedDoneFlag);
@@ -101,26 +101,27 @@ public:
     int32_t ResetSync();
     int32_t SeekSync();
     int32_t SpeedSync();
-    int32_t TrackSync(bool &trackChange);
+    int32_t TrackSync(bool& trackChange);
     int32_t TrackInfoUpdateSync();
     std::string SubtitleTextUpdate(std::string text);
     PlayerStates GetState();
+
 private:
-    void HandleTrackChangeCallback(int32_t extra, const Format &infoBody);
-    void HandleSubtitleCallback(int32_t extra, const Format &infoBody);
-    void HandleTrackInfoCallback(int32_t extra, const Format &infoBody);
+    void HandleTrackChangeCallback(int32_t extra, const Format& infoBody);
+    void HandleSubtitleCallback(int32_t extra, const Format& infoBody);
+    void HandleTrackInfoCallback(int32_t extra, const Format& infoBody);
 };
 
 class PlayerMock : public NoCopyable {
 public:
-    explicit PlayerMock(std::shared_ptr<PlayerCallbackTest> &callback);
+    explicit PlayerMock(std::shared_ptr<PlayerCallbackTest>& callback);
     virtual ~PlayerMock();
     bool CreatePlayer();
     int32_t SetSource(const std::string url);
-    int32_t SetDataSrc(const std::string &path, int32_t size, bool seekable);
-    int32_t SetSource(const std::string &path, int64_t offset, int64_t size);
+    int32_t SetDataSrc(const std::string& path, int32_t size, bool seekable);
+    int32_t SetSource(const std::string& path, int64_t offset, int64_t size);
     int32_t SetSource(int32_t fd, int64_t offset, int64_t size);
-    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy);
+    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy);
     int32_t Prepare();
     int32_t SetRenderFirstFrame(bool display);
     int32_t PrepareAsync();
@@ -133,34 +134,35 @@ public:
     int32_t Seek(int32_t mseconds, PlayerSeekMode mode);
     int32_t SetVolume(float leftVolume, float rightVolume);
     int32_t SetLooping(bool loop);
-    int32_t GetCurrentTime(int32_t &currentTime);
-    int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack);
-    int32_t GetPlaybackInfo(Format &playbackInfo);
-    int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack);
+    int32_t GetCurrentTime(int32_t& currentTime);
+    int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack);
+    int32_t GetPlaybackInfo(Format& playbackInfo);
+    int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack);
     int32_t GetVideoWidth();
     int32_t GetVideoHeight();
-    int32_t GetDuration(int32_t &duration);
+    int32_t GetDuration(int32_t& duration);
     int32_t SetPlaybackSpeed(PlaybackRateMode mode);
-    int32_t GetPlaybackSpeed(PlaybackRateMode &mode);
+    int32_t GetPlaybackSpeed(PlaybackRateMode& mode);
     int32_t SelectBitRate(uint32_t bitRate);
     bool IsPlaying();
     bool IsLooping();
-    int32_t SetParameter(const Format &param);
-    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback);
+    int32_t SetParameter(const Format& param);
+    int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback);
     int32_t SetVideoSurface(sptr<Surface> surface);
     sptr<Surface> GetVideoSurface();
-    int32_t SelectTrack(int32_t index, bool &trackChange);
-    int32_t DeselectTrack(int32_t index, bool &trackChange);
-    int32_t GetCurrentTrack(int32_t trackType, int32_t &index);
-    int32_t AddSubSource(const std::string &url);
-    int32_t AddSubSource(const std::string &path, int64_t offset, int64_t size);
+    int32_t SelectTrack(int32_t index, bool& trackChange);
+    int32_t DeselectTrack(int32_t index, bool& trackChange);
+    int32_t GetCurrentTrack(int32_t trackType, int32_t& index);
+    int32_t AddSubSource(const std::string& url);
+    int32_t AddSubSource(const std::string& path, int64_t offset, int64_t size);
     std::string GetSubtitleText(std::string text);
     sptr<Surface> GetVideoSurfaceNext();
     PlayerStates GetState();
     int32_t SetPlayRange(int64_t start, int64_t end);
     int32_t SeekContinuous(int32_t mseconds);
+
 private:
-    void SeekPrepare(int32_t &mseconds, PlayerSeekMode &mode);
+    void SeekPrepare(int32_t& mseconds, PlayerSeekMode& mode);
     std::shared_ptr<Player> player_ = nullptr;
     std::shared_ptr<MediaDataSourceTest> dataSrc_ = nullptr;
     std::shared_ptr<PlayerCallbackTest> callback_ = nullptr;

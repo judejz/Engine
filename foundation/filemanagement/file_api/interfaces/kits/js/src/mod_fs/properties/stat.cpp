@@ -53,7 +53,7 @@ static tuple<bool, FileInfo> ParseJsFile(napi_env env, napi_value pathOrFdFromJs
     return { false, FileInfo { false, {}, {} } };
 };
 
-static NError CheckFsStat(const FileInfo &fileInfo, uv_fs_t* req)
+static NError CheckFsStat(const FileInfo& fileInfo, uv_fs_t* req)
 {
     if (fileInfo.isPath) {
         int ret = uv_fs_stat(nullptr, req, fileInfo.path.get(), nullptr);
@@ -84,8 +84,8 @@ napi_value Stat::Sync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!stat_req) {
         HILOGE("Failed to request heap memory.");
         NError(ENOMEM).ThrowErr(env);
@@ -129,8 +129,8 @@ napi_value Stat::Async(napi_env env, napi_callback_info info)
         return nullptr;
     }
     auto cbExec = [arg, fileInfo = make_shared<FileInfo>(move(fileInfo))]() -> NError {
-        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = {
-            new (std::nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+        std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+            CommonFunc::fs_req_cleanup };
         if (!stat_req) {
             HILOGE("Failed to request heap memory.");
             return NError(ENOMEM);
@@ -158,8 +158,8 @@ napi_value Stat::Async(napi_env env, napi_callback_info info)
 
     NVal thisVar(env, funcArg.GetThisVar());
     NVal callbackVal(env, funcArg[SECOND]);
-    return (funcArg.GetArgc() == NARG_CNT::ONE) ?
-        NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_ :
-        NAsyncWorkCallback(env, thisVar, callbackVal).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_;
+    return (funcArg.GetArgc() == NARG_CNT::ONE)
+               ? NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_
+               : NAsyncWorkCallback(env, thisVar, callbackVal).Schedule(PROCEDURE_STAT_NAME, cbExec, cbCompl).val_;
 }
 } // namespace OHOS::FileManagement::ModuleFileIO

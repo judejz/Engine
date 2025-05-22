@@ -113,16 +113,14 @@ protected:
     ParagraphStyle GetParagraphStyle(const TextStyle& textStyle, const std::string& content) const;
     void GetInlineMeasureItem(
         const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, float& inlineIdealHeight);
-    float ConstraintWithMinWidth(
-        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper,
+    float ConstraintWithMinWidth(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper,
         RefPtr<Paragraph>& paragraph, float removeValue = 0.0f);
     SizeF GetConstraintSize(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
-    std::optional<SizeF> InlineMeasureContent(const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper);
+    std::optional<SizeF> InlineMeasureContent(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
     SizeF PlaceHolderMeasureContent(
         const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, float imageWidth = 0.0f);
-    SizeF TextInputMeasureContent(const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper, float imageWidth);
+    SizeF TextInputMeasureContent(
+        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, float imageWidth);
     SizeF TextAreaMeasureContent(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
 
     bool AddAdaptFontSizeAndAnimations(TextStyle& textStyle, const RefPtr<TextFieldLayoutProperty>& layoutProperty,
@@ -155,18 +153,19 @@ protected:
     bool autoWidth_ = false;
     Dimension textIndent_ = 0.0_px;
     float indent_ = 0.0f;
+
 private:
     TextAlign GetCounterNodeAlignment(LayoutWrapper* layoutWrapper);
-    void InlineFocusMeasure(const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper, double& safeBoundary, float& contentWidth);
+    void InlineFocusMeasure(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper,
+        double& safeBoundary, float& contentWidth);
     static void UpdateTextStyleMore(const RefPtr<FrameNode>& frameNode,
         const RefPtr<TextFieldLayoutProperty>& layoutProperty, const RefPtr<TextFieldTheme>& theme,
         TextStyle& textStyle, bool isDisabled);
     static void UpdatePlaceholderTextStyleMore(const RefPtr<FrameNode>& frameNode,
         const RefPtr<TextFieldLayoutProperty>& layoutProperty, const RefPtr<TextFieldTheme>& theme,
         TextStyle& placeholderTextStyle, bool isDisabled);
-    void UpdateTextStyleTextOverflowAndWordBreak(TextStyle& textStyle, bool isTextArea,
-        bool isInlineStyle, const RefPtr<TextFieldLayoutProperty>& textFieldLayoutProperty);
+    void UpdateTextStyleTextOverflowAndWordBreak(TextStyle& textStyle, bool isTextArea, bool isInlineStyle,
+        const RefPtr<TextFieldLayoutProperty>& textFieldLayoutProperty);
     float GetVisualTextWidth() const;
     void CalcInlineMeasureItem(LayoutWrapper* layoutWrapper);
     bool IsInlineFocusAdaptExceedLimit(const SizeF& maxSize);
@@ -177,13 +176,13 @@ private:
         const RefPtr<TextFieldPattern>& pattern, bool isRTL, float& countX);
     void HandleTextArea(LayoutWrapper* layoutWrapper, const RefPtr<LayoutWrapper>& counterNode,
         const RefPtr<TextFieldPattern>& pattern, bool isRTL, float& countX);
-    float CalculateContentWidth(const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper,
-        float imageWidth);
+    float CalculateContentWidth(
+        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, float imageWidth);
     float CalculateContentHeight(const LayoutConstraintF& contentConstraint);
     LayoutConstraintF BuildInfinityLayoutConstraint(const LayoutConstraintF& contentConstraint);
     void ApplyIndent(double width);
-    LayoutConstraintF BuildInlineFocusLayoutConstraint(const LayoutConstraintF& contentConstraint,
-        LayoutWrapper* layoutWrapper);
+    LayoutConstraintF BuildInlineFocusLayoutConstraint(
+        const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper);
     ACE_DISALLOW_COPY_AND_MOVE(TextFieldLayoutAlgorithm);
 };
 } // namespace OHOS::Ace::NG

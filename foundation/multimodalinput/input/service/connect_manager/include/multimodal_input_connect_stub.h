@@ -35,11 +35,11 @@ public:
     virtual ~MultimodalInputConnectStub() = default;
 
     virtual bool IsRunning() const = 0;
-    virtual int32_t OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply,
-        MessageOption& options) override;
+    virtual int32_t OnRemoteRequest(
+        uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& options) override;
 
 protected:
-    int32_t StubHandleAllocSocketFd(MessageParcel &data, MessageParcel &reply);
+    int32_t StubHandleAllocSocketFd(MessageParcel& data, MessageParcel& reply);
     int32_t StubAddInputEventFilter(MessageParcel& data, MessageParcel& reply);
     int32_t StubRemoveInputEventFilter(MessageParcel& data, MessageParcel& reply);
     int32_t StubSetMouseScrollRows(MessageParcel& data, MessageParcel& reply);
@@ -90,9 +90,9 @@ protected:
     int32_t StubEnableCombineKey(MessageParcel& data, MessageParcel& reply);
     int32_t StubSetPointerSpeed(MessageParcel& data, MessageParcel& reply);
     int32_t StubGetPointerSpeed(MessageParcel& data, MessageParcel& reply);
-    int32_t StubGetFunctionKeyState(MessageParcel &data, MessageParcel &reply);
-    int32_t StubSetFunctionKeyState(MessageParcel &data, MessageParcel &reply);
-    int32_t StubSetPointerLocation(MessageParcel &data, MessageParcel &reply);
+    int32_t StubGetFunctionKeyState(MessageParcel& data, MessageParcel& reply);
+    int32_t StubSetFunctionKeyState(MessageParcel& data, MessageParcel& reply);
+    int32_t StubSetPointerLocation(MessageParcel& data, MessageParcel& reply);
     int32_t StubSetMouseCaptureMode(MessageParcel& data, MessageParcel& reply);
     int32_t StubGetWindowPid(MessageParcel& data, MessageParcel& reply);
     int32_t StubAppendExtraData(MessageParcel& data, MessageParcel& reply);
@@ -125,6 +125,7 @@ protected:
     int32_t StubTransmitInfrared(MessageParcel& data, MessageParcel& reply);
     int32_t StubSetPixelMapData(MessageParcel& data, MessageParcel& reply);
     int32_t StubSetCurrentUser(MessageParcel& data, MessageParcel& reply);
+
 private:
     int32_t VerifyTouchPadSetting(void);
 };

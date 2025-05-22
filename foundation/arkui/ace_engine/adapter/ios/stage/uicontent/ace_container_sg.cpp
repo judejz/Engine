@@ -222,8 +222,8 @@ void AceContainerSG::InitializeCallback()
             touchTask();
             return;
         }
-        context->GetTaskExecutor()->PostTask(touchTask, TaskExecutor::TaskType::UI,
-            "ArkUI-XAceContainerSGTouchEventCallback");
+        context->GetTaskExecutor()->PostTask(
+            touchTask, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGTouchEventCallback");
     };
     aceView_->RegisterTouchEventCallback(touchEventCallback);
 
@@ -383,8 +383,8 @@ void AceContainerSG::InitializeCallback()
     };
     aceView_->RegisterPreDrawCallback(preDrawCallback);
 
-    auto&& dragEventCallback = [weak, instanceId](const PointerEvent& pointerEvent,
-        const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+    auto&& dragEventCallback = [weak, instanceId](const PointerEvent& pointerEvent, const DragEventAction& action,
+                                   const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         auto context = weak.Upgrade();
         CHECK_NULL_VOID(context);
         ContainerScope scope(instanceId);
@@ -1048,8 +1048,8 @@ void AceContainerSG::SetCurPointerEvent(const std::shared_ptr<MMI::PointerEvent>
     }
 }
 
-bool AceContainerSG::GetCurPointerEventInfo(int32_t& pointerId, int32_t& globalX, int32_t& globalY,
-        int32_t& sourceType, int32_t& sourceTool, StopDragCallback&& stopDragCallback)
+bool AceContainerSG::GetCurPointerEventInfo(int32_t& pointerId, int32_t& globalX, int32_t& globalY, int32_t& sourceType,
+    int32_t& sourceTool, StopDragCallback&& stopDragCallback)
 {
     std::lock_guard<std::mutex> lock(pointerEventMutex_);
     CHECK_NULL_RETURN(currentPointerEvent_, false);

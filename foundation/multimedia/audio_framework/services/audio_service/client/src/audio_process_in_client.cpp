@@ -45,24 +45,24 @@ namespace OHOS {
 namespace AudioStandard {
 
 namespace {
-static constexpr int32_t VOLUME_SHIFT_NUMBER = 16; // 1 >> 16 = 65536, max volume
+static constexpr int32_t VOLUME_SHIFT_NUMBER = 16;    // 1 >> 16 = 65536, max volume
 static const int64_t DELAY_RESYNC_TIME = 10000000000; // 10s
-}
+} // namespace
 
 class ProcessCbImpl;
 class AudioProcessInClientInner : public AudioProcessInClient,
-    public std::enable_shared_from_this<AudioProcessInClientInner> {
+                                  public std::enable_shared_from_this<AudioProcessInClientInner> {
 public:
-    AudioProcessInClientInner(const sptr<IAudioProcess> &ipcProxy, bool isVoipMmap);
+    AudioProcessInClientInner(const sptr<IAudioProcess>& ipcProxy, bool isVoipMmap);
     ~AudioProcessInClientInner();
 
-    int32_t SaveDataCallback(const std::shared_ptr<AudioDataCallback> &dataCallback) override;
+    int32_t SaveDataCallback(const std::shared_ptr<AudioDataCallback>& dataCallback) override;
 
-    int32_t SaveUnderrunCallback(const std::shared_ptr<ClientUnderrunCallBack> &underrunCallback) override;
+    int32_t SaveUnderrunCallback(const std::shared_ptr<ClientUnderrunCallBack>& underrunCallback) override;
 
-    int32_t GetBufferDesc(BufferDesc &bufDesc) const override;
+    int32_t GetBufferDesc(BufferDesc& bufDesc) const override;
 
-    int32_t Enqueue(const BufferDesc &bufDesc) const override;
+    int32_t Enqueue(const BufferDesc& bufDesc) const override;
 
     int32_t SetVolume(int32_t vol) override;
 
@@ -77,15 +77,15 @@ public:
     int32_t Release() override;
 
     // methods for support IAudioStream
-    int32_t GetSessionID(uint32_t &sessionID) override;
+    int32_t GetSessionID(uint32_t& sessionID) override;
 
-    bool GetAudioTime(uint32_t &framePos, int64_t &sec, int64_t &nanoSec) override;
+    bool GetAudioTime(uint32_t& framePos, int64_t& sec, int64_t& nanoSec) override;
 
-    int32_t GetBufferSize(size_t &bufferSize) override;
+    int32_t GetBufferSize(size_t& bufferSize) override;
 
-    int32_t GetFrameCount(uint32_t &frameCount) override;
+    int32_t GetFrameCount(uint32_t& frameCount) override;
 
-    int32_t GetLatency(uint64_t &latency) override;
+    int32_t GetLatency(uint64_t& latency) override;
 
     int32_t SetVolume(float vol) override;
 
@@ -105,40 +105,40 @@ public:
 
     int64_t GetFramesRead() override;
 
-    void SetApplicationCachePath(const std::string &cachePath) override;
+    void SetApplicationCachePath(const std::string& cachePath) override;
 
     void SetPreferredFrameSize(int32_t frameSize) override;
 
-    void UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer) override;
-    
-    bool Init(const AudioProcessConfig &config);
+    void UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer) override;
+
+    bool Init(const AudioProcessConfig& config);
 
     static const sptr<IStandardAudioService> GetAudioServerProxy();
     static void AudioServerDied(pid_t pid);
-    static constexpr AudioStreamInfo g_targetStreamInfo = {SAMPLE_RATE_48000, ENCODING_PCM, SAMPLE_S16LE, STEREO};
+    static constexpr AudioStreamInfo g_targetStreamInfo = { SAMPLE_RATE_48000, ENCODING_PCM, SAMPLE_S16LE, STEREO };
 
 private:
     // move it to a common folder
-    static bool ChannelFormatConvert(const AudioStreamData &srcData, const AudioStreamData &dstData);
+    static bool ChannelFormatConvert(const AudioStreamData& srcData, const AudioStreamData& dstData);
 
     bool InitAudioBuffer();
     void ResetAudioBuffer();
 
     bool PrepareCurrent(uint64_t curWritePos);
     void CallClientHandleCurrent();
-    bool FinishHandleCurrent(uint64_t &curWritePos, int64_t &clientWriteCost);
+    bool FinishHandleCurrent(uint64_t& curWritePos, int64_t& clientWriteCost);
     int32_t ReadFromProcessClient() const;
     int32_t RecordReSyncServicePos();
     int32_t RecordPrepareCurrent(uint64_t curReadPos);
-    int32_t RecordFinishHandleCurrent(uint64_t &curReadPos, int64_t &clientReadCost);
+    int32_t RecordFinishHandleCurrent(uint64_t& curReadPos, int64_t& clientReadCost);
     bool PrepareCurrentLoop(uint64_t curWritePos);
-    bool FinishHandleCurrentLoop(uint64_t &curWritePos, int64_t &clientWriteCost);
+    bool FinishHandleCurrentLoop(uint64_t& curWritePos, int64_t& clientWriteCost);
 
     void UpdateHandleInfo(bool isAysnc = true, bool resetReadWritePos = false);
     int64_t GetPredictNextHandleTime(uint64_t posInFrame, bool isIndependent = false);
-    bool PrepareNext(uint64_t curHandPos, int64_t &wakeUpTime);
-    bool ClientPrepareNextLoop(uint64_t curWritePos, int64_t &wakeUpTime);
-    bool PrepareNextIndependent(uint64_t curWritePos, int64_t &wakeUpTime);
+    bool PrepareNext(uint64_t curHandPos, int64_t& wakeUpTime);
+    bool ClientPrepareNextLoop(uint64_t curWritePos, int64_t& wakeUpTime);
+    bool PrepareNextIndependent(uint64_t curWritePos, int64_t& wakeUpTime);
 
     std::string GetStatusInfo(StreamStatus status);
     bool KeepLoopRunning();
@@ -149,33 +149,28 @@ private:
     void ProcessCallbackFuc();
     void ProcessCallbackFucIndependent();
     void RecordProcessCallbackFuc();
-    void CopyWithVolume(const BufferDesc &srcDesc, const BufferDesc &dstDesc) const;
-    void ProcessVolume(const AudioStreamData &targetData) const;
-    int32_t ProcessData(const BufferDesc &srcDesc, const BufferDesc &dstDesc) const;
-    void CheckIfWakeUpTooLate(int64_t &curTime, int64_t &wakeUpTime);
-    void CheckIfWakeUpTooLate(int64_t &curTime, int64_t &wakeUpTime, int64_t clientWriteCost);
+    void CopyWithVolume(const BufferDesc& srcDesc, const BufferDesc& dstDesc) const;
+    void ProcessVolume(const AudioStreamData& targetData) const;
+    int32_t ProcessData(const BufferDesc& srcDesc, const BufferDesc& dstDesc) const;
+    void CheckIfWakeUpTooLate(int64_t& curTime, int64_t& wakeUpTime);
+    void CheckIfWakeUpTooLate(int64_t& curTime, int64_t& wakeUpTime, int64_t clientWriteCost);
 
-    void DoFadeInOut(uint64_t &curWritePos);
+    void DoFadeInOut(uint64_t& curWritePos);
 
 private:
-    static constexpr int64_t MILLISECOND_PER_SECOND = 1000; // 1000ms
-    static constexpr int64_t ONE_MILLISECOND_DURATION = 1000000; // 1ms
-    static constexpr int64_t THREE_MILLISECOND_DURATION = 3000000; // 3ms
-    static constexpr int64_t MAX_WRITE_COST_DURATION_NANO = 5000000; // 5ms
-    static constexpr int64_t MAX_READ_COST_DURATION_NANO = 5000000; // 5ms
-    static constexpr int64_t WRITE_BEFORE_DURATION_NANO = 2000000; // 2ms
-    static constexpr int64_t RECORD_RESYNC_SLEEP_NANO = 2000000; // 2ms
-    static constexpr int64_t RECORD_HANDLE_DELAY_NANO = 3000000; // 3ms
-    static constexpr size_t MAX_TIMES = 4; // 4 times spanSizeInFrame_
-    static constexpr size_t DIV = 2; // halt of span
+    static constexpr int64_t MILLISECOND_PER_SECOND = 1000;            // 1000ms
+    static constexpr int64_t ONE_MILLISECOND_DURATION = 1000000;       // 1ms
+    static constexpr int64_t THREE_MILLISECOND_DURATION = 3000000;     // 3ms
+    static constexpr int64_t MAX_WRITE_COST_DURATION_NANO = 5000000;   // 5ms
+    static constexpr int64_t MAX_READ_COST_DURATION_NANO = 5000000;    // 5ms
+    static constexpr int64_t WRITE_BEFORE_DURATION_NANO = 2000000;     // 2ms
+    static constexpr int64_t RECORD_RESYNC_SLEEP_NANO = 2000000;       // 2ms
+    static constexpr int64_t RECORD_HANDLE_DELAY_NANO = 3000000;       // 3ms
+    static constexpr size_t MAX_TIMES = 4;                             // 4 times spanSizeInFrame_
+    static constexpr size_t DIV = 2;                                   // halt of span
     static constexpr int64_t MAX_STOP_FADING_DURATION_NANO = 10000000; // 10ms
-    static constexpr int64_t WAKE_UP_LATE_COUNT = 20; // late for 20 times
-    enum ThreadStatus : uint32_t {
-        WAITTING = 0,
-        SLEEPING,
-        INRUNNING,
-        INVALID
-    };
+    static constexpr int64_t WAKE_UP_LATE_COUNT = 20;                  // late for 20 times
+    enum ThreadStatus : uint32_t { WAITTING = 0, SLEEPING, INRUNNING, INVALID };
     AudioProcessConfig processConfig_;
     bool needConvert_ = false;
     size_t clientByteSizePerFrame_ = 0;
@@ -197,7 +192,7 @@ private:
     std::unique_ptr<uint8_t[]> callbackBuffer_ = nullptr;
 
     std::mutex statusSwitchLock_;
-    std::atomic<StreamStatus> *streamStatus_ = nullptr;
+    std::atomic<StreamStatus>* streamStatus_ = nullptr;
     bool isInited_ = false;
     bool needReSyncPosition_ = true;
     int64_t lastPausedTime_ = INT64_MAX;
@@ -217,9 +212,9 @@ private:
     std::atomic<uint32_t> overflowCount_ = 0;
 
     std::string cachePath_;
-    FILE *dumpFile_ = nullptr;
+    FILE* dumpFile_ = nullptr;
 
-    std::atomic<bool> startFadein_ = false; // true-fade  in  when start or resume stream
+    std::atomic<bool> startFadein_ = false;  // true-fade  in  when start or resume stream
     std::atomic<bool> startFadeout_ = false; // true-fade out when pause or stop stream
 
     sptr<ProcessCbImpl> processCbImpl_ = nullptr;
@@ -254,8 +249,8 @@ int32_t ProcessCbImpl::OnEndpointChange(int32_t status)
 std::mutex g_audioServerProxyMutex;
 sptr<IStandardAudioService> gAudioServerProxy = nullptr;
 
-AudioProcessInClientInner::AudioProcessInClientInner(const sptr<IAudioProcess> &ipcProxy,
-    bool isVoipMmap) : processProxy_(ipcProxy), isVoipMmap_(isVoipMmap)
+AudioProcessInClientInner::AudioProcessInClientInner(const sptr<IAudioProcess>& ipcProxy, bool isVoipMmap)
+    : processProxy_(ipcProxy), isVoipMmap_(isVoipMmap)
 {
     processProxy_->GetSessionId(sessionId_);
     AUDIO_INFO_LOG("Construct with sessionId: %{public}d", sessionId_);
@@ -273,10 +268,10 @@ const sptr<IStandardAudioService> AudioProcessInClientInner::GetAudioServerProxy
         CHECK_AND_RETURN_RET_LOG(gAudioServerProxy != nullptr, nullptr, "get audio service proxy failed");
 
         // register death recipent to restore proxy
-        sptr<AudioServerDeathRecipient> asDeathRecipient = new(std::nothrow) AudioServerDeathRecipient(getpid());
+        sptr<AudioServerDeathRecipient> asDeathRecipient = new (std::nothrow) AudioServerDeathRecipient(getpid());
         if (asDeathRecipient != nullptr) {
-            asDeathRecipient->SetNotifyCb(std::bind(&AudioProcessInClientInner::AudioServerDied,
-                std::placeholders::_1));
+            asDeathRecipient->SetNotifyCb(
+                std::bind(&AudioProcessInClientInner::AudioServerDied, std::placeholders::_1));
             bool result = object->AddDeathRecipient(asDeathRecipient);
             if (!result) {
                 AUDIO_WARNING_LOG("failed to add deathRecipient");
@@ -290,7 +285,7 @@ const sptr<IStandardAudioService> AudioProcessInClientInner::GetAudioServerProxy
 /**
  * When AudioServer died, all stream in client should be notified. As they were proxy stream ,the stub stream
  * has been destoried in server.
-*/
+ */
 void AudioProcessInClientInner::AudioServerDied(pid_t pid)
 {
     AUDIO_INFO_LOG("audio server died, will restore proxy in next call");
@@ -298,13 +293,12 @@ void AudioProcessInClientInner::AudioServerDied(pid_t pid)
     gAudioServerProxy = nullptr;
 }
 
-std::shared_ptr<AudioProcessInClient> AudioProcessInClient::Create(const AudioProcessConfig &config)
+std::shared_ptr<AudioProcessInClient> AudioProcessInClient::Create(const AudioProcessConfig& config)
 {
     AUDIO_INFO_LOG("Create with config: render flag %{public}d, capturer flag %{public}d, streamType %{public}d.",
         config.rendererInfo.rendererFlags, config.capturerInfo.capturerFlags, config.streamType);
     bool ret = AudioProcessInClient::CheckIfSupport(config);
-    CHECK_AND_RETURN_RET_LOG(config.audioMode != AUDIO_MODE_PLAYBACK || ret, nullptr,
-        "CheckIfSupport failed!");
+    CHECK_AND_RETURN_RET_LOG(config.audioMode != AUDIO_MODE_PLAYBACK || ret, nullptr, "CheckIfSupport failed!");
     sptr<IStandardAudioService> gasp = AudioProcessInClientInner::GetAudioServerProxy();
     CHECK_AND_RETURN_RET_LOG(gasp != nullptr, nullptr, "Create failed, can not get service.");
     AudioProcessConfig resetConfig = config;
@@ -345,13 +339,13 @@ AudioProcessInClientInner::~AudioProcessInClientInner()
     DumpFileUtil::CloseDumpFile(&dumpFile_);
 }
 
-int32_t AudioProcessInClientInner::GetSessionID(uint32_t &sessionID)
+int32_t AudioProcessInClientInner::GetSessionID(uint32_t& sessionID)
 {
     sessionID = sessionId_;
     return SUCCESS;
 }
 
-bool AudioProcessInClientInner::GetAudioTime(uint32_t &framePos, int64_t &sec, int64_t &nanoSec)
+bool AudioProcessInClientInner::GetAudioTime(uint32_t& framePos, int64_t& sec, int64_t& nanoSec)
 {
     CHECK_AND_RETURN_RET_LOG(audioBuffer_ != nullptr, false, "buffer is null, maybe not inited.");
     uint64_t pos = 0;
@@ -375,19 +369,19 @@ bool AudioProcessInClientInner::GetAudioTime(uint32_t &framePos, int64_t &sec, i
     return true;
 }
 
-int32_t AudioProcessInClientInner::GetBufferSize(size_t &bufferSize)
+int32_t AudioProcessInClientInner::GetBufferSize(size_t& bufferSize)
 {
     bufferSize = clientSpanSizeInByte_;
     return SUCCESS;
 }
 
-int32_t AudioProcessInClientInner::GetFrameCount(uint32_t &frameCount)
+int32_t AudioProcessInClientInner::GetFrameCount(uint32_t& frameCount)
 {
     frameCount = static_cast<uint32_t>(clientSpanSizeInFrame_);
     return SUCCESS;
 }
 
-int32_t AudioProcessInClientInner::GetLatency(uint64_t &latency)
+int32_t AudioProcessInClientInner::GetLatency(uint64_t& latency)
 {
     latency = 20; // 20ms for debug
     return SUCCESS;
@@ -397,8 +391,8 @@ int32_t AudioProcessInClientInner::SetVolume(float vol)
 {
     float minVol = 0.0f;
     float maxVol = 1.0f;
-    CHECK_AND_RETURN_RET_LOG(vol >= minVol && vol <= maxVol, ERR_INVALID_PARAM,
-        "SetVolume failed to with invalid volume:%{public}f", vol);
+    CHECK_AND_RETURN_RET_LOG(
+        vol >= minVol && vol <= maxVol, ERR_INVALID_PARAM, "SetVolume failed to with invalid volume:%{public}f", vol);
     int32_t volumeInt = static_cast<int32_t>(vol * PROCESS_VOLUME_MAX);
     int32_t ret = SetVolume(volumeInt);
     if (ret == SUCCESS) {
@@ -456,7 +450,7 @@ int64_t AudioProcessInClientInner::GetFramesRead()
     return audioBuffer_->GetCurReadFrame();
 }
 
-void AudioProcessInClientInner::SetApplicationCachePath(const std::string &cachePath)
+void AudioProcessInClientInner::SetApplicationCachePath(const std::string& cachePath)
 {
     AUDIO_INFO_LOG("Using cachePath:%{public}s", cachePath.c_str());
     cachePath_ = cachePath;
@@ -490,7 +484,7 @@ void AudioProcessInClientInner::SetPreferredFrameSize(int32_t frameSize)
     memset_s(callbackBuffer_.get(), clientSpanSizeInByte_, 0, clientSpanSizeInByte_);
 }
 
-void AudioProcessInClientInner::UpdateLatencyTimestamp(std::string &timestamp, bool isRenderer)
+void AudioProcessInClientInner::UpdateLatencyTimestamp(std::string& timestamp, bool isRenderer)
 {
     sptr<IStandardAudioService> gasp = AudioProcessInClientInner::GetAudioServerProxy();
     if (gasp == nullptr) {
@@ -504,12 +498,11 @@ bool AudioProcessInClientInner::InitAudioBuffer()
 {
     CHECK_AND_RETURN_RET_LOG(processProxy_ != nullptr, false, "Init failed with null ipcProxy.");
     processCbImpl_ = sptr<ProcessCbImpl>::MakeSptr(shared_from_this());
-    CHECK_AND_RETURN_RET_LOG(processProxy_->RegisterProcessCb(processCbImpl_) == SUCCESS, false,
-        "RegisterProcessCb failed.");
+    CHECK_AND_RETURN_RET_LOG(
+        processProxy_->RegisterProcessCb(processCbImpl_) == SUCCESS, false, "RegisterProcessCb failed.");
 
     int32_t ret = processProxy_->ResolveBuffer(audioBuffer_);
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && audioBuffer_ != nullptr, false,
-        "Init failed to call ResolveBuffer");
+    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && audioBuffer_ != nullptr, false, "Init failed to call ResolveBuffer");
     streamStatus_ = audioBuffer_->GetStreamStatus();
     CHECK_AND_RETURN_RET_LOG(streamStatus_ != nullptr, false, "Init failed, access buffer failed.");
 
@@ -527,8 +520,8 @@ bool AudioProcessInClientInner::InitAudioBuffer()
     }
 
     AUDIO_INFO_LOG("Using totalSizeInFrame_ %{public}d spanSizeInFrame_ %{public}d byteSizePerFrame_ %{public}d "
-        "spanSizeInByte_ %{public}zu, spanSizeInMs_ %{public}u", totalSizeInFrame_, spanSizeInFrame_,
-        byteSizePerFrame_, spanSizeInByte_, spanSizeInMs_);
+                   "spanSizeInByte_ %{public}zu, spanSizeInMs_ %{public}u",
+        totalSizeInFrame_, spanSizeInFrame_, byteSizePerFrame_, spanSizeInByte_, spanSizeInMs_);
 
     callbackBuffer_ = std::make_unique<uint8_t[]>(clientSpanSizeInByte_);
     CHECK_AND_RETURN_RET_LOG(callbackBuffer_ != nullptr, false, "Init callbackBuffer_ failed.");
@@ -538,7 +531,7 @@ bool AudioProcessInClientInner::InitAudioBuffer()
     return true;
 }
 
-static size_t GetFormatSize(const AudioStreamInfo &info)
+static size_t GetFormatSize(const AudioStreamInfo& info)
 {
     size_t result = 0;
     size_t bitWidthSize = 0;
@@ -576,12 +569,12 @@ static size_t GetFormatSize(const AudioStreamInfo &info)
     return result;
 }
 
-bool AudioProcessInClientInner::Init(const AudioProcessConfig &config)
+bool AudioProcessInClientInner::Init(const AudioProcessConfig& config)
 {
     AUDIO_INFO_LOG("Call Init.");
     processConfig_ = config;
     if (!isVoipMmap_ && (config.streamInfo.format != g_targetStreamInfo.format ||
-        config.streamInfo.channels != g_targetStreamInfo.channels)) {
+                            config.streamInfo.channels != g_targetStreamInfo.channels)) {
         needConvert_ = true;
     }
     clientByteSizePerFrame_ = GetFormatSize(config.streamInfo);
@@ -623,44 +616,43 @@ bool AudioProcessInClientInner::Init(const AudioProcessConfig &config)
     return true;
 }
 
-int32_t AudioProcessInClientInner::SaveDataCallback(const std::shared_ptr<AudioDataCallback> &dataCallback)
+int32_t AudioProcessInClientInner::SaveDataCallback(const std::shared_ptr<AudioDataCallback>& dataCallback)
 {
     AUDIO_INFO_LOG("%{public}s enter.", __func__);
     CHECK_AND_RETURN_RET_LOG(isInited_, ERR_ILLEGAL_STATE, "not inited!");
 
-    CHECK_AND_RETURN_RET_LOG(dataCallback != nullptr, ERR_INVALID_PARAM,
-        "data callback is null.");
+    CHECK_AND_RETURN_RET_LOG(dataCallback != nullptr, ERR_INVALID_PARAM, "data callback is null.");
     audioDataCallback_ = dataCallback;
     return SUCCESS;
 }
 
-int32_t AudioProcessInClientInner::SaveUnderrunCallback(const std::shared_ptr<ClientUnderrunCallBack> &underrunCallback)
+int32_t AudioProcessInClientInner::SaveUnderrunCallback(const std::shared_ptr<ClientUnderrunCallBack>& underrunCallback)
 {
     AUDIO_INFO_LOG("%{public}s enter.", __func__);
     CHECK_AND_RETURN_RET_LOG(isInited_, ERR_ILLEGAL_STATE, "not inited!");
 
-    CHECK_AND_RETURN_RET_LOG(underrunCallback != nullptr, ERR_INVALID_PARAM,
-        "underrun callback is null.");
+    CHECK_AND_RETURN_RET_LOG(underrunCallback != nullptr, ERR_INVALID_PARAM, "underrun callback is null.");
     underrunCallback_ = underrunCallback;
     return SUCCESS;
 }
 
 int32_t AudioProcessInClientInner::ReadFromProcessClient() const
 {
-    CHECK_AND_RETURN_RET_LOG(audioBuffer_ != nullptr, ERR_INVALID_HANDLE,
-        "%{public}s audio buffer is null.", __func__);
+    CHECK_AND_RETURN_RET_LOG(audioBuffer_ != nullptr, ERR_INVALID_HANDLE, "%{public}s audio buffer is null.", __func__);
     uint64_t curReadPos = audioBuffer_->GetCurReadFrame();
     Trace trace("AudioProcessInClient::ReadProcessData-<" + std::to_string(curReadPos));
-    BufferDesc readbufDesc = {nullptr, 0, 0};
+    BufferDesc readbufDesc = { nullptr, 0, 0 };
     int32_t ret = audioBuffer_->GetReadbuffer(curReadPos, readbufDesc);
     CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && readbufDesc.buffer != nullptr &&
-        readbufDesc.bufLength == spanSizeInByte_ && readbufDesc.dataLength == spanSizeInByte_,
+                                 readbufDesc.bufLength == spanSizeInByte_ && readbufDesc.dataLength == spanSizeInByte_,
         ERR_OPERATION_FAILED, "get client mmap read buffer failed, ret %{public}d.", ret);
-    ret = memcpy_s(static_cast<void *>(callbackBuffer_.get()), spanSizeInByte_,
-        static_cast<void *>(readbufDesc.buffer), spanSizeInByte_);
-    CHECK_AND_RETURN_RET_LOG(ret == EOK, ERR_OPERATION_FAILED, "%{public}s memcpy fail, ret %{public}d,"
-        " spanSizeInByte %{public}zu.", __func__, ret, spanSizeInByte_);
-    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void *>(readbufDesc.buffer), spanSizeInByte_);
+    ret = memcpy_s(static_cast<void*>(callbackBuffer_.get()), spanSizeInByte_, static_cast<void*>(readbufDesc.buffer),
+        spanSizeInByte_);
+    CHECK_AND_RETURN_RET_LOG(ret == EOK, ERR_OPERATION_FAILED,
+        "%{public}s memcpy fail, ret %{public}d,"
+        " spanSizeInByte %{public}zu.",
+        __func__, ret, spanSizeInByte_);
+    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void*>(readbufDesc.buffer), spanSizeInByte_);
 
     ret = memset_s(readbufDesc.buffer, readbufDesc.bufLength, 0, readbufDesc.bufLength);
     if (ret != EOK) {
@@ -670,7 +662,7 @@ int32_t AudioProcessInClientInner::ReadFromProcessClient() const
 }
 
 // the buffer will be used by client
-int32_t AudioProcessInClientInner::GetBufferDesc(BufferDesc &bufDesc) const
+int32_t AudioProcessInClientInner::GetBufferDesc(BufferDesc& bufDesc) const
 {
     CHECK_AND_RETURN_RET_LOG(isInited_, ERR_ILLEGAL_STATE, "%{public}s not inited!", __func__);
     Trace trace("AudioProcessInClient::GetBufferDesc");
@@ -685,7 +677,7 @@ int32_t AudioProcessInClientInner::GetBufferDesc(BufferDesc &bufDesc) const
     return SUCCESS;
 }
 
-bool AudioProcessInClient::CheckIfSupport(const AudioProcessConfig &config)
+bool AudioProcessInClient::CheckIfSupport(const AudioProcessConfig& config)
 {
     if (config.rendererInfo.streamUsage == STREAM_USAGE_VOICE_COMMUNICATION ||
         config.capturerInfo.sourceType == SOURCE_TYPE_VOICE_COMMUNICATION) {
@@ -710,14 +702,14 @@ bool AudioProcessInClient::CheckIfSupport(const AudioProcessConfig &config)
     return true;
 }
 
-inline bool S16MonoToS16Stereo(const BufferDesc &srcDesc, const BufferDesc &dstDesc)
+inline bool S16MonoToS16Stereo(const BufferDesc& srcDesc, const BufferDesc& dstDesc)
 {
     size_t half = 2;
     if (srcDesc.bufLength != dstDesc.bufLength / half || srcDesc.buffer == nullptr || dstDesc.buffer == nullptr) {
         return false;
     }
-    int16_t *stcPtr = reinterpret_cast<int16_t *>(srcDesc.buffer);
-    int16_t *dstPtr = reinterpret_cast<int16_t *>(dstDesc.buffer);
+    int16_t* stcPtr = reinterpret_cast<int16_t*>(srcDesc.buffer);
+    int16_t* dstPtr = reinterpret_cast<int16_t*>(dstDesc.buffer);
     size_t count = srcDesc.bufLength / half;
     for (size_t idx = 0; idx < count; idx++) {
         *(dstPtr++) = *stcPtr;
@@ -726,15 +718,15 @@ inline bool S16MonoToS16Stereo(const BufferDesc &srcDesc, const BufferDesc &dstD
     return true;
 }
 
-inline bool S32MonoToS16Stereo(const BufferDesc &srcDesc, const BufferDesc &dstDesc)
+inline bool S32MonoToS16Stereo(const BufferDesc& srcDesc, const BufferDesc& dstDesc)
 {
     size_t quarter = 4;
     if (srcDesc.bufLength != dstDesc.bufLength || srcDesc.buffer == nullptr || dstDesc.buffer == nullptr ||
         srcDesc.bufLength % quarter != 0) {
         return false;
     }
-    int32_t *stcPtr = reinterpret_cast<int32_t *>(srcDesc.buffer);
-    int16_t *dstPtr = reinterpret_cast<int16_t *>(dstDesc.buffer);
+    int32_t* stcPtr = reinterpret_cast<int32_t*>(srcDesc.buffer);
+    int16_t* dstPtr = reinterpret_cast<int16_t*>(dstDesc.buffer);
     size_t count = srcDesc.bufLength / quarter;
 
     double maxInt32 = INT32_MAX;
@@ -748,15 +740,15 @@ inline bool S32MonoToS16Stereo(const BufferDesc &srcDesc, const BufferDesc &dstD
     return true;
 }
 
-inline bool S32StereoS16Stereo(const BufferDesc &srcDesc, const BufferDesc &dstDesc)
+inline bool S32StereoS16Stereo(const BufferDesc& srcDesc, const BufferDesc& dstDesc)
 {
     size_t half = 2;
     if (srcDesc.bufLength / half != dstDesc.bufLength || srcDesc.buffer == nullptr || dstDesc.buffer == nullptr ||
         dstDesc.bufLength % half != 0) {
         return false;
     }
-    int32_t *stcPtr = reinterpret_cast<int32_t *>(srcDesc.buffer);
-    int16_t *dstPtr = reinterpret_cast<int16_t *>(dstDesc.buffer);
+    int32_t* stcPtr = reinterpret_cast<int32_t*>(srcDesc.buffer);
+    int16_t* dstPtr = reinterpret_cast<int16_t*>(dstDesc.buffer);
     size_t count = srcDesc.bufLength / half / half;
     double maxInt32 = INT32_MAX;
     double maxInt16 = INT16_MAX;
@@ -769,7 +761,7 @@ inline bool S32StereoS16Stereo(const BufferDesc &srcDesc, const BufferDesc &dstD
 }
 
 // only support MONO to STEREO and SAMPLE_S32LE to SAMPLE_S16LE
-bool AudioProcessInClientInner::ChannelFormatConvert(const AudioStreamData &srcData, const AudioStreamData &dstData)
+bool AudioProcessInClientInner::ChannelFormatConvert(const AudioStreamData& srcData, const AudioStreamData& dstData)
 {
     if (srcData.streamInfo.samplingRate != dstData.streamInfo.samplingRate ||
         srcData.streamInfo.encoding != dstData.streamInfo.encoding) {
@@ -791,26 +783,26 @@ bool AudioProcessInClientInner::ChannelFormatConvert(const AudioStreamData &srcD
     return false;
 }
 
-void AudioProcessInClientInner::CopyWithVolume(const BufferDesc &srcDesc, const BufferDesc &dstDesc) const
+void AudioProcessInClientInner::CopyWithVolume(const BufferDesc& srcDesc, const BufferDesc& dstDesc) const
 {
     size_t len = dstDesc.dataLength;
     len /= 2; // SAMPLE_S16LE--> 2 byte
-    int16_t *dstPtr = reinterpret_cast<int16_t *>(dstDesc.buffer);
+    int16_t* dstPtr = reinterpret_cast<int16_t*>(dstDesc.buffer);
     for (size_t pos = 0; len > 0; len--) {
         int32_t sum = 0;
-        int16_t *srcPtr = reinterpret_cast<int16_t *>(srcDesc.buffer) + pos;
+        int16_t* srcPtr = reinterpret_cast<int16_t*>(srcDesc.buffer) + pos;
         sum += (*srcPtr * static_cast<int64_t>(processVolume_ * duckVolumeInFloat_)) >> VOLUME_SHIFT_NUMBER; // 1/65536
         pos++;
         *dstPtr++ = sum > INT16_MAX ? INT16_MAX : (sum < INT16_MIN ? INT16_MIN : sum);
     }
 }
 
-void AudioProcessInClientInner::ProcessVolume(const AudioStreamData &targetData) const
+void AudioProcessInClientInner::ProcessVolume(const AudioStreamData& targetData) const
 {
     size_t half = 2;
     size_t len = targetData.bufferDesc.dataLength;
     len /= half;
-    int16_t *dstPtr = reinterpret_cast<int16_t *>(targetData.bufferDesc.buffer);
+    int16_t* dstPtr = reinterpret_cast<int16_t*>(targetData.bufferDesc.buffer);
     for (; len > 0; len--) {
         int32_t sum = 0;
         sum += (*dstPtr * static_cast<int64_t>(processVolume_ * duckVolumeInFloat_)) >> VOLUME_SHIFT_NUMBER;
@@ -818,7 +810,7 @@ void AudioProcessInClientInner::ProcessVolume(const AudioStreamData &targetData)
     }
 }
 
-int32_t AudioProcessInClientInner::ProcessData(const BufferDesc &srcDesc, const BufferDesc &dstDesc) const
+int32_t AudioProcessInClientInner::ProcessData(const BufferDesc& srcDesc, const BufferDesc& dstDesc) const
 {
     int32_t ret = 0;
     size_t round = (spanSizeInFrame_ == 0 ? 1 : clientSpanSizeInFrame_ / spanSizeInFrame_);
@@ -828,14 +820,14 @@ int32_t AudioProcessInClientInner::ProcessData(const BufferDesc &srcDesc, const 
         if (bufferHolder == AudioBufferHolder::AUDIO_SERVER_INDEPENDENT) {
             CopyWithVolume(srcDesc, dstDesc);
         } else {
-            ret = memcpy_s(static_cast<void *>(dstDesc.buffer), spanSizeInByte_,
-                static_cast<void *>(srcDesc.buffer), offSet);
+            ret = memcpy_s(
+                static_cast<void*>(dstDesc.buffer), spanSizeInByte_, static_cast<void*>(srcDesc.buffer), offSet);
             CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERR_OPERATION_FAILED, "Copy data failed!");
         }
     } else {
         Trace traceConvert("APIC::FormatConvert");
-        AudioStreamData srcData = {processConfig_.streamInfo, srcDesc, 0, 0};
-        AudioStreamData dstData = {g_targetStreamInfo, dstDesc, 0, 0};
+        AudioStreamData srcData = { processConfig_.streamInfo, srcDesc, 0, 0 };
+        AudioStreamData dstData = { g_targetStreamInfo, dstDesc, 0, 0 };
         bool succ = ChannelFormatConvert(srcData, dstData);
         CHECK_AND_RETURN_RET_LOG(succ, ERR_OPERATION_FAILED, "Convert data failed!");
         AudioBufferHolder bufferHolder = audioBuffer_->GetBufferHolder();
@@ -846,14 +838,14 @@ int32_t AudioProcessInClientInner::ProcessData(const BufferDesc &srcDesc, const 
     return SUCCESS;
 }
 
-int32_t AudioProcessInClientInner::Enqueue(const BufferDesc &bufDesc) const
+int32_t AudioProcessInClientInner::Enqueue(const BufferDesc& bufDesc) const
 {
     Trace trace("AudioProcessInClient::Enqueue");
     CHECK_AND_RETURN_RET_LOG(isInited_, ERR_ILLEGAL_STATE, "not inited!");
 
     CHECK_AND_RETURN_RET_LOG(bufDesc.buffer != nullptr && bufDesc.bufLength == clientSpanSizeInByte_ &&
-        bufDesc.dataLength == clientSpanSizeInByte_, ERR_INVALID_PARAM,
-        "bufDesc error, bufLen %{public}zu, dataLen %{public}zu, spanSize %{public}zu.",
+                                 bufDesc.dataLength == clientSpanSizeInByte_,
+        ERR_INVALID_PARAM, "bufDesc error, bufLen %{public}zu, dataLen %{public}zu, spanSize %{public}zu.",
         bufDesc.bufLength, bufDesc.dataLength, clientSpanSizeInByte_);
     // check if this buffer is form us.
     if (bufDesc.buffer != callbackBuffer_.get()) {
@@ -862,19 +854,20 @@ int32_t AudioProcessInClientInner::Enqueue(const BufferDesc &bufDesc) const
 
     size_t round = (spanSizeInFrame_ == 0 ? 1 : clientSpanSizeInFrame_ / spanSizeInFrame_);
     uint64_t curWritePos = audioBuffer_->GetCurWriteFrame();
-    for (size_t count = 0 ; count < round ; count++) {
-        BufferDesc curCallbackBuffer = {nullptr, 0, 0};
+    for (size_t count = 0; count < round; count++) {
+        BufferDesc curCallbackBuffer = { nullptr, 0, 0 };
         size_t offSet = clientSpanSizeInByte_ / round;
         curCallbackBuffer.buffer = bufDesc.buffer + count * offSet;
         curCallbackBuffer.bufLength = offSet;
         curCallbackBuffer.dataLength = offSet;
         uint64_t curPos = curWritePos + count * spanSizeInFrame_;
         if (processConfig_.audioMode == AUDIO_MODE_PLAYBACK) {
-            BufferDesc curWriteBuffer = {nullptr, 0, 0};
+            BufferDesc curWriteBuffer = { nullptr, 0, 0 };
             Trace writeProcessDataTrace("AudioProcessInClient::WriteProcessData->" + std::to_string(curPos));
             int32_t ret = audioBuffer_->GetWriteBuffer(curPos, curWriteBuffer);
             CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && curWriteBuffer.buffer != nullptr &&
-                curWriteBuffer.bufLength == spanSizeInByte_ && curWriteBuffer.dataLength == spanSizeInByte_,
+                                         curWriteBuffer.bufLength == spanSizeInByte_ &&
+                                         curWriteBuffer.dataLength == spanSizeInByte_,
                 ERR_OPERATION_FAILED, "get write buffer fail, ret:%{public}d", ret);
             ret = ProcessData(curCallbackBuffer, curWriteBuffer);
             if (ret != SUCCESS) {
@@ -882,7 +875,7 @@ int32_t AudioProcessInClientInner::Enqueue(const BufferDesc &bufDesc) const
             }
             writeProcessDataTrace.End();
 
-            DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void *>(curCallbackBuffer.buffer), offSet);
+            DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void*>(curCallbackBuffer.buffer), offSet);
         }
     }
 
@@ -897,8 +890,8 @@ int32_t AudioProcessInClientInner::SetVolume(int32_t vol)
 {
     AUDIO_INFO_LOG("proc client mode %{public}d to %{public}d.", processConfig_.audioMode, vol);
     Trace trace("AudioProcessInClient::SetVolume " + std::to_string(vol));
-    CHECK_AND_RETURN_RET_LOG(vol >= 0 && vol <= PROCESS_VOLUME_MAX, ERR_INVALID_PARAM,
-        "SetVolume failed, invalid volume:%{public}d", vol);
+    CHECK_AND_RETURN_RET_LOG(
+        vol >= 0 && vol <= PROCESS_VOLUME_MAX, ERR_INVALID_PARAM, "SetVolume failed, invalid volume:%{public}d", vol);
     processVolume_ = vol;
     return SUCCESS;
 }
@@ -1044,8 +1037,8 @@ int32_t AudioProcessInClientInner::Stop()
     }
     startFadeout_.store(false);
     streamStatus_->store(StreamStatus::STREAM_STOPPED);
-    AUDIO_INFO_LOG("Success stop proc client mode %{public}d form %{public}s.",
-        processConfig_.audioMode, GetStatusInfo(oldStatus).c_str());
+    AUDIO_INFO_LOG("Success stop proc client mode %{public}d form %{public}s.", processConfig_.audioMode,
+        GetStatusInfo(oldStatus).c_str());
     return SUCCESS;
 }
 
@@ -1101,7 +1094,7 @@ void AudioProcessInClientInner::CallClientHandleCurrent()
         // handle write time out: send underrun msg to client, reset time model with latest server handle time.
     }
     if (stamp > THREE_MILLISECOND_DURATION) {
-        AUDIO_WARNING_LOG("Client handle callback too slow, cost %{public}" PRId64"us", stamp / AUDIO_MS_PER_SECOND);
+        AUDIO_WARNING_LOG("Client handle callback too slow, cost %{public}" PRId64 "us", stamp / AUDIO_MS_PER_SECOND);
         return;
     }
 }
@@ -1134,7 +1127,7 @@ void AudioProcessInClientInner::ResetAudioBuffer()
 
     uint32_t spanCount = audioBuffer_->GetSpanCount();
     for (uint32_t i = 0; i < spanCount; i++) {
-        SpanInfo *spanInfo = audioBuffer_->GetSpanInfoByIndex(i);
+        SpanInfo* spanInfo = audioBuffer_->GetSpanInfoByIndex(i);
         if (spanInfo == nullptr) {
             AUDIO_ERR_LOG("ResetAudiobuffer failed.");
             return;
@@ -1149,7 +1142,7 @@ void AudioProcessInClientInner::ResetAudioBuffer()
         spanInfo->writeDoneTime = 0;
 
         spanInfo->volumeStart = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
-        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
+        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER;   // 65536 for initialize
         spanInfo->isMute = false;
     }
     return;
@@ -1163,7 +1156,7 @@ int64_t AudioProcessInClientInner::GetPredictNextHandleTime(uint64_t posInFrame,
     if (spanSizeInFrame_ != 0) {
         handleSpanCnt = posInFrame / spanSizeInFrame_;
     }
-    uint32_t startPeriodCnt = 20; // sync each time when start
+    uint32_t startPeriodCnt = 20;  // sync each time when start
     uint32_t oneBigPeriodCnt = 40; // 200ms
     if (isIndependent) {
         if (handleSpanCnt % oneBigPeriodCnt == 0) {
@@ -1180,7 +1173,7 @@ int64_t AudioProcessInClientInner::GetPredictNextHandleTime(uint64_t posInFrame,
     return nextHandleTime;
 }
 
-bool AudioProcessInClientInner::PrepareNext(uint64_t curHandPos, int64_t &wakeUpTime)
+bool AudioProcessInClientInner::PrepareNext(uint64_t curHandPos, int64_t& wakeUpTime)
 {
     Trace trace("AudioProcessInClient::PrepareNext " + std::to_string(curHandPos));
     int64_t handleModifyTime = 0;
@@ -1196,13 +1189,13 @@ bool AudioProcessInClientInner::PrepareNext(uint64_t curHandPos, int64_t &wakeUp
     } else {
         wakeUpTime = nextServerHandleTime;
     }
-    AUDIO_DEBUG_LOG("%{public}s end, audioMode %{public}d, curReadPos %{public}" PRIu64", nextServerHandleTime "
-        "%{public}" PRId64" wakeUpTime %{public}" PRId64".", __func__, processConfig_.audioMode, curHandPos,
-        nextServerHandleTime, wakeUpTime);
+    AUDIO_DEBUG_LOG("%{public}s end, audioMode %{public}d, curReadPos %{public}" PRIu64 ", nextServerHandleTime "
+                    "%{public}" PRId64 " wakeUpTime %{public}" PRId64 ".",
+        __func__, processConfig_.audioMode, curHandPos, nextServerHandleTime, wakeUpTime);
     return true;
 }
 
-bool AudioProcessInClientInner::ClientPrepareNextLoop(uint64_t curWritePos, int64_t &wakeUpTime)
+bool AudioProcessInClientInner::ClientPrepareNextLoop(uint64_t curWritePos, int64_t& wakeUpTime)
 {
     size_t round = (spanSizeInFrame_ == 0 ? 1 : clientSpanSizeInFrame_ / spanSizeInFrame_);
     for (size_t count = 0; count < round; count++) {
@@ -1303,8 +1296,8 @@ bool AudioProcessInClientInner::KeepLoopRunning()
 void AudioProcessInClientInner::RecordProcessCallbackFuc()
 {
     AUDIO_INFO_LOG("%{public}s enter.", __func__);
-    processProxy_->RegisterThreadPriority(gettid(),
-        AudioSystemManager::GetInstance()->GetSelfBundleName(processConfig_.appInfo.appUid));
+    processProxy_->RegisterThreadPriority(
+        gettid(), AudioSystemManager::GetInstance()->GetSelfBundleName(processConfig_.appInfo.appUid));
     uint64_t curReadPos = 0;
     int64_t wakeUpTime = ClockTime::GetCurNano();
     int64_t clientReadCost = 0;
@@ -1323,7 +1316,7 @@ void AudioProcessInClientInner::RecordProcessCallbackFuc()
         int64_t curTime = ClockTime::GetCurNano();
         int64_t wakeupCost = curTime - wakeUpTime;
         if (wakeupCost > ONE_MILLISECOND_DURATION) {
-            AUDIO_WARNING_LOG("loop wake up too late, cost %{public}" PRId64"us", wakeupCost / AUDIO_MS_PER_SECOND);
+            AUDIO_WARNING_LOG("loop wake up too late, cost %{public}" PRId64 "us", wakeupCost / AUDIO_MS_PER_SECOND);
             wakeUpTime = curTime;
         }
 
@@ -1339,8 +1332,8 @@ void AudioProcessInClientInner::RecordProcessCallbackFuc()
 
         threadStatus_ = SLEEPING;
         curTime = ClockTime::GetCurNano();
-        if (wakeUpTime > curTime && wakeUpTime - curTime < static_cast<int64_t>(spanSizeInMs_) *
-            ONE_MILLISECOND_DURATION + clientReadCost) {
+        if (wakeUpTime > curTime &&
+            wakeUpTime - curTime < static_cast<int64_t>(spanSizeInMs_) * ONE_MILLISECOND_DURATION + clientReadCost) {
             ClockTime::AbsoluteSleep(wakeUpTime);
         } else {
             Trace trace("RecordBigWakeUpTime");
@@ -1360,8 +1353,8 @@ int32_t AudioProcessInClientInner::RecordReSyncServicePos()
     int32_t ret = 0;
     while (tryTimes > 0) {
         ret = processProxy_->RequestHandleInfo();
-        CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "%{public}s request handle info fail, ret %{public}d.",
-            __func__, ret);
+        CHECK_AND_RETURN_RET_LOG(
+            ret == SUCCESS, ret, "%{public}s request handle info fail, ret %{public}d.", __func__, ret);
 
         CHECK_AND_RETURN_RET_LOG(audioBuffer_->GetHandleInfo(serverHandlePos, serverHandleTime), ERR_OPERATION_FAILED,
             "%{public}s get handle info fail.", __func__);
@@ -1371,8 +1364,9 @@ int32_t AudioProcessInClientInner::RecordReSyncServicePos()
         ClockTime::RelativeSleep(MAX_READ_COST_DURATION_NANO);
         tryTimes--;
     }
-    AUDIO_INFO_LOG("%{public}s get handle info OK, tryTimes %{public}d, serverHandlePos %{public}" PRIu64", "
-        "serverHandleTime %{public}" PRId64".", __func__, tryTimes, serverHandlePos, serverHandleTime);
+    AUDIO_INFO_LOG("%{public}s get handle info OK, tryTimes %{public}d, serverHandlePos %{public}" PRIu64 ", "
+                   "serverHandleTime %{public}" PRId64 ".",
+        __func__, tryTimes, serverHandlePos, serverHandleTime);
     ClockTime::AbsoluteSleep(serverHandleTime + RECORD_HANDLE_DELAY_NANO);
 
     ret = audioBuffer_->SetCurReadFrame(serverHandlePos);
@@ -1382,17 +1376,15 @@ int32_t AudioProcessInClientInner::RecordReSyncServicePos()
 
 int32_t AudioProcessInClientInner::RecordPrepareCurrent(uint64_t curReadPos)
 {
-    CHECK_AND_RETURN_RET_LOG(audioBuffer_ != nullptr, ERR_INVALID_HANDLE,
-        "%{public}s audio buffer is null.", __func__);
-    SpanInfo *curReadSpan = audioBuffer_->GetSpanInfo(curReadPos);
-    CHECK_AND_RETURN_RET_LOG(curReadSpan != nullptr, ERR_INVALID_HANDLE,
-        "%{public}s get read span info of process client fail.", __func__);
+    CHECK_AND_RETURN_RET_LOG(audioBuffer_ != nullptr, ERR_INVALID_HANDLE, "%{public}s audio buffer is null.", __func__);
+    SpanInfo* curReadSpan = audioBuffer_->GetSpanInfo(curReadPos);
+    CHECK_AND_RETURN_RET_LOG(
+        curReadSpan != nullptr, ERR_INVALID_HANDLE, "%{public}s get read span info of process client fail.", __func__);
 
     int tryCount = 10;
     SpanStatus targetStatus = SpanStatus::SPAN_WRITE_DONE;
-    while (!curReadSpan->spanStatus.compare_exchange_strong(targetStatus, SpanStatus::SPAN_READING)
-        && tryCount > 0) {
-        AUDIO_WARNING_LOG("%{public}s unready, curReadSpan %{public}" PRIu64", curSpanStatus %{public}d, wait 2ms.",
+    while (!curReadSpan->spanStatus.compare_exchange_strong(targetStatus, SpanStatus::SPAN_READING) && tryCount > 0) {
+        AUDIO_WARNING_LOG("%{public}s unready, curReadSpan %{public}" PRIu64 ", curSpanStatus %{public}d, wait 2ms.",
             __func__, curReadPos, curReadSpan->spanStatus.load());
         if (curReadSpan->spanStatus.load() == SpanStatus::SPAN_READING) {
             AUDIO_WARNING_LOG("Change status to reading while status is already reading!");
@@ -1403,24 +1395,23 @@ int32_t AudioProcessInClientInner::RecordPrepareCurrent(uint64_t curReadPos)
         ClockTime::RelativeSleep(RECORD_RESYNC_SLEEP_NANO);
     }
     CHECK_AND_RETURN_RET_LOG(tryCount > 0, ERR_INVALID_READ,
-        "%{public}s wait too long, curReadSpan %{public}" PRIu64".", __func__, curReadPos);
+        "%{public}s wait too long, curReadSpan %{public}" PRIu64 ".", __func__, curReadPos);
 
     curReadSpan->readStartTime = ClockTime::GetCurNano();
     return SUCCESS;
 }
 
-int32_t AudioProcessInClientInner::RecordFinishHandleCurrent(uint64_t &curReadPos, int64_t &clientReadCost)
+int32_t AudioProcessInClientInner::RecordFinishHandleCurrent(uint64_t& curReadPos, int64_t& clientReadCost)
 {
-    CHECK_AND_RETURN_RET_LOG(audioBuffer_ != nullptr, ERR_INVALID_HANDLE,
-        "%{public}s audio buffer is null.", __func__);
-    SpanInfo *curReadSpan = audioBuffer_->GetSpanInfo(curReadPos);
-    CHECK_AND_RETURN_RET_LOG(curReadSpan != nullptr, ERR_INVALID_HANDLE,
-        "%{public}s get read span info of process client fail.", __func__);
+    CHECK_AND_RETURN_RET_LOG(audioBuffer_ != nullptr, ERR_INVALID_HANDLE, "%{public}s audio buffer is null.", __func__);
+    SpanInfo* curReadSpan = audioBuffer_->GetSpanInfo(curReadPos);
+    CHECK_AND_RETURN_RET_LOG(
+        curReadSpan != nullptr, ERR_INVALID_HANDLE, "%{public}s get read span info of process client fail.", __func__);
 
     SpanStatus targetStatus = SpanStatus::SPAN_READING;
     if (!curReadSpan->spanStatus.compare_exchange_strong(targetStatus, SpanStatus::SPAN_READ_DONE)) {
-        AUDIO_ERR_LOG("%{public}s status error, curReadSpan %{public}" PRIu64", curSpanStatus %{public}d.",
-            __func__, curReadPos, curReadSpan->spanStatus.load());
+        AUDIO_ERR_LOG("%{public}s status error, curReadSpan %{public}" PRIu64 ", curSpanStatus %{public}d.", __func__,
+            curReadPos, curReadSpan->spanStatus.load());
         return ERR_INVALID_OPERATION;
     }
     curReadSpan->readDoneTime = ClockTime::GetCurNano();
@@ -1432,8 +1423,10 @@ int32_t AudioProcessInClientInner::RecordFinishHandleCurrent(uint64_t &curReadPo
 
     uint64_t nextWritePos = curReadPos + spanSizeInFrame_;
     int32_t ret = audioBuffer_->SetCurReadFrame(nextWritePos);
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret, "%{public}s set next hand frame %{public}" PRIu64" fail, "
-        "ret %{public}d.", __func__, nextWritePos, ret);
+    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ret,
+        "%{public}s set next hand frame %{public}" PRIu64 " fail, "
+        "ret %{public}d.",
+        __func__, nextWritePos, ret);
     curReadPos = nextWritePos;
 
     return SUCCESS;
@@ -1442,7 +1435,7 @@ int32_t AudioProcessInClientInner::RecordFinishHandleCurrent(uint64_t &curReadPo
 bool AudioProcessInClientInner::PrepareCurrent(uint64_t curWritePos)
 {
     Trace trace("AudioProcessInClient::PrepareCurrent " + std::to_string(curWritePos));
-    SpanInfo *tempSpan = audioBuffer_->GetSpanInfo(curWritePos);
+    SpanInfo* tempSpan = audioBuffer_->GetSpanInfo(curWritePos);
     if (tempSpan == nullptr) {
         AUDIO_ERR_LOG("GetSpanInfo failed!");
         return false;
@@ -1452,14 +1445,14 @@ bool AudioProcessInClientInner::PrepareCurrent(uint64_t curWritePos)
     SpanStatus targetStatus = SpanStatus::SPAN_READ_DONE;
     while (!tempSpan->spanStatus.compare_exchange_strong(targetStatus, SpanStatus::SPAN_WRITTING) && tryCount > 0) {
         tryCount--;
-        AUDIO_WARNING_LOG("span %{public}" PRIu64" not ready, status: %{public}d, wait 2ms.", curWritePos,
-            targetStatus);
+        AUDIO_WARNING_LOG(
+            "span %{public}" PRIu64 " not ready, status: %{public}d, wait 2ms.", curWritePos, targetStatus);
         targetStatus = SpanStatus::SPAN_READ_DONE;
         ClockTime::RelativeSleep(ONE_MILLISECOND_DURATION + ONE_MILLISECOND_DURATION);
     }
     // If the last attempt is successful, tryCount will be equal to zero.
-    CHECK_AND_RETURN_RET_LOG(tryCount >= 0, false,
-        "wait on current span  %{public}" PRIu64" too long...", curWritePos);
+    CHECK_AND_RETURN_RET_LOG(
+        tryCount >= 0, false, "wait on current span  %{public}" PRIu64 " too long...", curWritePos);
     tempSpan->writeStartTime = ClockTime::GetCurNano();
     return true;
 }
@@ -1470,15 +1463,15 @@ bool AudioProcessInClientInner::PrepareCurrentLoop(uint64_t curWritePos)
     for (size_t count = 0; count < round; count++) {
         uint64_t tmp = curWritePos + count * static_cast<uint64_t>(spanSizeInFrame_);
         bool ret = PrepareCurrent(tmp);
-        CHECK_AND_RETURN_RET_LOG(ret, false, "PrepareCurrent failed at %{public}" PRIu64" ", tmp);
+        CHECK_AND_RETURN_RET_LOG(ret, false, "PrepareCurrent failed at %{public}" PRIu64 " ", tmp);
     }
     return true;
 }
 
-bool AudioProcessInClientInner::FinishHandleCurrent(uint64_t &curWritePos, int64_t &clientWriteCost)
+bool AudioProcessInClientInner::FinishHandleCurrent(uint64_t& curWritePos, int64_t& clientWriteCost)
 {
     Trace trace("AudioProcessInClient::FinishHandleCurrent " + std::to_string(curWritePos));
-    SpanInfo *tempSpan = audioBuffer_->GetSpanInfo(curWritePos);
+    SpanInfo* tempSpan = audioBuffer_->GetSpanInfo(curWritePos);
     CHECK_AND_RETURN_RET_LOG(tempSpan != nullptr, false, "GetSpanInfo failed!");
 
     int32_t ret = ERROR;
@@ -1490,8 +1483,8 @@ bool AudioProcessInClientInner::FinishHandleCurrent(uint64_t &curWritePos, int64
         curWritePos = nextWritePos;
         tempSpan->spanStatus.store(SpanStatus::SPAN_WRITE_DONE);
     }
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, false,
-        "SetCurWriteFrame %{public}" PRIu64" failed, ret:%{public}d", curWritePos, ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, false, "SetCurWriteFrame %{public}" PRIu64 " failed, ret:%{public}d", curWritePos, ret);
     tempSpan->writeDoneTime = ClockTime::GetCurNano();
     tempSpan->volumeStart = static_cast<int32_t>(processVolume_ * duckVolumeInFloat_);
     tempSpan->volumeEnd = static_cast<int32_t>(processVolume_ * duckVolumeInFloat_);
@@ -1500,25 +1493,25 @@ bool AudioProcessInClientInner::FinishHandleCurrent(uint64_t &curWritePos, int64
     return true;
 }
 
-bool AudioProcessInClientInner::FinishHandleCurrentLoop(uint64_t &curWritePos, int64_t &clientWriteCost)
+bool AudioProcessInClientInner::FinishHandleCurrentLoop(uint64_t& curWritePos, int64_t& clientWriteCost)
 {
     size_t round = (spanSizeInFrame_ == 0 ? 1 : clientSpanSizeInFrame_ / spanSizeInFrame_);
     for (size_t count = 0; count < round; count++) {
         uint64_t tmp = curWritePos + count * static_cast<uint64_t>(spanSizeInFrame_);
         bool ret = FinishHandleCurrent(tmp, clientWriteCost);
-        CHECK_AND_RETURN_RET_LOG(ret, false, "FinishHandleCurrent failed at %{public}" PRIu64" ", tmp);
+        CHECK_AND_RETURN_RET_LOG(ret, false, "FinishHandleCurrent failed at %{public}" PRIu64 " ", tmp);
     }
     return true;
 }
 
-void AudioProcessInClientInner::DoFadeInOut(uint64_t &curWritePos)
+void AudioProcessInClientInner::DoFadeInOut(uint64_t& curWritePos)
 {
     if (startFadein_.load() || startFadeout_.load()) {
         BufferDesc buffDesc;
         CHECK_AND_RETURN_LOG(audioBuffer_ != nullptr, "audioBuffer_ is null.");
         audioBuffer_->GetWriteBuffer(curWritePos, buffDesc);
         CHECK_AND_RETURN_LOG(buffDesc.buffer != nullptr, "audioBuffer_ is null.");
-        int16_t *dstPtr = reinterpret_cast<int16_t *>(buffDesc.buffer);
+        int16_t* dstPtr = reinterpret_cast<int16_t*>(buffDesc.buffer);
         uint8_t channels = processConfig_.streamInfo.channels;
         size_t dataLength = buffDesc.dataLength / (2 * channels); //  SAMPLE_S16LE，2 bytes per frame
 
@@ -1547,8 +1540,8 @@ void AudioProcessInClientInner::DoFadeInOut(uint64_t &curWritePos)
 void AudioProcessInClientInner::ProcessCallbackFuc()
 {
     AUDIO_INFO_LOG("Callback loop start.");
-    processProxy_->RegisterThreadPriority(gettid(),
-        AudioSystemManager::GetInstance()->GetSelfBundleName(processConfig_.appInfo.appUid));
+    processProxy_->RegisterThreadPriority(
+        gettid(), AudioSystemManager::GetInstance()->GetSelfBundleName(processConfig_.appInfo.appUid));
 
     uint64_t curWritePos = 0;
     int64_t curTime = 0;
@@ -1589,8 +1582,8 @@ void AudioProcessInClientInner::ProcessCallbackFuc()
 void AudioProcessInClientInner::ProcessCallbackFucIndependent()
 {
     AUDIO_INFO_LOG("multi play loop start");
-    processProxy_->RegisterThreadPriority(gettid(),
-        AudioSystemManager::GetInstance()->GetSelfBundleName(processConfig_.appInfo.appUid));
+    processProxy_->RegisterThreadPriority(
+        gettid(), AudioSystemManager::GetInstance()->GetSelfBundleName(processConfig_.appInfo.appUid));
     int64_t curTime = 0;
     uint64_t curWritePos = 0;
     int64_t wakeUpTime = ClockTime::GetCurNano();
@@ -1614,10 +1607,10 @@ void AudioProcessInClientInner::ProcessCallbackFucIndependent()
         } else {
             AudioStreamData writeStreamData;
             ret = audioBuffer_->GetWriteBuffer(curWritePos, writeStreamData.bufferDesc);
-            CHECK_AND_RETURN_LOG(ret == SUCCESS && writeStreamData.bufferDesc.buffer != nullptr,
-                "ret is fail or buffer is nullptr");
-            memset_s(writeStreamData.bufferDesc.buffer, writeStreamData.bufferDesc.bufLength,
-                0, writeStreamData.bufferDesc.bufLength);
+            CHECK_AND_RETURN_LOG(
+                ret == SUCCESS && writeStreamData.bufferDesc.buffer != nullptr, "ret is fail or buffer is nullptr");
+            memset_s(writeStreamData.bufferDesc.buffer, writeStreamData.bufferDesc.bufLength, 0,
+                writeStreamData.bufferDesc.bufLength);
         }
         bool prepared = true;
         size_t round = (spanSizeInFrame_ == 0 ? 1 : clientSpanSizeInFrame_ / spanSizeInFrame_);
@@ -1655,7 +1648,7 @@ bool AudioProcessInClientInner::KeepLoopRunningIndependent()
     return false;
 }
 
-bool AudioProcessInClientInner::PrepareNextIndependent(uint64_t curWritePos, int64_t &wakeUpTime)
+bool AudioProcessInClientInner::PrepareNextIndependent(uint64_t curWritePos, int64_t& wakeUpTime)
 {
     uint64_t nextHandlePos = curWritePos + spanSizeInFrame_;
     Trace prepareTrace("AudioEndpoint::PrepareNextLoop " + std::to_string(nextHandlePos));
@@ -1668,7 +1661,7 @@ bool AudioProcessInClientInner::PrepareNextIndependent(uint64_t curWritePos, int
         wakeUpTime = nextServerHandleTime;
     }
 
-    SpanInfo *nextWriteSpan = audioBuffer_->GetSpanInfo(nextHandlePos);
+    SpanInfo* nextWriteSpan = audioBuffer_->GetSpanInfo(nextHandlePos);
     if (nextWriteSpan == nullptr) {
         AUDIO_ERR_LOG("GetSpanInfo failed, can not get next write span");
         return false;
@@ -1683,24 +1676,24 @@ bool AudioProcessInClientInner::PrepareNextIndependent(uint64_t curWritePos, int
     return true;
 }
 
-void AudioProcessInClientInner::CheckIfWakeUpTooLate(int64_t &curTime, int64_t &wakeUpTime)
+void AudioProcessInClientInner::CheckIfWakeUpTooLate(int64_t& curTime, int64_t& wakeUpTime)
 {
     curTime = ClockTime::GetCurNano();
     int64_t wakeupCost = curTime - wakeUpTime;
     if (wakeupCost > ONE_MILLISECOND_DURATION) {
-        AUDIO_WARNING_LOG("loop wake up too late, cost %{public}" PRId64"us", wakeupCost / AUDIO_MS_PER_SECOND);
+        AUDIO_WARNING_LOG("loop wake up too late, cost %{public}" PRId64 "us", wakeupCost / AUDIO_MS_PER_SECOND);
         wakeUpTime = curTime;
     }
 }
 
-void AudioProcessInClientInner::CheckIfWakeUpTooLate(int64_t &curTime, int64_t &wakeUpTime, int64_t clientWriteCost)
+void AudioProcessInClientInner::CheckIfWakeUpTooLate(int64_t& curTime, int64_t& wakeUpTime, int64_t clientWriteCost)
 {
     curTime = ClockTime::GetCurNano();
     int64_t round = static_cast<int64_t>(spanSizeInFrame_ == 0 ? 1 : clientSpanSizeInFrame_ / spanSizeInFrame_);
     int64_t clientBufferDurationInMs = static_cast<int64_t>(spanSizeInMs_) * ONE_MILLISECOND_DURATION * round;
     if (wakeUpTime - curTime > clientBufferDurationInMs + clientWriteCost) {
         Trace trace("BigWakeUpTime curTime[" + std::to_string(curTime) + "] target[" + std::to_string(wakeUpTime) +
-            "] delay " + std::to_string(wakeUpTime - curTime) + "ns");
+                    "] delay " + std::to_string(wakeUpTime - curTime) + "ns");
         AUDIO_WARNING_LOG("wakeUpTime is too late...");
     }
 }

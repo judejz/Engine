@@ -27,75 +27,74 @@ constexpr uint32_t SAMPLE_RATE_48000 = 48000;
 constexpr uint32_t Buffer_Size = 100;
 constexpr uint32_t BITRATE_320000 = 320000;
 
-
 namespace {
-    class InnerAVMuxerInterfaceDependCheckTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class InnerAVMuxerInterfaceDependCheckTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void InnerAVMuxerInterfaceDependCheckTest::SetUpTestCase() {}
-    void InnerAVMuxerInterfaceDependCheckTest::TearDownTestCase() {}
-    void InnerAVMuxerInterfaceDependCheckTest::SetUp() {}
-    void InnerAVMuxerInterfaceDependCheckTest::TearDown() {}
+void InnerAVMuxerInterfaceDependCheckTest::SetUpTestCase() {}
+void InnerAVMuxerInterfaceDependCheckTest::TearDownTestCase() {}
+void InnerAVMuxerInterfaceDependCheckTest::SetUp() {}
+void InnerAVMuxerInterfaceDependCheckTest::TearDown() {}
 
-    int32_t Create(AVMuxerDemo* muxerDemo)
-    {
-        Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
-        int32_t fd = muxerDemo->InnerGetFdByMode(format);
-        return muxerDemo->InnerCreate(fd, format);
-    }
-
-    int32_t SetRotation(AVMuxerDemo* muxerDemo)
-    {
-        int32_t rotation = 0;
-
-        return muxerDemo->InnerSetRotation(rotation);
-    }
-
-    int32_t AddTrack(AVMuxerDemo* muxerDemo)
-    {
-        constexpr int32_t size = 100;
-        std::shared_ptr<Meta> audioParams = std::make_shared<Meta>();
-        std::vector<uint8_t> a(size);
-        int32_t trackIndex = 0;
-
-        audioParams->Set<Tag::MIME_TYPE>(Plugins::MimeType::AUDIO_AAC);
-        audioParams->Set<Tag::MEDIA_BITRATE>(BITRATE_320000);
-        audioParams->Set<Tag::MEDIA_CODEC_CONFIG>(a);
-        audioParams->Set<Tag::AUDIO_CHANNEL_COUNT>(1);
-        audioParams->Set<Tag::AUDIO_SAMPLE_RATE>(SAMPLE_RATE_48000);
-
-        return muxerDemo->InnerAddTrack(trackIndex, audioParams);
-    }
-
-    int32_t Start(AVMuxerDemo* muxerDemo)
-    {
-        return muxerDemo->InnerStart();
-    }
-
-    int32_t WriteSample(AVMuxerDemo* muxerDemo, uint32_t trackIndex)
-    {
-        uint8_t data[Buffer_Size];
-        std::shared_ptr<AVBuffer> avMemBuffer = AVBuffer::CreateAVBuffer(data, Buffer_Size, Buffer_Size);
-        avMemBuffer->pts_ = 0;
-        avMemBuffer->flag_ = static_cast<uint32_t>(Plugins::AVBufferFlag::SYNC_FRAME);
-        return muxerDemo->InnerWriteSample(trackIndex, avMemBuffer);
-    }
-
-    int32_t Stop(AVMuxerDemo* muxerDemo)
-    {
-        return muxerDemo->InnerStop();
-    }
-
-    int32_t Destroy(AVMuxerDemo* muxerDemo)
-    {
-        return muxerDemo->InnerDestroy();
-    }
+int32_t Create(AVMuxerDemo* muxerDemo)
+{
+    Plugins::OutputFormat format = Plugins::OutputFormat::MPEG_4;
+    int32_t fd = muxerDemo->InnerGetFdByMode(format);
+    return muxerDemo->InnerCreate(fd, format);
 }
+
+int32_t SetRotation(AVMuxerDemo* muxerDemo)
+{
+    int32_t rotation = 0;
+
+    return muxerDemo->InnerSetRotation(rotation);
+}
+
+int32_t AddTrack(AVMuxerDemo* muxerDemo)
+{
+    constexpr int32_t size = 100;
+    std::shared_ptr<Meta> audioParams = std::make_shared<Meta>();
+    std::vector<uint8_t> a(size);
+    int32_t trackIndex = 0;
+
+    audioParams->Set<Tag::MIME_TYPE>(Plugins::MimeType::AUDIO_AAC);
+    audioParams->Set<Tag::MEDIA_BITRATE>(BITRATE_320000);
+    audioParams->Set<Tag::MEDIA_CODEC_CONFIG>(a);
+    audioParams->Set<Tag::AUDIO_CHANNEL_COUNT>(1);
+    audioParams->Set<Tag::AUDIO_SAMPLE_RATE>(SAMPLE_RATE_48000);
+
+    return muxerDemo->InnerAddTrack(trackIndex, audioParams);
+}
+
+int32_t Start(AVMuxerDemo* muxerDemo)
+{
+    return muxerDemo->InnerStart();
+}
+
+int32_t WriteSample(AVMuxerDemo* muxerDemo, uint32_t trackIndex)
+{
+    uint8_t data[Buffer_Size];
+    std::shared_ptr<AVBuffer> avMemBuffer = AVBuffer::CreateAVBuffer(data, Buffer_Size, Buffer_Size);
+    avMemBuffer->pts_ = 0;
+    avMemBuffer->flag_ = static_cast<uint32_t>(Plugins::AVBufferFlag::SYNC_FRAME);
+    return muxerDemo->InnerWriteSample(trackIndex, avMemBuffer);
+}
+
+int32_t Stop(AVMuxerDemo* muxerDemo)
+{
+    return muxerDemo->InnerStop();
+}
+
+int32_t Destroy(AVMuxerDemo* muxerDemo)
+{
+    return muxerDemo->InnerDestroy();
+}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_001
@@ -115,7 +114,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_002
@@ -138,7 +136,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_003
@@ -187,7 +184,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_005
  * @tc.name      : Create -> AddTrack -> Start -> Stop -> SetRotation
@@ -216,7 +212,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_006
  * @tc.name      : Create -> AddTrack
@@ -233,7 +228,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_007
@@ -254,7 +248,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_008
@@ -303,7 +296,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_010
  * @tc.name      : Create -> AddTrack -> Start -> Stop -> AddTrack
@@ -332,7 +324,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_011
  * @tc.name      : Create -> Start
@@ -351,7 +342,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_012
@@ -425,7 +415,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_015
  * @tc.name      : Create -> AddTrack -> Start -> Stop -> Start
@@ -454,7 +443,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_016
  * @tc.name      : Create -> WriteSample
@@ -474,7 +462,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_017
@@ -498,7 +485,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_018
@@ -529,7 +515,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_019
  * @tc.name      : Create -> AddTrack -> Start -> WriteSample
@@ -555,7 +540,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_020
@@ -586,7 +570,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_021
  * @tc.name      : Create -> AddTrack -> Start -> Stop -> WriteSample
@@ -616,7 +599,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_022
  * @tc.name      : Create -> Stop
@@ -635,7 +617,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_023
@@ -658,7 +639,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_024
@@ -713,7 +693,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_026
  * @tc.name      : Create -> AddTrack -> Start -> WriteSample -> Stop -> Stop
@@ -744,7 +723,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     Destroy(muxerDemo);
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_027
@@ -806,7 +784,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
     delete muxerDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_030
  * @tc.name      : Create -> AddTrack -> Start -> Destroy
@@ -830,7 +807,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
 
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_031
@@ -858,7 +834,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
 
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_032
@@ -889,7 +864,6 @@ HWTEST_F(InnerAVMuxerInterfaceDependCheckTest, SUB_MULTIMEDIA_MEDIA_MUXER_INTERF
 
     delete muxerDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_MEDIA_MUXER_INTERFACE_DEPEND_CHECK_033

@@ -34,14 +34,10 @@ const std::unordered_map<std::string, std::function<std::string(const DividerCom
 void DividerComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("vertical: ").append(GetDividerVertical().c_str()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("color: ").append(GetDividerColor().c_str()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("strokeWidth: ").append(GetStrokeWidth().c_str()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("lineCap: ").append(GetDividerLineCap().c_str()));
+    DumpLog::GetInstance().AddDesc(std::string("vertical: ").append(GetDividerVertical().c_str()));
+    DumpLog::GetInstance().AddDesc(std::string("color: ").append(GetDividerColor().c_str()));
+    DumpLog::GetInstance().AddDesc(std::string("strokeWidth: ").append(GetStrokeWidth().c_str()));
+    DumpLog::GetInstance().AddDesc(std::string("lineCap: ").append(GetDividerLineCap().c_str()));
 }
 
 std::unique_ptr<JsonValue> DividerComposedElement::ToJsonObject() const

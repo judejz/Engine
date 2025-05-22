@@ -30,17 +30,9 @@ using RecordListener = std::function<void(const std::map<std::string, std::strin
 
 constexpr int32_t TEMPORARY_WINDOW_SIZE = 480;
 
-enum State : int32_t {
-    STATE_IDLE,
-    STATE_RUNNING,
-    STATE_BUTT
-};
+enum State : int32_t { STATE_IDLE, STATE_RUNNING, STATE_BUTT };
 
-enum ReadyMode : int32_t {
-    NONE,
-    PHOTO,
-    VIDEO
-};
+enum ReadyMode : int32_t { NONE, PHOTO, VIDEO };
 
 class CaptureListener;
 
@@ -49,8 +41,7 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(CameraCallback);
     using PrepareEventListener = std::function<void()>;
 
-    CameraCallback()
-    {}
+    CameraCallback() {}
 
     ~CameraCallback()
     {
@@ -66,7 +57,7 @@ public:
         context_ = context;
     }
 
-    void SetRenderNode(const WeakPtr<RenderNode> &renderNode)
+    void SetRenderNode(const WeakPtr<RenderNode>& renderNode)
     {
         renderNode_ = renderNode;
     }
@@ -80,7 +71,7 @@ public:
     int32_t PreparePhoto(sptr<OHOS::CameraStandard::CameraManager> camManagerObj);
     int32_t PrepareVideo(sptr<OHOS::CameraStandard::CameraManager> camManagerObj);
     int32_t PrepareCamera(bool bIsRecorder);
-    int32_t SaveData(char *buffer, int32_t size, std::string& path);
+    int32_t SaveData(char* buffer, int32_t size, std::string& path);
     void OnTakePhoto(bool isSucces, std::string info);
     void AddTakePhotoListener(TakePhotoListener&& listener);
     void AddErrorListener(ErrorListener&& listener);
@@ -153,7 +144,7 @@ private:
 
 class CaptureListener : public IBufferConsumerListener {
 public:
-    explicit CaptureListener(CameraCallback *cameraCallback) : cameraCallback_(cameraCallback) {}
+    explicit CaptureListener(CameraCallback* cameraCallback) : cameraCallback_(cameraCallback) {}
     ~CaptureListener()
     {
         cameraCallback_->photoListener_ = nullptr;
@@ -162,7 +153,7 @@ public:
     void OnBufferAvailable() override;
 
 private:
-    CameraCallback *cameraCallback_;
+    CameraCallback* cameraCallback_;
 };
 
 class Camera : public virtual AceType {
@@ -171,13 +162,12 @@ class Camera : public virtual AceType {
 public:
     using PrepareEventListener = std::function<void()>;
 
-    explicit Camera(const WeakPtr<PipelineContext> &context)
-        : context_(context) {}
+    explicit Camera(const WeakPtr<PipelineContext>& context) : context_(context) {}
     ~Camera() override = default;
 
     void Release();
     void Create(const std::function<void()>& onCreate);
-    void SetRenderNode(const WeakPtr<RenderNode> &renderNode);
+    void SetRenderNode(const WeakPtr<RenderNode>& renderNode);
 
     void Stop(bool isClosePreView);
     void TakePhoto(Size photoSize);

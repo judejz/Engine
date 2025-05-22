@@ -25,9 +25,9 @@
 namespace OHOS::NetStack::TlsSocket {
 static constexpr std::string_view PARSE_ERROR = "first param is not type of TCPExtraOptions";
 
-TLSSetExtraOptionsContext::TLSSetExtraOptionsContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSSetExtraOptionsContext::TLSSetExtraOptionsContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TLSSetExtraOptionsContext::ParseParams(napi_value *params, size_t paramsCount)
+void TLSSetExtraOptionsContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
@@ -88,7 +88,7 @@ int TLSSetExtraOptionsContext::GetSocketFd() const
     return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
 }
 
-bool TLSSetExtraOptionsContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TLSSetExtraOptionsContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_object) {

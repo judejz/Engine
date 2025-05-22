@@ -45,7 +45,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFast)
         return true;
     }
 
-    bool CheckTrackInfo(std::vector<OHOS::Media::Format> &audioTrack, AudioRecordSource recordSource)
+    bool CheckTrackInfo(std::vector<OHOS::Media::Format> & audioTrack, AudioRecordSource recordSource)
     {
         int32_t audioSampleRate;
         int32_t audioBitRate;
@@ -70,10 +70,10 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFast)
 
     // file name: 44100_2_02.pcm,  44100 - sample rate, 2 - channel count, 02 - file index
     DATA_PROVIDER(pcmSources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/44100_2_02.pcm"), 44100, 2, 320000)));
 
     DATA_PROVIDER(pcm_2_22050_22050_Sources, 4,
-    DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/22050_2_01.pcm"), 22050, 2, 22050)));
+        DATA_GROUP(AudioRecordSource(std::string(RESOURCE_DIR "/PCM/22050_2_01.pcm"), 22050, 2, 22050)));
 
     SETUP()
     {
@@ -92,7 +92,7 @@ FIXTURE(dataDrivenSingleAudioRecorderTestFast)
         std::unique_ptr<TestRecorder> recorder = TestRecorder::CreateAudioRecorder();
         std::string filePath = std::string(recorder->GetOutputDir() + "/test.m4a");
 
-         // Don't add O_APPEND, or else seek fail, can not write the file length.
+        // Don't add O_APPEND, or else seek fail, can not write the file length.
         fd = open(filePath.c_str(), O_RDWR | O_CREAT | O_BINARY, 0644); // 0644, permission
         ASSERT_TRUE(fd >= 0);
         recordSource.UseOutFd(fd);

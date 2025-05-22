@@ -47,7 +47,7 @@ const std::string SPLIT_LEFT_KEY = "container_modal_split_left_button";
 const std::string MAXIMIZE_KEY = "container_modal_maximize_button";
 const std::string MINIMIZE_KEY = "container_modal_minimize_button";
 const std::string CLOSE_KEY = "container_modal_close_button";
-}  // namespace
+} // namespace
 
 RefPtr<Component> ContainerModalComponent::Create(
     const WeakPtr<PipelineContext>& context, const RefPtr<Component>& child)
@@ -245,8 +245,8 @@ void ContainerModalComponent::BuildInnerChild()
     SetChild(containerBox);
 }
 
-std::list<RefPtr<Component>> ContainerModalComponent::BuildTitleChildren(bool isFloating, bool isFocus,
-    bool isFullWindow)
+std::list<RefPtr<Component>> ContainerModalComponent::BuildTitleChildren(
+    bool isFloating, bool isFocus, bool isFullWindow)
 {
     // title icon
     if (!titleIcon_) {
@@ -277,20 +277,25 @@ std::list<RefPtr<Component>> ContainerModalComponent::BuildTitleChildren(bool is
     auto windowManager = context_.Upgrade()->GetWindowManager();
     auto leftSplitButton = isFocus ? InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_SPLIT_LEFT
                                    : InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_DEFOCUS_SPLIT_LEFT;
-    auto titleLeftSplitButton = BuildControlButton(leftSplitButton, [windowManager]() {
+    auto titleLeftSplitButton = BuildControlButton(
+        leftSplitButton,
+        [windowManager]() {
             if (windowManager) {
                 LOGI("left split button clicked");
                 windowManager->FireWindowSplitCallBack();
             }
-        }, isFocus, isFloating);
+        },
+        isFocus, isFloating);
     auto maxRecoverButton = isFloating && isFullWindow ? InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_RECOVER
                                                        : InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_MAXIMIZE;
     if (!isFocus) {
-        maxRecoverButton = isFloating && isFullWindow ?
-            InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_DEFOCUS_RECOVER :
-            InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_DEFOCUS_MAXIMIZE;
+        maxRecoverButton = isFloating && isFullWindow
+                               ? InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_DEFOCUS_RECOVER
+                               : InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_DEFOCUS_MAXIMIZE;
     }
-    auto titleMaximizeRecoverButton = BuildControlButton(maxRecoverButton, [windowManager]() {
+    auto titleMaximizeRecoverButton = BuildControlButton(
+        maxRecoverButton,
+        [windowManager]() {
             if (windowManager) {
                 auto mode = windowManager->GetWindowMode();
                 if (mode == WindowMode::WINDOW_MODE_FULLSCREEN) {
@@ -301,23 +306,30 @@ std::list<RefPtr<Component>> ContainerModalComponent::BuildTitleChildren(bool is
                     windowManager->WindowMaximize();
                 }
             }
-        }, isFocus, isFloating);
+        },
+        isFocus, isFloating);
     auto minimizeButton = isFocus ? InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_MINIMIZE
                                   : InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_DEFOCUS_MINIMIZE;
-    auto titleMinimizeButton = BuildControlButton(minimizeButton, [windowManager]() {
+    auto titleMinimizeButton = BuildControlButton(
+        minimizeButton,
+        [windowManager]() {
             if (windowManager) {
                 LOGI("minimize button clicked");
                 windowManager->WindowMinimize();
             }
-        }, isFocus, isFloating);
+        },
+        isFocus, isFloating);
     auto closeButton = isFocus ? InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_CLOSE
                                : InternalResource::ResourceId::CONTAINER_MODAL_WINDOW_DEFOCUS_CLOSE;
-    auto titleCloseButton = BuildControlButton(closeButton, [windowManager]() {
+    auto titleCloseButton = BuildControlButton(
+        closeButton,
+        [windowManager]() {
             if (windowManager) {
                 LOGI("close button clicked");
                 windowManager->WindowClose();
             }
-        }, isFocus, isFloating);
+        },
+        isFocus, isFloating);
     std::list<RefPtr<Component>> titleChildren;
     titleChildren.emplace_back(SetPadding(titleIcon_, TITLE_PADDING_START, TITLE_ELEMENT_MARGIN_HORIZONTAL));
     if (isDeclarative_) {
@@ -336,8 +348,7 @@ std::list<RefPtr<Component>> ContainerModalComponent::BuildTitleChildren(bool is
         titleChildren.emplace_back(SetPadding(titleLeftSplitButton, ZERO_PADDING, rightPadding));
     }
     if (!hideMaximize_) {
-        titleChildren.emplace_back(
-            SetPadding(titleMaximizeRecoverButton, ZERO_PADDING, rightPadding));
+        titleChildren.emplace_back(SetPadding(titleMaximizeRecoverButton, ZERO_PADDING, rightPadding));
     }
     if (!hideMinimize_) {
         titleChildren.emplace_back(SetPadding(titleMinimizeButton, ZERO_PADDING, rightPadding));

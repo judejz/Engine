@@ -65,6 +65,7 @@ public:
     void NotifySeek();
 
     Status SetSpeed(float speed);
+
 protected:
     Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
         const std::shared_ptr<FilterLinkCallback>& callback) override;
@@ -73,11 +74,12 @@ protected:
 
     class AVBufferAvailableListener : public IConsumerListener {
     public:
-	    AVBufferAvailableListener(std::shared_ptr<SubtitleSinkFilter> subtitleSinkFilter);
+        AVBufferAvailableListener(std::shared_ptr<SubtitleSinkFilter> subtitleSinkFilter);
 
         void OnBufferAvailable() override;
+
     private:
-	    std::weak_ptr<SubtitleSinkFilter> subtitleSinkFilter_;
+        std::weak_ptr<SubtitleSinkFilter> subtitleSinkFilter_;
     };
 
 private:
@@ -93,9 +95,9 @@ private:
 
     std::shared_ptr<FilterLinkCallback> onLinkedResultCallback_;
     sptr<AVBufferQueueConsumer> inputBufferQueueConsumer_;
-    int64_t frameCnt_ {0};
+    int64_t frameCnt_ { 0 };
 
-    float volume_ {-1.0f}; // default invalid value
+    float volume_ { -1.0f }; // default invalid value
     std::atomic<bool> isThreadExit_ = true;
 };
 } // namespace Pipeline

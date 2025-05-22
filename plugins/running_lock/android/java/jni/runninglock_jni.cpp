@@ -29,7 +29,7 @@ namespace {
 const char RUNNINGLOCK_CLASS_NAME[] = "ohos/ace/plugin/runninglockplugin/RunningLockPlugin";
 
 static const JNINativeMethod METHODS[] = {
-    {"nativeInit", "()V", reinterpret_cast<void *>(RunningLockJni::NativeInit)},
+    { "nativeInit", "()V", reinterpret_cast<void*>(RunningLockJni::NativeInit) },
 };
 
 static const char METHOD_INIT[] = "init";
@@ -49,18 +49,18 @@ struct {
     jmethodID unLock;
     jobject globalRef;
 } g_pluginClass;
-}  // namespace
+} // namespace
 
-static jstring StringToJavaString(JNIEnv* env, const std::string &string)
+static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
     std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
-    return env->NewString(reinterpret_cast<const jchar *>(str.data()), str.length());
+    return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
-bool RunningLockJni::Register(void *env)
+bool RunningLockJni::Register(void* env)
 {
     LOGI("RunningLock JNI: Register");
-    auto *jniEnv = static_cast<JNIEnv *>(env);
+    auto* jniEnv = static_cast<JNIEnv*>(env);
     CHECK_NULL_RETURN(jniEnv, false);
     jclass cls = jniEnv->FindClass(RUNNINGLOCK_CLASS_NAME);
     CHECK_NULL_RETURN(cls, false);
@@ -73,7 +73,7 @@ bool RunningLockJni::Register(void *env)
     return true;
 }
 
-void RunningLockJni::NativeInit(JNIEnv *env, jobject jobj)
+void RunningLockJni::NativeInit(JNIEnv* env, jobject jobj)
 {
     LOGI("RunningLock JNI: NativeInit");
     CHECK_NULL_VOID(env);
@@ -97,7 +97,7 @@ void RunningLockJni::NativeInit(JNIEnv *env, jobject jobj)
     env->DeleteLocalRef(cls);
 }
 
-void RunningLockJni::Init(const std::string &name, RunningLockType type, RunningLockAsyncCallbackInfo *ptr)
+void RunningLockJni::Init(const std::string& name, RunningLockType type, RunningLockAsyncCallbackInfo* ptr)
 {
     LOGI("RunningLockJni JNI: Init");
     auto env = KEELS_Plugin_GetJniEnv();
@@ -163,4 +163,4 @@ void RunningLockJni::UnLock()
         env->ExceptionClear();
     }
 }
-}  // namespace OHOS::Plugin
+} // namespace OHOS::Plugin

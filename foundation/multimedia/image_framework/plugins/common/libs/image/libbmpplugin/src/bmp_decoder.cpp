@@ -38,7 +38,7 @@ namespace {
 constexpr uint32_t BMP_IMAGE_NUM = 1;
 }
 
-void BmpDecoder::SetSource(InputDataStream &sourceStream)
+void BmpDecoder::SetSource(InputDataStream& sourceStream)
 {
     stream_ = &sourceStream;
     state_ = BmpDecodingState::SOURCE_INITED;
@@ -54,7 +54,7 @@ void BmpDecoder::Reset()
     desireColor_ = kUnknown_SkColorType;
 }
 
-uint32_t BmpDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t BmpDecoder::GetImageSize(uint32_t index, Size& size)
 {
     if (index >= BMP_IMAGE_NUM) {
         IMAGE_LOGE("GetImageSize failed, invalid index:%{public}u, range:%{public}u", index, BMP_IMAGE_NUM);
@@ -79,11 +79,10 @@ uint32_t BmpDecoder::GetImageSize(uint32_t index, Size &size)
     return SUCCESS;
 }
 
-uint32_t BmpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t BmpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     if (index >= BMP_IMAGE_NUM) {
-        IMAGE_LOGE("SetDecodeOptions failed, invalid index:%{public}u, range:%{public}u", index,
-            BMP_IMAGE_NUM);
+        IMAGE_LOGE("SetDecodeOptions failed, invalid index:%{public}u, range:%{public}u", index, BMP_IMAGE_NUM);
         return ERR_IMAGE_INVALID_PARAMETER;
     }
     if (state_ < BmpDecodingState::SOURCE_INITED) {
@@ -110,7 +109,7 @@ uint32_t BmpDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
     return SUCCESS;
 }
 
-uint32_t BmpDecoder::SetShareMemBuffer(uint64_t byteCount, DecodeContext &context)
+uint32_t BmpDecoder::SetShareMemBuffer(uint64_t byteCount, DecodeContext& context)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     uint32_t id = context.pixelmapUniqueId_;
@@ -130,14 +129,14 @@ uint32_t BmpDecoder::SetShareMemBuffer(uint64_t byteCount, DecodeContext &contex
         return ERR_SHAMEM_DATA_ABNORMAL;
     }
     context.pixelsBuffer.buffer = ptr;
-    void *fdBuffer = new int32_t();
+    void* fdBuffer = new int32_t();
     if (fdBuffer == nullptr) {
         ::munmap(ptr, byteCount);
         ::close(fd);
         context.pixelsBuffer.buffer = nullptr;
         return ERR_SHAMEM_DATA_ABNORMAL;
     }
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    *static_cast<int32_t*>(fdBuffer) = fd;
     context.pixelsBuffer.context = fdBuffer;
     context.pixelsBuffer.bufferSize = byteCount;
     context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;
@@ -146,7 +145,7 @@ uint32_t BmpDecoder::SetShareMemBuffer(uint64_t byteCount, DecodeContext &contex
     return SUCCESS;
 }
 
-static uint32_t DmaMemAlloc(uint64_t count, DecodeContext &context, SkImageInfo &dstInfo)
+static uint32_t DmaMemAlloc(uint64_t count, DecodeContext& context, SkImageInfo& dstInfo)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
@@ -156,7 +155,7 @@ static uint32_t DmaMemAlloc(uint64_t count, DecodeContext &context, SkImageInfo 
     BufferRequestConfig requestConfig = {
         .width = dstInfo.width(),
         .height = dstInfo.height(),
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -183,54 +182,54 @@ static uint32_t DmaMemAlloc(uint64_t count, DecodeContext &context, SkImageInfo 
 #endif
 }
 
-uint32_t SetBuffer(uint64_t byteCount, DecodeContext &context)
+uint32_t SetBuffer(uint64_t byteCount, DecodeContext& context)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-        if (byteCount == 0) {
-            IMAGE_LOGE("Decode failed, byteCount is invalid value");
-            return ERR_MEDIA_INVALID_VALUE;
-        }
-        void *outputBuffer = malloc(byteCount);
-        if (outputBuffer == nullptr) {
-            IMAGE_LOGE("Decode failed, alloc output buffer size:[%{public}llu] error",
-                static_cast<unsigned long long>(byteCount));
-            return ERR_IMAGE_MALLOC_ABNORMAL;
-        }
-#ifdef  _WIN32
-        if (memset_s(outputBuffer, 0, byteCount) != EOK) {
-            IMAGE_LOGE("Decode failed, memset buffer failed", backRet);
-            free(outputBuffer);
-            outputBuffer = nullptr;
-            return ERR_IMAGE_DECODE_FAILED;
-        }
+    if (byteCount == 0) {
+        IMAGE_LOGE("Decode failed, byteCount is invalid value");
+        return ERR_MEDIA_INVALID_VALUE;
+    }
+    void* outputBuffer = malloc(byteCount);
+    if (outputBuffer == nullptr) {
+        IMAGE_LOGE(
+            "Decode failed, alloc output buffer size:[%{public}llu] error", static_cast<unsigned long long>(byteCount));
+        return ERR_IMAGE_MALLOC_ABNORMAL;
+    }
+#ifdef _WIN32
+    if (memset_s(outputBuffer, 0, byteCount) != EOK) {
+        IMAGE_LOGE("Decode failed, memset buffer failed", backRet);
+        free(outputBuffer);
+        outputBuffer = nullptr;
+        return ERR_IMAGE_DECODE_FAILED;
+    }
 #else
-        if (memset_s(outputBuffer, byteCount, 0, byteCount) != EOK) {
-            IMAGE_LOGE("Decode failed, memset buffer failed");
-            free(outputBuffer);
-            outputBuffer = nullptr;
-            return ERR_IMAGE_DECODE_FAILED;
-        }
+    if (memset_s(outputBuffer, byteCount, 0, byteCount) != EOK) {
+        IMAGE_LOGE("Decode failed, memset buffer failed");
+        free(outputBuffer);
+        outputBuffer = nullptr;
+        return ERR_IMAGE_DECODE_FAILED;
+    }
 #endif
-        context.pixelsBuffer.buffer = outputBuffer;
-        context.pixelsBuffer.bufferSize = byteCount;
-        context.pixelsBuffer.context = nullptr;
-        context.allocatorType = AllocatorType::HEAP_ALLOC;
-        context.freeFunc = nullptr;
+    context.pixelsBuffer.buffer = outputBuffer;
+    context.pixelsBuffer.bufferSize = byteCount;
+    context.pixelsBuffer.context = nullptr;
+    context.allocatorType = AllocatorType::HEAP_ALLOC;
+    context.freeFunc = nullptr;
     context.freeFunc = nullptr;
 #endif
     return SUCCESS;
 }
 
-uint32_t SetBufferForPlatform(uint64_t byteCount, DecodeContext &context)
+uint32_t SetBufferForPlatform(uint64_t byteCount, DecodeContext& context)
 {
     if (byteCount == 0) {
         IMAGE_LOGE("Decode failed, byteCount is invalid value");
         return ERR_MEDIA_INVALID_VALUE;
     }
-    void *outputBuffer = malloc(byteCount);
+    void* outputBuffer = malloc(byteCount);
     if (outputBuffer == nullptr) {
-        IMAGE_LOGE("Decode failed, alloc output buffer size:[%{public}llu] error",
-            static_cast<unsigned long long>(byteCount));
+        IMAGE_LOGE(
+            "Decode failed, alloc output buffer size:[%{public}llu] error", static_cast<unsigned long long>(byteCount));
         return ERR_IMAGE_MALLOC_ABNORMAL;
     }
 #ifdef _WIN32
@@ -256,7 +255,7 @@ uint32_t SetBufferForPlatform(uint64_t byteCount, DecodeContext &context)
     return SUCCESS;
 }
 
-uint32_t BmpDecoder::SetContextPixelsBuffer(uint64_t byteCount, DecodeContext &context, SkImageInfo &dstInfo)
+uint32_t BmpDecoder::SetContextPixelsBuffer(uint64_t byteCount, DecodeContext& context, SkImageInfo& dstInfo)
 {
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
     if (context.allocatorType == Media::AllocatorType::SHARE_MEM_ALLOC) {
@@ -284,7 +283,7 @@ uint32_t BmpDecoder::SetContextPixelsBuffer(uint64_t byteCount, DecodeContext &c
     return SUCCESS;
 }
 
-uint32_t BmpDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t BmpDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("BmpDecoder::Decode, index:%u", index);
     if (index >= BMP_IMAGE_NUM) {
@@ -302,8 +301,8 @@ uint32_t BmpDecoder::Decode(uint32_t index, DecodeContext &context)
 
     SkImageInfo dstInfo = info_.makeColorType(desireColor_);
     if (ImageUtils::CheckMulOverflow(dstInfo.width(), dstInfo.height(), dstInfo.bytesPerPixel())) {
-        IMAGE_LOGE("Decode failed, width:%{public}d, height:%{public}d is too large",
-            dstInfo.width(), dstInfo.height());
+        IMAGE_LOGE(
+            "Decode failed, width:%{public}d, height:%{public}d is too large", dstInfo.width(), dstInfo.height());
         return ERR_IMAGE_DECODE_FAILED;
     }
     if (context.pixelsBuffer.buffer == nullptr) {
@@ -313,7 +312,7 @@ uint32_t BmpDecoder::Decode(uint32_t index, DecodeContext &context)
             return res;
         }
     }
-    uint8_t *dstBuffer = static_cast<uint8_t *>(context.pixelsBuffer.buffer);
+    uint8_t* dstBuffer = static_cast<uint8_t*>(context.pixelsBuffer.buffer);
     size_t rowBytes = dstInfo.width() * dstInfo.bytesPerPixel();
     SkCodec::Result ret = codec_->getPixels(dstInfo, dstBuffer, rowBytes);
     if (ret != SkCodec::kSuccess) {
@@ -325,7 +324,7 @@ uint32_t BmpDecoder::Decode(uint32_t index, DecodeContext &context)
     return SUCCESS;
 }
 
-uint32_t BmpDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+uint32_t BmpDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
 {
     // currently not support increment decode
     return ERR_IMAGE_DATA_UNSUPPORT;
@@ -358,7 +357,7 @@ AlphaType BmpDecoder::ConvertToAlphaType(SkAlphaType alphaType)
     return AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
 }
 
-SkColorType BmpDecoder::ConvertToColorType(PixelFormat format, PixelFormat &outputFormat)
+SkColorType BmpDecoder::ConvertToColorType(PixelFormat format, PixelFormat& outputFormat)
 {
     switch (format) {
         case PixelFormat::UNKNOWN:

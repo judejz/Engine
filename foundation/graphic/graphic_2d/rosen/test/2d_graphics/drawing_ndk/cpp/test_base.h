@@ -34,8 +34,8 @@
 
 class TestBase {
 public:
-    TestBase(){};
-    explicit TestBase(int styleType):styleType_(styleType){};
+    TestBase() {};
+    explicit TestBase(int styleType) : styleType_(styleType) {};
     virtual ~TestBase()
     {
         if (dstPixels_) {
@@ -51,7 +51,7 @@ public:
     uint32_t GetTime();
     void Destroy();
 
-    void ClipCanvasToDrawSize(OH_Drawing_Canvas *canvas);
+    void ClipCanvasToDrawSize(OH_Drawing_Canvas* canvas);
     void TestFunctionCpu(napi_env env);
     void TestFunctionGpu(OH_Drawing_Canvas* canvas);
     void TestFunctionGpu(napi_env env);
@@ -66,14 +66,14 @@ public:
     // CPU drawing stability test
     virtual void OnTestStability(OH_Drawing_Canvas* canvas) {};
 
-    enum {                      // 公共的pen，brush，filter等配置,在执行性能用例前设置
+    enum {                   // 公共的pen，brush，filter等配置,在执行性能用例前设置
         DRAW_STYLE_NONE = 0, // 无配置
         DRAW_STYLE_COMPLEX,  // 保证性能测试稳定性: 绘制一个红色填充
     };
     int styleType_ = DRAW_STYLE_NONE;
     void StyleSettings(OH_Drawing_Canvas* canvas, int32_t type);
-    void StyleSettingsDestroy(OH_Drawing_Canvas *canvas);
-    
+    void StyleSettingsDestroy(OH_Drawing_Canvas* canvas);
+
     uint32_t GetBitmapWidth();
     uint32_t GetBitmapHeight();
 
@@ -83,7 +83,7 @@ protected:
     void CreateGpuCanvas();
     void BitmapCanvasToFile();
     void GpuCanvasToFile(napi_env env, bool saveFile = true);
-    void Pixmap2RawFile(void *pixelmap, uint32_t pixelMapSize);
+    void Pixmap2RawFile(void* pixelmap, uint32_t pixelMapSize);
     void Pixmap2ImageFile(OH_PixelmapNative* pixelMap);
 
     unsigned long long LogStart();
@@ -91,14 +91,14 @@ protected:
 
     void* dstPixels_ = nullptr;
 
-    //pixmap to file
+    // pixmap to file
     OH_Drawing_Bitmap* bitmap_ = nullptr;
     OH_Drawing_Canvas* bitmapCanvas_ = nullptr;
-    OH_Drawing_Canvas *gpuCanvas_ = nullptr;
-    OH_Drawing_GpuContext *gpuContext_ = nullptr;
-    OH_Drawing_Surface *surface_ = nullptr;
+    OH_Drawing_Canvas* gpuCanvas_ = nullptr;
+    OH_Drawing_GpuContext* gpuContext_ = nullptr;
+    OH_Drawing_Surface* surface_ = nullptr;
     OH_Drawing_Image_Info imageInfo_;
-    
+
     // bitmapcanvas cfg
     uint32_t bitmapWidth_ = DEFAULT_WIDTH;
     uint32_t bitmapHeight_ = DEFAULT_HEIGHT;

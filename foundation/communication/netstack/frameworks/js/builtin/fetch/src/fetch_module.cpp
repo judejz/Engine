@@ -31,15 +31,15 @@ void InitFetchModule(JSIValue exports)
     JSI::SetModuleAPI(exports, FetchModule::HTTP_API_KEY_FETCH, FetchModule::Fetch);
 }
 
-static void FreeString(char *s)
+static void FreeString(char* s)
 {
     JSI::ReleaseString(s);
 }
 
-const char *const FetchModule::HTTP_API_KEY_FETCH = "fetch";
-const char *const FetchModule::HTTP_API_KEY_STRING_TO_ARRAY_BUFFER = "stringToArrayBuffer";
+const char* const FetchModule::HTTP_API_KEY_FETCH = "fetch";
+const char* const FetchModule::HTTP_API_KEY_STRING_TO_ARRAY_BUFFER = "stringToArrayBuffer";
 
-JSIValue FetchModule::Fetch(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum)
+JSIValue FetchModule::Fetch(const JSIValue thisVal, const JSIValue* args, uint8_t argsNum)
 {
     if (argsNum < 1) {
         return JSI::CreateUndefined();
@@ -50,8 +50,8 @@ JSIValue FetchModule::Fetch(const JSIValue thisVal, const JSIValue *args, uint8_
         asyncCallback->responseCallback[CB_SUCCESS] = JSI::GetNamedProperty(args[0], CB_SUCCESS);
         asyncCallback->responseCallback[CB_FAIL] = JSI::GetNamedProperty(args[0], CB_FAIL);
         asyncCallback->responseCallback[CB_COMPLETE] = JSI::GetNamedProperty(args[0], CB_COMPLETE);
-        if (!JsAsyncWork::DispatchAsyncWork(HttpAsyncCallback::AsyncExecHttpRequest,
-                                            static_cast<void *>(asyncCallback))) {
+        if (!JsAsyncWork::DispatchAsyncWork(
+                HttpAsyncCallback::AsyncExecHttpRequest, static_cast<void*>(asyncCallback))) {
             delete asyncCallback;
             return JSI::CreateUndefined();
         }
@@ -62,7 +62,7 @@ JSIValue FetchModule::Fetch(const JSIValue thisVal, const JSIValue *args, uint8_
     return JSI::CreateUndefined();
 }
 
-bool FetchModule::JsObjectToRequestData(JSIValue options, RequestData *req)
+bool FetchModule::JsObjectToRequestData(JSIValue options, RequestData* req)
 {
     if (options == nullptr || JSI::ValueIsUndefined(options) || !JSI::ValueIsObject(options)) {
         return false;
@@ -84,7 +84,7 @@ bool FetchModule::JsObjectToRequestData(JSIValue options, RequestData *req)
     std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> jsHeaders(
         JSI::GetNamedProperty(options, HttpConstant::KEY_HTTP_REQUEST_HEADER), JSI::ReleaseValue);
     if (jsHeaders != nullptr && !JSI::ValueIsUndefined(jsHeaders.get()) && JSI::ValueIsObject(jsHeaders.get())) {
-        GetNameValue(jsHeaders.get(), const_cast<std::map<std::string, std::string> &>(req->GetHeader()));
+        GetNameValue(jsHeaders.get(), const_cast<std::map<std::string, std::string>&>(req->GetHeader()));
     }
 
     ParseExtraData(options, req);
@@ -92,7 +92,7 @@ bool FetchModule::JsObjectToRequestData(JSIValue options, RequestData *req)
     return true;
 }
 
-void FetchModule::GetNameValue(JSIValue nv, std::map<std::string, std::string> &map)
+void FetchModule::GetNameValue(JSIValue nv, std::map<std::string, std::string>& map)
 {
     std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> keys(JSI::GetObjectKeys(nv), JSI::ReleaseValue);
     if (keys == nullptr || JSI::ValueIsUndefined(keys.get()) || !JSI::ValueIsArray(keys.get())) {
@@ -102,8 +102,8 @@ void FetchModule::GetNameValue(JSIValue nv, std::map<std::string, std::string> &
 
     uint32_t length = JSI::GetArrayLength(keys.get());
     for (uint32_t index = 0; index < length; ++index) {
-        std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> key(JSI::GetPropertyByIndex(keys.get(), index),
-                                                                  JSI::ReleaseValue);
+        std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> key(
+            JSI::GetPropertyByIndex(keys.get(), index), JSI::ReleaseValue);
         if (key == nullptr || JSI::ValueIsUndefined(key.get()) || !JSI::ValueIsString(key.get())) {
             continue;
         }
@@ -124,7 +124,7 @@ void FetchModule::GetNameValue(JSIValue nv, std::map<std::string, std::string> &
     }
 }
 
-void FetchModule::GetRequestBody(JSIValue options, RequestData *requestData)
+void FetchModule::GetRequestBody(JSIValue options, RequestData* requestData)
 {
     std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> body(
         JSI::GetNamedProperty(options, HttpConstant::KEY_HTTP_REQUEST_DATA), JSI::ReleaseValue);
@@ -135,8 +135,8 @@ void FetchModule::GetRequestBody(JSIValue options, RequestData *requestData)
 
     if (JSI::ValueIsString(body.get())) {
         size_t size = 0;
-        std::unique_ptr<char, decltype(&FreeString)> bodyStr(JSI::ValueToStringWithBufferSize(body.get(), size),
-                                                             FreeString);
+        std::unique_ptr<char, decltype(&FreeString)> bodyStr(
+            JSI::ValueToStringWithBufferSize(body.get(), size), FreeString);
         if (bodyStr == nullptr) {
             HTTP_REQUEST_ERROR("get body str failed");
             return;
@@ -161,7 +161,7 @@ void FetchModule::GetRequestBody(JSIValue options, RequestData *requestData)
     HTTP_REQUEST_ERROR("body should be string or object");
 }
 
-void FetchModule::ParseExtraData(JSIValue options, RequestData *requestData)
+void FetchModule::ParseExtraData(JSIValue options, RequestData* requestData)
 {
     if (MethodForGet(requestData->GetMethod())) {
         std::unique_ptr<JSIVal, decltype(&JSI::ReleaseValue)> extraData(
@@ -196,7 +196,7 @@ void FetchModule::ParseExtraData(JSIValue options, RequestData *requestData)
         std::map<std::string, std::string> urlPara;
         GetNameValue(extraData.get(), urlPara);
         std::string extraParam;
-        for (const auto &p : urlPara) {
+        for (const auto& p : urlPara) {
             extraParam += p.first + "=" + p.second + HttpConstant::HTTP_URL_PARAM_DELIMITER;
         }
         if (!extraParam.empty()) {
@@ -224,7 +224,7 @@ std::string FetchModule::GetMethodFromOptions(JSIValue options)
     return methodStr == nullptr ? HttpConstant::HTTP_METHOD_GET : methodStr.get();
 }
 
-JSIValue FetchModule::StringToArrayBuffer(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum)
+JSIValue FetchModule::StringToArrayBuffer(const JSIValue thisVal, const JSIValue* args, uint8_t argsNum)
 {
     (void)thisVal;
 
@@ -238,7 +238,7 @@ JSIValue FetchModule::StringToArrayBuffer(const JSIValue thisVal, const JSIValue
         return JSI::CreateUndefined();
     }
 
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     JSIValue arrayBuffer = JSI::CreateArrayBuffer(size, buffer);
     if (buffer == nullptr || arrayBuffer == nullptr) {
         return JSI::CreateUndefined();

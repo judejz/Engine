@@ -25,7 +25,7 @@ namespace {
 using namespace OHOS::Media;
 using BaseTypesMap = std::map<std::string, AnyValueType>;
 
-const BaseTypesMap &GetBaseTypesMap()
+const BaseTypesMap& GetBaseTypesMap()
 {
     static const BaseTypesMap baseTypeMap([]() {
         BaseTypesMap typeMap;
@@ -51,7 +51,7 @@ const BaseTypesMap &GetBaseTypesMap()
 
 namespace OHOS {
 namespace Media {
-bool Any::BaseTypesToParcel(const Any *operand, MessageParcel &parcel) noexcept
+bool Any::BaseTypesToParcel(const Any* operand, MessageParcel& parcel) noexcept
 {
     auto iter = GetBaseTypesMap().find(std::string(operand->TypeName()));
     if (iter == GetBaseTypesMap().end()) {
@@ -96,7 +96,7 @@ enum class StatusCodeFromParcel {
 };
 
 // returnValue : 0 -- success; 1 -- retry for enum type; 2 -- failed no retry
-int Any::BaseTypesFromParcel(Any *operand, MessageParcel &parcel) noexcept
+int Any::BaseTypesFromParcel(Any* operand, MessageParcel& parcel) noexcept
 {
     AnyValueType type = static_cast<AnyValueType>(parcel.ReadInt32());
     switch (type) {
@@ -175,8 +175,8 @@ std::string_view Any::GetTypeNameFromFunctionInfo(const char* functionInfo) noex
 #else
     size_t endIndex = stringInfo.find_last_of(';');
 #endif
-    FALSE_RETURN_V_MSG_E(endIndex != std::string::npos,
-        retType, "GetTypeNameFromFunctionInfo find Type failed. Function: " PUBLIC_LOG_S, stringInfo.data());
+    FALSE_RETURN_V_MSG_E(endIndex != std::string::npos, retType,
+        "GetTypeNameFromFunctionInfo find Type failed. Function: " PUBLIC_LOG_S, stringInfo.data());
     std::string_view typeNameRet(functionInfo + beginIndex, endIndex - beginIndex);
     return typeNameRet;
 }

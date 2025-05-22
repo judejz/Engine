@@ -23,39 +23,43 @@ namespace MediaAVCodec {
 namespace Sample {
 extern const bool VERBOSE_LOG;
 
-#define AVCODEC_LOGV(fmt, ...)              \
-    if (VERBOSE_LOG) {                      \
-        AVCODEC_LOGI(fmt, ##__VA_ARGS__);   \
+#define AVCODEC_LOGV(fmt, ...)            \
+    if (VERBOSE_LOG) {                    \
+        AVCODEC_LOGI(fmt, ##__VA_ARGS__); \
     }
 
-#define CHECK_AND_CONTINUE(cond)            \
-    if (1) {                                \
-        if (!(cond)) {                      \
-            continue;                       \
-        }                                   \
-    } else void (0)
+#define CHECK_AND_CONTINUE(cond) \
+    if (1) {                     \
+        if (!(cond)) {           \
+            continue;            \
+        }                        \
+    } else                       \
+        void(0)
 
-#define CHECK_AND_BREAK(cond)               \
-    if (1) {                                \
-        if (!(cond)) {                      \
-            break;                          \
-        }                                   \
-    } else void (0)
+#define CHECK_AND_BREAK(cond) \
+    if (1) {                  \
+        if (!(cond)) {        \
+            break;            \
+        }                     \
+    } else                    \
+        void(0)
 
-#define CHECK_AND_RETURN(cond)              \
-    if (1) {                                \
-        if (!(cond)) {                      \
-            return;                         \
-        }                                   \
-    } else void (0)
+#define CHECK_AND_RETURN(cond) \
+    if (1) {                   \
+        if (!(cond)) {         \
+            return;            \
+        }                      \
+    } else                     \
+        void(0)
 
-#define CHECK_AND_RETURN_RET(cond, ret)     \
-    if (1) {                                \
-        if (!(cond)) {                      \
-            return ret;                     \
-        }                                   \
-    } else void (0)
-} // Sample
-} // MediaAVCodec
-} // OHOS
+#define CHECK_AND_RETURN_RET(cond, ret) \
+    if (1) {                            \
+        if (!(cond)) {                  \
+            return ret;                 \
+        }                               \
+    } else                              \
+        void(0)
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_LOG_H

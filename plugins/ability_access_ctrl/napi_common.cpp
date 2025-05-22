@@ -126,4 +126,4 @@ bool ParseStringArray(const napi_env& env, const napi_value& value, std::vector<
     }
     return true;
 }
-}
+} // namespace OHOS::Plugin

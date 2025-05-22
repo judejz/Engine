@@ -15,15 +15,15 @@
 #include "subscribe_recorder.h"
 
 namespace DistributedDB {
-void SubscribeRecorder::RecordSubscribe(const DistributedDB::DBInfo &dbInfo, const DistributedDB::DeviceID &deviceId,
-    const DistributedDB::QuerySyncObject &query)
+void SubscribeRecorder::RecordSubscribe(const DistributedDB::DBInfo& dbInfo, const DistributedDB::DeviceID& deviceId,
+    const DistributedDB::QuerySyncObject& query)
 {
     std::lock_guard<std::mutex> autoLock(subscribeMutex_);
-    const auto &findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
-    [&dbInfo](const SubscribeEntry &entry) {
-        return entry.dbInfo.userId == dbInfo.userId && entry.dbInfo.appId == dbInfo.appId &&
-            entry.dbInfo.storeId == dbInfo.storeId;
-    });
+    const auto& findSubscribe =
+        std::find_if(subscribeCache_.begin(), subscribeCache_.end(), [&dbInfo](const SubscribeEntry& entry) {
+            return entry.dbInfo.userId == dbInfo.userId && entry.dbInfo.appId == dbInfo.appId &&
+                   entry.dbInfo.storeId == dbInfo.storeId;
+        });
     if (findSubscribe != subscribeCache_.end()) {
         findSubscribe->subscribeQuery[deviceId].push_back(query);
         return;
@@ -40,90 +40,81 @@ void SubscribeRecorder::RemoveAllSubscribe()
     subscribeCache_.clear();
 }
 
-void SubscribeRecorder::RemoveRemoteSubscribe(const DistributedDB::DeviceID &deviceId)
+void SubscribeRecorder::RemoveRemoteSubscribe(const DistributedDB::DeviceID& deviceId)
 {
     std::lock_guard<std::mutex> autoLock(subscribeMutex_);
-    for (auto &entry: subscribeCache_) {
+    for (auto& entry : subscribeCache_) {
         entry.subscribeQuery.erase(deviceId);
     }
 }
 
-void SubscribeRecorder::RemoveRemoteSubscribe(const DBInfo &dbInfo)
+void SubscribeRecorder::RemoveRemoteSubscribe(const DBInfo& dbInfo)
 {
-    const auto &findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
-        [&dbInfo](const SubscribeEntry &entry) {
-            return CheckSameDBInfo(dbInfo, entry.dbInfo);
-        });
+    const auto& findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
+        [&dbInfo](const SubscribeEntry& entry) { return CheckSameDBInfo(dbInfo, entry.dbInfo); });
     if (findSubscribe == subscribeCache_.end()) {
         return;
     }
     subscribeCache_.erase(findSubscribe);
 }
 
-void SubscribeRecorder::RemoveRemoteSubscribe(const DistributedDB::DBInfo &dbInfo,
-    const DistributedDB::DeviceID &deviceId)
+void SubscribeRecorder::RemoveRemoteSubscribe(
+    const DistributedDB::DBInfo& dbInfo, const DistributedDB::DeviceID& deviceId)
 {
     std::lock_guard<std::mutex> autoLock(subscribeMutex_);
     RemoveSubscribeQueries(dbInfo, deviceId);
 }
 
-void SubscribeRecorder::RemoveRemoteSubscribe(const DistributedDB::DBInfo &dbInfo,
-    const DistributedDB::DeviceID &deviceId, const DistributedDB::QuerySyncObject &query)
+void SubscribeRecorder::RemoveRemoteSubscribe(const DistributedDB::DBInfo& dbInfo,
+    const DistributedDB::DeviceID& deviceId, const DistributedDB::QuerySyncObject& query)
 {
     std::lock_guard<std::mutex> autoLock(subscribeMutex_);
     RemoveSubscribeQuery(dbInfo, deviceId, query.GetIdentify());
 }
 
-void SubscribeRecorder::GetSubscribeQuery(const DistributedDB::DBInfo &dbInfo,
-    std::map<std::string, std::vector<QuerySyncObject>> &subscribeQuery) const
+void SubscribeRecorder::GetSubscribeQuery(
+    const DistributedDB::DBInfo& dbInfo, std::map<std::string, std::vector<QuerySyncObject>>& subscribeQuery) const
 {
     std::lock_guard<std::mutex> autoLock(subscribeMutex_);
-    const auto &findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
-    [&dbInfo](const SubscribeEntry &entry) {
-        return entry.dbInfo.userId == dbInfo.userId && entry.dbInfo.appId == dbInfo.appId &&
-               entry.dbInfo.storeId == dbInfo.storeId;
-    });
+    const auto& findSubscribe =
+        std::find_if(subscribeCache_.begin(), subscribeCache_.end(), [&dbInfo](const SubscribeEntry& entry) {
+            return entry.dbInfo.userId == dbInfo.userId && entry.dbInfo.appId == dbInfo.appId &&
+                   entry.dbInfo.storeId == dbInfo.storeId;
+        });
     if (findSubscribe != subscribeCache_.end()) {
         subscribeQuery = findSubscribe->subscribeQuery;
     }
 }
 
-void SubscribeRecorder::RemoveSubscribeQueries(const DBInfo &dbInfo, const DeviceID &deviceId)
+void SubscribeRecorder::RemoveSubscribeQueries(const DBInfo& dbInfo, const DeviceID& deviceId)
 {
-    const auto &findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
-        [&dbInfo](const SubscribeEntry &entry) {
-            return CheckSameDBInfo(dbInfo, entry.dbInfo);
-        });
+    const auto& findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
+        [&dbInfo](const SubscribeEntry& entry) { return CheckSameDBInfo(dbInfo, entry.dbInfo); });
     if (findSubscribe == subscribeCache_.end()) {
         return;
     }
     findSubscribe->subscribeQuery.erase(deviceId);
 }
 
-void SubscribeRecorder::RemoveSubscribeQuery(const DBInfo &dbInfo, const DeviceID &deviceId,
-    const std::string &queryId)
+void SubscribeRecorder::RemoveSubscribeQuery(const DBInfo& dbInfo, const DeviceID& deviceId, const std::string& queryId)
 {
-    const auto &findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
-        [&dbInfo](const SubscribeEntry &entry) {
-            return CheckSameDBInfo(dbInfo, entry.dbInfo);
-        });
+    const auto& findSubscribe = std::find_if(subscribeCache_.begin(), subscribeCache_.end(),
+        [&dbInfo](const SubscribeEntry& entry) { return CheckSameDBInfo(dbInfo, entry.dbInfo); });
     if (findSubscribe == subscribeCache_.end()) {
         return;
     }
-    const auto &queryEntry = findSubscribe->subscribeQuery.find(deviceId);
+    const auto& queryEntry = findSubscribe->subscribeQuery.find(deviceId);
     if (queryEntry == findSubscribe->subscribeQuery.end()) {
         return;
     }
-    auto removeQuery = std::remove_if(
-        queryEntry->second.begin(), queryEntry->second.end(), [&queryId](const QuerySyncObject &checkQuery) {
-        return checkQuery.GetIdentify() == queryId;
-    });
+    auto removeQuery = std::remove_if(queryEntry->second.begin(), queryEntry->second.end(),
+        [&queryId](const QuerySyncObject& checkQuery) { return checkQuery.GetIdentify() == queryId; });
     queryEntry->second.erase(removeQuery, queryEntry->second.end());
 }
 
-bool SubscribeRecorder::CheckSameDBInfo(const DBInfo &srcDbInfo, const DBInfo &dtsDbInfo)
+bool SubscribeRecorder::CheckSameDBInfo(const DBInfo& srcDbInfo, const DBInfo& dtsDbInfo)
 {
     return srcDbInfo.userId == dtsDbInfo.userId && srcDbInfo.appId == dtsDbInfo.appId &&
-        srcDbInfo.storeId == dtsDbInfo.storeId;
+           srcDbInfo.storeId == dtsDbInfo.storeId;
 }
-}
+} // namespace DistributedDB

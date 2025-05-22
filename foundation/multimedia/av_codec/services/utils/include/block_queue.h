@@ -27,13 +27,12 @@ namespace {
 constexpr size_t DEFAULT_QUEUE_SIZE = 10;
 }
 
-template <typename T>
+template<typename T>
 class BlockQueue {
 public:
     explicit BlockQueue(std::string name, size_t capacity = DEFAULT_QUEUE_SIZE)
         : name_(std::move(name)), capacity_(capacity), isActive_(true)
-    {
-    }
+    {}
 
     ~BlockQueue() = default;
 
@@ -67,8 +66,8 @@ public:
             condFull_.wait(lock, [this] { return !isActive_ || que_.size() < capacity_; });
         }
         if (!isActive_) {
-            AVCODEC_LOGD("block queue %{public}s: inactive: %{public}d, isFull: %{public}d.",
-                name_.c_str(), isActive_.load(), que_.size() < capacity_);
+            AVCODEC_LOGD("block queue %{public}s: inactive: %{public}d, isFull: %{public}d.", name_.c_str(),
+                isActive_.load(), que_.size() < capacity_);
             return false;
         }
         que_.push(block);
@@ -89,8 +88,8 @@ public:
             condEmpty_.wait(lock, [this] { return !isActive_ || !que_.empty(); });
         }
         if (que_.empty()) {
-            AVCODEC_LOGD("block queue %{public}s: inactive: %{public}d, size: %{public}zu.",
-                name_.c_str(), isActive_.load(), que_.size());
+            AVCODEC_LOGD("block queue %{public}s: inactive: %{public}d, size: %{public}zu.", name_.c_str(),
+                isActive_.load(), que_.size());
             return {};
         }
         T element = que_.front();
@@ -112,8 +111,8 @@ public:
             condEmpty_.wait(lock, [this] { return !isActive_ || !que_.empty(); });
         }
         if (que_.empty()) {
-            AVCODEC_LOGD("block queue %{public}s: inactive: %{public}d, size: %{public}zu.",
-                name_.c_str(), isActive_.load(), que_.size());
+            AVCODEC_LOGD("block queue %{public}s: inactive: %{public}d, size: %{public}zu.", name_.c_str(),
+                isActive_.load(), que_.size());
             return {};
         }
         T element = que_.front();
@@ -161,7 +160,7 @@ private:
     std::string name_;
     const size_t capacity_;
     std::atomic<bool> isActive_;
-    const OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "BlockQueue"};
+    const OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "BlockQueue" };
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

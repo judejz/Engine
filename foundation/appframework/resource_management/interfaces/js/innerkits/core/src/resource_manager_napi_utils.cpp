@@ -23,18 +23,16 @@ constexpr int ARRAY_SUBCRIPTOR_ZERO = 0;
 constexpr int PARAMS_NUM_TWO = 2;
 
 const std::unordered_map<int32_t, std::string> ResourceManagerNapiUtils::ErrorCodeToMsg {
-    {ERROR_CODE_INVALID_INPUT_PARAMETER, "Invalid input parameter"},
-    {ERROR_CODE_RES_ID_NOT_FOUND, "Resource id invalid"},
-    {ERROR_CODE_RES_NAME_NOT_FOUND, "Resource name invalid"},
-    {ERROR_CODE_RES_NOT_FOUND_BY_ID, "Resource not found by id"},
-    {ERROR_CODE_RES_NOT_FOUND_BY_NAME, "Resource not found by name"},
-    {ERROR_CODE_RES_PATH_INVALID, "Rawfile path is invalid"},
-    {ERROR_CODE_RES_REF_TOO_MUCH, "Resource re-ref too much"},
-    {ERROR_CODE_RES_ID_FORMAT_ERROR, "Resource obtained by resId formatting error"},
-    {ERROR_CODE_RES_NAME_FORMAT_ERROR, "Resource obtained by resName formatting error"},
-    {ERROR_CODE_SYSTEM_RES_MANAGER_GET_FAILED, "Get system resource manager failed"},
-    {ERROR_CODE_OVERLAY_RES_PATH_INVALID, "Overlay resource path is invalid"},
-    {ERROR, "Unknow error"}
+    { ERROR_CODE_INVALID_INPUT_PARAMETER, "Invalid input parameter" },
+    { ERROR_CODE_RES_ID_NOT_FOUND, "Resource id invalid" }, { ERROR_CODE_RES_NAME_NOT_FOUND, "Resource name invalid" },
+    { ERROR_CODE_RES_NOT_FOUND_BY_ID, "Resource not found by id" },
+    { ERROR_CODE_RES_NOT_FOUND_BY_NAME, "Resource not found by name" },
+    { ERROR_CODE_RES_PATH_INVALID, "Rawfile path is invalid" },
+    { ERROR_CODE_RES_REF_TOO_MUCH, "Resource re-ref too much" },
+    { ERROR_CODE_RES_ID_FORMAT_ERROR, "Resource obtained by resId formatting error" },
+    { ERROR_CODE_RES_NAME_FORMAT_ERROR, "Resource obtained by resName formatting error" },
+    { ERROR_CODE_SYSTEM_RES_MANAGER_GET_FAILED, "Get system resource manager failed" },
+    { ERROR_CODE_OVERLAY_RES_PATH_INVALID, "Overlay resource path is invalid" }, { ERROR, "Unknow error" }
 };
 
 bool ResourceManagerNapiUtils::IsNapiString(napi_env env, napi_callback_info info)
@@ -82,7 +80,7 @@ napi_valuetype ResourceManagerNapiUtils::GetType(napi_env env, napi_value value)
     return valueType;
 }
 
-std::string ResourceManagerNapiUtils::GetResNameOrPath(napi_env env, size_t argc, napi_value *argv)
+std::string ResourceManagerNapiUtils::GetResNameOrPath(napi_env env, size_t argc, napi_value* argv)
 {
     if (argc == 0 || argv == nullptr) {
         return "";
@@ -109,7 +107,7 @@ std::string ResourceManagerNapiUtils::GetResNameOrPath(napi_env env, size_t argc
     return buf.data();
 }
 
-int ResourceManagerNapiUtils::GetResId(napi_env env, size_t argc, napi_value *argv)
+int ResourceManagerNapiUtils::GetResId(napi_env env, size_t argc, napi_value* argv)
 {
     if (argc == 0 || argv == nullptr) {
         return 0;
@@ -157,7 +155,7 @@ void ResourceManagerNapiUtils::NapiThrow(napi_env env, int32_t errCode)
     }
 }
 
-napi_value ResourceManagerNapiUtils::CreateJsArray(napi_env env, ResMgrDataContext &dataContext)
+napi_value ResourceManagerNapiUtils::CreateJsArray(napi_env env, ResMgrDataContext& dataContext)
 {
     napi_value result;
     napi_status status = napi_create_array_with_length(env, dataContext.arrayValue_.size(), &result);
@@ -181,14 +179,16 @@ napi_value ResourceManagerNapiUtils::CreateJsArray(napi_env env, ResMgrDataConte
     return result;
 }
 
-napi_value ResourceManagerNapiUtils::CreateJsUint8Array(napi_env env, ResMgrDataContext &context)
+napi_value ResourceManagerNapiUtils::CreateJsUint8Array(napi_env env, ResMgrDataContext& context)
 {
     napi_value buffer;
-    napi_status status = napi_create_external_arraybuffer(env, context.mediaData.get(), context.len_,
-        [](napi_env env, void *data, void *hint) {
+    napi_status status = napi_create_external_arraybuffer(
+        env, context.mediaData.get(), context.len_,
+        [](napi_env env, void* data, void* hint) {
             HiLog::Error(LABEL, "Media buffer finalized");
             delete[] static_cast<char*>(data);
-        }, nullptr, &buffer);
+        },
+        nullptr, &buffer);
     if (status != napi_ok) {
         context.SetErrorMsg("Failed to create media external array buffer");
         return nullptr;
@@ -204,7 +204,7 @@ napi_value ResourceManagerNapiUtils::CreateJsUint8Array(napi_env env, ResMgrData
     return result;
 }
 
-napi_value ResourceManagerNapiUtils::CreateJsRawFd(napi_env env, ResMgrDataContext &context)
+napi_value ResourceManagerNapiUtils::CreateJsRawFd(napi_env env, ResMgrDataContext& context)
 {
     napi_value result;
     napi_status status = napi_create_object(env, &result);
@@ -299,8 +299,8 @@ napi_value ResourceManagerNapiUtils::CreateJsBool(napi_env env, ResMgrDataContex
     return jsValue;
 }
 
-bool ResourceManagerNapiUtils::GetResourceObjectName(napi_env env,
-    std::shared_ptr<ResourceManager::Resource> &resourcePtr, napi_value &value, int32_t type)
+bool ResourceManagerNapiUtils::GetResourceObjectName(
+    napi_env env, std::shared_ptr<ResourceManager::Resource>& resourcePtr, napi_value& value, int32_t type)
 {
     std::string typeName("moduleName");
     if (type == 0) {
@@ -336,8 +336,8 @@ bool ResourceManagerNapiUtils::GetResourceObjectName(napi_env env,
     return true;
 }
 
-bool ResourceManagerNapiUtils::GetResourceObjectId(napi_env env,
-    std::shared_ptr<ResourceManager::Resource> &resourcePtr, napi_value &value)
+bool ResourceManagerNapiUtils::GetResourceObjectId(
+    napi_env env, std::shared_ptr<ResourceManager::Resource>& resourcePtr, napi_value& value)
 {
     napi_value id;
     napi_status status = napi_get_named_property(env, value, "id", &id);
@@ -359,8 +359,8 @@ bool ResourceManagerNapiUtils::GetResourceObjectId(napi_env env,
     return true;
 }
 
-int32_t ResourceManagerNapiUtils::GetResourceObject(napi_env env,
-    std::shared_ptr<ResourceManager::Resource> &resourcePtr, napi_value &value)
+int32_t ResourceManagerNapiUtils::GetResourceObject(
+    napi_env env, std::shared_ptr<ResourceManager::Resource>& resourcePtr, napi_value& value)
 {
     if (resourcePtr == nullptr) {
         HiLog::Error(LABEL, "resourcePtr == nullptr");
@@ -382,8 +382,8 @@ int32_t ResourceManagerNapiUtils::GetResourceObject(napi_env env,
     return SUCCESS;
 }
 
-bool ResourceManagerNapiUtils::GetHapResourceManager(const ResMgrDataContext* dataContext,
-    std::shared_ptr<ResourceManager> &resMgr, int32_t &resId)
+bool ResourceManagerNapiUtils::GetHapResourceManager(
+    const ResMgrDataContext* dataContext, std::shared_ptr<ResourceManager>& resMgr, int32_t& resId)
 {
     std::shared_ptr<ResourceManager::Resource> resource = dataContext->resource_;
     // In fa module, resource is null.
@@ -461,34 +461,32 @@ napi_value ResourceManagerNapiUtils::CreateJsDeviceCap(napi_env env, ResMgrDataC
     return result;
 }
 
-
-std::string ResourceManagerNapiUtils::GetLocale(std::unique_ptr<ResConfig> &cfg)
+std::string ResourceManagerNapiUtils::GetLocale(std::unique_ptr<ResConfig>& cfg)
 {
     std::string result;
 #ifdef SUPPORT_GRAPHICS
-    const icu::Locale *localeInfo = cfg->GetLocaleInfo();
+    const icu::Locale* localeInfo = cfg->GetLocaleInfo();
     if (localeInfo == nullptr) {
         return result;
     }
-    const char *lang = localeInfo->getLanguage();
+    const char* lang = localeInfo->getLanguage();
     if (lang == nullptr) {
         return result;
     }
     result = lang;
 
-    const char *script = localeInfo->getScript();
+    const char* script = localeInfo->getScript();
     if (script != nullptr) {
         result += std::string("_") + script;
     }
 
-    const char *region = localeInfo->getCountry();
+    const char* region = localeInfo->getCountry();
     if (region != nullptr) {
         result += std::string("_") + region;
     }
 #endif
     return result;
 }
-
 
 napi_value ResourceManagerNapiUtils::CreateJsConfig(napi_env env, ResMgrDataContext& context)
 {
@@ -504,8 +502,8 @@ napi_value ResourceManagerNapiUtils::CreateOverrideJsConfig(napi_env env, ResMgr
     return CreateConfig(env, context, cfg);
 }
 
-napi_value ResourceManagerNapiUtils::CreateConfig(napi_env env,
-    ResMgrDataContext& context, std::unique_ptr<ResConfig> &cfg)
+napi_value ResourceManagerNapiUtils::CreateConfig(
+    napi_env env, ResMgrDataContext& context, std::unique_ptr<ResConfig>& cfg)
 {
     napi_value result;
     napi_status status = napi_create_object(env, &result);
@@ -538,8 +536,8 @@ napi_value ResourceManagerNapiUtils::CreateConfig(napi_env env,
     return result;
 }
 
-bool ResourceManagerNapiUtils::SetIntProperty(napi_env env,
-    ResMgrDataContext& context, napi_value &object, const std::string &property, const int &value)
+bool ResourceManagerNapiUtils::SetIntProperty(
+    napi_env env, ResMgrDataContext& context, napi_value& object, const std::string& property, const int& value)
 {
     napi_value napi_val;
     napi_status status = napi_create_int32(env, value, &napi_val);
@@ -555,8 +553,8 @@ bool ResourceManagerNapiUtils::SetIntProperty(napi_env env,
     return true;
 }
 
-RState ResourceManagerNapiUtils::GetConfigObject(napi_env env,
-    napi_value object, std::unique_ptr<ResMgrDataContext> &dataContext)
+RState ResourceManagerNapiUtils::GetConfigObject(
+    napi_env env, napi_value object, std::unique_ptr<ResMgrDataContext>& dataContext)
 {
     napi_valuetype valueType;
     napi_typeof(env, object, &valueType);
@@ -579,10 +577,10 @@ RState ResourceManagerNapiUtils::GetConfigObject(napi_env env,
     return SUCCESS;
 }
 
-bool ResourceManagerNapiUtils::GetEnumParamOfConfig(napi_env env,
-    std::shared_ptr<ResConfig> configPtr, napi_value &object)
+bool ResourceManagerNapiUtils::GetEnumParamOfConfig(
+    napi_env env, std::shared_ptr<ResConfig> configPtr, napi_value& object)
 {
-    std::vector<std::string> properties = {"direction", "deviceType", "screenDensity", "colorMode", "mcc", "mnc"};
+    std::vector<std::string> properties = { "direction", "deviceType", "screenDensity", "colorMode", "mcc", "mnc" };
     for (const auto& property : properties) {
         napi_value napi_val;
         napi_status status = napi_get_named_property(env, object, property.c_str(), &napi_val);
@@ -623,8 +621,7 @@ bool ResourceManagerNapiUtils::GetEnumParamOfConfig(napi_env env,
     return true;
 }
 
-bool ResourceManagerNapiUtils::GetLocaleOfConfig(
-    napi_env env, std::shared_ptr<ResConfig> configPtr, napi_value &object)
+bool ResourceManagerNapiUtils::GetLocaleOfConfig(napi_env env, std::shared_ptr<ResConfig> configPtr, napi_value& object)
 {
 #ifdef SUPPORT_GRAPHICS
     napi_value locale;
@@ -707,7 +704,7 @@ RState ResourceManagerNapiUtils::GetDataType(napi_env env, napi_value value, uin
     return SUCCESS;
 }
 
-RState ResourceManagerNapiUtils::GetIncludeSystem(napi_env env, napi_value value, bool &includeSystem)
+RState ResourceManagerNapiUtils::GetIncludeSystem(napi_env env, napi_value value, bool& includeSystem)
 {
     napi_valuetype valuetype;
     napi_typeof(env, value, &valuetype);

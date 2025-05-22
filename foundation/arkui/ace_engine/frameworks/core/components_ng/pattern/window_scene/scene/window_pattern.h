@@ -66,10 +66,10 @@ protected:
     void CreateSnapshotWindow(std::optional<std::shared_ptr<Media::PixelMap>> snapshot = std::nullopt);
     void ClearImageCache(const ImageSourceInfo& sourceInfo);
 
-    void AddChild(const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child,
-        const std::string& nodeType, int32_t index = DEFAULT_NODE_SLOT);
-    void RemoveChild(const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child,
-        const std::string& nodeType, bool allowTransition = false);
+    void AddChild(const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child, const std::string& nodeType,
+        int32_t index = DEFAULT_NODE_SLOT);
+    void RemoveChild(const RefPtr<FrameNode>& host, const RefPtr<FrameNode>& child, const std::string& nodeType,
+        bool allowTransition = false);
 
     virtual void OnActivation() {}
     virtual void OnConnect() {}

@@ -64,8 +64,7 @@ private:
 
 class DynamicFontManager : public AssetFontManager {
 public:
-    DynamicFontManager() : AssetFontManager(
-        std::make_unique<TypefaceFontAssetProvider>()) {}
+    DynamicFontManager() : AssetFontManager(std::make_unique<TypefaceFontAssetProvider>()) {}
 
     TypefaceFontAssetProvider& font_provider() const
     {

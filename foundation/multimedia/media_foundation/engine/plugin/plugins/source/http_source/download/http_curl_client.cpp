@@ -31,7 +31,7 @@ namespace OHOS {
 namespace Media {
 namespace Plugin {
 namespace HttpPlugin {
-HttpCurlClient::HttpCurlClient(RxHeader headCallback, RxBody bodyCallback, void *userParam)
+HttpCurlClient::HttpCurlClient(RxHeader headCallback, RxBody bodyCallback, void* userParam)
     : rxHeader_(headCallback), rxBody_(bodyCallback), userParam_(userParam)
 {
     MEDIA_LOG_I("HttpCurlClient ctor");
@@ -98,7 +98,7 @@ void HttpCurlClient::InitCurlEnvironment(const std::string& url)
     curl_easy_setopt(easyHandle_, CURLOPT_HEADERDATA, userParam_);
 
     curl_easy_setopt(easyHandle_, CURLOPT_LOW_SPEED_LIMIT, 2); // 2
-    curl_easy_setopt(easyHandle_, CURLOPT_LOW_SPEED_TIME, 5); // 连续5s下载速度低于2kb/s会触发timeout
+    curl_easy_setopt(easyHandle_, CURLOPT_LOW_SPEED_TIME, 5);  // 连续5s下载速度低于2kb/s会触发timeout
 
     curl_easy_setopt(easyHandle_, CURLOPT_TCP_KEEPALIVE, 1L);
     curl_easy_setopt(easyHandle_, CURLOPT_TCP_KEEPINTVL, 5L); // 5 心跳
@@ -115,27 +115,27 @@ std::string HttpCurlClient::UrlParse(const std::string& url)
 // Open, Close, Deinit run in other thread.
 // Should call Open before start HttpDownload thread.
 // Should Pause HttpDownload thread then Close, Deinit.
-Status HttpCurlClient::RequestData(long startPos, int len, NetworkServerErrorCode& serverCode,
-                                   NetworkClientErrorCode& clientCode)
+Status HttpCurlClient::RequestData(
+    long startPos, int len, NetworkServerErrorCode& serverCode, NetworkClientErrorCode& clientCode)
 {
     SYNC_TRACER();
     FALSE_RETURN_V(easyHandle_ != nullptr, Status::ERROR_NULL_POINTER);
     if (startPos >= 0) {
-        char requestRange[128] = {0};
+        char requestRange[128] = { 0 };
         if (len > 0) {
-            snprintf_s(requestRange, sizeof(requestRange), sizeof(requestRange) - 1, "%ld-%ld",
-                       startPos, startPos + len - 1);
+            snprintf_s(
+                requestRange, sizeof(requestRange), sizeof(requestRange) - 1, "%ld-%ld", startPos, startPos + len - 1);
         } else {
             snprintf_s(requestRange, sizeof(requestRange), sizeof(requestRange) - 1, "%ld-", startPos);
         }
         MEDIA_LOG_DD("RequestData: requestRange " PUBLIC_LOG_S, requestRange);
         curl_easy_setopt(easyHandle_, CURLOPT_RANGE, requestRange);
     }
-    curl_slist *headers {nullptr};
+    curl_slist* headers { nullptr };
     headers = curl_slist_append(headers, "Connection: Keep-alive");
     headers = curl_slist_append(headers, "Keep-Alive: timeout=120");
     curl_easy_setopt(easyHandle_, CURLOPT_HTTPHEADER, headers);
-    
+
     MEDIA_LOG_D("RequestData: startPos " PUBLIC_LOG_D32 ", len " PUBLIC_LOG_D32, static_cast<int>(startPos), len);
     OSAL::ScopedLock lock(mutex_);
     FALSE_RETURN_V(easyHandle_ != nullptr, Status::ERROR_NULL_POINTER);
@@ -166,7 +166,7 @@ Status HttpCurlClient::RequestData(long startPos, int len, NetworkServerErrorCod
     }
     return Status::OK;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

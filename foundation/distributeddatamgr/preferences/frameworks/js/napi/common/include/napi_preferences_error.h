@@ -40,22 +40,21 @@ constexpr int E_DELETE_FILE_FAIL = 15500010;
 struct JsErrorCode {
     int32_t nativeCode;
     int32_t jsCode;
-    const char *message;
+    const char* message;
 };
 
 const std::optional<JsErrorCode> GetJsErrorCode(int32_t errorCode);
 
 #define PRE_REVT_NOTHING
 
-#define PRE_NAPI_ASSERT_BASE(env, assertion, error, retVal)                        \
-    do {                                                                           \
-        if (!(assertion)) {                                                        \
-            LOG_ERROR("throw error: code = %{public}d , message = %{public}s",     \
-                      (error)->GetCode(), (error)->GetMsg().c_str());          \
-            napi_throw_error((env), std::to_string((error)->GetCode()).c_str(),    \
-                             (error)->GetMsg().c_str());                       \
-            return retVal;                                                         \
-        }                                                                          \
+#define PRE_NAPI_ASSERT_BASE(env, assertion, error, retVal)                                                 \
+    do {                                                                                                    \
+        if (!(assertion)) {                                                                                 \
+            LOG_ERROR("throw error: code = %{public}d , message = %{public}s", (error)->GetCode(),          \
+                (error)->GetMsg().c_str());                                                                 \
+            napi_throw_error((env), std::to_string((error)->GetCode()).c_str(), (error)->GetMsg().c_str()); \
+            return retVal;                                                                                  \
+        }                                                                                                   \
     } while (0)
 
 #define PRE_NAPI_ASSERT(env, assertion, error) PRE_NAPI_ASSERT_BASE(env, assertion, error, nullptr)
@@ -63,40 +62,35 @@ const std::optional<JsErrorCode> GetJsErrorCode(int32_t errorCode);
 #define PRE_NAPI_ASSERT_RETURN_VOID(env, assertion, error) \
     PRE_NAPI_ASSERT_BASE(env, assertion, error, NAPI_RETVAL_NOTHING)
 
-#define PRE_CHECK_RETURN_CORE(assertion, theCall, revt)  \
-    do {                                                 \
-        if (!(assertion)) {                              \
-            theCall;                                     \
-            return revt;                                 \
-        }                                                \
+#define PRE_CHECK_RETURN_CORE(assertion, theCall, revt) \
+    do {                                                \
+        if (!(assertion)) {                             \
+            theCall;                                    \
+            return revt;                                \
+        }                                               \
     } while (0)
 
 #define PRE_CHECK_RETURN_VOID_SET(assertion, error) \
     PRE_CHECK_RETURN_CORE(assertion, context->SetError(error), PRE_REVT_NOTHING)
 
-#define PRE_CHECK_RETURN_ERR_SET(assertion, error) \
-    PRE_CHECK_RETURN_CORE(assertion, context->SetError(error), ERR)
+#define PRE_CHECK_RETURN_ERR_SET(assertion, error) PRE_CHECK_RETURN_CORE(assertion, context->SetError(error), ERR)
 
-#define PRE_CHECK_RETURN_NULL(assertion) \
-    PRE_CHECK_RETURN_CORE(assertion, PRE_REVT_NOTHING, nullptr)
+#define PRE_CHECK_RETURN_NULL(assertion) PRE_CHECK_RETURN_CORE(assertion, PRE_REVT_NOTHING, nullptr)
 
-#define PRE_CHECK_RETURN_VOID(assertion) \
-    PRE_CHECK_RETURN_CORE(assertion, PRE_REVT_NOTHING, PRE_REVT_NOTHING)
+#define PRE_CHECK_RETURN_VOID(assertion) PRE_CHECK_RETURN_CORE(assertion, PRE_REVT_NOTHING, PRE_REVT_NOTHING)
 
-#define PRE_CHECK_RETURN_ERR(assertion) \
-    PRE_CHECK_RETURN_CORE(assertion, PRE_REVT_NOTHING, ERR)
-
+#define PRE_CHECK_RETURN_ERR(assertion) PRE_CHECK_RETURN_CORE(assertion, PRE_REVT_NOTHING, ERR)
 
 class JSError {
 public:
-    virtual ~JSError(){};
+    virtual ~JSError() {};
     virtual std::string GetMsg() = 0;
     virtual int GetCode() = 0;
 };
 
 class ParamTypeError : public JSError {
 public:
-    ParamTypeError(const std::string &errmsg) : errmsg_(errmsg){};
+    ParamTypeError(const std::string& errmsg) : errmsg_(errmsg) {};
     std::string GetMsg() override
     {
         return "Parameter error. " + errmsg_;
@@ -112,7 +106,7 @@ private:
 
 class InnerError : public JSError {
 public:
-    InnerError(const std::string &msg)
+    InnerError(const std::string& msg)
     {
         code_ = E_INNER_ERROR;
         msg_ = "Inner error. " + msg;
@@ -140,6 +134,7 @@ public:
     {
         return code_;
     }
+
 private:
     int code_;
     std::string msg_;
@@ -147,7 +142,7 @@ private:
 
 class ParamNumError : public JSError {
 public:
-    ParamNumError(const std::string &wantNum) : wantNum(wantNum){};
+    ParamNumError(const std::string& wantNum) : wantNum(wantNum) {};
     std::string GetMsg() override
     {
         return "Parameter error. Need " + wantNum + " parameters!";

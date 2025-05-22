@@ -65,8 +65,7 @@ HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe001, TestSize.Level1)
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
+    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(ANIMATION_ID, PROPERTY_ID, property);
     auto interpolator = std::make_shared<RSStepsInterpolator>(0);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
     EXPECT_TRUE(renderKeyframeAnimation != nullptr);
@@ -91,8 +90,7 @@ HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframe002, TestSize.Level1)
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
+    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(ANIMATION_ID, PROPERTY_ID, property);
     auto interpolator = std::make_shared<RSStepsInterpolator>(0);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
     renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
@@ -120,8 +118,7 @@ HWTEST_F(RSRenderKeyframeAnimationTest, AddKeyframes001, TestSize.Level1)
     keyframes.push_back(std::make_tuple(0.1f, property1, interpolator));
     keyframes.push_back(std::make_tuple(1.0f, property2, interpolator));
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
+    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(ANIMATION_ID, PROPERTY_ID, property);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
     renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
     EXPECT_TRUE(renderKeyframeAnimation != nullptr);
@@ -144,8 +141,7 @@ HWTEST_F(RSRenderKeyframeAnimationTest, Marshalling001, TestSize.Level1)
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
+    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(ANIMATION_ID, PROPERTY_ID, property);
     auto interpolator = std::make_shared<RSStepsInterpolator>(0);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
     renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);
@@ -171,8 +167,7 @@ HWTEST_F(RSRenderKeyframeAnimationTest, Unmarshalling001, TestSize.Level1)
     auto property = std::make_shared<RSRenderAnimatableProperty<float>>(0.0f);
     auto property1 = std::make_shared<RSRenderAnimatableProperty<float>>(0.1f);
 
-    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(
-        ANIMATION_ID, PROPERTY_ID, property);
+    auto renderKeyframeAnimation = std::make_shared<RSRenderKeyframeAnimation>(ANIMATION_ID, PROPERTY_ID, property);
     auto interpolator = std::make_shared<RSStepsInterpolator>(0);
     auto renderNode = std::make_shared<RSCanvasRenderNode>(ANIMATION_ID);
     renderKeyframeAnimation->AddKeyframe(0.1f, property1, interpolator);

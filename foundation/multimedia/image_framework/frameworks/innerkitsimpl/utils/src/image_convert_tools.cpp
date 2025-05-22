@@ -31,7 +31,7 @@ const std::string YUV_LIB_PATH = "libyuv.z.so";
 const std::string YUV_LIB_PATH = "libyuv.z.so";
 #endif
 const std::string GET_IMAGE_CONVERTER_FUNC = "GetImageYuvConverter";
-}
+} // namespace
 
 #ifdef EXT_PIXEL
 using GetImageConverterFunc = OHOS::OpenSourceLibyuv::ImageYuvConverter (*)();
@@ -72,7 +72,7 @@ void ConverterHandle::DeInitConverter()
     isInited_.store(false);
 }
 
-const OHOS::OpenSourceLibyuv::ImageYuvConverter &ConverterHandle::GetHandle()
+const OHOS::OpenSourceLibyuv::ImageYuvConverter& ConverterHandle::GetHandle()
 {
     if (!isInited_.load()) {
         InitConverter();

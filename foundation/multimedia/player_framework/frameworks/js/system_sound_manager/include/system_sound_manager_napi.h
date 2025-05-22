@@ -32,22 +32,18 @@ namespace Media {
 static const std::string SYSTEM_SND_MNGR_NAPI_CLASS_NAME = "SystemSoundManager";
 
 static const std::map<std::string, RingtoneType> ringtoneTypeMap = {
-    {"RINGTONE_TYPE_DEFAULT", RINGTONE_TYPE_SIM_CARD_0}, // deprecated
-    {"RINGTONE_TYPE_MULTISIM", RINGTONE_TYPE_SIM_CARD_1}, // deprecated
-    {"RINGTONE_TYPE_SIM_CARD_0", RINGTONE_TYPE_SIM_CARD_0},
-    {"RINGTONE_TYPE_SIM_CARD_1", RINGTONE_TYPE_SIM_CARD_1}
+    { "RINGTONE_TYPE_DEFAULT", RINGTONE_TYPE_SIM_CARD_0 },  // deprecated
+    { "RINGTONE_TYPE_MULTISIM", RINGTONE_TYPE_SIM_CARD_1 }, // deprecated
+    { "RINGTONE_TYPE_SIM_CARD_0", RINGTONE_TYPE_SIM_CARD_0 }, { "RINGTONE_TYPE_SIM_CARD_1", RINGTONE_TYPE_SIM_CARD_1 }
 };
 
-static const std::map<std::string, SystemToneType> systemToneTypeMap = {
-    {"SYSTEM_TONE_TYPE_SIM_CARD_0", SYSTEM_TONE_TYPE_SIM_CARD_0},
-    {"SYSTEM_TONE_TYPE_SIM_CARD_1", SYSTEM_TONE_TYPE_SIM_CARD_1},
-    {"SYSTEM_TONE_TYPE_NOTIFICATION", SYSTEM_TONE_TYPE_NOTIFICATION}
-};
+static const std::map<std::string, SystemToneType> systemToneTypeMap = { { "SYSTEM_TONE_TYPE_SIM_CARD_0",
+                                                                             SYSTEM_TONE_TYPE_SIM_CARD_0 },
+    { "SYSTEM_TONE_TYPE_SIM_CARD_1", SYSTEM_TONE_TYPE_SIM_CARD_1 },
+    { "SYSTEM_TONE_TYPE_NOTIFICATION", SYSTEM_TONE_TYPE_NOTIFICATION } };
 
-static const std::map<std::string, ToneCustomizedType> toneCustomizedTypeMap = {
-    {"PRE_INSTALLED", PRE_INSTALLED},
-    {"CUSTOMISED",  CUSTOMISED}
-};
+static const std::map<std::string, ToneCustomizedType> toneCustomizedTypeMap = { { "PRE_INSTALLED", PRE_INSTALLED },
+    { "CUSTOMISED", CUSTOMISED } };
 
 class SystemSoundManagerNapi {
 public:
@@ -74,35 +70,35 @@ private:
     static bool VerifyRingtonePermission();
 
     static napi_value SetRingtoneUri(napi_env env, napi_callback_info info);
-    static void AsyncSetRingtoneUri(napi_env env, void *data);
+    static void AsyncSetRingtoneUri(napi_env env, void* data);
     static napi_value GetRingtoneUri(napi_env env, napi_callback_info info);
-    static void AsyncGetRingtoneUri(napi_env env, void *data);
+    static void AsyncGetRingtoneUri(napi_env env, void* data);
     static napi_value GetDefaultRingtoneAttrs(napi_env env, napi_callback_info info);
-    static void AsyncGetDefaultRingtoneAttrs(napi_env env, void *data);
+    static void AsyncGetDefaultRingtoneAttrs(napi_env env, void* data);
     static napi_value GetRingtoneAttrList(napi_env env, napi_callback_info info);
-    static void AsyncGetRingtoneAttrList(napi_env env, void *data);
+    static void AsyncGetRingtoneAttrList(napi_env env, void* data);
     static napi_value GetRingtonePlayer(napi_env env, napi_callback_info info);
-    static void AsyncGetRingtonePlayer(napi_env env, void *data);
+    static void AsyncGetRingtonePlayer(napi_env env, void* data);
 
     static napi_value SetSystemToneUri(napi_env env, napi_callback_info info);
-    static void AsyncSetSystemToneUri(napi_env env, void *data);
+    static void AsyncSetSystemToneUri(napi_env env, void* data);
     static napi_value GetSystemToneUri(napi_env env, napi_callback_info info);
-    static void AsyncGetSystemToneUri(napi_env env, void *data);
+    static void AsyncGetSystemToneUri(napi_env env, void* data);
     static napi_value GetDefaultSystemToneAttrs(napi_env env, napi_callback_info info);
-    static void AsyncGetDefaultSystemToneAttrs(napi_env env, void *data);
+    static void AsyncGetDefaultSystemToneAttrs(napi_env env, void* data);
     static napi_value GetSystemToneAttrList(napi_env env, napi_callback_info info);
-    static void AsyncGetSystemToneAttrList(napi_env env, void *data);
+    static void AsyncGetSystemToneAttrList(napi_env env, void* data);
     static napi_value GetSystemTonePlayer(napi_env env, napi_callback_info info);
-    static void AsyncGetSystemTonePlayer(napi_env env, void *data);
+    static void AsyncGetSystemTonePlayer(napi_env env, void* data);
 
     static napi_value SetAlarmToneUri(napi_env env, napi_callback_info info);
-    static void AsyncSetAlarmToneUri(napi_env env, void *data);
+    static void AsyncSetAlarmToneUri(napi_env env, void* data);
     static napi_value GetAlarmToneUri(napi_env env, napi_callback_info info);
-    static void AsyncGetAlarmToneUri(napi_env env, void *data);
+    static void AsyncGetAlarmToneUri(napi_env env, void* data);
     static napi_value GetDefaultAlarmToneAttrs(napi_env env, napi_callback_info info);
-    static void AsyncGetDefaultAlarmToneAttrs(napi_env env, void *data);
+    static void AsyncGetDefaultAlarmToneAttrs(napi_env env, void* data);
     static napi_value GetAlarmToneAttrList(napi_env env, napi_callback_info info);
-    static void AsyncGetAlarmToneAttrList(napi_env env, void *data);
+    static void AsyncGetAlarmToneAttrList(napi_env env, void* data);
 
     static void SetSystemSoundUriAsyncCallbackComp(napi_env env, napi_status status, void* data);
     static void GetSystemSoundUriAsyncCallbackComp(napi_env env, napi_status status, void* data);
@@ -112,16 +108,16 @@ private:
     static void GetSystemTonePlayerAsyncCallbackComp(napi_env env, napi_status status, void* data);
 
     static napi_value OpenAlarmTone(napi_env env, napi_callback_info info);
-    static void AsyncOpenAlarmTone(napi_env env, void *data);
+    static void AsyncOpenAlarmTone(napi_env env, void* data);
     static void OpenAlarmToneAsyncCallbackComp(napi_env env, napi_status status, void* data);
     static napi_value Close(napi_env env, napi_callback_info info);
-    static void AsyncClose(napi_env env, void *data);
+    static void AsyncClose(napi_env env, void* data);
     static void CloseAsyncCallbackComp(napi_env env, napi_status status, void* data);
     static napi_value AddCustomizedTone(napi_env env, napi_callback_info info);
-    static void AsyncAddCustomizedTone(napi_env env, void *data);
+    static void AsyncAddCustomizedTone(napi_env env, void* data);
     static void AddCustomizedToneAsyncCallbackComp(napi_env env, napi_status status, void* data);
     static napi_value RemoveCustomizedTone(napi_env env, napi_callback_info info);
-    static void AsyncRemoveCustomizedTone(napi_env env, void *data);
+    static void AsyncRemoveCustomizedTone(napi_env env, void* data);
     static void RemoveCustomizedToneAsyncCallbackComp(napi_env env, napi_status status, void* data);
     static napi_value ThrowErrorAndReturn(napi_env env, const std::string& napiMessage, int32_t napiCode);
     static napi_value AsyncThrowErrorAndReturn(napi_env env, const std::string& napiMessage, int32_t napiCode);
@@ -142,7 +138,7 @@ struct SystemSoundManagerAsyncContext {
     napi_deferred deferred;
     napi_ref callbackRef;
     bool status;
-    SystemSoundManagerNapi *objectInfo;
+    SystemSoundManagerNapi* objectInfo;
     std::shared_ptr<AbilityRuntime::Context> abilityContext_;
     std::string uri;
     std::shared_ptr<RingtonePlayer> ringtonePlayer;

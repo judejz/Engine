@@ -33,14 +33,14 @@ public:
     MediaKeySystemFactoryImpl();
     ~MediaKeySystemFactoryImpl();
     void Init();
-    static sptr<MediaKeySystemFactoryImpl> &GetInstance();
-    bool IsMediaKeySystemSupported(std::string &name);
-    bool IsMediaKeySystemSupported(std::string &name, std::string &mimeType);
-    bool IsMediaKeySystemSupported(std::string &name, std::string &mimeType,
-        IMediaKeySessionService::ContentProtectionLevel securityLevel);
-    int32_t GetMediaKeySystems(std::map<std::string, std::string> &keySystemNames);
-    int32_t GetMediaKeySystemUuid(std::string &name, std::string &uuid);
-    int32_t CreateMediaKeySystem(std::string &name, sptr<MediaKeySystemImpl> *mediaKeySystemImpl);
+    static sptr<MediaKeySystemFactoryImpl>& GetInstance();
+    bool IsMediaKeySystemSupported(std::string& name);
+    bool IsMediaKeySystemSupported(std::string& name, std::string& mimeType);
+    bool IsMediaKeySystemSupported(
+        std::string& name, std::string& mimeType, IMediaKeySessionService::ContentProtectionLevel securityLevel);
+    int32_t GetMediaKeySystems(std::map<std::string, std::string>& keySystemNames);
+    int32_t GetMediaKeySystemUuid(std::string& name, std::string& uuid);
+    int32_t CreateMediaKeySystem(std::string& name, sptr<MediaKeySystemImpl>* mediaKeySystemImpl);
 
 private:
     void MediaKeySystemFactoryServerDied(pid_t pid);
@@ -53,6 +53,6 @@ private:
     sptr<DrmListenerStub> listenerStub_ = nullptr;
     HiviewDFX::HiTraceId traceId_;
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // OHOS_DRM_MEDIA_KEY_SYSTEMP_FACTORY_IMPL_H

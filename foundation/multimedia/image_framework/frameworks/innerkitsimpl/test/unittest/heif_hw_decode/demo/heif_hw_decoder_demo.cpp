@@ -19,7 +19,7 @@ namespace OHOS::ImagePlugin {
 using namespace std;
 
 extern "C" {
-int main(int argc, char *argv[])
+int main(int argc, char* argv[])
 {
     CommandOpt opt = Parse(argc, argv);
     if (!opt.inputPath.empty()) {
@@ -30,4 +30,4 @@ int main(int argc, char *argv[])
     return 0;
 }
 }
-}
+} // namespace OHOS::ImagePlugin

@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace UDMF {
-std::string FlexibleType::EscapeStr(const std::string &chs)
+std::string FlexibleType::EscapeStr(const std::string& chs)
 {
     std::string output;
     for (auto ch : chs) {
@@ -32,7 +32,7 @@ std::string FlexibleType::EscapeStr(const std::string &chs)
     return output;
 }
 
-bool FlexibleType::ParseFlexibleUtd(const std::string &typeId, TypeDescriptorCfg &flexibleTypeDescriptorCfg)
+bool FlexibleType::ParseFlexibleUtd(const std::string& typeId, TypeDescriptorCfg& flexibleTypeDescriptorCfg)
 {
     flexibleTypeDescriptorCfg.typeId = typeId;
     std::string flexibleUtd = typeId;
@@ -42,7 +42,7 @@ bool FlexibleType::ParseFlexibleUtd(const std::string &typeId, TypeDescriptorCfg
 
     LOG_DEBUG(UDMF_CLIENT, "The typeId be parsed, flexibleUtdDecode: %{public}s", flexibleUtdDecode.c_str());
     if (flexibleUtdDecode.empty() || flexibleUtdDecode[0] != '?' ||
-            flexibleUtdDecode.find("=") == flexibleUtdDecode.npos) {
+        flexibleUtdDecode.find("=") == flexibleUtdDecode.npos) {
         LOG_WARN(UDMF_CLIENT, "The typeId cannot be parsed, %{public}s ", typeId.c_str());
         return false;
     }
@@ -68,11 +68,11 @@ bool FlexibleType::ParseFlexibleUtd(const std::string &typeId, TypeDescriptorCfg
     return true;
 }
 
-std::string FlexibleType::GenFlexibleUtd(const std::string &mimeType, const std::string &fileExtension,
-                                         const std::string &belongsTo)
+std::string FlexibleType::GenFlexibleUtd(
+    const std::string& mimeType, const std::string& fileExtension, const std::string& belongsTo)
 {
     std::string flexibleUtd = "?";
-    if (!belongsTo.empty() && belongsTo!=DEFAULT_TYPE_ID) {
+    if (!belongsTo.empty() && belongsTo != DEFAULT_TYPE_ID) {
         flexibleUtd += std::to_string(BELONGINGTO_TYPE) + "=" + belongsTo;
     }
     if (!mimeType.empty()) {
@@ -82,11 +82,10 @@ std::string FlexibleType::GenFlexibleUtd(const std::string &mimeType, const std:
         flexibleUtd += ":" + std::to_string(FILE_EXTENTSION) + "=" + fileExtension;
     }
     std::string encodeUtd = Base32::Encode(flexibleUtd);
-    LOG_DEBUG(UDMF_CLIENT, "FlexibleUtd typeId is: %{public}s, encodeUtd is: %{public}s",
-        flexibleUtd.c_str(), encodeUtd.c_str());
+    LOG_DEBUG(UDMF_CLIENT, "FlexibleUtd typeId is: %{public}s, encodeUtd is: %{public}s", flexibleUtd.c_str(),
+        encodeUtd.c_str());
     return FLEXIBLE_TYPE_FLAG + encodeUtd;
 }
 
 } // namespace UDMF
 } // namespace OHOS
-

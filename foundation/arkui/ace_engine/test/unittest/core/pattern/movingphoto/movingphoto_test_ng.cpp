@@ -62,23 +62,23 @@ struct TestProperty {
     std::optional<RefPtr<MovingPhotoController>> movingPhotoController;
 };
 namespace {
-    constexpr bool MUTED_VALUE = false;
-    constexpr ImageFit MOVINGPHOTO_IMAGE_FIT = ImageFit::COVER;
-    constexpr uint32_t MOVINGPHOTO_CHILDREN_NUM = 2;
-    const std::string MOVINGPHOTO_IMAGE_SRC = "common/video.mp4";
-    constexpr float MAX_WIDTH = 400.0f;
-    constexpr float MAX_HEIGHT = 400.0f;
-    constexpr float MP_WIDTH = 300.0f;
-    constexpr float MOVINGPHOTO_HEIGHT = 300.0f;
-    constexpr float SCREEN_WIDTH_SMALL = 500.0f;
-    constexpr float SCREEN_HEIGHT_SMALL = 1000.0f;
-    const SizeF MAX_SIZE(MAX_WIDTH, MAX_HEIGHT);
-    const SizeF MOVINGPHOTO_SIZE(MP_WIDTH, MOVINGPHOTO_HEIGHT);
-    constexpr int32_t SLIDER_INDEX = 2;
-    constexpr int32_t MOVINGPHOTO_NODE_ID_1 = 1;
-    constexpr int32_t MOVINGPHOTO_NODE_ID_2 = 2;
-    TestProperty g_testProperty;
-}
+constexpr bool MUTED_VALUE = false;
+constexpr ImageFit MOVINGPHOTO_IMAGE_FIT = ImageFit::COVER;
+constexpr uint32_t MOVINGPHOTO_CHILDREN_NUM = 2;
+const std::string MOVINGPHOTO_IMAGE_SRC = "common/video.mp4";
+constexpr float MAX_WIDTH = 400.0f;
+constexpr float MAX_HEIGHT = 400.0f;
+constexpr float MP_WIDTH = 300.0f;
+constexpr float MOVINGPHOTO_HEIGHT = 300.0f;
+constexpr float SCREEN_WIDTH_SMALL = 500.0f;
+constexpr float SCREEN_HEIGHT_SMALL = 1000.0f;
+const SizeF MAX_SIZE(MAX_WIDTH, MAX_HEIGHT);
+const SizeF MOVINGPHOTO_SIZE(MP_WIDTH, MOVINGPHOTO_HEIGHT);
+constexpr int32_t SLIDER_INDEX = 2;
+constexpr int32_t MOVINGPHOTO_NODE_ID_1 = 1;
+constexpr int32_t MOVINGPHOTO_NODE_ID_2 = 2;
+TestProperty g_testProperty;
+} // namespace
 
 class MovingphotoTestNg : public testing::Test {
 public:
@@ -174,7 +174,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPropertyTest002, TestSize.Level1)
     CHECK_NULL_VOID(movingPhotoPatternTemp);
     EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(movingPhotoPatternTemp->mediaPlayer_)), IsMediaPlayerValid())
         .WillRepeatedly(Return(false));
-    
+
     /**
      * @tc.steps: step2. set movingphoto properties
      * @tc.expected: step2. set movingphoto properties successfully
@@ -229,7 +229,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoEventTest003, TestSize.Level1)
     auto onErrorEvent = []() {};
     movingphoto.SetOnError(onErrorEvent);
 
-    auto frameNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::MOVING_PHOTO_ETS_TAG);
     auto movingPhotoEventHub = frameNode->GetEventHub<MovingPhotoEventHub>();
     EXPECT_TRUE(movingPhotoEventHub != nullptr);
@@ -239,7 +239,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoEventTest003, TestSize.Level1)
     EXPECT_TRUE(onStart_ != nullptr);
     movingPhotoEventHub->FireFinishEvent();
     auto onFinish_ = movingPhotoEventHub->GetOnFinish();
-    EXPECT_TRUE(onFinish_!= nullptr);
+    EXPECT_TRUE(onFinish_ != nullptr);
     movingPhotoEventHub->FireStopEvent();
     auto onStop_ = movingPhotoEventHub->GetOnStop();
     EXPECT_TRUE(onStop_ != nullptr);
@@ -270,7 +270,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoLayoutAlgorithmTest004, TestSize.Level1)
     EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(movingPhotoPatternTemp->mediaPlayer_)), IsMediaPlayerValid())
         .WillRepeatedly(Return(false));
 
-    auto frameNode =AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto frameNode = AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
     ASSERT_NE(frameNode, nullptr);
     EXPECT_EQ(frameNode->GetTag(), V2::MOVING_PHOTO_ETS_TAG);
     auto movingPhotoLayoutProperty = frameNode->GetLayoutProperty<MovingPhotoLayoutProperty>();
@@ -329,7 +329,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoLayoutAlgorithmTest005, TestSize.Level1)
     auto movingPhotoPatternTemp = AceType::DynamicCast<MovingPhotoPattern>(frameNodeTemp->GetPattern());
     CHECK_NULL_VOID(movingPhotoPatternTemp);
 
-    auto frameNode =AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto frameNode = AceType::Claim(ViewStackProcessor::GetInstance()->GetMainFrameNode());
     ASSERT_NE(frameNode, nullptr);
     EXPECT_EQ(frameNode->GetTag(), V2::MOVING_PHOTO_ETS_TAG);
     auto movingPhotoLayoutProperty = frameNode->GetLayoutProperty<MovingPhotoLayoutProperty>();
@@ -390,12 +390,12 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoLayoutAlgorithmTest005, TestSize.Level1)
  * @tc.desc: Test OnAttachToFrameNode
  * @tc.type: FUNC
  */
-HWTEST_F(MovingphotoTestNg,  MovingPhotoPatternTest006, TestSize.Level1)
+HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest006, TestSize.Level1)
 {
     auto themeManager = AceType::MakeRefPtr<MockThemeManager>();
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<VideoTheme>()));
-    
+
     /**
      * @tc.steps: step1. Create MovingPhoto
      * @tc.expected: step1. Create MovingPhoto successfully
@@ -498,7 +498,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest009, TestSize.Level1)
     auto pattern = frameNode->GetPattern<MovingPhotoPattern>();
     ASSERT_TRUE(pattern);
     auto rawChildNum = static_cast<int32_t>(frameNode->GetChildren().size());
-    
+
     /**
      * @tc.steps: step2. MovingPhoto stop
      * @tc.expected: step3. MovingPhoto stop successfully
@@ -507,8 +507,8 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest009, TestSize.Level1)
     ASSERT_TRUE(movingPhotoEventHub);
     pattern->Stop();
     EXPECT_CALL(*(AceType::DynamicCast<MockMediaPlayer>(pattern->mediaPlayer_)), PrepareAsync())
-                    .WillRepeatedly(Return(-1));
-    
+        .WillRepeatedly(Return(-1));
+
     /**
      * @tc.steps: step3. movingphoto start
      * @tc.expected: step3. movingphoto event create && get children size
@@ -706,9 +706,9 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoNodeTest015, TestSize.Level1)
     EXPECT_TRUE(movingPhotoNode);
     EXPECT_EQ(movingPhotoNode->GetTag(), V2::MOVING_PHOTO_ETS_TAG);
 
-    auto secondMovingPhotoNode = MovingPhotoNode::GetOrCreateMovingPhotoNode(V2::MOVING_PHOTO_ETS_TAG,
-        MOVINGPHOTO_NODE_ID_1, [movingPhotoController]()
-        { return AceType::MakeRefPtr<MovingPhotoPattern>(movingPhotoController); });
+    auto secondMovingPhotoNode =
+        MovingPhotoNode::GetOrCreateMovingPhotoNode(V2::MOVING_PHOTO_ETS_TAG, MOVINGPHOTO_NODE_ID_1,
+            [movingPhotoController]() { return AceType::MakeRefPtr<MovingPhotoPattern>(movingPhotoController); });
     EXPECT_TRUE(secondMovingPhotoNode);
     EXPECT_EQ(movingPhotoNode->GetTag(), secondMovingPhotoNode->GetTag());
     EXPECT_EQ(movingPhotoNode->GetId(), secondMovingPhotoNode->GetId());
@@ -717,9 +717,9 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoNodeTest015, TestSize.Level1)
      * @tc.steps: step2. Create movingPhoto again
      * @tc.expected: step2. Create movingPhoto node3 successfully
      */
-    auto thirdMovingPhotoNode = MovingPhotoNode::GetOrCreateMovingPhotoNode(V2::MOVING_PHOTO_ETS_TAG,
-        MOVINGPHOTO_NODE_ID_2,
-        [movingPhotoController]() { return AceType::MakeRefPtr<MovingPhotoPattern>(movingPhotoController); });
+    auto thirdMovingPhotoNode =
+        MovingPhotoNode::GetOrCreateMovingPhotoNode(V2::MOVING_PHOTO_ETS_TAG, MOVINGPHOTO_NODE_ID_2,
+            [movingPhotoController]() { return AceType::MakeRefPtr<MovingPhotoPattern>(movingPhotoController); });
     EXPECT_TRUE(thirdMovingPhotoNode);
     EXPECT_EQ(movingPhotoNode->GetTag(), thirdMovingPhotoNode->GetTag());
     EXPECT_NE(movingPhotoNode->GetId(), thirdMovingPhotoNode->GetId());
@@ -773,7 +773,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest017, TestSize.Level1)
      */
     MovingPhotoModelNG movingphoto;
     movingphoto.Create(AceType::MakeRefPtr<MovingPhotoController>());
-    auto movingphotoNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto movingphotoNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(movingphotoNode, nullptr);
     auto movingphotoPattern = movingphotoNode->GetPattern<MovingPhotoPattern>();
     ASSERT_NE(movingphotoPattern, nullptr);
@@ -803,7 +803,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest018, TestSize.Level1)
      */
     MovingPhotoModelNG movingphoto;
     movingphoto.Create(AceType::MakeRefPtr<MovingPhotoController>());
-    auto movingphotoNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto movingphotoNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(movingphotoNode, nullptr);
     auto movingphotoPattern = movingphotoNode->GetPattern<MovingPhotoPattern>();
     ASSERT_NE(movingphotoPattern, nullptr);
@@ -862,7 +862,7 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest020, TestSize.Level1)
      */
     MovingPhotoModelNG movingphoto;
     movingphoto.Create(AceType::MakeRefPtr<MovingPhotoController>());
-    auto movingphotoNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto movingphotoNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(movingphotoNode, nullptr);
     auto movingphotoPattern = movingphotoNode->GetPattern<MovingPhotoPattern>();
     ASSERT_NE(movingphotoPattern, nullptr);
@@ -881,4 +881,4 @@ HWTEST_F(MovingphotoTestNg, MovingPhotoPatternTest020, TestSize.Level1)
     ASSERT_TRUE(movingphotoPattern->GetPlayByController());
 }
 
-} //namespace OHOS::Ace::NG
+} // namespace OHOS::Ace::NG

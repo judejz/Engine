@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2023-2023 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2023-2023 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #include "video_sink.h"
 
@@ -82,8 +82,8 @@ int64_t VideoSink::DoSyncWrite(const std::shared_ptr<OHOS::Media::AVBuffer>& buf
         if (syncCenter) {
             uint64_t latency = 0;
             (void)GetLatency(latency);
-            render = syncCenter->UpdateTimeAnchor(nowCt + waitTime, latency, buffer->pts_ - firstPts_,
-                buffer->pts_, buffer->duration_, this);
+            render = syncCenter->UpdateTimeAnchor(
+                nowCt + waitTime, latency, buffer->pts_ - firstPts_, buffer->pts_, buffer->duration_, this);
         }
         lastTimeStamp_ = buffer->pts_ - firstPts_;
     } else {
@@ -142,18 +142,19 @@ int64_t VideoSink::CheckBufferLatenessMayWait(const std::shared_ptr<OHOS::Media:
     FALSE_RETURN_V(syncCenter != nullptr, true);
     auto pts = buffer->pts_ - firstPts_;
     auto ct4Buffer = syncCenter->GetClockTime(pts);
-    MEDIA_LOG_D_SHORT("VideoSink cur pts: " PUBLIC_LOG_D64 " us, ct4Buffer: " PUBLIC_LOG_D64 " us, buf_pts: "
-        PUBLIC_LOG_D64 " us, fixDelay: " PUBLIC_LOG_D64 " us", pts, ct4Buffer, buffer->pts_, fixDelay_);
+    MEDIA_LOG_D_SHORT("VideoSink cur pts: " PUBLIC_LOG_D64 " us, ct4Buffer: " PUBLIC_LOG_D64
+                      " us, buf_pts: " PUBLIC_LOG_D64 " us, fixDelay: " PUBLIC_LOG_D64 " us",
+        pts, ct4Buffer, buffer->pts_, fixDelay_);
     FALSE_RETURN_V(ct4Buffer != Plugins::HST_TIME_NONE, 0);
     int64_t waitTimeUs = 0;
     if (lastBufferTime_ != HST_TIME_NONE && seekFlag_ == false) {
         int64_t thisBufferTime = lastBufferTime_ + pts - lastTimeStamp_;
         int64_t deltaTime = ct4Buffer - thisBufferTime;
         deltaTimeAccu_ = (deltaTimeAccu_ * 9 + deltaTime) / 10; // 9 10 for smoothing
-        if (std::abs(deltaTimeAccu_) < 5 * HST_USECOND) { // 5ms
+        if (std::abs(deltaTimeAccu_) < 5 * HST_USECOND) {       // 5ms
             ct4Buffer = thisBufferTime;
         }
-        MEDIA_LOG_D_SHORT("lastBfTime:" PUBLIC_LOG_D64" us, lastTS:" PUBLIC_LOG_D64, lastBufferTime_, lastTimeStamp_);
+        MEDIA_LOG_D_SHORT("lastBfTime:" PUBLIC_LOG_D64 " us, lastTS:" PUBLIC_LOG_D64, lastBufferTime_, lastTimeStamp_);
     } else {
         seekFlag_ = (seekFlag_ == true) ? false : seekFlag_;
     }
@@ -161,7 +162,7 @@ int64_t VideoSink::CheckBufferLatenessMayWait(const std::shared_ptr<OHOS::Media:
     uint64_t latency = 0;
     GetLatency(latency);
     float speed = GetSpeed(syncCenter->GetPlaybackRate());
-    auto diff = nowCt + (int64_t) latency - ct4Buffer + fixDelay_; // anhor diff
+    auto diff = nowCt + (int64_t)latency - ct4Buffer + fixDelay_;                                    // anhor diff
     auto diff2 = (nowCt - lastClockTime_) - static_cast<int64_t>((buffer->pts_ - lastPts_) / speed); // video diff
     auto diff3 = diff2 - PER_SINK_TIME_THRESHOLD; // video diff with PER_SINK_TIME_THRESHOLD
     if (discardFrameCnt_ + renderFrameCnt_ < VIDEO_SINK_START_FRAME) {
@@ -170,8 +171,8 @@ int64_t VideoSink::CheckBufferLatenessMayWait(const std::shared_ptr<OHOS::Media:
     } else if (diff < 0 && diff2 < SINK_TIME_US_THRESHOLD && diff < diff3) { // per frame render time reduced by 33ms
         diff = diff3;
     }
-    MEDIA_LOG_D_SHORT("VS ct4Bf:" PUBLIC_LOG_D64 "diff:" PUBLIC_LOG_D64 "nowCt:" PUBLIC_LOG_D64, ct4Buffer, diff,
-        nowCt);
+    MEDIA_LOG_D_SHORT(
+        "VS ct4Bf:" PUBLIC_LOG_D64 "diff:" PUBLIC_LOG_D64 "nowCt:" PUBLIC_LOG_D64, ct4Buffer, diff, nowCt);
     if (diff < 0) { // buffer is early, diff < 0 or 0 < diff < 40ms(25Hz) render it
         waitTimeUs = 0 - diff;
         MEDIA_LOG_D_SHORT("buffer is too early waitTimeUs: " PUBLIC_LOG_D64, waitTimeUs);
@@ -194,7 +195,7 @@ void VideoSink::SetSyncCenter(std::shared_ptr<Pipeline::MediaSyncManager> syncCe
     MediaSynchronousSink::Init();
 }
 
-void VideoSink::SetEventReceiver(const std::shared_ptr<EventReceiver> &receiver)
+void VideoSink::SetEventReceiver(const std::shared_ptr<EventReceiver>& receiver)
 {
     this->eventReceiver_ = receiver;
 }
@@ -221,5 +222,5 @@ float VideoSink::GetSpeed(float speed)
     return speed;
 }
 } // namespace Pipeline
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

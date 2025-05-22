@@ -29,7 +29,6 @@
 namespace OHOS {
 namespace NetManagerStandard {
 class NetFactoryResetCallback : public RefBase {
-
 public:
     NetFactoryResetCallback();
     ~NetFactoryResetCallback() {}
@@ -38,14 +37,14 @@ public:
      * @param callback Interface type pointer.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetConnResultCode}.
      */
-    int32_t RegisterNetFactoryResetCallbackAsync(const sptr<INetFactoryResetCallback> &callback);
+    int32_t RegisterNetFactoryResetCallbackAsync(const sptr<INetFactoryResetCallback>& callback);
 
     /**
      * Unregister net factory reset callback.
      * @param callback Interface type pointer.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetConnResultCode}.
      */
-    int32_t UnregisterNetFactoryResetCallbackAsync(const sptr<INetFactoryResetCallback> &callback);
+    int32_t UnregisterNetFactoryResetCallbackAsync(const sptr<INetFactoryResetCallback>& callback);
 
     /**
      * Notify network factory reset.
@@ -54,8 +53,8 @@ public:
     int32_t NotifyNetFactoryResetAsync();
 
 private:
-    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback);
-    int32_t UnregisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback> &callback);
+    int32_t RegisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback);
+    int32_t UnregisterNetFactoryResetCallback(const sptr<INetFactoryResetCallback>& callback);
     int32_t NotifyNetFactoryReset();
 
 private:

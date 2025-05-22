@@ -41,23 +41,24 @@ public:
     }
     void Init();
     void DispatchConcurrencyEventWithSessionId(uint32_t sessionID) override;
-    int32_t SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject> &object);
+    int32_t SetAudioConcurrencyCallback(const uint32_t sessionID, const sptr<IRemoteObject>& object);
     int32_t UnsetAudioConcurrencyCallback(const uint32_t sessionID);
     void SetCallbackHandler(std::shared_ptr<AudioPolicyServerHandler> handler);
     int32_t ActivateAudioConcurrency(AudioPipeType incomingPipeType,
-        const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos,
-        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos);
+        const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos,
+        const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos);
+
 private:
     // Inner class for death handler
     class AudioConcurrencyDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
         explicit AudioConcurrencyDeathRecipient(
-            const std::shared_ptr<AudioConcurrencyService> &service, uint32_t sessionID);
+            const std::shared_ptr<AudioConcurrencyService>& service, uint32_t sessionID);
         virtual ~AudioConcurrencyDeathRecipient() = default;
 
         DISALLOW_COPY_AND_MOVE(AudioConcurrencyDeathRecipient);
 
-        void OnRemoteDied(const wptr<IRemoteObject> &remote);
+        void OnRemoteDied(const wptr<IRemoteObject>& remote);
 
     private:
         const std::weak_ptr<AudioConcurrencyService> service_;
@@ -66,8 +67,8 @@ private:
     // Inner class for callback
     class AudioConcurrencyClient {
     public:
-        explicit AudioConcurrencyClient(const std::shared_ptr<AudioConcurrencyCallback> &callback,
-            const sptr<IRemoteObject> &object, const sptr<AudioConcurrencyDeathRecipient> &deathRecipient,
+        explicit AudioConcurrencyClient(const std::shared_ptr<AudioConcurrencyCallback>& callback,
+            const sptr<IRemoteObject>& object, const sptr<AudioConcurrencyDeathRecipient>& deathRecipient,
             uint32_t sessionID);
         virtual ~AudioConcurrencyClient();
 

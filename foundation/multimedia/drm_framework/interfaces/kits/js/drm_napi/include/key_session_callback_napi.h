@@ -32,9 +32,9 @@ public:
     virtual ~MediaKeySessionCallbackNapi();
     void SetCallbackReference(const std::string eventType, std::shared_ptr<AutoRef> callbackPair);
     void ClearCallbackReference(const std::string eventType);
-    void SendEvent(const std::string &event, int32_t extra, const std::vector<uint8_t> &data) override;
-    void SendEventKeyChanged(std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable,
-        bool hasNewGoodLicense) override;
+    void SendEvent(const std::string& event, int32_t extra, const std::vector<uint8_t>& data) override;
+    void SendEventKeyChanged(
+        std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, bool hasNewGoodLicense) override;
 
 private:
     struct MediaKeySessionJsCallback {
@@ -44,10 +44,10 @@ private:
         DrmKeysChangeEventParame keysChangeParame;
     };
 
-    static void WorkCallbackStateChangeDone(uv_work_t *work, int status);
-    static void WorkCallbackInterruptDone(uv_work_t *work, int status);
-    void OnJsCallbackInterrupt(std::unique_ptr<MediaKeySessionJsCallback> &jsCb);
-    void OnJsCallbackStateChange(std::unique_ptr<MediaKeySessionJsCallback> &jsCb);
+    static void WorkCallbackStateChangeDone(uv_work_t* work, int status);
+    static void WorkCallbackInterruptDone(uv_work_t* work, int status);
+    void OnJsCallbackInterrupt(std::unique_ptr<MediaKeySessionJsCallback>& jsCb);
+    void OnJsCallbackStateChange(std::unique_ptr<MediaKeySessionJsCallback>& jsCb);
 
     napi_env env_ = nullptr;
     std::mutex mutex_;
@@ -55,6 +55,5 @@ private:
 };
 } // namespace DrmStandard
 } // namespace OHOS
-
 
 #endif

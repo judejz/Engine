@@ -28,9 +28,9 @@ namespace OHOS {
 namespace AppExecFwk {
 namespace {
 // Help to insert events into the event queue sorted by handle time.
-inline void InsertEventsLocked(std::list<InnerEvent::Pointer> &events, InnerEvent::Pointer &event)
+inline void InsertEventsLocked(std::list<InnerEvent::Pointer>& events, InnerEvent::Pointer& event)
 {
-    auto f = [](const InnerEvent::Pointer &first, const InnerEvent::Pointer &second) {
+    auto f = [](const InnerEvent::Pointer& first, const InnerEvent::Pointer& second) {
         if (!first || !second) {
             return false;
         }
@@ -42,8 +42,8 @@ inline void InsertEventsLocked(std::list<InnerEvent::Pointer> &events, InnerEven
 
 // Help to remove file descriptor listeners.
 template<typename T>
-void RemoveFileDescriptorListenerLocked(std::map<int32_t, std::shared_ptr<FileDescriptorListener>> &listeners,
-    const std::shared_ptr<IoWaiter> &ioWaiter, const T &filter)
+void RemoveFileDescriptorListenerLocked(std::map<int32_t, std::shared_ptr<FileDescriptorListener>>& listeners,
+    const std::shared_ptr<IoWaiter>& ioWaiter, const T& filter)
 {
     if (!ioWaiter) {
         return;
@@ -59,11 +59,11 @@ void RemoveFileDescriptorListenerLocked(std::map<int32_t, std::shared_ptr<FileDe
 }
 
 // Help to check whether there is a valid event in list and update wake up time.
-inline bool CheckEventInListLocked(const std::list<InnerEvent::Pointer> &events, const InnerEvent::TimePoint &now,
-    InnerEvent::TimePoint &nextWakeUpTime)
+inline bool CheckEventInListLocked(const std::list<InnerEvent::Pointer>& events, const InnerEvent::TimePoint& now,
+    InnerEvent::TimePoint& nextWakeUpTime)
 {
     if (!events.empty()) {
-        const auto &handleTime = events.front()->GetHandleTime();
+        const auto& handleTime = events.front()->GetHandleTime();
         if (handleTime < nextWakeUpTime) {
             nextWakeUpTime = handleTime;
             return handleTime <= now;
@@ -73,18 +73,17 @@ inline bool CheckEventInListLocked(const std::list<InnerEvent::Pointer> &events,
     return false;
 }
 
-inline InnerEvent::Pointer PopFrontEventFromListLocked(std::list<InnerEvent::Pointer> &events)
+inline InnerEvent::Pointer PopFrontEventFromListLocked(std::list<InnerEvent::Pointer>& events)
 {
     InnerEvent::Pointer event = std::move(events.front());
     events.pop_front();
     return event;
 }
-}  // unnamed namespace
+} // unnamed namespace
 
-EventQueue::EventQueue() : ioWaiter_(std::make_shared<NoneIoWaiter>())
-{}
+EventQueue::EventQueue() : ioWaiter_(std::make_shared<NoneIoWaiter>()) {}
 
-EventQueue::EventQueue(const std::shared_ptr<IoWaiter> &ioWaiter)
+EventQueue::EventQueue(const std::shared_ptr<IoWaiter>& ioWaiter)
     : ioWaiter_(ioWaiter ? ioWaiter : std::make_shared<NoneIoWaiter>())
 {
     if (ioWaiter_->SupportListeningFileDescriptor()) {
@@ -100,7 +99,7 @@ EventQueue::~EventQueue()
     usable_.store(false);
 }
 
-void EventQueue::Insert(InnerEvent::Pointer &event, Priority priority)
+void EventQueue::Insert(InnerEvent::Pointer& event, Priority priority)
 {
     if (!event) {
         HILOGE("Insert: Could not insert an invalid event");
@@ -137,12 +136,12 @@ void EventQueue::Insert(InnerEvent::Pointer &event, Priority priority)
 void EventQueue::RemoveOrphan()
 {
     // Remove all events which lost its owner.
-    auto filter = [](const InnerEvent::Pointer &p) { return !p->GetOwner(); };
+    auto filter = [](const InnerEvent::Pointer& p) { return !p->GetOwner(); };
 
     Remove(filter);
 
     // Remove all listeners which lost its owner.
-    auto listenerFilter = [](const std::shared_ptr<FileDescriptorListener> &listener) {
+    auto listenerFilter = [](const std::shared_ptr<FileDescriptorListener>& listener) {
         if (!listener) {
             return true;
         }
@@ -156,40 +155,40 @@ void EventQueue::RemoveOrphan()
     RemoveFileDescriptorListenerLocked(listeners_, ioWaiter_, listenerFilter);
 }
 
-void EventQueue::Remove(const std::shared_ptr<EventHandler> &owner)
+void EventQueue::Remove(const std::shared_ptr<EventHandler>& owner)
 {
     if (!owner) {
         HILOGE("Remove: Invalid owner");
         return;
     }
 
-    auto filter = [&owner](const InnerEvent::Pointer &p) { return (p->GetOwner() == owner); };
+    auto filter = [&owner](const InnerEvent::Pointer& p) { return (p->GetOwner() == owner); };
 
     Remove(filter);
 }
 
-void EventQueue::Remove(const std::shared_ptr<EventHandler> &owner, uint32_t innerEventId)
+void EventQueue::Remove(const std::shared_ptr<EventHandler>& owner, uint32_t innerEventId)
 {
     if (!owner) {
         HILOGE("Remove: Invalid owner");
         return;
     }
 
-    auto filter = [&owner, innerEventId](const InnerEvent::Pointer &p) {
+    auto filter = [&owner, innerEventId](const InnerEvent::Pointer& p) {
         return (!p->HasTask()) && (p->GetOwner() == owner) && (p->GetInnerEventId() == innerEventId);
     };
 
     Remove(filter);
 }
 
-void EventQueue::Remove(const std::shared_ptr<EventHandler> &owner, uint32_t innerEventId, int64_t param)
+void EventQueue::Remove(const std::shared_ptr<EventHandler>& owner, uint32_t innerEventId, int64_t param)
 {
     if (!owner) {
         HILOGE("Remove: Invalid owner");
         return;
     }
 
-    auto filter = [&owner, innerEventId, param](const InnerEvent::Pointer &p) {
+    auto filter = [&owner, innerEventId, param](const InnerEvent::Pointer& p) {
         return (!p->HasTask()) && (p->GetOwner() == owner) && (p->GetInnerEventId() == innerEventId) &&
                (p->GetParam() == param);
     };
@@ -197,21 +196,21 @@ void EventQueue::Remove(const std::shared_ptr<EventHandler> &owner, uint32_t inn
     Remove(filter);
 }
 
-void EventQueue::Remove(const std::shared_ptr<EventHandler> &owner, const std::string &name)
+void EventQueue::Remove(const std::shared_ptr<EventHandler>& owner, const std::string& name)
 {
     if ((!owner) || (name.empty())) {
         HILOGE("Remove: Invalid owner or task name");
         return;
     }
 
-    auto filter = [&owner, &name](const InnerEvent::Pointer &p) {
+    auto filter = [&owner, &name](const InnerEvent::Pointer& p) {
         return (p->HasTask()) && (p->GetOwner() == owner) && (p->GetTaskName() == name);
     };
 
     Remove(filter);
 }
 
-void EventQueue::Remove(const RemoveFilter &filter)
+void EventQueue::Remove(const RemoveFilter& filter)
 {
     std::lock_guard<std::mutex> lock(queueLock_);
     if (!usable_.load()) {
@@ -223,31 +222,31 @@ void EventQueue::Remove(const RemoveFilter &filter)
     idleEvents_.remove_if(filter);
 }
 
-bool EventQueue::HasInnerEvent(const std::shared_ptr<EventHandler> &owner, uint32_t innerEventId)
+bool EventQueue::HasInnerEvent(const std::shared_ptr<EventHandler>& owner, uint32_t innerEventId)
 {
     if (!owner) {
         HILOGE("HasInnerEvent: Invalid owner");
         return false;
     }
-    auto filter = [&owner, innerEventId](const InnerEvent::Pointer &p) {
+    auto filter = [&owner, innerEventId](const InnerEvent::Pointer& p) {
         return (!p->HasTask()) && (p->GetOwner() == owner) && (p->GetInnerEventId() == innerEventId);
     };
     return HasInnerEvent(filter);
 }
 
-bool EventQueue::HasInnerEvent(const std::shared_ptr<EventHandler> &owner, int64_t param)
+bool EventQueue::HasInnerEvent(const std::shared_ptr<EventHandler>& owner, int64_t param)
 {
     if (!owner) {
         HILOGE("HasInnerEvent: Invalid owner");
         return false;
     }
-    auto filter = [&owner, param](const InnerEvent::Pointer &p) {
+    auto filter = [&owner, param](const InnerEvent::Pointer& p) {
         return (!p->HasTask()) && (p->GetOwner() == owner) && (p->GetParam() == param);
     };
     return HasInnerEvent(filter);
 }
 
-bool EventQueue::HasInnerEvent(const HasFilter &filter)
+bool EventQueue::HasInnerEvent(const HasFilter& filter)
 {
     std::lock_guard<std::mutex> lock(queueLock_);
     if (!usable_.load()) {
@@ -264,7 +263,7 @@ bool EventQueue::HasInnerEvent(const HasFilter &filter)
     return iter != idleEvents_.end();
 }
 
-InnerEvent::Pointer EventQueue::PickEventLocked(const InnerEvent::TimePoint &now, InnerEvent::TimePoint &nextWakeUpTime)
+InnerEvent::Pointer EventQueue::PickEventLocked(const InnerEvent::TimePoint& now, InnerEvent::TimePoint& nextWakeUpTime)
 {
     uint32_t priorityIndex = SUB_EVENT_QUEUE_NUM;
     for (uint32_t i = 0; i < SUB_EVENT_QUEUE_NUM; ++i) {
@@ -275,7 +274,7 @@ InnerEvent::Pointer EventQueue::PickEventLocked(const InnerEvent::TimePoint &now
 
         // Check whether any event in higher priority need to be distributed.
         if (priorityIndex < SUB_EVENT_QUEUE_NUM) {
-            SubEventQueue &subQueue = subEventQueues_[priorityIndex];
+            SubEventQueue& subQueue = subEventQueues_[priorityIndex];
             // Check whether enough events in higher priority queue are handled continuously.
             if (subQueue.handledEventsCount < subQueue.maxHandledEventsCount) {
                 subQueue.handledEventsCount++;
@@ -300,7 +299,7 @@ InnerEvent::Pointer EventQueue::PickEventLocked(const InnerEvent::TimePoint &now
     return PopFrontEventFromListLocked(subEventQueues_[priorityIndex].queue);
 }
 
-InnerEvent::Pointer EventQueue::GetExpiredEventLocked(InnerEvent::TimePoint &nextExpiredTime)
+InnerEvent::Pointer EventQueue::GetExpiredEventLocked(InnerEvent::TimePoint& nextExpiredTime)
 {
     auto now = InnerEvent::Clock::now();
     wakeUpTime_ = InnerEvent::TimePoint::max();
@@ -319,7 +318,7 @@ InnerEvent::Pointer EventQueue::GetExpiredEventLocked(InnerEvent::TimePoint &nex
     }
 
     if (!idleEvents_.empty()) {
-        const auto &idleEvent = idleEvents_.front();
+        const auto& idleEvent = idleEvents_.front();
 
         // Return the idle event that has been sent before time stamp and reaches its handle time.
         if ((idleEvent->GetSendTime() <= idleTimeStamp_) && (idleEvent->GetHandleTime() <= now)) {
@@ -348,20 +347,18 @@ InnerEvent::Pointer EventQueue::GetEvent()
     return InnerEvent::Pointer(nullptr, nullptr);
 }
 
-InnerEvent::Pointer EventQueue::GetExpiredEvent(InnerEvent::TimePoint &nextExpiredTime)
+InnerEvent::Pointer EventQueue::GetExpiredEvent(InnerEvent::TimePoint& nextExpiredTime)
 {
     std::unique_lock<std::mutex> lock(queueLock_);
     return GetExpiredEventLocked(nextExpiredTime);
 }
 
 ErrCode EventQueue::AddFileDescriptorListener(
-    int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener> &listener)
+    int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener>& listener)
 {
     if ((fileDescriptor < 0) || ((events & FILE_DESCRIPTOR_EVENTS_MASK) == 0) || (!listener)) {
-        HILOGE("AddFileDescriptorListener(%{public}d, %{public}u, %{public}s): Invalid parameter",
-            fileDescriptor,
-            events,
-            listener ? "valid" : "null");
+        HILOGE("AddFileDescriptorListener(%{public}d, %{public}u, %{public}s): Invalid parameter", fileDescriptor,
+            events, listener ? "valid" : "null");
         return EVENT_HANDLER_ERR_INVALID_PARAM;
     }
 
@@ -388,14 +385,14 @@ ErrCode EventQueue::AddFileDescriptorListener(
     return ERR_OK;
 }
 
-void EventQueue::RemoveFileDescriptorListener(const std::shared_ptr<EventHandler> &owner)
+void EventQueue::RemoveFileDescriptorListener(const std::shared_ptr<EventHandler>& owner)
 {
     if (!owner) {
         HILOGE("RemoveFileDescriptorListener: Invalid owner");
         return;
     }
 
-    auto listenerFilter = [&owner](const std::shared_ptr<FileDescriptorListener> &listener) {
+    auto listenerFilter = [&owner](const std::shared_ptr<FileDescriptorListener>& listener) {
         if (!listener) {
             return false;
         }
@@ -444,7 +441,7 @@ void EventQueue::Finish()
     ioWaiter_->NotifyAll();
 }
 
-void EventQueue::WaitUntilLocked(const InnerEvent::TimePoint &when, std::unique_lock<std::mutex> &lock)
+void EventQueue::WaitUntilLocked(const InnerEvent::TimePoint& when, std::unique_lock<std::mutex>& lock)
 {
     // Get a temp reference of IO waiter, otherwise it maybe released while waiting.
     auto ioWaiterHolder = ioWaiter_;
@@ -533,13 +530,13 @@ bool EventQueue::EnsureIoWaiterSupportListerningFileDescriptorLocked()
     return true;
 }
 
-void EventQueue::Dump(Dumper &dumper)
+void EventQueue::Dump(Dumper& dumper)
 {
     std::lock_guard<std::mutex> lock(queueLock_);
     if (!usable_.load()) {
         return;
     }
-    std::string priority[] = {"Immediate", "High", "Low"};
+    std::string priority[] = { "Immediate", "High", "Low" };
     uint32_t total = 0;
     for (uint32_t i = 0; i < SUB_EVENT_QUEUE_NUM; ++i) {
         uint32_t n = 0;
@@ -571,17 +568,17 @@ void EventQueue::DumpQueueInfo(std::string& queueInfo)
     if (!usable_.load()) {
         return;
     }
-    std::string priority[] = {"Immediate", "High", "Low"};
+    std::string priority[] = { "Immediate", "High", "Low" };
     uint32_t total = 0;
     for (uint32_t i = 0; i < SUB_EVENT_QUEUE_NUM; ++i) {
         uint32_t n = 0;
-        queueInfo +=  "            " + priority[i] + " priority event queue:" + LINE_SEPARATOR;
+        queueInfo += "            " + priority[i] + " priority event queue:" + LINE_SEPARATOR;
         for (auto it = subEventQueues_[i].queue.begin(); it != subEventQueues_[i].queue.end(); ++it) {
             ++n;
-            queueInfo +=  "            No." + std::to_string(n) + " : " + (*it)->Dump();
+            queueInfo += "            No." + std::to_string(n) + " : " + (*it)->Dump();
             ++total;
         }
-        queueInfo +=  "              Total size of " + priority[i] + " events : " + std::to_string(n) + LINE_SEPARATOR;
+        queueInfo += "              Total size of " + priority[i] + " events : " + std::to_string(n) + LINE_SEPARATOR;
     }
 
     queueInfo += "            Idle priority event queue:" + LINE_SEPARATOR;
@@ -617,5 +614,5 @@ bool EventQueue::IsQueueEmpty()
 
     return idleEvents_.size() == 0;
 }
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS

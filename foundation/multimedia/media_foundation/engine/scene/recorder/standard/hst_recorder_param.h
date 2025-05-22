@@ -21,7 +21,7 @@ namespace OHOS {
 namespace Media {
 namespace Record {
 struct HstRecParam {
-    int32_t srcId {-1};
+    int32_t srcId { -1 };
     RecorderPublicParamType stdParamType {};
     Plugin::ValueType val;
     template<typename T>
@@ -33,7 +33,7 @@ struct HstRecParam {
         return Plugin::AnyCast<T>(&val);
     }
 };
-} // Record
-} // Media
-} // OHOS
+} // namespace Record
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_SCENE_RECORDER_STD_HST_REC_PARAM_H

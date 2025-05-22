@@ -27,8 +27,8 @@ class NapiCapturerPositionCallback : public CapturerPositionCallback {
 public:
     explicit NapiCapturerPositionCallback(napi_env env);
     virtual ~NapiCapturerPositionCallback();
-    void SaveCallbackReference(const std::string &callbackName, napi_value args);
-    void OnMarkReached(const int64_t &framePosition) override;
+    void SaveCallbackReference(const std::string& callbackName, napi_value args);
+    void OnMarkReached(const int64_t& framePosition) override;
 
 private:
     struct CapturerPositionJsCallback {
@@ -37,13 +37,13 @@ private:
         int64_t position = 0;
     };
 
-    static void WorkPositionCallbackDone(uv_work_t *work, int status);
-    void OnJsCapturerPositionCallback(std::unique_ptr<CapturerPositionJsCallback> &jsCb);
+    static void WorkPositionCallbackDone(uv_work_t* work, int status);
+    void OnJsCapturerPositionCallback(std::unique_ptr<CapturerPositionJsCallback>& jsCb);
 
     std::mutex mutex_;
     napi_env env_ = nullptr;
     std::shared_ptr<AutoRef> capturerPositionCallback_ = nullptr;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_CAPTURER_POSITION_CALLBACK_H */

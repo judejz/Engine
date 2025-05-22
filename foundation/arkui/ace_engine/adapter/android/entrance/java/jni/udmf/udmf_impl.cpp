@@ -214,8 +214,7 @@ int32_t UdmfClientImpl::getGroupId()
 {
     return groupId_++;
 }
-void UdmfClientImpl::AddSpanStringRecord(
-    const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data)
+void UdmfClientImpl::AddSpanStringRecord(const RefPtr<UnifiedData>& unifiedData, std::vector<uint8_t>& data)
 {
     return;
 }

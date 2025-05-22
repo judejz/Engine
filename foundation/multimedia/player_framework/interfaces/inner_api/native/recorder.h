@@ -225,8 +225,8 @@ enum RecorderInfoType : int32_t {
     /** warnings, and the err code passed by the 'extra' argument, the code see "MediaServiceErrCode". */
     RECORDER_INFO_INTERNEL_WARNING,
 
-     /** extend info start,The extension information code agreed upon by the plug-in and
-         the application will be transparently transmitted by the service. */
+    /** extend info start,The extension information code agreed upon by the plug-in and
+        the application will be transparently transmitted by the service. */
     RECORDER_INFO_EXTEND_START = 0X10000,
 };
 
@@ -240,8 +240,8 @@ enum RecorderErrorType : int32_t {
     /* internal errors, error code passed by the errorCode, and definition see "MediaServiceErrCode" */
     RECORDER_ERROR_INTERNAL,
 
-     /** extend error start,The extension error code agreed upon by the plug-in and
-         the application will be transparently transmitted by the service. */
+    /** extend error start,The extension error code agreed upon by the plug-in and
+        the application will be transparently transmitted by the service. */
     RECORDER_ERROR_EXTEND_START = 0X10000,
 };
 
@@ -250,13 +250,12 @@ struct AudioCapturerInfo {
     int32_t capturerFlags;
 
     AudioCapturerInfo() = default;
-    ~AudioCapturerInfo()= default;
-    bool Marshalling(Parcel &parcel) const
+    ~AudioCapturerInfo() = default;
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(sourceType)
-            && parcel.WriteInt32(capturerFlags);
+        return parcel.WriteInt32(sourceType) && parcel.WriteInt32(capturerFlags);
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         sourceType = parcel.ReadInt32();
         capturerFlags = parcel.ReadInt32();
@@ -271,7 +270,7 @@ struct DeviceStreamInfo {
 
     DeviceStreamInfo() = default;
 
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
         if (!parcel.WriteInt32(encoding)) {
             return false;
@@ -283,7 +282,7 @@ struct DeviceStreamInfo {
         if (!parcel.WriteUint64(size)) {
             return false;
         }
-        for (const auto &i : samplingRate) {
+        for (const auto& i : samplingRate) {
             if (!parcel.WriteInt32(i)) {
                 return false;
             }
@@ -292,14 +291,14 @@ struct DeviceStreamInfo {
         if (!parcel.WriteUint64(size)) {
             return false;
         }
-        for (const auto &i : channels) {
+        for (const auto& i : channels) {
             if (!parcel.WriteInt32(i)) {
                 return false;
             }
         }
         return true;
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         encoding = parcel.ReadInt32();
         format = parcel.ReadInt32();
@@ -338,23 +337,16 @@ struct DeviceInfo {
 
     DeviceInfo() = default;
     ~DeviceInfo() = default;
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(deviceType)
-            && parcel.WriteInt32(deviceRole)
-            && parcel.WriteInt32(deviceId)
-            && parcel.WriteInt32(channelMasks)
-            && parcel.WriteInt32(channelIndexMasks)
-            && parcel.WriteString(deviceName)
-            && parcel.WriteString(macAddress)
-            && audioStreamInfo.Marshalling(parcel)
-            && parcel.WriteString(networkId)
-            && parcel.WriteString(displayName)
-            && parcel.WriteInt32(interruptGroupId)
-            && parcel.WriteInt32(volumeGroupId)
-            && parcel.WriteBool(isLowLatencyDevice);
+        return parcel.WriteInt32(deviceType) && parcel.WriteInt32(deviceRole) && parcel.WriteInt32(deviceId) &&
+               parcel.WriteInt32(channelMasks) && parcel.WriteInt32(channelIndexMasks) &&
+               parcel.WriteString(deviceName) && parcel.WriteString(macAddress) &&
+               audioStreamInfo.Marshalling(parcel) && parcel.WriteString(networkId) &&
+               parcel.WriteString(displayName) && parcel.WriteInt32(interruptGroupId) &&
+               parcel.WriteInt32(volumeGroupId) && parcel.WriteBool(isLowLatencyDevice);
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         deviceType = parcel.ReadInt32();
         deviceRole = parcel.ReadInt32();
@@ -373,7 +365,7 @@ struct DeviceInfo {
 };
 /**
  * same as AudioCapturerChangeInfo in audio_info.h
-*/
+ */
 class AudioRecorderChangeInfo {
 public:
     int32_t createrUID;
@@ -385,24 +377,19 @@ public:
     DeviceInfo inputDeviceInfo;
     bool muted;
 
-    AudioRecorderChangeInfo(const AudioRecorderChangeInfo &audioRecorderChangeInfo)
+    AudioRecorderChangeInfo(const AudioRecorderChangeInfo& audioRecorderChangeInfo)
     {
         *this = audioRecorderChangeInfo;
     }
     AudioRecorderChangeInfo() = default;
     ~AudioRecorderChangeInfo() = default;
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(createrUID)
-            && parcel.WriteInt32(clientUID)
-            && parcel.WriteInt32(sessionId)
-            && parcel.WriteInt32(clientPid)
-            && capturerInfo.Marshalling(parcel)
-            && parcel.WriteInt32(capturerState)
-            && inputDeviceInfo.Marshalling(parcel)
-            && parcel.WriteBool(muted);
+        return parcel.WriteInt32(createrUID) && parcel.WriteInt32(clientUID) && parcel.WriteInt32(sessionId) &&
+               parcel.WriteInt32(clientPid) && capturerInfo.Marshalling(parcel) && parcel.WriteInt32(capturerState) &&
+               inputDeviceInfo.Marshalling(parcel) && parcel.WriteBool(muted);
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         createrUID = parcel.ReadInt32();
         clientUID = parcel.ReadInt32();
@@ -427,7 +414,7 @@ struct userLocation {
  * @param genre the metadata to retrieve the content type or genre of the data
  * @param location geo location information from user
  * @param customInfo Custom parameter key-value map from user
-*/
+ */
 struct AVMetadata {
     std::string videoOrientation;
     std::string genre;
@@ -473,12 +460,12 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual void OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo)
+    virtual void OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo)
     {
         (void)audioRecorderChangeInfo;
     }
-    
-    virtual void OnPhotoAssertAvailable(const std::string &uri)
+
+    virtual void OnPhotoAssertAvailable(const std::string& uri)
     {
         (void)uri;
     }
@@ -506,7 +493,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetVideoSource(VideoSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetVideoSource(VideoSourceType source, int32_t& sourceId) = 0;
 
     /**
      * @brief Sets the audio source for recording.
@@ -519,7 +506,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetAudioSource(AudioSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetAudioSource(AudioSourceType source, int32_t& sourceId) = 0;
 
     /**
      * Unsupported App Usage.
@@ -533,7 +520,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetDataSource(DataSourceType dataType, int32_t &sourceId) = 0;
+    virtual int32_t SetDataSource(DataSourceType dataType, int32_t& sourceId) = 0;
 
     /**
      * @brief Sets a meta source for recording.
@@ -547,7 +534,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetMetaSource(MetaSourceType source, int32_t &sourceId) = 0;
+    virtual int32_t SetMetaSource(MetaSourceType source, int32_t& sourceId) = 0;
 
     /**
      * @brief Sets a meta track configurations for recording.
@@ -855,7 +842,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback) = 0;
+    virtual int32_t SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback) = 0;
 
     /**
      * @brief Custom parameter
@@ -863,13 +850,13 @@ public:
      * @param userMeta The user Custom Parameters
      * @return Returns {@link SUCCESS} if the setting is successful; returns an error code defined
      * in {@link media_errors.h} otherwise.
-    */
-    virtual int32_t SetUserCustomInfo(Meta &userCustomInfo) = 0;
+     */
+    virtual int32_t SetUserCustomInfo(Meta& userCustomInfo) = 0;
 
     /**
      * @brief Genre
-    */
-    virtual int32_t SetGenre(std::string &genre) = 0;
+     */
+    virtual int32_t SetGenre(std::string& genre) = 0;
 
     /**
      * @brief Prepares for recording.
@@ -905,9 +892,9 @@ public:
     virtual int32_t Pause() = 0;
 
     /**
-    * @brief Resumes recording.
-    *
-    * You can call this function to resume recording after {@link Pause} is called.
+     * @brief Resumes recording.
+     *
+     * You can call this function to resume recording after {@link Pause} is called.
      *
      * @return Returns {@link MSERR_OK} if the recording is resumed; returns an error code otherwise.
      * @since 1.0
@@ -980,15 +967,15 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetParameter(int32_t sourceId, const Format &format) = 0;
+    virtual int32_t SetParameter(int32_t sourceId, const Format& format) = 0;
 
-    virtual int32_t GetAVRecorderConfig(ConfigMap &configMap) = 0;
+    virtual int32_t GetAVRecorderConfig(ConfigMap& configMap) = 0;
 
-    virtual int32_t GetLocation(Location &location) = 0;
+    virtual int32_t GetLocation(Location& location) = 0;
 
-    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo) = 0;
+    virtual int32_t GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo) = 0;
 
-    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo) = 0;
+    virtual int32_t GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo) = 0;
 
     virtual int32_t GetMaxAmplitude() = 0;
 };

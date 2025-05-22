@@ -31,7 +31,7 @@
 #include "native_window.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "NativeVideoEncoder"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "NativeVideoEncoder" };
 constexpr size_t MAX_TEMPNUM = 64;
 
 using namespace OHOS::MediaAVCodec;
@@ -39,17 +39,16 @@ using namespace OHOS::Media;
 class NativeVideoEncoderCallback;
 
 struct VideoEncoderObject : public OH_AVCodec {
-    explicit VideoEncoderObject(const std::shared_ptr<AVCodecVideoEncoder> &encoder)
+    explicit VideoEncoderObject(const std::shared_ptr<AVCodecVideoEncoder>& encoder)
         : OH_AVCodec(AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER), videoEncoder_(encoder)
-    {
-    }
+    {}
     ~VideoEncoderObject() = default;
 
     void ClearBufferList();
     void StopCallback();
-    void FormatToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVFormat>> &tempMap);
-    void BufferToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVBuffer>> &tempMap);
-    void MemoryToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVMemory>> &tempMap);
+    void FormatToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVFormat>>& tempMap);
+    void BufferToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVBuffer>>& tempMap);
+    void MemoryToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVMemory>>& tempMap);
 
     const std::shared_ptr<AVCodecVideoEncoder> videoEncoder_;
     std::queue<OHOS::sptr<MFObjectMagic>> tempList_;
@@ -70,20 +69,17 @@ class NativeVideoEncoderCallback : public AVCodecCallback,
                                    public MediaCodecCallback,
                                    public MediaCodecParameterCallback {
 public:
-    NativeVideoEncoderCallback(OH_AVCodec *codec, struct OH_AVCodecAsyncCallback cb, void *userData)
+    NativeVideoEncoderCallback(OH_AVCodec* codec, struct OH_AVCodecAsyncCallback cb, void* userData)
         : codec_(codec), asyncCallback_(cb), userData_(userData)
-    {
-    }
+    {}
 
-    NativeVideoEncoderCallback(OH_AVCodec *codec, OH_VideoEncoder_OnNeedInputParameter onInputParameter, void *userData)
+    NativeVideoEncoderCallback(OH_AVCodec* codec, OH_VideoEncoder_OnNeedInputParameter onInputParameter, void* userData)
         : codec_(codec), onInputParameter_(onInputParameter), paramUserData_(userData)
-    {
-    }
+    {}
 
-    NativeVideoEncoderCallback(OH_AVCodec *codec, struct OH_AVCodecCallback cb, void *userData)
+    NativeVideoEncoderCallback(OH_AVCodec* codec, struct OH_AVCodecCallback cb, void* userData)
         : codec_(codec), callback_(cb), userData_(userData)
-    {
-    }
+    {}
     virtual ~NativeVideoEncoderCallback() = default;
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override
@@ -102,21 +98,21 @@ public:
         }
     }
 
-    void OnOutputFormatChanged(const Format &format) override
+    void OnOutputFormatChanged(const Format& format) override
     {
         std::shared_lock<std::shared_mutex> lock(mutex_);
 
         CHECK_AND_RETURN_LOG(codec_ != nullptr, "Codec is nullptr");
         CHECK_AND_RETURN_LOG(codec_->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, "Codec magic error!");
-        CHECK_AND_RETURN_LOG(asyncCallback_.onStreamChanged != nullptr || callback_.onStreamChanged != nullptr,
-                             "Callback is nullptr");
+        CHECK_AND_RETURN_LOG(
+            asyncCallback_.onStreamChanged != nullptr || callback_.onStreamChanged != nullptr, "Callback is nullptr");
         OHOS::sptr<OH_AVFormat> object = new (std::nothrow) OH_AVFormat(format);
         CHECK_AND_RETURN_LOG(object != nullptr, "OH_AVFormat create failed");
         // The object lifecycle is controlled by the current function stack
         if (asyncCallback_.onStreamChanged != nullptr) {
-            asyncCallback_.onStreamChanged(codec_, reinterpret_cast<OH_AVFormat *>(object.GetRefPtr()), userData_);
+            asyncCallback_.onStreamChanged(codec_, reinterpret_cast<OH_AVFormat*>(object.GetRefPtr()), userData_);
         } else if (callback_.onStreamChanged != nullptr) {
-            callback_.onStreamChanged(codec_, reinterpret_cast<OH_AVFormat *>(object.GetRefPtr()), userData_);
+            callback_.onStreamChanged(codec_, reinterpret_cast<OH_AVFormat*>(object.GetRefPtr()), userData_);
         }
     }
 
@@ -128,19 +124,19 @@ public:
         CHECK_AND_RETURN_LOG(codec_->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, "Codec magic error!");
         CHECK_AND_RETURN_LOG(asyncCallback_.onNeedInputData != nullptr, "Callback is nullptr");
 
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec_);
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec_);
         CHECK_AND_RETURN_LOG(videoEncObj->videoEncoder_ != nullptr, "Context video encoder is nullptr!");
 
         if (videoEncObj->isEOS_.load() || videoEncObj->isInputSurfaceMode_) {
             AVCODEC_LOGD("At eos or surface mode, no buffer available");
             return;
         }
-        OH_AVMemory *data = GetTransData(codec_, index, buffer, false);
+        OH_AVMemory* data = GetTransData(codec_, index, buffer, false);
         asyncCallback_.onNeedInputData(codec_, index, data, userData_);
     }
 
-    void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override
+    void OnOutputBufferAvailable(
+        uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer) override
     {
         std::shared_lock<std::shared_mutex> lock(mutex_);
 
@@ -148,14 +144,14 @@ public:
         CHECK_AND_RETURN_LOG(codec_->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, "Codec magic error!");
         CHECK_AND_RETURN_LOG(asyncCallback_.onNeedOutputData != nullptr, "Callback is nullptr");
 
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec_);
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec_);
         CHECK_AND_RETURN_LOG(videoEncObj->videoEncoder_ != nullptr, "Context video encoder is nullptr!");
 
         struct OH_AVCodecBufferAttr bufferAttr {
             info.presentationTimeUs, info.size, info.offset, flag
         };
         // The bufferInfo lifecycle is controlled by the current function stack
-        OH_AVMemory *data = GetTransData(codec_, index, buffer, true);
+        OH_AVMemory* data = GetTransData(codec_, index, buffer, true);
 
         if (!((flag == AVCODEC_BUFFER_FLAG_CODEC_DATA) || (flag == AVCODEC_BUFFER_FLAG_EOS))) {
             AVCodecTrace::TraceEnd("OH::Frame", info.presentationTimeUs);
@@ -171,14 +167,14 @@ public:
         CHECK_AND_RETURN_LOG(codec_->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, "Codec magic error!");
         CHECK_AND_RETURN_LOG(callback_.onNeedInputBuffer != nullptr, "Callback is nullptr");
 
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec_);
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec_);
         CHECK_AND_RETURN_LOG(videoEncObj->videoEncoder_ != nullptr, "Context video encoder is nullptr!");
 
         if (videoEncObj->isEOS_.load() || videoEncObj->isInputSurfaceMode_) {
             AVCODEC_LOGD("At eos or surface mode, no buffer available");
             return;
         }
-        OH_AVBuffer *data = GetTransData(codec_, index, buffer, false);
+        OH_AVBuffer* data = GetTransData(codec_, index, buffer, false);
         callback_.onNeedInputBuffer(codec_, index, data, userData_);
     }
 
@@ -189,10 +185,10 @@ public:
         CHECK_AND_RETURN_LOG(codec_->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, "Codec magic error!");
         CHECK_AND_RETURN_LOG(callback_.onNewOutputBuffer != nullptr, "Callback is nullptr");
 
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec_);
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec_);
         CHECK_AND_RETURN_LOG(videoEncObj->videoEncoder_ != nullptr, "Video encoder is nullptr!");
 
-        OH_AVBuffer *data = GetTransData(codec_, index, buffer, true);
+        OH_AVBuffer* data = GetTransData(codec_, index, buffer, true);
 
         if (!((buffer->flag_ == AVCODEC_BUFFER_FLAG_CODEC_DATA) || (buffer->flag_ == AVCODEC_BUFFER_FLAG_EOS))) {
             AVCodecTrace::TraceEnd("OH::Frame", buffer->pts_);
@@ -207,13 +203,13 @@ public:
         CHECK_AND_RETURN_LOG(codec_->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, "Codec magic error!");
         CHECK_AND_RETURN_LOG(onInputParameter_ != nullptr, "Callback is nullptr");
 
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec_);
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec_);
         CHECK_AND_RETURN_LOG(videoEncObj->videoEncoder_ != nullptr, "Video encoder is nullptr!");
         if (videoEncObj->isEOS_.load()) {
             AVCODEC_LOGD("At eos state, no buffer available");
             return;
         }
-        OH_AVFormat *data = GetTransData(codec_, index, parameter);
+        OH_AVFormat* data = GetTransData(codec_, index, parameter);
         onInputParameter_(codec_, index, data, paramUserData_);
     }
 
@@ -223,21 +219,21 @@ public:
         codec_ = nullptr;
     }
 
-    void UpdateCallback(const struct OH_AVCodecAsyncCallback &cb, void *userData)
+    void UpdateCallback(const struct OH_AVCodecAsyncCallback& cb, void* userData)
     {
         std::lock_guard<std::shared_mutex> lock(mutex_);
         userData_ = userData;
         asyncCallback_ = cb;
     }
 
-    void UpdateCallback(const OH_VideoEncoder_OnNeedInputParameter &onInputParameter, void *userData)
+    void UpdateCallback(const OH_VideoEncoder_OnNeedInputParameter& onInputParameter, void* userData)
     {
         std::lock_guard<std::shared_mutex> lock(mutex_);
         paramUserData_ = userData;
         onInputParameter_ = onInputParameter;
     }
 
-    void UpdateCallback(const struct OH_AVCodecCallback &cb, void *userData)
+    void UpdateCallback(const struct OH_AVCodecCallback& cb, void* userData)
     {
         std::lock_guard<std::shared_mutex> lock(mutex_);
         userData_ = userData;
@@ -245,16 +241,16 @@ public:
     }
 
 private:
-    OH_AVMemory *GetTransData(struct OH_AVCodec *codec, uint32_t &index, std::shared_ptr<AVSharedMemory> &memory,
-                              bool isOutput)
+    OH_AVMemory* GetTransData(
+        struct OH_AVCodec* codec, uint32_t& index, std::shared_ptr<AVSharedMemory>& memory, bool isOutput)
     {
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
-        auto &memoryMap = isOutput ? videoEncObj->outputMemoryMap_ : videoEncObj->inputMemoryMap_;
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
+        auto& memoryMap = isOutput ? videoEncObj->outputMemoryMap_ : videoEncObj->inputMemoryMap_;
         {
             std::shared_lock<std::shared_mutex> lock(videoEncObj->objListMutex_);
             auto iter = memoryMap.find(index);
             if (iter != memoryMap.end() && iter->second->IsEqualMemory(memory)) {
-                return reinterpret_cast<OH_AVMemory *>(iter->second.GetRefPtr());
+                return reinterpret_cast<OH_AVMemory*>(iter->second.GetRefPtr());
             }
         }
 
@@ -264,7 +260,7 @@ private:
         std::lock_guard<std::shared_mutex> lock(videoEncObj->objListMutex_);
         auto iterAndRet = memoryMap.emplace(index, object);
         if (!iterAndRet.second) {
-            auto &temp = iterAndRet.first->second;
+            auto& temp = iterAndRet.first->second;
             temp->magic_ = MFMagic::MFMAGIC_UNKNOWN;
             temp->memory_ = nullptr;
             videoEncObj->tempList_.push(std::move(temp));
@@ -273,19 +269,19 @@ private:
                 videoEncObj->tempList_.pop();
             }
         }
-        return reinterpret_cast<OH_AVMemory *>(object.GetRefPtr());
+        return reinterpret_cast<OH_AVMemory*>(object.GetRefPtr());
     }
 
-    OH_AVBuffer *GetTransData(struct OH_AVCodec *codec, uint32_t index, std::shared_ptr<AVBuffer> &buffer,
-                              bool isOutput)
+    OH_AVBuffer* GetTransData(
+        struct OH_AVCodec* codec, uint32_t index, std::shared_ptr<AVBuffer>& buffer, bool isOutput)
     {
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
-        auto &bufferMap = isOutput ? videoEncObj->outputBufferMap_ : videoEncObj->inputBufferMap_;
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
+        auto& bufferMap = isOutput ? videoEncObj->outputBufferMap_ : videoEncObj->inputBufferMap_;
         {
             std::shared_lock<std::shared_mutex> lock(videoEncObj->objListMutex_);
             auto iter = bufferMap.find(index);
             if (iter != bufferMap.end() && iter->second->IsEqualBuffer(buffer)) {
-                return reinterpret_cast<OH_AVBuffer *>(iter->second.GetRefPtr());
+                return reinterpret_cast<OH_AVBuffer*>(iter->second.GetRefPtr());
             }
         }
 
@@ -295,7 +291,7 @@ private:
         std::lock_guard<std::shared_mutex> lock(videoEncObj->objListMutex_);
         auto iterAndRet = bufferMap.emplace(index, object);
         if (!iterAndRet.second) {
-            auto &temp = iterAndRet.first->second;
+            auto& temp = iterAndRet.first->second;
             temp->magic_ = MFMagic::MFMAGIC_UNKNOWN;
             temp->buffer_ = nullptr;
             videoEncObj->tempList_.push(std::move(temp));
@@ -304,17 +300,17 @@ private:
                 videoEncObj->tempList_.pop();
             }
         }
-        return reinterpret_cast<OH_AVBuffer *>(object.GetRefPtr());
+        return reinterpret_cast<OH_AVBuffer*>(object.GetRefPtr());
     }
 
-    OH_AVFormat *GetTransData(struct OH_AVCodec *codec, uint32_t index, std::shared_ptr<Format> &parameter)
+    OH_AVFormat* GetTransData(struct OH_AVCodec* codec, uint32_t index, std::shared_ptr<Format>& parameter)
     {
-        struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+        struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
         {
             std::shared_lock<std::shared_mutex> lock(videoEncObj->objListMutex_);
             auto iter = videoEncObj->inputFormatMap_.find(index);
             if (iter != videoEncObj->inputFormatMap_.end() && iter->second->format_.GetMeta() == parameter->GetMeta()) {
-                return reinterpret_cast<OH_AVFormat *>(iter->second.GetRefPtr());
+                return reinterpret_cast<OH_AVFormat*>(iter->second.GetRefPtr());
             }
         }
         OHOS::sptr<OH_AVFormat> object = new (std::nothrow) OH_AVFormat();
@@ -324,7 +320,7 @@ private:
         std::lock_guard<std::shared_mutex> lock(videoEncObj->objListMutex_);
         auto iterAndRet = videoEncObj->inputFormatMap_.emplace(index, object);
         if (!iterAndRet.second) {
-            auto &temp = iterAndRet.first->second;
+            auto& temp = iterAndRet.first->second;
             temp->magic_ = MFMagic::MFMAGIC_UNKNOWN;
             if (temp->outString_ != nullptr) {
                 free(temp->outString_);
@@ -341,15 +337,15 @@ private:
                 videoEncObj->tempList_.pop();
             }
         }
-        return reinterpret_cast<OH_AVFormat *>(object.GetRefPtr());
+        return reinterpret_cast<OH_AVFormat*>(object.GetRefPtr());
     }
 
-    struct OH_AVCodec *codec_ = nullptr;
-    struct OH_AVCodecAsyncCallback asyncCallback_ = {nullptr, nullptr, nullptr, nullptr};
-    struct OH_AVCodecCallback callback_ = {nullptr, nullptr, nullptr, nullptr};
+    struct OH_AVCodec* codec_ = nullptr;
+    struct OH_AVCodecAsyncCallback asyncCallback_ = { nullptr, nullptr, nullptr, nullptr };
+    struct OH_AVCodecCallback callback_ = { nullptr, nullptr, nullptr, nullptr };
     OH_VideoEncoder_OnNeedInputParameter onInputParameter_ = nullptr;
-    void *userData_ = nullptr;
-    void *paramUserData_ = nullptr;
+    void* userData_ = nullptr;
+    void* paramUserData_ = nullptr;
     std::shared_mutex mutex_;
 };
 
@@ -384,9 +380,9 @@ void VideoEncoderObject::StopCallback()
     callback_->StopCallback();
 }
 
-void VideoEncoderObject::FormatToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVFormat>> &tempMap)
+void VideoEncoderObject::FormatToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVFormat>>& tempMap)
 {
-    for (auto &val : tempMap) {
+    for (auto& val : tempMap) {
         val.second->magic_ = MFMagic::MFMAGIC_UNKNOWN;
         if (val.second->outString_ != nullptr) {
             free(val.second->outString_);
@@ -401,18 +397,18 @@ void VideoEncoderObject::FormatToTempFunc(std::unordered_map<uint32_t, OHOS::spt
     }
 }
 
-void VideoEncoderObject::BufferToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVBuffer>> &tempMap)
+void VideoEncoderObject::BufferToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVBuffer>>& tempMap)
 {
-    for (auto &val : tempMap) {
+    for (auto& val : tempMap) {
         val.second->magic_ = MFMagic::MFMAGIC_UNKNOWN;
         val.second->buffer_ = nullptr;
         tempList_.push(std::move(val.second));
     }
 }
 
-void VideoEncoderObject::MemoryToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVMemory>> &tempMap)
+void VideoEncoderObject::MemoryToTempFunc(std::unordered_map<uint32_t, OHOS::sptr<OH_AVMemory>>& tempMap)
 {
-    for (auto &val : tempMap) {
+    for (auto& val : tempMap) {
         val.second->magic_ = MFMagic::MFMAGIC_UNKNOWN;
         val.second->memory_ = nullptr;
         tempList_.push(std::move(val.second));
@@ -425,39 +421,39 @@ namespace MediaAVCodec {
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct OH_AVCodec *OH_VideoEncoder_CreateByMime(const char *mime)
+struct OH_AVCodec* OH_VideoEncoder_CreateByMime(const char* mime)
 {
     CHECK_AND_RETURN_RET_LOG(mime != nullptr, nullptr, "Mime is nullptr!");
 
     std::shared_ptr<AVCodecVideoEncoder> videoEncoder = VideoEncoderFactory::CreateByMime(mime);
     CHECK_AND_RETURN_RET_LOG(videoEncoder != nullptr, nullptr, "Video encoder create by mime failed");
 
-    struct VideoEncoderObject *object = new (std::nothrow) VideoEncoderObject(videoEncoder);
+    struct VideoEncoderObject* object = new (std::nothrow) VideoEncoderObject(videoEncoder);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "Video encoder create by mime failed");
 
     return object;
 }
 
-struct OH_AVCodec *OH_VideoEncoder_CreateByName(const char *name)
+struct OH_AVCodec* OH_VideoEncoder_CreateByName(const char* name)
 {
     CHECK_AND_RETURN_RET_LOG(name != nullptr, nullptr, "Name is nullptr!");
 
     std::shared_ptr<AVCodecVideoEncoder> videoEncoder = VideoEncoderFactory::CreateByName(name);
     CHECK_AND_RETURN_RET_LOG(videoEncoder != nullptr, nullptr, "Video encoder create by name failed");
 
-    struct VideoEncoderObject *object = new (std::nothrow) VideoEncoderObject(videoEncoder);
+    struct VideoEncoderObject* object = new (std::nothrow) VideoEncoderObject(videoEncoder);
     CHECK_AND_RETURN_RET_LOG(object != nullptr, nullptr, "Video encoder create by name failed");
 
     return object;
 }
 
-OH_AVErrCode OH_VideoEncoder_Destroy(struct OH_AVCodec *codec)
+OH_AVErrCode OH_VideoEncoder_Destroy(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
 
     if (videoEncObj != nullptr && videoEncObj->videoEncoder_ != nullptr) {
         int32_t ret = videoEncObj->videoEncoder_->Release();
@@ -476,64 +472,64 @@ OH_AVErrCode OH_VideoEncoder_Destroy(struct OH_AVCodec *codec)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_Configure(struct OH_AVCodec *codec, struct OH_AVFormat *format)
+OH_AVErrCode OH_VideoEncoder_Configure(struct OH_AVCodec* codec, struct OH_AVFormat* format)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
     CHECK_AND_RETURN_RET_LOG(format != nullptr, AV_ERR_INVALID_VAL, "Format is nullptr!");
     CHECK_AND_RETURN_RET_LOG(format->magic_ == MFMagic::MFMAGIC_FORMAT, AV_ERR_INVALID_VAL, "Format magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->Configure(format->format_);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder configure failed!");
+        "Video encoder configure failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_Prepare(struct OH_AVCodec *codec)
+OH_AVErrCode OH_VideoEncoder_Prepare(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->Prepare();
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder prepare failed!");
+        "Video encoder prepare failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_Start(struct OH_AVCodec *codec)
+OH_AVErrCode OH_VideoEncoder_Start(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     videoEncObj->isEOS_.store(false);
     int32_t ret = videoEncObj->videoEncoder_->Start();
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder start failed!");
+        "Video encoder start failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_Stop(struct OH_AVCodec *codec)
+OH_AVErrCode OH_VideoEncoder_Stop(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->Stop();
@@ -545,29 +541,29 @@ OH_AVErrCode OH_VideoEncoder_Stop(struct OH_AVCodec *codec)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_Flush(struct OH_AVCodec *codec)
+OH_AVErrCode OH_VideoEncoder_Flush(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->Flush();
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder flush failed!");
+        "Video encoder flush failed!");
     videoEncObj->ClearBufferList();
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_Reset(struct OH_AVCodec *codec)
+OH_AVErrCode OH_VideoEncoder_Reset(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->Reset();
@@ -579,13 +575,13 @@ OH_AVErrCode OH_VideoEncoder_Reset(struct OH_AVCodec *codec)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_GetSurface(OH_AVCodec *codec, OHNativeWindow **window)
+OH_AVErrCode OH_VideoEncoder_GetSurface(OH_AVCodec* codec, OHNativeWindow** window)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr && window != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     OHOS::sptr<OHOS::Surface> surface = videoEncObj->videoEncoder_->CreateInputSurface();
@@ -598,104 +594,104 @@ OH_AVErrCode OH_VideoEncoder_GetSurface(OH_AVCodec *codec, OHNativeWindow **wind
     return AV_ERR_OK;
 }
 
-OH_AVFormat *OH_VideoEncoder_GetOutputDescription(struct OH_AVCodec *codec)
+OH_AVFormat* OH_VideoEncoder_GetOutputDescription(struct OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, nullptr, "Codec is nullptr!");
     CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, nullptr, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, nullptr, "Video encoder is nullptr!");
 
     Format format;
     int32_t ret = videoEncObj->videoEncoder_->GetOutputFormat(format);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, nullptr, "Video encoder get output description failed!");
 
-    OH_AVFormat *avFormat = OH_AVFormat_Create();
+    OH_AVFormat* avFormat = OH_AVFormat_Create();
     CHECK_AND_RETURN_RET_LOG(avFormat != nullptr, nullptr, "Video encoder get output description failed!");
     avFormat->format_ = format;
 
     return avFormat;
 }
 
-OH_AVErrCode OH_VideoEncoder_FreeOutputData(struct OH_AVCodec *codec, uint32_t index)
+OH_AVErrCode OH_VideoEncoder_FreeOutputData(struct OH_AVCodec* codec, uint32_t index)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(videoEncObj->callback_ != nullptr, AV_ERR_INVALID_STATE,
-                             "The callback of OH_AVMemory is nullptr!");
+    CHECK_AND_RETURN_RET_LOG(
+        videoEncObj->callback_ != nullptr, AV_ERR_INVALID_STATE, "The callback of OH_AVMemory is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->ReleaseOutputBuffer(index);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder free output data failed!");
+        "Video encoder free output data failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_FreeOutputBuffer(struct OH_AVCodec *codec, uint32_t index)
+OH_AVErrCode OH_VideoEncoder_FreeOutputBuffer(struct OH_AVCodec* codec, uint32_t index)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(videoEncObj->isSetBufferCallback_, AV_ERR_INVALID_STATE,
-                             "The callback of OH_AVBuffer is nullptr!");
+    CHECK_AND_RETURN_RET_LOG(
+        videoEncObj->isSetBufferCallback_, AV_ERR_INVALID_STATE, "The callback of OH_AVBuffer is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->ReleaseOutputBuffer(index);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder free output data failed!");
+        "Video encoder free output data failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_NotifyEndOfStream(OH_AVCodec *codec)
+OH_AVErrCode OH_VideoEncoder_NotifyEndOfStream(OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->NotifyEos();
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder notify end of stream failed!");
+        "Video encoder notify end of stream failed!");
 
     videoEncObj->isEOS_.store(true);
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_SetParameter(struct OH_AVCodec *codec, struct OH_AVFormat *format)
+OH_AVErrCode OH_VideoEncoder_SetParameter(struct OH_AVCodec* codec, struct OH_AVFormat* format)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
     CHECK_AND_RETURN_RET_LOG(format != nullptr, AV_ERR_INVALID_VAL, "Format is nullptr!");
     CHECK_AND_RETURN_RET_LOG(format->magic_ == MFMagic::MFMAGIC_FORMAT, AV_ERR_INVALID_VAL, "Format magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->SetParameter(format->format_);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder set parameter failed!");
+        "Video encoder set parameter failed!");
 
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_SetCallback(struct OH_AVCodec *codec, struct OH_AVCodecAsyncCallback callback,
-                                         void *userData)
+OH_AVErrCode OH_VideoEncoder_SetCallback(
+    struct OH_AVCodec* codec, struct OH_AVCodecAsyncCallback callback, void* userData)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     if (videoEncObj->callback_ != nullptr) {
@@ -706,21 +702,21 @@ OH_AVErrCode OH_VideoEncoder_SetCallback(struct OH_AVCodec *codec, struct OH_AVC
     int32_t ret =
         videoEncObj->videoEncoder_->SetCallback(std::static_pointer_cast<AVCodecCallback>(videoEncObj->callback_));
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder set callback failed!");
+        "Video encoder set callback failed!");
     videoEncObj->isSetMemoryCallback_ = true;
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_RegisterCallback(struct OH_AVCodec *codec, struct OH_AVCodecCallback callback,
-                                              void *userData)
+OH_AVErrCode OH_VideoEncoder_RegisterCallback(
+    struct OH_AVCodec* codec, struct OH_AVCodecCallback callback, void* userData)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
-    CHECK_AND_RETURN_RET_LOG(callback.onNewOutputBuffer != nullptr, AV_ERR_INVALID_VAL,
-                             "Callback onNewOutputBuffer is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        callback.onNewOutputBuffer != nullptr, AV_ERR_INVALID_VAL, "Callback onNewOutputBuffer is nullptr");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     if (videoEncObj->callback_ != nullptr) {
@@ -731,21 +727,20 @@ OH_AVErrCode OH_VideoEncoder_RegisterCallback(struct OH_AVCodec *codec, struct O
     int32_t ret =
         videoEncObj->videoEncoder_->SetCallback(std::static_pointer_cast<MediaCodecCallback>(videoEncObj->callback_));
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder register callback failed!");
+        "Video encoder register callback failed!");
     videoEncObj->isSetBufferCallback_ = true;
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_RegisterParameterCallback(OH_AVCodec *codec,
-                                                       OH_VideoEncoder_OnNeedInputParameter onInputParameter,
-                                                       void *userData)
+OH_AVErrCode OH_VideoEncoder_RegisterParameterCallback(
+    OH_AVCodec* codec, OH_VideoEncoder_OnNeedInputParameter onInputParameter, void* userData)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
     CHECK_AND_RETURN_RET_LOG(onInputParameter != nullptr, AV_ERR_INVALID_VAL, "Callback onInputParameter is nullptr");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
 
     if (videoEncObj->callback_ != nullptr) {
@@ -756,21 +751,21 @@ OH_AVErrCode OH_VideoEncoder_RegisterParameterCallback(OH_AVCodec *codec,
     int32_t ret = videoEncObj->videoEncoder_->SetCallback(
         std::static_pointer_cast<MediaCodecParameterCallback>(videoEncObj->callback_));
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder register parameter callback failed!");
+        "Video encoder register parameter callback failed!");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_PushInputData(struct OH_AVCodec *codec, uint32_t index, OH_AVCodecBufferAttr attr)
+OH_AVErrCode OH_VideoEncoder_PushInputData(struct OH_AVCodec* codec, uint32_t index, OH_AVCodecBufferAttr attr)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
     CHECK_AND_RETURN_RET_LOG(attr.size >= 0, AV_ERR_INVALID_VAL, "Invalid buffer size!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "Video encoder is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(videoEncObj->callback_ != nullptr, AV_ERR_INVALID_STATE,
-                             "The callback of OH_AVMemory is nullptr!");
+    CHECK_AND_RETURN_RET_LOG(
+        videoEncObj->callback_ != nullptr, AV_ERR_INVALID_STATE, "The callback of OH_AVMemory is nullptr!");
 
     if (!((attr.flags == AVCODEC_BUFFER_FLAG_CODEC_DATA) || (attr.flags == AVCODEC_BUFFER_FLAG_EOS))) {
         AVCodecTrace::TraceBegin("OH::Frame", attr.pts);
@@ -784,7 +779,7 @@ OH_AVErrCode OH_VideoEncoder_PushInputData(struct OH_AVCodec *codec, uint32_t in
 
     int32_t ret = videoEncObj->videoEncoder_->QueueInputBuffer(index, bufferInfo, bufferFlag);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "Video encoder push input data failed!");
+        "Video encoder push input data failed!");
     if (bufferFlag == AVCODEC_BUFFER_FLAG_EOS) {
         videoEncObj->isEOS_.store(true);
     }
@@ -792,21 +787,21 @@ OH_AVErrCode OH_VideoEncoder_PushInputData(struct OH_AVCodec *codec, uint32_t in
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_PushInputBuffer(struct OH_AVCodec *codec, uint32_t index)
+OH_AVErrCode OH_VideoEncoder_PushInputBuffer(struct OH_AVCodec* codec, uint32_t index)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Input codec is nullptr!");
     CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "videoEncoder_ is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(videoEncObj->isSetBufferCallback_, AV_ERR_INVALID_STATE,
-                             "The callback of OH_AVBuffer is nullptr!");
+    CHECK_AND_RETURN_RET_LOG(
+        videoEncObj->isSetBufferCallback_, AV_ERR_INVALID_STATE, "The callback of OH_AVBuffer is nullptr!");
 
     {
         std::shared_lock<std::shared_mutex> lock(videoEncObj->objListMutex_);
         auto bufferIter = videoEncObj->inputBufferMap_.find(index);
-        CHECK_AND_RETURN_RET_LOG(bufferIter != videoEncObj->inputBufferMap_.end(), AV_ERR_INVALID_VAL,
-                                 "Invalid buffer index");
+        CHECK_AND_RETURN_RET_LOG(
+            bufferIter != videoEncObj->inputBufferMap_.end(), AV_ERR_INVALID_VAL, "Invalid buffer index");
         auto buffer = bufferIter->second->buffer_;
         if (buffer->flag_ == AVCODEC_BUFFER_FLAG_EOS) {
             videoEncObj->isEOS_.store(true);
@@ -819,48 +814,48 @@ OH_AVErrCode OH_VideoEncoder_PushInputBuffer(struct OH_AVCodec *codec, uint32_t 
 
     int32_t ret = videoEncObj->videoEncoder_->QueueInputBuffer(index);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "videoEncoder QueueInputBuffer failed!");
+        "videoEncoder QueueInputBuffer failed!");
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_VideoEncoder_PushInputParameter(OH_AVCodec *codec, uint32_t index)
+OH_AVErrCode OH_VideoEncoder_PushInputParameter(OH_AVCodec* codec, uint32_t index)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Input codec is nullptr!");
     CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, AV_ERR_INVALID_VAL, "videoEncoder_ is nullptr!");
 
     int32_t ret = videoEncObj->videoEncoder_->QueueInputParameter(index);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCSErrorToOHAVErrCode(static_cast<AVCodecServiceErrCode>(ret)),
-                             "videoEncoder QueueInputParameter failed!");
+        "videoEncoder QueueInputParameter failed!");
     return AV_ERR_OK;
 }
 
-OH_AVFormat *OH_VideoEncoder_GetInputDescription(OH_AVCodec *codec)
+OH_AVFormat* OH_VideoEncoder_GetInputDescription(OH_AVCodec* codec)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, nullptr, "Codec is nullptr!");
     CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, nullptr, "Codec magic error!");
 
-    struct VideoEncoderObject *videoEncObj = reinterpret_cast<VideoEncoderObject *>(codec);
+    struct VideoEncoderObject* videoEncObj = reinterpret_cast<VideoEncoderObject*>(codec);
     CHECK_AND_RETURN_RET_LOG(videoEncObj->videoEncoder_ != nullptr, nullptr, "Video encoder is nullptr!");
 
     Format format;
     int32_t ret = videoEncObj->videoEncoder_->GetInputFormat(format);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, nullptr, "Video encoder get input description failed!");
 
-    OH_AVFormat *avFormat = OH_AVFormat_Create();
+    OH_AVFormat* avFormat = OH_AVFormat_Create();
     CHECK_AND_RETURN_RET_LOG(avFormat != nullptr, nullptr, "Video encoder get input description failed!");
     avFormat->format_ = format;
 
     return avFormat;
 }
 
-OH_AVErrCode OH_VideoEncoder_IsValid(OH_AVCodec *codec, bool *isValid)
+OH_AVErrCode OH_VideoEncoder_IsValid(OH_AVCodec* codec, bool* isValid)
 {
     CHECK_AND_RETURN_RET_LOG(codec != nullptr, AV_ERR_INVALID_VAL, "Codec is nullptr!");
-    CHECK_AND_RETURN_RET_LOG(codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL,
-                             "Codec magic error!");
+    CHECK_AND_RETURN_RET_LOG(
+        codec->magic_ == AVMagic::AVCODEC_MAGIC_VIDEO_ENCODER, AV_ERR_INVALID_VAL, "Codec magic error!");
     CHECK_AND_RETURN_RET_LOG(isValid != nullptr, AV_ERR_INVALID_VAL, "Input isValid is nullptr!");
     *isValid = true;
     return AV_ERR_OK;

@@ -22,12 +22,12 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace HttpPlugin {
-static bool SortByBitrate(const DashRepresentationInfo *x, const DashRepresentationInfo *y)
+static bool SortByBitrate(const DashRepresentationInfo* x, const DashRepresentationInfo* y)
 {
     return x->bandwidth_ < y->bandwidth_;
 }
 
-DashAdptSetManager::DashAdptSetManager(DashAdptSetInfo *adptSet)
+DashAdptSetManager::DashAdptSetManager(DashAdptSetInfo* adptSet)
 {
     SetAdptSetInfo(adptSet);
 }
@@ -104,8 +104,7 @@ void DashAdptSetManager::ParseInitSegment()
 void DashAdptSetManager::ParseInitSegmentBySegTmplt()
 {
     if (adptSetInfo_->adptSetSegTmplt_->multSegBaseInfo_.segBaseInfo_.initialization_) {
-        initSegment_ =
-            CloneUrlType(adptSetInfo_->adptSetSegTmplt_->multSegBaseInfo_.segBaseInfo_.initialization_);
+        initSegment_ = CloneUrlType(adptSetInfo_->adptSetSegTmplt_->multSegBaseInfo_.segBaseInfo_.initialization_);
     } else if (adptSetInfo_->adptSetSegTmplt_->segTmpltInitialization_.length() > 0) {
         initSegment_ = new DashUrlType;
         if (initSegment_ != nullptr) {
@@ -118,7 +117,7 @@ void DashAdptSetManager::ParseInitSegmentBySegTmplt()
     }
 }
 
-void DashAdptSetManager::SetAdptSetInfo(DashAdptSetInfo *adptSet)
+void DashAdptSetManager::SetAdptSetInfo(DashAdptSetInfo* adptSet)
 {
     adptSetInfo_ = adptSet;
 
@@ -129,20 +128,20 @@ void DashAdptSetManager::SetAdptSetInfo(DashAdptSetInfo *adptSet)
     }
 }
 
-void DashAdptSetManager::GetBaseUrlList(std::list<std::string> &baseUrlList)
+void DashAdptSetManager::GetBaseUrlList(std::list<std::string>& baseUrlList)
 {
     if (this->adptSetInfo_ != nullptr) {
         baseUrlList = this->adptSetInfo_->baseUrl_;
     }
 }
 
-void DashAdptSetManager::GetBandwidths(DashVector<uint32_t> &bandwidths)
+void DashAdptSetManager::GetBandwidths(DashVector<uint32_t>& bandwidths)
 {
     if (representationList_.size() == 0) {
         return;
     }
 
-    for (DashList<DashRepresentationInfo *>::iterator curRep = representationList_.begin();
+    for (DashList<DashRepresentationInfo*>::iterator curRep = representationList_.begin();
          curRep != representationList_.end(); ++curRep) {
         if (*curRep != nullptr) {
             bandwidths.push_back((*curRep)->bandwidth_);
@@ -150,29 +149,29 @@ void DashAdptSetManager::GetBandwidths(DashVector<uint32_t> &bandwidths)
     }
 }
 
-DashUrlType *DashAdptSetManager::GetInitSegment(int32_t &flag)
+DashUrlType* DashAdptSetManager::GetInitSegment(int32_t& flag)
 {
     flag = this->segTmpltFlag_;
     return this->initSegment_;
 }
 
-DashAdptSetInfo *DashAdptSetManager::GetAdptSetInfo()
+DashAdptSetInfo* DashAdptSetManager::GetAdptSetInfo()
 {
     return this->adptSetInfo_;
 }
 
-DashAdptSetInfo *DashAdptSetManager::GetPreviousAdptSetInfo()
+DashAdptSetInfo* DashAdptSetManager::GetPreviousAdptSetInfo()
 {
     return this->previousAdptSetInfo_;
 }
 
-DashRepresentationInfo *DashAdptSetManager::GetRepresentationByBandwidth(uint32_t bandwidth)
+DashRepresentationInfo* DashAdptSetManager::GetRepresentationByBandwidth(uint32_t bandwidth)
 {
     if (this->representationList_.size() == 0) {
         return nullptr;
     }
 
-    DashList<DashRepresentationInfo *>::iterator it = this->representationList_.begin();
+    DashList<DashRepresentationInfo*>::iterator it = this->representationList_.begin();
     for (; it != this->representationList_.end(); ++it) {
         if ((*it)->bandwidth_ == bandwidth) {
             return (*it);
@@ -182,30 +181,30 @@ DashRepresentationInfo *DashAdptSetManager::GetRepresentationByBandwidth(uint32_
     return nullptr;
 }
 
-DashRepresentationInfo *DashAdptSetManager::GetHighRepresentation()
+DashRepresentationInfo* DashAdptSetManager::GetHighRepresentation()
 {
     if (this->representationList_.size() == 0) {
         return nullptr;
     }
 
-    DashList<DashRepresentationInfo *>::iterator it = this->representationList_.end();
+    DashList<DashRepresentationInfo*>::iterator it = this->representationList_.end();
     return *(--it); // list sort up
 }
 
-DashRepresentationInfo *DashAdptSetManager::GetLowRepresentation()
+DashRepresentationInfo* DashAdptSetManager::GetLowRepresentation()
 {
     if (this->representationList_.size() == 0) {
         return nullptr;
     }
 
-    DashList<DashRepresentationInfo *>::iterator it = this->representationList_.begin();
+    DashList<DashRepresentationInfo*>::iterator it = this->representationList_.begin();
     return (*it); // list sort up
 }
 
-static void GetMimeTypeFromRepresentation(const DashAdptSetInfo *adptSetInfo, std::string &mimeType)
+static void GetMimeTypeFromRepresentation(const DashAdptSetInfo* adptSetInfo, std::string& mimeType)
 {
-    DashList<DashRepresentationInfo *> representationList = adptSetInfo->representationList_;
-    for (DashRepresentationInfo *representationInfo : representationList) {
+    DashList<DashRepresentationInfo*> representationList = adptSetInfo->representationList_;
+    for (DashRepresentationInfo* representationInfo : representationList) {
         mimeType = representationInfo->commonAttrsAndElements_.mimeType_;
         if (!mimeType.empty()) {
             break;
@@ -266,15 +265,14 @@ bool DashAdptSetManager::IsOnDemand()
 
 bool DashAdptSetManager::IsHdr()
 {
-    if (adptSetInfo_ == nullptr ||
-        adptSetInfo_->commonAttrsAndElements_.essentialPropertyList_.size() == 0) {
+    if (adptSetInfo_ == nullptr || adptSetInfo_->commonAttrsAndElements_.essentialPropertyList_.size() == 0) {
         return false;
     }
-    
+
     return DashStreamIsHdr(adptSetInfo_->commonAttrsAndElements_.essentialPropertyList_);
 }
 
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

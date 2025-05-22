@@ -175,8 +175,9 @@ public:
     {
         return {};
     }
-    virtual void SetTextSelection(int32_t selectionStart, int32_t selectionEnd,
-        const std::optional<SelectionOptions>& options = std::nullopt) {}
+    virtual void SetTextSelection(
+        int32_t selectionStart, int32_t selectionEnd, const std::optional<SelectionOptions>& options = std::nullopt)
+    {}
     virtual Rect GetTextContentRect()
     {
         return {};

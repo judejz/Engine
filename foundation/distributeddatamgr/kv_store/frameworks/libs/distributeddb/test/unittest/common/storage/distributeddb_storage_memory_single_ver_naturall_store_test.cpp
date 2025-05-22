@@ -24,12 +24,12 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    DistributedDB::KvStoreConfig g_config;
-    std::string g_testDir;
-    const std::string MEM_URL = "file:31?mode=memory&cache=shared";
-    DistributedDB::SQLiteSingleVerNaturalStore *g_store = nullptr;
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *g_connection = nullptr;
-}
+DistributedDB::KvStoreConfig g_config;
+std::string g_testDir;
+const std::string MEM_URL = "file:31?mode=memory&cache=shared";
+DistributedDB::SQLiteSingleVerNaturalStore* g_store = nullptr;
+DistributedDB::SQLiteSingleVerNaturalStoreConnection* g_connection = nullptr;
+} // namespace
 
 class DistributedDBStorageMemorySingleVerNaturalStoreTest : public testing::Test {
 public:
@@ -62,7 +62,7 @@ void DistributedDBStorageMemorySingleVerNaturalStoreTest::SetUp(void)
     ASSERT_EQ(g_store->Open(property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
@@ -79,12 +79,12 @@ void DistributedDBStorageMemorySingleVerNaturalStoreTest::TearDown(void)
 }
 
 /**
-  * @tc.name: GetSyncData001
-  * @tc.desc: To test the function of querying the data in the time stamp range in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CRAKO
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSyncData001
+ * @tc.desc: To test the function of querying the data in the time stamp range in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CRAKO
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData001, TestSize.Level1)
 {
     /**
@@ -97,12 +97,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData001, Te
 }
 
 /**
-  * @tc.name: GetSyncData002
-  * @tc.desc: Test the function that the database does not query the data in the time stamp range.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSyncData002
+ * @tc.desc: Test the function that the database does not query the data in the time stamp range.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData002, TestSize.Level1)
 {
     /**
@@ -116,13 +116,13 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData002, Te
 }
 
 /**
-  * @tc.name: GetSyncData003
-  * @tc.desc: To test the function of querying data when the timestamp range
-  *  in the data obtaining interface is invalid.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSyncData003
+ * @tc.desc: To test the function of querying data when the timestamp range
+ *  in the data obtaining interface is invalid.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData003, TestSize.Level1)
 {
     /**
@@ -134,12 +134,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData003, Te
 }
 
 /**
-  * @tc.name: GetSyncData004
-  * @tc.desc: To the test database Subcon reading, a large number of data records exist in the time stamp range.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSyncData004
+ * @tc.desc: To the test database Subcon reading, a large number of data records exist in the time stamp range.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData004, TestSize.Level1)
 {
     /**
@@ -157,13 +157,13 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData004, Te
 }
 
 /**
-  * @tc.name: GetSyncData005
-  * @tc.desc: In the test database, if a large number of data records exist
-  *  in the time stamp range, a packet is read successfully.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSyncData005
+ * @tc.desc: In the test database, if a large number of data records exist
+ *  in the time stamp range, a packet is read successfully.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData005, TestSize.Level1)
 {
     /**
@@ -175,13 +175,13 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData005, Te
 }
 
 /**
-  * @tc.name: GetSyncData006
-  * @tc.desc: To test the function of reading data when the time stamp range in the database
-  *  is greater than the value of blockSize.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetSyncData006
+ * @tc.desc: To test the function of reading data when the time stamp range in the database
+ *  is greater than the value of blockSize.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData006, TestSize.Level1)
 {
     /**
@@ -193,12 +193,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetSyncData006, Te
 }
 
 /**
-  * @tc.name: PutSyncData001
-  * @tc.desc: To test the function of synchronizing the new data of the remote device that synchronizes the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: PutSyncData001
+ * @tc.desc: To test the function of synchronizing the new data of the remote device that synchronizes the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutSyncData001, TestSize.Level1)
 {
     /**
@@ -239,13 +239,13 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutSyncData001, Te
 }
 
 /**
-  * @tc.name: PutSyncData002
-  * @tc.desc: To test the function of synchronizing data from the remote device
-  *  to the local device after the data is deleted from the remote device.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: PutSyncData002
+ * @tc.desc: To test the function of synchronizing data from the remote device
+ *  to the local device after the data is deleted from the remote device.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutSyncData002, TestSize.Level1)
 {
     /**
@@ -277,13 +277,13 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutSyncData002, Te
 }
 
 /**
-  * @tc.name: PutSyncData003
-  * @tc.desc: To test the function of synchronizing the mixed data of the added
-  *  and deleted data from the remote device to the local device.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: PutSyncData003
+ * @tc.desc: To test the function of synchronizing the mixed data of the added
+ *  and deleted data from the remote device to the local device.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutSyncData003, TestSize.Level1)
 {
     /**
@@ -310,12 +310,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutSyncData003, Te
 }
 
 /**
-  * @tc.name: PutMetaData001
-  * @tc.desc: Test metadata insertion and modification.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: PutMetaData001
+ * @tc.desc: Test metadata insertion and modification.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutMetaData001, TestSize.Level1)
 {
     /**
@@ -363,12 +363,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, PutMetaData001, Te
 }
 
 /**
-  * @tc.name: GetMetaData001
-  * @tc.desc: To test the function of reading the metadata of a key in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetMetaData001
+ * @tc.desc: To test the function of reading the metadata of a key in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetMetaData001, TestSize.Level1)
 {
     /**
@@ -416,12 +416,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetMetaData001, Te
 }
 
 /**
-  * @tc.name: GetCurrentMaxTimestamp001
-  * @tc.desc: To test the function of obtaining the maximum timestamp when a record exists in the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetCurrentMaxTimestamp001
+ * @tc.desc: To test the function of obtaining the maximum timestamp when a record exists in the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetCurrentMaxTimestamp001, TestSize.Level1)
 {
     /**
@@ -441,12 +441,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetCurrentMaxTimes
 }
 
 /**
-  * @tc.name: GetCurrentMaxTimestamp002
-  * @tc.desc: Obtain the maximum timestamp when no record exists in the test record library.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetCurrentMaxTimestamp002
+ * @tc.desc: Obtain the maximum timestamp when no record exists in the test record library.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetCurrentMaxTimestamp002, TestSize.Level1)
 {
     /**
@@ -457,12 +457,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, GetCurrentMaxTimes
 }
 
 /**
-  * @tc.name: LocalDatabaseOperate001
-  * @tc.desc: Test the function of inserting data in the local database of the NaturalStore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: LocalDatabaseOperate001
+ * @tc.desc: Test the function of inserting data in the local database of the NaturalStore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, LocalDatabaseOperate001, TestSize.Level1)
 {
     /**
@@ -513,12 +513,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, LocalDatabaseOpera
 }
 
 /**
-  * @tc.name: LocalDatabaseOperate002
-  * @tc.desc: Test the function of deleting data from the local database of the NaturalStore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: LocalDatabaseOperate002
+ * @tc.desc: Test the function of deleting data from the local database of the NaturalStore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, LocalDatabaseOperate002, TestSize.Level1)
 {
     /**
@@ -569,12 +569,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, LocalDatabaseOpera
 }
 
 /**
-  * @tc.name: LocalDatabaseOperate003
-  * @tc.desc: To test the function of reading data from the local database of the NaturalStore.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: LocalDatabaseOperate003
+ * @tc.desc: To test the function of reading data from the local database of the NaturalStore.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, LocalDatabaseOperate003, TestSize.Level1)
 {
     /**
@@ -625,12 +625,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, LocalDatabaseOpera
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate001
-  * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate001
+ * @tc.desc: To test the function of inserting data of the local device in the synchronization database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperate001, TestSize.Level1)
 {
     /**
@@ -681,12 +681,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperat
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate002
-  * @tc.desc: test the put operation after data synced from other devices.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate002
+ * @tc.desc: test the put operation after data synced from other devices.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperate002, TestSize.Level1)
 {
     /**
@@ -708,12 +708,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperat
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate003
-  * @tc.desc: test the delete operation in sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate003
+ * @tc.desc: test the delete operation in sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperate003, TestSize.Level1)
 {
     /**
@@ -741,12 +741,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperat
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate004
-  * @tc.desc: test the delete for the data from other devices in sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate004
+ * @tc.desc: test the delete for the data from other devices in sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperate004, TestSize.Level1)
 {
     /**
@@ -765,12 +765,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperat
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate005
-  * @tc.desc: test the reading for sync database.
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate005
+ * @tc.desc: test the reading for sync database.
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperate005, TestSize.Level1)
 {
     /**
@@ -800,12 +800,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperat
 }
 
 /**
-  * @tc.name: SyncDatabaseOperate006
-  * @tc.desc: test the get entries for sync database
-  * @tc.type: FUNC
-  * @tc.require: AR000CCPOM
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: SyncDatabaseOperate006
+ * @tc.desc: test the get entries for sync database
+ * @tc.type: FUNC
+ * @tc.require: AR000CCPOM
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperate006, TestSize.Level1)
 {
     /**
@@ -831,12 +831,12 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, SyncDatabaseOperat
 }
 
 /**
-  * @tc.name: ClearRemoteData001
-  * @tc.desc: test the clear data synced from the remote by device.
-  * @tc.type: FUNC
-  * @tc.require: AR000CIFDA AR000CQS3T
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: ClearRemoteData001
+ * @tc.desc: test the clear data synced from the remote by device.
+ * @tc.type: FUNC
+ * @tc.require: AR000CIFDA AR000CQS3T
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, ClearRemoteData001, TestSize.Level1)
 {
     /**
@@ -1037,4 +1037,3 @@ HWTEST_F(DistributedDBStorageMemorySingleVerNaturalStoreTest, DeleteUserKeyValue
      */
     DistributedDBStorageSingleVerNaturalStoreTestCase::DeleteUserKeyValue006(g_store, g_connection, MEM_URL);
 }
-

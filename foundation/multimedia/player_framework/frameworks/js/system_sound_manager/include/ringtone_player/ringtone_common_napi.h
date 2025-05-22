@@ -25,16 +25,16 @@
 
 namespace OHOS {
 namespace Media {
-const int32_t  NAPI_ERR_NO_PERMISSION = 201;
-const int32_t  NAPI_ERR_PERMISSION_DENIED = 202;
-const int32_t  NAPI_ERR_INPUT_INVALID = 401;
-const int32_t  NAPI_ERR_URI_ERROR = 20700001;
-const int32_t  NAPI_ERR_OPERATE_NOT_ALLOWED = 5400102;
-const int32_t  NAPI_ERR_IO_ERROR = 5400103;
-const int32_t  NAPI_ERR_INVALID_PARAM = 6800101;
-const int32_t  NAPI_ERR_NO_MEMORY = 6800102;
-const int32_t  NAPI_ERR_UNSUPPORTED = 6800104;
-const int32_t  NAPI_ERR_SYSTEM = 6800301;
+const int32_t NAPI_ERR_NO_PERMISSION = 201;
+const int32_t NAPI_ERR_PERMISSION_DENIED = 202;
+const int32_t NAPI_ERR_INPUT_INVALID = 401;
+const int32_t NAPI_ERR_URI_ERROR = 20700001;
+const int32_t NAPI_ERR_OPERATE_NOT_ALLOWED = 5400102;
+const int32_t NAPI_ERR_IO_ERROR = 5400103;
+const int32_t NAPI_ERR_INVALID_PARAM = 6800101;
+const int32_t NAPI_ERR_NO_MEMORY = 6800102;
+const int32_t NAPI_ERR_UNSUPPORTED = 6800104;
+const int32_t NAPI_ERR_SYSTEM = 6800301;
 
 const std::string NAPI_ERR_NO_PERMISSION_INFO = "Permission denied";
 const std::string NAPI_ERR_PERMISSION_DENIED_INFO = "Caller is not a system application";
@@ -51,8 +51,8 @@ public:
     RingtoneCommonNapi() = delete;
     ~RingtoneCommonNapi() = delete;
     static std::string GetStringArgument(napi_env env, napi_value value);
-    static void ThrowError(napi_env env, int32_t code, const std::string &errMessage);
-    static std::string GetMessageByCode(int32_t &code);
+    static void ThrowError(napi_env env, int32_t code, const std::string& errMessage);
+    static std::string GetMessageByCode(int32_t& code);
 };
 } // namespace Media
 } // namespace OHOS

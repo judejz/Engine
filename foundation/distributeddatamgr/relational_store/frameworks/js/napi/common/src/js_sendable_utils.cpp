@@ -25,15 +25,15 @@
 using namespace OHOS::Rdb;
 namespace OHOS {
 namespace AppDataMgrJsKit {
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::string &value)
+napi_value JSUtils::Convert2Sendable(napi_env env, const std::string& value)
 {
     return Convert2JSValue(env, value);
 }
 
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<uint8_t> &value)
+napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<uint8_t>& value)
 {
     napi_value jsValue = nullptr;
-    void *native = nullptr;
+    void* native = nullptr;
     napi_value buffer = nullptr;
     napi_status status = napi_create_sendable_arraybuffer(env, value.size(), &native, &buffer);
     if (status != napi_ok) {
@@ -41,7 +41,7 @@ napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<uint8_t> &v
         return nullptr;
     }
     if (value.size() != 0) {
-        std::copy(value.begin(), value.end(), static_cast<uint8_t *>(native));
+        std::copy(value.begin(), value.end(), static_cast<uint8_t*>(native));
     }
     status = napi_create_sendable_typedarray(env, napi_uint8_array, value.size(), buffer, 0, &jsValue);
     if (status != napi_ok) {
@@ -76,18 +76,18 @@ napi_value JSUtils::Convert2Sendable(napi_env env, bool value)
     return Convert2JSValue(env, value);
 }
 
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<float> &value)
+napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<float>& value)
 {
     napi_value jsValue = nullptr;
-    float *native = nullptr;
+    float* native = nullptr;
     napi_value buffer = nullptr;
-    napi_status status = napi_create_sendable_arraybuffer(env, value.size() * sizeof(float), (void **)&native, &buffer);
+    napi_status status = napi_create_sendable_arraybuffer(env, value.size() * sizeof(float), (void**)&native, &buffer);
     if (status != napi_ok) {
         LOG_ERROR("napi_create_sendable_arraybuffer failed %{public}d", status);
         return nullptr;
     }
     if (value.size() != 0) {
-        std::copy(value.begin(), value.end(), static_cast<float *>(native));
+        std::copy(value.begin(), value.end(), static_cast<float*>(native));
     }
     status = napi_create_sendable_typedarray(env, napi_float32_array, value.size(), buffer, 0, &jsValue);
     if (status != napi_ok) {
@@ -97,22 +97,22 @@ napi_value JSUtils::Convert2Sendable(napi_env env, const std::vector<float> &val
     return jsValue;
 }
 
-int32_t JSUtils::Convert2Sendable(napi_env env, std::string value, napi_value &output)
+int32_t JSUtils::Convert2Sendable(napi_env env, std::string value, napi_value& output)
 {
     return Convert2JSValue(env, value, output);
 }
 
-int32_t JSUtils::Convert2Sendable(napi_env env, bool value, napi_value &output)
+int32_t JSUtils::Convert2Sendable(napi_env env, bool value, napi_value& output)
 {
     return Convert2JSValue(env, value, output);
 }
 
-int32_t JSUtils::Convert2Sendable(napi_env env, double value, napi_value &output)
+int32_t JSUtils::Convert2Sendable(napi_env env, double value, napi_value& output)
 {
     return Convert2JSValue(env, value, output);
 }
 
-napi_value JSUtils::Convert2Sendable(napi_env env, const std::monostate &value)
+napi_value JSUtils::Convert2Sendable(napi_env env, const std::monostate& value)
 {
     return Convert2JSValue(env, value);
 }
@@ -170,7 +170,7 @@ napi_value JSUtils::ToSendableTypedArray(napi_env env, napi_value jsValue)
     LOG_DEBUG("jsTypedArryay -> sendableTypedArryay");
     napi_typedarray_type type;
     size_t length = 0;
-    void *tmp = nullptr;
+    void* tmp = nullptr;
     napi_status status = napi_get_typedarray_info(env, jsValue, &type, &length, &tmp, nullptr, nullptr);
     ASSERT(status == napi_ok, "napi_get_typedarray_info failed", nullptr);
 
@@ -179,9 +179,9 @@ napi_value JSUtils::ToSendableTypedArray(napi_env env, napi_value jsValue)
         return nullptr;
     }
     napi_value sendableTypedArryay = nullptr;
-    void *native = nullptr;
+    void* native = nullptr;
     napi_value buffer = nullptr;
-    status = napi_create_sendable_arraybuffer(env, length, (void **)&native, &buffer);
+    status = napi_create_sendable_arraybuffer(env, length, (void**)&native, &buffer);
     ASSERT(status == napi_ok, "napi_create_sendable_arraybuffer failed", nullptr);
     if (length > 0) {
         errno_t result = memcpy_s(native, length, tmp, length);

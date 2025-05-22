@@ -32,16 +32,16 @@ class NetStatsSqliteStatement {
 public:
     NetStatsSqliteStatement() = default;
     ~NetStatsSqliteStatement();
-    int32_t Prepare(sqlite3 *dbHandle, const std::string &sql);
+    int32_t Prepare(sqlite3* dbHandle, const std::string& sql);
     int32_t BindInt32(int32_t index, int32_t value) const;
     int32_t BindInt64(int32_t index, int64_t value) const;
     int32_t BindText(int32_t index, std::string value) const;
     void Finalize();
     void ResetStatementAndClearBindings() const;
     int32_t Step();
-    int32_t GetColumnString(int32_t index, std::string &value) const;
-    int32_t GetColumnLong(int32_t index, uint64_t &value) const;
-    int32_t GetColumnInt(int32_t index, uint32_t &value) const;
+    int32_t GetColumnString(int32_t index, std::string& value) const;
+    int32_t GetColumnLong(int32_t index, uint64_t& value) const;
+    int32_t GetColumnInt(int32_t index, uint32_t& value) const;
     int32_t GetColumnCount() const
     {
         return columnCount_;
@@ -49,7 +49,7 @@ public:
 
 private:
     std::string sqlCmd_;
-    sqlite3_stmt *stmtHandle_ = nullptr;
+    sqlite3_stmt* stmtHandle_ = nullptr;
     int32_t columnCount_ = 0;
 };
 } // namespace NetManagerStandard

@@ -73,8 +73,8 @@ int32_t InnerDemuxerDemo::UnselectTrackByID(uint32_t trackIndex)
 int32_t InnerDemuxerDemo::PrintInfo(int32_t tracks)
 {
     for (int32_t i = 0; i < tracks; i++) {
-        printf("streams[%d]==>total frames=%" PRId64 ",KeyFrames=%" PRId64 "\n", i,
-            frames_[i] + key_frames_[i], key_frames_[i]);
+        printf("streams[%d]==>total frames=%" PRId64 ",KeyFrames=%" PRId64 "\n", i, frames_[i] + key_frames_[i],
+            key_frames_[i]);
     }
     return 0;
 }
@@ -98,7 +98,7 @@ int32_t InnerDemuxerDemo::StartReferenceParser(int64_t startTimeMs)
     return this->demuxer_->StartReferenceParser(startTimeMs);
 }
 
-int32_t InnerDemuxerDemo::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo)
+int32_t InnerDemuxerDemo::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo)
 {
     if (this->demuxer_ == nullptr) {
         printf("GetFrameLayerInfo is failed\n");
@@ -107,7 +107,7 @@ int32_t InnerDemuxerDemo::GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSampl
     return this->demuxer_->GetFrameLayerInfo(videoSample, frameLayerInfo);
 }
 
-int32_t InnerDemuxerDemo::GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo)
+int32_t InnerDemuxerDemo::GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo)
 {
     if (this->demuxer_ == nullptr) {
         printf("GetGopLayerInfo is failed\n");
@@ -120,7 +120,7 @@ int32_t InnerDemuxerDemo::ReadAllSamples(std::shared_ptr<AVSharedMemory> SampleM
 {
     uint32_t bufferFlag = AVCodecBufferFlag::AVCODEC_BUFFER_FLAG_NONE;
     std::map<uint32_t, bool> eosFlag;
-    for (int i = 0;i < tracks; i++) {
+    for (int i = 0; i < tracks; i++) {
         frames_[i] = 0;
         key_frames_[i] = 0;
         eosFlag[i] = false;
@@ -139,8 +139,8 @@ int32_t InnerDemuxerDemo::ReadAllSamples(std::shared_ptr<AVSharedMemory> SampleM
                 frames_[i]++;
             } else {
                 printf("the flags is error ret=%d\n", ret);
-                printf("the bufferFlag=%d, sampleInfo.size=%d, sampleInfo.pts=%" PRId64 "\n",
-                bufferFlag, sampleInfo.size, sampleInfo.presentationTimeUs);
+                printf("the bufferFlag=%d, sampleInfo.size=%d, sampleInfo.pts=%" PRId64 "\n", bufferFlag,
+                    sampleInfo.size, sampleInfo.presentationTimeUs);
                 return ret;
             }
         }
@@ -149,8 +149,8 @@ int32_t InnerDemuxerDemo::ReadAllSamples(std::shared_ptr<AVSharedMemory> SampleM
     return ret;
 }
 
-int32_t InnerDemuxerDemo::ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> mem,
-                                     AVCodecBufferInfo &bufInfo, uint32_t &bufferFlag)
+int32_t InnerDemuxerDemo::ReadSample(
+    uint32_t trackIndex, std::shared_ptr<AVSharedMemory> mem, AVCodecBufferInfo& bufInfo, uint32_t& bufferFlag)
 {
     if (this->demuxer_ == nullptr) {
         printf("ReadSample is failed\n");
@@ -189,8 +189,8 @@ int32_t InnerDemuxerDemo::SeekToTime(int64_t millisecond, Media::SeekMode mode)
     return ret;
 }
 
-int32_t InnerDemuxerDemo::GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-    const uint64_t relativePresentationTimeUs, uint32_t &index)
+int32_t InnerDemuxerDemo::GetIndexByRelativePresentationTimeUs(
+    const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
 {
     if (demuxer_ == nullptr) {
         printf("GetIndexByRelativePresentationTimeUs is failed\n");
@@ -203,8 +203,8 @@ int32_t InnerDemuxerDemo::GetIndexByRelativePresentationTimeUs(const uint32_t tr
     return ret;
 }
 
-int32_t InnerDemuxerDemo::GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-    const uint32_t index, uint64_t &relativePresentationTimeUs)
+int32_t InnerDemuxerDemo::GetRelativePresentationTimeUsByIndex(
+    const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
 {
     if (demuxer_ == nullptr) {
         printf("GetRelativePresentationTimeUsByIndex is failed\n");
@@ -216,5 +216,5 @@ int32_t InnerDemuxerDemo::GetRelativePresentationTimeUsByIndex(const uint32_t tr
     }
     return ret;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

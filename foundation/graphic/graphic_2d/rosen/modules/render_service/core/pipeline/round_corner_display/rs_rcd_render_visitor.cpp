@@ -76,8 +76,8 @@ void RSRcdRenderVisitor::ProcessRcdSurfaceRenderNodeMainThread(RSRcdSurfaceRende
     }
 }
 
-void RSRcdRenderVisitor::ProcessRcdSurfaceRenderNode(RSRcdSurfaceRenderNode& node, rs_rcd::RoundCornerLayer* layerInfo,
-    bool resourceChanged)
+void RSRcdRenderVisitor::ProcessRcdSurfaceRenderNode(
+    RSRcdSurfaceRenderNode& node, rs_rcd::RoundCornerLayer* layerInfo, bool resourceChanged)
 {
     if (uniProcessor_ == nullptr || node.IsInvalidSurface()) {
         RS_LOGE("RSRcdRenderVisitor RSProcessor is null or node invalid!");
@@ -111,11 +111,11 @@ void RSRcdRenderVisitor::ProcessRcdSurfaceRenderNode(RSRcdSurfaceRenderNode& nod
     }
 
 #ifdef NEW_RENDER_CONTEXT
-    auto renderFrame = renderEngine_->RequestFrame(std::static_pointer_cast<RSRenderSurfaceOhos>(rsSurface),
-        node.GetHardenBufferRequestConfig(), true, false);
+    auto renderFrame = renderEngine_->RequestFrame(
+        std::static_pointer_cast<RSRenderSurfaceOhos>(rsSurface), node.GetHardenBufferRequestConfig(), true, false);
 #else
-    auto renderFrame = renderEngine_->RequestFrame(std::static_pointer_cast<RSSurfaceOhos>(rsSurface),
-        node.GetHardenBufferRequestConfig(), true, false);
+    auto renderFrame = renderEngine_->RequestFrame(
+        std::static_pointer_cast<RSSurfaceOhos>(rsSurface), node.GetHardenBufferRequestConfig(), true, false);
 #endif
     if (renderFrame == nullptr) {
         RS_LOGE("RSRcdRenderVisitor Request Frame Failed");

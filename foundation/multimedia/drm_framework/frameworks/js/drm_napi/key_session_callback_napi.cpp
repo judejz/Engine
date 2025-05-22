@@ -25,8 +25,8 @@ MediaKeySessionCallbackNapi::MediaKeySessionCallbackNapi(napi_env env)
 
 MediaKeySessionCallbackNapi::~MediaKeySessionCallbackNapi() {}
 
-void MediaKeySessionCallbackNapi::SetCallbackReference(const std::string eventType,
-    std::shared_ptr<AutoRef> callbackPair)
+void MediaKeySessionCallbackNapi::SetCallbackReference(
+    const std::string eventType, std::shared_ptr<AutoRef> callbackPair)
 {
     DRM_INFO_LOG("MediaKeySessionCallbackNapi SetCallbackReference");
     std::lock_guard<std::mutex> lock(mutex_);
@@ -40,16 +40,16 @@ void MediaKeySessionCallbackNapi::ClearCallbackReference(const std::string event
     callbackMap_.erase(eventType);
 }
 
-void MediaKeySessionCallbackNapi::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void MediaKeySessionCallbackNapi::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     // Js Thread
-    std::shared_ptr<MediaKeySessionJsCallback> context(static_cast<MediaKeySessionJsCallback *>(work->data),
-        [work](MediaKeySessionJsCallback *ptr) {
+    std::shared_ptr<MediaKeySessionJsCallback> context(
+        static_cast<MediaKeySessionJsCallback*>(work->data), [work](MediaKeySessionJsCallback* ptr) {
             delete ptr;
             delete work;
         });
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(work != nullptr, "work is nullptr");
-    MediaKeySessionJsCallback *event = reinterpret_cast<MediaKeySessionJsCallback *>(work->data);
+    MediaKeySessionJsCallback* event = reinterpret_cast<MediaKeySessionJsCallback*>(work->data);
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
 
@@ -65,22 +65,22 @@ void MediaKeySessionCallbackNapi::WorkCallbackInterruptDone(uv_work_t *work, int
         DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(status != UV_ECANCELED, "%{public}s cancelled", request.c_str());
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(nstatus == napi_ok && jsCallback != nullptr,
-            "%{public}s get reference value fail", request.c_str());
+        DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         if (event->callbackName == "keysChange") {
             napi_value statusTable;
             napi_value hasNewGoodLicense;
-            nstatus = NapiParamUtils::SetDrmKeysChangeEventInfo(env, event->keysChangeParame,
-                statusTable, hasNewGoodLicense);
-            DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(nstatus == napi_ok,
-                "%{public}s fail to create keysession keyschange callback", request.c_str());
+            nstatus =
+                NapiParamUtils::SetDrmKeysChangeEventInfo(env, event->keysChangeParame, statusTable, hasNewGoodLicense);
+            DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(
+                nstatus == napi_ok, "%{public}s fail to create keysession keyschange callback", request.c_str());
             napi_value args[ARGS_TWO] = { statusTable, hasNewGoodLicense };
             napi_value result = nullptr;
             nstatus = napi_call_function(env, nullptr, jsCallback, ARGS_TWO, args, &result);
-            DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(nstatus == napi_ok, "%{public}s fail to call Interrupt callback",
-                request.c_str());
+            DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(
+                nstatus == napi_ok, "%{public}s fail to call Interrupt callback", request.c_str());
         } else {
             napi_value args[ARGS_ONE] = { nullptr };
             nstatus = NapiParamUtils::SetDrmEventInfo(env, event->eventParame, args[PARAM0]);
@@ -88,14 +88,14 @@ void MediaKeySessionCallbackNapi::WorkCallbackInterruptDone(uv_work_t *work, int
                 "%{public}s fail to create keysession callback", request.c_str());
             napi_value result = nullptr;
             nstatus = napi_call_function(env, nullptr, jsCallback, ARGS_ONE, args, &result);
-            DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(nstatus == napi_ok, "%{public}s fail to call Interrupt callback",
-                request.c_str());
+            DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(
+                nstatus == napi_ok, "%{public}s fail to call Interrupt callback", request.c_str());
         }
     } while (0);
     napi_close_handle_scope(env, scope);
 }
 
-void MediaKeySessionCallbackNapi::SendEvent(const std::string &event, int32_t extra, const std::vector<uint8_t> &data)
+void MediaKeySessionCallbackNapi::SendEvent(const std::string& event, int32_t extra, const std::vector<uint8_t>& data)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     std::unique_ptr<MediaKeySessionJsCallback> cb = std::make_unique<MediaKeySessionJsCallback>();
@@ -107,13 +107,13 @@ void MediaKeySessionCallbackNapi::SendEvent(const std::string &event, int32_t ex
     return OnJsCallbackInterrupt(cb);
 }
 
-void MediaKeySessionCallbackNapi::OnJsCallbackInterrupt(std::unique_ptr<MediaKeySessionJsCallback> &jsCb)
+void MediaKeySessionCallbackNapi::OnJsCallbackInterrupt(std::unique_ptr<MediaKeySessionJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(loop != nullptr, "loop nullptr, No memory");
 
-    uv_work_t *work = new (std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(work != nullptr, "work nullptr, No memory");
 
     if (jsCb.get() == nullptr) {
@@ -121,10 +121,10 @@ void MediaKeySessionCallbackNapi::OnJsCallbackInterrupt(std::unique_ptr<MediaKey
         delete work;
         return;
     }
-    work->data = reinterpret_cast<void *>(jsCb.get());
+    work->data = reinterpret_cast<void*>(jsCb.get());
 
     int ret = uv_queue_work_with_qos(
-        loop, work, [](uv_work_t *work) {}, WorkCallbackInterruptDone, uv_qos_default);
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         DRM_DEBUG_LOG("Failed to execute libuv work queue");
         delete work;
@@ -146,5 +146,5 @@ void MediaKeySessionCallbackNapi::SendEventKeyChanged(
     cb->keysChangeParame.statusTable = statusTable;
     return OnJsCallbackInterrupt(cb);
 }
-} // DrmStandardr
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

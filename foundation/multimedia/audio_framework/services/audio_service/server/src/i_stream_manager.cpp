@@ -18,7 +18,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-IStreamManager &IStreamManager::GetPlaybackManager(ManagerType managerType)
+IStreamManager& IStreamManager::GetPlaybackManager(ManagerType managerType)
 {
     switch (managerType) {
         case DIRECT_PLAYBACK:
@@ -34,19 +34,19 @@ IStreamManager &IStreamManager::GetPlaybackManager(ManagerType managerType)
     }
 }
 
-IStreamManager &IStreamManager::GetDupPlaybackManager()
+IStreamManager& IStreamManager::GetDupPlaybackManager()
 {
     static PaAdapterManager adapterManager(DUP_PLAYBACK);
     return adapterManager;
 }
 
-IStreamManager &IStreamManager::GetDualPlaybackManager()
+IStreamManager& IStreamManager::GetDualPlaybackManager()
 {
     static PaAdapterManager adapterManager(DUAL_PLAYBACK);
     return adapterManager;
 }
 
-IStreamManager &IStreamManager::GetRecorderManager()
+IStreamManager& IStreamManager::GetRecorderManager()
 {
     static PaAdapterManager adapterManager(RECORDER);
     return adapterManager;

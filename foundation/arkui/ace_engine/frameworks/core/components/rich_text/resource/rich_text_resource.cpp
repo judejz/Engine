@@ -39,8 +39,7 @@ void RichTextResource::Release(const std::function<void(bool)>& onRelease)
     }
 
     auto resRegister = context->GetPlatformResRegister();
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
     auto releaseTask = [weak = WeakClaim(this), weakRes, onRelease] {
         auto resource = weak.Upgrade();
@@ -138,8 +137,8 @@ void RichTextResource::OnError(const std::string& errorCode, const std::string& 
     }
 }
 
-void RichTextResource::CallResRegisterMethod(const std::string& method, const std::string& param,
-    const std::function<void(std::string&)>& callback)
+void RichTextResource::CallResRegisterMethod(
+    const std::string& method, const std::string& param, const std::function<void(std::string&)>& callback)
 {
     if (method.empty()) {
         return;
@@ -152,8 +151,7 @@ void RichTextResource::CallResRegisterMethod(const std::string& method, const st
     }
 
     auto resRegister = context->GetPlatformResRegister();
-    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(),
-                                                         TaskExecutor::TaskType::PLATFORM);
+    auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
     platformTaskExecutor.PostTask(

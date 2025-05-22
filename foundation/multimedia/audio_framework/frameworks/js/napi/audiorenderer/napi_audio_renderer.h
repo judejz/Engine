@@ -63,7 +63,7 @@ private:
         uint32_t audioStreamId;
         size_t totalBytesWritten;
         uint32_t underflowCount;
-        void *data;
+        void* data;
         int32_t audioEffectMode;
         int32_t channelBlendMode;
         DeviceRole deviceRole;
@@ -74,8 +74,8 @@ private:
         AudioStreamInfo streamInfo;
     };
 
-    static napi_status InitNapiAudioRenderer(napi_env env, napi_value &constructor);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static napi_status InitNapiAudioRenderer(napi_env env, napi_value& constructor);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static void CreateRendererFailed();
     static napi_value Construct(napi_env env, napi_callback_info info);
     static unique_ptr<NapiAudioRenderer> CreateAudioRendererNativeObject(napi_env env);
@@ -131,38 +131,36 @@ private:
 
     static napi_status WriteArrayBufferToNative(std::shared_ptr<AudioRendererAsyncContext> context);
 
-    static napi_value RegisterCallback(napi_env env, napi_value jsThis,
-        napi_value *argv, const std::string &cbName);
-    static napi_value RegisterRendererCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioRenderer *napiRenderer);
-    static napi_value RegisterPositionCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioRenderer *napiRenderer);
-    static napi_value RegisterPeriodPositionCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioRenderer *napiRenderer);
-    static napi_value RegisterDataRequestCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioRenderer *napiRenderer);
-    static napi_value UnregisterCallback(napi_env env, napi_value jsThis, size_t argc, napi_value *argv,
-        const std::string &cbName);
-    static void RegisterRendererDeviceChangeCallback(napi_env env, napi_value *argv, NapiAudioRenderer *napiRenderer);
-    static void UnregisterRendererCallback(napi_env env,
-        const std::string &cbName, NapiAudioRenderer *napiRenderer);
-    static void UnregisterRendererDeviceChangeCallback(napi_env env, size_t argc, const napi_value *argv,
-        NapiAudioRenderer *napiRenderer);
+    static napi_value RegisterCallback(napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName);
+    static napi_value RegisterRendererCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioRenderer* napiRenderer);
+    static napi_value RegisterPositionCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioRenderer* napiRenderer);
+    static napi_value RegisterPeriodPositionCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioRenderer* napiRenderer);
+    static napi_value RegisterDataRequestCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioRenderer* napiRenderer);
+    static napi_value UnregisterCallback(
+        napi_env env, napi_value jsThis, size_t argc, napi_value* argv, const std::string& cbName);
+    static void RegisterRendererDeviceChangeCallback(napi_env env, napi_value* argv, NapiAudioRenderer* napiRenderer);
+    static void UnregisterRendererCallback(napi_env env, const std::string& cbName, NapiAudioRenderer* napiRenderer);
+    static void UnregisterRendererDeviceChangeCallback(
+        napi_env env, size_t argc, const napi_value* argv, NapiAudioRenderer* napiRenderer);
 
-    static void RegisterRendererOutputDeviceChangeWithInfoCallback(napi_env env, napi_value *argv,
-        NapiAudioRenderer *napiRenderer);
-    static void UnregisterRendererOutputDeviceChangeWithInfoCallback(napi_env env, size_t argc, const napi_value *argv,
-        NapiAudioRenderer *napiRenderer);
+    static void RegisterRendererOutputDeviceChangeWithInfoCallback(
+        napi_env env, napi_value* argv, NapiAudioRenderer* napiRenderer);
+    static void UnregisterRendererOutputDeviceChangeWithInfoCallback(
+        napi_env env, size_t argc, const napi_value* argv, NapiAudioRenderer* napiRenderer);
 
-    static void RegisterRendererWriteDataCallback(napi_env env, napi_value *argv,
-        const std::string &cbName, NapiAudioRenderer *napiRenderer);
-    static void UnregisterRendererWriteDataCallback(napi_env env, size_t argc, const napi_value *argv,
-        NapiAudioRenderer *napiRenderer);
+    static void RegisterRendererWriteDataCallback(
+        napi_env env, napi_value* argv, const std::string& cbName, NapiAudioRenderer* napiRenderer);
+    static void UnregisterRendererWriteDataCallback(
+        napi_env env, size_t argc, const napi_value* argv, NapiAudioRenderer* napiRenderer);
     /* common interface in AudioRendererNapi */
     static bool CheckContextStatus(std::shared_ptr<AudioRendererAsyncContext> context);
-    static bool CheckAudioRendererStatus(NapiAudioRenderer *napi, std::shared_ptr<AudioRendererAsyncContext> context);
-    static NapiAudioRenderer* GetParamWithSync(const napi_env &env, napi_callback_info info,
-        size_t &argc, napi_value *args);
+    static bool CheckAudioRendererStatus(NapiAudioRenderer* napi, std::shared_ptr<AudioRendererAsyncContext> context);
+    static NapiAudioRenderer* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
 
     static constexpr double MIN_VOLUME_IN_DOUBLE = 0.0;
     static constexpr double MAX_VOLUME_IN_DOUBLE = 1.0;

@@ -22,9 +22,9 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-TcpServerListenContext::TcpServerListenContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TcpServerListenContext::TcpServerListenContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TcpServerListenContext::ParseParams(napi_value *params, size_t paramsCount)
+void TcpServerListenContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
@@ -77,7 +77,7 @@ int TcpServerListenContext::GetSocketFd() const
     return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
 }
 
-bool TcpServerListenContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TcpServerListenContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_object) {
@@ -125,7 +125,7 @@ std::string TcpServerListenContext::GetErrorMessage() const
     if (errCode == PARSE_ERROR_CODE) {
         return PARSE_ERROR_MSG;
     }
-    char err[MAX_ERR_NUM] = {0};
+    char err[MAX_ERR_NUM] = { 0 };
     (void)strerror_r(errCode, err, MAX_ERR_NUM);
     return err;
 }

@@ -202,6 +202,7 @@ public:
     }
 
     using RenderParam = std::tuple<std::shared_ptr<RSRenderNode>, RSPaintFilterCanvas::CanvasStatus>;
+
 private:
     /* Prepare relevant calculation */
     // considering occlusion info for app surface as well as widget
@@ -216,20 +217,17 @@ private:
     void UpdateOccludedStatusWithFilterNode(std::shared_ptr<RSSurfaceRenderNode>& surfaceNode) const;
     void MergeDirtySurfaceToDssOrDirty(RSSurfaceRenderNode& surfaceNode, const RectI& dirtyRect) const;
     void PartialRenderOptionInit();
-    RSVisibleLevel GetRegionVisibleLevel(const Occlusion::Region& visibleRegion,
-        const Occlusion::Region& selfDrawRegion);
+    RSVisibleLevel GetRegionVisibleLevel(
+        const Occlusion::Region& visibleRegion, const Occlusion::Region& selfDrawRegion);
     void UpdateSurfaceOcclusionInfo();
-    void CalcChildFilterNodeDirtyRegion(std::shared_ptr<RSSurfaceRenderNode>& currentSurfaceNode,
-        std::shared_ptr<RSDisplayRenderNode>& displayNode);
-    void CalcSurfaceFilterNodeDirtyRegion(std::shared_ptr<RSSurfaceRenderNode>& currentSurfaceNode,
-        std::shared_ptr<RSDisplayRenderNode>& displayNode);
+    void CalcChildFilterNodeDirtyRegion(
+        std::shared_ptr<RSSurfaceRenderNode>& currentSurfaceNode, std::shared_ptr<RSDisplayRenderNode>& displayNode);
+    void CalcSurfaceFilterNodeDirtyRegion(
+        std::shared_ptr<RSSurfaceRenderNode>& currentSurfaceNode, std::shared_ptr<RSDisplayRenderNode>& displayNode);
     void DrawWatermarkIfNeed(RSDisplayRenderNode& node, bool isMirror = false);
-    enum class RSPaintStyle {
-        FILL,
-        STROKE
-    };
-    void DrawDirtyRectForDFX(const RectI& dirtyRect, const Drawing::Color color,
-        const RSPaintStyle fillType, float alpha, int edgeWidth, std::string extra = "");
+    enum class RSPaintStyle { FILL, STROKE };
+    void DrawDirtyRectForDFX(const RectI& dirtyRect, const Drawing::Color color, const RSPaintStyle fillType,
+        float alpha, int edgeWidth, std::string extra = "");
     void DrawDirtyRegionForDFX(std::vector<RectI> dirtyRects);
     void DrawCacheRegionForDFX(std::map<NodeId, RectI>& cacheRects);
     void DrawHwcRegionForDFX(std::vector<std::shared_ptr<RSSurfaceRenderNode>>& hwcNodes);
@@ -241,13 +239,13 @@ private:
     // check if surface name is in dfx target list
     inline bool CheckIfSurfaceTargetedForDFX(std::string nodeName)
     {
-        return (std::find(dfxTargetSurfaceNames_.begin(), dfxTargetSurfaceNames_.end(),
-            nodeName) != dfxTargetSurfaceNames_.end());
+        return (std::find(dfxTargetSurfaceNames_.begin(), dfxTargetSurfaceNames_.end(), nodeName) !=
+                dfxTargetSurfaceNames_.end());
     }
 
     bool DrawDetailedTypesOfDirtyRegionForDFX(RSSurfaceRenderNode& node);
-    void DrawAndTraceSingleDirtyRegionTypeForDFX(RSSurfaceRenderNode& node,
-        DirtyRegionType dirtyType, bool isDrawn = true);
+    void DrawAndTraceSingleDirtyRegionTypeForDFX(
+        RSSurfaceRenderNode& node, DirtyRegionType dirtyType, bool isDrawn = true);
 
     bool InitDisplayInfo(RSDisplayRenderNode& node);
 
@@ -267,13 +265,13 @@ private:
     bool IsFirstFrameOfPartialRender() const;
     bool IsWatermarkFlagChanged() const;
     bool IsDisplayZoomIn() const;
-    void CollectFilterInfoAndUpdateDirty(RSRenderNode& node,
-        RSDirtyRegionManager& dirtyManager, const RectI& globalFilterRect);
+    void CollectFilterInfoAndUpdateDirty(
+        RSRenderNode& node, RSDirtyRegionManager& dirtyManager, const RectI& globalFilterRect);
     RectI GetVisibleEffectDirty(RSRenderNode& node) const;
 
     void UpdateHwcNodeEnableByGlobalFilter(std::shared_ptr<RSSurfaceRenderNode>& node);
-    void UpdateHwcNodeEnableByGlobalCleanFilter(const std::vector<std::pair<NodeId, RectI>>& cleanFilter,
-        RSSurfaceRenderNode& hwcNodePtr);
+    void UpdateHwcNodeEnableByGlobalCleanFilter(
+        const std::vector<std::pair<NodeId, RectI>>& cleanFilter, RSSurfaceRenderNode& hwcNodePtr);
     void UpdateHwcNodeEnableByFilterRect(
         std::shared_ptr<RSSurfaceRenderNode>& node, const RectI& filterRect, bool isReverseOrder = false);
     void CalcHwcNodeEnableByFilterRect(
@@ -282,24 +280,23 @@ private:
     void UpdateDisplayDirtyAndExtendVisibleRegion();
     // This function is used to update global dirty and visibleRegion
     // by processing dirty blurfilter node obscured.
-    void ProcessFilterNodeObscured(std::shared_ptr<RSSurfaceRenderNode>& surfaceNode,
-        Occlusion::Region& extendRegion, const RSRenderNodeMap& nodeMap);
+    void ProcessFilterNodeObscured(std::shared_ptr<RSSurfaceRenderNode>& surfaceNode, Occlusion::Region& extendRegion,
+        const RSRenderNodeMap& nodeMap);
     void UpdateHwcNodeEnableByBackgroundAlpha(RSSurfaceRenderNode& node);
     void UpdateHwcNodeEnableBySrcRect(RSSurfaceRenderNode& node);
     void UpdateHwcNodeEnableByBufferSize(RSSurfaceRenderNode& node);
     void UpdateHwcNodeInfoForAppNode(RSSurfaceRenderNode& node);
-    void UpdateSrcRect(RSSurfaceRenderNode& node,
-        const Drawing::Matrix& absMatrix, const RectI& clipRect);
+    void UpdateSrcRect(RSSurfaceRenderNode& node, const Drawing::Matrix& absMatrix, const RectI& clipRect);
     void UpdateDstRect(RSSurfaceRenderNode& node, const RectI& absRect, const RectI& clipRect);
     void UpdateHwcNodeProperty(std::shared_ptr<RSSurfaceRenderNode> hwcNode);
     void UpdateHwcNodeByTransform(RSSurfaceRenderNode& node);
     void UpdateHwcNodeEnableByRotateAndAlpha(std::shared_ptr<RSSurfaceRenderNode>& node);
-    void UpdateHwcNodeEnableByHwcNodeBelowSelfInApp(std::vector<RectI>& hwcRects,
-        std::shared_ptr<RSSurfaceRenderNode>& hwcNode);
-    void UpdateChildHwcNodeEnableByHwcNodeBelow(std::vector<RectI>& hwcRects,
-        std::shared_ptr<RSSurfaceRenderNode>& appNode);
-    void UpdateHwcNodeEnableByHwcNodeBelowSelf(std::vector<RectI>& hwcRects,
-        std::shared_ptr<RSSurfaceRenderNode>& hwcNode, bool isIntersectWithRoundCorner);
+    void UpdateHwcNodeEnableByHwcNodeBelowSelfInApp(
+        std::vector<RectI>& hwcRects, std::shared_ptr<RSSurfaceRenderNode>& hwcNode);
+    void UpdateChildHwcNodeEnableByHwcNodeBelow(
+        std::vector<RectI>& hwcRects, std::shared_ptr<RSSurfaceRenderNode>& appNode);
+    void UpdateHwcNodeEnableByHwcNodeBelowSelf(
+        std::vector<RectI>& hwcRects, std::shared_ptr<RSSurfaceRenderNode>& hwcNode, bool isIntersectWithRoundCorner);
     void UpdateHwcNodeDirtyRegionAndCreateLayer(std::shared_ptr<RSSurfaceRenderNode>& node);
     void UpdatePointWindowDirtyStatus(std::shared_ptr<RSSurfaceRenderNode>& pointWindow);
     void UpdateHwcNodeEnable();
@@ -309,8 +306,8 @@ private:
     // use in QuickPrepareSurfaceRenderNode, update SurfaceRenderNode's uiFirst status
     void PrepareForUIFirstNode(RSSurfaceRenderNode& node);
 
-    void UpdateHwcNodeDirtyRegionForApp(std::shared_ptr<RSSurfaceRenderNode>& appNode,
-        std::shared_ptr<RSSurfaceRenderNode>& hwcNode);
+    void UpdateHwcNodeDirtyRegionForApp(
+        std::shared_ptr<RSSurfaceRenderNode>& appNode, std::shared_ptr<RSSurfaceRenderNode>& hwcNode);
 
     void UpdatePrepareClip(RSRenderNode& node);
 
@@ -325,8 +322,8 @@ private:
     void CheckMergeTopSurfaceForDisplay(std::shared_ptr<RSSurfaceRenderNode>& surfaceNode) const;
 
     bool IfSkipInCalcGlobalDirty(RSSurfaceRenderNode& surfaceNode) const;
-    void CheckMergeDisplayDirtyByTransparentFilter(std::shared_ptr<RSSurfaceRenderNode>& surfaceNode,
-        Occlusion::Region& accumulatedDirtyRegion);
+    void CheckMergeDisplayDirtyByTransparentFilter(
+        std::shared_ptr<RSSurfaceRenderNode>& surfaceNode, Occlusion::Region& accumulatedDirtyRegion);
     // If reusable filter cache covers whole screen, mark lower layer to skip process
     void CheckAndUpdateFilterCacheOcclusion(std::vector<RSBaseRenderNode::SharedPtr>& curMainAndLeashSurfaces) const;
     void CheckMergeGlobalFilterForDisplay(Occlusion::Region& accumulatedDirtyRegion);
@@ -340,19 +337,18 @@ private:
      * global dirty region will be skipped
      */
     void CalcDirtyDisplayRegion(std::shared_ptr<RSDisplayRenderNode>& node);
-    void CalcDirtyRegionForFilterNode(const RectI& filterRect,
-        std::shared_ptr<RSSurfaceRenderNode>& currentSurfaceNode,
+    void CalcDirtyRegionForFilterNode(const RectI& filterRect, std::shared_ptr<RSSurfaceRenderNode>& currentSurfaceNode,
         std::shared_ptr<RSDisplayRenderNode>& displayNode);
 
     // remove functions below when dirty region is enabled for foldable device
     void UpdateHardwareNodeStatusBasedOnFilterRegion(RSDisplayRenderNode& displayNode);
     void UpdateHardwareNodeStatusBasedOnFilter(std::shared_ptr<RSSurfaceRenderNode>& node,
         std::vector<std::shared_ptr<RSSurfaceRenderNode>>& prevHwcEnabledNodes);
-    void UpdateHardwareChildNodeStatus(std::shared_ptr<RSSurfaceRenderNode>& node,
-        std::vector<SurfaceDirtyMgrPair>& curHwcEnabledNodes);
+    void UpdateHardwareChildNodeStatus(
+        std::shared_ptr<RSSurfaceRenderNode>& node, std::vector<SurfaceDirtyMgrPair>& curHwcEnabledNodes);
 
-    void UpdateHardwareEnableList(std::vector<RectI>& filterRects,
-        std::vector<std::shared_ptr<RSSurfaceRenderNode>>& validHwcNodes);
+    void UpdateHardwareEnableList(
+        std::vector<RectI>& filterRects, std::vector<std::shared_ptr<RSSurfaceRenderNode>>& validHwcNodes);
     // remove functions above when dirty region is enabled for foldable device
 
     void CalcDirtyFilterRegion(std::shared_ptr<RSDisplayRenderNode>& node);
@@ -366,10 +362,9 @@ private:
     /* Disable hwc surface intersect with filter rects and merge dirty filter region
      * [planning] If invisible filterRects could be removed
      */
-    RectI UpdateHardwareEnableList(std::vector<RectI>& filterRects,
-        std::vector<SurfaceDirtyMgrPair>& validHwcNodes);
-    void MergeDirtyRectIfNeed(std::shared_ptr<RSSurfaceRenderNode> appNode,
-        std::shared_ptr<RSSurfaceRenderNode> hwcNode);
+    RectI UpdateHardwareEnableList(std::vector<RectI>& filterRects, std::vector<SurfaceDirtyMgrPair>& validHwcNodes);
+    void MergeDirtyRectIfNeed(
+        std::shared_ptr<RSSurfaceRenderNode> appNode, std::shared_ptr<RSSurfaceRenderNode> hwcNode);
     void AddContainerDirtyToGlobalDirty(std::shared_ptr<RSDisplayRenderNode>& node) const;
     // merge last childRect as dirty if any child has been removed
     void MergeRemovedChildDirtyRegion(RSRenderNode& node, bool needMap = false);
@@ -385,8 +380,8 @@ private:
     void HandleColorGamuts(RSDisplayRenderNode& node, const sptr<RSScreenManager>& screenManager);
     void CheckPixelFormat(RSSurfaceRenderNode& node);
     void HandlePixelFormat(RSDisplayRenderNode& node, const sptr<RSScreenManager>& screenManager);
-    void AddOverDrawListener(std::unique_ptr<RSRenderFrame>& renderFrame,
-        std::shared_ptr<RSCanvasListener>& overdrawListener);
+    void AddOverDrawListener(
+        std::unique_ptr<RSRenderFrame>& renderFrame, std::shared_ptr<RSCanvasListener>& overdrawListener);
     /* Judge if surface render node could skip preparation:
      * 1. not leash window
      * 2. parent not dirty
@@ -410,14 +405,14 @@ private:
     bool IsDrawingCacheStatic(RSRenderNode& node);
     // if cache root reuses, update its subtree
     // [attention] check curSurfaceDirtyManager_ before function calls
-    void UpdateSubTreeInCache(const std::shared_ptr<RSRenderNode>& cacheRootNode,
-        const std::vector<RSRenderNode::SharedPtr>& children);
+    void UpdateSubTreeInCache(
+        const std::shared_ptr<RSRenderNode>& cacheRootNode, const std::vector<RSRenderNode::SharedPtr>& children);
     // set node cacheable animation after checking whold child tree
     void SetNodeCacheChangeStatus(RSRenderNode& node);
     void DisableNodeCacheInSetting(RSRenderNode& node);
     // update rendernode's cache status and collect valid cache rect
-    void UpdateForegroundFilterCacheWithDirty(RSRenderNode& node,
-        RSDirtyRegionManager& dirtyManager, bool isForeground = true);
+    void UpdateForegroundFilterCacheWithDirty(
+        RSRenderNode& node, RSDirtyRegionManager& dirtyManager, bool isForeground = true);
 
     bool IsHardwareComposerEnabled();
 
@@ -429,8 +424,8 @@ private:
     void MarkSubHardwareEnableNodeState(RSSurfaceRenderNode& surfaceNode);
     void CollectAppNodeForHwc(std::shared_ptr<RSSurfaceRenderNode> surfaceNode);
     void UpdateSecuritySkipAndProtectedLayersRecord(RSSurfaceRenderNode& node);
-    void PrepareEffectNodeIfCacheReuse(const std::shared_ptr<RSRenderNode>& cacheRootNode,
-        std::shared_ptr<RSEffectRenderNode> effectNode);
+    void PrepareEffectNodeIfCacheReuse(
+        const std::shared_ptr<RSRenderNode>& cacheRootNode, std::shared_ptr<RSEffectRenderNode> effectNode);
 
     // close partialrender when perform window animation
     void ClosePartialRenderWhenAnimatingWindows(std::shared_ptr<RSDisplayRenderNode>& node);
@@ -456,8 +451,9 @@ private:
     }
     bool IsValidInVirtualScreen(RSSurfaceRenderNode& node) const
     {
-        return !node.GetSkipLayer() && !node.GetSecurityLayer() && (screenInfo_.whiteList.empty() ||
-            screenInfo_.whiteList.find(node.GetId()) != screenInfo_.whiteList.end());
+        return !node.GetSkipLayer() && !node.GetSecurityLayer() &&
+               (screenInfo_.whiteList.empty() ||
+                   screenInfo_.whiteList.find(node.GetId()) != screenInfo_.whiteList.end());
     }
     void UpdateRotationStatusForEffectNode(RSEffectRenderNode& node);
     void CheckFilterNodeInSkippedSubTreeNeedClearCache(const RSRenderNode& node, RSDirtyRegionManager& dirtyManager);
@@ -480,8 +476,8 @@ private:
 
     // record DRM nodes
     std::vector<std::weak_ptr<RSSurfaceRenderNode>> drmNodes_;
-    std::shared_ptr<Drawing::Surface> offscreenSurface_;                 // temporary holds offscreen surface
-    std::shared_ptr<RSPaintFilterCanvas> canvasBackup_; // backup current canvas before offscreen render
+    std::shared_ptr<Drawing::Surface> offscreenSurface_; // temporary holds offscreen surface
+    std::shared_ptr<RSPaintFilterCanvas> canvasBackup_;  // backup current canvas before offscreen render
 
     // Use in vulkan parallel rendering
     bool IsOutOfScreenRegion(RectI rect);
@@ -498,7 +494,7 @@ private:
     std::stack<std::shared_ptr<RSDirtyRegionManager>> surfaceDirtyManager_;
     std::stack<std::shared_ptr<RSSurfaceRenderNode>> surfaceNode_;
     float curAlpha_ = 1.f;
-    Vector4f curCornerRadius_{ 0.f, 0.f, 0.f, 0.f };
+    Vector4f curCornerRadius_ { 0.f, 0.f, 0.f, 0.f };
     bool dirtyFlag_ { false };
     std::unique_ptr<RSRenderFrame> renderFrame_;
     std::shared_ptr<RSPaintFilterCanvas> canvas_;
@@ -594,7 +590,7 @@ private:
     bool isDirtyRegionAlignedEnable_ = false;
     bool isPrevalidateHwcNodeEnable_ = false;
 
-    RectI prepareClipRect_{0, 0, 0, 0}; // renderNode clip rect used in Prepare
+    RectI prepareClipRect_ { 0, 0, 0, 0 }; // renderNode clip rect used in Prepare
 
     // count prepared and processed canvasnode numbers per app
     // unirender visitor resets every frame, no overflow risk here

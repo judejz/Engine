@@ -28,7 +28,7 @@ namespace ModuleFileIO {
 using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
-static FileEntity *GetFileEntity(napi_env env, napi_value objFile)
+static FileEntity* GetFileEntity(napi_env env, napi_value objFile)
 {
     auto fileEntity = NClass::GetEntityOf<FileEntity>(env, objFile);
     if (!fileEntity) {
@@ -44,8 +44,8 @@ static FileEntity *GetFileEntity(napi_env env, napi_value objFile)
 
 static NError CloseFd(int fd)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> close_req = {
-        new uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> close_req = { new uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!close_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);

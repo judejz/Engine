@@ -29,6 +29,7 @@ public:
     static std::string GetSystemLocale();
     static std::string GetSystemTimezone();
     static bool Is24HourClock();
+
 private:
     static std::unique_ptr<Plugin::INTL> plugin;
 };

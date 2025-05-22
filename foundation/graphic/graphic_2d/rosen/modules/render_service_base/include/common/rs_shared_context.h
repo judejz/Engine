@@ -38,7 +38,8 @@ public:
 
 private:
     RSSharedContext(EGLDisplay display, EGLContext context, EGLSurface surface)
-        : display_(display), context_(context), surface_(surface) {}
+        : display_(display), context_(context), surface_(surface)
+    {}
 
     EGLDisplay display_ = nullptr;
     EGLContext context_ = nullptr;

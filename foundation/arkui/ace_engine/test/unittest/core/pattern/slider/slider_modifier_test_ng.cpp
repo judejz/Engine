@@ -1520,7 +1520,7 @@ HWTEST_F(SliderModifierTestNg, SliderModelNgTest002, TestSize.Level1)
  */
 HWTEST_F(SliderModifierTestNg, SliderTipModifierTest002, TestSize.Level1)
 {
-/**
+    /**
      * @tc.steps: step1. create frameNode and sliderTipModifier.
      */
     RefPtr<SliderPattern> sliderPattern = AceType::MakeRefPtr<SliderPattern>();

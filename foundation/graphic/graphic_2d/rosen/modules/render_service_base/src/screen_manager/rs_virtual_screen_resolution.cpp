@@ -17,15 +17,12 @@
 
 namespace OHOS {
 namespace Rosen {
-RSVirtualScreenResolution::RSVirtualScreenResolution(uint32_t width, uint32_t height)
-    : width_(width), height_(height)
-{
-}
+RSVirtualScreenResolution::RSVirtualScreenResolution(uint32_t width, uint32_t height) : width_(width), height_(height)
+{}
 
 RSVirtualScreenResolution::RSVirtualScreenResolution(const RSVirtualScreenResolution& other)
     : width_(other.width_), height_(other.height_)
-{
-}
+{}
 
 RSVirtualScreenResolution& RSVirtualScreenResolution::operator=(const RSVirtualScreenResolution& other)
 {

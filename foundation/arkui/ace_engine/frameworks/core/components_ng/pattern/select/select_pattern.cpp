@@ -438,7 +438,7 @@ void SelectPattern::SetDisabledStyle()
         SystemProperties::IsNeedSymbol()) {
         auto spinnerLayoutProperty = spinner_->GetLayoutProperty<TextLayoutProperty>();
         CHECK_NULL_VOID(spinnerLayoutProperty);
-        spinnerLayoutProperty->UpdateSymbolColorList({theme->GetDisabledSpinnerSymbolColor()});
+        spinnerLayoutProperty->UpdateSymbolColorList({ theme->GetDisabledSpinnerSymbolColor() });
     } else {
         auto spinnerLayoutProperty = spinner_->GetLayoutProperty<ImageLayoutProperty>();
         CHECK_NULL_VOID(spinnerLayoutProperty);
@@ -912,14 +912,13 @@ void SelectPattern::InitSpinner(
     spinnerRenderProperty->UpdateSvgFillColor(selectTheme->GetSpinnerColor());
 }
 
-void SelectPattern::InitSpinner(
-    const RefPtr<FrameNode>& spinner, const RefPtr<SelectTheme>& selectTheme)
+void SelectPattern::InitSpinner(const RefPtr<FrameNode>& spinner, const RefPtr<SelectTheme>& selectTheme)
 {
     auto spinnerLayoutProperty = spinner->GetLayoutProperty<TextLayoutProperty>();
     CHECK_NULL_VOID(spinnerLayoutProperty);
     uint32_t symbolId = selectTheme->GetSpinnerSource();
-    spinnerLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo{symbolId});
-    spinnerLayoutProperty->UpdateSymbolColorList({selectTheme->GetSpinnerSymbolColor()});
+    spinnerLayoutProperty->UpdateSymbolSourceInfo(SymbolSourceInfo { symbolId });
+    spinnerLayoutProperty->UpdateSymbolColorList({ selectTheme->GetSpinnerSymbolColor() });
     spinnerLayoutProperty->UpdateFontSize(selectTheme->GetFontSize());
 }
 
@@ -938,8 +937,8 @@ void SelectPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspecto
     ToJsonArrowAndText(json, filter);
     json->PutExtAttr("selectedOptionBgColor", selectedBgColor_->ColorToString().c_str(), filter);
     json->PutExtAttr("selectedOptionFont", InspectorGetSelectedFont().c_str(), filter);
-    json->PutExtAttr("selectedOptionFontColor",
-        selectedFont_.FontColor.value_or(Color::BLACK).ColorToString().c_str(), filter);
+    json->PutExtAttr(
+        "selectedOptionFontColor", selectedFont_.FontColor.value_or(Color::BLACK).ColorToString().c_str(), filter);
 
     if (options_.empty()) {
         json->PutExtAttr("optionBgColor", "", filter);
@@ -964,7 +963,7 @@ void SelectPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspecto
     CHECK_NULL_VOID(menu);
     auto menuLayoutProps = menu->GetLayoutProperty<MenuLayoutProperty>();
     CHECK_NULL_VOID(menuLayoutProps);
-    std::string optionHeight =  std::to_string(menuLayoutProps->GetSelectModifiedHeightValue(0.0f));
+    std::string optionHeight = std::to_string(menuLayoutProps->GetSelectModifiedHeightValue(0.0f));
     json->PutExtAttr("optionHeight", optionHeight.c_str(), filter);
     ToJsonMenuBackgroundStyle(json, filter);
     ToJsonDivider(json, filter);
@@ -1001,8 +1000,7 @@ void SelectPattern::ToJsonArrowAndText(std::unique_ptr<JsonValue>& json, const I
     json->PutExtAttr("controlSize", ConvertControlSizeToString(controlSize_).c_str(), filter);
 }
 
-void SelectPattern::ToJsonMenuBackgroundStyle(
-    std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
+void SelectPattern::ToJsonMenuBackgroundStyle(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
@@ -1012,14 +1010,13 @@ void SelectPattern::ToJsonMenuBackgroundStyle(
     CHECK_NULL_VOID(menu);
     auto menuRenderContext = menu->GetRenderContext();
     CHECK_NULL_VOID(menuRenderContext);
-    json->PutExtAttr("menuBackgroundColor",
-        menuRenderContext->GetBackgroundColor()->ColorToString().c_str(), filter);
+    json->PutExtAttr("menuBackgroundColor", menuRenderContext->GetBackgroundColor()->ColorToString().c_str(), filter);
     if (menuRenderContext->GetBackBlurStyle().has_value()) {
         BlurStyleOption blurStyleOption = menuRenderContext->GetBackBlurStyle().value();
         auto jsonValue = JsonUtil::Create(true);
         blurStyleOption.ToJsonValue(jsonValue, filter);
-        json->PutExtAttr("menuBackgroundBlurStyle",
-            jsonValue->GetValue("backgroundBlurStyle")->GetValue("value"), filter);
+        json->PutExtAttr(
+            "menuBackgroundBlurStyle", jsonValue->GetValue("backgroundBlurStyle")->GetValue("value"), filter);
     } else {
         json->PutExtAttr("menuBackgroundBlurStyle", "", filter);
     }
@@ -1279,7 +1276,7 @@ void SelectPattern::SetSelectDefaultTheme()
     CHECK_NULL_VOID(select);
     auto renderContext = select->GetRenderContext();
     CHECK_NULL_VOID(renderContext);
-    
+
     if (selectDefaultBgColor_ == Color::TRANSPARENT) {
         renderContext->UpdateBackgroundColor(selectTheme->GetSelectDefaultBgColor());
     } else {
@@ -1301,7 +1298,7 @@ void SelectPattern::SetOptionWidth(const Dimension& value)
     auto menuLayoutProps = menu->GetLayoutProperty<MenuLayoutProperty>();
     CHECK_NULL_VOID(menuLayoutProps);
     menuLayoutProps->UpdateSelectMenuModifiedWidth(value.ConvertToPx() + OPTION_MARGIN.ConvertToPx());
-    
+
     auto scroll = DynamicCast<FrameNode>(menu->GetFirstChild());
     CHECK_NULL_VOID(scroll);
     auto scrollPattern = scroll->GetPattern<ScrollPattern>();
@@ -1310,7 +1307,7 @@ void SelectPattern::SetOptionWidth(const Dimension& value)
     auto scrollLayoutProps = scroll->GetLayoutProperty<ScrollLayoutProperty>();
     CHECK_NULL_VOID(scrollLayoutProps);
     scrollLayoutProps->UpdateScrollWidth(value.ConvertToPx() + OPTION_MARGIN.ConvertToPx());
-    
+
     for (size_t i = 0; i < options_.size(); ++i) {
         auto optionWidth = value.ConvertToPx();
         auto optionPattern = options_[i]->GetPattern<OptionPattern>();
@@ -1425,17 +1422,20 @@ void SelectPattern::SetLayoutDirection(TextDirection value)
 {
     auto select = GetHost();
     auto menu = GetMenuNode();
-    std::function<void (decltype(select))> updateDirectionFunc = [&](decltype(select) node) {
-        if (!node) return;
+    std::function<void(decltype(select))> updateDirectionFunc = [&](decltype(select) node) {
+        if (!node)
+            return;
         auto updateProperty = node->GetLayoutProperty();
         updateProperty->UpdateLayoutDirection(value);
         if (node->GetHostTag() == V2::SCROLL_ETS_TAG) {
             auto scrollPattern = AceType::DynamicCast<ScrollPattern>(node->GetPattern());
-            if (scrollPattern) scrollPattern->TriggerModifyDone();
+            if (scrollPattern)
+                scrollPattern->TriggerModifyDone();
         }
         for (auto child : node->GetAllChildrenWithBuild()) {
             auto frameNode = AceType::DynamicCast<FrameNode>(child);
-            if (!frameNode) continue;
+            if (!frameNode)
+                continue;
             updateDirectionFunc(frameNode);
         }
     };

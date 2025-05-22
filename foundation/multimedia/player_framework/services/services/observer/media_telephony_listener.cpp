@@ -23,7 +23,7 @@
 #include <codecvt>
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaTelephonyListener"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaTelephonyListener" };
 }
 
 using namespace OHOS::Telephony;
@@ -39,7 +39,7 @@ MediaTelephonyListener::~MediaTelephonyListener()
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void MediaTelephonyListener::OnCallStateUpdated(int32_t slotId, int32_t callState, const std::u16string &phoneNumber)
+void MediaTelephonyListener::OnCallStateUpdated(int32_t slotId, int32_t callState, const std::u16string& phoneNumber)
 {
     MEDIA_LOGI("OnCallStateUpdated slotId = %{public}d, callState = %{public}d", slotId, callState);
     if (slotId < 0) {
@@ -61,27 +61,26 @@ void MediaTelephonyListener::OnCallStateUpdated(int32_t slotId, int32_t callStat
     }
 }
 
-void MediaTelephonyListener::OnSignalInfoUpdated(int32_t slotId,
-    const std::vector<sptr<OHOS::Telephony::SignalInformation>> &vec)
+void MediaTelephonyListener::OnSignalInfoUpdated(
+    int32_t slotId, const std::vector<sptr<OHOS::Telephony::SignalInformation>>& vec)
 {
     MEDIA_LOGI("OnSignalInfoUpdated slotId = %{public}d, signalInfoList.size = %{public}zu", slotId, vec.size());
 }
 
-void MediaTelephonyListener::OnNetworkStateUpdated(int32_t slotId,
-    const sptr<OHOS::Telephony::NetworkState> &networkState)
+void MediaTelephonyListener::OnNetworkStateUpdated(
+    int32_t slotId, const sptr<OHOS::Telephony::NetworkState>& networkState)
 {
-    MEDIA_LOGI("OnNetworkStateUpdated slotId = %{public}d, networkState = %{public}d", slotId,
-               networkState == nullptr);
+    MEDIA_LOGI("OnNetworkStateUpdated slotId = %{public}d, networkState = %{public}d", slotId, networkState == nullptr);
 }
 
-void MediaTelephonyListener::OnCellInfoUpdated(int32_t slotId,
-    const std::vector<sptr<OHOS::Telephony::CellInformation>> &vec)
+void MediaTelephonyListener::OnCellInfoUpdated(
+    int32_t slotId, const std::vector<sptr<OHOS::Telephony::CellInformation>>& vec)
 {
     MEDIA_LOGI("OnCellInfoUpdated slotId = %{public}d, cell info size =  %{public}zu", slotId, vec.size());
 }
 
-void MediaTelephonyListener::OnSimStateUpdated(int32_t slotId, OHOS::Telephony::CardType type,
-    OHOS::Telephony::SimState state, OHOS::Telephony::LockReason reason)
+void MediaTelephonyListener::OnSimStateUpdated(
+    int32_t slotId, OHOS::Telephony::CardType type, OHOS::Telephony::SimState state, OHOS::Telephony::LockReason reason)
 {
     (void)type;
     (void)reason;
@@ -91,7 +90,8 @@ void MediaTelephonyListener::OnSimStateUpdated(int32_t slotId, OHOS::Telephony::
 void MediaTelephonyListener::OnCellularDataConnectStateUpdated(int32_t slotId, int32_t dataState, int32_t networkType)
 {
     MEDIA_LOGI("OnCellularDataConnectStateUpdated slotId=%{public}d, dataState=%{public}d, networkType="
-               "%{public}d", slotId, dataState, networkType);
+               "%{public}d",
+        slotId, dataState, networkType);
 }
 
 void MediaTelephonyListener::OnCellularDataFlowUpdated(int32_t slotId, int32_t dataFlowType)
@@ -107,12 +107,12 @@ void MediaTelephonyListener::OnCfuIndicatorUpdated(int32_t slotId, bool cfuResul
 void MediaTelephonyListener::OnVoiceMailMsgIndicatorUpdated(int32_t slotId, bool voiceMailMsgResult)
 {
     MEDIA_LOGI("OnVoiceMailMsgIndicatorUpdated slotId = %{public}d, voiceMailMsgResult =  %{public}d", slotId,
-               voiceMailMsgResult);
+        voiceMailMsgResult);
 }
 
 void MediaTelephonyListener::OnIccAccountUpdated()
 {
     MEDIA_LOGI("OnIccAccountUpdated begin");
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

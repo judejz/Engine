@@ -29,8 +29,8 @@ using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
 namespace DistributeddbNbLocalBatchCrud {
-KvStoreNbDelegate *g_nbLocalBatchDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbLocalBatchDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 
 class DistributeddbNbLocalBatchCrudTest : public testing::Test {
 public:
@@ -38,6 +38,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -48,17 +49,15 @@ void DistributeddbNbLocalBatchCrudTest::SetUpTestCase(void)
     manager.SetProcessCommunicator(std::make_shared<ProcessCommunicatorTestStub>());
 }
 
-void DistributeddbNbLocalBatchCrudTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbLocalBatchCrudTest::TearDownTestCase(void) {}
 
 void DistributeddbNbLocalBatchCrudTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -140,7 +139,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData002, TestSize.Level1)
 {
     vector<Entry> entries1, entries2, gotValues;
     entries1.push_back(ENTRY_1);
-    entries1.push_back({.key = KEY_2, .value = {}});
+    entries1.push_back({ .key = KEY_2, .value = {} });
 
     /**
      * @tc.steps: step1. call PutLocalBatch interface to Put (k1, v1), (k2, null) to DB and check the data in DB.
@@ -157,7 +156,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData002, TestSize.Level1)
      */
     entries2.push_back(ENTRY_3);
     Entry entry;
-    EntrySize entrySize = {KEY_ONE_K_BYTE, FOUR_M_LONG_STRING + 1};
+    EntrySize entrySize = { KEY_ONE_K_BYTE, FOUR_M_LONG_STRING + 1 };
     unsigned long keyNo = 1;
     GenerateRandRecord(entry, entrySize, keyNo);
     entries2.push_back(entry);
@@ -178,7 +177,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData003, TestSize.Level1)
 {
     vector<Entry> entries1, entries2, gotValues;
     entries1.push_back(ENTRY_1);
-    entries1.push_back({.key = {}, .value = VALUE_2});
+    entries1.push_back({ .key = {}, .value = VALUE_2 });
 
     /**
      * @tc.steps: step1. call PutLocalBatch interface to Put (k1, v1), (null, v2) to DB.
@@ -193,7 +192,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData003, TestSize.Level1)
      */
     entries2.push_back(ENTRY_3);
     Entry entry;
-    EntrySize entrySize = {KEY_ONE_K_BYTE + 1, FOUR_M_LONG_STRING};
+    EntrySize entrySize = { KEY_ONE_K_BYTE + 1, FOUR_M_LONG_STRING };
     unsigned long keyNo = 1;
     GenerateRandRecord(entry, entrySize, keyNo);
     entries2.push_back(entry);
@@ -347,7 +346,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData007, TestSize.Level3)
      * @tc.expected: step1. PutLocalBatch succeed.
      */
     vector<Entry> entries;
-    EntrySize entrySize = {KEY_ONE_K_BYTE, FOUR_M_LONG_STRING - KEY_ONE_K_BYTE};
+    EntrySize entrySize = { KEY_ONE_K_BYTE, FOUR_M_LONG_STRING - KEY_ONE_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, BATCH_RECORDS);
 
     std::condition_variable batchCondition;
@@ -397,7 +396,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData008, TestSize.Level3)
      * @tc.expected: step1. PutLocalBatch succeed.
      */
     vector<Entry> entries;
-    EntrySize entrySize = {KEY_ONE_K_BYTE, FOUR_M_LONG_STRING - KEY_ONE_K_BYTE};
+    EntrySize entrySize = { KEY_ONE_K_BYTE, FOUR_M_LONG_STRING - KEY_ONE_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, BATCH_RECORDS);
 
     std::condition_variable batchCondition;
@@ -436,8 +435,8 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData008, TestSize.Level3)
  */
 HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData009, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option1 = g_option;
     string schemaDefine = "{\"field0\":\"INTEGER,NOT NULL,DEFAULT 10\",\"field1\":[]}";
     option1.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_2, schemaDefine, VALID_INDEX_1);
@@ -468,13 +467,13 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, SimpleData009, TestSize.Level1)
      * @tc.expected: step2. operate successfully.
      */
     vector<Entry> entries1, entries2, gotEntries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries1, entrySize, BATCH_RECORDS);
     EXPECT_EQ(DistributedDBNbTestTools::PutLocalBatch(*delegate, entries1), OK);
     EXPECT_EQ(delegate->GetLocalEntries(KEY_EMPTY, gotEntries), OK);
     EXPECT_TRUE(CompareEntriesVector(entries1, gotEntries));
 
-    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, BATCH_RECORDS, {'k'}, {'w'});
+    GenerateAppointPrefixAndSizeRecords(entries2, entrySize, BATCH_RECORDS, { 'k' }, { 'w' });
     EXPECT_EQ(DistributedDBNbTestTools::PutLocalBatch(*delegate, entries2), OK);
 
     vector<Key> keys;
@@ -596,7 +595,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, Exception001, TestSize.Level1)
      * @tc.expected: step2. PutBatch succeed but PutLocalBatch will return OVER_MAX_LIMITS.
      */
     vector<Entry> entries1, entries2, gotValues;
-    EntrySize entrySize = {KEY_SIX_BYTE, FOUR_M_LONG_STRING - KEY_SIX_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, FOUR_M_LONG_STRING - KEY_SIX_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries1, entrySize, BATCH_RECORDS);
     entries2.push_back(ENTRY_1);
     entries2.push_back(ENTRY_2);
@@ -862,8 +861,8 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, Observer005, TestSize.Level1)
      * @tc.expected: step1. register success.
      */
     for (unsigned long index = 0; index < OBSERVER_CNT_END; index++) {
-        EXPECT_EQ(g_nbLocalBatchDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY,
-            &observer[index]), OK);
+        EXPECT_EQ(
+            g_nbLocalBatchDelegate->RegisterObserver(KEY_EMPTY, OBSERVER_CHANGES_LOCAL_ONLY, &observer[index]), OK);
     }
 
     /**
@@ -889,12 +888,12 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, Observer005, TestSize.Level1)
      *    callback list contains 10 data.
      */
     for (auto it = entries.begin(); it != entries.end(); it++) {
-        it->value = {'v', 'v', 'v', 'v', 'v'};
+        it->value = { 'v', 'v', 'v', 'v', 'v' };
     }
     EXPECT_EQ(DistributedDBNbTestTools::PutLocalBatch(*g_nbLocalBatchDelegate, entries), OK);
     changeList.clear();
     for (auto it = entries.begin(); it != entries.end(); it++) {
-        it->value = {'v', 'v', 'v', 'v', 'v'};
+        it->value = { 'v', 'v', 'v', 'v', 'v' };
         changeList.push_back(*it);
     }
     for (auto it = observer.begin(); it != observer.end(); it++) {
@@ -924,8 +923,8 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, Observer006, TestSize.Level1)
     EXPECT_EQ(g_nbLocalBatchDelegate->Put(KEY_1, VALUE_1), OK);
     EXPECT_EQ(g_nbLocalBatchDelegate->Put(KEY_2, VALUE_2), OK);
     vector<Entry> insertEntries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE};
-    GenerateAppointPrefixAndSizeRecords(insertEntries, entrySize, TEN_RECORDS, {'k'}, {'v', 'm'});
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_HUNDRED_BYTE };
+    GenerateAppointPrefixAndSizeRecords(insertEntries, entrySize, TEN_RECORDS, { 'k' }, { 'v', 'm' });
     DBStatus status = DistributedDBNbTestTools::PutLocalBatch(*g_nbLocalBatchDelegate, insertEntries);
     EXPECT_EQ(status, OK);
     /**
@@ -954,7 +953,7 @@ HWTEST_F(DistributeddbNbLocalBatchCrudTest, Observer006, TestSize.Level1)
     EXPECT_EQ(DistributedDBNbTestTools::PutLocal(*g_nbLocalBatchDelegate, KEY_2, VALUE_2), OK);
     EXPECT_EQ(g_nbLocalBatchDelegate->DeleteLocal(KEY_1), OK);
     vector<Entry> localUpdateEntries;
-    GenerateAppointPrefixAndSizeRecords(localUpdateEntries, entrySize, FIVE_RECORDS, {'k'}, {'v', 'n'});
+    GenerateAppointPrefixAndSizeRecords(localUpdateEntries, entrySize, FIVE_RECORDS, { 'k' }, { 'v', 'n' });
     status = DistributedDBNbTestTools::PutLocalBatch(*g_nbLocalBatchDelegate, localUpdateEntries);
     EXPECT_EQ(status, OK);
 

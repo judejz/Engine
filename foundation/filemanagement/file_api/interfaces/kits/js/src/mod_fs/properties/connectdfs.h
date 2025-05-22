@@ -35,8 +35,8 @@ using namespace std;
 using namespace OHOS::FileManagement::LibN;
 using namespace OHOS::AppExecFwk;
 
-napi_value WrapInt32(napi_env &env, int32_t num, const std::string &paramName);
-napi_value WrapString(napi_env &env, const std::string &param, const std::string &paramName);
+napi_value WrapInt32(napi_env& env, int32_t num, const std::string& paramName);
+napi_value WrapString(napi_env& env, const std::string& param, const std::string& paramName);
 
 struct CallbackInfo {
     napi_env env;
@@ -57,10 +57,10 @@ struct DfsConnectCB {
 
 class NAPIDfsListener : public FileDfsListenerStub {
 public:
-    void OnStatus(const std::string &networkId, int32_t status) override;
-    void SetConnectDfsEnv(const napi_env &env);
-    void SetConnectDfsCBRef(const napi_ref &ref);
-    void SetConnectDfsPromiseRef(const napi_deferred &promiseDeferred);
+    void OnStatus(const std::string& networkId, int32_t status) override;
+    void SetConnectDfsEnv(const napi_env& env);
+    void SetConnectDfsCBRef(const napi_ref& ref);
+    void SetConnectDfsPromiseRef(const napi_deferred& promiseDeferred);
 
 private:
     napi_env env_ = nullptr;
@@ -78,7 +78,7 @@ struct ConnectDfsCB {
     napi_ref callbackRef;
 };
 
-ConnectDfsCB *CheckAndGetParameters(uv_work_t *work, napi_handle_scope *scope);
+ConnectDfsCB* CheckAndGetParameters(uv_work_t* work, napi_handle_scope* scope);
 
 class ConnectDfs final {
 public:
@@ -86,9 +86,9 @@ public:
 
 private:
     static tuple<bool, std::string> ParseJsOperand(napi_env env, NVal paramFromJsArg);
-    static tuple<bool, NVal> GetListenerFromOptionArg(napi_env env, const NFuncArg &funcArg);
-    static int ParseJsParam(napi_env env, NFuncArg &funcArg, ConnectDfsCB *connectDfsCB);
-    static ConnectDfsCB *CreateConnectDfsCBCBInfo(napi_env &env);
+    static tuple<bool, NVal> GetListenerFromOptionArg(napi_env env, const NFuncArg& funcArg);
+    static int ParseJsParam(napi_env env, NFuncArg& funcArg, ConnectDfsCB* connectDfsCB);
+    static ConnectDfsCB* CreateConnectDfsCBCBInfo(napi_env& env);
 };
 
 } // namespace ModuleFileIO

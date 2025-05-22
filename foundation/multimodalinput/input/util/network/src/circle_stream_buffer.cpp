@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #include "circle_stream_buffer.h"
 
 namespace OHOS {
@@ -42,11 +42,11 @@ bool CircleStreamBuffer::CheckWrite(size_t size)
     return (availSize >= bufferSize);
 }
 
-bool CircleStreamBuffer::Write(const char *buf, size_t size)
+bool CircleStreamBuffer::Write(const char* buf, size_t size)
 {
     if (!CheckWrite(size)) {
         MMI_HILOGE("Out of buffer memory, availableSize:%{public}d, size:%{public}zu,"
-            "unreadSize:%{public}d, rPos:%{public}d, wPos:%{public}d",
+                   "unreadSize:%{public}d, rPos:%{public}d, wPos:%{public}d",
             GetAvailableBufSize(), size, UnreadSize(), rPos_, wPos_);
         return false;
     }

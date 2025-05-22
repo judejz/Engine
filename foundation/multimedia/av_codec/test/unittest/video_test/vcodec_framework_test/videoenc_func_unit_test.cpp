@@ -65,23 +65,23 @@ void MultiThreadCreateVEnc()
 struct OH_AVCodecCallback GetVoidCallback()
 {
     struct OH_AVCodecCallback cb;
-    cb.onError = [](OH_AVCodec *codec, int32_t errorCode, void *userData) {
+    cb.onError = [](OH_AVCodec* codec, int32_t errorCode, void* userData) {
         (void)codec;
         (void)errorCode;
         (void)userData;
     };
-    cb.onStreamChanged = [](OH_AVCodec *codec, OH_AVFormat *format, void *userData) {
+    cb.onStreamChanged = [](OH_AVCodec* codec, OH_AVFormat* format, void* userData) {
         (void)codec;
         (void)format;
         (void)userData;
     };
-    cb.onNeedInputBuffer = [](OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData) {
+    cb.onNeedInputBuffer = [](OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData) {
         (void)codec;
         (void)index;
         (void)buffer;
         (void)userData;
     };
-    cb.onNewOutputBuffer = [](OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData) {
+    cb.onNewOutputBuffer = [](OH_AVCodec* codec, uint32_t index, OH_AVBuffer* buffer, void* userData) {
         (void)codec;
         (void)index;
         (void)buffer;
@@ -92,24 +92,24 @@ struct OH_AVCodecCallback GetVoidCallback()
 struct OH_AVCodecAsyncCallback GetVoidAsyncCallback()
 {
     struct OH_AVCodecAsyncCallback cb;
-    cb.onError = [](OH_AVCodec *codec, int32_t errorCode, void *userData) {
+    cb.onError = [](OH_AVCodec* codec, int32_t errorCode, void* userData) {
         (void)codec;
         (void)errorCode;
         (void)userData;
     };
-    cb.onStreamChanged = [](OH_AVCodec *codec, OH_AVFormat *format, void *userData) {
+    cb.onStreamChanged = [](OH_AVCodec* codec, OH_AVFormat* format, void* userData) {
         (void)codec;
         (void)format;
         (void)userData;
     };
-    cb.onNeedInputData = [](OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData) {
+    cb.onNeedInputData = [](OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData) {
         (void)codec;
         (void)index;
         (void)data;
         (void)userData;
     };
-    cb.onNeedOutputData = [](OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, OH_AVCodecBufferAttr *attr,
-                             void *userData) {
+    cb.onNeedOutputData = [](OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr,
+                              void* userData) {
         (void)codec;
         (void)index;
         (void)data;
@@ -127,12 +127,12 @@ public:
     void SetUp(void);
     void TearDown(void);
 
-    bool CreateVideoCodecByName(const std::string &decName);
-    bool CreateVideoCodecByMime(const std::string &decMime);
+    bool CreateVideoCodecByName(const std::string& decName);
+    bool CreateVideoCodecByMime(const std::string& decMime);
     void CreateByNameWithParam(int32_t param);
     void SetFormatWithParam(int32_t param);
     void PrepareSource(int32_t param);
-    bool ReadCustomDataToAVBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> buffer);
+    bool ReadCustomDataToAVBuffer(const std::string& fileName, std::shared_ptr<AVBuffer> buffer);
     bool GetWaterMarkCapability(int32_t param);
 
 protected:
@@ -144,14 +144,14 @@ protected:
     std::shared_ptr<VEncParamCallbackTest> vencParamCallback_ = nullptr;
     std::shared_ptr<VEncParamWithAttrCallbackTest> vencParamWithAttrCallback_ = nullptr;
 #ifdef VIDEOENC_CAPI_UNIT_TEST
-    OH_AVCodec *codec_ = nullptr;
+    OH_AVCodec* codec_ = nullptr;
 #endif
 };
 
 void TEST_SUIT::SetUpTestCase(void)
 {
-    auto capability = CodecListMockFactory::GetCapabilityByCategory((CodecMimeType::VIDEO_AVC).data(), true,
-                                                                    AVCodecCategory::AVCODEC_HARDWARE);
+    auto capability = CodecListMockFactory::GetCapabilityByCategory(
+        (CodecMimeType::VIDEO_AVC).data(), true, AVCodecCategory::AVCODEC_HARDWARE);
     ASSERT_NE(nullptr, capability) << (CodecMimeType::VIDEO_AVC).data() << " can not found!" << std::endl;
     g_vencName = capability->GetName();
 }
@@ -194,7 +194,7 @@ void TEST_SUIT::TearDown(void)
 #endif
 }
 
-bool TEST_SUIT::CreateVideoCodecByMime(const std::string &encMime)
+bool TEST_SUIT::CreateVideoCodecByMime(const std::string& encMime)
 {
     if (videoEnc_->CreateVideoEncMockByMime(encMime) == false || videoEnc_->SetCallback(vencCallback_) != AV_ERR_OK) {
         return false;
@@ -202,7 +202,7 @@ bool TEST_SUIT::CreateVideoCodecByMime(const std::string &encMime)
     return true;
 }
 
-bool TEST_SUIT::CreateVideoCodecByName(const std::string &name)
+bool TEST_SUIT::CreateVideoCodecByName(const std::string& name)
 {
     if (videoEnc_->isAVBufferMode_) {
         if (videoEnc_->CreateVideoEncMockByName(name) == false ||
@@ -222,16 +222,16 @@ void TEST_SUIT::CreateByNameWithParam(int32_t param)
     std::string codecName = "";
     switch (param) {
         case VCodecTestCode::HW_AVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), true,
-                                                                        AVCodecCategory::AVCODEC_HARDWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), true, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         case VCodecTestCode::HW_HEVC:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_HEVC.data(), true,
-                                                                        AVCodecCategory::AVCODEC_HARDWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_HEVC.data(), true, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         default:
-            capability_ = CodecListMockFactory::GetCapabilityByCategory(CodecMimeType::VIDEO_AVC.data(), true,
-                                                                        AVCodecCategory::AVCODEC_SOFTWARE);
+            capability_ = CodecListMockFactory::GetCapabilityByCategory(
+                CodecMimeType::VIDEO_AVC.data(), true, AVCodecCategory::AVCODEC_SOFTWARE);
             break;
     }
     codecName = capability_->GetName();
@@ -241,7 +241,7 @@ void TEST_SUIT::CreateByNameWithParam(int32_t param)
 
 void TEST_SUIT::PrepareSource(int32_t param)
 {
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
+    const ::testing::TestInfo* testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
     string prefix = "/data/test/media/";
     string fileName = testInfo_->name();
     auto check = [](char it) { return it == '/'; };
@@ -257,7 +257,7 @@ void TEST_SUIT::SetFormatWithParam(int32_t param)
     format_->PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, AV_PIXEL_FORMAT_NV12);
 }
 
-bool TEST_SUIT::ReadCustomDataToAVBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> buffer)
+bool TEST_SUIT::ReadCustomDataToAVBuffer(const std::string& fileName, std::shared_ptr<AVBuffer> buffer)
 {
     std::unique_ptr<std::ifstream> inFile = std::make_unique<std::ifstream>();
     UNITTEST_CHECK_AND_RETURN_RET_LOG(inFile != nullptr, false, "inFile is nullptr");
@@ -268,15 +268,15 @@ bool TEST_SUIT::ReadCustomDataToAVBuffer(const std::string &fileName, std::share
     int32_t width = surfaceBuffer->GetWidth();
     int32_t height = surfaceBuffer->GetHeight();
     int32_t bufferSize = width * height * 4;
-    uint8_t *in = (uint8_t *)malloc(bufferSize);
+    uint8_t* in = (uint8_t*)malloc(bufferSize);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(in != nullptr, false, "in is nullptr");
-    inFile->read(reinterpret_cast<char *>(in), bufferSize);
+    inFile->read(reinterpret_cast<char*>(in), bufferSize);
     // read data
     int32_t dstWidthStride = surfaceBuffer->GetStride();
-    uint8_t *dstAddr = (uint8_t *)surfaceBuffer->GetVirAddr();
+    uint8_t* dstAddr = (uint8_t*)surfaceBuffer->GetVirAddr();
     UNITTEST_CHECK_AND_RETURN_RET_LOG(dstAddr != nullptr, false, "dst is nullptr");
     const int32_t srcWidthStride = width << 2;
-    uint8_t *inStream = in;
+    uint8_t* inStream = in;
     for (uint32_t i = 0; i < height; ++i) {
         memcpy_s(dstAddr, dstWidthStride, inStream, srcWidthStride);
         dstAddr += dstWidthStride;
@@ -294,21 +294,21 @@ bool TEST_SUIT::GetWaterMarkCapability(int32_t param)
 {
     std::string codecName = "";
     std::shared_ptr<AVCodecList> codecCapability = AVCodecListFactory::CreateAVCodecList();
-    CapabilityData *capabilityData = nullptr;
+    CapabilityData* capabilityData = nullptr;
     switch (param) {
         case VCodecTestCode::HW_AVC:
-            capabilityData = codecCapability->GetCapability(CodecMimeType::VIDEO_AVC.data(), true,
-                                                            AVCodecCategory::AVCODEC_HARDWARE);
+            capabilityData = codecCapability->GetCapability(
+                CodecMimeType::VIDEO_AVC.data(), true, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         case VCodecTestCode::HW_HEVC:
-            capabilityData = codecCapability->GetCapability(CodecMimeType::VIDEO_HEVC.data(), true,
-                                                            AVCodecCategory::AVCODEC_HARDWARE);
+            capabilityData = codecCapability->GetCapability(
+                CodecMimeType::VIDEO_HEVC.data(), true, AVCodecCategory::AVCODEC_HARDWARE);
             break;
         default:
-            capabilityData = codecCapability->GetCapability(CodecMimeType::VIDEO_AVC.data(), true,
-                                                            AVCodecCategory::AVCODEC_SOFTWARE);
+            capabilityData = codecCapability->GetCapability(
+                CodecMimeType::VIDEO_AVC.data(), true, AVCodecCategory::AVCODEC_SOFTWARE);
             break;
-        }
+    }
     if (capabilityData == nullptr) {
         std::cout << "capabilityData is nullptr" << std::endl;
         return false;
@@ -529,7 +529,7 @@ HWTEST_F(TEST_SUIT, VideoEncoder_PushInputBuffer_Invalid_001, TestSize.Level1)
     codec_ = OH_VideoEncoder_CreateByMime((CodecMimeType::VIDEO_AVC).data());
     ASSERT_NE(nullptr, codec_);
     struct OH_AVCodecCallback cb = GetVoidCallback();
-    OH_AVCodecBufferAttr attr = {0, 0, 0, 0};
+    OH_AVCodecBufferAttr attr = { 0, 0, 0, 0 };
     EXPECT_EQ(AV_ERR_OK, OH_VideoEncoder_RegisterCallback(codec_, cb, nullptr));
     EXPECT_EQ(AV_ERR_INVALID_STATE, OH_VideoEncoder_PushInputData(codec_, 0, attr));
 }
@@ -1313,7 +1313,6 @@ HWTEST_P(TEST_SUIT, VideoEncoder_Start_005, TestSize.Level1)
     EXPECT_NE(AV_ERR_OK, videoEnc_->Start());
 }
 
-
 /**
  * @tc.name: VideoEncoder_Start_Buffer_001
  * @tc.desc: correct flow 1
@@ -1325,12 +1324,12 @@ HWTEST_P(TEST_SUIT, VideoEncoder_Start_Buffer_001, TestSize.Level1)
     CreateByNameWithParam(GetParam());
     SetFormatWithParam(GetParam());
     PrepareSource(GetParam());
-    #ifdef HMOS_TEST
+#ifdef HMOS_TEST
     videoEnc_->testParam_ = GetParam();
     videoEnc_->needCheckSHA_ = false;
-    #else
+#else
     videoEnc_->needCheckSHA_ = false;
-    #endif
+#endif
     ASSERT_EQ(AV_ERR_OK, videoEnc_->Configure(format_));
     EXPECT_EQ(AV_ERR_OK, videoEnc_->Start());
 }
@@ -1817,7 +1816,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_003, TestSize.Level1)
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 2);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 2);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::ADJACENT_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::ADJACENT_REFERENCE));
     ASSERT_EQ(AV_ERR_OK, videoEnc_->Configure(format_));
     EXPECT_EQ(AV_ERR_OK, videoEnc_->Start());
     EXPECT_EQ(AV_ERR_OK, videoEnc_->Stop());
@@ -1838,7 +1837,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_004, TestSize.Level1)
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 2);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::JUMP_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::JUMP_REFERENCE));
     ASSERT_EQ(AV_ERR_OK, videoEnc_->Configure(format_));
     EXPECT_EQ(AV_ERR_OK, videoEnc_->Start());
     EXPECT_EQ(AV_ERR_OK, videoEnc_->Stop());
@@ -1857,7 +1856,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_005, TestSize.Level1)
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::ADJACENT_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::ADJACENT_REFERENCE));
     EXPECT_NE(AV_ERR_OK, videoEnc_->Configure(format_));
 }
 
@@ -1908,7 +1907,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_008, TestSize.Level1)
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 4);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::ADJACENT_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::ADJACENT_REFERENCE));
     EXPECT_NE(AV_ERR_OK, videoEnc_->Configure(format_));
 }
 
@@ -2035,7 +2034,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_015, TestSize.Level1)
     ASSERT_EQ(AV_ERR_OK, videoEnc_->SetCallback(vencParamCallback_));
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::JUMP_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::JUMP_REFERENCE));
     ASSERT_EQ(AV_ERR_OK, videoEnc_->Configure(format_));
     ASSERT_EQ(AV_ERR_OK, videoEnc_->CreateInputSurface());
     EXPECT_EQ(AV_ERR_OK, videoEnc_->Start());
@@ -2076,7 +2075,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_017, TestSize.Level1)
     ASSERT_EQ(AV_ERR_OK, videoEnc_->SetCallback(vencParamCallback_));
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::JUMP_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::JUMP_REFERENCE));
     ASSERT_EQ(AV_ERR_OK, videoEnc_->Configure(format_));
     ASSERT_EQ(AV_ERR_OK, videoEnc_->CreateInputSurface());
     EXPECT_EQ(AV_ERR_OK, videoEnc_->Start());
@@ -2090,7 +2089,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_UNIFORMLY_01, TestSize.Leve
     PrepareSource(GetParam());
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 3);
     ASSERT_NE(AV_ERR_OK, videoEnc_->Configure(format_));
 }
@@ -2102,7 +2101,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_UNIFORMLY_02, TestSize.Leve
     PrepareSource(GetParam());
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 8);
     ASSERT_NE(AV_ERR_OK, videoEnc_->Configure(format_));
 }
@@ -2114,7 +2113,7 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_UNIFORMLY_03, TestSize.Leve
     PrepareSource(GetParam());
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 2);
     ASSERT_EQ(AV_ERR_OK, videoEnc_->Configure(format_));
 }
@@ -2126,14 +2125,14 @@ HWTEST_P(TEST_SUIT, VideoEncoder_TemporalScalability_UNIFORMLY_04, TestSize.Leve
     PrepareSource(GetParam());
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_ENABLE_TEMPORAL_SCALABILITY, 1);
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
-                         static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
+        static_cast<int32_t>(OH_TemporalGopReferenceMode::UNIFORMLY_SCALED_REFERENCE));
     format_->PutIntValue(Media::Tag::VIDEO_ENCODER_TEMPORAL_GOP_SIZE, 4);
     ASSERT_EQ(AV_ERR_OK, videoEnc_->Configure(format_));
 }
 #endif
 } // namespace
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     testing::GTEST_FLAG(output) = "xml:./";
     for (int i = 0; i < argc; ++i) {

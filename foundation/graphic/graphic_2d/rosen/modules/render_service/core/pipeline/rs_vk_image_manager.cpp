@@ -37,7 +37,7 @@ void WaitAcquireFence(const sptr<SyncFence>& acquireFence)
 }
 
 constexpr size_t MAX_CACHE_SIZE = 16;
-}
+} // namespace
 
 NativeVkImageRes::~NativeVkImageRes()
 {
@@ -55,24 +55,20 @@ std::shared_ptr<NativeVkImageRes> NativeVkImageRes::Create(sptr<OHOS::SurfaceBuf
     auto height = buffer->GetSurfaceBufferHeight();
     NativeWindowBuffer* nativeWindowBuffer = CreateNativeWindowBufferFromSurfaceBuffer(&buffer);
     bool isProtected = (buffer->GetUsage() & BUFFER_USAGE_PROTECTED) != 0;
-    auto backendTexture = NativeBufferUtils::MakeBackendTextureFromNativeBuffer(nativeWindowBuffer,
-        width, height, isProtected);
+    auto backendTexture =
+        NativeBufferUtils::MakeBackendTextureFromNativeBuffer(nativeWindowBuffer, width, height, isProtected);
     if (!backendTexture.IsValid() || !backendTexture.GetTextureInfo().GetVKTextureInfo()) {
         DestroyNativeWindowBuffer(nativeWindowBuffer);
         return nullptr;
     }
-    return std::make_unique<NativeVkImageRes>(
-        nativeWindowBuffer,
-        backendTexture,
+    return std::make_unique<NativeVkImageRes>(nativeWindowBuffer, backendTexture,
         new NativeBufferUtils::VulkanCleanupHelper(RsVulkanContext::GetSingleton(),
             backendTexture.GetTextureInfo().GetVKTextureInfo()->vkImage,
             backendTexture.GetTextureInfo().GetVKTextureInfo()->vkAlloc.memory));
 }
 
 std::shared_ptr<NativeVkImageRes> RSVkImageManager::MapVkImageFromSurfaceBuffer(
-    const sptr<OHOS::SurfaceBuffer>& buffer,
-    const sptr<SyncFence>& acquireFence,
-    pid_t threadIndex)
+    const sptr<OHOS::SurfaceBuffer>& buffer, const sptr<SyncFence>& acquireFence, pid_t threadIndex)
 {
     if (buffer == nullptr) {
         ROSEN_LOGE("RSVkImageManager::MapVkImageFromSurfaceBuffer buffer is nullptr");
@@ -88,8 +84,8 @@ std::shared_ptr<NativeVkImageRes> RSVkImageManager::MapVkImageFromSurfaceBuffer(
     }
 }
 
-std::shared_ptr<NativeVkImageRes> RSVkImageManager::CreateImageCacheFromBuffer(sptr<OHOS::SurfaceBuffer> buffer,
-    const sptr<SyncFence>& acquireFence)
+std::shared_ptr<NativeVkImageRes> RSVkImageManager::CreateImageCacheFromBuffer(
+    sptr<OHOS::SurfaceBuffer> buffer, const sptr<SyncFence>& acquireFence)
 {
     WaitAcquireFence(acquireFence);
     auto bufferId = buffer->GetSeqNum();

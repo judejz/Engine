@@ -50,8 +50,8 @@ DialogContainer::DialogContainer(int32_t instanceId, FrontendType type) : instan
 void DialogContainer::InitializeTouchEventCallback()
 {
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
-    auto&& touchEventCallback = [context = pipelineContext_, id = instanceId_](
-                                    const TouchEvent& event, const std::function<void()>& markProcess,
+    auto&& touchEventCallback = [context = pipelineContext_, id = instanceId_](const TouchEvent& event,
+                                    const std::function<void()>& markProcess,
                                     const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
@@ -69,8 +69,8 @@ void DialogContainer::InitializeTouchEventCallback()
 void DialogContainer::InitializeMouseEventCallback()
 {
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
-    auto&& mouseEventCallback = [context = pipelineContext_, id = instanceId_](
-                                    const MouseEvent& event, const std::function<void()>& markProcess,
+    auto&& mouseEventCallback = [context = pipelineContext_, id = instanceId_](const MouseEvent& event,
+                                    const std::function<void()>& markProcess,
                                     const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
@@ -87,8 +87,8 @@ void DialogContainer::InitializeMouseEventCallback()
 void DialogContainer::InitializeAxisEventCallback()
 {
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
-    auto&& axisEventCallback = [context = pipelineContext_, id = instanceId_](
-                                   const AxisEvent& event, const std::function<void()>& markProcess,
+    auto&& axisEventCallback = [context = pipelineContext_, id = instanceId_](const AxisEvent& event,
+                                   const std::function<void()>& markProcess,
                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
@@ -108,8 +108,7 @@ void DialogContainer::InitializeKeyEventCallback()
     auto&& keyEventCallback = [context = pipelineContext_, id = instanceId_](const KeyEvent& event) {
         ContainerScope scope(id);
         bool result = false;
-        context->GetTaskExecutor()->PostSyncTask(
-            [context, event, &result]() { result = context->OnKeyEvent(event); },
+        context->GetTaskExecutor()->PostSyncTask([context, event, &result]() { result = context->OnKeyEvent(event); },
             TaskExecutor::TaskType::UI, "ArkUIDialogKeyEvent");
         return result;
     };
@@ -123,8 +122,8 @@ void DialogContainer::InitializeRotationEventCallback()
         ContainerScope scope(id);
         bool result = false;
         context->GetTaskExecutor()->PostSyncTask(
-            [context, event, &result]() { result = context->OnRotationEvent(event); },
-            TaskExecutor::TaskType::UI, "ArkUIDialogRotationEvent");
+            [context, event, &result]() { result = context->OnRotationEvent(event); }, TaskExecutor::TaskType::UI,
+            "ArkUIDialogRotationEvent");
         return result;
     };
     aceView_->RegisterRotationEventCallback(rotationEventCallback);
@@ -153,8 +152,7 @@ void DialogContainer::InitializeDensityChangeCallback()
     auto&& densityChangeCallback = [context = pipelineContext_, id = instanceId_](double density) {
         ContainerScope scope(id);
         ACE_SCOPED_TRACE("DensityChangeCallback(%lf)", density);
-        context->GetTaskExecutor()->PostTask(
-            [context, density]() { context->OnSurfaceDensityChanged(density); },
+        context->GetTaskExecutor()->PostTask([context, density]() { context->OnSurfaceDensityChanged(density); },
             TaskExecutor::TaskType::UI, "ArkUIDialogSurfaceDensityChanged");
     };
     aceView_->RegisterDensityChangeCallback(densityChangeCallback);
@@ -180,8 +178,7 @@ void DialogContainer::InitializeSurfaceDestroyCallback()
     auto&& surfaceDestroyCallback = [context = pipelineContext_, id = instanceId_]() {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
-            [context]() { context->OnSurfaceDestroyed(); },
-            TaskExecutor::TaskType::UI, "ArkUIDialogSurfaceDestroyed");
+            [context]() { context->OnSurfaceDestroyed(); }, TaskExecutor::TaskType::UI, "ArkUIDialogSurfaceDestroyed");
     };
     aceView_->RegisterSurfaceDestroyCallback(surfaceDestroyCallback);
 }
@@ -189,9 +186,8 @@ void DialogContainer::InitializeSurfaceDestroyCallback()
 void DialogContainer::InitializeDragEventCallback()
 {
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
-    auto&& dragEventCallback = [context = pipelineContext_, id = instanceId_](
-                                    const PointerEvent& pointerEvent, const DragEventAction& action,
-                                    const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
+    auto&& dragEventCallback = [context = pipelineContext_, id = instanceId_](const PointerEvent& pointerEvent,
+                                   const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node) {
         ContainerScope scope(id);
         context->GetTaskExecutor()->PostTask(
             [context, pointerEvent, action, node]() { context->OnDragEvent(pointerEvent, action, node); },
@@ -232,11 +228,9 @@ void DialogContainer::DestroyContainer(int32_t instanceId, const std::function<v
     auto taskExecutor = container->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);
     taskExecutor->PostSyncTask(
-        [] { TAG_LOGI(AceLogTag::ACE_DIALOG,  "Wait UI thread..."); },
-        TaskExecutor::TaskType::UI, "ArkUIDialogWaitLog");
+        [] { TAG_LOGI(AceLogTag::ACE_DIALOG, "Wait UI thread..."); }, TaskExecutor::TaskType::UI, "ArkUIDialogWaitLog");
     taskExecutor->PostSyncTask(
-        [] { TAG_LOGI(AceLogTag::ACE_DIALOG,  "Wait JS thread..."); },
-        TaskExecutor::TaskType::JS, "ArkUIDialogWaitLog");
+        [] { TAG_LOGI(AceLogTag::ACE_DIALOG, "Wait JS thread..."); }, TaskExecutor::TaskType::JS, "ArkUIDialogWaitLog");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     taskExecutor->PostTask(
         [instanceId, destroyCallback] {
@@ -259,8 +253,8 @@ void DialogContainer::Destroy()
         if (GetSettings().usePlatformAsUIThread) {
             context->Destroy();
         } else {
-            taskExecutor_->PostTask([context]() { context->Destroy(); },
-                TaskExecutor::TaskType::UI, "ArkUIDialogDestoryPipeline");
+            taskExecutor_->PostTask(
+                [context]() { context->Destroy(); }, TaskExecutor::TaskType::UI, "ArkUIDialogDestoryPipeline");
         }
         // 2. Destroy Frontend on JS thread.
         RefPtr<Frontend>& frontend = frontend_;
@@ -340,8 +334,8 @@ void DialogContainer::AttachView(std::shared_ptr<Window> window, const RefPtr<Ac
     InitPipelineContext(std::move(window), instanceId, density, width, height, windowId);
     InitializeCallback();
 
-    taskExecutor_->PostTask([] { FrameReport::GetInstance().Init(); },
-        TaskExecutor::TaskType::UI, "ArkUIDialogFrameReportInit");
+    taskExecutor_->PostTask(
+        [] { FrameReport::GetInstance().Init(); }, TaskExecutor::TaskType::UI, "ArkUIDialogFrameReportInit");
     ThemeConstants::InitDeviceType();
     // Load custom style at UI thread before frontend attach, to make sure style can be loaded before building dom tree.
     RefPtr<ThemeManagerImpl> themeManager = nullptr;
@@ -449,8 +443,8 @@ sptr<OHOS::Rosen::Window> DialogContainer::GetUIWindowInner() const
     return uiWindow_;
 }
 
-void DialogContainer::ShowToast(int32_t instanceId, const std::string& message, int32_t duration,
-    const std::string& bottom)
+void DialogContainer::ShowToast(
+    int32_t instanceId, const std::string& message, int32_t duration, const std::string& bottom)
 {
     auto container = AceType::DynamicCast<DialogContainer>(AceEngine::Get().GetContainer(instanceId));
     CHECK_NULL_VOID(container);

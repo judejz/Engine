@@ -46,7 +46,7 @@ struct ContextBase {
     std::string error;
     int32_t jsCode = 0;
     bool isThrowError = false;
-    
+
     napi_value self = nullptr;
     void* native = nullptr;
 
@@ -57,51 +57,51 @@ private:
 };
 
 /* check condition related to argc/argv, return and logging. */
-#define ASSERT_ARGS(ctxt, condition, message)                          \
-    do {                                                               \
-        if (!(condition)) {                                            \
-            (ctxt)->status = napi_invalid_arg;                         \
-            (ctxt)->error = std::string(message);                      \
-            ZLOGE("test (" #condition ") failed: " message);           \
-            return;                                                    \
-        }                                                              \
+#define ASSERT_ARGS(ctxt, condition, message)                \
+    do {                                                     \
+        if (!(condition)) {                                  \
+            (ctxt)->status = napi_invalid_arg;               \
+            (ctxt)->error = std::string(message);            \
+            ZLOGE("test (" #condition ") failed: " message); \
+            return;                                          \
+        }                                                    \
     } while (0)
 
-#define ASSERT_STATUS(ctxt, message)                                   \
-    do {                                                               \
-        if ((ctxt)->status != napi_ok) {                               \
-            (ctxt)->error = std::string(message);                      \
-            ZLOGE("test (ctxt->status == napi_ok) failed: " message);  \
-            return;                                                    \
-        }                                                              \
+#define ASSERT_STATUS(ctxt, message)                                  \
+    do {                                                              \
+        if ((ctxt)->status != napi_ok) {                              \
+            (ctxt)->error = std::string(message);                     \
+            ZLOGE("test (ctxt->status == napi_ok) failed: " message); \
+            return;                                                   \
+        }                                                             \
     } while (0)
 
 /* check condition, return and logging if condition not true. */
-#define ASSERT(condition, message, retVal)                             \
-    do {                                                               \
-        if (!(condition)) {                                            \
-            ZLOGE("test (" #condition ") failed: " message);           \
-            return retVal;                                             \
-        }                                                              \
+#define ASSERT(condition, message, retVal)                   \
+    do {                                                     \
+        if (!(condition)) {                                  \
+            ZLOGE("test (" #condition ") failed: " message); \
+            return retVal;                                   \
+        }                                                    \
     } while (0)
 
-#define ASSERT_VOID(condition, message)                                \
-    do {                                                               \
-        if (!(condition)) {                                            \
-            ZLOGE("test (" #condition ") failed: " message);           \
-            return;                                                    \
-        }                                                              \
+#define ASSERT_VOID(condition, message)                      \
+    do {                                                     \
+        if (!(condition)) {                                  \
+            ZLOGE("test (" #condition ") failed: " message); \
+            return;                                          \
+        }                                                    \
     } while (0)
 
-#define ASSERT_NULL(condition, message)      ASSERT(condition, message, nullptr)         \
+#define ASSERT_NULL(condition, message) ASSERT(condition, message, nullptr)
 
-#define ASSERT_CALL(env, theCall, object)                              \
-    do {                                                               \
-        if ((theCall) != napi_ok) {                                    \
-            delete (object);                                           \
-            GET_AND_THROW_LAST_ERROR((env));                           \
-            return nullptr;                                            \
-        }                                                              \
+#define ASSERT_CALL(env, theCall, object)    \
+    do {                                     \
+        if ((theCall) != napi_ok) {          \
+            delete (object);                 \
+            GET_AND_THROW_LAST_ERROR((env)); \
+            return nullptr;                  \
+        }                                    \
     } while (0)
 
 class NapiQueue {
@@ -136,7 +136,7 @@ private:
             }
         }
     };
-    static void GenerateOutput(AsyncContext &ctx, napi_value output);
+    static void GenerateOutput(AsyncContext& ctx, napi_value output);
 };
 } // namespace OHOS::DistributedKVStore
 #endif // OHOS_NAPI_QUEUE_H

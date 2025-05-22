@@ -23,6 +23,7 @@
 namespace OHOS::Ace {
 class XcollieInterfaceImpl : public XcollieInterface {
     DECLARE_ACE_TYPE(XcollieInterfaceImpl, XcollieInterface);
+
 public:
     int32_t SetTimerCount(const std::string& name, uint32_t timeLimit, int countLimit) override;
     void TriggerTimerCount(const std::string& name, bool bTrigger, const std::string& message) override;

@@ -29,7 +29,7 @@
 
 namespace OHOS {
 namespace Media {
-#define EXPORT __attribute__ ((visibility ("default")))
+#define EXPORT __attribute__((visibility("default")))
 static const std::string FILE_ASSET_NAPI_CLASS_NAME = "FileAsset";
 static const std::string USERFILEMGR_FILEASSET_NAPI_CLASS_NAME = "UserFileMgrFileAsset";
 static const std::string PHOTOACCESSHELPER_FILEASSET_NAPI_CLASS_NAME = "PhotoAccessHelperFileAsset";
@@ -47,9 +47,9 @@ public:
     EXPORT static napi_value Init(napi_env env, napi_value exports);
     EXPORT static napi_value UserFileMgrInit(napi_env env, napi_value exports);
     EXPORT static napi_value PhotoAccessHelperInit(napi_env env, napi_value exports);
-    EXPORT static napi_value CreateFileAsset(napi_env env, std::unique_ptr<FileAsset> &iAsset);
-    EXPORT static napi_value CreatePhotoAsset(napi_env env, std::shared_ptr<FileAsset> &fileAsset);
-    EXPORT static napi_value AttachCreateFileAsset(napi_env env, std::shared_ptr<FileAsset> &iAsset);
+    EXPORT static napi_value CreateFileAsset(napi_env env, std::unique_ptr<FileAsset>& iAsset);
+    EXPORT static napi_value CreatePhotoAsset(napi_env env, std::shared_ptr<FileAsset>& fileAsset);
+    EXPORT static napi_value AttachCreateFileAsset(napi_env env, std::shared_ptr<FileAsset>& iAsset);
 
     std::string GetFileDisplayName() const;
     std::string GetRelativePath() const;
@@ -67,7 +67,7 @@ public:
     std::shared_ptr<FileAsset> GetFileAssetInstance() const;
 
 private:
-    EXPORT static void FileAssetNapiDestructor(napi_env env, void *nativeObject, void *finalize_hint);
+    EXPORT static void FileAssetNapiDestructor(napi_env env, void* nativeObject, void* finalize_hint);
     EXPORT static napi_value FileAssetNapiConstructor(napi_env env, napi_callback_info info);
 
     EXPORT static napi_value JSGetFileUri(napi_env env, napi_callback_info info);
@@ -91,7 +91,7 @@ private:
     EXPORT static napi_value PhotoAccessHelperFavorite(napi_env env, napi_callback_info info);
     EXPORT static napi_value PhotoAccessHelperGetThumbnail(napi_env env, napi_callback_info info);
 
-    bool HandleParamSet(const std::string &inputKey, const std::string &value, ResultNapiType resultNapiType);
+    bool HandleParamSet(const std::string& inputKey, const std::string& value, ResultNapiType resultNapiType);
     napi_env env_;
 
     static thread_local napi_ref sConstructor_;
@@ -106,7 +106,7 @@ struct FileAssetAsyncContext : public NapiError {
     napi_deferred deferred;
     napi_ref callbackRef;
     bool status;
-    FileAssetNapi *objectInfo;
+    FileAssetNapi* objectInfo;
     std::shared_ptr<FileAsset> objectPtr = nullptr;
     DataShare::DataShareValuesBucket valuesBucket;
     bool isDirectory;
@@ -132,4 +132,4 @@ struct FileAssetAsyncContext : public NapiError {
 } // namespace Media
 } // namespace OHOS
 
-#endif  // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_FILE_ASSET_NAPI_H_
+#endif // INTERFACES_KITS_JS_MEDIALIBRARY_INCLUDE_FILE_ASSET_NAPI_H_

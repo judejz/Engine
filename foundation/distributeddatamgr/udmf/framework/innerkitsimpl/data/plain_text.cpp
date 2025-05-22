@@ -17,11 +17,9 @@
 
 namespace OHOS {
 namespace UDMF {
-PlainText::PlainText() : PlainText("", "")
-{
-}
+PlainText::PlainText() : PlainText("", "") {}
 
-PlainText::PlainText(const std::string &content, const std::string &abstract)
+PlainText::PlainText(const std::string& content, const std::string& abstract)
 {
     if (content.length() >= MAX_TEXT_LEN) {
         return;
@@ -57,7 +55,7 @@ std::string PlainText::GetContent() const
     return this->content_;
 }
 
-void PlainText::SetContent(const std::string &text)
+void PlainText::SetContent(const std::string& text)
 {
     if (text.length() >= MAX_TEXT_LEN) {
         return;
@@ -71,7 +69,7 @@ std::string PlainText::GetAbstract() const
     return this->abstract_;
 }
 
-void PlainText::SetAbstract(const std::string &abstract)
+void PlainText::SetAbstract(const std::string& abstract)
 {
     if (abstract.length() >= MAX_TEXT_LEN) {
         return;

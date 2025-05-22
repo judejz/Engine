@@ -624,9 +624,7 @@ HWTEST_F(RefreshTestNg, CustomDrag002, TestSize.Level1)
      * @tc.cases: HandleDrag delta less than TRIGGER_REFRESH_DISTANCE
      * @tc.expected: Would not trigger refresh
      */
-    Create([](RefreshModelNG model) {
-        model.SetCustomBuilder(CreateCustomNode());
-    });
+    Create([](RefreshModelNG model) { model.SetCustomBuilder(CreateCustomNode()); });
     pattern_->HandleDragStart();
     EXPECT_EQ(pattern_->refreshStatus_, RefreshStatus::INACTIVE);
     pattern_->HandleDragUpdate(TRIGGER_REFRESH_DISTANCE.ConvertToPx() - 1.f);

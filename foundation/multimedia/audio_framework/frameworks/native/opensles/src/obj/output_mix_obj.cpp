@@ -15,7 +15,7 @@
 
 #include <common.h>
 
-SLresult OutputMixDestroy(void *self)
+SLresult OutputMixDestroy(void* self)
 {
     if (self != nullptr) {
         free(self);

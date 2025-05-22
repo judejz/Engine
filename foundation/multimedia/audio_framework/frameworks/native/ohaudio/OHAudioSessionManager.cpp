@@ -25,12 +25,12 @@ using OHOS::AudioStandard::OHAudioSessionManager;
 using OHOS::AudioStandard::AudioSessionManager;
 using namespace std;
 
-static OHOS::AudioStandard::OHAudioSessionManager *convertManager(OH_AudioSessionManager* manager)
+static OHOS::AudioStandard::OHAudioSessionManager* convertManager(OH_AudioSessionManager* manager)
 {
-    return (OHAudioSessionManager*) manager;
+    return (OHAudioSessionManager*)manager;
 }
 
-OH_AudioCommon_Result OH_AudioManager_GetAudioSessionManager(OH_AudioSessionManager **audioSessionManager)
+OH_AudioCommon_Result OH_AudioManager_GetAudioSessionManager(OH_AudioSessionManager** audioSessionManager)
 {
     OHAudioSessionManager* ohAudioSessionManager = OHAudioSessionManager::GetInstance();
     *audioSessionManager = (OH_AudioSessionManager*)ohAudioSessionManager;
@@ -38,48 +38,45 @@ OH_AudioCommon_Result OH_AudioManager_GetAudioSessionManager(OH_AudioSessionMana
 }
 
 OH_AudioCommon_Result OH_AudioSessionManager_RegisterSessionDeactivatedCallback(
-    OH_AudioSessionManager *audioSessionManager, OH_AudioSession_DeactivatedCallback callback)
+    OH_AudioSessionManager* audioSessionManager, OH_AudioSession_DeactivatedCallback callback)
 {
     OHAudioSessionManager* ohAudioSessionManager = convertManager(audioSessionManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioSessionManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioSessionManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "callback is nullptr");
     return ohAudioSessionManager->SetAudioSessionCallback(callback);
 }
 
 OH_AudioCommon_Result OH_AudioSessionManager_UnregisterSessionDeactivatedCallback(
-    OH_AudioSessionManager *audioSessionManager, OH_AudioSession_DeactivatedCallback callback)
+    OH_AudioSessionManager* audioSessionManager, OH_AudioSession_DeactivatedCallback callback)
 {
     OHAudioSessionManager* ohAudioSessionManager = convertManager(audioSessionManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioSessionManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioSessionManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "callback is nullptr");
     return ohAudioSessionManager->UnsetAudioSessionCallback(callback);
 }
 
 OH_AudioCommon_Result OH_AudioSessionManager_ActivateAudioSession(
-    OH_AudioSessionManager *audioSessionManager, const OH_AudioSession_Strategy *strategy)
+    OH_AudioSessionManager* audioSessionManager, const OH_AudioSession_Strategy* strategy)
 {
     OHAudioSessionManager* ohAudioSessionManager = convertManager(audioSessionManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioSessionManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioSessionManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
     OHOS::AudioStandard::AudioSessionStrategy audioStrategy;
-    audioStrategy.concurrencyMode =
-        static_cast<OHOS::AudioStandard::AudioConcurrencyMode>(strategy->concurrencyMode);
+    audioStrategy.concurrencyMode = static_cast<OHOS::AudioStandard::AudioConcurrencyMode>(strategy->concurrencyMode);
     return ohAudioSessionManager->ActivateAudioSession(audioStrategy);
 }
 
-OH_AudioCommon_Result OH_AudioSessionManager_DeactivateAudioSession(
-    OH_AudioSessionManager *audioSessionManager)
+OH_AudioCommon_Result OH_AudioSessionManager_DeactivateAudioSession(OH_AudioSessionManager* audioSessionManager)
 {
     OHAudioSessionManager* ohAudioSessionManager = convertManager(audioSessionManager);
-    CHECK_AND_RETURN_RET_LOG(ohAudioSessionManager != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        ohAudioSessionManager != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "ohAudioSessionManager is nullptr");
     return ohAudioSessionManager->DeactivateAudioSession();
 }
 
-bool OH_AudioSessionManager_IsAudioSessionActivated(
-    OH_AudioSessionManager *audioSessionManager)
+bool OH_AudioSessionManager_IsAudioSessionActivated(OH_AudioSessionManager* audioSessionManager)
 {
     OHAudioSessionManager* ohAudioSessionManager = convertManager(audioSessionManager);
     CHECK_AND_RETURN_RET_LOG(ohAudioSessionManager != nullptr, false, "ohAudioSessionManager is nullptr");
@@ -100,10 +97,9 @@ OHAudioSessionManager::~OHAudioSessionManager()
 
 OH_AudioCommon_Result OHAudioSessionManager::SetAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback)
 {
-    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSessionManager_ is null");
-    std::shared_ptr<OHAudioSessionCallback> ohAudioSessionCallback =
-        std::make_shared<OHAudioSessionCallback>(callback);
+    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM,
+        "failed, audioSessionManager_ is null");
+    std::shared_ptr<OHAudioSessionCallback> ohAudioSessionCallback = std::make_shared<OHAudioSessionCallback>(callback);
     if (ohAudioSessionCallback) {
         audioSessionManager_->SetAudioSessionCallback(ohAudioSessionCallback);
         return AUDIOCOMMON_RESULT_SUCCESS;
@@ -113,18 +109,17 @@ OH_AudioCommon_Result OHAudioSessionManager::SetAudioSessionCallback(OH_AudioSes
 
 OH_AudioCommon_Result OHAudioSessionManager::UnsetAudioSessionCallback(OH_AudioSession_DeactivatedCallback callback)
 {
-    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSessionManager_ is null");
-    std::shared_ptr<OHAudioSessionCallback> ohAudioSessionCallback =
-        std::make_shared<OHAudioSessionCallback>(callback);
+    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM,
+        "failed, audioSessionManager_ is null");
+    std::shared_ptr<OHAudioSessionCallback> ohAudioSessionCallback = std::make_shared<OHAudioSessionCallback>(callback);
     audioSessionManager_->UnsetAudioSessionCallback(ohAudioSessionCallback);
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OHAudioSessionManager::ActivateAudioSession(const AudioSessionStrategy &strategy)
+OH_AudioCommon_Result OHAudioSessionManager::ActivateAudioSession(const AudioSessionStrategy& strategy)
 {
-    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSessionManager_ is null");
+    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM,
+        "failed, audioSessionManager_ is null");
     int32_t ret = audioSessionManager_->ActivateAudioSession(strategy);
     if (ret == 0) {
         return AUDIOCOMMON_RESULT_SUCCESS;
@@ -135,8 +130,8 @@ OH_AudioCommon_Result OHAudioSessionManager::ActivateAudioSession(const AudioSes
 
 OH_AudioCommon_Result OHAudioSessionManager::DeactivateAudioSession()
 {
-    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr,
-        AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM, "failed, audioSessionManager_ is null");
+    CHECK_AND_RETURN_RET_LOG(audioSessionManager_ != nullptr, AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM,
+        "failed, audioSessionManager_ is null");
     int32_t ret = audioSessionManager_->DeactivateAudioSession();
     if (ret == 0) {
         return AUDIOCOMMON_RESULT_SUCCESS;
@@ -151,7 +146,7 @@ bool OHAudioSessionManager::IsAudioSessionActivated()
     return audioSessionManager_->IsAudioSessionActivated();
 }
 
-void OHAudioSessionCallback::OnAudioSessionDeactive(const AudioSessionDeactiveEvent &deactiveEvent)
+void OHAudioSessionCallback::OnAudioSessionDeactive(const AudioSessionDeactiveEvent& deactiveEvent)
 {
     OH_AudioSession_DeactivatedEvent event;
     event.reason = static_cast<OH_AudioSession_DeactivatedReason>(deactiveEvent.deactiveReason);

@@ -26,8 +26,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-NapiAudioPreferredOutputDeviceChangeCallback::NapiAudioPreferredOutputDeviceChangeCallback(napi_env env)
-    : env_(env)
+NapiAudioPreferredOutputDeviceChangeCallback::NapiAudioPreferredOutputDeviceChangeCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioPreferredOutputDeviceChangeCallback: instance create");
 }
@@ -37,8 +36,8 @@ NapiAudioPreferredOutputDeviceChangeCallback::~NapiAudioPreferredOutputDeviceCha
     AUDIO_DEBUG_LOG("NapiAudioPreferredOutputDeviceChangeCallback: instance destroy");
 }
 
-void NapiAudioPreferredOutputDeviceChangeCallback::SaveCallbackReference(AudioStreamType streamType,
-    napi_value callback)
+void NapiAudioPreferredOutputDeviceChangeCallback::SaveCallbackReference(
+    AudioStreamType streamType, napi_value callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callbackRef = nullptr;
@@ -51,10 +50,10 @@ void NapiAudioPreferredOutputDeviceChangeCallback::SaveCallbackReference(AudioSt
     }
 
     napi_status status = napi_create_reference(env_, callback, refCount, &callbackRef);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "SaveCallbackReference: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "SaveCallbackReference: creating reference for callback fail");
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callbackRef);
-    preferredOutputDeviceCbList_.push_back({cb, streamType});
+    preferredOutputDeviceCbList_.push_back({ cb, streamType });
     AUDIO_INFO_LOG("Save callback reference success, prefer ouput device callback list size [%{public}zu]",
         preferredOutputDeviceCbList_.size());
 }
@@ -93,13 +92,12 @@ void NapiAudioPreferredOutputDeviceChangeCallback::RemoveAllCallbacks()
 }
 
 void NapiAudioPreferredOutputDeviceChangeCallback::OnPreferredOutputDeviceUpdated(
-    const std::vector<sptr<AudioDeviceDescriptor>> &desc)
+    const std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_LOG(preferredOutputDeviceCbList_.size() > 0,
-        "Cannot find the reference of prefer device callback");
-    AUDIO_DEBUG_LOG("OnPreferredOutputDeviceUpdated: Cb list size [%{public}zu]",
-        preferredOutputDeviceCbList_.size());
+    CHECK_AND_RETURN_LOG(
+        preferredOutputDeviceCbList_.size() > 0, "Cannot find the reference of prefer device callback");
+    AUDIO_DEBUG_LOG("OnPreferredOutputDeviceUpdated: Cb list size [%{public}zu]", preferredOutputDeviceCbList_.size());
 
     for (auto it = preferredOutputDeviceCbList_.begin(); it != preferredOutputDeviceCbList_.end(); it++) {
         std::unique_ptr<AudioActiveOutputDeviceChangeJsCallback> cb =
@@ -114,17 +112,17 @@ void NapiAudioPreferredOutputDeviceChangeCallback::OnPreferredOutputDeviceUpdate
     return;
 }
 
-void NapiAudioPreferredOutputDeviceChangeCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioPreferredOutputDeviceChangeCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioActiveOutputDeviceChangeJsCallback> context(
         static_cast<AudioActiveOutputDeviceChangeJsCallback*>(work->data),
         [work](AudioActiveOutputDeviceChangeJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioActiveOutputDeviceChangeJsCallback *event =
-        reinterpret_cast<AudioActiveOutputDeviceChangeJsCallback *>(work->data);
+    AudioActiveOutputDeviceChangeJsCallback* event =
+        reinterpret_cast<AudioActiveOutputDeviceChangeJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
@@ -139,8 +137,8 @@ void NapiAudioPreferredOutputDeviceChangeCallback::WorkCallbackInterruptDone(uv_
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
@@ -157,13 +155,13 @@ void NapiAudioPreferredOutputDeviceChangeCallback::WorkCallbackInterruptDone(uv_
 }
 
 void NapiAudioPreferredOutputDeviceChangeCallback::OnJsCallbackActiveOutputDeviceChange(
-    std::unique_ptr<AudioActiveOutputDeviceChangeJsCallback> &jsCb)
+    std::unique_ptr<AudioActiveOutputDeviceChangeJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackDeviceChange: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -172,9 +170,9 @@ void NapiAudioPreferredOutputDeviceChangeCallback::OnJsCallbackActiveOutputDevic
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -183,8 +181,7 @@ void NapiAudioPreferredOutputDeviceChangeCallback::OnJsCallbackActiveOutputDevic
     }
 }
 
-NapiAudioPreferredInputDeviceChangeCallback::NapiAudioPreferredInputDeviceChangeCallback(napi_env env)
-    : env_(env)
+NapiAudioPreferredInputDeviceChangeCallback::NapiAudioPreferredInputDeviceChangeCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioPreferredInputDeviceChangeCallback: instance create");
 }
@@ -207,10 +204,10 @@ void NapiAudioPreferredInputDeviceChangeCallback::SaveCallbackReference(SourceTy
     }
 
     napi_status status = napi_create_reference(env_, callback, refCount, &callbackRef);
-    CHECK_AND_RETURN_LOG(status == napi_ok && callback != nullptr,
-        "SaveCallbackReference: creating reference for callback fail");
+    CHECK_AND_RETURN_LOG(
+        status == napi_ok && callback != nullptr, "SaveCallbackReference: creating reference for callback fail");
     std::shared_ptr<AutoRef> cb = std::make_shared<AutoRef>(env_, callbackRef);
-    preferredInputDeviceCbList_.push_back({cb, sourceType});
+    preferredInputDeviceCbList_.push_back({ cb, sourceType });
     AUDIO_INFO_LOG("Save callback reference success, prefer input device callback list size [%{public}zu]",
         preferredInputDeviceCbList_.size());
 }
@@ -248,7 +245,7 @@ void NapiAudioPreferredInputDeviceChangeCallback::RemoveAllCallbacks()
 }
 
 void NapiAudioPreferredInputDeviceChangeCallback::OnPreferredInputDeviceUpdated(
-    const std::vector<sptr<AudioDeviceDescriptor>> &desc)
+    const std::vector<sptr<AudioDeviceDescriptor>>& desc)
 {
     std::lock_guard<std::mutex> lock(preferredInputListMutex_);
     CHECK_AND_RETURN_LOG(preferredInputDeviceCbList_.size() > 0, "Cannot find the reference of prefer device callback");
@@ -267,17 +264,17 @@ void NapiAudioPreferredInputDeviceChangeCallback::OnPreferredInputDeviceUpdated(
     return;
 }
 
-void NapiAudioPreferredInputDeviceChangeCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioPreferredInputDeviceChangeCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioActiveInputDeviceChangeJsCallback> context(
         static_cast<AudioActiveInputDeviceChangeJsCallback*>(work->data),
         [work](AudioActiveInputDeviceChangeJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioActiveInputDeviceChangeJsCallback *event =
-        reinterpret_cast<AudioActiveInputDeviceChangeJsCallback *>(work->data);
+    AudioActiveInputDeviceChangeJsCallback* event =
+        reinterpret_cast<AudioActiveInputDeviceChangeJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     std::string request = event->callbackName;
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
@@ -292,8 +289,8 @@ void NapiAudioPreferredInputDeviceChangeCallback::WorkCallbackInterruptDone(uv_w
 
         napi_value jsCallback = nullptr;
         napi_status nstatus = napi_get_reference_value(env, callback, &jsCallback);
-        CHECK_AND_BREAK_LOG(nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail",
-            request.c_str());
+        CHECK_AND_BREAK_LOG(
+            nstatus == napi_ok && jsCallback != nullptr, "%{public}s get reference value fail", request.c_str());
 
         // Call back function
         napi_value args[ARGS_ONE] = { nullptr };
@@ -310,13 +307,13 @@ void NapiAudioPreferredInputDeviceChangeCallback::WorkCallbackInterruptDone(uv_w
 }
 
 void NapiAudioPreferredInputDeviceChangeCallback::OnJsCallbackActiveInputDeviceChange(
-    std::unique_ptr<AudioActiveInputDeviceChangeJsCallback> &jsCb)
+    std::unique_ptr<AudioActiveInputDeviceChangeJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackDeviceChange: No memory");
 
     if (jsCb.get() == nullptr) {
@@ -325,9 +322,9 @@ void NapiAudioPreferredInputDeviceChangeCallback::OnJsCallbackActiveInputDeviceC
         return;
     }
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -335,5 +332,5 @@ void NapiAudioPreferredInputDeviceChangeCallback::OnJsCallbackActiveInputDeviceC
         jsCb.release();
     }
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

@@ -17,26 +17,25 @@
 
 namespace OHOS {
 namespace Media {
-    SyncTracker::SyncTracker(const std::string &title)
-    {
-        StartTrace(DEFAULT_HITRACE_TAG, title, DEFAULT_HITRACE_LIMIT);
-    }
-
-    SyncTracker::~SyncTracker()
-    {
-        FinishTrace(DEFAULT_HITRACE_TAG);
-    }
-
-    AsyncTracker::AsyncTracker(const std::string &title, int32_t taskId)
-        :title_(title), taskId_(taskId)
-    {
-        StartAsyncTrace(DEFAULT_HITRACE_TAG, title, taskId, DEFAULT_HITRACE_LIMIT);
-    }
-
-    AsyncTracker::~AsyncTracker()
-    {
-        FinishAsyncTrace(DEFAULT_HITRACE_TAG, title_, taskId_);
-    }
+SyncTracker::SyncTracker(const std::string& title)
+{
+    StartTrace(DEFAULT_HITRACE_TAG, title, DEFAULT_HITRACE_LIMIT);
 }
+
+SyncTracker::~SyncTracker()
+{
+    FinishTrace(DEFAULT_HITRACE_TAG);
 }
+
+AsyncTracker::AsyncTracker(const std::string& title, int32_t taskId) : title_(title), taskId_(taskId)
+{
+    StartAsyncTrace(DEFAULT_HITRACE_TAG, title, taskId, DEFAULT_HITRACE_LIMIT);
+}
+
+AsyncTracker::~AsyncTracker()
+{
+    FinishAsyncTrace(DEFAULT_HITRACE_TAG, title_, taskId_);
+}
+} // namespace Media
+} // namespace OHOS
 #endif

@@ -95,8 +95,8 @@ class VEncParamWithAttrCallbackTest : public MediaCodecParameterWithAttrCallback
 public:
     explicit VEncParamWithAttrCallbackTest(std::shared_ptr<VEncSignal> signal);
     virtual ~VEncParamWithAttrCallbackTest();
-    void OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<FormatMock> attribute,
-                                           std::shared_ptr<FormatMock> parameter) override;
+    void OnInputParameterWithAttrAvailable(
+        uint32_t index, std::shared_ptr<FormatMock> attribute, std::shared_ptr<FormatMock> parameter) override;
 
 private:
     std::shared_ptr<VEncSignal> signal_ = nullptr;
@@ -106,8 +106,8 @@ class VideoEncSample : public NoCopyable {
 public:
     explicit VideoEncSample(std::shared_ptr<VEncSignal> signal);
     virtual ~VideoEncSample();
-    bool CreateVideoEncMockByMime(const std::string &mime);
-    bool CreateVideoEncMockByName(const std::string &name);
+    bool CreateVideoEncMockByMime(const std::string& mime);
+    bool CreateVideoEncMockByName(const std::string& name);
 
     int32_t Release();
     int32_t SetCallback(std::shared_ptr<AVCodecCallbackMock> cb);
@@ -124,7 +124,7 @@ public:
     std::shared_ptr<FormatMock> GetInputDescription();
     int32_t SetParameter(std::shared_ptr<FormatMock> format);
     int32_t NotifyEos();
-    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr &attr);
+    int32_t PushInputData(uint32_t index, OH_AVCodecBufferAttr& attr);
     int32_t FreeOutputData(uint32_t index);
     int32_t PushInputBuffer(uint32_t index);
     int32_t PushInputParameter(uint32_t index);
@@ -133,7 +133,7 @@ public:
     bool IsValid();
     int32_t SetCustomBuffer(std::shared_ptr<AVBufferMock> buffer);
 
-    void SetOutPath(const std::string &path);
+    void SetOutPath(const std::string& path);
     int32_t testParam_ = VCodecTestParam::SW_AVC;
     bool needCheckSHA_ = false;
     bool needSleep_ = false;
@@ -148,7 +148,7 @@ private:
     void WaitForEos();
 
     void InputFuncSurface();
-    int32_t InputProcess(OH_NativeBuffer *nativeBuffer, OHNativeWindowBuffer *ohNativeWindowBuffer);
+    int32_t InputProcess(OH_NativeBuffer* nativeBuffer, OHNativeWindowBuffer* ohNativeWindowBuffer);
 
     int32_t ReadOneFrame();
 
@@ -186,7 +186,7 @@ private:
     int64_t time_ = 0;
     sptr<Surface> consumer_ = nullptr;
     sptr<Surface> producer_ = nullptr;
-    OHNativeWindow *nativeWindow_ = nullptr;
+    OHNativeWindow* nativeWindow_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

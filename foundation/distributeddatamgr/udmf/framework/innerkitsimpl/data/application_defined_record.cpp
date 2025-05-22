@@ -17,24 +17,21 @@
 
 namespace OHOS {
 namespace UDMF {
-ApplicationDefinedRecord::ApplicationDefinedRecord() : UnifiedRecord(APPLICATION_DEFINED_RECORD)
-{
-}
+ApplicationDefinedRecord::ApplicationDefinedRecord() : UnifiedRecord(APPLICATION_DEFINED_RECORD) {}
 
 ApplicationDefinedRecord::ApplicationDefinedRecord(std::string type) : UnifiedRecord(APPLICATION_DEFINED_RECORD)
 {
     this->applicationDefinedType = std::move(type);
 }
 
-ApplicationDefinedRecord::ApplicationDefinedRecord(std::string type, std::vector<uint8_t> &data)
+ApplicationDefinedRecord::ApplicationDefinedRecord(std::string type, std::vector<uint8_t>& data)
     : UnifiedRecord(APPLICATION_DEFINED_RECORD)
 {
     this->applicationDefinedType = std::move(type);
     this->rawData_ = std::move(data);
 }
 
-ApplicationDefinedRecord::ApplicationDefinedRecord(UDType type, ValueType value)
-    : UnifiedRecord(type, value)
+ApplicationDefinedRecord::ApplicationDefinedRecord(UDType type, ValueType value) : UnifiedRecord(type, value)
 {
     this->dataType_ = APPLICATION_DEFINED_RECORD;
     if (std::holds_alternative<std::vector<uint8_t>>(value)) {
@@ -52,7 +49,7 @@ std::string ApplicationDefinedRecord::GetApplicationDefinedType() const
     return this->applicationDefinedType;
 }
 
-void ApplicationDefinedRecord::SetApplicationDefinedType(const std::string &type)
+void ApplicationDefinedRecord::SetApplicationDefinedType(const std::string& type)
 {
     this->applicationDefinedType = type;
 }
@@ -62,7 +59,7 @@ std::vector<uint8_t> ApplicationDefinedRecord::GetRawData() const
     return this->rawData_;
 }
 
-void ApplicationDefinedRecord::SetRawData(const std::vector<uint8_t> &rawData)
+void ApplicationDefinedRecord::SetRawData(const std::vector<uint8_t>& rawData)
 {
     this->rawData_ = rawData;
 }

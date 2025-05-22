@@ -39,7 +39,7 @@
 namespace OHOS {
 namespace Rosen {
 
-const int FAKE_WIDTH = 10; // When the width and height of the node are not set, use the fake width
+const int FAKE_WIDTH = 10;  // When the width and height of the node are not set, use the fake width
 const int FAKE_HEIGHT = 10; // When the width and height of the node are not set, use the fake height
 const int MAX_WAIT_TIME = 2000;
 
@@ -241,6 +241,7 @@ public:
         }
         return pixelMap_;
     }
+
 private:
     std::shared_ptr<Media::PixelMap> pixelMap_ = nullptr;
     std::mutex mutex_;
@@ -255,8 +256,7 @@ void RSDividedUICapture::RSDividedUICaptureVisitor::ProcessSurfaceRenderNode(RSS
         return;
     }
     if (!node.GetRenderProperties().GetVisible()) {
-        ROSEN_LOGI(
-            "RSDividedUICaptureVisitor::ProcessSurfaceRenderNode node : %{public}" PRIu64 " is invisible",
+        ROSEN_LOGI("RSDividedUICaptureVisitor::ProcessSurfaceRenderNode node : %{public}" PRIu64 " is invisible",
             node.GetId());
         return;
     }

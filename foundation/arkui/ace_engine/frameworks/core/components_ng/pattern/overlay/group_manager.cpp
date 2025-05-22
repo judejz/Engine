@@ -87,7 +87,7 @@ void GroupManager::AddCheckBoxGroup(const std::string& group, const WeakPtr<Fram
 void GroupManager::RemoveCheckBoxFromGroup(const std::string& group, int32_t checkBoxId)
 {
     auto& checkboxList = checkBoxListMap_[group];
-    for (auto && item : checkboxList) {
+    for (auto&& item : checkboxList) {
         auto frameNode = item.Upgrade();
         if (frameNode && frameNode->GetId() == checkBoxId) {
             checkboxList.remove(item);

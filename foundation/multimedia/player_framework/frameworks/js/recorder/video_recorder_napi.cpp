@@ -27,7 +27,7 @@
 #endif
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "VideoRecorderNapi"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "VideoRecorderNapi" };
 }
 
 namespace OHOS {
@@ -48,8 +48,8 @@ VideoRecorderNapi::~VideoRecorderNapi()
     MEDIA_LOGD("0x%{public}06" PRIXPTR "Instances destroy", FAKE_POINTER(this));
 }
 
-static void SignError(VideoRecorderAsyncContext *asyncCtx, int32_t code,
-    const std::string &param1, const std::string &param2, const std::string &add = "")
+static void SignError(VideoRecorderAsyncContext* asyncCtx, int32_t code, const std::string& param1,
+    const std::string& param2, const std::string& add = "")
 {
     std::string message = MSExtErrorAPI9ToString(static_cast<MediaServiceExtErrCodeAPI9>(code), param1, param2) + add;
     asyncCtx->SignError(code, message);
@@ -103,11 +103,11 @@ napi_value VideoRecorderNapi::Constructor(napi_env env, napi_callback_info info)
     size_t argCount = 0;
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     if (status != napi_ok) {
-        MEDIA_LOGE ("Failed to retrieve details about the callback");
+        MEDIA_LOGE("Failed to retrieve details about the callback");
         return result;
     }
 
-    VideoRecorderNapi *recorderNapi = new(std::nothrow) VideoRecorderNapi();
+    VideoRecorderNapi* recorderNapi = new (std::nothrow) VideoRecorderNapi();
     CHECK_AND_RETURN_RET_LOG(recorderNapi != nullptr, result, "No memory!");
 
     recorderNapi->env_ = env;
@@ -119,8 +119,8 @@ napi_value VideoRecorderNapi::Constructor(napi_env env, napi_callback_info info)
         (void)recorderNapi->recorder_->SetRecorderCallback(recorderNapi->callbackNapi_);
     }
 
-    status = napi_wrap(env, jsThis, reinterpret_cast<void *>(recorderNapi),
-        VideoRecorderNapi::Destructor, nullptr, nullptr);
+    status =
+        napi_wrap(env, jsThis, reinterpret_cast<void*>(recorderNapi), VideoRecorderNapi::Destructor, nullptr, nullptr);
     if (status != napi_ok) {
         delete recorderNapi;
         MEDIA_LOGE("Failed to warp native instance!");
@@ -131,12 +131,12 @@ napi_value VideoRecorderNapi::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void VideoRecorderNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void VideoRecorderNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)env;
     (void)finalize;
     if (nativeObject != nullptr) {
-        VideoRecorderNapi *napi = reinterpret_cast<VideoRecorderNapi *>(nativeObject);
+        VideoRecorderNapi* napi = reinterpret_cast<VideoRecorderNapi*>(nativeObject);
         if (napi->surface_ != nullptr) {
             auto id = napi->surface_->GetUniqueId();
             if (napi->IsSurfaceIdVaild(id)) {
@@ -164,8 +164,7 @@ napi_value VideoRecorderNapi::CreateVideoRecorder(napi_env env, napi_callback_in
 
     std::unique_ptr<VideoRecorderAsyncContext> asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
@@ -174,8 +173,9 @@ napi_value VideoRecorderNapi::CreateVideoRecorder(napi_env env, napi_callback_in
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "createVideoRecorder", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {},
-        MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource, [](napi_env env, void* data) {}, MediaAsyncContext::CompleteCallback,
+                       static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
 
@@ -194,8 +194,7 @@ napi_value VideoRecorderNapi::Prepare(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     size_t argCount = 2;
@@ -204,7 +203,7 @@ napi_value VideoRecorderNapi::Prepare(napi_env env, napi_callback_info info)
         SignError(asyncCtx.get(), MSERR_EXT_API9_INVALID_PARAMETER, "prepare", "", "get parameters failed.");
     }
 
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     napi_valuetype valueType = napi_undefined;
     if (argCount < 1 || napi_typeof(env, args[0], &valueType) != napi_ok || valueType != napi_object) {
@@ -235,18 +234,21 @@ napi_value VideoRecorderNapi::Prepare(napi_env env, napi_callback_info info)
     asyncCtx->napi->currentStates_ = VideoRecorderState::STATE_PREPARED;
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Prepare", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "prepare", "");
-            return;
-        }
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "prepare", "");
+                               return;
+                           }
 
-        if (threadCtx->napi->recorder_->Prepare() != MSERR_OK) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "prepare", "");
-        }
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+                           if (threadCtx->napi->recorder_->Prepare() != MSERR_OK) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "prepare", "");
+                           }
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -262,13 +264,12 @@ napi_value VideoRecorderNapi::GetInputSurface(napi_env env, napi_callback_info i
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     // get args
     napi_value jsThis = nullptr;
-    napi_value args[1] = {nullptr};
+    napi_value args[1] = { nullptr };
     size_t argCount = 1;
     napi_status status = napi_get_cb_info(env, info, &argCount, args, &jsThis, nullptr);
     if (status != napi_ok || jsThis == nullptr) {
@@ -276,34 +277,38 @@ napi_value VideoRecorderNapi::GetInputSurface(napi_env env, napi_callback_info i
     }
 
     // get recordernapi
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
 
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "GetInputSurface", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "GetInputSurface", "");
-            return;
-        }
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "GetInputSurface", "");
+                               return;
+                           }
 
-        threadCtx->napi->surface_ = threadCtx->napi->recorder_->GetSurface(threadCtx->napi->videoSourceID); // source id
-        if (threadCtx->napi->surface_ != nullptr) {
-            SurfaceError error = SurfaceUtils::GetInstance()->Add(threadCtx->napi->surface_->GetUniqueId(),
-                threadCtx->napi->surface_);
-            if (error != SURFACE_ERROR_OK) {
-                SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "GetInputSurface", "");
-            }
-            auto surfaceId = std::to_string(threadCtx->napi->surface_->GetUniqueId());
-            threadCtx->JsResult = std::make_unique<MediaJsResultString>(surfaceId);
-        } else {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "GetInputSurface", "");
-        }
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+                           threadCtx->napi->surface_ =
+                               threadCtx->napi->recorder_->GetSurface(threadCtx->napi->videoSourceID); // source id
+                           if (threadCtx->napi->surface_ != nullptr) {
+                               SurfaceError error = SurfaceUtils::GetInstance()->Add(
+                                   threadCtx->napi->surface_->GetUniqueId(), threadCtx->napi->surface_);
+                               if (error != SURFACE_ERROR_OK) {
+                                   SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "GetInputSurface", "");
+                               }
+                               auto surfaceId = std::to_string(threadCtx->napi->surface_->GetUniqueId());
+                               threadCtx->JsResult = std::make_unique<MediaJsResultString>(surfaceId);
+                           } else {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "GetInputSurface", "");
+                           }
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -319,8 +324,7 @@ napi_value VideoRecorderNapi::Start(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     napi_value jsThis = nullptr;
@@ -332,7 +336,7 @@ napi_value VideoRecorderNapi::Start(napi_env env, napi_callback_info info)
     }
 
     // get recordernapi
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
@@ -342,18 +346,21 @@ napi_value VideoRecorderNapi::Start(napi_env env, napi_callback_info info)
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Start", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Start", "");
-            return;
-        }
-        if (threadCtx->napi->recorder_->Start() != MSERR_OK) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Start", "");
-        }
-        threadCtx->napi->currentStates_ = VideoRecorderState::STATE_PLAYING;
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Start", "");
+                               return;
+                           }
+                           if (threadCtx->napi->recorder_->Start() != MSERR_OK) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Start", "");
+                           }
+                           threadCtx->napi->currentStates_ = VideoRecorderState::STATE_PLAYING;
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -369,8 +376,7 @@ napi_value VideoRecorderNapi::Pause(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     napi_value jsThis = nullptr;
@@ -382,7 +388,7 @@ napi_value VideoRecorderNapi::Pause(napi_env env, napi_callback_info info)
     }
 
     // get recordernapi
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
@@ -390,18 +396,21 @@ napi_value VideoRecorderNapi::Pause(napi_env env, napi_callback_info info)
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Pause", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Pause", "");
-            return;
-        }
-        if (threadCtx->napi->recorder_->Pause() != MSERR_OK) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Pause", "");
-        }
-        threadCtx->napi->currentStates_ = VideoRecorderState::STATE_PAUSED;
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Pause", "");
+                               return;
+                           }
+                           if (threadCtx->napi->recorder_->Pause() != MSERR_OK) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Pause", "");
+                           }
+                           threadCtx->napi->currentStates_ = VideoRecorderState::STATE_PAUSED;
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -417,8 +426,7 @@ napi_value VideoRecorderNapi::Resume(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     napi_value jsThis = nullptr;
@@ -430,7 +438,7 @@ napi_value VideoRecorderNapi::Resume(napi_env env, napi_callback_info info)
     }
 
     // get recordernapi
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
@@ -440,18 +448,21 @@ napi_value VideoRecorderNapi::Resume(napi_env env, napi_callback_info info)
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Resume", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Resume", "");
-            return;
-        }
-        if (threadCtx->napi->recorder_->Resume() != MSERR_OK) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Resume", "");
-        }
-        threadCtx->napi->currentStates_ = VideoRecorderState::STATE_PLAYING;
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Resume", "");
+                               return;
+                           }
+                           if (threadCtx->napi->recorder_->Resume() != MSERR_OK) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Resume", "");
+                           }
+                           threadCtx->napi->currentStates_ = VideoRecorderState::STATE_PLAYING;
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -467,8 +478,7 @@ napi_value VideoRecorderNapi::Stop(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     napi_value jsThis = nullptr;
@@ -480,7 +490,7 @@ napi_value VideoRecorderNapi::Stop(napi_env env, napi_callback_info info)
     }
 
     // get recordernapi
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
@@ -488,18 +498,21 @@ napi_value VideoRecorderNapi::Stop(napi_env env, napi_callback_info info)
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Stop", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Stop", "");
-            return;
-        }
-        if (threadCtx->napi->recorder_->Stop(false) != MSERR_OK) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Stop", "");
-        }
-        threadCtx->napi->currentStates_ = VideoRecorderState::STATE_STOPPED;
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Stop", "");
+                               return;
+                           }
+                           if (threadCtx->napi->recorder_->Stop(false) != MSERR_OK) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Stop", "");
+                           }
+                           threadCtx->napi->currentStates_ = VideoRecorderState::STATE_STOPPED;
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -515,8 +528,7 @@ napi_value VideoRecorderNapi::Reset(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     napi_value jsThis = nullptr;
@@ -528,7 +540,7 @@ napi_value VideoRecorderNapi::Reset(napi_env env, napi_callback_info info)
     }
 
     // get recordernapi
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
@@ -536,25 +548,28 @@ napi_value VideoRecorderNapi::Reset(napi_env env, napi_callback_info info)
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Reset", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void* data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Reset", "");
-            return;
-        }
-        if (threadCtx->napi->surface_ != nullptr) {
-            auto id = threadCtx->napi->surface_->GetUniqueId();
-            if (threadCtx->napi->IsSurfaceIdVaild(id)) {
-                (void)SurfaceUtils::GetInstance()->Remove(id);
-            }
-            threadCtx->napi->surface_ = nullptr;
-        }
-        if (threadCtx->napi->recorder_->Reset() != MSERR_OK) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Reset", "");
-        }
-        threadCtx->napi->currentStates_ = VideoRecorderState::STATE_IDLE;
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Reset", "");
+                               return;
+                           }
+                           if (threadCtx->napi->surface_ != nullptr) {
+                               auto id = threadCtx->napi->surface_->GetUniqueId();
+                               if (threadCtx->napi->IsSurfaceIdVaild(id)) {
+                                   (void)SurfaceUtils::GetInstance()->Remove(id);
+                               }
+                               threadCtx->napi->surface_ = nullptr;
+                           }
+                           if (threadCtx->napi->recorder_->Reset() != MSERR_OK) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Reset", "");
+                           }
+                           threadCtx->napi->currentStates_ = VideoRecorderState::STATE_IDLE;
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -570,8 +585,7 @@ napi_value VideoRecorderNapi::Release(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     napi_value jsThis = nullptr;
@@ -583,7 +597,7 @@ napi_value VideoRecorderNapi::Release(napi_env env, napi_callback_info info)
     }
 
     // get recordernapi
-    (void)napi_unwrap(env, jsThis, reinterpret_cast<void **>(&asyncCtx->napi));
+    (void)napi_unwrap(env, jsThis, reinterpret_cast<void**>(&asyncCtx->napi));
 
     asyncCtx->callbackRef = CommonNapi::CreateReference(env, args[0]);
     asyncCtx->deferred = CommonNapi::CreatePromise(env, asyncCtx->callbackRef, result);
@@ -591,26 +605,29 @@ napi_value VideoRecorderNapi::Release(napi_env env, napi_callback_info info)
     // async work
     napi_value resource = nullptr;
     napi_create_string_utf8(env, "Release", NAPI_AUTO_LENGTH, &resource);
-    NAPI_CALL(env, napi_create_async_work(env, nullptr, resource, [](napi_env env, void *data) {
-        auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext *>(data);
-        CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
-        if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Release", "");
-            return;
-        }
-        if (threadCtx->napi->surface_ != nullptr) {
-            auto id = threadCtx->napi->surface_->GetUniqueId();
-            if (threadCtx->napi->IsSurfaceIdVaild(id)) {
-                (void)SurfaceUtils::GetInstance()->Remove(id);
-            }
-            threadCtx->napi->surface_ = nullptr;
-        }
-        if (threadCtx->napi->recorder_->Release() != MSERR_OK) {
-            SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Release", "");
-        }
-        threadCtx->napi->currentStates_ = VideoRecorderState::STATE_IDLE;
-        threadCtx->napi->CancelCallback();
-    }, MediaAsyncContext::CompleteCallback, static_cast<void *>(asyncCtx.get()), &asyncCtx->work));
+    NAPI_CALL(env, napi_create_async_work(
+                       env, nullptr, resource,
+                       [](napi_env env, void* data) {
+                           auto threadCtx = reinterpret_cast<VideoRecorderAsyncContext*>(data);
+                           CHECK_AND_RETURN_LOG(threadCtx != nullptr, "threadCtx is nullptr!");
+                           if (threadCtx->napi == nullptr || threadCtx->napi->recorder_ == nullptr) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Release", "");
+                               return;
+                           }
+                           if (threadCtx->napi->surface_ != nullptr) {
+                               auto id = threadCtx->napi->surface_->GetUniqueId();
+                               if (threadCtx->napi->IsSurfaceIdVaild(id)) {
+                                   (void)SurfaceUtils::GetInstance()->Remove(id);
+                               }
+                               threadCtx->napi->surface_ = nullptr;
+                           }
+                           if (threadCtx->napi->recorder_->Release() != MSERR_OK) {
+                               SignError(threadCtx, MSERR_EXT_API9_OPERATE_NOT_PERMIT, "Release", "");
+                           }
+                           threadCtx->napi->currentStates_ = VideoRecorderState::STATE_IDLE;
+                           threadCtx->napi->CancelCallback();
+                       },
+                       MediaAsyncContext::CompleteCallback, static_cast<void*>(asyncCtx.get()), &asyncCtx->work));
     NAPI_CALL(env, napi_queue_async_work(env, asyncCtx->work));
     asyncCtx.release();
     return result;
@@ -624,8 +641,7 @@ napi_value VideoRecorderNapi::On(napi_env env, napi_callback_info info)
     auto asyncCtx = std::make_unique<VideoRecorderAsyncContext>(env);
 
     if (!SystemPermission()) {
-        SignError(asyncCtx.get(),
-            MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
+        SignError(asyncCtx.get(), MSERR_EXT_API9_PERMISSION_DENIED, "CreateVideoRecorder", "system");
     }
 
     static constexpr size_t minArgCount = 2;
@@ -638,8 +654,8 @@ napi_value VideoRecorderNapi::On(napi_env env, napi_callback_info info)
         return result;
     }
 
-    VideoRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
+    VideoRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok && recorderNapi != nullptr, result, "Failed to retrieve instance");
 
     napi_valuetype valueType0 = napi_undefined;
@@ -662,9 +678,8 @@ napi_value VideoRecorderNapi::On(napi_env env, napi_callback_info info)
     return result;
 }
 
-
-void VideoRecorderNapi::GetConfig(napi_env env, napi_value args,
-    std::unique_ptr<VideoRecorderAsyncContext> &ctx, VideoRecorderProperties &properties)
+void VideoRecorderNapi::GetConfig(
+    napi_env env, napi_value args, std::unique_ptr<VideoRecorderAsyncContext>& ctx, VideoRecorderProperties& properties)
 {
     int32_t audioSource = AUDIO_SOURCE_INVALID;
     int32_t videoSource = VIDEO_SOURCE_BUTT;
@@ -694,8 +709,8 @@ void VideoRecorderNapi::GetConfig(napi_env env, napi_value args,
     properties.location.longitude = static_cast<float>(tempLongitude);
 }
 
-int32_t VideoRecorderNapi::GetVideoRecorderProperties(napi_env env, napi_value args,
-    VideoRecorderProperties &properties)
+int32_t VideoRecorderNapi::GetVideoRecorderProperties(
+    napi_env env, napi_value args, VideoRecorderProperties& properties)
 {
     napi_value item = nullptr;
     napi_get_named_property(env, args, "profile", &item);
@@ -718,8 +733,8 @@ int32_t VideoRecorderNapi::GetVideoRecorderProperties(napi_env env, napi_value a
     return MSERR_OK;
 }
 
-int32_t VideoRecorderNapi::SetVideoRecorderProperties(std::unique_ptr<VideoRecorderAsyncContext> &ctx,
-    const VideoRecorderProperties &properties)
+int32_t VideoRecorderNapi::SetVideoRecorderProperties(
+    std::unique_ptr<VideoRecorderAsyncContext>& ctx, const VideoRecorderProperties& properties)
 {
     int32_t ret;
     CHECK_AND_RETURN_RET(recorder_ != nullptr, MSERR_INVALID_OPERATION);
@@ -755,8 +770,8 @@ int32_t VideoRecorderNapi::SetVideoRecorderProperties(std::unique_ptr<VideoRecor
     ret = recorder_->SetVideoEncoder(ctx->napi->videoSourceID, properties.profile.videoCodecFormat);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "Fail to set videoCodec");
 
-    ret = recorder_->SetVideoSize(ctx->napi->videoSourceID, properties.profile.videoFrameWidth,
-        properties.profile.videoFrameHeight);
+    ret = recorder_->SetVideoSize(
+        ctx->napi->videoSourceID, properties.profile.videoFrameWidth, properties.profile.videoFrameHeight);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "Fail to set videoSize");
 
     ret = recorder_->SetVideoFrameRate(ctx->napi->videoSourceID, properties.profile.videoFrameRate);
@@ -771,7 +786,7 @@ int32_t VideoRecorderNapi::SetVideoRecorderProperties(std::unique_ptr<VideoRecor
     return MSERR_OK;
 }
 
-int32_t VideoRecorderNapi::SetUrl(const std::string &urlPath)
+int32_t VideoRecorderNapi::SetUrl(const std::string& urlPath)
 {
     CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "No memory");
     const std::string fdHead = "fd://";
@@ -811,8 +826,8 @@ napi_value VideoRecorderNapi::GetState(napi_env env, napi_callback_info info)
     napi_status status = napi_get_cb_info(env, info, &argCount, nullptr, &jsThis, nullptr);
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "Failed to retrieve details about the callback");
 
-    VideoRecorderNapi *recorderNapi = nullptr;
-    status = napi_unwrap(env, jsThis, reinterpret_cast<void **>(&recorderNapi));
+    VideoRecorderNapi* recorderNapi = nullptr;
+    status = napi_unwrap(env, jsThis, reinterpret_cast<void**>(&recorderNapi));
     CHECK_AND_RETURN_RET_LOG(status == napi_ok, result, "Failed to retrieve instance");
 
     std::string curState = VideoRecorderState::STATE_ERROR;
@@ -836,7 +851,7 @@ void VideoRecorderNapi::ErrorCallback(MediaServiceExtErrCode errCode)
     }
 }
 
-void VideoRecorderNapi::SetCallbackReference(const std::string &callbackName, std::shared_ptr<AutoRef> ref)
+void VideoRecorderNapi::SetCallbackReference(const std::string& callbackName, std::shared_ptr<AutoRef> ref)
 {
     refMap_[callbackName] = ref;
     if (callbackNapi_ != nullptr) {

@@ -44,14 +44,14 @@ static NError IsAllPath(FileInfo& srcFile, FileInfo& destFile)
         return NError(errCode.value());
     }
 #else
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> copyfile_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> copyfile_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!copyfile_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
     }
-    int ret = uv_fs_copyfile(nullptr, copyfile_req.get(), srcFile.path.get(), destFile.path.get(),
-                             UV_FS_COPYFILE_FICLONE, nullptr);
+    int ret = uv_fs_copyfile(
+        nullptr, copyfile_req.get(), srcFile.path.get(), destFile.path.get(), UV_FS_COPYFILE_FICLONE, nullptr);
     if (ret < 0) {
         HILOGE("Failed to copy file when all parameters are paths");
         return NError(ret);
@@ -62,8 +62,8 @@ static NError IsAllPath(FileInfo& srcFile, FileInfo& destFile)
 
 static NError SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, struct stat& statbf)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> sendfile_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> sendfile_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!sendfile_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -72,15 +72,16 @@ static NError SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, struct stat& sta
     size_t size = static_cast<size_t>(statbf.st_size);
     int ret = 0;
     while (size > 0) {
-        ret = uv_fs_sendfile(nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(),
-            offset, std::min(MAX_SIZE, size), nullptr);
+        ret = uv_fs_sendfile(nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(), offset,
+            std::min(MAX_SIZE, size), nullptr);
         if (ret < 0) {
             HILOGE("Failed to sendfile by ret : %{public}d", ret);
             return NError(ret);
         }
         if (static_cast<size_t>(ret) > size) {
-            HILOGE("More bytes returned than the size of the file. The file size is %{public}zu" \
-                "The bytes returned is %{public}d", size, ret);
+            HILOGE("More bytes returned than the size of the file. The file size is %{public}zu"
+                   "The bytes returned is %{public}d",
+                size, ret);
             return NError(EIO);
         }
         offset += static_cast<int64_t>(ret);
@@ -98,8 +99,8 @@ static NError SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, struct stat& sta
 
 static NError TruncateCore(const FileInfo& fileInfo)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> ftruncate_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> ftruncate_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!ftruncate_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -114,8 +115,8 @@ static NError TruncateCore(const FileInfo& fileInfo)
 
 static NError OpenCore(FileInfo& fileInfo, const int flags, const int mode)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = {
-        new (nothrow) uv_fs_t, CommonFunc::fs_req_cleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::fs_req_cleanup)*> open_req = { new (nothrow) uv_fs_t,
+        CommonFunc::fs_req_cleanup };
     if (!open_req) {
         HILOGE("Failed to request heap memory.");
         return NError(ENOMEM);
@@ -148,8 +149,8 @@ static NError OpenFile(FileInfo& srcFile, FileInfo& destFile)
         return NError(errno);
     }
     if (destFile.isPath) {
-        auto openResult = OpenCore(destFile, UV_FS_O_RDWR | UV_FS_O_CREAT |
-            UV_FS_O_TRUNC, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
+        auto openResult =
+            OpenCore(destFile, UV_FS_O_RDWR | UV_FS_O_CREAT | UV_FS_O_TRUNC, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
         if (openResult) {
             return openResult;
         }
@@ -290,8 +291,8 @@ napi_value CopyFile::Async(napi_env env, napi_callback_info info)
     };
 
     NVal thisVar(env, funcArg.GetThisVar());
-    if (funcArg.GetArgc() == NARG_CNT::TWO || (funcArg.GetArgc() == NARG_CNT::THREE &&
-        !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
+    if (funcArg.GetArgc() == NARG_CNT::TWO ||
+        (funcArg.GetArgc() == NARG_CNT::THREE && !NVal(env, funcArg[NARG_POS::THIRD]).TypeIs(napi_function))) {
         return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_COPYFILE_NAME, cbExec, cbCompl).val_;
     } else {
         NVal cb(env, funcArg[((funcArg.GetArgc() == NARG_CNT::THREE) ? NARG_POS::THIRD : NARG_POS::FOURTH)]);

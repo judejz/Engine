@@ -25,38 +25,37 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(HttpConstant);
     static const int HTTP_RESPONSE_CODE_INVALID;
 
-    static const char *const HTTP_RESPONSE_TYPE_JSON;
+    static const char* const HTTP_RESPONSE_TYPE_JSON;
 
-    static const char *const HTTP_HEADER_SEPARATOR;
+    static const char* const HTTP_HEADER_SEPARATOR;
 
-    static const char *const HTTP_DEFAULT_USER_AGENT;
+    static const char* const HTTP_DEFAULT_USER_AGENT;
 
-    static const char *const HTTP_DEFAULT_CONTENT_TYPE;
-    static const char *const HTTP_HEADER_KEY_CONTENT_TYPE;
-    static const char *const HTTP_CONTENT_TYPE_URL_ENCODE;
-    static const char *const HTTP_CONTENT_TYPE_JSON;
+    static const char* const HTTP_DEFAULT_CONTENT_TYPE;
+    static const char* const HTTP_HEADER_KEY_CONTENT_TYPE;
+    static const char* const HTTP_CONTENT_TYPE_URL_ENCODE;
+    static const char* const HTTP_CONTENT_TYPE_JSON;
 
-    static const char *const HTTP_URL_PARAM_SEPARATOR;
-    static const char *const HTTP_URL_PARAM_DELIMITER;
+    static const char* const HTTP_URL_PARAM_SEPARATOR;
+    static const char* const HTTP_URL_PARAM_DELIMITER;
 
-    static const char *const HTTP_METHOD_GET;
-    static const char *const HTTP_METHOD_HEAD;
-    static const char *const HTTP_METHOD_OPTIONS;
-    static const char *const HTTP_METHOD_TRACE;
-    static const char *const HTTP_METHOD_DELETE;
-    static const char *const HTTP_METHOD_POST;
-    static const char *const HTTP_METHOD_PUT;
+    static const char* const HTTP_METHOD_GET;
+    static const char* const HTTP_METHOD_HEAD;
+    static const char* const HTTP_METHOD_OPTIONS;
+    static const char* const HTTP_METHOD_TRACE;
+    static const char* const HTTP_METHOD_DELETE;
+    static const char* const HTTP_METHOD_POST;
+    static const char* const HTTP_METHOD_PUT;
 
-    static const char *const KEY_HTTP_RESPONSE_CODE;
-    static const char *const KEY_HTTP_RESPONSE_DATA;
-    static const char *const KEY_HTTP_RESPONSE_HEADERS;
+    static const char* const KEY_HTTP_RESPONSE_CODE;
+    static const char* const KEY_HTTP_RESPONSE_DATA;
+    static const char* const KEY_HTTP_RESPONSE_HEADERS;
 
-    static const char *const KEY_HTTP_REQUEST_URL;
-    static const char *const KEY_HTTP_REQUEST_DATA;
-    static const char *const KEY_HTTP_REQUEST_HEADER;
-    static const char *const KEY_HTTP_REQUEST_METHOD;
-    static const char *const KEY_HTTP_REQUEST_RESPONSE_TYPE;
-
+    static const char* const KEY_HTTP_REQUEST_URL;
+    static const char* const KEY_HTTP_REQUEST_DATA;
+    static const char* const KEY_HTTP_REQUEST_HEADER;
+    static const char* const KEY_HTTP_REQUEST_METHOD;
+    static const char* const KEY_HTTP_REQUEST_RESPONSE_TYPE;
 };
 } // namespace ACELite
 } // namespace OHOS

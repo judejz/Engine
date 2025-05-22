@@ -20,8 +20,7 @@
 
 namespace OHOS {
 namespace Rosen {
-static std::unique_ptr<RSRcdRenderManager> g_rcdRenderManagerInstance =
-    std::make_unique<RSRcdRenderManager>();
+static std::unique_ptr<RSRcdRenderManager> g_rcdRenderManagerInstance = std::make_unique<RSRcdRenderManager>();
 
 RSRcdRenderManager& RSRcdRenderManager::GetInstance()
 {

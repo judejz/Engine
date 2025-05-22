@@ -28,41 +28,29 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureAcquireVideoBufferFuzzer::ScreenCaptureAcquireVideoBufferFuzzer()
-{
-}
+ScreenCaptureAcquireVideoBufferFuzzer::ScreenCaptureAcquireVideoBufferFuzzer() {}
 
-ScreenCaptureAcquireVideoBufferFuzzer::~ScreenCaptureAcquireVideoBufferFuzzer()
-{
-}
+ScreenCaptureAcquireVideoBufferFuzzer::~ScreenCaptureAcquireVideoBufferFuzzer() {}
 
 namespace {
-    const uint8_t* g_data = nullptr;
-    size_t g_size = 0;
-    size_t g_pos;
-}
+const uint8_t* g_data = nullptr;
+size_t g_size = 0;
+size_t g_pos;
+} // namespace
 
-void SetConfig(AVScreenCaptureConfig &config)
+void SetConfig(AVScreenCaptureConfig& config)
 {
-    AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = SOURCE_DEFAULT
-    };
+    AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = SOURCE_DEFAULT };
 
     VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = VIDEO_SOURCE_SURFACE_RGBA
     };
 
     AudioInfo audioinfo = {
         .micCapInfo = miccapinfo,
     };
 
-    VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = CAPTURE_HOME_SCREEN,
@@ -88,7 +76,7 @@ T GetData()
     return object;
 }
 
-bool ScreenCaptureAcquireVideoBufferFuzzer::FuzzScreenCaptureAcquireVideoBuffer(uint8_t *data, size_t size)
+bool ScreenCaptureAcquireVideoBufferFuzzer::FuzzScreenCaptureAcquireVideoBuffer(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return false;
@@ -118,7 +106,7 @@ bool ScreenCaptureAcquireVideoBufferFuzzer::FuzzScreenCaptureAcquireVideoBuffer(
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureAcquireVideoBuffer(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureAcquireVideoBuffer(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -130,7 +118,7 @@ bool FuzzTestScreenCaptureAcquireVideoBuffer(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureAcquireVideoBuffer(data, size);

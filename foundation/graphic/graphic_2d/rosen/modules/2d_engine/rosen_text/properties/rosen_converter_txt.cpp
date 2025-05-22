@@ -290,21 +290,21 @@ void RosenConvertTxtStyle(const TextStyle& textStyle, txt::TextStyle& txtStyle)
     txtStyle.decoration_thickness_multiplier = textStyle.decorationThicknessMultiplier_;
     txtStyle.font_weight = RosenConvertTxtFontWeight(textStyle.fontWeight_);
     txtStyle.font_style = RosenConvertTxtFontStyle(textStyle.fontStyle_);
-    txtStyle.text_baseline  = RosenConvertTxtTextBaseline(textStyle.textBaseline_);
+    txtStyle.text_baseline = RosenConvertTxtTextBaseline(textStyle.textBaseline_);
     txtStyle.font_families = textStyle.fontFamilies_;
     txtStyle.font_size = textStyle.fontSize_;
     txtStyle.letter_spacing = textStyle.letterSpacing_;
     txtStyle.word_spacing = textStyle.wordSpacing_;
     txtStyle.height = textStyle.height_;
     txtStyle.has_height_override = textStyle.hasHeightOverride_;
-    txtStyle.locale  = textStyle.locale_;
+    txtStyle.locale = textStyle.locale_;
     RosenConvertTxtPen(textStyle, txtStyle);
     auto textShadows = textStyle.textShadows_;
     if (!textShadows.empty()) {
         for (auto shadow : textShadows) {
             txt::TextShadow txtShadow;
             txtShadow.color = shadow.color_.CastToColorQuad();
-            txtShadow.offset  = RSPoint{shadow.offset_.GetX(), shadow.offset_.GetY()};
+            txtShadow.offset = RSPoint { shadow.offset_.GetX(), shadow.offset_.GetY() };
 #if defined(USE_CANVASKIT0310_SKIA) || defined(NEW_SKIA)
             // new flutter libtxt not have blur_radius, use blur_sigma
             txtShadow.blur_sigma = shadow.blurRadius_;
@@ -342,7 +342,7 @@ void RosenConvertTypographyStyle(const TypographyStyle& typographyStyle, txt::Pa
     txtParagraphStyle.height = typographyStyle.height_;
     txtParagraphStyle.has_height_override = typographyStyle.hasHeightOverride_;
     txtParagraphStyle.strut_enabled = typographyStyle.strutEnabled_;
-    txtParagraphStyle.strut_font_weight =  RosenConvertTxtFontWeight(typographyStyle.strutFontWeight_);
+    txtParagraphStyle.strut_font_weight = RosenConvertTxtFontWeight(typographyStyle.strutFontWeight_);
     txtParagraphStyle.strut_font_style = RosenConvertTxtFontStyle(typographyStyle.strutFontStyle_);
     txtParagraphStyle.strut_font_families = typographyStyle.strutFontFamilies_;
     txtParagraphStyle.strut_font_size = typographyStyle.strutFontSize_;
@@ -379,8 +379,8 @@ TextDirection TxtConvertRosenTextDirection(const txt::TextDirection& txtTextBox)
 
 TypographyProperties::TextBox TxtConvertRosenTextBox(txt::Paragraph::TextBox& txtTextBox)
 {
-    OHOS::Rosen::Drawing::Rect textRect(txtTextBox.rect.left(), txtTextBox.rect.top(),
-                                        txtTextBox.rect.right(), txtTextBox.rect.bottom());
+    OHOS::Rosen::Drawing::Rect textRect(
+        txtTextBox.rect.left(), txtTextBox.rect.top(), txtTextBox.rect.right(), txtTextBox.rect.bottom());
     TypographyProperties::TextBox rosenTextBox =
         TypographyProperties::TextBox(textRect, TxtConvertRosenTextDirection(txtTextBox.direction));
     return rosenTextBox;
@@ -448,13 +448,10 @@ TypographyProperties::Affinity TxtConvertRosenAffinity(const txt::Paragraph::Aff
     return rosenAffinity;
 }
 
-
-TypographyProperties::PositionAndAffinity TxtConvertPosAndAffinity(
-    txt::Paragraph::PositionWithAffinity& posAndAffinity)
+TypographyProperties::PositionAndAffinity TxtConvertPosAndAffinity(txt::Paragraph::PositionWithAffinity& posAndAffinity)
 {
-    TypographyProperties::PositionAndAffinity positionAndAffinity =
-        TypographyProperties::PositionAndAffinity(posAndAffinity.position,
-                                                  TxtConvertRosenAffinity(posAndAffinity.affinity));
+    TypographyProperties::PositionAndAffinity positionAndAffinity = TypographyProperties::PositionAndAffinity(
+        posAndAffinity.position, TxtConvertRosenAffinity(posAndAffinity.affinity));
     return positionAndAffinity;
 }
 

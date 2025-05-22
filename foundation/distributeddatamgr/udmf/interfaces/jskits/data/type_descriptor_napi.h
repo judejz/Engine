@@ -27,7 +27,7 @@ namespace OHOS {
 namespace UDMF {
 class TypeDescriptorNapi {
 public:
-    static void NewInstance(napi_env env, std::shared_ptr<TypeDescriptor> in, napi_value &out);
+    static void NewInstance(napi_env env, std::shared_ptr<TypeDescriptor> in, napi_value& out);
     static napi_value BelongsTo(napi_env env, napi_callback_info info);
     static napi_value IsLowerLevelType(napi_env env, napi_callback_info info);
     static napi_value IsHigherLevelType(napi_env env, napi_callback_info info);
@@ -38,9 +38,9 @@ public:
 
 private:
     static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static TypeDescriptorNapi *GetDescriptorNapi(napi_env env, napi_callback_info info,
-                                                 std::shared_ptr<ContextBase> &ctxt);
+    static void Destructor(napi_env env, void* data, void* hint);
+    static TypeDescriptorNapi* GetDescriptorNapi(
+        napi_env env, napi_callback_info info, std::shared_ptr<ContextBase>& ctxt);
     static napi_value GetTypeId(napi_env env, napi_callback_info info);
     static napi_value GetBelongingToTypes(napi_env env, napi_callback_info info);
     static napi_value GetDescription(napi_env env, napi_callback_info info);

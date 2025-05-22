@@ -32,7 +32,7 @@ public:
     static napi_value CreateRingtoneOptionsWrapper(napi_env env, float volume, bool loop);
 
 private:
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value GetVolume(napi_env env, napi_callback_info info);
     static napi_value SetVolume(napi_env env, napi_callback_info info);

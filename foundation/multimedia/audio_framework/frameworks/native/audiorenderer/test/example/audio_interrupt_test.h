@@ -33,14 +33,15 @@ public:
     }
 
     int32_t TestPlayback();
-    void OnInterrupt(const InterruptEvent &interruptEvent) override;
+    void OnInterrupt(const InterruptEvent& interruptEvent) override;
     void OnStateChange(const RendererState state, const StateChangeCmdType __attribute__((unused)) cmdType) override;
     void SaveStreamInfo(ContentType contentType, StreamUsage streamUsage);
-    FILE *wavFile_ = nullptr;
+    FILE* wavFile_ = nullptr;
+
 private:
     bool InitRender();
     bool StartRender();
-    bool GetBufferLen(size_t &bufferLen) const;
+    bool GetBufferLen(size_t& bufferLen) const;
     void WriteBuffer();
     AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat);
 

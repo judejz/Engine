@@ -102,14 +102,12 @@ AnimationOption AnimationUtil::CreateKeyboardAnimationOption(
     RefPtr<Curve> curve;
     if (curveConfig.curveType_ == "cubic" && curveConfig.curveParams_.size() == PARAMS_NUM) {
         // cubic curve needs 4 params
-        curve = AceType::MakeRefPtr<CubicCurve>(
-            curveConfig.curveParams_[INITIAL_VELOCITY], curveConfig.curveParams_[DAMPING],
-            curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
+        curve = AceType::MakeRefPtr<CubicCurve>(curveConfig.curveParams_[INITIAL_VELOCITY],
+            curveConfig.curveParams_[DAMPING], curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
     } else if (curveConfig.curveType_ == "interpolatingSpring" && curveConfig.curveParams_.size() == PARAMS_NUM) {
         // interpolatingSpring needs 4 params
-        curve = AceType::MakeRefPtr<InterpolatingSpring>(
-            curveConfig.curveParams_[INITIAL_VELOCITY], curveConfig.curveParams_[DAMPING],
-            curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
+        curve = AceType::MakeRefPtr<InterpolatingSpring>(curveConfig.curveParams_[INITIAL_VELOCITY],
+            curveConfig.curveParams_[DAMPING], curveConfig.curveParams_[STIFFNESS], curveConfig.curveParams_[MASS]);
     } else {
         auto index = BinarySearchFindIndex(curveMap, ArraySize(curveMap), curveConfig.curveType_.c_str());
         curve = index < 0 ? nullptr : curveMap[index].value;

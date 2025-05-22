@@ -29,7 +29,7 @@ namespace {
 std::string DUMP_PARAM = "w";
 std::string DUMP_FILE_NAME = "DumpBufferTest.es";
 const int DUMP_SIZE = 1024;
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -103,5 +103,5 @@ HWTEST_F(DumpBufferTest, DumpAVBufferToFile_007, TestSize.Level1)
     DumpAVBufferToFile(DUMP_PARAM, DUMP_FILE_NAME, outputBuffer);
 }
 
-}
-}
+} // namespace Media
+} // namespace OHOS

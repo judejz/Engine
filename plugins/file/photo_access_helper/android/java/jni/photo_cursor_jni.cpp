@@ -224,7 +224,7 @@ int PhotoCursorJni::GoToNextRow()
     return result == JNI_FALSE ? INVILID_CODE : SUCCESS_CODE;
 }
 
-int PhotoCursorJni::IsAtLastRow(bool &result)
+int PhotoCursorJni::IsAtLastRow(bool& result)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.isAfterLast) || !(g_pluginClass.isLast)) {
@@ -232,7 +232,7 @@ int PhotoCursorJni::IsAtLastRow(bool &result)
         return INVILID_CODE;
     }
     result = env->CallBooleanMethod(g_pluginClass.globalRef, g_pluginClass.isAfterLast) ||
-        env->CallBooleanMethod(g_pluginClass.globalRef, g_pluginClass.isLast);
+             env->CallBooleanMethod(g_pluginClass.globalRef, g_pluginClass.isLast);
     if (env->ExceptionCheck()) {
         LOGE("PhotoCursorJni: call IsAtLastRow failed");
         env->ExceptionDescribe();
@@ -242,7 +242,7 @@ int PhotoCursorJni::IsAtLastRow(bool &result)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetColumnCount(int &count)
+int PhotoCursorJni::GetColumnCount(int& count)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnCount)) {
@@ -259,7 +259,7 @@ int PhotoCursorJni::GetColumnCount(int &count)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetRowCount(int &count)
+int PhotoCursorJni::GetRowCount(int& count)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getCount)) {
@@ -295,18 +295,18 @@ int PhotoCursorJni::GoToRow(int position)
     return result == JNI_FALSE ? INVILID_CODE : SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetAllColumnNames(std::vector<std::string> &columnNames)
+int PhotoCursorJni::GetAllColumnNames(std::vector<std::string>& columnNames)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnNames)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
     }
-    jobjectArray photoColumnNames = static_cast<jobjectArray>(env->CallObjectMethod(
-        g_pluginClass.globalRef, g_pluginClass.getColumnNames));
+    jobjectArray photoColumnNames =
+        static_cast<jobjectArray>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.getColumnNames));
     jsize arrayLength = env->GetArrayLength(photoColumnNames);
     jstring jstr = nullptr;
-    const char *str = nullptr;
+    const char* str = nullptr;
     for (int index = 0; index < arrayLength; index++) {
         jstr = static_cast<jstring>(env->GetObjectArrayElement(photoColumnNames, index));
         str = env->GetStringUTFChars(jstr, NULL);
@@ -334,7 +334,7 @@ int PhotoCursorJni::GetAllColumnNames(std::vector<std::string> &columnNames)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetColumnIndex(const std::string &columnName, int &columnIndex)
+int PhotoCursorJni::GetColumnIndex(const std::string& columnName, int& columnIndex)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnIndex)) {
@@ -359,15 +359,15 @@ int PhotoCursorJni::GetColumnIndex(const std::string &columnName, int &columnInd
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetColumnName(int columnIndex, std::string &columnName)
+int PhotoCursorJni::GetColumnName(int columnIndex, std::string& columnName)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getColumnName)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
     }
-    jstring photoColumnName = static_cast<jstring>(env->CallObjectMethod(
-        g_pluginClass.globalRef, g_pluginClass.getColumnName, columnIndex));
+    jstring photoColumnName =
+        static_cast<jstring>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.getColumnName, columnIndex));
     columnName = env->GetStringUTFChars(photoColumnName, NULL);
     if (env->ExceptionCheck()) {
         LOGE("PhotoCursorJni JNI: call GetColumnName failed");
@@ -378,15 +378,15 @@ int PhotoCursorJni::GetColumnName(int columnIndex, std::string &columnName)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetBlob(int columnIndex, std::vector<uint8_t> &blob)
+int PhotoCursorJni::GetBlob(int columnIndex, std::vector<uint8_t>& blob)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getBlob)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
     }
-    jbyteArray columnValue = static_cast<jbyteArray>(env->CallObjectMethod(
-        g_pluginClass.globalRef, g_pluginClass.getBlob, columnIndex));
+    jbyteArray columnValue =
+        static_cast<jbyteArray>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.getBlob, columnIndex));
     jsize arrayLength = env->GetArrayLength(columnValue);
     jbyte* jstr = env->GetByteArrayElements(columnValue, NULL);
     blob.insert(blob.begin(), jstr, jstr + arrayLength * sizeof(jstr[0]));
@@ -401,15 +401,15 @@ int PhotoCursorJni::GetBlob(int columnIndex, std::vector<uint8_t> &blob)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetString(int columnIndex, std::string &value)
+int PhotoCursorJni::GetString(int columnIndex, std::string& value)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getString)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
     }
-    jstring columnValue = static_cast<jstring>(env->CallObjectMethod(
-        g_pluginClass.globalRef, g_pluginClass.getString, columnIndex));
+    jstring columnValue =
+        static_cast<jstring>(env->CallObjectMethod(g_pluginClass.globalRef, g_pluginClass.getString, columnIndex));
     value = env->GetStringUTFChars(columnValue, NULL);
     if (env->ExceptionCheck()) {
         LOGE("PhotoCursorJni JNI: call GetString failed");
@@ -420,15 +420,14 @@ int PhotoCursorJni::GetString(int columnIndex, std::string &value)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetInt(int columnIndex, int &value)
+int PhotoCursorJni::GetInt(int columnIndex, int& value)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getInt)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
     }
-    jint columnValue = env->CallIntMethod(
-        g_pluginClass.globalRef, g_pluginClass.getInt, columnIndex);
+    jint columnValue = env->CallIntMethod(g_pluginClass.globalRef, g_pluginClass.getInt, columnIndex);
     value = columnValue;
     if (env->ExceptionCheck()) {
         LOGE("PhotoCursorJni JNI: call GetInt failed");
@@ -439,15 +438,14 @@ int PhotoCursorJni::GetInt(int columnIndex, int &value)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetLong(int columnIndex, int64_t &value)
+int PhotoCursorJni::GetLong(int columnIndex, int64_t& value)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getLong)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
     }
-    jlong columnValue = env->CallLongMethod(
-        g_pluginClass.globalRef, g_pluginClass.getLong, columnIndex);
+    jlong columnValue = env->CallLongMethod(g_pluginClass.globalRef, g_pluginClass.getLong, columnIndex);
     value = columnValue;
     if (env->ExceptionCheck()) {
         LOGE("PhotoCursorJni JNI: call GetLong failed");
@@ -458,15 +456,14 @@ int PhotoCursorJni::GetLong(int columnIndex, int64_t &value)
     return SUCCESS_CODE;
 }
 
-int PhotoCursorJni::GetDouble(int columnIndex, double &value)
+int PhotoCursorJni::GetDouble(int columnIndex, double& value)
 {
     auto env = KEELS_Plugin_GetJniEnv();
     if (!(env) || !(g_pluginClass.globalRef) || !(g_pluginClass.getDouble)) {
         LOGW("PhotoCursorJni Jni get none ptr error");
         return INVILID_CODE;
     }
-    jdouble columnValue = env->CallDoubleMethod(
-        g_pluginClass.globalRef, g_pluginClass.getDouble, columnIndex);
+    jdouble columnValue = env->CallDoubleMethod(g_pluginClass.globalRef, g_pluginClass.getDouble, columnIndex);
     value = columnValue;
     if (env->ExceptionCheck()) {
         LOGE("PhotoCursorJni JNI: call GetDouble failed");

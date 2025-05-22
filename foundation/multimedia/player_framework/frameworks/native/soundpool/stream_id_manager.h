@@ -37,9 +37,9 @@ public:
 
     int32_t GetStreamIDBySoundID(const int32_t soundID);
 
-    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback);
+    int32_t SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback);
 
-    int32_t SetFrameWriteCallback(const std::shared_ptr<ISoundPoolFrameWriteCallback> &callback);
+    int32_t SetFrameWriteCallback(const std::shared_ptr<ISoundPoolFrameWriteCallback>& callback);
 
     int32_t ReorderStream(int32_t streamID, int32_t priority);
 
@@ -68,8 +68,8 @@ private:
         }
         void OnError(int32_t errorCode)
         {
-            (void)HILOG_IMPL(LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundPool",
-                "StreamIDManager::SoundPoolCallBack OnError");
+            (void)HILOG_IMPL(
+                LOG_CORE, LOG_INFO, LOG_DOMAIN_SOUNDPOOL, "SoundPool", "StreamIDManager::SoundPoolCallBack OnError");
         }
 
     private:

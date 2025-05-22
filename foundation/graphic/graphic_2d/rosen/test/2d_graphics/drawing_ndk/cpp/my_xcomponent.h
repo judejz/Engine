@@ -43,8 +43,8 @@ public:
     MyXComponent() = default;
     ~MyXComponent();
     explicit MyXComponent(std::string id) : id_(id) {}
-    static MyXComponent *GetOrCreateInstance(std::string &id);
-    static void Release(std::string &id);
+    static MyXComponent* GetOrCreateInstance(std::string& id);
+    static void Release(std::string& id);
 
     void Export(napi_env env, napi_value exports);
     static napi_value NapiSetTestCount(napi_env env, napi_callback_info info);
@@ -57,8 +57,8 @@ public:
     static napi_value NapiStabilityCpu(napi_env env, napi_callback_info info);
 
     // display to screen
-    void RegisterCallback(OH_NativeXComponent *nativeXComponent);
-    void SetNativeWindow(OHNativeWindow *nativeWindow);
+    void RegisterCallback(OH_NativeXComponent* nativeXComponent);
+    void SetNativeWindow(OHNativeWindow* nativeWindow);
     void SetScreenWidth(uint64_t width);
     void SetSceenHeight(uint64_t height);
 
@@ -81,7 +81,7 @@ private:
     void DeInitializeEglContext();
     int32_t InitializeEglContext();
 
-    OHNativeWindow *nativeWindow_ = nullptr;
+    OHNativeWindow* nativeWindow_ = nullptr;
     EGLDisplay mEGLDisplay = EGL_NO_DISPLAY;
     EGLConfig mEGLConfig = nullptr;
     EGLContext mEGLContext = EGL_NO_CONTEXT;
@@ -89,13 +89,13 @@ private:
     // This is the size of the display area, not the size of the entire screen
     uint64_t screenWidth_ = 0;
     uint64_t screenHeight_ = 0;
-    OH_Drawing_Bitmap *screenBitmap_ = nullptr;
-    OH_Drawing_Canvas *screenCanvas_ = nullptr;
+    OH_Drawing_Bitmap* screenBitmap_ = nullptr;
+    OH_Drawing_Canvas* screenCanvas_ = nullptr;
     OH_Drawing_Image_Info screenImageInfo_;
     OH_NativeXComponent_Callback renderCallback_;
-    uint32_t *mappedAddr_ = nullptr;
-    BufferHandle *bufferHandle_ = nullptr;
-    struct NativeWindowBuffer *buffer_ = nullptr;
+    uint32_t* mappedAddr_ = nullptr;
+    BufferHandle* bufferHandle_ = nullptr;
+    struct NativeWindowBuffer* buffer_ = nullptr;
     int fenceFd_ = 0;
     uint32_t testCount_ = DEFAULT_TESTCOUNT;
     uint32_t usedTime_ = 0;

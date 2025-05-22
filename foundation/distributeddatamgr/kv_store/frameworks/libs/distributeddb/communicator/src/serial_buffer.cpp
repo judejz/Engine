@@ -87,7 +87,7 @@ int SerialBuffer::AllocBufferByTotalLength(uint32_t inTotalLen, uint32_t inHeade
 }
 
 // In case directly received, inTotalLen not include the padding, using frameLen as inTotalLen
-int SerialBuffer::SetExternalBuff(const uint8_t *buff, uint32_t inTotalLen, uint32_t inHeaderLen)
+int SerialBuffer::SetExternalBuff(const uint8_t* buff, uint32_t inTotalLen, uint32_t inHeaderLen)
 {
     if (bytes_ != nullptr || externalBytes_ != nullptr) {
         return -E_NOT_PERMIT;
@@ -105,13 +105,13 @@ int SerialBuffer::SetExternalBuff(const uint8_t *buff, uint32_t inTotalLen, uint
     return E_OK;
 }
 
-SerialBuffer *SerialBuffer::Clone(int &outErrorNo)
+SerialBuffer* SerialBuffer::Clone(int& outErrorNo)
 {
     if (totalLen_ == 0) {
         outErrorNo = -E_INVALID_ARGS;
         return nullptr;
     }
-    SerialBuffer *twinBuffer = new (std::nothrow) SerialBuffer();
+    SerialBuffer* twinBuffer = new (std::nothrow) SerialBuffer();
     if (twinBuffer == nullptr) {
         outErrorNo = -E_OUT_OF_MEMORY;
         return nullptr;
@@ -182,12 +182,12 @@ uint32_t SerialBuffer::GetSize() const
     return totalLen_;
 }
 
-uint8_t *SerialBuffer::GetOringinalAddr() const
+uint8_t* SerialBuffer::GetOringinalAddr() const
 {
     return oringinalBytes_;
 }
 
-std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForEntireBuffer()
+std::pair<uint8_t*, uint32_t> SerialBuffer::GetWritableBytesForEntireBuffer()
 {
     if (bytes_ == nullptr) {
         return std::make_pair(nullptr, 0);
@@ -196,7 +196,7 @@ std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForEntireBuffer()
     }
 }
 
-std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForEntireFrame()
+std::pair<uint8_t*, uint32_t> SerialBuffer::GetWritableBytesForEntireFrame()
 {
     if (bytes_ == nullptr) {
         return std::make_pair(nullptr, 0);
@@ -205,7 +205,7 @@ std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForEntireFrame()
     }
 }
 
-std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForHeader()
+std::pair<uint8_t*, uint32_t> SerialBuffer::GetWritableBytesForHeader()
 {
     if (bytes_ == nullptr) {
         return std::make_pair(nullptr, 0);
@@ -214,7 +214,7 @@ std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForHeader()
     }
 }
 
-std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForPayload()
+std::pair<uint8_t*, uint32_t> SerialBuffer::GetWritableBytesForPayload()
 {
     if (bytes_ == nullptr) {
         return std::make_pair(nullptr, 0);
@@ -224,7 +224,7 @@ std::pair<uint8_t *, uint32_t> SerialBuffer::GetWritableBytesForPayload()
 }
 
 // For receive case, using Const Function
-std::pair<const uint8_t *, uint32_t> SerialBuffer::GetReadOnlyBytesForEntireBuffer() const
+std::pair<const uint8_t*, uint32_t> SerialBuffer::GetReadOnlyBytesForEntireBuffer() const
 {
     if (isExternalStackMemory_) {
         return std::make_pair(externalBytes_, totalLen_);
@@ -235,7 +235,7 @@ std::pair<const uint8_t *, uint32_t> SerialBuffer::GetReadOnlyBytesForEntireBuff
     }
 }
 
-std::pair<const uint8_t *, uint32_t> SerialBuffer::GetReadOnlyBytesForEntireFrame() const
+std::pair<const uint8_t*, uint32_t> SerialBuffer::GetReadOnlyBytesForEntireFrame() const
 {
     if (isExternalStackMemory_) {
         return std::make_pair(externalBytes_, totalLen_ - paddingLen_);
@@ -246,7 +246,7 @@ std::pair<const uint8_t *, uint32_t> SerialBuffer::GetReadOnlyBytesForEntireFram
     }
 }
 
-std::pair<const uint8_t *, uint32_t> SerialBuffer::GetReadOnlyBytesForHeader() const
+std::pair<const uint8_t*, uint32_t> SerialBuffer::GetReadOnlyBytesForHeader() const
 {
     if (isExternalStackMemory_) {
         return std::make_pair(externalBytes_, headerLen_);
@@ -257,7 +257,7 @@ std::pair<const uint8_t *, uint32_t> SerialBuffer::GetReadOnlyBytesForHeader() c
     }
 }
 
-std::pair<const uint8_t *, uint32_t> SerialBuffer::GetReadOnlyBytesForPayload() const
+std::pair<const uint8_t*, uint32_t> SerialBuffer::GetReadOnlyBytesForPayload() const
 {
     if (isExternalStackMemory_) {
         return std::make_pair(externalBytes_ + headerLen_, payloadLen_);

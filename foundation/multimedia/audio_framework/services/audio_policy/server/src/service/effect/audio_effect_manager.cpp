@@ -25,9 +25,7 @@ AudioEffectManager::AudioEffectManager()
     AUDIO_INFO_LOG("AudioEffectManager ctor");
 }
 
-AudioEffectManager::~AudioEffectManager()
-{
-}
+AudioEffectManager::~AudioEffectManager() {}
 
 void AudioEffectManager::EffectManagerInit()
 {
@@ -37,71 +35,66 @@ void AudioEffectManager::EffectManagerInit()
     CHECK_AND_RETURN_LOG(ret == 0, "AudioEffectManager->effectConfigParser failed: %{public}d", ret);
 }
 
-void AudioEffectManager::GetAvailableEffects(std::vector<Effect> &availableEffects)
+void AudioEffectManager::GetAvailableEffects(std::vector<Effect>& availableEffects)
 {
     availableEffects = availableEffects_;
 }
 
-void AudioEffectManager::GetOriginalEffectConfig(OriginalEffectConfig &oriEffectConfig)
+void AudioEffectManager::GetOriginalEffectConfig(OriginalEffectConfig& oriEffectConfig)
 {
     oriEffectConfig = oriEffectConfig_;
 }
 
-void AudioEffectManager::UpdateAvailableEffects(std::vector<Effect> &newAvailableEffects)
+void AudioEffectManager::UpdateAvailableEffects(std::vector<Effect>& newAvailableEffects)
 {
     availableEffects_ = newAvailableEffects;
 }
 
-int32_t AudioEffectManager::QueryEffectManagerSceneMode(SupportedEffectConfig &supportedEffectConfig)
+int32_t AudioEffectManager::QueryEffectManagerSceneMode(SupportedEffectConfig& supportedEffectConfig)
 {
     supportedEffectConfig = supportedEffectConfig_;
     return existDefault_;
 }
 
-void AudioEffectManager::GetSupportedEffectConfig(SupportedEffectConfig &supportedEffectConfig)
+void AudioEffectManager::GetSupportedEffectConfig(SupportedEffectConfig& supportedEffectConfig)
 {
     supportedEffectConfig = supportedEffectConfig_;
 }
 
-static int32_t UpdateUnsupportedScene(std::string &scene)
+static int32_t UpdateUnsupportedScene(std::string& scene)
 {
     int32_t isSupported = 0;
-    if ((scene != "SCENE_MUSIC") &&
-        (scene != "SCENE_MOVIE") &&
-        (scene != "SCENE_GAME") &&
-        (scene != "SCENE_SPEECH") &&
-        (scene != "SCENE_RING") &&
-        (scene != "SCENE_VOIP_3A") &&
-        (scene != "SCENE_RECORD") &&
-        (scene != "SCENE_MEETING") &&
-        (scene != "SCENE_OTHERS")) {
+    if ((scene != "SCENE_MUSIC") && (scene != "SCENE_MOVIE") && (scene != "SCENE_GAME") && (scene != "SCENE_SPEECH") &&
+        (scene != "SCENE_RING") && (scene != "SCENE_VOIP_3A") && (scene != "SCENE_RECORD") &&
+        (scene != "SCENE_MEETING") && (scene != "SCENE_OTHERS")) {
         AUDIO_INFO_LOG("[supportedEffectConfig LOG9]:stream-> The scene of %{public}s is unsupported, \
-            and this scene is deleted!", scene.c_str());
+            and this scene is deleted!",
+            scene.c_str());
         isSupported = -1;
     }
     return isSupported;
 }
 
-static int32_t UpdateUnsupportedEnhanceScene(std::string &scene)
+static int32_t UpdateUnsupportedEnhanceScene(std::string& scene)
 {
     int32_t isSupported = 0;
-    if ((scene != "SCENE_VOIP_3A") &&
-        (scene != "SCENE_RECORD")) {
+    if ((scene != "SCENE_VOIP_3A") && (scene != "SCENE_RECORD")) {
         AUDIO_INFO_LOG("[supportedEnhanceConfig LOG9]:stream-> The scene of %{public}s is unsupported, \
-            and this scene is deleted!", scene.c_str());
+            and this scene is deleted!",
+            scene.c_str());
         isSupported = -1;
     }
     return isSupported;
 }
 
-static void UpdateUnsupportedDevicePre(Preprocess &pp, Stream &stream, const std::string &mode, int32_t i, int32_t j)
+static void UpdateUnsupportedDevicePre(Preprocess& pp, Stream& stream, const std::string& mode, int32_t i, int32_t j)
 {
     StreamEffectMode streamEffectMode;
     streamEffectMode.mode = mode;
     j = 0;
-    for (auto &device: pp.device) {
+    for (auto& device : pp.device) {
         if (i == j) {
-            for (auto &eachDevice: device) {
+            for (auto& eachDevice : device) {
                 streamEffectMode.devicePort.push_back(eachDevice);
             }
             break;
@@ -111,13 +104,13 @@ static void UpdateUnsupportedDevicePre(Preprocess &pp, Stream &stream, const std
     stream.streamEffectMode.push_back(streamEffectMode);
 }
 
-static void UpdateUnsupportedModePre(Preprocess &pp, Stream &stream, std::string &mode, int32_t i)
+static void UpdateUnsupportedModePre(Preprocess& pp, Stream& stream, std::string& mode, int32_t i)
 {
     int32_t isSupported = 0;
-    if ((mode != "ENHANCE_NONE") &&
-        (mode != "ENHANCE_DEFAULT")) {
+    if ((mode != "ENHANCE_NONE") && (mode != "ENHANCE_DEFAULT")) {
         AUDIO_INFO_LOG("[supportedEnhanceConfig LOG10]:mode-> The %{public}s mode of %{public}s is unsupported, \
-            and this mode is deleted!", mode.c_str(), stream.scene.c_str());
+            and this mode is deleted!",
+            mode.c_str(), stream.scene.c_str());
         isSupported = -1;
     }
     if (isSupported == 0) {
@@ -126,14 +119,14 @@ static void UpdateUnsupportedModePre(Preprocess &pp, Stream &stream, std::string
     }
 }
 
-static void UpdateUnsupportedDevicePost(EffectSceneStream &ess, Stream &stream, const std::string &mode, int32_t i)
+static void UpdateUnsupportedDevicePost(EffectSceneStream& ess, Stream& stream, const std::string& mode, int32_t i)
 {
     StreamEffectMode streamEffectMode;
     streamEffectMode.mode = mode;
     int32_t j = 0;
-    for (auto &device: ess.device) {
+    for (auto& device : ess.device) {
         if (i == j) {
-            for (auto &a: device) {
+            for (auto& a : device) {
                 streamEffectMode.devicePort.push_back(a);
             }
             break;
@@ -143,13 +136,13 @@ static void UpdateUnsupportedDevicePost(EffectSceneStream &ess, Stream &stream, 
     stream.streamEffectMode.push_back(streamEffectMode);
 }
 
-static void UpdateUnsupportedModePost(EffectSceneStream &ess, Stream &stream, std::string &mode, int32_t i)
+static void UpdateUnsupportedModePost(EffectSceneStream& ess, Stream& stream, std::string& mode, int32_t i)
 {
     int32_t isSupported = 0;
-    if ((mode != "EFFECT_NONE") &&
-        (mode != "EFFECT_DEFAULT")) {
+    if ((mode != "EFFECT_NONE") && (mode != "EFFECT_DEFAULT")) {
         AUDIO_INFO_LOG("[supportedEffectConfig LOG10]:mode-> The %{public}s mode of %{public}s is unsupported, \
-            and this mode is deleted!", mode.c_str(), stream.scene.c_str());
+            and this mode is deleted!",
+            mode.c_str(), stream.scene.c_str());
         isSupported = -1;
     }
     if (isSupported == 0) {
@@ -157,18 +150,17 @@ static void UpdateUnsupportedModePost(EffectSceneStream &ess, Stream &stream, st
     }
 }
 
-static int32_t UpdateAvailableStreamPre(ProcessNew &preProcessNew, Preprocess &pp)
+static int32_t UpdateAvailableStreamPre(ProcessNew& preProcessNew, Preprocess& pp)
 {
     bool isDuplicate = false;
     int32_t isSupported = UpdateUnsupportedEnhanceScene(pp.stream);
-    auto it = std::find_if(preProcessNew.stream.begin(), preProcessNew.stream.end(), [&pp](const Stream& x) {
-        return x.scene == pp.stream;
-    });
+    auto it = std::find_if(preProcessNew.stream.begin(), preProcessNew.stream.end(),
+        [&pp](const Stream& x) { return x.scene == pp.stream; });
     if ((it == preProcessNew.stream.end()) && (isSupported == 0)) {
         Stream stream;
         stream.scene = pp.stream;
         int32_t i = 0;
-        for (auto &mode: pp.mode) {
+        for (auto& mode : pp.mode) {
             UpdateUnsupportedModePre(pp, stream, mode, i);
         }
         preProcessNew.stream.push_back(stream);
@@ -178,18 +170,17 @@ static int32_t UpdateAvailableStreamPre(ProcessNew &preProcessNew, Preprocess &p
     return isDuplicate;
 }
 
-static int32_t UpdateAvailableStreamPost(ProcessNew &postProcessNew, EffectSceneStream &ess)
+static int32_t UpdateAvailableStreamPost(ProcessNew& postProcessNew, EffectSceneStream& ess)
 {
     bool isDuplicate = false;
     int32_t isSupported = UpdateUnsupportedScene(ess.stream);
-    auto it = std::find_if(postProcessNew.stream.begin(), postProcessNew.stream.end(), [&ess](const Stream& x) {
-        return x.scene == ess.stream;
-    });
+    auto it = std::find_if(postProcessNew.stream.begin(), postProcessNew.stream.end(),
+        [&ess](const Stream& x) { return x.scene == ess.stream; });
     if ((it == postProcessNew.stream.end()) && (isSupported == 0)) {
         Stream stream;
         stream.scene = ess.stream;
         int32_t i = 0;
-        for (auto &mode: ess.mode) {
+        for (auto& mode : ess.mode) {
             UpdateUnsupportedModePost(ess, stream, mode, i);
         }
         postProcessNew.stream.push_back(stream);
@@ -199,13 +190,11 @@ static int32_t UpdateAvailableStreamPost(ProcessNew &postProcessNew, EffectScene
     return isDuplicate;
 }
 
-static int32_t UpdateAvailableSceneMapPost(SceneMappingItem &item, std::vector<SceneMappingItem> &postProcessSceneMap)
+static int32_t UpdateAvailableSceneMapPost(SceneMappingItem& item, std::vector<SceneMappingItem>& postProcessSceneMap)
 {
     bool isDuplicate = false;
     auto it = std::find_if(postProcessSceneMap.begin(), postProcessSceneMap.end(),
-        [&item](const SceneMappingItem& x) {
-        return x.name == item.name;
-    });
+        [&item](const SceneMappingItem& x) { return x.name == item.name; });
     if ((it == postProcessSceneMap.end())) {
         postProcessSceneMap.push_back(item);
     } else {
@@ -214,22 +203,20 @@ static int32_t UpdateAvailableSceneMapPost(SceneMappingItem &item, std::vector<S
     return isDuplicate;
 }
 
-bool AudioEffectManager::VerifySceneMappingItem(const SceneMappingItem &item)
+bool AudioEffectManager::VerifySceneMappingItem(const SceneMappingItem& item)
 {
     return STREAM_USAGE_MAP.find(item.name) != STREAM_USAGE_MAP.end() &&
-        std::find(postSceneTypeSet_.begin(), postSceneTypeSet_.end(), item.sceneType) != postSceneTypeSet_.end();
+           std::find(postSceneTypeSet_.begin(), postSceneTypeSet_.end(), item.sceneType) != postSceneTypeSet_.end();
 }
 
-void AudioEffectManager::UpdateEffectChains(std::vector<std::string> &availableLayout)
+void AudioEffectManager::UpdateEffectChains(std::vector<std::string>& availableLayout)
 {
     int32_t count = 0;
     std::vector<int> deviceDelIdx;
-    for (const auto &ec: supportedEffectConfig_.effectChains) {
-        for (auto &effectName: ec.apply) {
+    for (const auto& ec : supportedEffectConfig_.effectChains) {
+        for (auto& effectName : ec.apply) {
             auto it = std::find_if(availableEffects_.begin(), availableEffects_.end(),
-                [&effectName](const Effect& effect) {
-                return effect.name == effectName;
-            });
+                [&effectName](const Effect& effect) { return effect.name == effectName; });
             if (it == availableEffects_.end()) {
                 deviceDelIdx.emplace_back(count);
                 break;
@@ -243,25 +230,25 @@ void AudioEffectManager::UpdateEffectChains(std::vector<std::string> &availableL
     if (supportedEffectConfig_.effectChains.empty()) {
         AUDIO_INFO_LOG("[supportedEffectConfig LOG1]:effectChains-> all effectChains are unavailable");
     }
-    for (auto ec: supportedEffectConfig_.effectChains) {
+    for (auto ec : supportedEffectConfig_.effectChains) {
         availableLayout.emplace_back(ec.name);
     }
 }
 
-void AudioEffectManager::UpdateAvailableAEConfig(OriginalEffectConfig &aeConfig)
+void AudioEffectManager::UpdateAvailableAEConfig(OriginalEffectConfig& aeConfig)
 {
     bool isDuplicate = false;
     bool ret;
     supportedEffectConfig_.effectChains = aeConfig.effectChains;
     ProcessNew preProcessNew;
-    for (Preprocess &pp: aeConfig.preProcess) {
+    for (Preprocess& pp : aeConfig.preProcess) {
         ret = UpdateAvailableStreamPre(preProcessNew, pp);
         if (ret == 1) {
             isDuplicate = true;
         }
     }
     ProcessNew postProcessNew;
-    for (EffectSceneStream &ess: aeConfig.postProcess.effectSceneStreams) {
+    for (EffectSceneStream& ess : aeConfig.postProcess.effectSceneStreams) {
         ret = UpdateAvailableStreamPost(postProcessNew, ess);
         if (ret == 1) {
             isDuplicate = true;
@@ -274,15 +261,15 @@ void AudioEffectManager::UpdateAvailableAEConfig(OriginalEffectConfig &aeConfig)
     supportedEffectConfig_.preProcessNew = preProcessNew;
     supportedEffectConfig_.postProcessNew = postProcessNew;
 
-    for (Stream &ss: supportedEffectConfig_.postProcessNew.stream) {
+    for (Stream& ss : supportedEffectConfig_.postProcessNew.stream) {
         postSceneTypeSet_.push_back(ss.scene);
     }
     AUDIO_INFO_LOG("postSceneTypeSet_ size is %{public}zu", supportedEffectConfig_.postProcessNew.stream.size());
     std::vector<SceneMappingItem> postSceneMap;
-    for (SceneMappingItem &item: aeConfig.postProcess.sceneMap) {
+    for (SceneMappingItem& item : aeConfig.postProcess.sceneMap) {
         if (!VerifySceneMappingItem(item)) {
-            AUDIO_WARNING_LOG("Invalid %{public}s-%{public}s pair has been ignored",
-                item.name.c_str(), item.sceneType.c_str());
+            AUDIO_WARNING_LOG(
+                "Invalid %{public}s-%{public}s pair has been ignored", item.name.c_str(), item.sceneType.c_str());
             continue;
         }
         if (UpdateAvailableSceneMapPost(item, postSceneMap)) {
@@ -293,14 +280,14 @@ void AudioEffectManager::UpdateAvailableAEConfig(OriginalEffectConfig &aeConfig)
     supportedEffectConfig_.postProcessSceneMap = postSceneMap;
 }
 
-void AudioEffectManager::UpdateDuplicateBypassMode(ProcessNew &preProcessNew)
+void AudioEffectManager::UpdateDuplicateBypassMode(ProcessNew& preProcessNew)
 {
     int32_t flag = 0;
     std::vector<int32_t> deviceDelIdx;
-    for (auto &stream: preProcessNew.stream) {
+    for (auto& stream : preProcessNew.stream) {
         int32_t count = 0;
         deviceDelIdx.clear();
-        for (const auto &streamEffectMode: stream.streamEffectMode) {
+        for (const auto& streamEffectMode : stream.streamEffectMode) {
             if (streamEffectMode.mode == "EFFECT_NONE") {
                 deviceDelIdx.push_back(count);
             }
@@ -316,12 +303,12 @@ void AudioEffectManager::UpdateDuplicateBypassMode(ProcessNew &preProcessNew)
     }
 }
 
-void AudioEffectManager::UpdateDuplicateMode(ProcessNew &preProcessNew)
+void AudioEffectManager::UpdateDuplicateMode(ProcessNew& preProcessNew)
 {
     std::unordered_set<std::string> seen;
     std::vector<int32_t> toRemove;
     uint32_t i;
-    for (auto &stream: preProcessNew.stream) {
+    for (auto& stream : preProcessNew.stream) {
         seen.clear();
         toRemove.clear();
         for (i = 0; i < stream.streamEffectMode.size(); i++) {
@@ -333,13 +320,14 @@ void AudioEffectManager::UpdateDuplicateMode(ProcessNew &preProcessNew)
         }
         for (auto it = toRemove.rbegin(); it != toRemove.rend(); ++it) {
             AUDIO_INFO_LOG("[supportedEffectConfig LOG4]:mode-> The duplicate mode of %{public}s configuration \
-                is deleted, and the first configuration is retained!", stream.scene.c_str());
+                is deleted, and the first configuration is retained!",
+                stream.scene.c_str());
             stream.streamEffectMode.erase(stream.streamEffectMode.begin() + *it);
         }
     }
 }
 
-static void UpdateDuplicateDeviceRecord(StreamEffectMode &streamEffectMode, Stream &stream)
+static void UpdateDuplicateDeviceRecord(StreamEffectMode& streamEffectMode, Stream& stream)
 {
     uint32_t i;
     std::unordered_set<std::string> seen;
@@ -361,16 +349,16 @@ static void UpdateDuplicateDeviceRecord(StreamEffectMode &streamEffectMode, Stre
     }
 }
 
-void AudioEffectManager::UpdateDuplicateDevice(ProcessNew &preProcessNew)
+void AudioEffectManager::UpdateDuplicateDevice(ProcessNew& preProcessNew)
 {
-    for (auto &stream: preProcessNew.stream) {
-        for (auto &streamEffectMode: stream.streamEffectMode) {
+    for (auto& stream : preProcessNew.stream) {
+        for (auto& streamEffectMode : stream.streamEffectMode) {
             UpdateDuplicateDeviceRecord(streamEffectMode, stream);
         }
     }
 }
 
-static int32_t UpdateUnavailableModes(std::vector<int32_t> &modeDelIdx, Stream &stream)
+static int32_t UpdateUnavailableModes(std::vector<int32_t>& modeDelIdx, Stream& stream)
 {
     int32_t ret = 0;
     for (auto it = modeDelIdx.rbegin(); it != modeDelIdx.rend(); ++it) {
@@ -381,16 +369,16 @@ static int32_t UpdateUnavailableModes(std::vector<int32_t> &modeDelIdx, Stream &
         }
         stream.streamEffectMode.erase(stream.streamEffectMode.begin() + *it);
         if (stream.streamEffectMode.empty()) {
-            AUDIO_INFO_LOG("[supportedEffectConfig LOG8]:mode-> %{public}s's mode is only EFFECT_NONE!",
-                stream.scene.c_str());
+            AUDIO_INFO_LOG(
+                "[supportedEffectConfig LOG8]:mode-> %{public}s's mode is only EFFECT_NONE!", stream.scene.c_str());
             StreamEffectMode streamEffectMode;
             streamEffectMode.mode = "EFFECT_NONE";
             stream.streamEffectMode.push_back(streamEffectMode);
         }
     }
     if (stream.streamEffectMode.empty()) {
-        AUDIO_INFO_LOG("[supportedEffectConfig LOG8]:mode-> %{public}s's mode is only EFFECT_NONE!",
-            stream.scene.c_str());
+        AUDIO_INFO_LOG(
+            "[supportedEffectConfig LOG8]:mode-> %{public}s's mode is only EFFECT_NONE!", stream.scene.c_str());
         StreamEffectMode streamEffectMode;
         streamEffectMode.mode = "EFFECT_NONE";
         stream.streamEffectMode.push_back(streamEffectMode);
@@ -398,8 +386,8 @@ static int32_t UpdateUnavailableModes(std::vector<int32_t> &modeDelIdx, Stream &
     return ret;
 }
 
-static void UpdateUnavailableEffectChainsRecord(std::vector<std::string> &availableLayout, Stream &stream,
-    StreamEffectMode &streamEffectMode, std::vector<int32_t> &modeDelIdx, int32_t modeCount)
+static void UpdateUnavailableEffectChainsRecord(std::vector<std::string>& availableLayout, Stream& stream,
+    StreamEffectMode& streamEffectMode, std::vector<int32_t>& modeDelIdx, int32_t modeCount)
 {
     std::vector<int32_t> deviceDelIdx;
     deviceDelIdx.clear();
@@ -407,7 +395,7 @@ static void UpdateUnavailableEffectChainsRecord(std::vector<std::string> &availa
     if (streamEffectMode.devicePort.empty()) {
         modeDelIdx.push_back(modeCount);
     }
-    for (auto &devicePort: streamEffectMode.devicePort) {
+    for (auto& devicePort : streamEffectMode.devicePort) {
         auto index = std::find(availableLayout.begin(), availableLayout.end(), devicePort.chain);
         if (index == availableLayout.end()) {
             deviceDelIdx.push_back(deviceCount);
@@ -431,16 +419,16 @@ static void UpdateUnavailableEffectChainsRecord(std::vector<std::string> &availa
     }
 }
 
-int32_t AudioEffectManager::UpdateUnavailableEffectChains(std::vector<std::string> &availableLayout,
-    ProcessNew &processNew)
+int32_t AudioEffectManager::UpdateUnavailableEffectChains(
+    std::vector<std::string>& availableLayout, ProcessNew& processNew)
 {
     int32_t ret = 0;
-    
+
     std::vector<int32_t> modeDelIdx;
-    for (auto &stream: processNew.stream) {
+    for (auto& stream : processNew.stream) {
         modeDelIdx.clear();
         int32_t modeCount = 0;
-        for (auto &streamEffectMode: stream.streamEffectMode) {
+        for (auto& streamEffectMode : stream.streamEffectMode) {
             UpdateUnavailableEffectChainsRecord(availableLayout, stream, streamEffectMode, modeDelIdx, modeCount);
         }
         ret = UpdateUnavailableModes(modeDelIdx, stream);
@@ -450,7 +438,7 @@ int32_t AudioEffectManager::UpdateUnavailableEffectChains(std::vector<std::strin
 
 void AudioEffectManager::BuildAvailableAEConfig()
 {
-    int32_t ret = 0 ;
+    int32_t ret = 0;
     std::vector<std::string> availableLayout;
     existDefault_ = 1;
     if (oriEffectConfig_.effectChains.size() == 0) {
@@ -499,8 +487,8 @@ bool AudioEffectManager::CanLoadEffectSinks()
     return (isMasterSinkAvailable_ && isEffectChainManagerAvailable_);
 }
 
-template <typename T>
-void AddKeyValueIntoMap(std::unordered_map<T, std::string> &map, std::string &key, std::string &value)
+template<typename T>
+void AddKeyValueIntoMap(std::unordered_map<T, std::string>& map, std::string& key, std::string& value)
 {
     if (map.count(key)) { // if the key already register in map
         return;
@@ -508,43 +496,43 @@ void AddKeyValueIntoMap(std::unordered_map<T, std::string> &map, std::string &ke
     map[key] = value;
 }
 
-void AudioEffectManager::ConstructSceneTypeToEffectChainNameMap(std::unordered_map<std::string, std::string> &map)
+void AudioEffectManager::ConstructSceneTypeToEffectChainNameMap(std::unordered_map<std::string, std::string>& map)
 {
     std::string sceneType;
     std::string sceneMode;
     std::string key;
-    for (auto &scene: supportedEffectConfig_.postProcessNew.stream) {
+    for (auto& scene : supportedEffectConfig_.postProcessNew.stream) {
         sceneType = scene.scene;
-        for (auto &mode: scene.streamEffectMode) {
+        for (auto& mode : scene.streamEffectMode) {
             sceneMode = mode.mode;
-            for (auto &device: mode.devicePort) {
+            for (auto& device : mode.devicePort) {
                 key = sceneType + "_&_" + sceneMode + "_&_" + device.type;
                 AddKeyValueIntoMap(map, key, device.chain);
             }
         }
     }
-    AUDIO_INFO_LOG("Constructed SceneTypeAndModeToEffectChainNameMap at policy, size is %{public}d",
-        (int32_t)map.size());
+    AUDIO_INFO_LOG(
+        "Constructed SceneTypeAndModeToEffectChainNameMap at policy, size is %{public}d", (int32_t)map.size());
 }
 
-void AudioEffectManager::ConstructSceneTypeToEnhanceChainNameMap(std::unordered_map<std::string, std::string> &map)
+void AudioEffectManager::ConstructSceneTypeToEnhanceChainNameMap(std::unordered_map<std::string, std::string>& map)
 {
     std::string sceneType;
     std::string sceneMode;
     std::string key;
-    for (auto &scene: supportedEffectConfig_.preProcessNew.stream) {
+    for (auto& scene : supportedEffectConfig_.preProcessNew.stream) {
         sceneType = scene.scene;
-        for (auto &mode: scene.streamEffectMode) {
+        for (auto& mode : scene.streamEffectMode) {
             sceneMode = mode.mode;
-            for (auto &device: mode.devicePort) {
+            for (auto& device : mode.devicePort) {
                 key = sceneType + "_&_" + sceneMode;
                 AddKeyValueIntoMap(map, key, device.chain);
             }
         }
     }
-    AUDIO_INFO_LOG("Constructed SceneTypeAndModeToEnhanceChainNameMap at policy, size is %{public}d",
-        (int32_t)map.size());
+    AUDIO_INFO_LOG(
+        "Constructed SceneTypeAndModeToEnhanceChainNameMap at policy, size is %{public}d", (int32_t)map.size());
 }
 
-} // namespce AudioStandard
+} // namespace AudioStandard
 } // namespace OHOS

@@ -147,18 +147,17 @@ bool FocusableElement::SetFocusOnTouchCallback()
                 ++loop;
                 continue;
             }
-            renderTouch->SetOnTouchFocusEventCallback(
-                [wp = AceType::WeakClaim(this), wcontext = GetContext()]() {
-                    auto focusNode = wp.Upgrade();
-                    auto context = wcontext.Upgrade();
-                    if (!focusNode) {
-                        return;
-                    }
-                    if (!focusNode->IsFocusableWholePath() && context) {
-                        context->RootLostFocus();
-                    } else {
-                        focusNode->RequestFocusImmediately();
-                    }
+            renderTouch->SetOnTouchFocusEventCallback([wp = AceType::WeakClaim(this), wcontext = GetContext()]() {
+                auto focusNode = wp.Upgrade();
+                auto context = wcontext.Upgrade();
+                if (!focusNode) {
+                    return;
+                }
+                if (!focusNode->IsFocusableWholePath() && context) {
+                    context->RootLostFocus();
+                } else {
+                    focusNode->RequestFocusImmediately();
+                }
             });
             return true;
         }

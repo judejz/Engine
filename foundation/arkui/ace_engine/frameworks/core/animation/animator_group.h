@@ -26,11 +26,9 @@ namespace OHOS::Ace {
 
 class ACE_EXPORT AnimatorGroup : public AceType, public StatusListenable {
     DECLARE_ACE_TYPE(AnimatorGroup, AceType);
+
 public:
-    enum class AnimatorGroupStatus {
-        RUNNING,
-        STOPPED
-    };
+    enum class AnimatorGroupStatus { RUNNING, STOPPED };
     AnimatorGroup() = default;
     ~AnimatorGroup();
 
@@ -38,6 +36,7 @@ public:
     void RemoveAnimator(const RefPtr<Animator>& animator);
     void Play();
     void Stop();
+
 private:
     void OnAnimatorStop(const RefPtr<Animator>& animator);
     std::map<RefPtr<Animator>, BaseId::IdType> animators_;

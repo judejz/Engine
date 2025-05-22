@@ -32,42 +32,40 @@ public:
 HWTEST_F(HeifHwDecoderTest, AllocOutputBufferWithInvalidSize, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
-        0, 512, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
+    sptr<SurfaceBuffer> output =
+        testObj.AllocateOutputBuffer(0, 512, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
     ASSERT_TRUE(output == nullptr);
 }
 
 HWTEST_F(HeifHwDecoderTest, AllocOutputBufferWithInvalidPixelFmt, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
-        512, 512, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_RGBA_8888));
+    sptr<SurfaceBuffer> output =
+        testObj.AllocateOutputBuffer(512, 512, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_RGBA_8888));
     ASSERT_TRUE(output == nullptr);
 }
 
 HWTEST_F(HeifHwDecoderTest, AllocOutputBufferOk, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
-        1024, 512, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
+    sptr<SurfaceBuffer> output =
+        testObj.AllocateOutputBuffer(1024, 512, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
     ASSERT_TRUE(output != nullptr);
 }
 
 HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidInputs, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    GridInfo gridInfo = {
-        .displayWidth = 1024,
+    GridInfo gridInfo = { .displayWidth = 1024,
         .displayHeight = 512,
         .enableGrid = false,
         .cols = 0,
         .rows = 0,
         .tileWidth = 0,
-        .tileHeight = 0
-    };
+        .tileHeight = 0 };
     std::vector<std::vector<uint8_t>> inputs;
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(gridInfo.displayWidth, gridInfo.displayHeight,
-                                                              static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
+    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
+        gridInfo.displayWidth, gridInfo.displayHeight, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
     uint32_t ret = testObj.DoDecode(gridInfo, inputs, output);
     ASSERT_TRUE(ret != Media::SUCCESS);
 }
@@ -75,15 +73,13 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidInputs, TestSize.Level1)
 HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidOutputBuffer, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    GridInfo gridInfo = {
-        .displayWidth = 1024,
+    GridInfo gridInfo = { .displayWidth = 1024,
         .displayHeight = 512,
         .enableGrid = false,
         .cols = 0,
         .rows = 0,
         .tileWidth = 0,
-        .tileHeight = 0
-    };
+        .tileHeight = 0 };
     std::vector<std::vector<uint8_t>> inputs;
     inputs.emplace_back(std::vector<uint8_t>(1));
     inputs.emplace_back(std::vector<uint8_t>(1));
@@ -95,20 +91,18 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidOutputBuffer, TestSize.Level1)
 HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidGridInfo1, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    GridInfo gridInfo = {
-        .displayWidth = 512,
+    GridInfo gridInfo = { .displayWidth = 512,
         .displayHeight = 512,
         .enableGrid = true,
         .cols = 0,
         .rows = 0,
         .tileWidth = 0,
-        .tileHeight = 0
-    };
+        .tileHeight = 0 };
     std::vector<std::vector<uint8_t>> inputs;
     inputs.emplace_back(std::vector<uint8_t>(1));
     inputs.emplace_back(std::vector<uint8_t>(1));
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(gridInfo.displayWidth, gridInfo.displayHeight,
-                                                              static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
+    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
+        gridInfo.displayWidth, gridInfo.displayHeight, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
     uint32_t ret = testObj.DoDecode(gridInfo, inputs, output);
     ASSERT_TRUE(ret != Media::SUCCESS);
 }
@@ -116,20 +110,18 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidGridInfo1, TestSize.Level1)
 HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidGridInfo2, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    GridInfo gridInfo = {
-        .displayWidth = 1024,
+    GridInfo gridInfo = { .displayWidth = 1024,
         .displayHeight = 1024,
         .enableGrid = true,
         .cols = 1,
         .rows = 2,
         .tileWidth = 512,
-        .tileHeight = 512
-    };
+        .tileHeight = 512 };
     std::vector<std::vector<uint8_t>> inputs;
     inputs.emplace_back(std::vector<uint8_t>(1));
     inputs.emplace_back(std::vector<uint8_t>(1));
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(gridInfo.displayWidth, gridInfo.displayHeight,
-                                                              static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
+    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
+        gridInfo.displayWidth, gridInfo.displayHeight, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
     uint32_t ret = testObj.DoDecode(gridInfo, inputs, output);
     ASSERT_TRUE(ret != Media::SUCCESS);
 }
@@ -137,20 +129,18 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidGridInfo2, TestSize.Level1)
 HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidGridInfo3, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    GridInfo gridInfo = {
-        .displayWidth = 512,
+    GridInfo gridInfo = { .displayWidth = 512,
         .displayHeight = 512,
         .enableGrid = true,
         .cols = 1,
         .rows = 1,
         .tileWidth = 512,
-        .tileHeight = 0
-    };
+        .tileHeight = 0 };
     std::vector<std::vector<uint8_t>> inputs;
     inputs.emplace_back(std::vector<uint8_t>(1));
     inputs.emplace_back(std::vector<uint8_t>(1));
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(gridInfo.displayWidth, gridInfo.displayHeight,
-                                                              static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
+    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
+        gridInfo.displayWidth, gridInfo.displayHeight, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
     uint32_t ret = testObj.DoDecode(gridInfo, inputs, output);
     ASSERT_TRUE(ret != Media::SUCCESS);
 }
@@ -158,20 +148,18 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidGridInfo3, TestSize.Level1)
 HWTEST_F(HeifHwDecoderTest, DoDecodeWithInvalidGridInfo4, TestSize.Level1)
 {
     HeifHardwareDecoder testObj;
-    GridInfo gridInfo = {
-        .displayWidth = 513,
+    GridInfo gridInfo = { .displayWidth = 513,
         .displayHeight = 512,
         .enableGrid = true,
         .cols = 1,
         .rows = 1,
         .tileWidth = 512,
-        .tileHeight = 512
-    };
+        .tileHeight = 512 };
     std::vector<std::vector<uint8_t>> inputs;
     inputs.emplace_back(std::vector<uint8_t>(1));
     inputs.emplace_back(std::vector<uint8_t>(1));
-    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(gridInfo.displayWidth, gridInfo.displayHeight,
-                                                              static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
+    sptr<SurfaceBuffer> output = testObj.AllocateOutputBuffer(
+        gridInfo.displayWidth, gridInfo.displayHeight, static_cast<int32_t>(GRAPHIC_PIXEL_FMT_YCBCR_420_SP));
     uint32_t ret = testObj.DoDecode(gridInfo, inputs, output);
     ASSERT_TRUE(ret != Media::SUCCESS);
 }
@@ -180,10 +168,7 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeOkNoGrid, TestSize.Level1)
 {
     bool ret = true;
     if (ImageSystemProperties::GetHardWareDecodeEnabled()) {
-        CommandOpt opt = {
-            .pixelFormat = UserPixelFormat::NV21,
-            .inputPath = TEST_HEIF_IMG_NO_GRID
-        };
+        CommandOpt opt = { .pixelFormat = UserPixelFormat::NV21, .inputPath = TEST_HEIF_IMG_NO_GRID };
         HeifHwDecoderFlow testObj;
         ret = testObj.Run(opt);
     }
@@ -194,10 +179,7 @@ HWTEST_F(HeifHwDecoderTest, DoDecodeOkWithGrid, TestSize.Level1)
 {
     bool ret = true;
     if (ImageSystemProperties::GetHardWareDecodeEnabled()) {
-        CommandOpt opt = {
-            .pixelFormat = UserPixelFormat::NV21,
-            .inputPath = TEST_HEIF_IMG_WITH_GRID
-        };
+        CommandOpt opt = { .pixelFormat = UserPixelFormat::NV21, .inputPath = TEST_HEIF_IMG_WITH_GRID };
         HeifHwDecoderFlow testObj;
         ret = testObj.Run(opt);
     }

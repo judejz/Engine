@@ -36,11 +36,11 @@ public:
 
     virtual int32_t RegisterStreamListener(sptr<IRemoteObject> object) = 0;
 
-    virtual int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer) = 0;
+    virtual int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer) = 0;
 
     virtual int32_t UpdatePosition() = 0;
 
-    virtual int32_t GetAudioSessionID(uint32_t &sessionId) = 0;
+    virtual int32_t GetAudioSessionID(uint32_t& sessionId) = 0;
 
     virtual int32_t Start() = 0;
 
@@ -54,36 +54,36 @@ public:
 
     virtual int32_t Drain(bool stopFlag = false) = 0;
 
-    virtual int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig &config) = 0;
+    virtual int32_t UpdatePlaybackCaptureConfig(const AudioPlaybackCaptureConfig& config) = 0;
 
-    virtual int32_t GetAudioTime(uint64_t &framePos, uint64_t &timestamp) = 0;
+    virtual int32_t GetAudioTime(uint64_t& framePos, uint64_t& timestamp) = 0;
 
-    virtual int32_t GetAudioPosition(uint64_t &framePos, uint64_t &timestamp) = 0;
+    virtual int32_t GetAudioPosition(uint64_t& framePos, uint64_t& timestamp) = 0;
 
-    virtual int32_t GetLatency(uint64_t &latency) = 0;
+    virtual int32_t GetLatency(uint64_t& latency) = 0;
 
     virtual int32_t SetRate(int32_t rate) = 0; // SetRenderRate
 
-    virtual int32_t GetRate(int32_t &rate) = 0; // SetRenderRate
+    virtual int32_t GetRate(int32_t& rate) = 0; // SetRenderRate
 
     virtual int32_t SetLowPowerVolume(float volume) = 0; // renderer only
 
-    virtual int32_t GetLowPowerVolume(float &volume) = 0; // renderer only
+    virtual int32_t GetLowPowerVolume(float& volume) = 0; // renderer only
 
     virtual int32_t SetAudioEffectMode(int32_t effectMode) = 0; // renderer only
 
-    virtual int32_t GetAudioEffectMode(int32_t &effectMode) = 0; // renderer only
+    virtual int32_t GetAudioEffectMode(int32_t& effectMode) = 0; // renderer only
 
     virtual int32_t SetPrivacyType(int32_t privacyType) = 0; // renderer only
 
-    virtual int32_t GetPrivacyType(int32_t &privacyType) = 0; // renderer only
+    virtual int32_t GetPrivacyType(int32_t& privacyType) = 0; // renderer only
 
     virtual int32_t SetOffloadMode(int32_t state, bool isAppBack) = 0; // renderer only
 
     virtual int32_t UnsetOffloadMode() = 0; // renderer only
 
-    virtual int32_t GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex,
-        uint64_t &cacheTimeDsp, uint64_t &cacheTimePa) = 0; // renderer only
+    virtual int32_t GetOffloadApproximatelyCacheTime(uint64_t& timestamp, uint64_t& paWriteIndex,
+        uint64_t& cacheTimeDsp, uint64_t& cacheTimePa) = 0; // renderer only
 
     virtual int32_t OffloadSetVolume(float volume) = 0; // renderer only
 
@@ -95,7 +95,7 @@ public:
 
     virtual int32_t SetClientVolume() = 0;
 
-    virtual int32_t RegisterThreadPriority(uint32_t tid, const std::string &bundleName) = 0;
+    virtual int32_t RegisterThreadPriority(uint32_t tid, const std::string& bundleName) = 0;
     // IPC code.
     enum IpcStreamMsg : uint32_t {
         ON_REGISTER_STREAM_LISTENER = 0,
@@ -140,10 +140,7 @@ public:
     virtual ~IpcStreamListener() = default;
 
     // IPC code.
-    enum IpcStreamListenerMsg : uint32_t {
-        ON_OPERATION_HANDLED = 0,
-        IPC_STREAM_LISTENER_MAX_MSG
-    };
+    enum IpcStreamListenerMsg : uint32_t { ON_OPERATION_HANDLED = 0, IPC_STREAM_LISTENER_MAX_MSG };
     DECLARE_INTERFACE_DESCRIPTOR(u"IpcStreamListener");
 };
 } // namespace AudioStandard

@@ -38,10 +38,10 @@ constexpr uint8_t SINGLE_IP = 1;
 constexpr uint8_t MULTIPLE_IP = 2;
 constexpr int32_t IPV6_ARRAY_SIZE = 16;
 
-constexpr const char *COMMA = ",";
-constexpr const char *NET_FIREWALL_IS_OPEN = "isOpen";
-constexpr const char *NET_FIREWALL_IN_ACTION = "inAction";
-constexpr const char *NET_FIREWALL_OUT_ACTION = "outAction";
+constexpr const char* COMMA = ",";
+constexpr const char* NET_FIREWALL_IS_OPEN = "isOpen";
+constexpr const char* NET_FIREWALL_IN_ACTION = "inAction";
+constexpr const char* NET_FIREWALL_OUT_ACTION = "outAction";
 
 namespace {
 const std::string NET_FIREWALL_RULE_ID = "id";
@@ -133,8 +133,8 @@ struct NetFirewallIpParam : public Parcelable {
             in6_addr endIp;
         } ipv6;
     };
-    virtual bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetFirewallIpParam> Unmarshalling(Parcel &parcel);
+    virtual bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetFirewallIpParam> Unmarshalling(Parcel& parcel);
     std::string GetStartIp() const;
     std::string GetEndIp() const;
 };
@@ -144,8 +144,8 @@ struct NetFirewallPortParam : public Parcelable {
     uint16_t startPort; // When there is only one port, the starting port is the same as the ending port. Optional
     uint16_t endPort;   // When there is only one end port, the start port is the same as the end port. Optional
 
-    virtual bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetFirewallPortParam> Unmarshalling(Parcel &parcel);
+    virtual bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetFirewallPortParam> Unmarshalling(Parcel& parcel);
 };
 
 // Firewall domain name parameters
@@ -153,8 +153,8 @@ struct NetFirewallDomainParam : public Parcelable {
     bool isWildcard;    // Is there a universal configuration rule? It is mandatory
     std::string domain; // Domain, mandatory
 
-    virtual bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetFirewallDomainParam> Unmarshalling(Parcel &parcel);
+    virtual bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetFirewallDomainParam> Unmarshalling(Parcel& parcel);
 };
 
 // Firewall DNS parameters
@@ -162,25 +162,25 @@ struct NetFirewallDnsParam : public Parcelable {
     std::string primaryDns; // Primary DNS, mandatory
     std::string standbyDns; // Backup DNS, optional
 
-    virtual bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetFirewallDnsParam> Unmarshalling(Parcel &parcel);
+    virtual bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetFirewallDnsParam> Unmarshalling(Parcel& parcel);
 };
 
 struct NetFirewallBaseRule : public Parcelable {
     int32_t userId;
     int32_t appUid;
 
-    virtual bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetFirewallBaseRule> Unmarshalling(Parcel &parcel);
-    static bool UnmarshallingBase(Parcel &parcel, sptr<NetFirewallBaseRule> ptr);
+    virtual bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetFirewallBaseRule> Unmarshalling(Parcel& parcel);
+    static bool UnmarshallingBase(Parcel& parcel, sptr<NetFirewallBaseRule> ptr);
 };
 
 struct NetFirewallDomainRule : public NetFirewallBaseRule {
     FirewallRuleAction ruleAction;
     std::vector<NetFirewallDomainParam> domains;
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<NetFirewallDomainRule> Unmarshalling(Parcel &parcel);
+    bool Marshalling(Parcel& parcel) const override;
+    static sptr<NetFirewallDomainRule> Unmarshalling(Parcel& parcel);
 };
 
 struct NetFirewallIpRule : public NetFirewallBaseRule {
@@ -192,21 +192,22 @@ struct NetFirewallIpRule : public NetFirewallBaseRule {
     std::vector<NetFirewallPortParam> localPorts;
     std::vector<NetFirewallPortParam> remotePorts;
 
-    static sptr<NetFirewallIpRule> Unmarshalling(Parcel &parcel);
-    bool Marshalling(Parcel &parcel) const override;
+    static sptr<NetFirewallIpRule> Unmarshalling(Parcel& parcel);
+    bool Marshalling(Parcel& parcel) const override;
 };
 
 struct NetFirewallDnsRule : public NetFirewallBaseRule {
     std::string primaryDns;
     std::string standbyDns;
 
-    static sptr<NetFirewallDnsRule> Unmarshalling(Parcel &parcel);
-    bool Marshalling(Parcel &parcel) const override;
+    static sptr<NetFirewallDnsRule> Unmarshalling(Parcel& parcel);
+    bool Marshalling(Parcel& parcel) const override;
 };
 
-template <typename T> inline sptr<T> firewall_rule_cast(const sptr<NetFirewallBaseRule> &object)
+template<typename T>
+inline sptr<T> firewall_rule_cast(const sptr<NetFirewallBaseRule>& object)
 {
-    return static_cast<T *>(object.GetRefPtr());
+    return static_cast<T*>(object.GetRefPtr());
 }
 
 // Firewall rules, external interfaces
@@ -228,8 +229,8 @@ struct NetFirewallRule : public Parcelable {
     NetFirewallDnsParam dns;                       // DNS, optional
     int32_t userId;                                // User ID, mandatory
 
-    static sptr<NetFirewallRule> Unmarshalling(Parcel &parcel);
-    virtual bool Marshalling(Parcel &parcel) const override;
+    static sptr<NetFirewallRule> Unmarshalling(Parcel& parcel);
+    virtual bool Marshalling(Parcel& parcel) const override;
     std::string ToString() const;
 };
 
@@ -244,24 +245,26 @@ struct InterceptRecord : public Parcelable {
     int32_t appUid;       // Application or Service ID
     std::string domain;   // domain name
 
-    virtual bool Marshalling(Parcel &parcel) const override;
-    static sptr<InterceptRecord> Unmarshalling(Parcel &parcel);
+    virtual bool Marshalling(Parcel& parcel) const override;
+    static sptr<InterceptRecord> Unmarshalling(Parcel& parcel);
 };
 
 class NetFirewallUtils {
 public:
     NetFirewallUtils() = default;
     ~NetFirewallUtils() = default;
-    NetFirewallUtils(const NetFirewallUtils &) = delete;
-    NetFirewallUtils &operator = (const NetFirewallUtils &) = delete;
+    NetFirewallUtils(const NetFirewallUtils&) = delete;
+    NetFirewallUtils& operator=(const NetFirewallUtils&) = delete;
     // String segmentation
-    static std::vector<std::string> split(const std::string &text, char delim = ',');
+    static std::vector<std::string> split(const std::string& text, char delim = ',');
     // Delete substring to obtain the remaining strings after deletion
-    static std::string erase(const std::string &src, const std::string &sub);
+    static std::string erase(const std::string& src, const std::string& sub);
 
     // Serialization&Deserialization List
-    template <typename T> static bool MarshallingList(const std::vector<T> &list, Parcel &parcel);
-    template <typename T> static bool UnmarshallingList(Parcel &parcel, std::vector<T> &list);
+    template<typename T>
+    static bool MarshallingList(const std::vector<T>& list, Parcel& parcel);
+    template<typename T>
+    static bool UnmarshallingList(Parcel& parcel, std::vector<T>& list);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

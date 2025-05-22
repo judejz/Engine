@@ -60,8 +60,8 @@ constexpr double DEFAULT_FRAME_RATE = 30.0;
 
 void HwdecInnerApiNdkTest::SetUpTestCase()
 {
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(g_codecMime.c_str(), false, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
+    OH_AVCapability* cap = OH_AVCodec_GetCapabilityByCategory(g_codecMime.c_str(), false, HARDWARE);
+    const char* tmpCodecName = OH_AVCapability_GetName(cap);
     g_codecName = tmpCodecName;
     cout << "g_codecName: " << g_codecName << endl;
 }
@@ -330,7 +330,7 @@ HWTEST_F(HwdecInnerApiNdkTest, VIDEO_HWDEC_API_0600, TestSize.Level2)
     format.PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(VideoPixelFormat::NV12));
     format.PutDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, DEFAULT_FRAME_RATE);
     ASSERT_EQ(AVCS_ERR_OK, vdec_->Configure(format));
-    
+
     std::shared_ptr<VDecInnerCallback> cb_ = make_shared<VDecInnerCallback>(signal_);
     ASSERT_EQ(AVCS_ERR_OK, vdec_->SetCallback(cb_));
     ASSERT_EQ(AVCS_ERR_OK, vdec_->Start());

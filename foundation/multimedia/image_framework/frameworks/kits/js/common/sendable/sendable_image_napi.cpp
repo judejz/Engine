@@ -28,11 +28,11 @@
 #define LOG_TAG "SendableImageNapi"
 
 namespace {
-    constexpr int NUM0 = 0;
-    constexpr int NUM1 = 1;
-    constexpr int NUM2 = 2;
-    const std::string MY_NAME = "SendableImageNapi";
-}
+constexpr int NUM0 = 0;
+constexpr int NUM1 = 1;
+constexpr int NUM2 = 2;
+const std::string MY_NAME = "SendableImageNapi";
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -42,7 +42,7 @@ struct SendableImageAsyncContext {
     napi_deferred deferred = nullptr;
     napi_ref callbackRef = nullptr;
     napi_ref thisRef = nullptr;
-    SendableImageNapi *napi = nullptr;
+    SendableImageNapi* napi = nullptr;
     uint32_t status;
     int32_t componentType;
     NativeImage* image = nullptr;
@@ -52,8 +52,7 @@ struct SendableImageAsyncContext {
 ImageHolderManager<NativeImage> SendableImageNapi::sNativeImageHolder_;
 thread_local napi_ref SendableImageNapi::sConstructor_ = nullptr;
 
-SendableImageNapi::SendableImageNapi()
-{}
+SendableImageNapi::SendableImageNapi() {}
 
 SendableImageNapi::~SendableImageNapi()
 {
@@ -82,7 +81,8 @@ napi_value SendableImageNapi::Init(napi_env env, napi_value exports)
     size_t size = IMG_ARRAY_SIZE(props);
     napi_value thisVar = nullptr;
     auto name = MY_NAME.c_str();
-    if (napi_define_sendable_class(env, name, SIZE_MAX, Constructor, nullptr, size, props, nullptr, &thisVar) != napi_ok) {
+    if (napi_define_sendable_class(env, name, SIZE_MAX, Constructor, nullptr, size, props, nullptr, &thisVar) !=
+        napi_ok) {
         IMAGE_ERR("Define class failed");
         return exports;
     }
@@ -102,7 +102,6 @@ napi_value SendableImageNapi::Init(napi_env env, napi_value exports)
     IMAGE_DEBUG("Init success");
     return exports;
 }
-
 
 std::shared_ptr<NativeImage> SendableImageNapi::GetNativeImage(napi_env env, napi_value image)
 {
@@ -147,8 +146,8 @@ napi_value SendableImageNapi::Constructor(napi_env env, napi_callback_info info)
             return undefineVar;
         }
     }
-    status = napi_wrap_sendable(env, thisVar,
-        reinterpret_cast<void *>(napi.get()), SendableImageNapi::Destructor, nullptr);
+    status =
+        napi_wrap_sendable(env, thisVar, reinterpret_cast<void*>(napi.get()), SendableImageNapi::Destructor, nullptr);
     if (status != napi_ok) {
         IMAGE_ERR("Failure wrapping js to native napi");
         return undefineVar;
@@ -159,10 +158,10 @@ napi_value SendableImageNapi::Constructor(napi_env env, napi_callback_info info)
     return thisVar;
 }
 
-void SendableImageNapi::Destructor(napi_env env, void *nativeObject, void *finalize)
+void SendableImageNapi::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     if (nativeObject != nullptr) {
-        delete reinterpret_cast<SendableImageNapi *>(nativeObject);
+        delete reinterpret_cast<SendableImageNapi*>(nativeObject);
     }
 }
 
@@ -216,7 +215,7 @@ static inline bool JsCheckObjectType(napi_env env, napi_value value, napi_valuet
     return (ImageNapiUtils::getType(env, value) == type);
 }
 
-static inline bool JsGetCallbackFunc(napi_env env, napi_value value, napi_ref *result)
+static inline bool JsGetCallbackFunc(napi_env env, napi_value value, napi_ref* result)
 {
     if (JsCheckObjectType(env, value, napi_function)) {
         napi_create_reference(env, value, NUM1, result);
@@ -225,7 +224,7 @@ static inline bool JsGetCallbackFunc(napi_env env, napi_value value, napi_ref *r
     return false;
 }
 
-static inline bool JsGetInt32Args(napi_env env, napi_value value, int *result)
+static inline bool JsGetInt32Args(napi_env env, napi_value value, int* result)
 {
     if (JsCheckObjectType(env, value, napi_number)) {
         napi_get_value_int32(env, value, result);
@@ -235,14 +234,14 @@ static inline bool JsGetInt32Args(napi_env env, napi_value value, int *result)
 }
 using AsyncExecCallback = void (*)(napi_env env, SendableImageAsyncContext* ctx);
 using AsyncCompleteCallback = void (*)(napi_env env, napi_status status, SendableImageAsyncContext* ctx);
-static bool JsCreateWork(napi_env env, const char* name, AsyncExecCallback exec,
-    AsyncCompleteCallback complete, SendableImageAsyncContext* ctx)
+static bool JsCreateWork(napi_env env, const char* name, AsyncExecCallback exec, AsyncCompleteCallback complete,
+    SendableImageAsyncContext* ctx)
 {
     napi_value resource = nullptr;
     napi_create_string_utf8(env, name, NAPI_AUTO_LENGTH, &resource);
-    napi_status status = napi_create_async_work(
-        env, nullptr, resource, reinterpret_cast<napi_async_execute_callback>(exec),
-        reinterpret_cast<napi_async_complete_callback>(complete), static_cast<void *>(ctx), &(ctx->work));
+    napi_status status =
+        napi_create_async_work(env, nullptr, resource, reinterpret_cast<napi_async_execute_callback>(exec),
+            reinterpret_cast<napi_async_complete_callback>(complete), static_cast<void*>(ctx), &(ctx->work));
     if (status != napi_ok) {
         IMAGE_ERR("fail to create async work %{public}d", status);
         return false;
@@ -263,15 +262,15 @@ NativeImage* SendableImageNapi::GetNative()
     return nullptr;
 }
 
-static std::unique_ptr<SendableImageAsyncContext> UnwrapContext(napi_env env, napi_callback_info info,
-    size_t* argc = nullptr, napi_value* argv = nullptr)
+static std::unique_ptr<SendableImageAsyncContext> UnwrapContext(
+    napi_env env, napi_callback_info info, size_t* argc = nullptr, napi_value* argv = nullptr)
 {
     napi_value thisVar = nullptr;
     size_t tmp = NUM0;
 
     IMAGE_FUNCTION_IN();
 
-    if (napi_get_cb_info(env, info, (argc == nullptr)?&tmp:argc, argv, &thisVar, nullptr) != napi_ok) {
+    if (napi_get_cb_info(env, info, (argc == nullptr) ? &tmp : argc, argv, &thisVar, nullptr) != napi_ok) {
         IMAGE_ERR("Fail to napi_get_cb_info");
         return nullptr;
     }
@@ -302,10 +301,10 @@ static inline void ProcessCallback(napi_env env, napi_ref ref, napi_value* resul
     napi_call_function(env, nullptr, callback, NUM2, result, &retVal);
     napi_delete_reference(env, ref);
 }
-static void CommonCallbackRoutine(napi_env env, SendableImageAsyncContext* &context, const napi_value &valueParam)
+static void CommonCallbackRoutine(napi_env env, SendableImageAsyncContext*& context, const napi_value& valueParam)
 {
     IMAGE_FUNCTION_IN();
-    napi_value result[2] = {0};
+    napi_value result[2] = { 0 };
 
     if (context == nullptr) {
         IMAGE_ERR("context is nullptr");
@@ -316,8 +315,7 @@ static void CommonCallbackRoutine(napi_env env, SendableImageAsyncContext* &cont
         napi_create_uint32(env, context->status, &result[0]);
         result[1] = valueParam;
     } else {
-        ImageNapiUtils::CreateErrorObj(env, result[0], context->status,
-            "There is generic napi failure!");
+        ImageNapiUtils::CreateErrorObj(env, result[0], context->status, "There is generic napi failure!");
         napi_get_undefined(env, &result[1]);
     }
 
@@ -334,8 +332,7 @@ static void CommonCallbackRoutine(napi_env env, SendableImageAsyncContext* &cont
     IMAGE_FUNCTION_OUT();
 }
 
-static void BuildIntProperty(napi_env env, const std::string &name,
-                             int32_t val, napi_value result)
+static void BuildIntProperty(napi_env env, const std::string& name, int32_t val, napi_value result)
 {
     napi_value nVal;
     napi_create_int32(env, val, &nVal);
@@ -353,8 +350,7 @@ static napi_value BuildJsSize(napi_env env, int32_t width, int32_t height)
     return result;
 }
 
-static napi_value BuildJsRegion(napi_env env, int32_t width,
-                                int32_t height, int32_t x, int32_t y)
+static napi_value BuildJsRegion(napi_env env, int32_t width, int32_t height, int32_t x, int32_t y)
 {
     napi_value result = nullptr;
 
@@ -468,8 +464,7 @@ napi_value SendableImageNapi::JsGetTimestamp(napi_env env, napi_callback_info in
     return result;
 }
 
-static void JSReleaseCallBack(napi_env env, napi_status status,
-                              SendableImageAsyncContext* context)
+static void JSReleaseCallBack(napi_env env, napi_status status, SendableImageAsyncContext* context)
 {
     IMAGE_FUNCTION_IN();
     napi_value result = nullptr;
@@ -485,7 +480,7 @@ static void JSReleaseCallBack(napi_env env, napi_status status,
         napi_get_reference_value(env, context->thisRef, &thisVar);
         napi_delete_reference(env, context->thisRef);
         if (thisVar != nullptr) {
-            SendableImageNapi *tmp = nullptr;
+            SendableImageNapi* tmp = nullptr;
             auto status_ = napi_remove_wrap_sendable(env, thisVar, reinterpret_cast<void**>(&tmp));
             if (status_ != napi_ok) {
                 IMAGE_ERR("NAPI remove wrap failed status %{public}d", status_);
@@ -503,7 +498,7 @@ napi_value SendableImageNapi::JsRelease(napi_env env, napi_callback_info info)
     IMAGE_FUNCTION_IN();
     napi_value result = nullptr;
     size_t argc = NUM1;
-    napi_value argv[NUM1] = {0};
+    napi_value argv[NUM1] = { 0 };
 
     napi_get_undefined(env, &result);
     auto context = UnwrapContext(env, info, &argc, argv);
@@ -520,54 +515,52 @@ napi_value SendableImageNapi::JsRelease(napi_env env, napi_callback_info info)
         napi_create_promise(env, &(context->deferred), &result);
     }
 
-    if (JsCreateWork(env, "JsRelease", [](napi_env env, SendableImageAsyncContext* data) {},
-        JSReleaseCallBack, context.get())) {
+    if (JsCreateWork(
+            env, "JsRelease", [](napi_env env, SendableImageAsyncContext* data) {}, JSReleaseCallBack, context.get())) {
         context.release();
     }
     IMAGE_FUNCTION_OUT();
     return result;
 }
 
-static bool CreateArrayBuffer(napi_env env, uint8_t* src, size_t srcLen, napi_value *res)
+static bool CreateArrayBuffer(napi_env env, uint8_t* src, size_t srcLen, napi_value* res)
 {
     if (src == nullptr || srcLen == 0) {
         return false;
     }
-    auto status = napi_create_external_arraybuffer(env, src, srcLen,
-        [](napi_env env, void* data, void* hint) { }, nullptr, res);
+    auto status = napi_create_external_arraybuffer(
+        env, src, srcLen, [](napi_env env, void* data, void* hint) {}, nullptr, res);
     if (status != napi_ok) {
         return false;
     }
     return true;
 }
 
-static inline bool IsEqual(const int32_t& check,  ImageFormat format)
+static inline bool IsEqual(const int32_t& check, ImageFormat format)
 {
     return (check == int32_t(format));
 }
-static inline bool IsEqual(const int32_t& check,  ComponentType type)
+static inline bool IsEqual(const int32_t& check, ComponentType type)
 {
     return (check == int32_t(type));
 }
 static inline bool IsYUVComponent(const int32_t& type)
 {
-    return (IsEqual(type, ComponentType::YUV_Y) ||
-        IsEqual(type, ComponentType::YUV_U) ||
-        IsEqual(type, ComponentType::YUV_V));
+    return (IsEqual(type, ComponentType::YUV_Y) || IsEqual(type, ComponentType::YUV_U) ||
+            IsEqual(type, ComponentType::YUV_V));
 }
 static inline bool IsYUV422SPImage(int32_t format)
 {
-    return (IsEqual(format, ImageFormat::YCBCR_422_SP) ||
-        (format == int32_t(GRAPHIC_PIXEL_FMT_YCBCR_422_SP)));
+    return (IsEqual(format, ImageFormat::YCBCR_422_SP) || (format == int32_t(GRAPHIC_PIXEL_FMT_YCBCR_422_SP)));
 }
 static inline bool CheckComponentType(const int32_t& type, int32_t format)
 {
     return ((IsYUV422SPImage(format) && IsYUVComponent(type)) ||
-        (!IsYUV422SPImage(format) && IsEqual(type, ComponentType::JPEG)));
+            (!IsYUV422SPImage(format) && IsEqual(type, ComponentType::JPEG)));
 }
 
-static bool BuildJsComponentObject(napi_env env, int32_t type, uint8_t* buffer,
-    NativeComponent* component, napi_value* result)
+static bool BuildJsComponentObject(
+    napi_env env, int32_t type, uint8_t* buffer, NativeComponent* component, napi_value* result)
 {
     napi_value array;
     if (!CreateArrayBuffer(env, buffer, component->size, &array)) {
@@ -588,7 +581,7 @@ static void TestGetComponentCallBack(napi_env env, napi_status status, SendableI
     }
     napi_value result;
     napi_value array;
-    void *nativePtr = nullptr;
+    void* nativePtr = nullptr;
     if (napi_create_arraybuffer(env, NUM1, &nativePtr, &array) != napi_ok || nativePtr == nullptr) {
         return;
     }
@@ -624,7 +617,7 @@ static void JsGetComponentCallBack(napi_env env, napi_status status, SendableIma
         return;
     }
 
-    uint8_t *buffer = nullptr;
+    uint8_t* buffer = nullptr;
     if (component->virAddr != nullptr) {
         buffer = component->virAddr;
     } else {
@@ -702,18 +695,17 @@ napi_value SendableImageNapi::JsGetComponent(napi_env env, napi_callback_info in
     IMAGE_FUNCTION_IN();
     napi_value result = nullptr;
     size_t argc = NUM2;
-    napi_value argv[NUM2] = {0};
+    napi_value argv[NUM2] = { 0 };
 
     napi_get_undefined(env, &result);
     auto context = UnwrapContext(env, info, &argc, argv);
     if (context == nullptr) {
-        return ImageNapiUtils::ThrowExceptionError(env, static_cast<int32_t>(napi_invalid_arg),
-            "fail to unwrap ets image object, image maybe released");
+        return ImageNapiUtils::ThrowExceptionError(
+            env, static_cast<int32_t>(napi_invalid_arg), "fail to unwrap ets image object, image maybe released");
     }
     context->isTestContext = context->napi->isTestImage_;
     if (!JsGetComponentArgs(env, argc, argv, context.get())) {
-        return ImageNapiUtils::ThrowExceptionError(env, static_cast<int32_t>(napi_invalid_arg),
-            "Unsupport arg type!");
+        return ImageNapiUtils::ThrowExceptionError(env, static_cast<int32_t>(napi_invalid_arg), "Unsupport arg type!");
     }
 
     if (context->callbackRef == nullptr) {
@@ -727,5 +719,5 @@ napi_value SendableImageNapi::JsGetComponent(napi_env env, napi_callback_info in
     IMAGE_FUNCTION_OUT();
     return result;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

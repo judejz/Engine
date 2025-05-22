@@ -26,6 +26,7 @@ public:
     virtual ~NativeEngineTest();
     void SetUp() override {}
     void TearDown() override {}
+
 protected:
     NativeEngine* engine_;
 };

@@ -24,27 +24,27 @@
 #include "directory_ex.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerJni"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerJni" };
 }
 
 namespace OHOS::Plugin {
 namespace {
 const char Player_CLASS_NAME[] = "ohos/ace/plugin/playerplugin/PlayerPlugin";
 static const JNINativeMethod METHODS[] = {
-    {"nativeInit", "()V", reinterpret_cast<void *>(PlayerJni::NativeInit)},
-    {"nativeOnError", "(JI)V", reinterpret_cast<void *>(PlayerJni::NativeOnError)},
-    {"nativeOnInfo", "(JII)V", reinterpret_cast<void *>(PlayerJni::NativeOnInfo)},
-    {"nativeOnBufferingUpdate", "(JI)V", reinterpret_cast<void *>(PlayerJni::NativeOnBufferingUpdate)},
-    {"nativeOnSeekComplete", "(JI)V", reinterpret_cast<void *>(PlayerJni::NativeOnSeekComplete)},
-    {"nativeOnVideoSizeChanged", "(JII)V", reinterpret_cast<void *>(PlayerJni::NativeOnVideoSizeChanged)},
-    {"nativeOnVolumnChanged", "(JF)V", reinterpret_cast<void *>(PlayerJni::NativeOnVolumnChanged)},
-    {"nativeReadAt", "(JJ[BII)I", reinterpret_cast<void *>(PlayerJni::NativeReadAt)},
+    { "nativeInit", "()V", reinterpret_cast<void*>(PlayerJni::NativeInit) },
+    { "nativeOnError", "(JI)V", reinterpret_cast<void*>(PlayerJni::NativeOnError) },
+    { "nativeOnInfo", "(JII)V", reinterpret_cast<void*>(PlayerJni::NativeOnInfo) },
+    { "nativeOnBufferingUpdate", "(JI)V", reinterpret_cast<void*>(PlayerJni::NativeOnBufferingUpdate) },
+    { "nativeOnSeekComplete", "(JI)V", reinterpret_cast<void*>(PlayerJni::NativeOnSeekComplete) },
+    { "nativeOnVideoSizeChanged", "(JII)V", reinterpret_cast<void*>(PlayerJni::NativeOnVideoSizeChanged) },
+    { "nativeOnVolumnChanged", "(JF)V", reinterpret_cast<void*>(PlayerJni::NativeOnVolumnChanged) },
+    { "nativeReadAt", "(JJ[BII)I", reinterpret_cast<void*>(PlayerJni::NativeReadAt) },
 };
 
-static jstring StringToJavaString(JNIEnv* env, const std::string &string)
+static jstring StringToJavaString(JNIEnv* env, const std::string& string)
 {
     std::u16string str = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(string);
-    return env->NewString(reinterpret_cast<const jchar *>(str.data()), str.length());
+    return env->NewString(reinterpret_cast<const jchar*>(str.data()), str.length());
 }
 
 static const char METHOD_CREATE_PLAYER[] = "addMediaPlayer";
@@ -139,24 +139,24 @@ struct {
     jobject globalRef;
 } g_playerpluginClass;
 static const std::map<std::string, jmethodID> voidFuncMap = {
-    {"createPlayer", g_playerpluginClass.createPlayer},
-    {"releasePlayer", g_playerpluginClass.releasePlayer},
-    {"prepare", g_playerpluginClass.prepare},
-    {"prepareAsync", g_playerpluginClass.prepareAsync},
-    {"play", g_playerpluginClass.play},
-    {"pause", g_playerpluginClass.pause},
-    {"stop", g_playerpluginClass.stop},
-    {"reset", g_playerpluginClass.reset},
-    {"release", g_playerpluginClass.release},
+    { "createPlayer", g_playerpluginClass.createPlayer },
+    { "releasePlayer", g_playerpluginClass.releasePlayer },
+    { "prepare", g_playerpluginClass.prepare },
+    { "prepareAsync", g_playerpluginClass.prepareAsync },
+    { "play", g_playerpluginClass.play },
+    { "pause", g_playerpluginClass.pause },
+    { "stop", g_playerpluginClass.stop },
+    { "reset", g_playerpluginClass.reset },
+    { "release", g_playerpluginClass.release },
 };
-}
+} // namespace
 std::map<long, std::shared_ptr<Media::PlayerCallback>> PlayerJni::callbacks_;
 std::map<long, std::shared_ptr<Media::IMediaDataSource>> PlayerJni::mediaDataSources_;
 
-bool PlayerJni::Register(void *env)
+bool PlayerJni::Register(void* env)
 {
     MEDIA_LOGI("PlayerJni::Register");
-    auto *jniEnv = static_cast<JNIEnv *>(env);
+    auto* jniEnv = static_cast<JNIEnv*>(env);
     CHECK_AND_RETURN_RET(jniEnv != nullptr, false);
     jclass cls = jniEnv->FindClass(Player_CLASS_NAME);
     CHECK_AND_RETURN_RET(cls != nullptr, false);
@@ -170,7 +170,7 @@ bool PlayerJni::Register(void *env)
     return true;
 }
 
-void PlayerJni::NativeInit(JNIEnv *env, jobject jobj)
+void PlayerJni::NativeInit(JNIEnv* env, jobject jobj)
 {
     MEDIA_LOGI("PlayerJni::NativeInit");
     CHECK_AND_RETURN(env != nullptr);
@@ -215,19 +215,19 @@ void PlayerJni::NativeInit(JNIEnv *env, jobject jobj)
     g_playerpluginClass.getTrackIndex = env->GetMethodID(cls, METHOD_GET_TRACKINDEX, SIGNATURE_GET_TRACK_INDEX);
     CHECK_AND_RETURN(g_playerpluginClass.getTrackIndex != nullptr);
 
-    g_playerpluginClass.getTrackInfoString = env->GetMethodID(cls,
-        METHOD_GET_TRACKINFO_STRING, SIGNATURE_GET_TRACK_STR);
+    g_playerpluginClass.getTrackInfoString =
+        env->GetMethodID(cls, METHOD_GET_TRACKINFO_STRING, SIGNATURE_GET_TRACK_STR);
     CHECK_AND_RETURN(g_playerpluginClass.getTrackInfoString != nullptr);
 
     g_playerpluginClass.setDataSource = env->GetMethodID(cls, METHOD_SET_DATASOURCE, SIGNATURE_PLAY);
     CHECK_AND_RETURN(g_playerpluginClass.setDataSource != nullptr);
 
-    g_playerpluginClass.setDataSourceWithUrl = env->GetMethodID(
-        cls, METHOD_SET_DATASOURCE_WITH_URL, SIGNATURE_SET_DATESOURCE_URL);
+    g_playerpluginClass.setDataSourceWithUrl =
+        env->GetMethodID(cls, METHOD_SET_DATASOURCE_WITH_URL, SIGNATURE_SET_DATESOURCE_URL);
     CHECK_AND_RETURN(g_playerpluginClass.setDataSourceWithUrl != nullptr);
 
-    g_playerpluginClass.setDataSourceWithFd = env->GetMethodID(
-        cls, METHOD_SET_DATASOURCE_WITH_FD, SIGNATURE_SET_DATESOURCE_FD);
+    g_playerpluginClass.setDataSourceWithFd =
+        env->GetMethodID(cls, METHOD_SET_DATASOURCE_WITH_FD, SIGNATURE_SET_DATESOURCE_FD);
     CHECK_AND_RETURN(g_playerpluginClass.setDataSourceWithFd != nullptr);
 
     g_playerpluginClass.isLooping = env->GetMethodID(cls, METHOD_IS_LOOPING, SIGNATURE_IS_LOOPING);
@@ -236,8 +236,8 @@ void PlayerJni::NativeInit(JNIEnv *env, jobject jobj)
     g_playerpluginClass.setLooping = env->GetMethodID(cls, METHOD_SET_LOOPING, SIGNATURE_SET_LOOPING);
     CHECK_AND_RETURN(g_playerpluginClass.setLooping != nullptr);
 
-    g_playerpluginClass.getCurrentPosition = env->GetMethodID(
-        cls, METHOD_GET_CURRENT_POSITION, SIGNATURE_GET_CURRENT_POSITION);
+    g_playerpluginClass.getCurrentPosition =
+        env->GetMethodID(cls, METHOD_GET_CURRENT_POSITION, SIGNATURE_GET_CURRENT_POSITION);
     CHECK_AND_RETURN(g_playerpluginClass.getCurrentPosition != nullptr);
 
     g_playerpluginClass.getDuration = env->GetMethodID(cls, METHOD_GET_DURATION, SIGNATURE_GET_CURRENT_POSITION);
@@ -255,12 +255,12 @@ void PlayerJni::NativeInit(JNIEnv *env, jobject jobj)
     g_playerpluginClass.setVideoScalingMode = env->GetMethodID(cls, METHOD_SET_VIDEO_SCALING_MODE, SIGNATURE_SET_MODE);
     CHECK_AND_RETURN(g_playerpluginClass.setVideoScalingMode != nullptr);
 
-    g_playerpluginClass.setPlaybackParams = env->GetMethodID(
-        cls, METHOD_SET_PLAYBACK_PARAMS, SIGNATURE_SET_PLAYBACKPARAM);
+    g_playerpluginClass.setPlaybackParams =
+        env->GetMethodID(cls, METHOD_SET_PLAYBACK_PARAMS, SIGNATURE_SET_PLAYBACKPARAM);
     CHECK_AND_RETURN(g_playerpluginClass.setPlaybackParams != nullptr);
 
-    g_playerpluginClass.getPlaybackParams = env->GetMethodID(
-        cls, METHOD_GET_PLAYBACK_PARAMS, SIGNATURE_GET_PLAYBACKPARAM);
+    g_playerpluginClass.getPlaybackParams =
+        env->GetMethodID(cls, METHOD_GET_PLAYBACK_PARAMS, SIGNATURE_GET_PLAYBACKPARAM);
     CHECK_AND_RETURN(g_playerpluginClass.getPlaybackParams != nullptr);
 
     g_playerpluginClass.selectBitrate = env->GetMethodID(cls, METHOD_SELECT_BITRATE, SIGNATURE_SET_MODE);
@@ -312,7 +312,7 @@ int32_t PlayerJni::SetSurface(long key, int32_t instanceId, long id)
     return Media::MSERR_OK;
 }
 
-int32_t PlayerJni::GetCurrentPosition(long key, int32_t &value)
+int32_t PlayerJni::GetCurrentPosition(long key, int32_t& value)
 {
     MEDIA_LOGD("PlayerJni GetCurrentPosition");
     auto env = KEELS_Plugin_GetJniEnv();
@@ -321,8 +321,7 @@ int32_t PlayerJni::GetCurrentPosition(long key, int32_t &value)
     CHECK_AND_RETURN_RET(g_playerpluginClass.getCurrentPosition != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    jint ret = env->CallIntMethod(
-        g_playerpluginClass.globalRef, g_playerpluginClass.getCurrentPosition, playerId);
+    jint ret = env->CallIntMethod(g_playerpluginClass.globalRef, g_playerpluginClass.getCurrentPosition, playerId);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call GetCurrentPosition has exception");
         env->ExceptionDescribe();
@@ -333,7 +332,7 @@ int32_t PlayerJni::GetCurrentPosition(long key, int32_t &value)
     return Media::MSERR_OK;
 }
 
-int32_t PlayerJni::GetDuration(long key, int32_t &value)
+int32_t PlayerJni::GetDuration(long key, int32_t& value)
 {
     MEDIA_LOGD("PlayerJni GetDuration");
     auto env = KEELS_Plugin_GetJniEnv();
@@ -342,8 +341,7 @@ int32_t PlayerJni::GetDuration(long key, int32_t &value)
     CHECK_AND_RETURN_RET(g_playerpluginClass.getDuration != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    jint ret = env->CallIntMethod(
-        g_playerpluginClass.globalRef, g_playerpluginClass.getDuration, playerId);
+    jint ret = env->CallIntMethod(g_playerpluginClass.globalRef, g_playerpluginClass.getDuration, playerId);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call GetDuration has exception");
         env->ExceptionDescribe();
@@ -363,8 +361,7 @@ int32_t PlayerJni::GetVideoWidth(long key)
     CHECK_AND_RETURN_RET(g_playerpluginClass.getVideoWidth != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    jint ret = env->CallIntMethod(
-        g_playerpluginClass.globalRef, g_playerpluginClass.getVideoWidth, playerId);
+    jint ret = env->CallIntMethod(g_playerpluginClass.globalRef, g_playerpluginClass.getVideoWidth, playerId);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call GetVideoWidth has exception");
         env->ExceptionDescribe();
@@ -384,8 +381,7 @@ int32_t PlayerJni::GetVideoHeight(long key)
     CHECK_AND_RETURN_RET(g_playerpluginClass.getVideoHeight != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    jint ret = env->CallIntMethod(
-        g_playerpluginClass.globalRef, g_playerpluginClass.getVideoHeight, playerId);
+    jint ret = env->CallIntMethod(g_playerpluginClass.globalRef, g_playerpluginClass.getVideoHeight, playerId);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call GetVideoHeight has exception");
         env->ExceptionDescribe();
@@ -426,8 +422,8 @@ int32_t PlayerJni::SetVolume(long key, float leftVolume, float rightVolume)
     CHECK_AND_RETURN_RET(g_playerpluginClass.setVolume != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    env->CallVoidMethod(g_playerpluginClass.globalRef,
-        g_playerpluginClass.setVolume, playerId, (jfloat)leftVolume, (jfloat)rightVolume);
+    env->CallVoidMethod(g_playerpluginClass.globalRef, g_playerpluginClass.setVolume, playerId, (jfloat)leftVolume,
+        (jfloat)rightVolume);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call SetVolume has exception");
         env->ExceptionDescribe();
@@ -447,8 +443,7 @@ int32_t PlayerJni::SetLooping(long key, bool loop)
     CHECK_AND_RETURN_RET(g_playerpluginClass.setLooping != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    env->CallVoidMethod(g_playerpluginClass.globalRef,
-        g_playerpluginClass.setLooping, playerId, (jboolean)loop);
+    env->CallVoidMethod(g_playerpluginClass.globalRef, g_playerpluginClass.setLooping, playerId, (jboolean)loop);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call SetLooping has exception");
         env->ExceptionDescribe();
@@ -508,8 +503,7 @@ int32_t PlayerJni::SetSpeed(long key, Media::PlaybackRateMode mode)
     CHECK_AND_RETURN_RET(g_playerpluginClass.setPlaybackParams != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    env->CallVoidMethod(g_playerpluginClass.globalRef,
-        g_playerpluginClass.setPlaybackParams, playerId, (jint)mode);
+    env->CallVoidMethod(g_playerpluginClass.globalRef, g_playerpluginClass.setPlaybackParams, playerId, (jint)mode);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call SetSpeed has exception");
         env->ExceptionDescribe();
@@ -520,7 +514,7 @@ int32_t PlayerJni::SetSpeed(long key, Media::PlaybackRateMode mode)
     return Media::MSERR_OK;
 }
 
-int32_t PlayerJni::GetSpeed(long key, Media::PlaybackRateMode &mode)
+int32_t PlayerJni::GetSpeed(long key, Media::PlaybackRateMode& mode)
 {
     MEDIA_LOGD("PlayerJni SetSpeed");
     auto env = KEELS_Plugin_GetJniEnv();
@@ -529,8 +523,7 @@ int32_t PlayerJni::GetSpeed(long key, Media::PlaybackRateMode &mode)
     CHECK_AND_RETURN_RET(g_playerpluginClass.getPlaybackParams != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    jint value = env->CallIntMethod(g_playerpluginClass.globalRef,
-        g_playerpluginClass.getPlaybackParams, playerId);
+    jint value = env->CallIntMethod(g_playerpluginClass.globalRef, g_playerpluginClass.getPlaybackParams, playerId);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call SetSpeed has exception");
         env->ExceptionDescribe();
@@ -550,8 +543,7 @@ int32_t PlayerJni::SelectBitRate(long key, uint32_t bitRate)
     CHECK_AND_RETURN_RET(g_playerpluginClass.selectBitrate != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    env->CallVoidMethod(g_playerpluginClass.globalRef,
-        g_playerpluginClass.selectBitrate, playerId, (jint)bitRate);
+    env->CallVoidMethod(g_playerpluginClass.globalRef, g_playerpluginClass.selectBitrate, playerId, (jint)bitRate);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call SetSpeed has exception");
         env->ExceptionDescribe();
@@ -571,8 +563,8 @@ int32_t PlayerJni::setDataSource(long key, std::string path)
     CHECK_AND_RETURN_RET(g_playerpluginClass.setDataSourceWithUrl != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    env->CallVoidMethod(g_playerpluginClass.globalRef,
-        g_playerpluginClass.setDataSourceWithUrl, playerId, StringToJavaString(env, path));
+    env->CallVoidMethod(g_playerpluginClass.globalRef, g_playerpluginClass.setDataSourceWithUrl, playerId,
+        StringToJavaString(env, path));
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call setDataSource has exception");
         env->ExceptionDescribe();
@@ -591,16 +583,16 @@ int32_t PlayerJni::setDataSource(long key, int32_t fd, int64_t offset, int64_t s
     CHECK_AND_RETURN_RET(g_playerpluginClass.globalRef != nullptr, Media::MSERR_SERVICE_DIED);
     CHECK_AND_RETURN_RET(g_playerpluginClass.setDataSourceWithFd != nullptr, Media::MSERR_SERVICE_DIED);
 
-    char filePath[PATH_MAX] = {'\0'};
-    char buf[128] = {'\0'};
+    char filePath[PATH_MAX] = { '\0' };
+    char buf[128] = { '\0' };
 
     snprintf(buf, sizeof(buf), "proc/self/fd/%d", fd);
 
     CHECK_AND_RETURN_RET(readlink(buf, filePath, PATH_MAX) >= 0, Media::MSERR_SERVICE_DIED);
     MEDIA_LOGD("PlayerJni setDataSource   %{public}s", filePath);
 
-    env->CallVoidMethod(g_playerpluginClass.globalRef, g_playerpluginClass.setDataSourceWithFd,
-        (jlong)key, StringToJavaString(env, filePath), (jlong)offset, (jlong)size);
+    env->CallVoidMethod(g_playerpluginClass.globalRef, g_playerpluginClass.setDataSourceWithFd, (jlong)key,
+        StringToJavaString(env, filePath), (jlong)offset, (jlong)size);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call setDataSourceWithFd has exception");
         env->ExceptionDescribe();
@@ -610,7 +602,7 @@ int32_t PlayerJni::setDataSource(long key, int32_t fd, int64_t offset, int64_t s
     return Media::MSERR_OK;
 }
 
-int32_t PlayerJni::setDataSource(long key, const std::shared_ptr<Media::IMediaDataSource> &dataSrc)
+int32_t PlayerJni::setDataSource(long key, const std::shared_ptr<Media::IMediaDataSource>& dataSrc)
 {
     MEDIA_LOGD("PlayerJni setDataSource");
     auto env = KEELS_Plugin_GetJniEnv();
@@ -632,22 +624,22 @@ int32_t PlayerJni::setDataSource(long key, const std::shared_ptr<Media::IMediaDa
     return Media::MSERR_OK;
 }
 
-int32_t PlayerJni::GetVideoTrackInfo(long key, std::vector<Media::Format> &videoTrack)
+int32_t PlayerJni::GetVideoTrackInfo(long key, std::vector<Media::Format>& videoTrack)
 {
     return GetTrackInfo(key, videoTrack, TRACK_TYPE_VIDEO);
 }
 
-int32_t PlayerJni::GetAudioTrackInfo(long key, std::vector<Media::Format> &audioTrack)
+int32_t PlayerJni::GetAudioTrackInfo(long key, std::vector<Media::Format>& audioTrack)
 {
     return GetTrackInfo(key, audioTrack, TRACK_TYPE_AUDIO);
 }
 
-int32_t PlayerJni::GetSubtitleTrackInfo(long key, std::vector<Media::Format> &subtitleTrack)
+int32_t PlayerJni::GetSubtitleTrackInfo(long key, std::vector<Media::Format>& subtitleTrack)
 {
     return GetTrackInfo(key, subtitleTrack, TRACK_TYPE_SUBTITLE);
 }
 
-int32_t PlayerJni::GetTrackInfo(long key, std::vector<Media::Format> &Track, int type)
+int32_t PlayerJni::GetTrackInfo(long key, std::vector<Media::Format>& Track, int type)
 {
     MEDIA_LOGD("PlayerJni GetTrackInfo");
     auto env = KEELS_Plugin_GetJniEnv();
@@ -657,8 +649,8 @@ int32_t PlayerJni::GetTrackInfo(long key, std::vector<Media::Format> &Track, int
     CHECK_AND_RETURN_RET(g_playerpluginClass.getTrackIndex != nullptr, Media::MSERR_SERVICE_DIED);
 
     jlong playerId = (jlong)key;
-    jint index = env->CallIntMethod(g_playerpluginClass.globalRef,
-        g_playerpluginClass.getTrackIndex, playerId, (jint)type);
+    jint index =
+        env->CallIntMethod(g_playerpluginClass.globalRef, g_playerpluginClass.getTrackIndex, playerId, (jint)type);
     if (env->ExceptionCheck()) {
         MEDIA_LOGE("PlayerJni JNI: call getTrackIndex has exception");
         env->ExceptionDescribe();
@@ -673,7 +665,7 @@ int32_t PlayerJni::GetTrackInfo(long key, std::vector<Media::Format> &Track, int
     Media::Format infoBody;
     infoBody.PutIntValue("track_type", type);
     infoBody.PutIntValue("track_index", (int)index);
-    for (const auto &str : TRACK_KEYS) {
+    for (const auto& str : TRACK_KEYS) {
         jstring value = (jstring)env->CallObjectMethod(g_playerpluginClass.globalRef,
             g_playerpluginClass.getTrackInfoString, playerId, (jint)type, StringToJavaString(env, str));
         if (env->ExceptionCheck()) {
@@ -693,7 +685,7 @@ int32_t PlayerJni::GetTrackInfo(long key, std::vector<Media::Format> &Track, int
     return Media::MSERR_OK;
 }
 
-int32_t PlayerJni::SetCallback(long key, const std::shared_ptr<Media::PlayerCallback> &callback)
+int32_t PlayerJni::SetCallback(long key, const std::shared_ptr<Media::PlayerCallback>& callback)
 {
     MEDIA_LOGD("PlayerJni SetCallback");
     if (callbacks_.find(key) != callbacks_.end()) {
@@ -703,7 +695,7 @@ int32_t PlayerJni::SetCallback(long key, const std::shared_ptr<Media::PlayerCall
     return Media::MSERR_OK;
 }
 
-void PlayerJni::NativeOnInfo(JNIEnv *env, jobject jobj, jlong key, jint what, jint extra)
+void PlayerJni::NativeOnInfo(JNIEnv* env, jobject jobj, jlong key, jint what, jint extra)
 {
     MEDIA_LOGD("PlayerJni NativeOnInfo type = %{public}d", what);
     auto iter = callbacks_.find((long)key);
@@ -715,7 +707,7 @@ void PlayerJni::NativeOnInfo(JNIEnv *env, jobject jobj, jlong key, jint what, ji
     (iter->second)->OnInfo((Media::PlayerOnInfoType)what, (int32_t)extra, infoBody);
 }
 
-void PlayerJni::NativeOnError(JNIEnv *env, jobject jobj, jlong key, jint code)
+void PlayerJni::NativeOnError(JNIEnv* env, jobject jobj, jlong key, jint code)
 {
     auto iter = callbacks_.find((long)key);
     if (iter == callbacks_.end()) {
@@ -725,7 +717,7 @@ void PlayerJni::NativeOnError(JNIEnv *env, jobject jobj, jlong key, jint code)
     (iter->second)->OnError((int32_t)code, " ");
 }
 
-void PlayerJni::NativeOnBufferingUpdate(JNIEnv *env, jobject jobj, jlong key, jint percent)
+void PlayerJni::NativeOnBufferingUpdate(JNIEnv* env, jobject jobj, jlong key, jint percent)
 {
     auto iter = callbacks_.find((long)key);
     if (iter == callbacks_.end()) {
@@ -737,7 +729,7 @@ void PlayerJni::NativeOnBufferingUpdate(JNIEnv *env, jobject jobj, jlong key, ji
     (iter->second)->OnInfo(Media::INFO_TYPE_BUFFERING_UPDATE, 0, infoBody);
 }
 
-void PlayerJni::NativeOnSeekComplete(JNIEnv *env, jobject jobj, jlong key, jint position)
+void PlayerJni::NativeOnSeekComplete(JNIEnv* env, jobject jobj, jlong key, jint position)
 {
     auto iter = callbacks_.find((long)key);
     if (iter == callbacks_.end()) {
@@ -748,7 +740,7 @@ void PlayerJni::NativeOnSeekComplete(JNIEnv *env, jobject jobj, jlong key, jint 
     (iter->second)->OnInfo(Media::INFO_TYPE_SEEKDONE, position, infoBody);
 }
 
-void PlayerJni::NativeOnVideoSizeChanged(JNIEnv *env, jobject jobj, jlong key, jint width, jint height)
+void PlayerJni::NativeOnVideoSizeChanged(JNIEnv* env, jobject jobj, jlong key, jint width, jint height)
 {
     auto iter = callbacks_.find((long)key);
     if (iter == callbacks_.end()) {
@@ -761,7 +753,7 @@ void PlayerJni::NativeOnVideoSizeChanged(JNIEnv *env, jobject jobj, jlong key, j
     (iter->second)->OnInfo(Media::INFO_TYPE_RESOLUTION_CHANGE, 0, infoBody);
 }
 
-void PlayerJni::NativeOnVolumnChanged(JNIEnv *env, jobject jobj, jlong key, jfloat vol)
+void PlayerJni::NativeOnVolumnChanged(JNIEnv* env, jobject jobj, jlong key, jfloat vol)
 {
     auto iter = callbacks_.find((long)key);
     if (iter == callbacks_.end()) {
@@ -774,19 +766,18 @@ void PlayerJni::NativeOnVolumnChanged(JNIEnv *env, jobject jobj, jlong key, jflo
 }
 
 jint PlayerJni::NativeReadAt(
-    JNIEnv *env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size)
+    JNIEnv* env, jobject jthiz, jlong key, jlong position, jbyteArray buffer, jint offset, jint size)
 {
     auto iter = mediaDataSources_.find((long)key);
     if (iter == mediaDataSources_.end()) {
         MEDIA_LOGD("PlayerJni NativeReadAt callback not found");
         return 0;
     }
-    std::shared_ptr<Media::MockAVSharedMemory> dataSrc_ptr =
-        std::make_shared<Media::MockAVSharedMemory>((int)size, 2);
+    std::shared_ptr<Media::MockAVSharedMemory> dataSrc_ptr = std::make_shared<Media::MockAVSharedMemory>((int)size, 2);
 
     (iter->second)->ReadAt(dataSrc_ptr, (uint32_t)size, (int64_t)position);
 
-    jbyte *data = (jbyte *)dataSrc_ptr->GetBase();
+    jbyte* data = (jbyte*)dataSrc_ptr->GetBase();
 
     env->SetByteArrayRegion(buffer, 0, (jint)dataSrc_ptr->GetSize(), data);
     return (jint)dataSrc_ptr->GetSize();

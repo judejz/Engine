@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace Media {
-ServiceDumpManager &ServiceDumpManager::GetInstance()
+ServiceDumpManager& ServiceDumpManager::GetInstance()
 {
     static ServiceDumpManager ServiceDumpManager;
     return ServiceDumpManager;

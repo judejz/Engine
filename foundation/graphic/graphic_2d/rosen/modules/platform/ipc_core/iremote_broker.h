@@ -23,15 +23,16 @@
 #include "refbase.h"
 
 namespace OHOS {
-template <typename T> class BrokerCreator {
+template<typename T>
+class BrokerCreator {
 public:
     BrokerCreator() = default;
     ~BrokerCreator() = default;
-    sptr<IRemoteBroker> operator () (const sptr<IRemoteObject> &object)
+    sptr<IRemoteBroker> operator()(const sptr<IRemoteObject>& object)
     {
-        T *proxy = new (std::nothrow) T(object);
+        T* proxy = new (std::nothrow) T(object);
         if (proxy != nullptr) {
-            return static_cast<IRemoteBroker *>(proxy);
+            return static_cast<IRemoteBroker*>(proxy);
         }
         return nullptr;
     };
@@ -54,72 +55,76 @@ public:
     std::u16string descriptor_;
 };
 
-#define DECLARE_INTERFACE_DESCRIPTOR(DESCRIPTOR)                         \
-    static constexpr const char16_t *metaDescriptor_ = DESCRIPTOR;       \
-    static inline const std::u16string GetDescriptor()                  \
-    {                                                                    \
-        return metaDescriptor_;                                          \
+#define DECLARE_INTERFACE_DESCRIPTOR(DESCRIPTOR)                   \
+    static constexpr const char16_t* metaDescriptor_ = DESCRIPTOR; \
+    static inline const std::u16string GetDescriptor()             \
+    {                                                              \
+        return metaDescriptor_;                                    \
     }
 
 class BrokerRegistration {
-    using Constructor = std::function<sptr<IRemoteBroker>(const sptr<IRemoteObject> &object)>;
+    using Constructor = std::function<sptr<IRemoteBroker>(const sptr<IRemoteObject>& object)>;
 
 public:
-    static BrokerRegistration &Get();
-    bool Register(const std::u16string &descriptor, const Constructor &creator, const BrokerDelegatorBase *object);
-    void Unregister(const std::u16string &descriptor);
-    sptr<IRemoteBroker> NewInstance(const std::u16string &descriptor, const sptr<IRemoteObject> &object);
+    static BrokerRegistration& Get();
+    bool Register(const std::u16string& descriptor, const Constructor& creator, const BrokerDelegatorBase* object);
+    void Unregister(const std::u16string& descriptor);
+    sptr<IRemoteBroker> NewInstance(const std::u16string& descriptor, const sptr<IRemoteObject>& object);
 
 protected:
     BrokerRegistration() = default;
     ~BrokerRegistration();
 
 private:
-    BrokerRegistration(const BrokerRegistration &) = delete;
-    BrokerRegistration(BrokerRegistration &&) = delete;
-    BrokerRegistration &operator = (const BrokerRegistration &) = delete;
-    BrokerRegistration &operator = (BrokerRegistration &&) = delete;
+    BrokerRegistration(const BrokerRegistration&) = delete;
+    BrokerRegistration(BrokerRegistration&&) = delete;
+    BrokerRegistration& operator=(const BrokerRegistration&) = delete;
+    BrokerRegistration& operator=(BrokerRegistration&&) = delete;
     std::mutex creatorMutex_;
     std::unordered_map<std::u16string, Constructor> creators_;
     std::vector<uintptr_t> objects_;
-    std::atomic<bool> isUnloading {false};
+    std::atomic<bool> isUnloading { false };
 };
 
-template <typename T> class BrokerDelegator : public BrokerDelegatorBase {
+template<typename T>
+class BrokerDelegator : public BrokerDelegatorBase {
 public:
     BrokerDelegator();
     ~BrokerDelegator() override;
 
 private:
-    BrokerDelegator(const BrokerDelegator &) = delete;
-    BrokerDelegator(BrokerDelegator &&) = delete;
-    BrokerDelegator &operator = (const BrokerDelegator &) = delete;
-    BrokerDelegator &operator = (BrokerDelegator &&) = delete;
+    BrokerDelegator(const BrokerDelegator&) = delete;
+    BrokerDelegator(BrokerDelegator&&) = delete;
+    BrokerDelegator& operator=(const BrokerDelegator&) = delete;
+    BrokerDelegator& operator=(BrokerDelegator&&) = delete;
 };
 
-template <typename T> BrokerDelegator<T>::BrokerDelegator()
+template<typename T>
+BrokerDelegator<T>::BrokerDelegator()
 {
     const std::u16string descriptor = T::GetDescriptor();
-    BrokerRegistration &registration = BrokerRegistration::Get();
+    BrokerRegistration& registration = BrokerRegistration::Get();
     if (registration.Register(descriptor, BrokerCreator<T>(), this)) {
         descriptor_ = T::GetDescriptor();
     }
 }
 
-template <typename T> BrokerDelegator<T>::~BrokerDelegator()
+template<typename T>
+BrokerDelegator<T>::~BrokerDelegator()
 {
     if (!isSoUnloaded && !descriptor_.empty()) {
-        BrokerRegistration &registration = BrokerRegistration::Get();
+        BrokerRegistration& registration = BrokerRegistration::Get();
         registration.Unregister(descriptor_);
     }
 }
 
-template <typename INTERFACE> inline sptr<INTERFACE> iface_cast(const sptr<IRemoteObject> &object)
+template<typename INTERFACE>
+inline sptr<INTERFACE> iface_cast(const sptr<IRemoteObject>& object)
 {
     const std::u16string descriptor = INTERFACE::GetDescriptor();
-    BrokerRegistration &registration = BrokerRegistration::Get();
+    BrokerRegistration& registration = BrokerRegistration::Get();
     sptr<IRemoteBroker> broker = registration.NewInstance(descriptor, object);
-    return static_cast<INTERFACE *>(broker.GetRefPtr());
+    return static_cast<INTERFACE*>(broker.GetRefPtr());
 }
 } // namespace OHOS
 #endif // OHOS_IPC_IREMOTE_BROKER_H

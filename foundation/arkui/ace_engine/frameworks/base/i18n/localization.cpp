@@ -285,7 +285,7 @@ const std::string Localization::FormatDuration(uint32_t duration, bool needShowH
 
     UnicodeString simpleStr;
     simpleDateFormat->format(1000.0 * duration, simpleStr, status);
-    delete(timeZone);
+    delete (timeZone);
     CHECK_RETURN(status, "");
 
     std::string ret;
@@ -312,7 +312,7 @@ std::string Localization::FormatDuration(uint32_t duration, const std::string& f
     std::string ret;
     UnicodeString2String(simpleStr, ret);
 
-    delete(timeZone);
+    delete (timeZone);
     return ret;
 }
 
@@ -414,7 +414,7 @@ bool Localization::GetDateOrder(std::vector<std::string>& outOrder)
         return false;
     }
     order[position] = "day";
-    
+
     for (auto it = order.begin(); it != order.end(); ++it) {
         outOrder.emplace_back(it->second);
     }

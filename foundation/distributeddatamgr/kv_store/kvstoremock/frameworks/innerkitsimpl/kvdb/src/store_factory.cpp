@@ -22,7 +22,7 @@
 #include "store_util.h"
 namespace OHOS::DistributedKv {
 using namespace DistributedDB;
-StoreFactory &StoreFactory::GetInstance()
+StoreFactory& StoreFactory::GetInstance()
 {
     static StoreFactory instance;
     return instance;
@@ -35,12 +35,12 @@ StoreFactory::StoreFactory()
     convertors_[MULTI_VERSION] = new Convertor();
 }
 
-std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(const AppId &appId, const StoreId &storeId,
-    const Options &options, Status &status, bool &isCreate)
+std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(
+    const AppId& appId, const StoreId& storeId, const Options& options, Status& status, bool& isCreate)
 {
     std::shared_ptr<SingleStoreImpl> kvStore;
     isCreate = false;
-    stores_.Compute(appId, [&](auto &, auto &stores) {
+    stores_.Compute(appId, [&](auto&, auto& stores) {
         if (stores.find(storeId) != stores.end()) {
             kvStore = stores[storeId];
             kvStore->AddRef();
@@ -52,14 +52,14 @@ std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(const AppId &appId, 
         auto password = SecurityManager::GetInstance().GetDBPassword(storeId.storeId, options.baseDir, options.encrypt);
         DBStatus dbStatus = DBStatus::DB_ERROR;
         dbManager->GetKvStore(storeId, GetDBOption(options, password),
-            [this, &dbManager, &kvStore, &appId, &dbStatus, &options](auto status, auto *store) {
+            [this, &dbManager, &kvStore, &appId, &dbStatus, &options](auto status, auto* store) {
                 dbStatus = status;
                 if (store == nullptr) {
                     return;
                 }
-                auto release = [dbManager](auto *store) { dbManager->CloseKvStore(store); };
+                auto release = [dbManager](auto* store) { dbManager->CloseKvStore(store); };
                 auto dbStore = std::shared_ptr<DBStore>(store, release);
-                const Convertor &convertor = *(convertors_[options.kvStoreType]);
+                const Convertor& convertor = *(convertors_[options.kvStoreType]);
                 kvStore = std::make_shared<SingleStoreImpl>(dbStore, appId, options, convertor);
             });
         status = StoreUtil::ConvertStatus(dbStatus);
@@ -75,7 +75,7 @@ std::shared_ptr<SingleKvStore> StoreFactory::GetOrOpenStore(const AppId &appId, 
     return kvStore;
 }
 
-Status StoreFactory::Delete(const AppId &appId, const StoreId &storeId, const std::string &path)
+Status StoreFactory::Delete(const AppId& appId, const StoreId& storeId, const std::string& path)
 {
     Close(appId, storeId, true);
     auto dbManager = GetDBManager(path, appId);
@@ -84,10 +84,10 @@ Status StoreFactory::Delete(const AppId &appId, const StoreId &storeId, const st
     return StoreUtil::ConvertStatus(status);
 }
 
-Status StoreFactory::Close(const AppId &appId, const StoreId &storeId, bool isForce)
+Status StoreFactory::Close(const AppId& appId, const StoreId& storeId, bool isForce)
 {
     Status status = STORE_NOT_OPEN;
-    stores_.ComputeIfPresent(appId, [&storeId, &status, isForce](auto &, auto &values) {
+    stores_.ComputeIfPresent(appId, [&storeId, &status, isForce](auto&, auto& values) {
         for (auto it = values.begin(); it != values.end();) {
             if (!storeId.storeId.empty() && (it->first != storeId.storeId)) {
                 ++it;
@@ -107,10 +107,10 @@ Status StoreFactory::Close(const AppId &appId, const StoreId &storeId, bool isFo
     return status;
 }
 
-std::shared_ptr<StoreFactory::DBManager> StoreFactory::GetDBManager(const std::string &path, const AppId &appId)
+std::shared_ptr<StoreFactory::DBManager> StoreFactory::GetDBManager(const std::string& path, const AppId& appId)
 {
     std::shared_ptr<DBManager> dbManager;
-    dbManagers_.Compute(path, [&dbManager, &appId](const auto &path, std::shared_ptr<DBManager> &manager) {
+    dbManagers_.Compute(path, [&dbManager, &appId](const auto& path, std::shared_ptr<DBManager>& manager) {
         if (manager != nullptr) {
             dbManager = manager;
             return true;
@@ -118,14 +118,14 @@ std::shared_ptr<StoreFactory::DBManager> StoreFactory::GetDBManager(const std::s
         std::string fullPath = path + "/kvdb";
         auto result = StoreUtil::InitPath(fullPath);
         dbManager = std::make_shared<DBManager>(appId.appId, "default");
-        dbManager->SetKvStoreConfig({fullPath});
+        dbManager->SetKvStoreConfig({ fullPath });
         manager = dbManager;
         return result;
     });
     return dbManager;
 }
 
-StoreFactory::DBOption StoreFactory::GetDBOption(const Options &options, const DBPassword &password) const
+StoreFactory::DBOption StoreFactory::GetDBOption(const Options& options, const DBPassword& password) const
 {
     DBOption dbOption;
     dbOption.syncDualTupleMode = true; // tuple of (appid+storeid)

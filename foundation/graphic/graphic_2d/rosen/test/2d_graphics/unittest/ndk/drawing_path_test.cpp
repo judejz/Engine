@@ -378,7 +378,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathConicTo016, TestSize.L
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddRectWithInitialCorner017, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
     OH_Drawing_PathAddRectWithInitialCorner(nullptr, rect, PATH_DIRECTION_CW, 0);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_PathAddRectWithInitialCorner(path, nullptr, PATH_DIRECTION_CW, 0);
@@ -404,7 +404,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddRectWithInitialCorn
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPathWithMode018, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
     OH_Drawing_PathAddRectWithInitialCorner(path, rect, PATH_DIRECTION_CW, 0);
     OH_Drawing_Path* path2 = OH_Drawing_PathCreate();
     OH_Drawing_PathAddPathWithMode(nullptr, path, PATH_ADD_MODE_APPEND);
@@ -428,7 +428,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPathWithMode018, Te
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPathWithOffsetAndMode019, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
     OH_Drawing_PathAddRectWithInitialCorner(path, rect, PATH_DIRECTION_CW, 0);
     OH_Drawing_Path* path2 = OH_Drawing_PathCreate();
     OH_Drawing_PathAddPathWithOffsetAndMode(nullptr, path, 0, 0, PATH_ADD_MODE_APPEND);
@@ -452,7 +452,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPathWithOffsetAndMo
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPathWithMatrixAndMode020, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0.0f, 0.0f, 200.0f, 300.0f);
     OH_Drawing_PathAddRectWithInitialCorner(path, rect, PATH_DIRECTION_CW, 0);
     OH_Drawing_Path* path2 = OH_Drawing_PathCreate();
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
@@ -467,11 +467,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPathWithMatrixAndMo
 
     OH_Drawing_Path* pathRect = OH_Drawing_PathCreate();
     OH_Drawing_PathAddRect(pathRect, 0.0f, 0.0f, 200.0f, 300.0f, OH_Drawing_PathDirection::PATH_DIRECTION_CW);
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        5, 4, 0,
-        0, -1, 0,
-        0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrix, 5, 4, 0, 0, -1, 0, 0, 0, 1);
     OH_Drawing_PathAddPath(pathRect, pathRect, nullptr);
     EXPECT_TRUE(IsScalarAlmostEqual(reinterpret_cast<Path*>(pathRect)->GetBounds().GetWidth(), 200.0));
     OH_Drawing_PathAddPath(pathRect, pathRect, matrix);
@@ -517,7 +513,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathOffset021, TestSize.Le
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddOvalWithInitialPoint022, TestSize.Level1)
 {
     OH_Drawing_Path* path9 = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 100, 500, 400);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 100, 500, 400);
     OH_Drawing_PathAddOvalWithInitialPoint(nullptr, rect, 0, PATH_DIRECTION_CW);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_PathAddOvalWithInitialPoint(path9, nullptr, 0, PATH_DIRECTION_CW);
@@ -630,7 +626,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathTransformWithPerspecti
 {
     OH_Drawing_Path* path15 = OH_Drawing_PathCreate();
     OH_Drawing_PathAddRect(path15, 100, 500, 500, 100, PATH_DIRECTION_CW);
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreateTranslation(100, 100);
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreateTranslation(100, 100);
     OH_Drawing_PathTransformWithPerspectiveClip(nullptr, matrix, path15, true);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_PathTransformWithPerspectiveClip(path15, nullptr, path15, true);
@@ -653,11 +649,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPath029, TestSize.L
     OH_Drawing_Path* path16 = OH_Drawing_PathCreate();
     OH_Drawing_PathAddRect(path16, 100, 500, 500, 100, OH_Drawing_PathDirection::PATH_DIRECTION_CW);
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixSetMatrix(
-        matrix,
-        1, 0, 0,
-        0, -1, 0,
-        0, 0, 1);
+    OH_Drawing_MatrixSetMatrix(matrix, 1, 0, 0, 0, -1, 0, 0, 0, 1);
     OH_Drawing_PathAddPath(nullptr, path16, matrix);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_PathAddPath(path16, nullptr, matrix);
@@ -678,7 +670,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_pathAddPath029, TestSize.L
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathAddOval030, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 100, 500, 400);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 100, 500, 400);
     OH_Drawing_PathAddOval(nullptr, rect, PATH_DIRECTION_CW);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);
     OH_Drawing_PathAddOval(path, nullptr, PATH_DIRECTION_CW);
@@ -700,7 +692,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathAddOval030, TestSize.L
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathAddPolygon031, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Point2D src[] = {{0, 0}, {100, 0}, {100, 100}, {0, 100}, {0, 100}};
+    OH_Drawing_Point2D src[] = { { 0, 0 }, { 100, 0 }, { 100, 100 }, { 0, 100 }, { 0, 100 } };
     OH_Drawing_PathAddPolygon(path, nullptr, ADDPOLYGON_COUNT, true);
     OH_Drawing_PathAddPolygon(nullptr, src, ADDPOLYGON_COUNT, true);
     OH_Drawing_PathAddPolygon(nullptr, nullptr, ADDPOLYGON_COUNT, true);
@@ -736,7 +728,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathAddCircle032, TestSize
  */
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathBuildFromSvgString033, TestSize.Level1)
 {
-    const char *str = "M150 0 L75 200 L225 200 Z";
+    const char* str = "M150 0 L75 200 L225 200 Z";
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
     EXPECT_FALSE(OH_Drawing_PathBuildFromSvgString(nullptr, nullptr));
     EXPECT_FALSE(OH_Drawing_PathBuildFromSvgString(nullptr, str));
@@ -753,7 +745,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathBuildFromSvgString033,
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathGetBounds034, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate();
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 100, 500, 400);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 100, 500, 400);
     OH_Drawing_PathAddOval(path, rect, PATH_DIRECTION_CW);
     OH_Drawing_PathClose(path);
     OH_Drawing_PathGetBounds(nullptr, rect);
@@ -803,7 +795,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathIsClosed035, TestSize.
 HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathGetPositionTangent036, TestSize.Level1)
 {
     OH_Drawing_Path* path = OH_Drawing_PathCreate(); // test path add oval
-    OH_Drawing_Rect *rect = OH_Drawing_RectCreate(0, 100, 500, 400);
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 100, 500, 400);
     OH_Drawing_PathAddOval(path, rect, PATH_DIRECTION_CW);
     float distance = 10.f; // 10.f is distance
     OH_Drawing_Point2D position;
@@ -850,7 +842,7 @@ HWTEST_F(NativeDrawingPathTest, NativeDrawingPathTest_PathGetMatrix038, TestSize
     OH_Drawing_PathMoveTo(path, 100, 100);
     OH_Drawing_PathRLineTo(path, 100, 100);
     float distance = 0.f;
-    OH_Drawing_Matrix *matrix = OH_Drawing_MatrixCreateTranslation(100, 100);
+    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreateTranslation(100, 100);
     EXPECT_FALSE(OH_Drawing_PathGetMatrix(nullptr, false, distance, matrix, GET_POSITION_MATRIX));
     EXPECT_FALSE(OH_Drawing_PathGetMatrix(path, false, distance, nullptr, GET_POSITION_MATRIX));
     EXPECT_FALSE(OH_Drawing_PathGetMatrix(nullptr, false, distance, nullptr, GET_POSITION_MATRIX));

@@ -32,18 +32,13 @@ namespace OHOS {
 namespace Media {
 static const std::string CLASS_NAME = "MyPixelMap";
 napi_ref MyPixelMap::sConstructor_ = nullptr;
-MyPixelMap::MyPixelMap():env_(nullptr)
-{
-}
+MyPixelMap::MyPixelMap() : env_(nullptr) {}
 
-MyPixelMap::~MyPixelMap()
-{
-}
+MyPixelMap::~MyPixelMap() {}
 
 napi_value MyPixelMap::Init(napi_env env, napi_value exports)
 {
-    napi_property_descriptor props[] = {
-    };
+    napi_property_descriptor props[] = {};
 
     napi_property_descriptor static_prop[] = {
         DECLARE_NAPI_STATIC_FUNCTION("testGetImageInfo", TestGetImageInfo),
@@ -53,8 +48,8 @@ napi_value MyPixelMap::Init(napi_env env, napi_value exports)
 
     napi_value constructor = nullptr;
 
-    if (napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr, IMG_ARRAY_SIZE(props),
-        props, &constructor) != napi_ok) {
+    if (napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr, IMG_ARRAY_SIZE(props), props,
+            &constructor) != napi_ok) {
         IMAGE_LOGE("define class fail");
         return nullptr;
     }
@@ -103,7 +98,7 @@ napi_value MyPixelMap::TestGetImageInfo(napi_env env, napi_callback_info info)
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[TEST_ARG_SUM] = {0};
+    napi_value argValue[TEST_ARG_SUM] = { 0 };
     size_t argCount = TEST_ARG_SUM;
 
     status = napi_get_cb_info(env, info, &argCount, argValue, &thisVar, nullptr);
@@ -115,8 +110,8 @@ napi_value MyPixelMap::TestGetImageInfo(napi_env env, napi_callback_info info)
     OhosPixelMapInfo pixelMapInfo;
     int32_t res = OH_GetImageInfo(env, argValue[0], &pixelMapInfo);
     IMAGE_LOGD("OH_GetImageInfo Test|End, res=%{public}d", res);
-    IMAGE_LOGD("OH_GetImageInfo, w=%{public}u, h=%{public}u, r=%{public}u, f=%{public}d",
-        pixelMapInfo.width, pixelMapInfo.height, pixelMapInfo.rowSize, pixelMapInfo.pixelFormat);
+    IMAGE_LOGD("OH_GetImageInfo, w=%{public}u, h=%{public}u, r=%{public}u, f=%{public}d", pixelMapInfo.width,
+        pixelMapInfo.height, pixelMapInfo.rowSize, pixelMapInfo.pixelFormat);
 
     IMAGE_LOGD("TestGetImageInfo OUT");
     return result;
@@ -131,7 +126,7 @@ napi_value MyPixelMap::TestAccessPixels(napi_env env, napi_callback_info info)
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[TEST_ARG_SUM] = {0};
+    napi_value argValue[TEST_ARG_SUM] = { 0 };
     size_t argCount = TEST_ARG_SUM;
 
     status = napi_get_cb_info(env, info, &argCount, argValue, &thisVar, nullptr);
@@ -157,7 +152,7 @@ napi_value MyPixelMap::TestUnAccessPixels(napi_env env, napi_callback_info info)
 
     napi_status status;
     napi_value thisVar = nullptr;
-    napi_value argValue[TEST_ARG_SUM] = {0};
+    napi_value argValue[TEST_ARG_SUM] = { 0 };
     size_t argCount = TEST_ARG_SUM;
 
     status = napi_get_cb_info(env, info, &argCount, argValue, &thisVar, nullptr);
@@ -186,15 +181,13 @@ static napi_value Export(napi_env env, napi_value exports)
 /*
  * module define
  */
-static napi_module g_module = {
-    .nm_version = 1,
+static napi_module g_module = { .nm_version = 1,
     .nm_flags = 0,
     .nm_filename = nullptr,
     .nm_register_func = Export,
     .nm_modname = "xtstest.mypixelmap",
     .nm_priv = ((void*)0),
-    .reserved = {0}
-};
+    .reserved = { 0 } };
 
 /*
  * module register
@@ -203,5 +196,5 @@ extern "C" __attribute__((constructor)) void MyPixelMapRegisterModule(void)
 {
     napi_module_register(&g_module);
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

@@ -46,7 +46,7 @@ public:
      */
     void SetWindowRect(const struct Rect& rect);
 
-     /**
+    /**
      * @brief Set window tag.
      *
      * @param windowTag The tag of window.
@@ -74,7 +74,7 @@ public:
      */
     void SetWindowType(WindowType type);
 
-     /**
+    /**
      * @brief Set window mode.
      *
      * @param mode The mode of window.
@@ -94,7 +94,7 @@ public:
      * @return Return parent window id.
      */
     uint32_t GetParentId() const;
-    
+
     /**
      * @brief Get window name.
      *
@@ -109,7 +109,7 @@ public:
      */
     Rect GetWindowRect() const;
 
-     /**
+    /**
      * @brief Get window type.
      *
      * @return The type of window.

@@ -23,14 +23,12 @@
 #define LOG_TAG "ExtWStream"
 
 namespace {
-    constexpr static size_t SIZE_ZERO = 0;
+constexpr static size_t SIZE_ZERO = 0;
 }
 namespace OHOS {
 namespace ImagePlugin {
 
-ExtWStream::ExtWStream(OutputDataStream *stream) : stream_(stream)
-{
-}
+ExtWStream::ExtWStream(OutputDataStream* stream) : stream_(stream) {}
 
 bool ExtWStream::write(const void* buffer, size_t size) __attribute__((no_sanitize("cfi")))
 {
@@ -61,10 +59,10 @@ size_t ExtWStream::bytesWritten() const
     return written;
 }
 
-bool MetadataWStream::write(const void *buffer, size_t size)
+bool MetadataWStream::write(const void* buffer, size_t size)
 {
     OHOS::Media::byte* bytePtr = reinterpret_cast<OHOS::Media::byte*>(const_cast<void*>(buffer));
-    if (stream_->Write(bytePtr, size) !=0) {
+    if (stream_->Write(bytePtr, size) != 0) {
         return true;
     }
     return false;

@@ -166,8 +166,8 @@ ErrorCode PipelineCore::AddFilters(std::initializer_list<Filter*> filtersIn)
 
 ErrorCode PipelineCore::RemoveFilter(Filter* filter)
 {
-    auto it = std::find_if(filters_.begin(), filters_.end(),
-                           [&filter](const Filter* filterPtr) { return filterPtr == filter; });
+    auto it = std::find_if(
+        filters_.begin(), filters_.end(), [&filter](const Filter* filterPtr) { return filterPtr == filter; });
     if (it != filters_.end()) {
         MEDIA_LOG_I("RemoveFilter " PUBLIC_LOG_S, (*it)->GetName().c_str());
         filters_.erase(it);
@@ -245,15 +245,14 @@ void PipelineCore::InitFilters(const std::vector<Filter*>& filters)
 
 namespace {
 struct FilterNode {
-    size_t inDegree {0};
-    Filter* filter {nullptr};
+    size_t inDegree { 0 };
+    Filter* filter { nullptr };
     std::vector<size_t> nexts {}; // store filter index
     FilterNode(size_t degree, Filter* f, std::vector<size_t> next) : inDegree(degree), filter(f), nexts(std::move(next))
-    {
-    }
+    {}
 };
 
-void ConstructGraph(const std::vector<Filter*> &filters, std::vector<FilterNode> &graph, std::stack<size_t> &stack)
+void ConstructGraph(const std::vector<Filter*>& filters, std::vector<FilterNode>& graph, std::stack<size_t>& stack)
 {
     std::map<Filter*, size_t> mapInfo; // filter to index map, index is the node index in graph
     size_t index = 0;
@@ -271,7 +270,7 @@ void ConstructGraph(const std::vector<Filter*> &filters, std::vector<FilterNode>
         }
     }
 }
-}
+} // namespace
 
 void PipelineCore::ReorderFilters()
 {

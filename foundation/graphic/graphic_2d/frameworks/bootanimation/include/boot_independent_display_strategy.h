@@ -21,7 +21,6 @@
 
 namespace OHOS {
 class BootIndependentDisplayStrategy : public BootAnimationStrategy {
-
 public:
     BootIndependentDisplayStrategy() = default;
 

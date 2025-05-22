@@ -40,26 +40,26 @@ public:
     MediaMonitorPolicy();
     ~MediaMonitorPolicy();
 
-    void WriteEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
+    void WriteEvent(EventId eventId, std::shared_ptr<EventBean>& bean);
 
-    void WriteBehaviorEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
-    void WriteFaultEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
-    void WriteAggregationEvent(EventId eventId, std::shared_ptr<EventBean> &bean);
+    void WriteBehaviorEvent(EventId eventId, std::shared_ptr<EventBean>& bean);
+    void WriteFaultEvent(EventId eventId, std::shared_ptr<EventBean>& bean);
+    void WriteAggregationEvent(EventId eventId, std::shared_ptr<EventBean>& bean);
 
-    void HandDeviceUsageToEventVector(std::shared_ptr<EventBean> &deviceUsage);
-    void HandStreamUsageToEventVector(std::shared_ptr<EventBean> &streamUsage);
-    void HandBtUsageToEventVector(std::shared_ptr<EventBean> &btUsage);
-    void AddToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleExhaustedToEventVector(const std::string &appName);
-    void HandleCreateErrorToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleSilentPlaybackToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleUnderrunToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleCaptureMutedToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandleVolumeToEventVector(std::shared_ptr<EventBean> &bean);
-    void HandStreamPropertyToEventVector(std::shared_ptr<EventBean> &streamProperty);
+    void HandDeviceUsageToEventVector(std::shared_ptr<EventBean>& deviceUsage);
+    void HandStreamUsageToEventVector(std::shared_ptr<EventBean>& streamUsage);
+    void HandBtUsageToEventVector(std::shared_ptr<EventBean>& btUsage);
+    void AddToEventVector(std::shared_ptr<EventBean>& bean);
+    void HandleExhaustedToEventVector(const std::string& appName);
+    void HandleCreateErrorToEventVector(std::shared_ptr<EventBean>& bean);
+    void HandleSilentPlaybackToEventVector(std::shared_ptr<EventBean>& bean);
+    void HandleUnderrunToEventVector(std::shared_ptr<EventBean>& bean);
+    void HandleCaptureMutedToEventVector(std::shared_ptr<EventBean>& bean);
+    void HandleVolumeToEventVector(std::shared_ptr<EventBean>& bean);
+    void HandStreamPropertyToEventVector(std::shared_ptr<EventBean>& streamProperty);
 
     void WhetherToHiSysEvent();
-    void WriteInfo(int32_t fd, std::string &dumpString);
+    void WriteInfo(int32_t fd, std::string& dumpString);
 
 private:
     static constexpr int32_t DEFAULT_AGGREGATION_FREQUENCY = 1000;

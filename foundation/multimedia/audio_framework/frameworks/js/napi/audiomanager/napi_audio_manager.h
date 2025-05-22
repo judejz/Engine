@@ -34,36 +34,35 @@ public:
     ~NapiAudioManager();
 
     static napi_value Init(napi_env env, napi_value exports);
-    static napi_status InitNapiAudioManager(napi_env env, napi_value &constructor);
+    static napi_status InitNapiAudioManager(napi_env env, napi_value& constructor);
 
 private:
-struct AudioManagerAsyncContext : public ContextBase {
-    int32_t volType;
-    int32_t volLevel;
-    int32_t deviceType;
-    int32_t ringMode;
-    int32_t scene;
-    int32_t deviceFlag;
-    int32_t intValue;
-    int32_t focusType;
-    int32_t groupId;
-    bool isMute;
-    bool isActive;
-    bool isTrue;
-    std::string key;
-    std::string valueStr;
-    std::string networkId;
-    std::vector<sptr<AudioDeviceDescriptor>> deviceDescriptors;
-    std::vector<sptr<VolumeGroupInfo>> volumeGroupInfos;
-    std::vector<std::pair<std::string, std::string>> subKvpairs;
-    std::vector<std::string> subKeys;
-};
-    static NapiAudioManager* GetParamWithSync(const napi_env &env, napi_callback_info info,
-    size_t &argc, napi_value *args);
+    struct AudioManagerAsyncContext : public ContextBase {
+        int32_t volType;
+        int32_t volLevel;
+        int32_t deviceType;
+        int32_t ringMode;
+        int32_t scene;
+        int32_t deviceFlag;
+        int32_t intValue;
+        int32_t focusType;
+        int32_t groupId;
+        bool isMute;
+        bool isActive;
+        bool isTrue;
+        std::string key;
+        std::string valueStr;
+        std::string networkId;
+        std::vector<sptr<AudioDeviceDescriptor>> deviceDescriptors;
+        std::vector<sptr<VolumeGroupInfo>> volumeGroupInfos;
+        std::vector<std::pair<std::string, std::string>> subKvpairs;
+        std::vector<std::string> subKeys;
+    };
+    static NapiAudioManager* GetParamWithSync(
+        const napi_env& env, napi_callback_info info, size_t& argc, napi_value* args);
     static bool CheckContextStatus(std::shared_ptr<AudioManagerAsyncContext> context);
-    static bool CheckAudioManagerStatus(NapiAudioManager *napi,
-        std::shared_ptr<AudioManagerAsyncContext> context);
-    static void Destructor(napi_env env, void *nativeObject, void *finalizeHint);
+    static bool CheckAudioManagerStatus(NapiAudioManager* napi, std::shared_ptr<AudioManagerAsyncContext> context);
+    static void Destructor(napi_env env, void* nativeObject, void* finalizeHint);
     static napi_value Construct(napi_env env, napi_callback_info info);
     static napi_value CreateAudioManagerWrapper(napi_env env);
     static napi_value GetAudioManager(napi_env env, napi_callback_info info);
@@ -101,21 +100,21 @@ struct AudioManagerAsyncContext : public ContextBase {
     static napi_value DisableSafeMediaVolume(napi_env env, napi_callback_info info);
     static napi_value On(napi_env env, napi_callback_info info);
     static napi_value Off(napi_env env, napi_callback_info info);
-    static void UnregisterDeviceChangeCallback(napi_env env, napi_value callback, NapiAudioManager *audioMgrNapi);
-    template<typename T> static void UnregisterInterruptCallback(napi_env env, const T &argv,
-        const size_t argCount, NapiAudioManager *napiAudioManager);
-    static napi_value RegisterCallback(napi_env env, napi_value jsThis,
-    napi_value *argv, const std::string &cbName);
-    template<typename T> static void RegisterInterruptCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager);
-    template<typename T> static void RegisterRingerModeCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager);
-    template<typename T> static void RegisterVolumeChangeCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager);
-    template<typename T> static void RegisterDeviceChangeCallback(napi_env env, const T &argv,
-    NapiAudioManager *napiAudioManager);
+    static void UnregisterDeviceChangeCallback(napi_env env, napi_value callback, NapiAudioManager* audioMgrNapi);
+    template<typename T>
+    static void UnregisterInterruptCallback(
+        napi_env env, const T& argv, const size_t argCount, NapiAudioManager* napiAudioManager);
+    static napi_value RegisterCallback(napi_env env, napi_value jsThis, napi_value* argv, const std::string& cbName);
+    template<typename T>
+    static void RegisterInterruptCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager);
+    template<typename T>
+    static void RegisterRingerModeCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager);
+    template<typename T>
+    static void RegisterVolumeChangeCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager);
+    template<typename T>
+    static void RegisterDeviceChangeCallback(napi_env env, const T& argv, NapiAudioManager* napiAudioManager);
 
-    AudioSystemManager *audioMngr_;
+    AudioSystemManager* audioMngr_;
     int32_t cachedClientId_ = -1;
     std::shared_ptr<AudioManagerDeviceChangeCallback> deviceChangeCallbackNapi_ = nullptr;
     std::shared_ptr<AudioManagerCallback> interruptCallbackNapi_ = nullptr;
@@ -123,6 +122,6 @@ struct AudioManagerAsyncContext : public ContextBase {
     std::shared_ptr<VolumeKeyEventCallback> volumeKeyEventCallbackNapi_ = nullptr;
     napi_env env_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif /* NAPI_AUDIO_MANAGER_H */

@@ -44,7 +44,7 @@ using namespace NativeRdb;
 using RelationalStoreJsKit::ParamError;
 using namespace RelationalStoreJsKit;
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, Asset &output)
+int32_t Convert2Value(napi_env env, napi_value jsValue, Asset& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -70,7 +70,7 @@ int32_t Convert2Value(napi_env env, napi_value jsValue, Asset &output)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, DistributedRdb::Reference &output)
+int32_t Convert2Value(napi_env env, napi_value input, DistributedRdb::Reference& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, input, &type);
@@ -86,7 +86,7 @@ int32_t Convert2Value(napi_env env, napi_value input, DistributedRdb::Reference 
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value input, DistributedRdb::DistributedConfig &output)
+int32_t Convert2Value(napi_env env, napi_value input, DistributedRdb::DistributedConfig& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, input, &type);
@@ -101,7 +101,7 @@ int32_t Convert2Value(napi_env env, napi_value input, DistributedRdb::Distribute
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject &valueObject)
+int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject& valueObject)
 {
     auto status = Convert2Value(env, jsValue, valueObject.value);
     if (status != napi_ok) {
@@ -111,7 +111,7 @@ int32_t Convert2Value(napi_env env, napi_value jsValue, ValueObject &valueObject
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Asset &value)
+napi_value Convert2JSValue(napi_env env, const Asset& value)
 {
     auto outputStatus = value.status & ~0xF0000000;
     std::vector<napi_property_descriptor> descriptors = {
@@ -131,11 +131,11 @@ napi_value Convert2JSValue(napi_env env, const Asset &value)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const RowEntity &rowEntity)
+napi_value Convert2JSValue(napi_env env, const RowEntity& rowEntity)
 {
     std::vector<napi_property_descriptor> descriptors;
-    auto &values = rowEntity.Get();
-    for (auto const &[key, value] : values) {
+    auto& values = rowEntity.Get();
+    for (auto const& [key, value] : values) {
         descriptors.emplace_back(DECLARE_JS_PROPERTY(env, key.c_str(), value));
     }
 
@@ -146,13 +146,13 @@ napi_value Convert2JSValue(napi_env env, const RowEntity &rowEntity)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const ValueObject &value)
+napi_value Convert2JSValue(napi_env env, const ValueObject& value)
 {
     return Convert2JSValue(env, value.value);
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::Statistic &value)
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::Statistic& value)
 {
     std::vector<napi_property_descriptor> descriptors = {
         DECLARE_JS_PROPERTY(env, "total", value.total),
@@ -169,7 +169,7 @@ napi_value Convert2JSValue(napi_env env, const DistributedRdb::Statistic &value)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::TableDetail &value)
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::TableDetail& value)
 {
     std::vector<napi_property_descriptor> descriptors = {
         DECLARE_JS_PROPERTY(env, "upload", value.upload),
@@ -183,7 +183,7 @@ napi_value Convert2JSValue(napi_env env, const DistributedRdb::TableDetail &valu
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::ProgressDetail &value)
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::ProgressDetail& value)
 {
     std::vector<napi_property_descriptor> descriptors = {
         DECLARE_JS_PROPERTY(env, "schedule", value.progress),
@@ -198,7 +198,7 @@ napi_value Convert2JSValue(napi_env env, const DistributedRdb::ProgressDetail &v
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::SqlObserver::SqlExecutionInfo &value)
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::SqlObserver::SqlExecutionInfo& value)
 {
     std::vector<napi_property_descriptor> descriptors = {
         DECLARE_JS_PROPERTY(env, "sql", value.sql_),
@@ -215,13 +215,13 @@ napi_value Convert2JSValue(napi_env env, const DistributedRdb::SqlObserver::SqlE
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const DistributedRdb::Details &details)
+napi_value Convert2JSValue(napi_env env, const DistributedRdb::Details& details)
 {
     return nullptr;
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const JSChangeInfo &value)
+napi_value Convert2JSValue(napi_env env, const JSChangeInfo& value)
 {
     std::vector<napi_property_descriptor> descriptors = {
         DECLARE_JS_PROPERTY(env, "table", value.table),
@@ -238,14 +238,14 @@ napi_value Convert2JSValue(napi_env env, const JSChangeInfo &value)
 }
 
 template<>
-napi_value Convert2JSValue(napi_env env, const Date &date)
+napi_value Convert2JSValue(napi_env env, const Date& date)
 {
     napi_value jsDeta = nullptr;
     NAPI_CALL_RETURN_ERR(napi_create_date(env, date, &jsDeta), jsDeta);
     return jsDeta;
 }
 template<>
-napi_value Convert2JSValue(napi_env env, const BigInt &value)
+napi_value Convert2JSValue(napi_env env, const BigInt& value)
 {
     napi_value val = nullptr;
     napi_status status = napi_create_bigint_words(env, value.Sign(), value.Size(), value.TrueForm(), &val);
@@ -256,7 +256,7 @@ napi_value Convert2JSValue(napi_env env, const BigInt &value)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, BigInt &value)
+int32_t Convert2Value(napi_env env, napi_value jsValue, BigInt& value)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -279,7 +279,7 @@ int32_t Convert2Value(napi_env env, napi_value jsValue, BigInt &value)
 }
 
 template<>
-std::string ToString(const PRIKey &key)
+std::string ToString(const PRIKey& key)
 {
     auto strVal = std::get_if<std::string>(&key);
     if (strVal != nullptr) {
@@ -303,7 +303,7 @@ bool IsNapiString(napi_env env, napi_value value)
     return type == napi_string;
 }
 
-int32_t GetLevel(SecurityLevel level, SecurityLevel &out)
+int32_t GetLevel(SecurityLevel level, SecurityLevel& out)
 {
     switch (level) {
         case SecurityLevel::S1:
@@ -318,7 +318,7 @@ int32_t GetLevel(SecurityLevel level, SecurityLevel &out)
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, RdbConfig &rdbConfig)
+int32_t Convert2Value(napi_env env, napi_value jsValue, RdbConfig& rdbConfig)
 {
     int32_t status = GetNamedProperty(env, jsValue, "encrypt", rdbConfig.isEncrypt, true);
     ASSERT(OK == status, "get encrypt failed.", napi_invalid_arg);
@@ -355,13 +355,13 @@ int32_t Convert2Value(napi_env env, napi_value jsValue, RdbConfig &rdbConfig)
 
     GetNamedProperty(env, jsValue, "pluginLibs", rdbConfig.pluginLibs, true);
     ASSERT(OK == status, "get pluginLibs failed.", napi_invalid_arg);
- 
+
     status = GetNamedProperty(env, jsValue, "haMode", rdbConfig.haMode, true);
     ASSERT(OK == status, "get haMode failed.", napi_invalid_arg);
     return napi_ok;
 }
 
-int32_t GetCurrentAbilityParam(napi_env env, napi_value jsValue, ContextParam &param)
+int32_t GetCurrentAbilityParam(napi_env env, napi_value jsValue, ContextParam& param)
 {
     std::shared_ptr<Context> context = JSAbility::GetCurrentAbility(env, jsValue);
     if (context == nullptr) {
@@ -376,7 +376,7 @@ int32_t GetCurrentAbilityParam(napi_env env, napi_value jsValue, ContextParam &p
 }
 
 template<>
-int32_t Convert2Value(napi_env env, napi_value jsValue, ContextParam &param)
+int32_t Convert2Value(napi_env env, napi_value jsValue, ContextParam& param)
 {
     if (jsValue == nullptr) {
         LOG_INFO("hasProp is false -> fa stage");
@@ -415,7 +415,7 @@ int32_t Convert2Value(napi_env env, napi_value jsValue, ContextParam &param)
 }
 
 std::tuple<int32_t, std::shared_ptr<Error>> GetRealPath(
-    napi_env env, napi_value jsValue, RdbConfig &rdbConfig, ContextParam &param)
+    napi_env env, napi_value jsValue, RdbConfig& rdbConfig, ContextParam& param)
 {
     CHECK_RETURN_CORE(rdbConfig.name.find(PATH_SPLIT) == std::string::npos, RDB_DO_NOTHING,
         std::make_tuple(ERR, std::make_shared<ParamError>("StoreConfig.name", "a file name without path.")));
@@ -454,7 +454,7 @@ std::tuple<int32_t, std::shared_ptr<Error>> GetRealPath(
     return std::make_tuple(E_OK, nullptr);
 }
 
-RdbStoreConfig GetRdbStoreConfig(const RdbConfig &rdbConfig, const ContextParam &param)
+RdbStoreConfig GetRdbStoreConfig(const RdbConfig& rdbConfig, const ContextParam& param)
 {
     RdbStoreConfig rdbStoreConfig(rdbConfig.path);
     rdbStoreConfig.SetEncryptStatus(rdbConfig.isEncrypt);
@@ -480,9 +480,9 @@ RdbStoreConfig GetRdbStoreConfig(const RdbConfig &rdbConfig, const ContextParam 
     return rdbStoreConfig;
 }
 
-bool HasDuplicateAssets(const ValueObject &value)
+bool HasDuplicateAssets(const ValueObject& value)
 {
-    auto *assets = std::get_if<ValueObject::Assets>(&value.value);
+    auto* assets = std::get_if<ValueObject::Assets>(&value.value);
     if (assets == nullptr) {
         return false;
     }
@@ -498,9 +498,9 @@ bool HasDuplicateAssets(const ValueObject &value)
     return false;
 }
 
-bool HasDuplicateAssets(const std::vector<ValueObject> &values)
+bool HasDuplicateAssets(const std::vector<ValueObject>& values)
 {
-    for (auto &val : values) {
+    for (auto& val : values) {
         if (HasDuplicateAssets(val)) {
             return true;
         }
@@ -508,9 +508,9 @@ bool HasDuplicateAssets(const std::vector<ValueObject> &values)
     return false;
 }
 
-bool HasDuplicateAssets(const ValuesBucket &value)
+bool HasDuplicateAssets(const ValuesBucket& value)
 {
-    for (auto &[key, val] : value.values_) {
+    for (auto& [key, val] : value.values_) {
         if (HasDuplicateAssets(val)) {
             return true;
         }
@@ -518,9 +518,9 @@ bool HasDuplicateAssets(const ValuesBucket &value)
     return false;
 }
 
-bool HasDuplicateAssets(const std::vector<ValuesBucket> &values)
+bool HasDuplicateAssets(const std::vector<ValuesBucket>& values)
 {
-    for (auto &valueBucket : values) {
+    for (auto& valueBucket : values) {
         if (HasDuplicateAssets(valueBucket)) {
             return true;
         }

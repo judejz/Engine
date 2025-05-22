@@ -18,12 +18,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureListenerProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureListenerProxy::ScreenCaptureListenerProxy(const sptr<IRemoteObject> &impl)
+ScreenCaptureListenerProxy::ScreenCaptureListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardScreenCaptureListener>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -89,11 +89,11 @@ void ScreenCaptureListenerProxy::OnStateChange(AVScreenCaptureStateCode stateCod
 
     data.WriteInt32(stateCode);
     int error = Remote()->SendRequest(ScreenCaptureListenerMsg::ON_STAGE_CHANGE, data, reply, option);
-    CHECK_AND_RETURN_LOG(error == MSERR_OK, "OnStateChange failed, error: %{public}d, stateCode: %{public}d",
-        error, stateCode);
+    CHECK_AND_RETURN_LOG(
+        error == MSERR_OK, "OnStateChange failed, error: %{public}d, stateCode: %{public}d", error, stateCode);
 }
 
-ScreenCaptureListenerCallback::ScreenCaptureListenerCallback(const sptr<IStandardScreenCaptureListener> &listener)
+ScreenCaptureListenerCallback::ScreenCaptureListenerCallback(const sptr<IStandardScreenCaptureListener>& listener)
     : listener_(listener)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -126,8 +126,8 @@ void ScreenCaptureListenerCallback::OnAudioBufferAvailable(bool isReady, AudioCa
 
 void ScreenCaptureListenerCallback::OnVideoBufferAvailable(bool isReady)
 {
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances isStopped:%{public}d, isReady:%{public}d",
-        FAKE_POINTER(this), isStopped_.load(), isReady);
+    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances isStopped:%{public}d, isReady:%{public}d", FAKE_POINTER(this),
+        isStopped_.load(), isReady);
     CHECK_AND_RETURN(isStopped_ == false);
     if (listener_ != nullptr) {
         listener_->OnVideoBufferAvailable(isReady);
@@ -136,8 +136,8 @@ void ScreenCaptureListenerCallback::OnVideoBufferAvailable(bool isReady)
 
 void ScreenCaptureListenerCallback::OnStateChange(AVScreenCaptureStateCode stateCode)
 {
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances isStopped:%{public}d, stateCode:%{public}d",
-        FAKE_POINTER(this), isStopped_.load(), stateCode);
+    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances isStopped:%{public}d, stateCode:%{public}d", FAKE_POINTER(this),
+        isStopped_.load(), stateCode);
     if (listener_ != nullptr) {
         listener_->OnStateChange(stateCode);
     }

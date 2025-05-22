@@ -37,14 +37,14 @@ struct NET_SYMBOL_VISIBLE_PUSH PushStatsInfo final : public Parcelable {
         return rxBytes_ + txBytes_;
     }
 
-    inline bool Equal(const PushStatsInfo &info) const
+    inline bool Equal(const PushStatsInfo& info) const
     {
         return info.uid_ == uid_ && info.iface_ == iface_ && info.simId_ == simId_;
     }
 
-    bool Marshalling(Parcel &parcel) const override;
-    static bool Marshalling(Parcel &parcel, const PushStatsInfo &info);
-    static bool Unmarshalling(Parcel &parcel, PushStatsInfo &info);
+    bool Marshalling(Parcel& parcel) const override;
+    static bool Marshalling(Parcel& parcel, const PushStatsInfo& info);
+    static bool Unmarshalling(Parcel& parcel, PushStatsInfo& info);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -204,11 +204,20 @@ public:
     // overrided surface params
 #ifndef ROSEN_CROSS_PLATFORM
     virtual void SetBuffer(const sptr<SurfaceBuffer>& buffer, const Rect& damageRect) {}
-    virtual sptr<SurfaceBuffer> GetBuffer() const { return nullptr; }
+    virtual sptr<SurfaceBuffer> GetBuffer() const
+    {
+        return nullptr;
+    }
     virtual void SetPreBuffer(const sptr<SurfaceBuffer>& preBuffer) {}
-    virtual sptr<SurfaceBuffer> GetPreBuffer() { return nullptr; }
+    virtual sptr<SurfaceBuffer> GetPreBuffer()
+    {
+        return nullptr;
+    }
     virtual void SetAcquireFence(const sptr<SyncFence>& acquireFence) {}
-    virtual sptr<SyncFence> GetAcquireFence() const { return nullptr; }
+    virtual sptr<SyncFence> GetAcquireFence() const
+    {
+        return nullptr;
+    }
     virtual const Rect& GetBufferDamage() const
     {
         static const Rect defaultRect = {};
@@ -222,15 +231,36 @@ public:
         return defaultRect;
     }
     // surface params
-    virtual bool GetOcclusionVisible() const { return true; }
-    virtual bool IsLeashWindow() const { return true; }
-    virtual bool IsAppWindow() const { return false; }
-    virtual bool GetHardwareEnabled() const { return false; }
-    virtual bool GetLayerCreated() const { return false; }
-    virtual bool GetLastFrameHardwareEnabled() const { return false; }
+    virtual bool GetOcclusionVisible() const
+    {
+        return true;
+    }
+    virtual bool IsLeashWindow() const
+    {
+        return true;
+    }
+    virtual bool IsAppWindow() const
+    {
+        return false;
+    }
+    virtual bool GetHardwareEnabled() const
+    {
+        return false;
+    }
+    virtual bool GetLayerCreated() const
+    {
+        return false;
+    }
+    virtual bool GetLastFrameHardwareEnabled() const
+    {
+        return false;
+    }
     virtual void SetLayerCreated(bool layerCreated) {}
     virtual void SetOldDirtyInSurface(const RectI& oldDirtyInSurface) {}
-    virtual RectI GetOldDirtyInSurface() const { return {}; }
+    virtual RectI GetOldDirtyInSurface() const
+    {
+        return {};
+    }
 
     // overrided by displayNode
     virtual std::vector<DrawableV2::RSRenderNodeDrawableAdapter::SharedPtr>& GetAllMainAndLeashSurfaceDrawables()
@@ -272,17 +302,33 @@ public:
         return ScalingMode::SCALING_MODE_FREEZE;
     }
     virtual void SetNeedClient(bool needClient) {}
-    virtual bool GetNeedClient() const { return false; }
-    virtual bool GetFingerprint() { return false; }
+    virtual bool GetNeedClient() const
+    {
+        return false;
+    }
+    virtual bool GetFingerprint()
+    {
+        return false;
+    }
     virtual void SetFingerprint(bool hasFingerprint) {}
     // virtual display params
     virtual DrawableV2::RSRenderNodeDrawableAdapter::WeakPtr GetMirrorSourceDrawable();
-    virtual bool GetSecurityDisplay() const { return true; }
+    virtual bool GetSecurityDisplay() const
+    {
+        return true;
+    }
     virtual void SetRootIdOfCaptureWindow(NodeId rootIdOfCaptureWindow) {}
-    virtual NodeId GetRootIdOfCaptureWindow() const { return INVALID_NODEID; }
+    virtual NodeId GetRootIdOfCaptureWindow() const
+    {
+        return INVALID_NODEID;
+    }
     // canvas drawing node
-    virtual bool IsNeedProcess() const { return true; }
+    virtual bool IsNeedProcess() const
+    {
+        return true;
+    }
     virtual void SetNeedProcess(bool isNeedProcess) {}
+
 protected:
     bool needSync_ = false;
     std::bitset<RSRenderParamsDirtyType::MAX_DIRTY_TYPE> dirtyType_;
@@ -306,7 +352,7 @@ private:
     bool isSecurityLayer_ = false;
     bool isSkipLayer_ = false;
     bool shouldPaint_ = false;
-    bool contentEmpty_  = false;
+    bool contentEmpty_ = false;
     std::atomic_bool canvasDrawingNodeSurfaceChanged_ = false;
     bool alphaOffScreen_ = false;
     Drawing::Rect shadowRect_;

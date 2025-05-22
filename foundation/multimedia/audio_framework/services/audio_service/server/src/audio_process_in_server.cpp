@@ -32,16 +32,17 @@ namespace {
 static constexpr int32_t VOLUME_SHIFT_NUMBER = 16; // 1 >> 16 = 65536, max volume
 }
 
-sptr<AudioProcessInServer> AudioProcessInServer::Create(const AudioProcessConfig &processConfig,
-    ProcessReleaseCallback *releaseCallback)
+sptr<AudioProcessInServer> AudioProcessInServer::Create(
+    const AudioProcessConfig& processConfig, ProcessReleaseCallback* releaseCallback)
 {
-    sptr<AudioProcessInServer> process = new(std::nothrow) AudioProcessInServer(processConfig, releaseCallback);
+    sptr<AudioProcessInServer> process = new (std::nothrow) AudioProcessInServer(processConfig, releaseCallback);
 
     return process;
 }
 
-AudioProcessInServer::AudioProcessInServer(const AudioProcessConfig &processConfig,
-    ProcessReleaseCallback *releaseCallback) : processConfig_(processConfig), releaseCallback_(releaseCallback)
+AudioProcessInServer::AudioProcessInServer(
+    const AudioProcessConfig& processConfig, ProcessReleaseCallback* releaseCallback)
+    : processConfig_(processConfig), releaseCallback_(releaseCallback)
 {
     sessionId_ = PolicyHandler::GetInstance().GenerateSessionId(processConfig_.appInfo.appUid);
 }
@@ -50,21 +51,20 @@ AudioProcessInServer::~AudioProcessInServer()
 {
     AUDIO_INFO_LOG("~AudioProcessInServer()");
     if (convertedBuffer_.buffer != nullptr) {
-        delete [] convertedBuffer_.buffer;
+        delete[] convertedBuffer_.buffer;
     }
 }
 
-int32_t AudioProcessInServer::GetSessionId(uint32_t &sessionId)
+int32_t AudioProcessInServer::GetSessionId(uint32_t& sessionId)
 {
     sessionId = sessionId_;
     return SUCCESS;
 }
 
-int32_t AudioProcessInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t AudioProcessInServer::ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer)
 {
     AUDIO_INFO_LOG("ResolveBuffer start");
-    CHECK_AND_RETURN_RET_LOG(isBufferConfiged_, ERR_ILLEGAL_STATE,
-        "ResolveBuffer failed, buffer is not configed.");
+    CHECK_AND_RETURN_RET_LOG(isBufferConfiged_, ERR_ILLEGAL_STATE, "ResolveBuffer failed, buffer is not configed.");
 
     if (processBuffer_ == nullptr) {
         AUDIO_ERR_LOG("ResolveBuffer failed, buffer is nullptr.");
@@ -100,10 +100,12 @@ int32_t AudioProcessInServer::Start()
         needCheckBackground_ = true;
     }
     if (processConfig_.audioMode != AUDIO_MODE_PLAYBACK && needCheckBackground_) {
-        CHECK_AND_RETURN_RET_LOG(PermissionUtil::VerifyBackgroundCapture(processConfig_.appInfo.appTokenId,
-            processConfig_.appInfo.appFullTokenId), ERR_OPERATION_FAILED, "VerifyBackgroundCapture failed!");
-        CHECK_AND_RETURN_RET_LOG(PermissionUtil::NotifyPrivacy(processConfig_.appInfo.appTokenId,
-            AUDIO_PERMISSION_START), ERR_PERMISSION_DENIED, "NotifyPrivacy failed!");
+        CHECK_AND_RETURN_RET_LOG(PermissionUtil::VerifyBackgroundCapture(
+                                     processConfig_.appInfo.appTokenId, processConfig_.appInfo.appFullTokenId),
+            ERR_OPERATION_FAILED, "VerifyBackgroundCapture failed!");
+        CHECK_AND_RETURN_RET_LOG(
+            PermissionUtil::NotifyPrivacy(processConfig_.appInfo.appTokenId, AUDIO_PERMISSION_START),
+            ERR_PERMISSION_DENIED, "NotifyPrivacy failed!");
     }
 
     for (size_t i = 0; i < listenerList_.size(); i++) {
@@ -126,8 +128,8 @@ int32_t AudioProcessInServer::Pause(bool isFlush)
 
     (void)isFlush;
     std::lock_guard<std::mutex> lock(statusLock_);
-    CHECK_AND_RETURN_RET_LOG(streamStatus_->load() == STREAM_PAUSING,
-        ERR_ILLEGAL_STATE, "Pause failed, invalid status.");
+    CHECK_AND_RETURN_RET_LOG(
+        streamStatus_->load() == STREAM_PAUSING, ERR_ILLEGAL_STATE, "Pause failed, invalid status.");
     if (processConfig_.audioMode != AUDIO_MODE_PLAYBACK && needCheckBackground_) {
         uint32_t tokenId = processConfig_.appInfo.appTokenId;
         PermissionUtil::NotifyPrivacy(tokenId, AUDIO_PERMISSION_STOP);
@@ -144,8 +146,8 @@ int32_t AudioProcessInServer::Resume()
 {
     CHECK_AND_RETURN_RET_LOG(isInited_, ERR_ILLEGAL_STATE, "not inited!");
     std::lock_guard<std::mutex> lock(statusLock_);
-    CHECK_AND_RETURN_RET_LOG(streamStatus_->load() == STREAM_STARTING,
-        ERR_ILLEGAL_STATE, "Resume failed, invalid status.");
+    CHECK_AND_RETURN_RET_LOG(
+        streamStatus_->load() == STREAM_STARTING, ERR_ILLEGAL_STATE, "Resume failed, invalid status.");
     if (processConfig_.audioMode != AUDIO_MODE_PLAYBACK && !needCheckBackground_ &&
         PermissionUtil::NeedVerifyBackgroundCapture(processConfig_.callerUid, processConfig_.capturerInfo.sourceType)) {
         AUDIO_INFO_LOG("set needCheckBackground_: true");
@@ -173,8 +175,8 @@ int32_t AudioProcessInServer::Stop()
     CHECK_AND_RETURN_RET_LOG(isInited_, ERR_ILLEGAL_STATE, "not inited!");
 
     std::lock_guard<std::mutex> lock(statusLock_);
-    CHECK_AND_RETURN_RET_LOG(streamStatus_->load() == STREAM_STOPPING,
-        ERR_ILLEGAL_STATE, "Stop failed, invalid status.");
+    CHECK_AND_RETURN_RET_LOG(
+        streamStatus_->load() == STREAM_STOPPING, ERR_ILLEGAL_STATE, "Stop failed, invalid status.");
     if (processConfig_.audioMode != AUDIO_MODE_PLAYBACK && needCheckBackground_) {
         uint32_t tokenId = processConfig_.appInfo.appTokenId;
         PermissionUtil::NotifyPrivacy(tokenId, AUDIO_PERMISSION_STOP);
@@ -205,14 +207,14 @@ int32_t AudioProcessInServer::Release()
     return SUCCESS;
 }
 
-ProcessDeathRecipient::ProcessDeathRecipient(AudioProcessInServer *processInServer,
-    ProcessReleaseCallback *processHolder)
+ProcessDeathRecipient::ProcessDeathRecipient(
+    AudioProcessInServer* processInServer, ProcessReleaseCallback* processHolder)
 {
     processInServer_ = processInServer;
     processHolder_ = processHolder;
 }
 
-void ProcessDeathRecipient::OnRemoteDied(const wptr<IRemoteObject> &remote)
+void ProcessDeathRecipient::OnRemoteDied(const wptr<IRemoteObject>& remote)
 {
     CHECK_AND_RETURN_LOG(processHolder_ != nullptr, "processHolder_ is null.");
     int32_t ret = processHolder_->OnProcessRelease(processInServer_);
@@ -245,17 +247,17 @@ AppInfo AudioProcessInServer::GetAppInfo()
     return processConfig_.appInfo;
 }
 
-BufferDesc &AudioProcessInServer::GetConvertedBuffer()
+BufferDesc& AudioProcessInServer::GetConvertedBuffer()
 {
     return convertedBuffer_;
 }
 
-int AudioProcessInServer::Dump(int fd, const std::vector<std::u16string> &args)
+int AudioProcessInServer::Dump(int fd, const std::vector<std::u16string>& args)
 {
     return SUCCESS;
 }
 
-void AudioProcessInServer::Dump(std::string &dumpString)
+void AudioProcessInServer::Dump(std::string& dumpString)
 {
     AppendFormat(dumpString, "\n  - uid: %d\n", processConfig_.appInfo.appUid);
     AppendFormat(dumpString, "- pid: %d\n", processConfig_.appInfo.appUid);
@@ -273,8 +275,8 @@ void AudioProcessInServer::Dump(std::string &dumpString)
 
 std::shared_ptr<OHAudioBuffer> AudioProcessInServer::GetStreamBuffer()
 {
-    CHECK_AND_RETURN_RET_LOG(isBufferConfiged_ && processBuffer_ != nullptr,
-        nullptr, "GetStreamBuffer failed:process buffer not config.");
+    CHECK_AND_RETURN_RET_LOG(
+        isBufferConfiged_ && processBuffer_ != nullptr, nullptr, "GetStreamBuffer failed:process buffer not config.");
     return processBuffer_;
 }
 
@@ -308,14 +310,12 @@ inline uint32_t PcmFormatToBits(AudioSampleFormat format)
 
 int32_t AudioProcessInServer::InitBufferStatus()
 {
-    CHECK_AND_RETURN_RET_LOG(processBuffer_ != nullptr, ERR_ILLEGAL_STATE,
-        "InitBufferStatus failed, null buffer.");
+    CHECK_AND_RETURN_RET_LOG(processBuffer_ != nullptr, ERR_ILLEGAL_STATE, "InitBufferStatus failed, null buffer.");
 
     uint32_t spanCount = processBuffer_->GetSpanCount();
     for (uint32_t i = 0; i < spanCount; i++) {
-        SpanInfo *spanInfo = processBuffer_->GetSpanInfoByIndex(i);
-        CHECK_AND_RETURN_RET_LOG(spanInfo != nullptr, ERR_ILLEGAL_STATE,
-            "InitBufferStatus failed, null spaninfo");
+        SpanInfo* spanInfo = processBuffer_->GetSpanInfoByIndex(i);
+        CHECK_AND_RETURN_RET_LOG(spanInfo != nullptr, ERR_ILLEGAL_STATE, "InitBufferStatus failed, null spaninfo");
         spanInfo->spanStatus = SPAN_READ_DONE;
         spanInfo->offsetInFrame = 0;
 
@@ -326,15 +326,15 @@ int32_t AudioProcessInServer::InitBufferStatus()
         spanInfo->writeDoneTime = 0;
 
         spanInfo->volumeStart = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
-        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER; // 65536 for initialize
+        spanInfo->volumeEnd = 1 << VOLUME_SHIFT_NUMBER;   // 65536 for initialize
         spanInfo->isMute = false;
     }
     processBuffer_->SetLastWrittenTime(ClockTime::GetCurNano());
     return SUCCESS;
 }
 
-int32_t AudioProcessInServer::ConfigProcessBuffer(uint32_t &totalSizeInframe,
-    uint32_t &spanSizeInframe, DeviceStreamInfo &serverStreamInfo, const std::shared_ptr<OHAudioBuffer> &buffer)
+int32_t AudioProcessInServer::ConfigProcessBuffer(uint32_t& totalSizeInframe, uint32_t& spanSizeInframe,
+    DeviceStreamInfo& serverStreamInfo, const std::shared_ptr<OHAudioBuffer>& buffer)
 {
     if (processBuffer_ != nullptr) {
         AUDIO_INFO_LOG("ConfigProcessBuffer: process buffer already configed!");
@@ -417,7 +417,7 @@ int32_t AudioProcessInServer::RemoveProcessStatusListener(std::shared_ptr<IProce
     return SUCCESS;
 }
 
-int32_t AudioProcessInServer::RegisterThreadPriority(uint32_t tid, const std::string &bundleName)
+int32_t AudioProcessInServer::RegisterThreadPriority(uint32_t tid, const std::string& bundleName)
 {
     if (!clientThreadPriorityRequested_) {
         clientTid_ = tid;

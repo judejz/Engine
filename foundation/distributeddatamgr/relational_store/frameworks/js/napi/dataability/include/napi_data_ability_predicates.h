@@ -30,7 +30,7 @@ public:
     static napi_value NewInstance(napi_env env, std::shared_ptr<NativeRdb::DataAbilityPredicates> value);
     static std::shared_ptr<NativeRdb::DataAbilityPredicates> GetNativePredicates(
         const napi_env env, const napi_value arg);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize_hint);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize_hint);
 
     DataAbilityPredicatesProxy();
     std::shared_ptr<NativeRdb::DataAbilityPredicates> GetPredicates() const;
@@ -39,8 +39,7 @@ private:
     ~DataAbilityPredicatesProxy();
 
     static napi_value New(napi_env env, napi_callback_info info);
-    static std::shared_ptr<NativeRdb::DataAbilityPredicates> GetNativePredicates(napi_env env,
-        napi_callback_info info);
+    static std::shared_ptr<NativeRdb::DataAbilityPredicates> GetNativePredicates(napi_env env, napi_callback_info info);
     static napi_value EqualTo(napi_env env, napi_callback_info info);
     static napi_value NotEqualTo(napi_env env, napi_callback_info info);
     static napi_value BeginWrap(napi_env env, napi_callback_info info);
@@ -90,12 +89,11 @@ private:
 } // namespace OHOS
 
 EXTERN_C_START
-__attribute__((visibility("default")))
-    napi_value NAPI_OHOS_Data_DataAbilityJsKit_DataAbilityPredicatesProxy_NewInstance(napi_env env,
-        OHOS::NativeRdb::DataAbilityPredicates *predicates);
+__attribute__((visibility("default"))) napi_value
+NAPI_OHOS_Data_DataAbilityJsKit_DataAbilityPredicatesProxy_NewInstance(
+    napi_env env, OHOS::NativeRdb::DataAbilityPredicates* predicates);
 
-__attribute__((visibility("default"))) OHOS::NativeRdb::DataAbilityPredicates *
-NAPI_OHOS_Data_DataAbilityJsKit_DataAbilityPredicatesProxy_GetNativeObject(
-    const napi_env env, const napi_value arg);
+__attribute__((visibility("default"))) OHOS::NativeRdb::DataAbilityPredicates*
+NAPI_OHOS_Data_DataAbilityJsKit_DataAbilityPredicatesProxy_GetNativeObject(const napi_env env, const napi_value arg);
 EXTERN_C_END
 #endif // DATAABILITY_JSKIT_NAPI_DATA_ABILITY_PREDICATES_H

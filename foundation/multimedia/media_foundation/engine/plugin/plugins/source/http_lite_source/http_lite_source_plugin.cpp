@@ -22,12 +22,12 @@ namespace Media {
 namespace Plugin {
 namespace HttpLitePlugin {
 namespace {
-constexpr int DEFAULT_BUFFER_SIZE  = 200 * 1024;
+constexpr int DEFAULT_BUFFER_SIZE = 200 * 1024;
 constexpr int DEFAULT_HTTP_PRORITY = 32;
-constexpr int8_t RANK_MAX          = 100;
-}
+constexpr int8_t RANK_MAX = 100;
+} // namespace
 
-std::shared_ptr<SourcePlugin> HttpSourcePluginCreater(const std::string &name)
+std::shared_ptr<SourcePlugin> HttpSourcePluginCreater(const std::string& name)
 {
     return std::make_shared<HttpSourcePlugin>(name);
 }
@@ -62,18 +62,9 @@ void HttpSourceAllocator::Free(void* ptr) // NOLINT: void*
 }
 
 HttpSourcePlugin::HttpSourcePlugin(const std::string& name) noexcept
-    : SourcePlugin(std::move(name)),
-      url_(""),
-      certFile_(""),
-      needExit_(false),
-      isStream_(false),
-      bufferSize_(DEFAULT_BUFFER_SIZE),
-      position_(0),
-      waterline_(0),
-      fileSize_(0),
-      httpHandle_(nullptr),
-      mAllocator_(nullptr),
-      httpMutex_()
+    : SourcePlugin(std::move(name)), url_(""), certFile_(""), needExit_(false), isStream_(false),
+      bufferSize_(DEFAULT_BUFFER_SIZE), position_(0), waterline_(0), fileSize_(0), httpHandle_(nullptr),
+      mAllocator_(nullptr), httpMutex_()
 {
     MEDIA_LOG_I("HttpSourcePlugin IN");
 }
@@ -144,7 +135,7 @@ Status HttpSourcePlugin::Stop()
     }
 }
 
-Status HttpSourcePlugin::GetParameter(Tag tag, ValueType &value)
+Status HttpSourcePlugin::GetParameter(Tag tag, ValueType& value)
 {
     OSAL::ScopedLock lock(httpMutex_);
     MEDIA_LOG_D("IN");
@@ -160,7 +151,7 @@ Status HttpSourcePlugin::GetParameter(Tag tag, ValueType &value)
     }
 }
 
-Status HttpSourcePlugin::SetParameter(Tag tag, const ValueType &value)
+Status HttpSourcePlugin::SetParameter(Tag tag, const ValueType& value)
 {
     OSAL::ScopedLock lock(httpMutex_);
     MEDIA_LOG_D("IN");
@@ -204,7 +195,7 @@ Status HttpSourcePlugin::SetSource(std::shared_ptr<MediaSource> source)
     MEDIA_LOG_D("position_ " PUBLIC_LOG_U32 "downloadPos " PUBLIC_LOG_U32, position_, downloadPos);
     int8_t retryTimes = 0;
     while (!needExit_ && position_ == downloadPos && retryTimes < 60) { // 60
-        OHOS::Media::OSAL::SleepFor(200); // 200
+        OHOS::Media::OSAL::SleepFor(200);                               // 200
         httpHandle_->GetHttpBufferRange(&position_, &downloadPos);
         retryTimes++;
     }
@@ -228,10 +219,10 @@ std::shared_ptr<Allocator> HttpSourcePlugin::GetAllocator()
     return mAllocator_;
 }
 
-void HttpSourcePlugin::OnError(int httpError, int localError, void *param, int support_retry)
+void HttpSourcePlugin::OnError(int httpError, int localError, void* param, int support_retry)
 {
     MEDIA_LOG_D("httpError " PUBLIC_LOG_D32 " localError " PUBLIC_LOG_D32, httpError, localError);
-    auto plugin = reinterpret_cast<HttpSourcePlugin *>(param);
+    auto plugin = reinterpret_cast<HttpSourcePlugin*>(param);
     if (plugin == nullptr) {
         return;
     }
@@ -239,19 +230,18 @@ void HttpSourcePlugin::OnError(int httpError, int localError, void *param, int s
     plugin->OnHttpEvent(param, httpError, localError);
 }
 
-Status HttpSourcePlugin::OnHttpEvent(void *priv, int errorType, int32_t errorCode)
+Status HttpSourcePlugin::OnHttpEvent(void* priv, int errorType, int32_t errorCode)
 {
     if (priv == nullptr) {
         MEDIA_LOG_D("priv null error");
         return Status::ERROR_UNKNOWN;
     }
-    auto plugin = reinterpret_cast<HttpSourcePlugin *>(priv);
-    plugin->callback_->OnEvent(
-        PluginEvent{PluginEventType::OTHER_ERROR, errorCode, "http lite error"});
+    auto plugin = reinterpret_cast<HttpSourcePlugin*>(priv);
+    plugin->callback_->OnEvent(PluginEvent { PluginEventType::OTHER_ERROR, errorCode, "http lite error" });
     return Status::OK;
 }
 
-Status HttpSourcePlugin::Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen)
+Status HttpSourcePlugin::Read(std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
     MEDIA_LOG_D("Read in");
     if (httpHandle_ == nullptr) {
@@ -278,14 +268,14 @@ Status HttpSourcePlugin::Read(std::shared_ptr<Buffer> &buffer, size_t expectedLe
 
     httpHandle_->GetHttpBufferRange(&read, &write);
 
-    MEDIA_LOG_D("read pos " PUBLIC_LOG_U32 " write pos " PUBLIC_LOG_U32 " expectedLen " PUBLIC_LOG_ZU,
-                read, write, expectedLen);
+    MEDIA_LOG_D("read pos " PUBLIC_LOG_U32 " write pos " PUBLIC_LOG_U32 " expectedLen " PUBLIC_LOG_ZU, read, write,
+        expectedLen);
 
     do {
         MEDIA_LOG_D("bufData->GetCapacity() " PUBLIC_LOG_ZU, bufData->GetCapacity());
         httpHandle_->HttpRead(bufData->GetWritableAddr(expectedLen), expectedLen, realReadSize, isEos);
         if (realReadSize == 0 && retryReadTimes <= 200) { // 200
-            OSAL::SleepFor(10); // 10
+            OSAL::SleepFor(10);                           // 10
             retryReadTimes++;
             continue;
         }
@@ -293,8 +283,8 @@ Status HttpSourcePlugin::Read(std::shared_ptr<Buffer> &buffer, size_t expectedLe
     } while (true);
     bufData->UpdateDataSize(realReadSize);
     httpHandle_->GetHttpBufferRange(&position_, &write);
-    MEDIA_LOG_D("position_ : " PUBLIC_LOG_U32 ", readSize = " PUBLIC_LOG_ZU ", isEos " PUBLIC_LOG_D32,
-                position_, bufData->GetSize(), isEos);
+    MEDIA_LOG_D("position_ : " PUBLIC_LOG_U32 ", readSize = " PUBLIC_LOG_ZU ", isEos " PUBLIC_LOG_D32, position_,
+        bufData->GetSize(), isEos);
     return Status::OK;
 }
 
@@ -334,7 +324,7 @@ Status HttpSourcePlugin::SeekToPos(int64_t offset)
     return Status::OK;
 }
 
-Status HttpSourcePlugin::OpenUri(std::string &url)
+Status HttpSourcePlugin::OpenUri(std::string& url)
 {
     MEDIA_LOG_I("OpenUri IN");
     if (httpHandle_ == nullptr) {

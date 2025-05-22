@@ -21,14 +21,9 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceFrameIOS::RSSurfaceFrameIOS(int32_t width, int32_t height)
-    : width_(width), height_(height)
-{
-}
+RSSurfaceFrameIOS::RSSurfaceFrameIOS(int32_t width, int32_t height) : width_(width), height_(height) {}
 
-void RSSurfaceFrameIOS::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
-{
-}
+void RSSurfaceFrameIOS::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height) {}
 
 int32_t RSSurfaceFrameIOS::GetBufferAge() const
 {

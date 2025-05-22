@@ -21,19 +21,19 @@
 
 namespace OHOS {
 namespace DistributedKv {
-Blob::Blob() { }
+Blob::Blob() {}
 
-Blob::Blob(const Blob &blob)
+Blob::Blob(const Blob& blob)
 {
     blob_ = blob.Data();
 }
 
-Blob::Blob(Blob &&blob)
+Blob::Blob(Blob&& blob)
 {
     blob_.swap(blob.blob_);
 }
 
-Blob &Blob::operator=(const Blob &blob)
+Blob& Blob::operator=(const Blob& blob)
 {
     // Self-assignment detection
     if (&blob == this) {
@@ -45,7 +45,7 @@ Blob &Blob::operator=(const Blob &blob)
     return *this;
 }
 
-Blob &Blob::operator=(Blob &&blob)
+Blob& Blob::operator=(Blob&& blob)
 {
     // Self-assignment detection
     if (&blob == this) {
@@ -57,34 +57,29 @@ Blob &Blob::operator=(Blob &&blob)
     return *this;
 }
 
-Blob::Blob(const char *str, size_t n)
-    : blob_()
+Blob::Blob(const char* str, size_t n) : blob_()
 {
     if (str != nullptr) {
         blob_ = std::vector<uint8_t>(str, str + n);
     }
 }
 
-Blob::Blob(const std::string &str)
-    : blob_(str.begin(), str.end())
-{
-}
+Blob::Blob(const std::string& str) : blob_(str.begin(), str.end()) {}
 
-Blob &Blob::operator=(const std::string &str)
+Blob& Blob::operator=(const std::string& str)
 {
     blob_ = { str.begin(), str.end() };
     return *this;
 }
 
-Blob::Blob(const char *str)
-    : blob_()
+Blob::Blob(const char* str) : blob_()
 {
     if (str != nullptr) {
         blob_ = std::vector<uint8_t>(str, str + strlen(str));
     }
 }
 
-Blob &Blob::operator=(const char *str)
+Blob& Blob::operator=(const char* str)
 {
     if (str != nullptr) {
         blob_ = std::vector<uint8_t>(str, str + strlen(str));
@@ -92,27 +87,21 @@ Blob &Blob::operator=(const char *str)
     return *this;
 }
 
-Blob::Blob(const std::vector<uint8_t> &bytes)
-    : blob_(bytes)
-{
-}
+Blob::Blob(const std::vector<uint8_t>& bytes) : blob_(bytes) {}
 
-Blob::Blob(std::vector<uint8_t> &&bytes)
-    : blob_(std::move(bytes))
-{
-}
+Blob::Blob(std::vector<uint8_t>&& bytes) : blob_(std::move(bytes)) {}
 
-const std::vector<uint8_t> &Blob::Data() const
+const std::vector<uint8_t>& Blob::Data() const
 {
     return blob_;
 }
 
-Blob::operator const std::vector<uint8_t> &() const
+Blob::operator const std::vector<uint8_t>&() const
 {
     return Data();
 }
 
-Blob::operator std::vector<uint8_t> &&() noexcept
+Blob::operator std::vector<uint8_t>&&() noexcept
 {
     return std::move(blob_);
 }
@@ -141,7 +130,7 @@ uint8_t Blob::operator[](size_t n) const
     return blob_[n];
 }
 
-bool Blob::operator==(const Blob &blob) const
+bool Blob::operator==(const Blob& blob) const
 {
     return blob_ == blob.blob_;
 }
@@ -157,7 +146,7 @@ std::string Blob::ToString() const
     return str;
 }
 
-int Blob::Compare(const Blob &blob) const
+int Blob::Compare(const Blob& blob) const
 {
     if (blob_ < blob.blob_) {
         return -1;
@@ -168,7 +157,7 @@ int Blob::Compare(const Blob &blob) const
     return 1;
 }
 
-bool Blob::StartsWith(const Blob &blob) const
+bool Blob::StartsWith(const Blob& blob) const
 {
     size_t len = blob.Size();
     if (Size() < len) {
@@ -184,12 +173,12 @@ bool Blob::StartsWith(const Blob &blob) const
 }
 
 /* write blob size and data to memory buffer. return error when bufferLeftSize not enough. */
-bool Blob::WriteToBuffer(uint8_t *&cursorPtr, int &bufferLeftSize) const
+bool Blob::WriteToBuffer(uint8_t*& cursorPtr, int& bufferLeftSize) const
 {
     if (cursorPtr == nullptr || bufferLeftSize < static_cast<int>(blob_.size() + sizeof(int))) {
         return false;
     }
-    *reinterpret_cast<int32_t *>(cursorPtr) = static_cast<int32_t>(blob_.size());
+    *reinterpret_cast<int32_t*>(cursorPtr) = static_cast<int32_t>(blob_.size());
     bufferLeftSize -= sizeof(int32_t);
     cursorPtr += sizeof(int32_t);
     errno_t err = memcpy_s(cursorPtr, bufferLeftSize, blob_.data(), blob_.size());
@@ -202,12 +191,12 @@ bool Blob::WriteToBuffer(uint8_t *&cursorPtr, int &bufferLeftSize) const
 }
 
 /* read a blob from memory buffer. */
-bool Blob::ReadFromBuffer(const uint8_t *&cursorPtr, int &bufferLeftSize)
+bool Blob::ReadFromBuffer(const uint8_t*& cursorPtr, int& bufferLeftSize)
 {
     if (cursorPtr == nullptr || bufferLeftSize < static_cast<int>(sizeof(int))) {
         return false;
     }
-    int blobSize = *reinterpret_cast<const int *>(cursorPtr);
+    int blobSize = *reinterpret_cast<const int*>(cursorPtr);
     bufferLeftSize -= sizeof(int) + blobSize;
     if (blobSize < 0 || bufferLeftSize < 0) {
         return false;
@@ -217,5 +206,5 @@ bool Blob::ReadFromBuffer(const uint8_t *&cursorPtr, int &bufferLeftSize)
     cursorPtr += blobSize;
     return true;
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

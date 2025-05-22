@@ -586,7 +586,6 @@ HWTEST_F(JpegDecoderTest, JpegDecoderTest0027, TestSize.Level3)
     GTEST_LOG_(INFO) << "JpegDecoderTest: JpegDecoderTest0027 end";
 }
 
-
 /**
  * @tc.name: JpegDecoderTest0028
  * @tc.desc: Test of GetImagePropertyString
@@ -772,7 +771,6 @@ HWTEST_F(JpegDecoderTest, JpegDecoderTest0036, TestSize.Level3)
     ASSERT_EQ(result, Media::ERR_MEDIA_VALUE_INVALID);
     GTEST_LOG_(INFO) << "JpegDecoderTest: JpegDecoderTest0036 end";
 }
-
 
 /**
  * @tc.name: JpegDecoderTest0037
@@ -1063,7 +1061,7 @@ HWTEST_F(JpegDecoderTest, JpegDecoderTest0050, TestSize.Level3)
     jpegDecoder->SetSource(*streamPtr.release());
     uint32_t index = 0;
     std::string key = DATE_TIME;
-    uint8_t *data1 = nullptr;
+    uint8_t* data1 = nullptr;
     std::string value = "";
     uint32_t usize = 0;
     int32_t result = jpegDecoder->ModifyImageProperty(index, key, value, data1, usize);
@@ -1244,5 +1242,5 @@ HWTEST_F(JpegDecoderTest, JpegDecoderTest0058, TestSize.Level3)
     ASSERT_EQ(ret, Media::SUCCESS);
     GTEST_LOG_(INFO) << "JpegDecoderTest: JpegDecoderTest0058 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

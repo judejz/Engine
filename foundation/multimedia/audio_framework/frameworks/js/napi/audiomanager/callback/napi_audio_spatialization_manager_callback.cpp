@@ -28,8 +28,7 @@ namespace AudioStandard {
 bool NapiAudioSpatializationEnabledChangeCallback::onSpatializationEnabledChangeFlag_;
 bool NapiAudioHeadTrackingEnabledChangeCallback::onHeadTrackingEnabledChangeFlag_;
 using namespace std;
-NapiAudioSpatializationEnabledChangeCallback::NapiAudioSpatializationEnabledChangeCallback(napi_env env)
-    : env_(env)
+NapiAudioSpatializationEnabledChangeCallback::NapiAudioSpatializationEnabledChangeCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioSpatializationEnabledChangeCallback: instance create");
 }
@@ -39,16 +38,16 @@ NapiAudioSpatializationEnabledChangeCallback::~NapiAudioSpatializationEnabledCha
     AUDIO_DEBUG_LOG("NapiAudioSpatializationEnabledChangeCallback: instance destroy");
 }
 
-void NapiAudioSpatializationEnabledChangeCallback::SaveSpatializationEnabledChangeCallbackReference(napi_value args,
-    const std::string &cbName)
+void NapiAudioSpatializationEnabledChangeCallback::SaveSpatializationEnabledChangeCallbackReference(
+    napi_value args, const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
     const int32_t refCount = ARGS_ONE;
 
     if (!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_CALLBACK_NAME)) {
-        for (auto it = spatializationEnabledChangeCbList_.begin();
-            it != spatializationEnabledChangeCbList_.end(); ++it) {
+        for (auto it = spatializationEnabledChangeCbList_.begin(); it != spatializationEnabledChangeCbList_.end();
+             ++it) {
             bool isSameCallback = NapiAudioManagerCallback::IsSameCallback(env_, args, (*it)->cb_);
             CHECK_AND_RETURN_LOG(!isSameCallback, "SaveCallbackReference: spatialization manager has same callback");
         }
@@ -62,7 +61,7 @@ void NapiAudioSpatializationEnabledChangeCallback::SaveSpatializationEnabledChan
         spatializationEnabledChangeCbList_.push_back(cb);
     } else if (!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME)) {
         for (auto it = spatializationEnabledChangeCbForAnyDeviceList_.begin();
-            it != spatializationEnabledChangeCbForAnyDeviceList_.end(); ++it) {
+             it != spatializationEnabledChangeCbForAnyDeviceList_.end(); ++it) {
             bool isSameCallback = NapiAudioManagerCallback::IsSameCallback(env_, args, (*it)->cb_);
             CHECK_AND_RETURN_LOG(!isSameCallback, "SaveCallbackReference: spatialization manager has same callback");
         }
@@ -77,13 +76,13 @@ void NapiAudioSpatializationEnabledChangeCallback::SaveSpatializationEnabledChan
     }
 }
 
-void NapiAudioSpatializationEnabledChangeCallback::RemoveSpatializationEnabledChangeCallbackReference(napi_env env,
-    napi_value args, const std::string &cbName)
+void NapiAudioSpatializationEnabledChangeCallback::RemoveSpatializationEnabledChangeCallbackReference(
+    napi_env env, napi_value args, const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_CALLBACK_NAME)) {
-        for (auto it = spatializationEnabledChangeCbList_.begin();
-            it != spatializationEnabledChangeCbList_.end(); ++it) {
+        for (auto it = spatializationEnabledChangeCbList_.begin(); it != spatializationEnabledChangeCbList_.end();
+             ++it) {
             bool isSameCallback = NapiAudioManagerCallback::IsSameCallback(env_, args, (*it)->cb_);
             if (isSameCallback) {
                 AUDIO_INFO_LOG("RemoveSpatializationEnabledChangeCallbackReference: find js callback, delete it");
@@ -95,7 +94,7 @@ void NapiAudioSpatializationEnabledChangeCallback::RemoveSpatializationEnabledCh
         }
     } else if (!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME)) {
         for (auto it = spatializationEnabledChangeCbForAnyDeviceList_.begin();
-            it != spatializationEnabledChangeCbForAnyDeviceList_.end(); ++it) {
+             it != spatializationEnabledChangeCbForAnyDeviceList_.end(); ++it) {
             bool isSameCallback = NapiAudioManagerCallback::IsSameCallback(env_, args, (*it)->cb_);
             if (isSameCallback) {
                 AUDIO_INFO_LOG("RemoveSpatializationEnabledChangeCallbackReference: find js callback, delete it");
@@ -110,19 +109,19 @@ void NapiAudioSpatializationEnabledChangeCallback::RemoveSpatializationEnabledCh
 }
 
 void NapiAudioSpatializationEnabledChangeCallback::RemoveAllSpatializationEnabledChangeCallbackReference(
-    const std::string &cbName)
+    const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_CALLBACK_NAME)) {
-        for (auto it = spatializationEnabledChangeCbList_.begin();
-            it != spatializationEnabledChangeCbList_.end(); ++it) {
+        for (auto it = spatializationEnabledChangeCbList_.begin(); it != spatializationEnabledChangeCbList_.end();
+             ++it) {
             napi_delete_reference(env_, (*it)->cb_);
             (*it)->cb_ = nullptr;
         }
         spatializationEnabledChangeCbList_.clear();
     } else if (!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME)) {
         for (auto it = spatializationEnabledChangeCbForAnyDeviceList_.begin();
-            it != spatializationEnabledChangeCbForAnyDeviceList_.end(); ++it) {
+             it != spatializationEnabledChangeCbForAnyDeviceList_.end(); ++it) {
             napi_delete_reference(env_, (*it)->cb_);
             (*it)->cb_ = nullptr;
         }
@@ -132,14 +131,15 @@ void NapiAudioSpatializationEnabledChangeCallback::RemoveAllSpatializationEnable
 }
 
 int32_t NapiAudioSpatializationEnabledChangeCallback::GetSpatializationEnabledChangeCbListSize(
-    const std::string &cbName)
+    const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    return ((!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_CALLBACK_NAME)) ? spatializationEnabledChangeCbList_.size():
-        spatializationEnabledChangeCbForAnyDeviceList_.size());
+    return ((!cbName.compare(SPATIALIZATION_ENABLED_CHANGE_CALLBACK_NAME))
+                ? spatializationEnabledChangeCbList_.size()
+                : spatializationEnabledChangeCbForAnyDeviceList_.size());
 }
 
-void NapiAudioSpatializationEnabledChangeCallback::OnSpatializationEnabledChange(const bool &enabled)
+void NapiAudioSpatializationEnabledChangeCallback::OnSpatializationEnabledChange(const bool& enabled)
 {
     AUDIO_INFO_LOG("OnSpatializationEnabledChange entered");
     std::lock_guard<std::mutex> lock(mutex_);
@@ -157,7 +157,7 @@ void NapiAudioSpatializationEnabledChangeCallback::OnSpatializationEnabledChange
 }
 
 void NapiAudioSpatializationEnabledChangeCallback::OnSpatializationEnabledChangeForAnyDevice(
-    const sptr<AudioDeviceDescriptor> &deviceDescriptor, const bool &enabled)
+    const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled)
 {
     AUDIO_INFO_LOG("OnSpatializationEnabledChange by the speified device entered");
     std::lock_guard<std::mutex> lock(mutex_);
@@ -172,7 +172,7 @@ void NapiAudioSpatializationEnabledChangeCallback::OnSpatializationEnabledChange
         OnJsCallbackSpatializationEnabled(cb);
     }
     for (auto it = spatializationEnabledChangeCbForAnyDeviceList_.begin();
-        it != spatializationEnabledChangeCbForAnyDeviceList_.end(); it++) {
+         it != spatializationEnabledChangeCbForAnyDeviceList_.end(); it++) {
         std::unique_ptr<AudioSpatializationEnabledJsCallback> cb =
             std::make_unique<AudioSpatializationEnabledJsCallback>();
         CHECK_AND_RETURN_LOG(cb != nullptr, "No memory!!");
@@ -186,16 +186,16 @@ void NapiAudioSpatializationEnabledChangeCallback::OnSpatializationEnabledChange
     return;
 }
 
-void NapiAudioSpatializationEnabledChangeCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioSpatializationEnabledChangeCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioSpatializationEnabledJsCallback> context(
         static_cast<AudioSpatializationEnabledJsCallback*>(work->data),
         [work](AudioSpatializationEnabledJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioSpatializationEnabledJsCallback *event = reinterpret_cast<AudioSpatializationEnabledJsCallback *>(work->data);
+    AudioSpatializationEnabledJsCallback* event = reinterpret_cast<AudioSpatializationEnabledJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
     napi_env env = event->callback->env_;
@@ -229,18 +229,18 @@ void NapiAudioSpatializationEnabledChangeCallback::WorkCallbackInterruptDone(uv_
 }
 
 void NapiAudioSpatializationEnabledChangeCallback::OnJsCallbackSpatializationEnabled(
-    std::unique_ptr<AudioSpatializationEnabledJsCallback> &jsCb)
+    std::unique_ptr<AudioSpatializationEnabledJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackSpatializationEnabled: No memory");
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;
@@ -249,8 +249,7 @@ void NapiAudioSpatializationEnabledChangeCallback::OnJsCallbackSpatializationEna
     }
 }
 
-NapiAudioHeadTrackingEnabledChangeCallback::NapiAudioHeadTrackingEnabledChangeCallback(napi_env env)
-    : env_(env)
+NapiAudioHeadTrackingEnabledChangeCallback::NapiAudioHeadTrackingEnabledChangeCallback(napi_env env) : env_(env)
 {
     AUDIO_DEBUG_LOG("NapiAudioHeadTrackingEnabledChangeCallback: instance create");
 }
@@ -260,8 +259,8 @@ NapiAudioHeadTrackingEnabledChangeCallback::~NapiAudioHeadTrackingEnabledChangeC
     AUDIO_DEBUG_LOG("NapiAudioHeadTrackingEnabledChangeCallback: instance destroy");
 }
 
-void NapiAudioHeadTrackingEnabledChangeCallback::SaveHeadTrackingEnabledChangeCallbackReference(napi_value args,
-    const std::string &cbName)
+void NapiAudioHeadTrackingEnabledChangeCallback::SaveHeadTrackingEnabledChangeCallbackReference(
+    napi_value args, const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     napi_ref callback = nullptr;
@@ -282,7 +281,7 @@ void NapiAudioHeadTrackingEnabledChangeCallback::SaveHeadTrackingEnabledChangeCa
         headTrackingEnabledChangeCbList_.push_back(cb);
     } else if (!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME)) {
         for (auto it = headTrackingEnabledChangeCbForAnyDeviceList_.begin();
-            it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); ++it) {
+             it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); ++it) {
             bool isSameCallback = NapiAudioManagerCallback::IsSameCallback(env_, args, (*it)->cb_);
             CHECK_AND_RETURN_LOG(!isSameCallback, "SaveCallbackReference: spatialization manager has same callback");
         }
@@ -298,8 +297,8 @@ void NapiAudioHeadTrackingEnabledChangeCallback::SaveHeadTrackingEnabledChangeCa
     }
 }
 
-void NapiAudioHeadTrackingEnabledChangeCallback::RemoveHeadTrackingEnabledChangeCallbackReference(napi_env env,
-    napi_value args, const std::string &cbName)
+void NapiAudioHeadTrackingEnabledChangeCallback::RemoveHeadTrackingEnabledChangeCallbackReference(
+    napi_env env, napi_value args, const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_CALLBACK_NAME)) {
@@ -315,7 +314,7 @@ void NapiAudioHeadTrackingEnabledChangeCallback::RemoveHeadTrackingEnabledChange
         }
     } else if (!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME)) {
         for (auto it = headTrackingEnabledChangeCbForAnyDeviceList_.begin();
-            it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); ++it) {
+             it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); ++it) {
             bool isSameCallback = NapiAudioManagerCallback::IsSameCallback(env_, args, (*it)->cb_);
             if (isSameCallback) {
                 AUDIO_INFO_LOG("RemoveHeadTrackingEnabledChangeCallbackReference: find js callback, delete it");
@@ -329,8 +328,8 @@ void NapiAudioHeadTrackingEnabledChangeCallback::RemoveHeadTrackingEnabledChange
     AUDIO_INFO_LOG("RemoveHeadTrackingEnabledChangeCallbackReference: js callback no find");
 }
 
-void NapiAudioHeadTrackingEnabledChangeCallback::RemoveAllHeadTrackingEnabledChangeCallbackReference(const std::string
-    &cbName)
+void NapiAudioHeadTrackingEnabledChangeCallback::RemoveAllHeadTrackingEnabledChangeCallbackReference(
+    const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_CALLBACK_NAME)) {
@@ -341,7 +340,7 @@ void NapiAudioHeadTrackingEnabledChangeCallback::RemoveAllHeadTrackingEnabledCha
         headTrackingEnabledChangeCbList_.clear();
     } else if (!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_FOR_ANY_DEVICES_CALLBACK_NAME)) {
         for (auto it = headTrackingEnabledChangeCbForAnyDeviceList_.begin();
-            it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); ++it) {
+             it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); ++it) {
             napi_delete_reference(env_, (*it)->cb_);
             (*it)->cb_ = nullptr;
         }
@@ -350,21 +349,21 @@ void NapiAudioHeadTrackingEnabledChangeCallback::RemoveAllHeadTrackingEnabledCha
     AUDIO_INFO_LOG("RemoveAllHeadTrackingEnabledChangeCallbackReference: remove all js callbacks success");
 }
 
-int32_t NapiAudioHeadTrackingEnabledChangeCallback::GetHeadTrackingEnabledChangeCbListSize(const std::string &cbName)
+int32_t NapiAudioHeadTrackingEnabledChangeCallback::GetHeadTrackingEnabledChangeCbListSize(const std::string& cbName)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    return ((!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_CALLBACK_NAME)) ? headTrackingEnabledChangeCbList_.size():
-        headTrackingEnabledChangeCbForAnyDeviceList_.size());
+    return ((!cbName.compare(HEAD_TRACKING_ENABLED_CHANGE_CALLBACK_NAME))
+                ? headTrackingEnabledChangeCbList_.size()
+                : headTrackingEnabledChangeCbForAnyDeviceList_.size());
 }
 
-void NapiAudioHeadTrackingEnabledChangeCallback::OnHeadTrackingEnabledChange(const bool &enabled)
+void NapiAudioHeadTrackingEnabledChangeCallback::OnHeadTrackingEnabledChange(const bool& enabled)
 {
     AUDIO_INFO_LOG("OnHeadTrackingEnabledChange entered");
     std::lock_guard<std::mutex> lock(mutex_);
 
     for (auto it = headTrackingEnabledChangeCbList_.begin(); it != headTrackingEnabledChangeCbList_.end(); it++) {
-        std::unique_ptr<AudioHeadTrackingEnabledJsCallback> cb =
-            std::make_unique<AudioHeadTrackingEnabledJsCallback>();
+        std::unique_ptr<AudioHeadTrackingEnabledJsCallback> cb = std::make_unique<AudioHeadTrackingEnabledJsCallback>();
         CHECK_AND_RETURN_LOG(cb != nullptr, "No memory!!");
         cb->callback = (*it);
         cb->enabled = enabled;
@@ -376,14 +375,13 @@ void NapiAudioHeadTrackingEnabledChangeCallback::OnHeadTrackingEnabledChange(con
 }
 
 void NapiAudioHeadTrackingEnabledChangeCallback::OnHeadTrackingEnabledChangeForAnyDevice(
-    const sptr<AudioDeviceDescriptor> &deviceDescriptor, const bool &enabled)
+    const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled)
 {
     AUDIO_INFO_LOG("OnHeadTrackingEnabledChange by the specified device entered");
     std::lock_guard<std::mutex> lock(mutex_);
 
     for (auto it = headTrackingEnabledChangeCbList_.begin(); it != headTrackingEnabledChangeCbList_.end(); it++) {
-        std::unique_ptr<AudioHeadTrackingEnabledJsCallback> cb =
-            std::make_unique<AudioHeadTrackingEnabledJsCallback>();
+        std::unique_ptr<AudioHeadTrackingEnabledJsCallback> cb = std::make_unique<AudioHeadTrackingEnabledJsCallback>();
         CHECK_AND_RETURN_LOG(cb != nullptr, "No memory!!");
         cb->callback = (*it);
         cb->enabled = enabled;
@@ -391,9 +389,8 @@ void NapiAudioHeadTrackingEnabledChangeCallback::OnHeadTrackingEnabledChangeForA
         OnJsCallbackHeadTrackingEnabled(cb);
     }
     for (auto it = headTrackingEnabledChangeCbForAnyDeviceList_.begin();
-        it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); it++) {
-        std::unique_ptr<AudioHeadTrackingEnabledJsCallback> cb =
-            std::make_unique<AudioHeadTrackingEnabledJsCallback>();
+         it != headTrackingEnabledChangeCbForAnyDeviceList_.end(); it++) {
+        std::unique_ptr<AudioHeadTrackingEnabledJsCallback> cb = std::make_unique<AudioHeadTrackingEnabledJsCallback>();
         CHECK_AND_RETURN_LOG(cb != nullptr, "No memory!!");
         cb->callback = (*it);
         cb->deviceDescriptor = deviceDescriptor;
@@ -405,16 +402,15 @@ void NapiAudioHeadTrackingEnabledChangeCallback::OnHeadTrackingEnabledChangeForA
     return;
 }
 
-void NapiAudioHeadTrackingEnabledChangeCallback::WorkCallbackInterruptDone(uv_work_t *work, int status)
+void NapiAudioHeadTrackingEnabledChangeCallback::WorkCallbackInterruptDone(uv_work_t* work, int status)
 {
     std::shared_ptr<AudioHeadTrackingEnabledJsCallback> context(
-        static_cast<AudioHeadTrackingEnabledJsCallback*>(work->data),
-        [work](AudioHeadTrackingEnabledJsCallback* ptr) {
+        static_cast<AudioHeadTrackingEnabledJsCallback*>(work->data), [work](AudioHeadTrackingEnabledJsCallback* ptr) {
             delete ptr;
             delete work;
-    });
+        });
     CHECK_AND_RETURN_LOG(work != nullptr, "work is nullptr");
-    AudioHeadTrackingEnabledJsCallback *event = reinterpret_cast<AudioHeadTrackingEnabledJsCallback *>(work->data);
+    AudioHeadTrackingEnabledJsCallback* event = reinterpret_cast<AudioHeadTrackingEnabledJsCallback*>(work->data);
     CHECK_AND_RETURN_LOG(event != nullptr, "event is nullptr");
     CHECK_AND_RETURN_LOG(event->callback != nullptr, "event is nullptr");
     napi_env env = event->callback->env_;
@@ -448,18 +444,18 @@ void NapiAudioHeadTrackingEnabledChangeCallback::WorkCallbackInterruptDone(uv_wo
 }
 
 void NapiAudioHeadTrackingEnabledChangeCallback::OnJsCallbackHeadTrackingEnabled(
-    std::unique_ptr<AudioHeadTrackingEnabledJsCallback> &jsCb)
+    std::unique_ptr<AudioHeadTrackingEnabledJsCallback>& jsCb)
 {
-    uv_loop_s *loop = nullptr;
+    uv_loop_s* loop = nullptr;
     napi_get_uv_event_loop(env_, &loop);
     CHECK_AND_RETURN_LOG(loop != nullptr, "loop is nullptr");
 
-    uv_work_t *work = new(std::nothrow) uv_work_t;
+    uv_work_t* work = new (std::nothrow) uv_work_t;
     CHECK_AND_RETURN_LOG(work != nullptr, "OnJsCallbackHeadTrackingEnabled: No memory");
 
-    work->data = reinterpret_cast<void *>(jsCb.get());
-    int ret = uv_queue_work_with_qos(loop, work, [] (uv_work_t *work) {}, WorkCallbackInterruptDone,
-        uv_qos_default);
+    work->data = reinterpret_cast<void*>(jsCb.get());
+    int ret = uv_queue_work_with_qos(
+        loop, work, [](uv_work_t* work) {}, WorkCallbackInterruptDone, uv_qos_default);
     if (ret != 0) {
         AUDIO_ERR_LOG("Failed to execute libuv work queue");
         delete work;

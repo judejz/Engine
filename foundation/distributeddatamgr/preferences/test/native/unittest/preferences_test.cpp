@@ -74,9 +74,7 @@ void PreferencesTest::TearDownTestCase(void)
     EXPECT_EQ(ret, E_OK);
 }
 
-void PreferencesTest::SetUp(void)
-{
-}
+void PreferencesTest::SetUp(void) {}
 
 void PreferencesTest::TearDown(void)
 {
@@ -90,18 +88,16 @@ void PreferencesTest::TearDown(void)
 class PreferencesObserverCounter : public PreferencesObserver {
 public:
     virtual ~PreferencesObserverCounter();
-    void OnChange(const std::string &key) override;
-    void OnChange(const std::map<std::string, OHOS::NativePreferences::PreferencesValue> &records) override;
+    void OnChange(const std::string& key) override;
+    void OnChange(const std::map<std::string, OHOS::NativePreferences::PreferencesValue>& records) override;
 
     std::atomic_int notifyTimes;
     static const std::vector<std::string> NOTIFY_KEYS_VECTOR;
 };
 
-PreferencesObserverCounter::~PreferencesObserverCounter()
-{
-}
+PreferencesObserverCounter::~PreferencesObserverCounter() {}
 
-void PreferencesObserverCounter::OnChange(const std::string &key)
+void PreferencesObserverCounter::OnChange(const std::string& key)
 {
     for (auto it = NOTIFY_KEYS_VECTOR.cbegin(); it != NOTIFY_KEYS_VECTOR.cend(); it++) {
         if (key.compare(*it)) {
@@ -112,7 +108,7 @@ void PreferencesObserverCounter::OnChange(const std::string &key)
 }
 
 void PreferencesObserverCounter::OnChange(
-    const std::map<std::string, OHOS::NativePreferences::PreferencesValue> &records)
+    const std::map<std::string, OHOS::NativePreferences::PreferencesValue>& records)
 {
     for (auto it = NOTIFY_KEYS_VECTOR.cbegin(); it != NOTIFY_KEYS_VECTOR.cend(); it++) {
         for (auto iter = records.begin(); iter != records.end(); iter++) {
@@ -131,7 +127,7 @@ const std::vector<std::string> PreferencesObserverCounter::NOTIFY_KEYS_VECTOR = 
 class PreferencesObserverCrossProcess : public PreferencesObserver {
 public:
     virtual ~PreferencesObserverCrossProcess();
-    void OnChange(const std::string &key) override;
+    void OnChange(const std::string& key) override;
     void Wait();
 
     std::mutex mut;
@@ -140,9 +136,7 @@ public:
     bool result;
 };
 
-PreferencesObserverCrossProcess::~PreferencesObserverCrossProcess()
-{
-}
+PreferencesObserverCrossProcess::~PreferencesObserverCrossProcess() {}
 
 void PreferencesObserverCrossProcess::Wait()
 {
@@ -152,7 +146,7 @@ void PreferencesObserverCrossProcess::Wait()
     }
 }
 
-void PreferencesObserverCrossProcess::OnChange(const std::string &key)
+void PreferencesObserverCrossProcess::OnChange(const std::string& key)
 {
     std::unique_lock<std::mutex> lock(mut);
     notifyKey = key;
@@ -572,13 +566,13 @@ HWTEST_F(PreferencesTest, NativePreferencesTest_016, TestSize.Level1)
 
     pref->PutString(KEY_TEST_STRING_ELEMENT, "test");
     pref->FlushSync();
-    EXPECT_EQ(static_cast<PreferencesObserverCounter *>(counter.get())->notifyTimes, 1);
+    EXPECT_EQ(static_cast<PreferencesObserverCounter*>(counter.get())->notifyTimes, 1);
 
     /* same value */
     pref->PutInt(KEY_TEST_INT_ELEMENT, 2);
     pref->PutString(KEY_TEST_STRING_ELEMENT, "test");
     pref->FlushSync();
-    EXPECT_EQ(static_cast<PreferencesObserverCounter *>(counter.get())->notifyTimes, 2);
+    EXPECT_EQ(static_cast<PreferencesObserverCounter*>(counter.get())->notifyTimes, 2);
 
     pref->UnRegisterObserver(counter);
 }
@@ -598,14 +592,14 @@ HWTEST_F(PreferencesTest, NativePreferencesTest_017, TestSize.Level1)
     pref->PutInt(KEY_TEST_INT_ELEMENT, 2);
     pref->PutString(KEY_TEST_STRING_ELEMENT, "test");
     pref->FlushSync();
-    EXPECT_EQ(static_cast<PreferencesObserverCounter *>(counter.get())->notifyTimes, 2);
+    EXPECT_EQ(static_cast<PreferencesObserverCounter*>(counter.get())->notifyTimes, 2);
 
     pref->UnRegisterObserver(counter);
 
     pref->PutInt(KEY_TEST_INT_ELEMENT, 6);
     pref->PutString(KEY_TEST_STRING_ELEMENT, "test1");
     pref->FlushSync();
-    EXPECT_EQ(static_cast<PreferencesObserverCounter *>(counter.get())->notifyTimes, 2);
+    EXPECT_EQ(static_cast<PreferencesObserverCounter*>(counter.get())->notifyTimes, 2);
 }
 
 /**
@@ -879,7 +873,7 @@ HWTEST_F(PreferencesTest, NativePreferencesTest_027, TestSize.Level1)
     EXPECT_EQ(map.size(), ret.size());
     auto iter1 = map.begin();
     auto iter2 = ret.begin();
-    for (;iter1 != map.end(); ++iter1, ++iter2) {
+    for (; iter1 != map.end(); ++iter1, ++iter2) {
         EXPECT_EQ(iter1->first, iter2->first);
         bool isequa = false;
         if (iter1->second == iter2->second) {
@@ -997,7 +991,7 @@ HWTEST_F(PreferencesTest, NativePreferencesTest_032, TestSize.Level1)
     pref->RegisterDataObserver(counter, keys);
     pref->PutString(KEY_TEST_STRING_ELEMENT, "test");
     pref->FlushSync();
-    EXPECT_EQ(static_cast<PreferencesObserverCounter *>(counter.get())->notifyTimes, 1);
+    EXPECT_EQ(static_cast<PreferencesObserverCounter*>(counter.get())->notifyTimes, 1);
 }
 
 /**
@@ -1052,7 +1046,7 @@ HWTEST_F(PreferencesTest, PreferencesValueTest_001, TestSize.Level1)
     Object object("{\"key1\":\"value1\",\"key2\":222}");
     Object retObjecte = PreferencesValue(object);
     EXPECT_EQ(object, retObjecte);
-    
+
     std::vector<uint64_t> words = { 1, 2, 3 };
     BigInt bigint(words, 0);
     BigInt retBigint = PreferencesValue(bigint);

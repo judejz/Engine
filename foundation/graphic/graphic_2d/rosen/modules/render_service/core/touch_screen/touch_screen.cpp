@@ -47,5 +47,5 @@ void TouchScreen::InitTouchScreen()
     }
     RS_LOGI("touch scree wrapper init success");
 }
-} // namespace MMI
+} // namespace Rosen
 } // namespace OHOS

@@ -71,9 +71,7 @@ public:
 
     bool operator==(const ProgressMaskProperty& other) const
     {
-        return  (value_ == other.GetValue() &&
-                maxValue_ == other.GetMaxValue() &&
-                color_ == other.GetColor());
+        return (value_ == other.GetValue() && maxValue_ == other.GetMaxValue() && color_ == other.GetColor());
     }
 
     ProgressMaskProperty& operator=(const ProgressMaskProperty& other)
@@ -92,5 +90,5 @@ private:
     Color color_ = Color(0x99182431);
     bool enableBreathe_ = false;
 };
-} // namespace OHOS::Ace::NG {
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PROPERTIES_PROGRESS_MASK_PROPERTY_H

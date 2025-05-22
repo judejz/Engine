@@ -40,7 +40,7 @@ enum {
     ARG_INDEX_2,
     ARG_INDEX_3,
 };
-} //namespace TlsSocket
+} // namespace TlsSocket
 } // namespace NetStack
 } // namespace OHOS
 #endif // TLS_CONSTANT_H

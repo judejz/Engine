@@ -24,7 +24,7 @@ namespace OHOS {
 namespace AudioStandard {
 class IpcStreamListenerProxy : public IRemoteProxy<IpcStreamListener> {
 public:
-    explicit IpcStreamListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit IpcStreamListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~IpcStreamListenerProxy();
 
     int32_t OnOperationHandled(Operation operation, int64_t result) override;

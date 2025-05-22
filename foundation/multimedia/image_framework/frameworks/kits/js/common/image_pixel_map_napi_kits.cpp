@@ -20,9 +20,9 @@
 #include "pixel_map_napi.h"
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_1 = 1;
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_1 = 1;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -48,8 +48,7 @@ static bool isUndefine(napi_env env, napi_value value)
     return (res == napi_undefined);
 }
 
-static std::shared_ptr<PixelMap> GetPixelMap(PixelMapNapi* napi, PixelMapNapiArgs* args,
-    int32_t &error)
+static std::shared_ptr<PixelMap> GetPixelMap(PixelMapNapi* napi, PixelMapNapiArgs* args, int32_t& error)
 {
     if (napi == nullptr || napi->GetPixelNapiInner() == nullptr) {
         error = IMAGE_RESULT_DATA_ABNORMAL;
@@ -120,8 +119,7 @@ static int32_t PixelMapNapiCreate(napi_env env, PixelMapNapiArgs* args)
     pam.width_ = info.size.width;
     pam.flag_ = false;
     int32_t error = IMAGE_RESULT_SUCCESS;
-    if (info.pixelFormat == PixelFormat::RGBA_1010102 ||
-        info.pixelFormat == PixelFormat::YCBCR_P010 ||
+    if (info.pixelFormat == PixelFormat::RGBA_1010102 || info.pixelFormat == PixelFormat::YCBCR_P010 ||
         info.pixelFormat == PixelFormat::YCRCB_P010) {
         error = IMAGE_RESULT_BAD_PARAMETER;
         return error;
@@ -132,7 +130,7 @@ static int32_t PixelMapNapiCreate(napi_env env, PixelMapNapiArgs* args)
     }
 
     *(args->outValue) = PixelMapNapi::CreatePixelMap(env, std::move(pixelmap));
-    return isUndefine(env, *(args->outValue))?IMAGE_RESULT_BAD_PARAMETER:IMAGE_RESULT_SUCCESS;
+    return isUndefine(env, *(args->outValue)) ? IMAGE_RESULT_BAD_PARAMETER : IMAGE_RESULT_SUCCESS;
 }
 
 static int32_t PixelMapNapiCreateAlpha(napi_env env, PixelMapNapiArgs* args)
@@ -162,11 +160,10 @@ static int32_t PixelMapNapiCreateAlpha(napi_env env, PixelMapNapiArgs* args)
     }
 
     *(args->outValue) = PixelMapNapi::CreatePixelMap(env, std::move(alphaPixelMap));
-    return isUndefine(env, *(args->outValue))?IMAGE_RESULT_BAD_PARAMETER:IMAGE_RESULT_SUCCESS;
+    return isUndefine(env, *(args->outValue)) ? IMAGE_RESULT_BAD_PARAMETER : IMAGE_RESULT_SUCCESS;
 }
 
-static std::shared_ptr<PixelMap> CheckAndGetPixelMap(PixelMapNapi* native, PixelMapNapiArgs* args,
-    int32_t error)
+static std::shared_ptr<PixelMap> CheckAndGetPixelMap(PixelMapNapi* native, PixelMapNapiArgs* args, int32_t error)
 {
     return args == nullptr ? nullptr : GetPixelMap(native, args, error);
 }
@@ -379,25 +376,25 @@ static int32_t PixelMapNapiUnAccessPixels(PixelMapNapi* native, PixelMapNapiArgs
 }
 
 static const std::map<int32_t, PixelMapNapiEnvFunc> g_EnvFunctions = {
-    {ENV_FUNC_CREATE, PixelMapNapiCreate},
-    {ENV_FUNC_CREATE_ALPHA, PixelMapNapiCreateAlpha},
+    { ENV_FUNC_CREATE, PixelMapNapiCreate },
+    { ENV_FUNC_CREATE_ALPHA, PixelMapNapiCreateAlpha },
 };
 static const std::map<int32_t, PixelMapNapiCtxFunc> g_CtxFunctions = {
-    {CTX_FUNC_GET_ROW_BYTES, PixelMapNapiGetRowBytes},
-    {CTX_FUNC_IS_EDITABLE, PixelMapNapiIsEditable},
-    {CTX_FUNC_IS_SUPPORT_ALPHA, PixelMapNapiIsSupportAlpha},
-    {CTX_FUNC_GET_DENSITY, PixelMapNapiGetDensity},
-    {CTX_FUNC_SET_ALPHAABLE, PixelMapNapiSetAlphaAble},
-    {CTX_FUNC_SET_DENSITY, PixelMapNapiSetDensity},
-    {CTX_FUNC_SET_OPACITY, PixelMapNapiSetOpacity},
-    {CTX_FUNC_SCALE, PixelMapNapiScale},
-    {CTX_FUNC_TRANSLATE, PixelMapNapiTranslate},
-    {CTX_FUNC_ROTATE, PixelMapNapiRotate},
-    {CTX_FUNC_FLIP, PixelMapNapiFlip},
-    {CTX_FUNC_CROP, PixelMapNapiCrop},
-    {CTX_FUNC_GET_IMAGE_INFO, PixelMapNapiGetImageInfo},
-    {CTX_FUNC_ACCESS_PIXELS, PixelMapNapiAccessPixels},
-    {CTX_FUNC_UNACCESS_PIXELS, PixelMapNapiUnAccessPixels},
+    { CTX_FUNC_GET_ROW_BYTES, PixelMapNapiGetRowBytes },
+    { CTX_FUNC_IS_EDITABLE, PixelMapNapiIsEditable },
+    { CTX_FUNC_IS_SUPPORT_ALPHA, PixelMapNapiIsSupportAlpha },
+    { CTX_FUNC_GET_DENSITY, PixelMapNapiGetDensity },
+    { CTX_FUNC_SET_ALPHAABLE, PixelMapNapiSetAlphaAble },
+    { CTX_FUNC_SET_DENSITY, PixelMapNapiSetDensity },
+    { CTX_FUNC_SET_OPACITY, PixelMapNapiSetOpacity },
+    { CTX_FUNC_SCALE, PixelMapNapiScale },
+    { CTX_FUNC_TRANSLATE, PixelMapNapiTranslate },
+    { CTX_FUNC_ROTATE, PixelMapNapiRotate },
+    { CTX_FUNC_FLIP, PixelMapNapiFlip },
+    { CTX_FUNC_CROP, PixelMapNapiCrop },
+    { CTX_FUNC_GET_IMAGE_INFO, PixelMapNapiGetImageInfo },
+    { CTX_FUNC_ACCESS_PIXELS, PixelMapNapiAccessPixels },
+    { CTX_FUNC_UNACCESS_PIXELS, PixelMapNapiUnAccessPixels },
 };
 
 MIDK_EXPORT
@@ -438,5 +435,5 @@ PixelMapNapi* PixelMapNapi_Unwrap(napi_env env, napi_value value)
 #ifdef __cplusplus
 };
 #endif
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

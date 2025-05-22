@@ -23,7 +23,8 @@ namespace Drawing {
 SkiaMemoryStream::SkiaMemoryStream() : skMemoryStream_(std::make_unique<SkMemoryStream>()) {}
 
 SkiaMemoryStream::SkiaMemoryStream(const void* data, size_t length, bool copyData)
-    : skMemoryStream_(std::make_unique<SkMemoryStream>(data, length, copyData)) {}
+    : skMemoryStream_(std::make_unique<SkMemoryStream>(data, length, copyData))
+{}
 
 std::unique_ptr<SkMemoryStream> SkiaMemoryStream::GetSkMemoryStream()
 {

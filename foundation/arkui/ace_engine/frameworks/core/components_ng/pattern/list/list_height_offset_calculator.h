@@ -29,8 +29,9 @@ constexpr float DEFAULT_ITEM_HEIGHT = 64.f;
 }
 class ListHeightOffsetCalculator {
 public:
-    ListHeightOffsetCalculator(const ListLayoutAlgorithm::PositionMap& itemPosition, float space,
-        int32_t lanes, Axis axis) : axis_(axis), spaceWidth_(space), lanes_(lanes), itemPosition_(itemPosition)
+    ListHeightOffsetCalculator(
+        const ListLayoutAlgorithm::PositionMap& itemPosition, float space, int32_t lanes, Axis axis)
+        : axis_(axis), spaceWidth_(space), lanes_(lanes), itemPosition_(itemPosition)
     {
         if (!itemPosition.empty()) {
             targetPos_ = { itemPosition.begin()->second.startPos, itemPosition.begin()->second.endPos };
@@ -103,7 +104,7 @@ public:
                 auto frameNode = AceType::DynamicCast<FrameNode>(child);
                 CalculateFrameNode(frameNode);
             } else if (AceType::InstanceOf<LazyForEachNode>(child) ||
-                AceType::InstanceOf<RepeatVirtualScrollNode>(child)) {
+                       AceType::InstanceOf<RepeatVirtualScrollNode>(child)) {
                 CalculateLazyForEachNode(child);
             } else {
                 CalculateUINode(child);
@@ -111,8 +112,7 @@ public:
         }
     }
 
-    float GetLazyForEachIndexAverageHeight(RefPtr<UINode> node,
-        int32_t startIndex, int32_t endIndex, bool &hasGroup)
+    float GetLazyForEachIndexAverageHeight(RefPtr<UINode> node, int32_t startIndex, int32_t endIndex, bool& hasGroup)
     {
         auto itor = itemPosition_.find(startIndex);
         float totalHeight = 0.0f;

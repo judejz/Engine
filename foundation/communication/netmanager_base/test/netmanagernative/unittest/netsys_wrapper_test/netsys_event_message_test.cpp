@@ -21,7 +21,7 @@ namespace OHOS {
 namespace nmd {
 namespace {
 using namespace testing::ext;
-constexpr const char *TEST_DATA = "TEST_DATA";
+constexpr const char* TEST_DATA = "TEST_DATA";
 } // namespace
 
 class NetsysEventMessageTest : public testing::Test {

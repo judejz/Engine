@@ -207,341 +207,366 @@ const static std::set<std::string> READ_WRITE_KEYS = {
 
 const static std::set<std::string> READ_ONLY_KEYS = {
     "HwMnotePhysicalAperture",
-    "HwMnoteRollAngle",        "HwMnotePitchAngle",
-    "HwMnoteSceneFoodConf",    "HwMnoteSceneStageConf",
-    "HwMnoteSceneBlueSkyConf", "HwMnoteSceneGreenPlantConf",
-    "HwMnoteSceneBeachConf",   "HwMnoteSceneSnowConf",
-    "HwMnoteSceneSunsetConf",  "HwMnoteSceneFlowersConf",
-    "HwMnoteSceneNightConf",   "HwMnoteSceneTextConf",
-    "HwMnoteFaceCount",        "HwMnoteFocusMode",
-    "HwMnoteFrontCamera",      "HwMnoteSceneVersion",
-    "HwMnoteScenePointer",     "HwMnoteFacePointer",
-    "HwMnoteBurstNumber",      "HwMnoteFaceVersion",
-    "HwMnoteFaceConf",         "HwMnoteFaceSmileScore",
-    "HwMnoteFaceRect",         "HwMnoteFaceLeyeCenter",
-    "HwMnoteFaceReyeCenter",   "HwMnoteFaceMouthCenter",
-    "JPEGInterchangeFormat",   "JPEGInterchangeFormatLength",
-    "MakerNote",               "HwMnoteWindSnapshotMode",
+    "HwMnoteRollAngle",
+    "HwMnotePitchAngle",
+    "HwMnoteSceneFoodConf",
+    "HwMnoteSceneStageConf",
+    "HwMnoteSceneBlueSkyConf",
+    "HwMnoteSceneGreenPlantConf",
+    "HwMnoteSceneBeachConf",
+    "HwMnoteSceneSnowConf",
+    "HwMnoteSceneSunsetConf",
+    "HwMnoteSceneFlowersConf",
+    "HwMnoteSceneNightConf",
+    "HwMnoteSceneTextConf",
+    "HwMnoteFaceCount",
+    "HwMnoteFocusMode",
+    "HwMnoteFrontCamera",
+    "HwMnoteSceneVersion",
+    "HwMnoteScenePointer",
+    "HwMnoteFacePointer",
+    "HwMnoteBurstNumber",
+    "HwMnoteFaceVersion",
+    "HwMnoteFaceConf",
+    "HwMnoteFaceSmileScore",
+    "HwMnoteFaceRect",
+    "HwMnoteFaceLeyeCenter",
+    "HwMnoteFaceReyeCenter",
+    "HwMnoteFaceMouthCenter",
+    "JPEGInterchangeFormat",
+    "JPEGInterchangeFormatLength",
+    "MakerNote",
+    "HwMnoteWindSnapshotMode",
 };
 
 // Orientation, tag 0x0112
 constexpr TagDetails exifOrientation[] = {
-    {1, "Top-left"},     {2, "Top-right"},   {3, "Bottom-right"},
-    {4, "Bottom-left"},  {5, "Left-top"},    {6, "Right-top"},
-    {7, "Right-bottom" }, {8, "Left-bottom"},
+    { 1, "Top-left" },
+    { 2, "Top-right" },
+    { 3, "Bottom-right" },
+    { 4, "Bottom-left" },
+    { 5, "Left-top" },
+    { 6, "Right-top" },
+    { 7, "Right-bottom" },
+    { 8, "Left-bottom" },
 };
 
 // GPS latitude reference, tag 0x0001; also GPSDestLatitudeRef, tag 0x0013
 constexpr TagDetails exifGPSLatitudeRef[] = {
-    {78, "North"},
-    {83, "South"},
+    { 78, "North" },
+    { 83, "South" },
 };
 
 constexpr TagDetails exifGPSLongitudeRef[] = {
-    {69, "East"},
-    {87, "West"},
+    { 69, "East" },
+    { 87, "West" },
 };
 
 // WhiteBalance, tag 0xa403
 constexpr TagDetails exifWhiteBalance[] = {
-    {0, "Auto white balance"},
-    {1, "Manual white balance"},
+    { 0, "Auto white balance" },
+    { 1, "Manual white balance" },
 };
 
 // Flash, Exif tag 0x9209
 constexpr TagDetails exifFlash[] = {
-    {0x00, "Flash did not fire"},
-    {0x01, "Flash fired"},
-    {0x05, "Strobe return light not detected"},
-    {0x07, "Strobe return light detected"},
-    {0x08, "Flash did not fire"},
-    {0x09, "Flash fired, compulsory flash mode"},
-    {0x0d, "Flash fired, compulsory flash mode, return light not detected"},
-    {0x0f, "Flash fired, compulsory flash mode, return light detected"},
-    {0x10, "Flash did not fire, compulsory flash mode"},
-    {0x18, "Flash did not fire, auto mode"},
-    {0x19, "Flash fired, auto mode"},
-    {0x1d, "Flash fired, auto mode, return light not detected"},
-    {0x1f, "Flash fired, auto mode, return light detected"},
-    {0x20, "No flash function"},
-    {0x41, "Flash fired, red-eye reduction mode"},
-    {0x45, "Flash fired, red-eye reduction mode, return light not detected"},
-    {0x47, "Flash fired, red-eye reduction mode, return light detected"},
-    {0x49, "Flash fired, compulsory flash mode, red-eye reduction mode"},
-    {0x4d, "Flash fired, compulsory flash mode, red-eye reduction mode, return light not detected"},
-    {0x4f, "Flash fired, compulsory flash mode, red-eye reduction mode, return light detected"},
-    {0x58, "Flash did not fire, auto mode, red-eye reduction mode"},
-    {0x59, "Flash fired, auto mode, red-eye reduction mode"},
-    {0x5d, "Flash fired, auto mode, return light not detected, red-eye reduction mode"},
-    {0x5f, "Flash fired, auto mode, return light detected, red-eye reduction mode"},
+    { 0x00, "Flash did not fire" },
+    { 0x01, "Flash fired" },
+    { 0x05, "Strobe return light not detected" },
+    { 0x07, "Strobe return light detected" },
+    { 0x08, "Flash did not fire" },
+    { 0x09, "Flash fired, compulsory flash mode" },
+    { 0x0d, "Flash fired, compulsory flash mode, return light not detected" },
+    { 0x0f, "Flash fired, compulsory flash mode, return light detected" },
+    { 0x10, "Flash did not fire, compulsory flash mode" },
+    { 0x18, "Flash did not fire, auto mode" },
+    { 0x19, "Flash fired, auto mode" },
+    { 0x1d, "Flash fired, auto mode, return light not detected" },
+    { 0x1f, "Flash fired, auto mode, return light detected" },
+    { 0x20, "No flash function" },
+    { 0x41, "Flash fired, red-eye reduction mode" },
+    { 0x45, "Flash fired, red-eye reduction mode, return light not detected" },
+    { 0x47, "Flash fired, red-eye reduction mode, return light detected" },
+    { 0x49, "Flash fired, compulsory flash mode, red-eye reduction mode" },
+    { 0x4d, "Flash fired, compulsory flash mode, red-eye reduction mode, return light not detected" },
+    { 0x4f, "Flash fired, compulsory flash mode, red-eye reduction mode, return light detected" },
+    { 0x58, "Flash did not fire, auto mode, red-eye reduction mode" },
+    { 0x59, "Flash fired, auto mode, red-eye reduction mode" },
+    { 0x5d, "Flash fired, auto mode, return light not detected, red-eye reduction mode" },
+    { 0x5f, "Flash fired, auto mode, return light detected, red-eye reduction mode" },
 };
 
 // ColorSpace, tag 0xa001
 constexpr TagDetails exifColorSpace[] = {
-    {1, "sRGB"},
-    {2, "Adobe RGB"}, // Not defined to Exif 2.2 spec. But used by a lot of cameras.
-    {0xffff, "Uncalibrated"},
+    { 1, "sRGB" },
+    { 2, "Adobe RGB" }, // Not defined to Exif 2.2 spec. But used by a lot of cameras.
+    { 0xffff, "Uncalibrated" },
 };
 
 // LightSource, tag 0x9208
 constexpr TagDetails exifLightSource[] = {
-    {0, "Unknown"},
-    {1, "Daylight"},
-    {2, "Fluorescent"},
-    {3, "Tungsten incandescent light"},
-    {4, "Flash"},
-    {9, "Fine weather"},
-    {10, "Cloudy weather"},
-    {11, "Shade"},
-    {12, "Daylight fluorescent"},
-    {13, "Day white fluorescent"},
-    {14, "Cool white fluorescent"},
-    {15, "White fluorescent"},
-    {17, "Standard light A"},
-    {18, "Standard light B"},
-    {19, "Standard light C"},
-    {20, "D55"},
-    {21, "D65"},
-    {22, "D75"},
-    {23, "D50"},
-    {24, "ISO studio tungsten"},
-    {255, "Other"},
+    { 0, "Unknown" },
+    { 1, "Daylight" },
+    { 2, "Fluorescent" },
+    { 3, "Tungsten incandescent light" },
+    { 4, "Flash" },
+    { 9, "Fine weather" },
+    { 10, "Cloudy weather" },
+    { 11, "Shade" },
+    { 12, "Daylight fluorescent" },
+    { 13, "Day white fluorescent" },
+    { 14, "Cool white fluorescent" },
+    { 15, "White fluorescent" },
+    { 17, "Standard light A" },
+    { 18, "Standard light B" },
+    { 19, "Standard light C" },
+    { 20, "D55" },
+    { 21, "D65" },
+    { 22, "D75" },
+    { 23, "D50" },
+    { 24, "ISO studio tungsten" },
+    { 255, "Other" },
 };
 
 // MeteringMode, tag 0x9207
 constexpr TagDetails exifMeteringMode[] = {
-    {0, "Unknown"}, {1, "Average"},    {2, "Center-weighted average"},
-    {3, "Spot"},    {4, "Multi spot"}, {5, "Pattern"},
-    {6, "Partial"}, {255, "Other"},
+    { 0, "Unknown" },
+    { 1, "Average" },
+    { 2, "Center-weighted average" },
+    { 3, "Spot" },
+    { 4, "Multi spot" },
+    { 5, "Pattern" },
+    { 6, "Partial" },
+    { 255, "Other" },
 };
 
 // SceneType, tag 0xa301
 constexpr TagDetails exifSceneType[] = {
-    {1, "Directly photographed"},
+    { 1, "Directly photographed" },
 };
 
 // Compression, tag 0x0103
 constexpr TagDetails exifCompression[] = {
-    {1, "Uncompressed"},
-    {2, "CCITT RLE"},
-    {3, "T4/Group 3 Fax"},
-    {4, "T6/Group 4 Fax"},
-    {5, "LZW compression"},
-    {6, "JPEG (old-style) compression"},
-    {7, "JPEG compression"},
-    {8, "Deflate/ZIP compression"},
-    {9, "JBIG B&W"},
-    {10, "JBIG Color"},
-    {32766, "Next 2-bits RLE"},
-    {32767, "Sony ARW Compressed"},
-    {32769, "Epson ERF Compressed"},
-    {32770, "Samsung SRW Compressed"},
-    {32771, "CCITT RLE 1-word"},
-    {32773, "PackBits compression"},
-    {32809, "Thunderscan RLE"},
-    {32895, "IT8 CT Padding"},
-    {32896, "IT8 Linework RLE"},
-    {32897, "IT8 Monochrome Picture"},
-    {32898, "IT8 Binary Lineart"},
-    {32908, "Pixar Film (10-bits LZW)"},
-    {32909, "Pixar Log (11-bits ZIP)"},
-    {32946, "Pixar Deflate"},
-    {32947, "Kodak DCS Encoding"},
-    {34661, "ISO JBIG"},
-    {34676, "SGI Log Luminance RLE"},
-    {34677, "SGI Log 24-bits packed"},
-    {34712, "Leadtools JPEG 2000"},
-    {34713, "Nikon NEF Compressed"},
-    {34892, "JPEG (lossy)"}, // DNG 1.4
-    {52546, "JPEG XL"},      // DNG 1.7
-    {65000, "Kodak DCR Compressed"},
-    {65535, "Pentax PEF Compressed"},
+    { 1, "Uncompressed" },
+    { 2, "CCITT RLE" },
+    { 3, "T4/Group 3 Fax" },
+    { 4, "T6/Group 4 Fax" },
+    { 5, "LZW compression" },
+    { 6, "JPEG (old-style) compression" },
+    { 7, "JPEG compression" },
+    { 8, "Deflate/ZIP compression" },
+    { 9, "JBIG B&W" },
+    { 10, "JBIG Color" },
+    { 32766, "Next 2-bits RLE" },
+    { 32767, "Sony ARW Compressed" },
+    { 32769, "Epson ERF Compressed" },
+    { 32770, "Samsung SRW Compressed" },
+    { 32771, "CCITT RLE 1-word" },
+    { 32773, "PackBits compression" },
+    { 32809, "Thunderscan RLE" },
+    { 32895, "IT8 CT Padding" },
+    { 32896, "IT8 Linework RLE" },
+    { 32897, "IT8 Monochrome Picture" },
+    { 32898, "IT8 Binary Lineart" },
+    { 32908, "Pixar Film (10-bits LZW)" },
+    { 32909, "Pixar Log (11-bits ZIP)" },
+    { 32946, "Pixar Deflate" },
+    { 32947, "Kodak DCS Encoding" },
+    { 34661, "ISO JBIG" },
+    { 34676, "SGI Log Luminance RLE" },
+    { 34677, "SGI Log 24-bits packed" },
+    { 34712, "Leadtools JPEG 2000" },
+    { 34713, "Nikon NEF Compressed" },
+    { 34892, "JPEG (lossy)" }, // DNG 1.4
+    { 52546, "JPEG XL" },      // DNG 1.7
+    { 65000, "Kodak DCR Compressed" },
+    { 65535, "Pentax PEF Compressed" },
 };
 
 // PhotometricInterpretation, tag 0x0106
 constexpr TagDetails exifPhotometricInterpretation[] = {
-    {0, "Reversed mono"},
-    {1, "Normal mono"},
-    {2, "RGB"},
-    {3, "Palette"},
-    {5, "CMYK"},
-    {6, "YCbCr"},
-    {8, "CieLAB"},
+    { 0, "Reversed mono" },
+    { 1, "Normal mono" },
+    { 2, "RGB" },
+    { 3, "Palette" },
+    { 5, "CMYK" },
+    { 6, "YCbCr" },
+    { 8, "CieLAB" },
 };
 
 // PlanarConfiguration, tag 0x011c
 constexpr TagDetails exifPlanarConfiguration[] = {
-    {1, "Chunky format"},
-    {2, "Planar format"},
+    { 1, "Chunky format" },
+    { 2, "Planar format" },
 };
 
 // Units for measuring X and Y resolution, tags 0x0128, 0xa210
 constexpr TagDetails exifUnit[] = {
-    {2, "Inch"},
-    {3, "Centimeter"},
+    { 2, "Inch" },
+    { 3, "Centimeter" },
 };
 
 // YCbCrPositioning, tag 0x0213
 constexpr TagDetails exifYCbCrPositioning[] = {
-    {1, "Centered"},
-    {2, "Co-sited"},
+    { 1, "Centered" },
+    { 2, "Co-sited" },
 };
 
 // ExposureProgram, tag 0x8822
 constexpr TagDetails exifExposureProgram[] = {
-    {0, "Not defined"},       {1, "Manual"},           {2, "Normal program"},
-    {3, "Aperture priority"}, {4, "Shutter priority"}, {5, "Creative program (biased toward depth of field)"},
-    {6, "Creative program (biased toward fast shutter speed)"},
-    {7, "Portrait mode (for closeup photos with the background out of focus)"},
-    {8, "Landscape mode (for landscape photos with the background in focus)"},
+    { 0, "Not defined" },
+    { 1, "Manual" },
+    { 2, "Normal program" },
+    { 3, "Aperture priority" },
+    { 4, "Shutter priority" },
+    { 5, "Creative program (biased toward depth of field)" },
+    { 6, "Creative program (biased toward fast shutter speed)" },
+    { 7, "Portrait mode (for closeup photos with the background out of focus)" },
+    { 8, "Landscape mode (for landscape photos with the background in focus)" },
 };
 
 // SensingMethod, TIFF/EP tag 0x9217
 constexpr TagDetails tiffSensingMethod[] = {
-    {0, ""},           {1, "Not defined"},       {2, "One-chip color area sensor"},
-    {3, "Two-chip color area sensor"}, {4, "Three-chip color area sensor"}, {5, "Color sequential area sensor"},
-    {6, "Monochrome linear"},   {7, "Trilinear sensor"},      {8, "Color sequential linear sensor"},
+    { 0, "" },
+    { 1, "Not defined" },
+    { 2, "One-chip color area sensor" },
+    { 3, "Two-chip color area sensor" },
+    { 4, "Three-chip color area sensor" },
+    { 5, "Color sequential area sensor" },
+    { 6, "Monochrome linear" },
+    { 7, "Trilinear sensor" },
+    { 8, "Color sequential linear sensor" },
 };
 
 // CustomRendered, tag 0xa401
 constexpr TagDetails exifCustomRendered[] = {
-    {0, "Normal process"},
-    {1, "Custom process"},
+    { 0, "Normal process" },
+    { 1, "Custom process" },
 };
 
 // ExposureMode, tag 0xa402
 constexpr TagDetails exifExposureMode[] = {
-    {0, "Auto exposure"},
-    {1, "Manual exposure"},
-    {2, "Auto bracket"},
+    { 0, "Auto exposure" },
+    { 1, "Manual exposure" },
+    { 2, "Auto bracket" },
 };
 
 // SceneCaptureType, tag 0xa406
-constexpr TagDetails exifSceneCaptureType[] = {
-    {0, "Standard"},
-    {1, "Landscape"},
-    {2, "Portrait"},
-    {3, "Night scene"}
-};
+constexpr TagDetails exifSceneCaptureType[] = { { 0, "Standard" }, { 1, "Landscape" }, { 2, "Portrait" },
+    { 3, "Night scene" } };
 
 // GainControl, tag 0xa407
 constexpr TagDetails exifGainControl[] = {
-    {0, "Normal"},          {1, "Low gain up"},    {2, "High gain up"},
-    {3, "Low gain down"}, {4, "High gain down"},
+    { 0, "Normal" },
+    { 1, "Low gain up" },
+    { 2, "High gain up" },
+    { 3, "Low gain down" },
+    { 4, "High gain down" },
 };
 
 // Contrast, tag 0xa408 and Sharpness, tag 0xa40a
 constexpr TagDetails exifNormalSoftHard[] = {
-    {0, "Normal"},
-    {1, "Soft"},
-    {2, "Hard"},
+    { 0, "Normal" },
+    { 1, "Soft" },
+    { 2, "Hard" },
 };
 
 // Saturation, tag 0xa409
 constexpr TagDetails exifSaturation[] = {
-    {0, "Normal"},
-    {1, "Low saturation"},
-    {2, "High saturation"},
+    { 0, "Normal" },
+    { 1, "Low saturation" },
+    { 2, "High saturation" },
 };
 
 // SubjectDistanceRange, tag 0xa40c
-constexpr TagDetails exifSubjectDistanceRange[] = {
-    {0, "Unknown"},
-    {1, "Macro"},
-    {2, "Close view"},
-    {3, "Distant view"}
-};
+constexpr TagDetails exifSubjectDistanceRange[] = { { 0, "Unknown" }, { 1, "Macro" }, { 2, "Close view" },
+    { 3, "Distant view" } };
 
 // GPS altitude reference, tag 0x0005
 constexpr TagDetails exifGPSAltitudeRef[] = {
-    {0, "Sea level"},
-    {1, "Sea level reference"},
+    { 0, "Sea level" },
+    { 1, "Sea level reference" },
 };
 
 // NewSubfileType, TIFF tag 0x00fe - this is actually a bitmask
 constexpr TagDetails exifNewSubfileType[] = {
-    {0, "Primary image"},
-    {1, "Thumbnail/Preview image"},
-    {2, "Primary image, Multi page file"},
-    {3, "Thumbnail/Preview image, Multi page file"},
-    {4, "Primary image, Transparency mask"},
-    {5, "Thumbnail/Preview image, Transparency mask"},
-    {6, "Primary image, Multi page file, Transparency mask"},
-    {7, "Thumbnail/Preview image, Multi page file, Transparency mask"},
-    {8, "Primary image, Depth map"},                 // DNG 1.5
-    {9, "Thumbnail/Preview image, Depth map"},       // DNG 1.5
-    {16, "Enhanced image"},                          // DNG 1.5 (clashes w/ TIFF-FX)
-    {65537, "Thumbnail/Preview image, Alternative"}, // DNG 1.2
-    {65540, "Primary image, Semantic mask"}          // DNG 1.6
+    { 0, "Primary image" }, { 1, "Thumbnail/Preview image" }, { 2, "Primary image, Multi page file" },
+    { 3, "Thumbnail/Preview image, Multi page file" }, { 4, "Primary image, Transparency mask" },
+    { 5, "Thumbnail/Preview image, Transparency mask" }, { 6, "Primary image, Multi page file, Transparency mask" },
+    { 7, "Thumbnail/Preview image, Multi page file, Transparency mask" }, { 8, "Primary image, Depth map" }, // DNG 1.5
+    { 9, "Thumbnail/Preview image, Depth map" },                                                             // DNG 1.5
+    { 16, "Enhanced image" },                          // DNG 1.5 (clashes w/ TIFF-FX)
+    { 65537, "Thumbnail/Preview image, Alternative" }, // DNG 1.2
+    { 65540, "Primary image, Semantic mask" }          // DNG 1.6
 };
 
 // SubfileType, TIFF tag 0x00ff
 constexpr TagDetails exifSubfileType[] = {
-    {1, "Full-resolution image data"},
-    {2, "Reduced-resolution image data"},
-    {3, "A single page of a multi-page image"},
+    { 1, "Full-resolution image data" },
+    { 2, "Reduced-resolution image data" },
+    { 3, "A single page of a multi-page image" },
 };
 
 // GPS status, tag 0x0009
 constexpr TagDetails exifGpsStatus[] = {
-    {'A', "Measurement in progress"},
-    {'V', "Measurement interrupted"},
+    { 'A', "Measurement in progress" },
+    { 'V', "Measurement interrupted" },
 };
 
 // GPS measurement mode, tag 0x000a
 constexpr TagDetails exifGPSMeasureMode[] = {
-    {2, "2-dimensional measurement"},
-    {3, "3-dimensional measurement"},
+    { 2, "2-dimensional measurement" },
+    { 3, "3-dimensional measurement" },
 };
 
 // GPS speed reference, tag 0x000c
 constexpr TagDetails exifGPSSpeedRef[] = {
-    {'K', "km/h"},
-    {'M', "mph"},
-    {'N', "knots"},
+    { 'K', "km/h" },
+    { 'M', "mph" },
+    { 'N', "knots" },
 };
 
 // GPS direction reference, tags 0x000e, 0x0010, 0x0017
 constexpr TagDetails exifGPSDirRef[] = {
-    {'T', "True direction"},
-    {'M', "Magnetic direction"},
+    { 'T', "True direction" },
+    { 'M', "Magnetic direction" },
 };
 
 // GPS destination distance reference, tag 0x0019
 constexpr TagDetails exifGPSDestDistanceRef[] = {
-    {'K', "km"},
-    {'M', "miles"},
-    {'N', "nautical miles"},
+    { 'K', "km" },
+    { 'M', "miles" },
+    { 'N', "nautical miles" },
 };
 
 // GPS differential correction, tag 0x001e
 constexpr TagDetails exifGPSDifferential[] = {
-    {0, "Without correction"},
-    {1, "Correction applied"},
+    { 0, "Without correction" },
+    { 1, "Correction applied" },
 };
 
 // CompositeImage, tag 0xa460
 constexpr TagDetails exifCompositeImage[] = {
-    {0, "Unknown"},
-    {1, "NonComposite"},
-    {2, "GeneralComposite"},
-    {3, "CompositeCapturedWhenShooting"},
+    { 0, "Unknown" },
+    { 1, "NonComposite" },
+    { 2, "GeneralComposite" },
+    { 3, "CompositeCapturedWhenShooting" },
 };
 
 // exifSensitivityType, tag 0x8830
 constexpr TagDetails exifSensitivityType[] = {
-    {0, "Unknown"},
-    {1, "Standard output sensitivity (SOS)"},
-    {2, "Recommended exposure index (REI)"},
-    {3, "ISO speed"},
-    {4, "Standard output sensitivity (SOS) and recommended exposure index (REI)"},
-    {5, "Standard output sensitivity (SOS) and ISO speed"},
-    {6, "Recommended exposure index (REI) and ISO speed"},
-    {7, "Standard output sensitivity (SOS) and recommended exposure index (REI) and ISO speed"},
+    { 0, "Unknown" },
+    { 1, "Standard output sensitivity (SOS)" },
+    { 2, "Recommended exposure index (REI)" },
+    { 3, "ISO speed" },
+    { 4, "Standard output sensitivity (SOS) and recommended exposure index (REI)" },
+    { 5, "Standard output sensitivity (SOS) and ISO speed" },
+    { 6, "Recommended exposure index (REI) and ISO speed" },
+    { 7, "Standard output sensitivity (SOS) and recommended exposure index (REI) and ISO speed" },
 };
 
 // configuratioin for value range validation. For example GPSLatitudeRef the value must be 'N' or 'S'.
-std::map<std::string, std::tuple<const TagDetails *, const size_t>> ExifMetadatFormatter::valueRangeValidateConfig = {
+std::map<std::string, std::tuple<const TagDetails*, const size_t>> ExifMetadatFormatter::valueRangeValidateConfig = {
     { "Orientation", std::make_tuple(exifOrientation, std::size(exifOrientation)) },
     { "GPSLatitudeRef", std::make_tuple(exifGPSLatitudeRef, std::size(exifGPSLatitudeRef)) },
     { "GPSDestLatitudeRef", std::make_tuple(exifGPSLatitudeRef, std::size(exifGPSLatitudeRef)) },
@@ -554,7 +579,7 @@ std::map<std::string, std::tuple<const TagDetails *, const size_t>> ExifMetadatF
     { "SceneType", std::make_tuple(exifSceneType, std::size(exifSceneType)) },
     { "Compression", std::make_tuple(exifCompression, std::size(exifCompression)) },
     { "PhotometricInterpretation",
-      std::make_tuple(exifPhotometricInterpretation, std::size(exifPhotometricInterpretation)) },
+        std::make_tuple(exifPhotometricInterpretation, std::size(exifPhotometricInterpretation)) },
     { "PlanarConfiguration", std::make_tuple(exifPlanarConfiguration, std::size(exifPlanarConfiguration)) },
     { "ResolutionUnit", std::make_tuple(exifUnit, std::size(exifUnit)) },
     { "YCbCrPositioning", std::make_tuple(exifYCbCrPositioning, std::size(exifYCbCrPositioning)) },
@@ -587,10 +612,8 @@ std::map<std::string, std::tuple<const TagDetails *, const size_t>> ExifMetadatF
 
 const size_t DECIMAL_BASE = 10;
 const std::string COMMA_REGEX("\\,"), COLON_REGEX("\\:"), DOT_REGEX("\\.");
-const std::set<std::string> UINT16_KEYS = {
-    "ImageLength", "ImageWidth", "ISOSpeedRatings", "ISOSpeedRatings",
-    "FocalLengthIn35mmFilm", "SamplesPerPixel", "PhotographicSensitivity"
-};
+const std::set<std::string> UINT16_KEYS = { "ImageLength", "ImageWidth", "ISOSpeedRatings", "ISOSpeedRatings",
+    "FocalLengthIn35mmFilm", "SamplesPerPixel", "PhotographicSensitivity" };
 
 const auto SINGLE_RATIONAL_REGEX = R"(^[0-9]+/[1-9][0-9]*$)";
 const auto SINGLE_INT_REGEX = R"(^\s*[0-9]+$)";
@@ -627,7 +650,7 @@ const auto SENSITIVE_REGEX = R"(gps|lati|longi)";
  * validate the key is in value range array.
  * For example GPSLatitudeRef value should be 'N' or 'S' in exifGPSLatitudeRef array.
  */
-bool ExifMetadatFormatter::IsValidValue(const TagDetails *array, const size_t &size, const int64_t &key)
+bool ExifMetadatFormatter::IsValidValue(const TagDetails* array, const size_t& size, const int64_t& key)
 {
     if (array == nullptr) {
         return false;
@@ -642,7 +665,7 @@ bool ExifMetadatFormatter::IsValidValue(const TagDetails *array, const size_t &s
 }
 
 // validate regex only
-bool ExifMetadatFormatter::ValidRegex(const std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegex(const std::string& value, const std::string& regex)
 {
     IMAGE_LOGD("Validating against regex: %{public}s", regex.c_str());
     std::regex ratPattern(regex);
@@ -654,20 +677,20 @@ bool ExifMetadatFormatter::ValidRegex(const std::string &value, const std::strin
 }
 
 // replace as space according to regex
-void ExifMetadatFormatter::ReplaceAsSpace(std::string &value, const std::string &regex)
+void ExifMetadatFormatter::ReplaceAsSpace(std::string& value, const std::string& regex)
 {
     std::regex pattern(regex);
     value = std::regex_replace(value, pattern, " ");
 }
 
-void ExifMetadatFormatter::ReplaceAsContent(std::string &value, const std::string &regex, const std::string &content)
+void ExifMetadatFormatter::ReplaceAsContent(std::string& value, const std::string& regex, const std::string& content)
 {
     std::regex pattern(regex);
     value = std::regex_replace(value, pattern, content);
 }
 
 // validate the regex & replace comma as space
-bool ExifMetadatFormatter::ValidRegexWithComma(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithComma(std::string& value, const std::string& regex)
 {
     IMAGE_LOGD("Validating comma against regex: %{public}s", regex.c_str());
     if (!ValidRegex(value, regex)) {
@@ -678,7 +701,7 @@ bool ExifMetadatFormatter::ValidRegexWithComma(std::string &value, const std::st
 }
 
 // convert integer to rational format. For example 23 15 83 --> 23/1 15/1 83/1
-void ExifMetadatFormatter::RationalFormat(std::string &value)
+void ExifMetadatFormatter::RationalFormat(std::string& value)
 {
     std::regex pattern("\\d+"); // regex for integer
     std::string result;
@@ -699,7 +722,7 @@ void ExifMetadatFormatter::RationalFormat(std::string &value)
 }
 
 // convert decimal to rational string. 2.5 -> 5/2
-std::string ExifMetadatFormatter::GetFractionFromStr(const std::string &decimal)
+std::string ExifMetadatFormatter::GetFractionFromStr(const std::string& decimal)
 {
     int intPart = stoi(decimal.substr(0, decimal.find(".")));
     double decPart = stod(decimal.substr(decimal.find(".")));
@@ -720,7 +743,7 @@ std::string ExifMetadatFormatter::GetFractionFromStr(const std::string &decimal)
 }
 
 // convert decimal to rational format. For example 2.5 -> 5/2
-void ExifMetadatFormatter::DecimalRationalFormat(std::string &value)
+void ExifMetadatFormatter::DecimalRationalFormat(std::string& value)
 {
     std::string result;
     int icount = 0;
@@ -728,7 +751,7 @@ void ExifMetadatFormatter::DecimalRationalFormat(std::string &value)
 
     // with partial regex For 2.5 26 1.2 to iterator each segment 2.5->5/2
     for (std::sregex_iterator it = std::sregex_iterator(value.begin(), value.end(), parPattern);
-        it != std::sregex_iterator(); ++it) {
+         it != std::sregex_iterator(); ++it) {
         std::smatch match = *it;
 
         // add a space at begin of each segment except the first segment
@@ -750,7 +773,7 @@ void ExifMetadatFormatter::DecimalRationalFormat(std::string &value)
     value = result;
 }
 
-void ExifMetadatFormatter::ConvertRationalFormat(std::string &value)
+void ExifMetadatFormatter::ConvertRationalFormat(std::string& value)
 {
     std::string result;
     int icount = 0;
@@ -758,7 +781,7 @@ void ExifMetadatFormatter::ConvertRationalFormat(std::string &value)
 
     // with partial regex For 2.5 26 1.2 to iterator each segment 2.5->5/2
     for (std::sregex_iterator it = std::sregex_iterator(value.begin(), value.end(), parPattern);
-        it != std::sregex_iterator(); ++it) {
+         it != std::sregex_iterator(); ++it) {
         std::smatch match = *it;
 
         // add a space at begin of each segment except the first segment
@@ -784,7 +807,7 @@ void ExifMetadatFormatter::ConvertRationalFormat(std::string &value)
 }
 
 // validate regex & convert integer to rational format. For example 23 15 83 --> 23/1 15/1 83
-bool ExifMetadatFormatter::ValidRegexWithRationalFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithRationalFormat(std::string& value, const std::string& regex)
 {
     // 1.validate regex
     if (!ValidRegex(value, regex)) {
@@ -797,7 +820,7 @@ bool ExifMetadatFormatter::ValidRegexWithRationalFormat(std::string &value, cons
 }
 
 // validate regex & convert value to rational format. For example 9,9,9 -> 9 9 9 -> 9/1 9/1 9/1
-bool ExifMetadatFormatter::ValidRegexWithCommaRationalFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithCommaRationalFormat(std::string& value, const std::string& regex)
 {
     // 1.validate regex
     if (!ValidRegex(value, regex)) {
@@ -813,7 +836,7 @@ bool ExifMetadatFormatter::ValidRegexWithCommaRationalFormat(std::string &value,
 }
 
 // validate regex & convert value to rational format. For example 9:9:9 -> 9 9 9 -> 9/1 9/1 9/1
-bool ExifMetadatFormatter::ValidRegexWithColonRationalFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithColonRationalFormat(std::string& value, const std::string& regex)
 {
     // 1.validate regex
     if (!ValidRegex(value, regex)) {
@@ -829,7 +852,7 @@ bool ExifMetadatFormatter::ValidRegexWithColonRationalFormat(std::string &value,
 }
 
 // validate regex & convert value to integer format.
-bool ExifMetadatFormatter::ValidRegexWithDot(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithDot(std::string& value, const std::string& regex)
 {
     if (!ValidRegex(value, regex)) {
         return false;
@@ -839,7 +862,7 @@ bool ExifMetadatFormatter::ValidRegexWithDot(std::string &value, const std::stri
 }
 
 // regex validation & convert decimal to rational. For example GPSLatitude 2.5,23,3.4 -> 2.5 23 3.4 -> 5/2 23/1 17/5
-bool ExifMetadatFormatter::ValidRegxWithCommaDecimalRationalFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegxWithCommaDecimalRationalFormat(std::string& value, const std::string& regex)
 {
     if (!ValidRegex(value, regex)) {
         return false;
@@ -853,7 +876,7 @@ bool ExifMetadatFormatter::ValidRegxWithCommaDecimalRationalFormat(std::string &
     return true;
 }
 
-bool ExifMetadatFormatter::ValidRegxAndConvertRationalFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegxAndConvertRationalFormat(std::string& value, const std::string& regex)
 {
     if (!ValidRegex(value, regex)) {
         return false;
@@ -869,9 +892,8 @@ bool ExifMetadatFormatter::ValidRegxAndConvertRationalFormat(std::string &value,
     return true;
 }
 
-
 // regex validation & convert decimal to rational. For example GPSLatitude 2.5 23 3.4 -> 5/2 23/1 17/5
-bool ExifMetadatFormatter::ValidRegexWithDecimalRationalFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithDecimalRationalFormat(std::string& value, const std::string& regex)
 {
     if (!ValidRegex(value, regex)) {
         return false;
@@ -882,7 +904,7 @@ bool ExifMetadatFormatter::ValidRegexWithDecimalRationalFormat(std::string &valu
     return true;
 }
 
-bool ExifMetadatFormatter::ValidRegexWithVersionFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithVersionFormat(std::string& value, const std::string& regex)
 {
     if (!ValidRegex(value, regex)) {
         return false;
@@ -893,7 +915,7 @@ bool ExifMetadatFormatter::ValidRegexWithVersionFormat(std::string &value, const
 
     int icount = 0;
     for (std::sregex_iterator it = std::sregex_iterator(value.begin(), value.end(), parPattern);
-        it != std::sregex_iterator(); ++it) {
+         it != std::sregex_iterator(); ++it) {
         std::smatch match = *it;
         std::string tmp = match[0].str();
         if (icount == 0 && tmp.length() == 1) {
@@ -909,7 +931,7 @@ bool ExifMetadatFormatter::ValidRegexWithVersionFormat(std::string &value, const
     return true;
 }
 
-bool ExifMetadatFormatter::ValidRegexWithChannelFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithChannelFormat(std::string& value, const std::string& regex)
 {
     if (!ValidRegex(value, regex)) {
         return false;
@@ -919,7 +941,7 @@ bool ExifMetadatFormatter::ValidRegexWithChannelFormat(std::string &value, const
     std::regex parPattern("[-YCbCrRGB]+");
 
     for (std::sregex_iterator it = std::sregex_iterator(value.begin(), value.end(), parPattern);
-        it != std::sregex_iterator(); ++it) {
+         it != std::sregex_iterator(); ++it) {
         std::smatch match = *it;
         std::string tmp = match[0].str();
         if (tmp == "-") {
@@ -942,7 +964,7 @@ bool ExifMetadatFormatter::ValidRegexWithChannelFormat(std::string &value, const
     return true;
 }
 
-bool ExifMetadatFormatter::ValidRegexWithGpsOneRationalFormat(std::string &value, const std::string &regex)
+bool ExifMetadatFormatter::ValidRegexWithGpsOneRationalFormat(std::string& value, const std::string& regex)
 {
     IMAGE_LOGD("validate gps with one rational.");
     if (!ValidRegex(value, regex)) {
@@ -1078,191 +1100,191 @@ ValueFormatDelegate ExifMetadatFormatter::channel =
 
 // configuration for value format validation. For example BitPerSample the value format should be 9 9 9 or 9,9,9
 std::multimap<std::string, ValueFormatDelegate> ExifMetadatFormatter::valueFormatConvertConfig = {
-    {"BitsPerSample", tribleIntWithBlank},
-    {"BitsPerSample", tribleIntWithComma},
-    {"CompressedBitsPerPixel", singleRational},
-    {"CompressedBitsPerPixel", singleIntToRational},
-    {"CompressedBitsPerPixel", singleDecimalToRational},
-    {"GPSLatitude", doubleIntToOneRationalWithComma},
-    {"GPSLatitude", tribleRationalWithBlank},
-    {"GPSLatitude", tribleIntToRationalWithBlank},
-    {"GPSLatitude", tribleIntToRationalWithComma},
-    {"GPSLatitude", tribleMixToRationalWithComma},
-    {"GPSLongitude", doubleIntToOneRationalWithComma},
-    {"GPSLongitude", tribleRationalWithBlank},
-    {"GPSLongitude", tribleIntToRationalWithBlank},
-    {"GPSLongitude", tribleIntToRationalWithComma},
-    {"GPSLongitude", tribleMixToRationalWithComma},
-    {"ApertureValue", singleRational},
-    {"ApertureValue", singleIntToRational},
-    {"ApertureValue", singleDecimalToRational},
-    {"DateTimeOriginal", dateTimeValidation},
-    {"DateTimeOriginal", dateValidation},
-    {"DateTime", dateTimeValidation},
-    {"DateTime", dateValidation},
-    {"ExposureBiasValue", singleRational},
-    {"ExposureBiasValue", singleIntToRational},
-    {"ExposureBiasValue", singleDecimalToRational},
-    {"ExposureTime", singleRational},
-    {"ExposureTime", singleIntToRational},
-    {"ExposureTime", singleDecimalToRational},
-    {"FNumber", singleRational},
-    {"FNumber", singleIntToRational},
-    {"FNumber", singleDecimalToRational},
-    {"FocalLength", singleRational},
-    {"FocalLength", singleIntToRational},
-    {"FocalLength", singleDecimalToRational},
-    {"GPSTimeStamp", tribleRationalWithBlank},
-    {"GPSTimeStamp", tribleIntToRationalWithBlank},
-    {"GPSTimeStamp", tribleIntToRationalWithColon},
-    {"GPSTimeStamp", timeStamp},
-    {"GPSDateStamp", dateValidation},
-    {"XResolution", singleRational},
-    {"XResolution", singleIntToRational},
-    {"XResolution", singleDecimalToRational},
-    {"YResolution", singleRational},
-    {"YResolution", singleIntToRational},
-    {"YResolution", singleDecimalToRational},
-    {"WhitePoint", singleRational},
-    {"WhitePoint", singleIntToRational},
-    {"WhitePoint", singleDecimalToRational},
-    {"WhitePoint", doubleValueToRational},
-    {"PrimaryChromaticities", singleRational},
-    {"PrimaryChromaticities", singleIntToRational},
-    {"PrimaryChromaticities", singleDecimalToRational},
-    {"YCbCrCoefficients", tribleRationalWithBlank},
-    {"YCbCrCoefficients", tribleIntToRationalWithBlank},
-    {"YCbCrCoefficients", tribleIntToRationalWithComma},
-    {"YCbCrCoefficients", tribleDecimalToRationalWithBlank},
-    {"YCbCrCoefficients", tribleDecimalToRatiionalWithComma},
-    {"ReferenceBlackWhite", singleRational},
-    {"ReferenceBlackWhite", singleIntToRational},
-    {"ReferenceBlackWhite", singleDecimalToRational},
-    {"ReferenceBlackWhite", sixDecimalToRationalWithComma},
-    {"ShutterSpeedValue", singleRational},
-    {"ShutterSpeedValue", singleIntToRational},
-    {"ShutterSpeedValue", singleDecimalToRational},
-    {"BrightnessValue", singleRational},
-    {"BrightnessValue", singleIntToRational},
-    {"BrightnessValue", singleDecimalToRational},
-    {"MaxApertureValue", singleRational},
-    {"MaxApertureValue", singleIntToRational},
-    {"MaxApertureValue", singleDecimalToRational},
-    {"SubjectDistance", singleRational},
-    {"SubjectDistance", singleIntToRational},
-    {"SubjectDistance", singleDecimalToRational},
-    {"FlashEnergy", singleRational},
-    {"FlashEnergy", singleIntToRational},
-    {"FlashEnergy", singleDecimalToRational},
-    {"FocalPlaneXResolution", singleRational},
-    {"FocalPlaneXResolution", singleIntToRational},
-    {"FocalPlaneXResolution", singleDecimalToRational},
-    {"FocalPlaneYResolution", singleRational},
-    {"FocalPlaneYResolution", singleIntToRational},
-    {"FocalPlaneYResolution", singleDecimalToRational},
-    {"ExposureIndex", singleRational},
-    {"ExposureIndex", singleIntToRational},
-    {"ExposureIndex", singleDecimalToRational},
-    {"DigitalZoomRatio", singleRational},
-    {"DigitalZoomRatio", singleIntToRational},
-    {"DigitalZoomRatio", singleDecimalToRational},
-    {"GPSAltitude", singleRational},
-    {"GPSAltitude", singleIntToRational},
-    {"GPSAltitude", singleDecimalToRational},
-    {"GPSDOP", singleRational},
-    {"GPSDOP", singleIntToRational},
-    {"GPSDOP", singleDecimalToRational},
-    {"GPSSpeed", singleRational},
-    {"GPSSpeed", singleIntToRational},
-    {"GPSSpeed", singleDecimalToRational},
-    {"GPSTrack", singleRational},
-    {"GPSTrack", singleIntToRational},
-    {"GPSTrack", singleDecimalToRational},
-    {"GPSImgDirection", singleRational},
-    {"GPSImgDirection", singleIntToRational},
-    {"GPSImgDirection", singleDecimalToRational},
-    {"GPSDestLatitude", tribleRationalWithBlank},
-    {"GPSDestLatitude", tribleIntToRationalWithBlank},
-    {"GPSDestLatitude", tribleIntToRationalWithComma},
-    {"GPSDestLongitude", tribleRationalWithBlank},
-    {"GPSDestLongitude", tribleIntToRationalWithBlank},
-    {"GPSDestLongitude", tribleIntToRationalWithComma},
-    {"GPSDestBearing", singleRational},
-    {"GPSDestBearing", singleIntToRational},
-    {"GPSDestBearing", singleDecimalToRational},
-    {"GPSDestDistance", singleRational},
-    {"GPSDestDistance", singleIntToRational},
-    {"GPSDestDistance", singleDecimalToRational},
-    {"GPSVersionID", fourIntWithDot},
-    {"CompressedBitsPerPixel", singleRational},
-    {"CompressedBitsPerPixel", singleIntToRational},
-    {"CompressedBitsPerPixel", singleDecimalToRational},
-    {"DNGVersion", fourIntWithBlank},
-    {"DNGVersion", fourIntWithComma},
-    {"DefaultCropSize", doubleIntWithBlank},
-    {"DefaultCropSize", doubleIntWithComma},
-    {"Gamma", singleRational},
-    {"Gamma", singleIntToRational},
-    {"Gamma", singleDecimalToRational},
-    {"GPSHPositioningError", singleRational},
-    {"GPSHPositioningError", singleIntToRational},
-    {"GPSHPositioningError", singleDecimalToRational},
-    {"LensSpecification", fourRationalWithBlank},
-    {"LensSpecification", fourIntToRationalWithBlank},
-    {"LensSpecification", fourIntToRationalWithComma},
-    {"LensSpecification", fourDecimalToRationalWithBlank},
-    {"LensSpecification", fourDecimalToRationalWithComma},
-    {"ReferenceBlackWhite", sixDecimalToRationalWithBlank},
-    {"SubjectLocation", doubleIntWithBlank},
-    {"SubjectLocation", doubleIntWithComma},
-    {"ImageLength", singleInt},
-    {"ImageWidth", singleInt},
-    {"ISOSpeedRatings", singleInt},
-    {"StandardOutputSensitivity", singleInt},
-    {"RecommendedExposureIndex", singleInt},
-    {"ISOSpeed", singleInt},
-    {"PixelXDimension", singleInt},
-    {"PixelYDimension", singleInt},
-    {"FocalLengthIn35mmFilm", singleInt},
-    {"StripOffsets", singleInt},
-    {"SamplesPerPixel", singleInt},
-    {"RowsPerStrip", singleInt},
-    {"StripByteCounts", singleInt},
-    {"ExifVersion", singleInt},
-    {"ExifVersion", version},
-    {"ISOSpeedLatitudeyyy", singleInt},
-    {"ISOSpeedLatitudezzz", singleInt},
-    {"ComponentsConfiguration", singleInt},
-    {"ComponentsConfiguration", channel},
-    {"PhotographicSensitivity", singleInt},
-    {"FlashpixVersion", singleInt},
-    {"FlashpixVersion", version},
-    {"PhotoMode", singleInt},
-    {"JPEGProc", singleInt},
-    {"HwMnoteCaptureMode", singleInt},
-    {"HwMnoteIsXmageSupported", singleInt},
-    {"HwMnoteXmageMode", singleInt},
-    {"HwMnoteXmageLeft", singleInt},
-    {"HwMnoteXmageTop", singleInt},
-    {"HwMnoteXmageRight", singleInt},
-    {"HwMnoteXmageBottom", singleInt},
-    {"HwMnoteCloudEnhancementMode", singleInt},
-    {"DateTimeDigitized", dateTimeValidation},
-    {"DateTimeDigitized", dateValidation},
-    {"OffsetTime", dateTimeValidation},
-    {"OffsetTime", dateValidation},
-    {"SubjectArea", doubleIntWithBlank},
-    {"SubjectArea", doubleIntWithComma},
-    {"SourceImageNumberOfCompositeImage", doubleIntWithBlank},
-    {"SourceImageNumberOfCompositeImage", doubleIntWithComma},
-    {"YCbCrSubSampling", doubleIntWithBlank},
-    {"YCbCrSubSampling", doubleIntWithComma},
-    {"MovingPhotoVersion", singleInt},
-    {"MicroVideoPresentationTimestampUS", singleInt},
+    { "BitsPerSample", tribleIntWithBlank },
+    { "BitsPerSample", tribleIntWithComma },
+    { "CompressedBitsPerPixel", singleRational },
+    { "CompressedBitsPerPixel", singleIntToRational },
+    { "CompressedBitsPerPixel", singleDecimalToRational },
+    { "GPSLatitude", doubleIntToOneRationalWithComma },
+    { "GPSLatitude", tribleRationalWithBlank },
+    { "GPSLatitude", tribleIntToRationalWithBlank },
+    { "GPSLatitude", tribleIntToRationalWithComma },
+    { "GPSLatitude", tribleMixToRationalWithComma },
+    { "GPSLongitude", doubleIntToOneRationalWithComma },
+    { "GPSLongitude", tribleRationalWithBlank },
+    { "GPSLongitude", tribleIntToRationalWithBlank },
+    { "GPSLongitude", tribleIntToRationalWithComma },
+    { "GPSLongitude", tribleMixToRationalWithComma },
+    { "ApertureValue", singleRational },
+    { "ApertureValue", singleIntToRational },
+    { "ApertureValue", singleDecimalToRational },
+    { "DateTimeOriginal", dateTimeValidation },
+    { "DateTimeOriginal", dateValidation },
+    { "DateTime", dateTimeValidation },
+    { "DateTime", dateValidation },
+    { "ExposureBiasValue", singleRational },
+    { "ExposureBiasValue", singleIntToRational },
+    { "ExposureBiasValue", singleDecimalToRational },
+    { "ExposureTime", singleRational },
+    { "ExposureTime", singleIntToRational },
+    { "ExposureTime", singleDecimalToRational },
+    { "FNumber", singleRational },
+    { "FNumber", singleIntToRational },
+    { "FNumber", singleDecimalToRational },
+    { "FocalLength", singleRational },
+    { "FocalLength", singleIntToRational },
+    { "FocalLength", singleDecimalToRational },
+    { "GPSTimeStamp", tribleRationalWithBlank },
+    { "GPSTimeStamp", tribleIntToRationalWithBlank },
+    { "GPSTimeStamp", tribleIntToRationalWithColon },
+    { "GPSTimeStamp", timeStamp },
+    { "GPSDateStamp", dateValidation },
+    { "XResolution", singleRational },
+    { "XResolution", singleIntToRational },
+    { "XResolution", singleDecimalToRational },
+    { "YResolution", singleRational },
+    { "YResolution", singleIntToRational },
+    { "YResolution", singleDecimalToRational },
+    { "WhitePoint", singleRational },
+    { "WhitePoint", singleIntToRational },
+    { "WhitePoint", singleDecimalToRational },
+    { "WhitePoint", doubleValueToRational },
+    { "PrimaryChromaticities", singleRational },
+    { "PrimaryChromaticities", singleIntToRational },
+    { "PrimaryChromaticities", singleDecimalToRational },
+    { "YCbCrCoefficients", tribleRationalWithBlank },
+    { "YCbCrCoefficients", tribleIntToRationalWithBlank },
+    { "YCbCrCoefficients", tribleIntToRationalWithComma },
+    { "YCbCrCoefficients", tribleDecimalToRationalWithBlank },
+    { "YCbCrCoefficients", tribleDecimalToRatiionalWithComma },
+    { "ReferenceBlackWhite", singleRational },
+    { "ReferenceBlackWhite", singleIntToRational },
+    { "ReferenceBlackWhite", singleDecimalToRational },
+    { "ReferenceBlackWhite", sixDecimalToRationalWithComma },
+    { "ShutterSpeedValue", singleRational },
+    { "ShutterSpeedValue", singleIntToRational },
+    { "ShutterSpeedValue", singleDecimalToRational },
+    { "BrightnessValue", singleRational },
+    { "BrightnessValue", singleIntToRational },
+    { "BrightnessValue", singleDecimalToRational },
+    { "MaxApertureValue", singleRational },
+    { "MaxApertureValue", singleIntToRational },
+    { "MaxApertureValue", singleDecimalToRational },
+    { "SubjectDistance", singleRational },
+    { "SubjectDistance", singleIntToRational },
+    { "SubjectDistance", singleDecimalToRational },
+    { "FlashEnergy", singleRational },
+    { "FlashEnergy", singleIntToRational },
+    { "FlashEnergy", singleDecimalToRational },
+    { "FocalPlaneXResolution", singleRational },
+    { "FocalPlaneXResolution", singleIntToRational },
+    { "FocalPlaneXResolution", singleDecimalToRational },
+    { "FocalPlaneYResolution", singleRational },
+    { "FocalPlaneYResolution", singleIntToRational },
+    { "FocalPlaneYResolution", singleDecimalToRational },
+    { "ExposureIndex", singleRational },
+    { "ExposureIndex", singleIntToRational },
+    { "ExposureIndex", singleDecimalToRational },
+    { "DigitalZoomRatio", singleRational },
+    { "DigitalZoomRatio", singleIntToRational },
+    { "DigitalZoomRatio", singleDecimalToRational },
+    { "GPSAltitude", singleRational },
+    { "GPSAltitude", singleIntToRational },
+    { "GPSAltitude", singleDecimalToRational },
+    { "GPSDOP", singleRational },
+    { "GPSDOP", singleIntToRational },
+    { "GPSDOP", singleDecimalToRational },
+    { "GPSSpeed", singleRational },
+    { "GPSSpeed", singleIntToRational },
+    { "GPSSpeed", singleDecimalToRational },
+    { "GPSTrack", singleRational },
+    { "GPSTrack", singleIntToRational },
+    { "GPSTrack", singleDecimalToRational },
+    { "GPSImgDirection", singleRational },
+    { "GPSImgDirection", singleIntToRational },
+    { "GPSImgDirection", singleDecimalToRational },
+    { "GPSDestLatitude", tribleRationalWithBlank },
+    { "GPSDestLatitude", tribleIntToRationalWithBlank },
+    { "GPSDestLatitude", tribleIntToRationalWithComma },
+    { "GPSDestLongitude", tribleRationalWithBlank },
+    { "GPSDestLongitude", tribleIntToRationalWithBlank },
+    { "GPSDestLongitude", tribleIntToRationalWithComma },
+    { "GPSDestBearing", singleRational },
+    { "GPSDestBearing", singleIntToRational },
+    { "GPSDestBearing", singleDecimalToRational },
+    { "GPSDestDistance", singleRational },
+    { "GPSDestDistance", singleIntToRational },
+    { "GPSDestDistance", singleDecimalToRational },
+    { "GPSVersionID", fourIntWithDot },
+    { "CompressedBitsPerPixel", singleRational },
+    { "CompressedBitsPerPixel", singleIntToRational },
+    { "CompressedBitsPerPixel", singleDecimalToRational },
+    { "DNGVersion", fourIntWithBlank },
+    { "DNGVersion", fourIntWithComma },
+    { "DefaultCropSize", doubleIntWithBlank },
+    { "DefaultCropSize", doubleIntWithComma },
+    { "Gamma", singleRational },
+    { "Gamma", singleIntToRational },
+    { "Gamma", singleDecimalToRational },
+    { "GPSHPositioningError", singleRational },
+    { "GPSHPositioningError", singleIntToRational },
+    { "GPSHPositioningError", singleDecimalToRational },
+    { "LensSpecification", fourRationalWithBlank },
+    { "LensSpecification", fourIntToRationalWithBlank },
+    { "LensSpecification", fourIntToRationalWithComma },
+    { "LensSpecification", fourDecimalToRationalWithBlank },
+    { "LensSpecification", fourDecimalToRationalWithComma },
+    { "ReferenceBlackWhite", sixDecimalToRationalWithBlank },
+    { "SubjectLocation", doubleIntWithBlank },
+    { "SubjectLocation", doubleIntWithComma },
+    { "ImageLength", singleInt },
+    { "ImageWidth", singleInt },
+    { "ISOSpeedRatings", singleInt },
+    { "StandardOutputSensitivity", singleInt },
+    { "RecommendedExposureIndex", singleInt },
+    { "ISOSpeed", singleInt },
+    { "PixelXDimension", singleInt },
+    { "PixelYDimension", singleInt },
+    { "FocalLengthIn35mmFilm", singleInt },
+    { "StripOffsets", singleInt },
+    { "SamplesPerPixel", singleInt },
+    { "RowsPerStrip", singleInt },
+    { "StripByteCounts", singleInt },
+    { "ExifVersion", singleInt },
+    { "ExifVersion", version },
+    { "ISOSpeedLatitudeyyy", singleInt },
+    { "ISOSpeedLatitudezzz", singleInt },
+    { "ComponentsConfiguration", singleInt },
+    { "ComponentsConfiguration", channel },
+    { "PhotographicSensitivity", singleInt },
+    { "FlashpixVersion", singleInt },
+    { "FlashpixVersion", version },
+    { "PhotoMode", singleInt },
+    { "JPEGProc", singleInt },
+    { "HwMnoteCaptureMode", singleInt },
+    { "HwMnoteIsXmageSupported", singleInt },
+    { "HwMnoteXmageMode", singleInt },
+    { "HwMnoteXmageLeft", singleInt },
+    { "HwMnoteXmageTop", singleInt },
+    { "HwMnoteXmageRight", singleInt },
+    { "HwMnoteXmageBottom", singleInt },
+    { "HwMnoteCloudEnhancementMode", singleInt },
+    { "DateTimeDigitized", dateTimeValidation },
+    { "DateTimeDigitized", dateValidation },
+    { "OffsetTime", dateTimeValidation },
+    { "OffsetTime", dateValidation },
+    { "SubjectArea", doubleIntWithBlank },
+    { "SubjectArea", doubleIntWithComma },
+    { "SourceImageNumberOfCompositeImage", doubleIntWithBlank },
+    { "SourceImageNumberOfCompositeImage", doubleIntWithComma },
+    { "YCbCrSubSampling", doubleIntWithBlank },
+    { "YCbCrSubSampling", doubleIntWithComma },
+    { "MovingPhotoVersion", singleInt },
+    { "MicroVideoPresentationTimestampUS", singleInt },
 };
 
 // validate the value range. For example GPSLatitudeRef the value must be 'N' or 'S'.
-int32_t ExifMetadatFormatter::ValidateValueRange(const std::string &keyName, const std::string &value)
+int32_t ExifMetadatFormatter::ValidateValueRange(const std::string& keyName, const std::string& value)
 {
     // 1. to find if any value range validation configuratiion according to exif tag in std::map container
     auto iter = valueRangeValidateConfig.find(keyName);
@@ -1272,7 +1294,7 @@ int32_t ExifMetadatFormatter::ValidateValueRange(const std::string &keyName, con
     }
 
     // get value range array & size
-    auto &[arrRef, arrSize] = iter->second;
+    auto& [arrRef, arrSize] = iter->second;
     if (arrRef == nullptr) {
         return Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
     }
@@ -1306,7 +1328,7 @@ int32_t ExifMetadatFormatter::ValidateValueRange(const std::string &keyName, con
     return Media::SUCCESS;
 }
 
-void ExifMetadatFormatter::ConvertRangeValue(const std::string &keyName, std::string &value)
+void ExifMetadatFormatter::ConvertRangeValue(const std::string& keyName, std::string& value)
 {
     if (keyName == "FileSource" && value == "DSC") {
         value = "3";
@@ -1318,7 +1340,7 @@ void ExifMetadatFormatter::ConvertRangeValue(const std::string &keyName, std::st
     }
 
     // get value range array & size
-    auto &[arrRef, arrSize] = iter->second;
+    auto& [arrRef, arrSize] = iter->second;
     if (arrRef == nullptr) {
         return;
     }
@@ -1339,9 +1361,9 @@ const std::set<std::string> FORBIDDEN_VALUE = {
     "Unknown value \\d+",
 };
 
-bool ExifMetadatFormatter::IsForbiddenValue(const std::string &value)
+bool ExifMetadatFormatter::IsForbiddenValue(const std::string& value)
 {
-    for (const auto &regex : FORBIDDEN_VALUE) {
+    for (const auto& regex : FORBIDDEN_VALUE) {
         std::regex ratPattern(regex);
         if (std::regex_match(value, ratPattern)) {
             return true;
@@ -1351,35 +1373,34 @@ bool ExifMetadatFormatter::IsForbiddenValue(const std::string &value)
 }
 
 std::multimap<std::string, std::string> ExifMetadatFormatter::valueTemplateConfig = {
-    {"ExposureTime", "(\\d+/\\d+) sec\\."},
-    {"ExposureTime", "(\\d+\\.\\d+|\\d+) sec\\."},
-    {"FNumber", "f/(\\d+\\.\\d+)"},
-    {"ApertureValue", "(\\d+\\.\\d+) EV \\(f/\\d+\\.\\d+\\)"},
-    {"ExposureBiasValue", "(\\d+\\.\\d+) EV"},
-    {"FocalLength", "(\\d+\\.\\d+) mm"},
-    {"ShutterSpeedValue", "(\\d+\\.\\d+) EV \\(\\d+/\\d+ sec\\.\\)"},
-    {"BrightnessValue", "(\\d+\\.\\d+) EV \\(\\d+\\.\\d+ cd/m\\^\\d+\\)"},
-    {"MaxApertureValue", "(\\d+\\.\\d+) EV \\(f/\\d+\\.\\d+\\)"},
-    {"SubjectDistance", "(\\d+\\.\\d+) m"},
-    {"SubjectArea", "\\(x,y\\) = \\((\\d+,\\d+)\\)"},
-    {"ExifVersion", "Exif Version ([0-9]{1,2}\\.[0-9]{1,2})"},
-    {"FlashpixVersion", "FlashPix Version ([0-9]{1,2}\\.[0-9]{1,2})"},
-    {"Copyright", "^(.*) \\(Photographer\\) \\- \\[None\\] \\(Editor\\)$"},
+    { "ExposureTime", "(\\d+/\\d+) sec\\." },
+    { "ExposureTime", "(\\d+\\.\\d+|\\d+) sec\\." },
+    { "FNumber", "f/(\\d+\\.\\d+)" },
+    { "ApertureValue", "(\\d+\\.\\d+) EV \\(f/\\d+\\.\\d+\\)" },
+    { "ExposureBiasValue", "(\\d+\\.\\d+) EV" },
+    { "FocalLength", "(\\d+\\.\\d+) mm" },
+    { "ShutterSpeedValue", "(\\d+\\.\\d+) EV \\(\\d+/\\d+ sec\\.\\)" },
+    { "BrightnessValue", "(\\d+\\.\\d+) EV \\(\\d+\\.\\d+ cd/m\\^\\d+\\)" },
+    { "MaxApertureValue", "(\\d+\\.\\d+) EV \\(f/\\d+\\.\\d+\\)" },
+    { "SubjectDistance", "(\\d+\\.\\d+) m" },
+    { "SubjectArea", "\\(x,y\\) = \\((\\d+,\\d+)\\)" },
+    { "ExifVersion", "Exif Version ([0-9]{1,2}\\.[0-9]{1,2})" },
+    { "FlashpixVersion", "FlashPix Version ([0-9]{1,2}\\.[0-9]{1,2})" },
+    { "Copyright", "^(.*) \\(Photographer\\) \\- \\[None\\] \\(Editor\\)$" },
 };
 
-void ExifMetadatFormatter::ExtractValue(const std::string &keyName, std::string &value)
+void ExifMetadatFormatter::ExtractValue(const std::string& keyName, std::string& value)
 {
     auto it = ExifMetadatFormatter::valueTemplateConfig.find(keyName);
     if (it == ExifMetadatFormatter::valueTemplateConfig.end()) {
         return;
     }
     for (; it != ExifMetadatFormatter::valueTemplateConfig.end() &&
-        it != ExifMetadatFormatter::valueTemplateConfig.upper_bound(keyName);
-        it++) {
+           it != ExifMetadatFormatter::valueTemplateConfig.upper_bound(keyName);
+         it++) {
         std::regex pattern(it->second);
         for (std::sregex_iterator i = std::sregex_iterator(value.begin(), value.end(), pattern);
-            i != std::sregex_iterator();
-            ++i) {
+             i != std::sregex_iterator(); ++i) {
             std::smatch match = *i;
             std::string subStr = match[1].str();
             if (!subStr.empty()) {
@@ -1390,7 +1411,7 @@ void ExifMetadatFormatter::ExtractValue(const std::string &keyName, std::string 
 }
 
 // validate value format. For example BitPerSample the value format should be 9 9 9 or 9,9,9
-int32_t ExifMetadatFormatter::ConvertValueFormat(const std::string &keyName, std::string &value)
+int32_t ExifMetadatFormatter::ConvertValueFormat(const std::string& keyName, std::string& value)
 {
     if (IsSensitiveInfo(keyName)) {
         IMAGE_LOGD("ConvertValueFormat keyName is [%{public}s].", keyName.c_str());
@@ -1407,8 +1428,8 @@ int32_t ExifMetadatFormatter::ConvertValueFormat(const std::string &keyName, std
 
     // get first iterator according to keyName
     for (; it != ExifMetadatFormatter::valueFormatConvertConfig.end() &&
-        it != ExifMetadatFormatter::valueFormatConvertConfig.upper_bound(keyName);
-        it++) {
+           it != ExifMetadatFormatter::valueFormatConvertConfig.upper_bound(keyName);
+         it++) {
         IMAGE_LOGD("Validating value format in loop. Key: %{public}s, Regex: %{public}s", (it->first).c_str(),
             (it->second).second.c_str());
         auto func = (it->second).first;
@@ -1426,20 +1447,20 @@ int32_t ExifMetadatFormatter::ConvertValueFormat(const std::string &keyName, std
     return Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
 }
 
-bool ExifMetadatFormatter::IsKeySupported(const std::string &keyName)
+bool ExifMetadatFormatter::IsKeySupported(const std::string& keyName)
 {
     auto wit = READ_WRITE_KEYS.find(keyName);
     auto rit = READ_ONLY_KEYS.find(keyName);
     return (wit != READ_WRITE_KEYS.end() || rit != READ_ONLY_KEYS.end());
 }
 
-bool ExifMetadatFormatter::IsModifyAllowed(const std::string &keyName)
+bool ExifMetadatFormatter::IsModifyAllowed(const std::string& keyName)
 {
     auto it = READ_WRITE_KEYS.find(keyName);
     return (it != READ_WRITE_KEYS.end());
 }
 
-std::pair<int32_t, std::string> ExifMetadatFormatter::Format(const std::string &keyName, const std::string &value)
+std::pair<int32_t, std::string> ExifMetadatFormatter::Format(const std::string& keyName, const std::string& value)
 {
     if (IsSensitiveInfo(keyName)) {
         IMAGE_LOGD("Processing. Key: %{public}s.", keyName.c_str());
@@ -1481,7 +1502,7 @@ std::pair<int32_t, std::string> ExifMetadatFormatter::Format(const std::string &
     return std::make_pair(Media::SUCCESS, tmpValue);
 }
 
-static bool StrToDouble(const std::string &value, double &output)
+static bool StrToDouble(const std::string& value, double& output)
 {
     if (value.empty()) {
         return false;
@@ -1502,7 +1523,7 @@ static bool StrToDouble(const std::string &value, double &output)
     return true;
 }
 
-static bool ValidLatLong(const std::string &key, const std::string &value)
+static bool ValidLatLong(const std::string& key, const std::string& value)
 {
     IMAGE_LOGD("ValidLatLong key is %{public}s", key.c_str());
 
@@ -1535,7 +1556,7 @@ static bool ValidLatLong(const std::string &key, const std::string &value)
     return true;
 }
 
-static bool IsUint16(const std::string &s)
+static bool IsUint16(const std::string& s)
 {
     std::istringstream iss(s);
     uint16_t num;
@@ -1544,7 +1565,7 @@ static bool IsUint16(const std::string &s)
 }
 
 // exif validation portal
-int32_t ExifMetadatFormatter::Validate(const std::string &keyName, const std::string &value)
+int32_t ExifMetadatFormatter::Validate(const std::string& keyName, const std::string& value)
 {
     if (IsSensitiveInfo(keyName)) {
         IMAGE_LOGD("Validating. Key: %{public}s", keyName.c_str());
@@ -1557,14 +1578,12 @@ int32_t ExifMetadatFormatter::Validate(const std::string &keyName, const std::st
         return result.first;
     }
 
-    if ((keyName == "GPSLatitude" || keyName == "GPSLongitude") &&
-        !ValidLatLong(keyName, result.second)) {
+    if ((keyName == "GPSLatitude" || keyName == "GPSLongitude") && !ValidLatLong(keyName, result.second)) {
         IMAGE_LOGE("Validating GPSLatLong Error");
         return ERR_MEDIA_VALUE_INVALID;
     }
 
-    if ((UINT16_KEYS.find(keyName) != UINT16_KEYS.end()) &&
-        !IsUint16(result.second)) {
+    if ((UINT16_KEYS.find(keyName) != UINT16_KEYS.end()) && !IsUint16(result.second)) {
         IMAGE_LOGE("Validating uint16 Error %{public}s", result.second.c_str());
         return ERR_MEDIA_VALUE_INVALID;
     }
@@ -1572,7 +1591,7 @@ int32_t ExifMetadatFormatter::Validate(const std::string &keyName, const std::st
     return result.first;
 }
 
-bool ExifMetadatFormatter::IsSensitiveInfo(const std::string &keyName)
+bool ExifMetadatFormatter::IsSensitiveInfo(const std::string& keyName)
 {
     std::regex pattern(SENSITIVE_REGEX, std::regex::icase);
     return std::regex_search(keyName, pattern);

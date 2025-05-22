@@ -27,9 +27,9 @@ namespace NetStack {
 namespace TlsSocketServer {
 static constexpr std::string_view PARSE_ERROR = "data is not int";
 
-TLSServerCloseContext::TLSServerCloseContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TLSServerCloseContext::TLSServerCloseContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TLSServerCloseContext::ParseParams(napi_value *params, size_t paramsCount)
+void TLSServerCloseContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     if (!CheckParamsType(params, paramsCount)) {
         return;
@@ -45,7 +45,7 @@ void TLSServerCloseContext::ParseParams(napi_value *params, size_t paramsCount)
     SetParseOK(true);
 }
 
-bool TLSServerCloseContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TLSServerCloseContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == TlsSocket::PARAM_JUST_CALLBACK) {
         if (NapiUtils::GetValueType(GetEnv(), params[TlsSocket::ARG_INDEX_0]) != napi_function) {

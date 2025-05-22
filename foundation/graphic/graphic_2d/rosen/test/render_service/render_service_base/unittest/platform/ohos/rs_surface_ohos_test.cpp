@@ -87,7 +87,7 @@ HWTEST_F(RSSurfaceOhosTest, ConvertToOhosSurface_Test, TestSize.Level1)
     RSSurfaceConverter* rsSurfaceCnvrt = new RSSurfaceConverter();
     ASSERT_NE(rsSurfaceCnvrt, nullptr);
 #ifdef ROSEN_OHOS
-        auto surface = rsSurfaceCnvrt->ConvertToOhosSurface(nullptr);
+    auto surface = rsSurfaceCnvrt->ConvertToOhosSurface(nullptr);
 #endif
     delete rsSurfaceCnvrt;
 }

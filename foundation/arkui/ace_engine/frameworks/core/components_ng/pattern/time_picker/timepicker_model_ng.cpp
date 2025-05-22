@@ -105,7 +105,7 @@ void TimePickerModelNG::CreateTimePicker(RefPtr<PickerTheme> pickerTheme, bool h
         layoutProperty->UpdateLayoutWeight(1);
         auto language = AceApplicationInfo::GetInstance().GetLanguage();
         language == "ug" ? stackMinuteNode->MountToParent(timePickerNode, 0)
-                            : stackMinuteNode->MountToParent(timePickerNode);
+                         : stackMinuteNode->MountToParent(timePickerNode);
     }
     timePickerRowPattern->SetHasSecond(hasSecond);
     stack->Push(timePickerNode);
@@ -232,8 +232,8 @@ void TimePickerModelNG::SetHour24(bool isUseMilitaryTime)
     timePickerRowPattern->SetHour24(isUseMilitaryTime);
 }
 
-void TimePickerModelNG::SetDateTimeOptions(ZeroPrefixType& hourType,
-    ZeroPrefixType& minuteType, ZeroPrefixType& secondType)
+void TimePickerModelNG::SetDateTimeOptions(
+    ZeroPrefixType& hourType, ZeroPrefixType& minuteType, ZeroPrefixType& secondType)
 {
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     CHECK_NULL_VOID(frameNode);
@@ -286,11 +286,11 @@ void TimePickerModelNG::SetDisappearTextStyle(const RefPtr<PickerTheme>& theme, 
     CHECK_NULL_VOID(theme);
     auto disappearStyle = theme->GetDisappearOptionStyle();
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(disappearStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         TimePickerLayoutProperty, DisappearColor, value.textColor.value_or(disappearStyle.GetTextColor()));
@@ -309,8 +309,8 @@ void TimePickerModelNG::SetNormalTextStyle(const RefPtr<PickerTheme>& theme, con
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
         ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, Color, value.textColor.value_or(normalStyle.GetTextColor()));
     ACE_UPDATE_LAYOUT_PROPERTY(
@@ -326,11 +326,11 @@ void TimePickerModelNG::SetSelectedTextStyle(const RefPtr<PickerTheme>& theme, c
     CHECK_NULL_VOID(theme);
     auto selectedStyle = theme->GetOptionStyle(true, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(value.fontSize.value()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(value.fontSize.value()));
     } else {
-        ACE_UPDATE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(selectedStyle.GetFontSize()));
+        ACE_UPDATE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()));
     }
     ACE_UPDATE_LAYOUT_PROPERTY(
         TimePickerLayoutProperty, SelectedColor, value.textColor.value_or(selectedStyle.GetTextColor()));
@@ -481,24 +481,18 @@ void TimePickerModelNG::SetDisappearTextStyle(
     auto disappearStyle = theme->GetDisappearOptionStyle();
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TimePickerLayoutProperty, DisappearFontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+            TimePickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TimePickerLayoutProperty, DisappearFontSize,
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearFontSize,
             ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, DisappearColor,
-        value.textColor.value_or(disappearStyle.GetTextColor()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, DisappearWeight,
+        TimePickerLayoutProperty, DisappearColor, value.textColor.value_or(disappearStyle.GetTextColor()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearWeight,
         value.fontWeight.value_or(disappearStyle.GetFontWeight()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, DisappearFontFamily,
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearFontFamily,
         value.fontFamily.value_or(disappearStyle.GetFontFamilies()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, DisappearFontStyle,
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearFontStyle,
         value.fontStyle.value_or(disappearStyle.GetFontStyle()), frameNode);
 }
 void TimePickerModelNG::SetNormalTextStyle(
@@ -507,11 +501,11 @@ void TimePickerModelNG::SetNormalTextStyle(
     CHECK_NULL_VOID(theme);
     auto normalStyle = theme->GetOptionStyle(false, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, FontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontSize,
-            ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TimePickerLayoutProperty, Color, value.textColor.value_or(normalStyle.GetTextColor()), frameNode);
@@ -529,21 +523,16 @@ void TimePickerModelNG::SetSelectedTextStyle(
     auto selectedStyle = theme->GetOptionStyle(true, false);
     if (value.fontSize.has_value() && value.fontSize->IsValid()) {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TimePickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(value.fontSize.value()), frameNode);
+            TimePickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(value.fontSize.value()), frameNode);
     } else {
         ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-            TimePickerLayoutProperty, SelectedFontSize,
-            ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
+            TimePickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
     }
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, SelectedColor,
-        value.textColor.value_or(selectedStyle.GetTextColor()), frameNode);
+        TimePickerLayoutProperty, SelectedColor, value.textColor.value_or(selectedStyle.GetTextColor()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, SelectedWeight,
-        value.fontWeight.value_or(selectedStyle.GetFontWeight()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, SelectedFontFamily,
+        TimePickerLayoutProperty, SelectedWeight, value.fontWeight.value_or(selectedStyle.GetFontWeight()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedFontFamily,
         value.fontFamily.value_or(selectedStyle.GetFontFamilies()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TimePickerLayoutProperty, SelectedFontStyle, value.fontStyle.value_or(selectedStyle.GetFontStyle()), frameNode);
@@ -552,8 +541,8 @@ void TimePickerModelNG::SetSelectedTextStyle(
 void TimePickerModelNG::SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const RefPtr<PickerTheme>& pickerTheme)
 {
     auto selectedStyle = pickerTheme->GetOptionStyle(true, false);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedFontSize,
-        ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+        TimePickerLayoutProperty, SelectedFontSize, ConvertFontScaleValue(selectedStyle.GetFontSize()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedColor, selectedStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, SelectedWeight, selectedStyle.GetFontWeight(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
@@ -563,10 +552,8 @@ void TimePickerModelNG::SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const
 
     auto disappearStyle = pickerTheme->GetDisappearOptionStyle();
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, DisappearFontSize,
-        ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
-        TimePickerLayoutProperty, DisappearColor, disappearStyle.GetTextColor(), frameNode);
+        TimePickerLayoutProperty, DisappearFontSize, ConvertFontScaleValue(disappearStyle.GetFontSize()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, DisappearColor, disappearStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
         TimePickerLayoutProperty, DisappearWeight, disappearStyle.GetFontWeight(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(
@@ -575,8 +562,8 @@ void TimePickerModelNG::SetDefaultAttributes(RefPtr<FrameNode>& frameNode, const
         TimePickerLayoutProperty, DisappearFontStyle, disappearStyle.GetFontStyle(), frameNode);
 
     auto normalStyle = pickerTheme->GetOptionStyle(false, false);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontSize,
-        ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+        TimePickerLayoutProperty, FontSize, ConvertFontScaleValue(normalStyle.GetFontSize()), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, Color, normalStyle.GetTextColor(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, Weight, normalStyle.GetFontWeight(), frameNode);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, FontFamily, normalStyle.GetFontFamilies(), frameNode);
@@ -608,21 +595,21 @@ void TimePickerModelNG::SetHour24(FrameNode* frameNode, bool isUseMilitaryTime)
     timePickerRowPattern->SetHour24(isUseMilitaryTime);
 }
 
-void TimePickerModelNG::SetDateTimeOptions(FrameNode* frameNode, ZeroPrefixType& hourType,
-    ZeroPrefixType& minuteType, ZeroPrefixType& secondType)
+void TimePickerModelNG::SetDateTimeOptions(
+    FrameNode* frameNode, ZeroPrefixType& hourType, ZeroPrefixType& minuteType, ZeroPrefixType& secondType)
 {
     CHECK_NULL_VOID(frameNode);
     auto timePickerRowPattern = frameNode->GetPattern<TimePickerRowPattern>();
     timePickerRowPattern->SetPrefixHour(hourType);
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, PrefixHour, static_cast<int32_t>(hourType), frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, PrefixMinute,
-        static_cast<int32_t>(minuteType), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+        TimePickerLayoutProperty, PrefixMinute, static_cast<int32_t>(minuteType), frameNode);
     if (timePickerRowPattern->GetHasSecond()) {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, PrefixSecond,
-            static_cast<int32_t>(secondType), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, PrefixSecond, static_cast<int32_t>(secondType), frameNode);
     } else {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(TimePickerLayoutProperty, PrefixSecond,
-            static_cast<int32_t>(ZeroPrefixType::OFF), frameNode);
+        ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+            TimePickerLayoutProperty, PrefixSecond, static_cast<int32_t>(ZeroPrefixType::OFF), frameNode);
     }
 }
 
@@ -635,17 +622,16 @@ PickerTextStyle TimePickerModelNG::getDisappearTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetDisappearOptionStyle();
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        TimePickerLayoutProperty, DisappearFontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, DisappearFontSize,
+        pickerTextStyle.fontSize, frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TimePickerLayoutProperty, DisappearColor, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TimePickerLayoutProperty, DisappearWeight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, DisappearFontFamily,
-        pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, DisappearFontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TimePickerLayoutProperty, DisappearFontFamily, pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TimePickerLayoutProperty, DisappearFontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 
@@ -658,17 +644,16 @@ PickerTextStyle TimePickerModelNG::getNormalTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetOptionStyle(false, false);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        TimePickerLayoutProperty, FontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, FontSize, pickerTextStyle.fontSize,
+        frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TimePickerLayoutProperty, Color, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TimePickerLayoutProperty, Weight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, FontFamily,
-        pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, FontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TimePickerLayoutProperty, FontFamily, pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TimePickerLayoutProperty, FontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 
@@ -681,17 +666,16 @@ PickerTextStyle TimePickerModelNG::getSelectedTextStyle(FrameNode* frameNode)
     auto theme = context->GetTheme<PickerTheme>();
     CHECK_NULL_RETURN(theme, pickerTextStyle);
     auto style = theme->GetOptionStyle(true, false);
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
-        TimePickerLayoutProperty, SelectedFontSize, pickerTextStyle.fontSize, frameNode,
-        ConvertFontScaleValue(style.GetFontSize()));
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, SelectedFontSize,
+        pickerTextStyle.fontSize, frameNode, ConvertFontScaleValue(style.GetFontSize()));
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TimePickerLayoutProperty, SelectedColor, pickerTextStyle.textColor, frameNode, style.GetTextColor());
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
         TimePickerLayoutProperty, SelectedWeight, pickerTextStyle.fontWeight, frameNode, style.GetFontWeight());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, SelectedFontFamily,
-        pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(TimePickerLayoutProperty, SelectedFontStyle,
-        pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TimePickerLayoutProperty, SelectedFontFamily, pickerTextStyle.fontFamily, frameNode, style.GetFontFamilies());
+    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(
+        TimePickerLayoutProperty, SelectedFontStyle, pickerTextStyle.fontStyle, frameNode, style.GetFontStyle());
     return pickerTextStyle;
 }
 

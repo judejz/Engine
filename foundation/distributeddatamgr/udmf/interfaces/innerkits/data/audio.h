@@ -23,7 +23,7 @@ namespace UDMF {
 class API_EXPORT Audio : public File {
 public:
     Audio();
-    explicit Audio(const std::string &uri);
+    explicit Audio(const std::string& uri);
     Audio(UDType type, ValueType value);
 };
 } // namespace UDMF

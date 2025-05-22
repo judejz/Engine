@@ -22,9 +22,9 @@
 #include "napi_utils.h"
 
 namespace OHOS::NetStack::Socket {
-TcpSendContext::TcpSendContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+TcpSendContext::TcpSendContext(napi_env env, EventManager* manager) : BaseContext(env, manager) {}
 
-void TcpSendContext::ParseParams(napi_value *params, size_t paramsCount)
+void TcpSendContext::ParseParams(napi_value* params, size_t paramsCount)
 {
     bool valid = CheckParamsType(params, paramsCount);
     if (!valid) {
@@ -66,7 +66,7 @@ int TcpSendContext::GetSocketFd() const
     return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
 }
 
-bool TcpSendContext::CheckParamsType(napi_value *params, size_t paramsCount)
+bool TcpSendContext::CheckParamsType(napi_value* params, size_t paramsCount)
 {
     if (paramsCount == PARAM_JUST_OPTIONS) {
         return NapiUtils::GetValueType(GetEnv(), params[0]) == napi_object;
@@ -94,7 +94,7 @@ bool TcpSendContext::GetData(napi_value udpSendOptions)
 
     if (NapiUtils::ValueIsArrayBuffer(GetEnv(), jsData)) {
         size_t length = 0;
-        void *data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), jsData, &length);
+        void* data = NapiUtils::GetInfoFromArrayBufferValue(GetEnv(), jsData, &length);
         if (data == nullptr) {
             NETSTACK_LOGE("arraybuffer data is empty");
             return true;
@@ -136,7 +136,7 @@ std::string TcpSendContext::GetErrorMessage() const
     ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
     return errMessage;
 #else
-    char err[MAX_ERR_NUM] = {0};
+    char err[MAX_ERR_NUM] = { 0 };
     (void)strerror_r(errCode, err, MAX_ERR_NUM);
     return err;
 #endif

@@ -48,38 +48,38 @@ napi_value SystemDefinedFormNapi::New(napi_env env, napi_callback_info info)
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
 
-    auto *sdForm = new (std::nothrow) SystemDefinedFormNapi();
+    auto* sdForm = new (std::nothrow) SystemDefinedFormNapi();
     ASSERT_ERR(ctxt->env, sdForm != nullptr, Status::E_ERROR, "no memory for system defined form!");
     sdForm->value_ = std::make_shared<SystemDefinedForm>();
     ASSERT_CALL(env, napi_wrap(env, ctxt->self, sdForm, Destructor, nullptr, nullptr), sdForm);
     return ctxt->self;
 }
 
-void SystemDefinedFormNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out)
+void SystemDefinedFormNapi::NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value& out)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     ASSERT_CALL_VOID(env, napi_new_instance(env, Constructor(env), 0, nullptr, &out));
-    auto *sdForm = new (std::nothrow) SystemDefinedFormNapi();
+    auto* sdForm = new (std::nothrow) SystemDefinedFormNapi();
     ASSERT_ERR_VOID(env, sdForm != nullptr, Status::E_ERROR, "no memory for system defined form!");
     sdForm->value_ = std::static_pointer_cast<SystemDefinedForm>(in);
     ASSERT_CALL_DELETE(env, napi_wrap(env, out, sdForm, Destructor, nullptr, nullptr), sdForm);
 }
 
-void SystemDefinedFormNapi::Destructor(napi_env env, void *data, void *hint)
+void SystemDefinedFormNapi::Destructor(napi_env env, void* data, void* hint)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi finalize.");
-    auto *sdForm = static_cast<SystemDefinedFormNapi *>(data);
+    auto* sdForm = static_cast<SystemDefinedFormNapi*>(data);
     ASSERT_VOID(sdForm != nullptr, "finalize null!");
     delete sdForm;
 }
 
-SystemDefinedFormNapi *SystemDefinedFormNapi::GetSystemDefinedForm(
+SystemDefinedFormNapi* SystemDefinedFormNapi::GetSystemDefinedForm(
     napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt)
 {
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     ctxt->GetCbInfoSync(env, info);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    return static_cast<SystemDefinedFormNapi *>(ctxt->native);
+    return static_cast<SystemDefinedFormNapi*>(ctxt->native);
 }
 
 napi_value SystemDefinedFormNapi::GetFormId(napi_env env, napi_callback_info info)
@@ -87,8 +87,7 @@ napi_value SystemDefinedFormNapi::GetFormId(napi_env env, napi_callback_info inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto sdForm = GetSystemDefinedForm(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, sdForm->value_->GetFormId(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set form id failed!");
     return ctxt->output;
@@ -99,18 +98,17 @@ napi_value SystemDefinedFormNapi::SetFormId(napi_env env, napi_callback_info inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     int32_t formId = 0;
-    auto input = [env, ctxt, &formId](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &formId](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], formId);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter formId type must be number");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter formId type must be number");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto sdForm = static_cast<SystemDefinedFormNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto sdForm = static_cast<SystemDefinedFormNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     sdForm->value_->SetFormId(formId);
     return nullptr;
 }
@@ -120,8 +118,7 @@ napi_value SystemDefinedFormNapi::GetFormName(napi_env env, napi_callback_info i
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto sdForm = GetSystemDefinedForm(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, sdForm->value_->GetFormName(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set form name failed!");
     return ctxt->output;
@@ -132,18 +129,17 @@ napi_value SystemDefinedFormNapi::SetFormName(napi_env env, napi_callback_info i
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string formName;
-    auto input = [env, ctxt, &formName](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &formName](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], formName);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter formName type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter formName type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto sdForm = static_cast<SystemDefinedFormNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto sdForm = static_cast<SystemDefinedFormNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     sdForm->value_->SetFormName(formName);
     return nullptr;
 }
@@ -153,8 +149,7 @@ napi_value SystemDefinedFormNapi::GetBundleName(napi_env env, napi_callback_info
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto sdForm = GetSystemDefinedForm(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, sdForm->value_->GetBundleName(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set bundle name failed!");
     return ctxt->output;
@@ -165,18 +160,17 @@ napi_value SystemDefinedFormNapi::SetBundleName(napi_env env, napi_callback_info
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string bundleName;
-    auto input = [env, ctxt, &bundleName](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &bundleName](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], bundleName);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter bundleName type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter bundleName type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto sdForm = static_cast<SystemDefinedFormNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto sdForm = static_cast<SystemDefinedFormNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     sdForm->value_->SetBundleName(bundleName);
     return nullptr;
 }
@@ -186,8 +180,7 @@ napi_value SystemDefinedFormNapi::GetAbilityName(napi_env env, napi_callback_inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto sdForm = GetSystemDefinedForm(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, sdForm->value_->GetAbilityName(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set ability name failed!");
     return ctxt->output;
@@ -198,18 +191,17 @@ napi_value SystemDefinedFormNapi::SetAbilityName(napi_env env, napi_callback_inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string abilityName;
-    auto input = [env, ctxt, &abilityName](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &abilityName](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], abilityName);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter abilityName type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter abilityName type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto sdForm = static_cast<SystemDefinedFormNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto sdForm = static_cast<SystemDefinedFormNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     sdForm->value_->SetAbilityName(abilityName);
     return nullptr;
 }
@@ -219,8 +211,7 @@ napi_value SystemDefinedFormNapi::GetModule(napi_env env, napi_callback_info inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     auto sdForm = GetSystemDefinedForm(env, info, ctxt);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     ctxt->status = NapiDataUtils::SetValue(env, sdForm->value_->GetModule(), ctxt->output);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, "set module failed!");
     return ctxt->output;
@@ -231,18 +222,17 @@ napi_value SystemDefinedFormNapi::SetModule(napi_env env, napi_callback_info inf
     LOG_DEBUG(UDMF_KITS_NAPI, "SystemDefinedFormNapi");
     auto ctxt = std::make_shared<ContextBase>();
     std::string module;
-    auto input = [env, ctxt, &module](size_t argc, napi_value *argv) {
-        ASSERT_BUSINESS_ERR(ctxt, argc >= 1,
-            Status::E_INVALID_PARAMETERS, "Parameter error: Mandatory parameters are left unspecified");
+    auto input = [env, ctxt, &module](size_t argc, napi_value* argv) {
+        ASSERT_BUSINESS_ERR(ctxt, argc >= 1, Status::E_INVALID_PARAMETERS,
+            "Parameter error: Mandatory parameters are left unspecified");
         ctxt->status = NapiDataUtils::GetValue(env, argv[0], module);
-        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok,
-            Status::E_INVALID_PARAMETERS, "Parameter error: parameter module type must be string");
+        ASSERT_BUSINESS_ERR(ctxt, ctxt->status == napi_ok, Status::E_INVALID_PARAMETERS,
+            "Parameter error: parameter module type must be string");
     };
     ctxt->GetCbInfoSync(env, info, input);
     ASSERT_ERR(ctxt->env, ctxt->status == napi_ok, Status::E_ERROR, ctxt->error);
-    auto sdForm = static_cast<SystemDefinedFormNapi *>(ctxt->native);
-    ASSERT_ERR(
-        ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
+    auto sdForm = static_cast<SystemDefinedFormNapi*>(ctxt->native);
+    ASSERT_ERR(ctxt->env, (sdForm != nullptr && sdForm->value_ != nullptr), Status::E_ERROR, "invalid object!");
     sdForm->value_->SetModule(module);
     return nullptr;
 }

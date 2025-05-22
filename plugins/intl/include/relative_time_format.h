@@ -47,11 +47,11 @@ namespace Global {
 namespace I18n {
 class RelativeTimeFormat {
 public:
-    RelativeTimeFormat(const std::vector<std::string> &localeTag, std::map<std::string, std::string> &configs);
+    RelativeTimeFormat(const std::vector<std::string>& localeTag, std::map<std::string, std::string>& configs);
     virtual ~RelativeTimeFormat();
-    std::string Format(double number, const std::string &unit);
-    void FormatToParts(double number, const std::string &unit, std::vector<std::vector<std::string>> &timeVector);
-    void GetResolvedOptions(std::map<std::string, std::string> &map);
+    std::string Format(double number, const std::string& unit);
+    void FormatToParts(double number, const std::string& unit, std::vector<std::vector<std::string>>& timeVector);
+    void GetResolvedOptions(std::map<std::string, std::string>& map);
 
 private:
     icu::Locale locale;
@@ -66,12 +66,12 @@ private:
     static std::unordered_map<std::string, URelativeDateTimeUnit> relativeUnits;
     static std::unordered_map<std::string, UDateRelativeDateTimeFormatterStyle> relativeFormatStyle;
     static std::unordered_map<std::string, std::string> defaultFormatStyle;
-    void InsertInfo(std::vector<std::vector<std::string>> &timeVector, const std::string &unit, bool isInteger,
-        const std::string &value);
-    void ProcessIntegerField(const std::map<size_t, size_t> &indexMap,
-        std::vector<std::vector<std::string>> &timeVector, size_t &startIndex, const std::string &unit,
-        const std::string &result);
-    void ParseConfigs(std::map<std::string, std::string> &configs);
+    void InsertInfo(std::vector<std::vector<std::string>>& timeVector, const std::string& unit, bool isInteger,
+        const std::string& value);
+    void ProcessIntegerField(const std::map<size_t, size_t>& indexMap,
+        std::vector<std::vector<std::string>>& timeVector, size_t& startIndex, const std::string& unit,
+        const std::string& result);
+    void ParseConfigs(std::map<std::string, std::string>& configs);
     void SetDefaultStyle();
 };
 } // namespace I18n

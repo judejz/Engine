@@ -77,14 +77,14 @@ static int IsAllPath(FileInfo& srcFile, FileInfo& destFile)
         return errCode.value();
     }
 #else
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> copyfile_req = {
-        new (nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> copyfile_req = { new (nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!copyfile_req) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
     }
-    int ret = uv_fs_copyfile(nullptr, copyfile_req.get(), srcFile.path.get(), destFile.path.get(),
-                             UV_FS_COPYFILE_FICLONE, nullptr);
+    int ret = uv_fs_copyfile(
+        nullptr, copyfile_req.get(), srcFile.path.get(), destFile.path.get(), UV_FS_COPYFILE_FICLONE, nullptr);
     if (ret < 0) {
         LOGE("Failed to copy file when all parameters are paths");
         return ret;
@@ -95,8 +95,8 @@ static int IsAllPath(FileInfo& srcFile, FileInfo& destFile)
 
 static int SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, struct stat& statbf)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> sendfile_req = {
-        new (nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> sendfile_req = { new (nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!sendfile_req) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -104,8 +104,8 @@ static int SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, struct stat& statbf
     int64_t offset = 0;
     size_t size = static_cast<size_t>(statbf.st_size);
     while (size > 0) {
-        int ret = uv_fs_sendfile(nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(),
-            offset, MAX_SIZE, nullptr);
+        int ret = uv_fs_sendfile(
+            nullptr, sendfile_req.get(), destFdg.fdg->GetFD(), srcFdg.fdg->GetFD(), offset, MAX_SIZE, nullptr);
         if (ret < 0) {
             LOGE("Failed to sendfile by ret : %{public}d", ret);
             return ret;
@@ -125,8 +125,8 @@ static int SendFileCore(FileInfo& srcFdg, FileInfo& destFdg, struct stat& statbf
 
 static int TruncateCore(const FileInfo& fileInfo)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> ftruncate_req = {
-        new (nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> ftruncate_req = { new (nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!ftruncate_req) {
         LOGE("Failed to request heap memory.");
         return 1;
@@ -141,8 +141,8 @@ static int TruncateCore(const FileInfo& fileInfo)
 
 static int OpenCore(FileInfo& fileInfo, const int flags, const int mode)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = {
-        new (nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> open_req = { new (nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!open_req) {
         LOGE("Failed to request heap memory.");
         return 1;
@@ -175,8 +175,7 @@ static int OpenFile(FileInfo& srcFile, FileInfo& destFile)
         return errno;
     }
     if (destFile.isPath) {
-        auto openResult = OpenCore(destFile, UV_FS_O_RDWR | UV_FS_O_CREAT |
-            UV_FS_O_TRUNC, statbf.st_mode);
+        auto openResult = OpenCore(destFile, UV_FS_O_RDWR | UV_FS_O_CREAT | UV_FS_O_TRUNC, statbf.st_mode);
         if (openResult) {
             return openResult;
         }
@@ -250,5 +249,5 @@ int CopyFileImpl::CopyFile(int32_t src, int32_t dest, int mode)
     return OpenFile(srcFileInfo, destFileInfo);
 }
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS

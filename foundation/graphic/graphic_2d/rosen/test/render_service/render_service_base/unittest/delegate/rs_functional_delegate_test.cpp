@@ -46,7 +46,7 @@ void RSFunctionalDelegateTest::TearDown() {}
 HWTEST_F(RSFunctionalDelegateTest, Repaint001, TestSize.Level1)
 {
     int callback = 1;
-    rsfunctionaldelegate_->SetRepaintCallback([&](){callback = 2;});
+    rsfunctionaldelegate_->SetRepaintCallback([&]() { callback = 2; });
     rsfunctionaldelegate_->Repaint();
     ASSERT_EQ(callback, 2);
 }

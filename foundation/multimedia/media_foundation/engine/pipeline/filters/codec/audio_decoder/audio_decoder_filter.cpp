@@ -26,7 +26,7 @@ namespace {
 constexpr uint32_t DEFAULT_IN_BUFFER_POOL_SIZE = 5;
 constexpr uint32_t DEFAULT_OUT_BUFFER_POOL_SIZE = 5;
 constexpr int32_t MAX_SAMPLE_PER_FRAME = 10240; // 10240 set max samples per frame
-};
+};                                              // namespace
 
 namespace OHOS {
 namespace Media {
@@ -63,8 +63,8 @@ ErrorCode AudioDecoderFilter::Prepare()
 {
     MEDIA_LOG_I("audio decoder prepare called.");
 #ifndef OHOH_LITE
-    codecMode_->SetBufferPoolSize(static_cast<uint32_t>(DEFAULT_IN_BUFFER_POOL_SIZE),
-                                  static_cast<uint32_t>(DEFAULT_OUT_BUFFER_POOL_SIZE));
+    codecMode_->SetBufferPoolSize(
+        static_cast<uint32_t>(DEFAULT_IN_BUFFER_POOL_SIZE), static_cast<uint32_t>(DEFAULT_OUT_BUFFER_POOL_SIZE));
 #endif
     (void)codecMode_->Prepare();
     return CodecFilterBase::Prepare();
@@ -79,19 +79,17 @@ ErrorCode AudioDecoderFilter::Stop()
 }
 
 bool AudioDecoderFilter::Negotiate(const std::string& inPort,
-                                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                   Plugin::Capability& negotiatedCap,
-                                   const Plugin::Meta& upstreamParams,
-                                   Plugin::Meta& downstreamParams)
+    const std::shared_ptr<const Plugin::Capability>& upstreamCap, Plugin::Capability& negotiatedCap,
+    const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
-    FALSE_RETURN_V(CodecFilterBase::Negotiate(inPort, upstreamCap, negotiatedCap, upstreamParams, downstreamParams),
-                   false);
+    FALSE_RETURN_V(
+        CodecFilterBase::Negotiate(inPort, upstreamCap, negotiatedCap, upstreamParams, downstreamParams), false);
     MEDIA_LOG_D("audio decoder negotiate end");
     return true;
 }
 
 bool AudioDecoderFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("audio decoder configure begin");
     FALSE_RETURN_V(CodecFilterBase::Configure(inPort, upstreamMeta, upstreamParams, downstreamParams), false);
@@ -146,21 +144,20 @@ std::vector<Capability::Key> AudioDecoderFilter::GetRequiredOutCapKeys()
     return capKey;
 }
 
-void AudioDecoderFilter::UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta,
-                                      std::shared_ptr<Plugin::Meta>& meta)
+void AudioDecoderFilter::UpdateParams(
+    const std::shared_ptr<const Plugin::Meta>& upMeta, std::shared_ptr<Plugin::Meta>& meta)
 {
     uint32_t samplesPerFrame = 0;
     if (GetPluginParameterLocked(Tag::AUDIO_SAMPLE_PER_FRAME, samplesPerFrame) != ErrorCode::SUCCESS) {
         MEDIA_LOG_W("Can't acquire samples per frame from decoder plugin: " PUBLIC_LOG_S, pluginInfo_->name.c_str());
         samplesPerFrame = MAX_SAMPLE_PER_FRAME;
     }
-    FALSE_LOG_MSG(meta->Set<Plugin::Tag::AUDIO_SAMPLE_PER_FRAME>(samplesPerFrame),
-                  "Set per sample frame failed.");
-    bool useStreamChannelParams {false};
+    FALSE_LOG_MSG(meta->Set<Plugin::Tag::AUDIO_SAMPLE_PER_FRAME>(samplesPerFrame), "Set per sample frame failed.");
+    bool useStreamChannelParams { false };
     auto iter = sinkParams_.Find(Plugin::Tag::AUDIO_OUTPUT_CHANNELS);
     if (iter != std::end(sinkParams_) && Plugin::Any::IsSameTypeWith<uint32_t>(iter->second)) {
         auto outputChannels = Plugin::AnyCast<uint32_t>(iter->second);
-        uint32_t upChannels {0};
+        uint32_t upChannels { 0 };
         FALSE_LOG(upMeta->Get<Plugin::Tag::AUDIO_CHANNELS>(upChannels));
         if (upChannels < outputChannels) {
             outputChannels = upChannels;
@@ -186,6 +183,6 @@ void AudioDecoderFilter::UpdateParams(const std::shared_ptr<const Plugin::Meta>&
         FALSE_LOG(meta->Set<Plugin::Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT>(outputChanLayout));
     }
 }
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS

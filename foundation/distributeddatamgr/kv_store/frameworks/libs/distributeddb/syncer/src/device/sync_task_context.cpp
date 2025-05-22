@@ -30,36 +30,20 @@
 
 namespace DistributedDB {
 std::mutex SyncTaskContext::synTaskContextSetLock_;
-std::set<ISyncTaskContext *> SyncTaskContext::synTaskContextSet_;
+std::set<ISyncTaskContext*> SyncTaskContext::synTaskContextSet_;
 
 namespace {
-    constexpr int NEGOTIATION_LIMIT = 2;
-    constexpr uint32_t SESSION_ID_MAX_VALUE = 0x8fffffffu;
-}
+constexpr int NEGOTIATION_LIMIT = 2;
+constexpr uint32_t SESSION_ID_MAX_VALUE = 0x8fffffffu;
+} // namespace
 
 SyncTaskContext::SyncTaskContext()
-    : syncOperation_(nullptr),
-      syncId_(0),
-      mode_(0),
-      isAutoSync_(false),
-      status_(0),
-      taskExecStatus_(0),
-      syncInterface_(nullptr),
-      communicator_(nullptr),
-      stateMachine_(nullptr),
-      requestSessionId_(0),
-      lastRequestSessionId_(0),
-      timeHelper_(nullptr),
-      remoteSoftwareVersion_(0),
-      remoteSoftwareVersionId_(0),
-      isCommNormal_(true),
-      taskErrCode_(E_OK),
-      syncTaskRetryStatus_(false),
-      isSyncRetry_(false),
-      negotiationCount_(0),
+    : syncOperation_(nullptr), syncId_(0), mode_(0), isAutoSync_(false), status_(0), taskExecStatus_(0),
+      syncInterface_(nullptr), communicator_(nullptr), stateMachine_(nullptr), requestSessionId_(0),
+      lastRequestSessionId_(0), timeHelper_(nullptr), remoteSoftwareVersion_(0), remoteSoftwareVersionId_(0),
+      isCommNormal_(true), taskErrCode_(E_OK), syncTaskRetryStatus_(false), isSyncRetry_(false), negotiationCount_(0),
       isAutoSubscribe_(false)
-{
-}
+{}
 
 SyncTaskContext::~SyncTaskContext()
 {
@@ -73,7 +57,7 @@ SyncTaskContext::~SyncTaskContext()
     communicator_ = nullptr;
 }
 
-int SyncTaskContext::AddSyncTarget(ISyncTarget *target)
+int SyncTaskContext::AddSyncTarget(ISyncTarget* target)
 {
     if (target == nullptr) {
         return -E_INVALID_ARGS;
@@ -167,8 +151,8 @@ void SyncTaskContext::Clear()
 int SyncTaskContext::RemoveSyncOperation(int syncId)
 {
     std::lock_guard<std::mutex> lock(targetQueueLock_);
-    auto iter = std::find_if(requestTargetQueue_.begin(), requestTargetQueue_.end(),
-        [syncId](const ISyncTarget *target) {
+    auto iter =
+        std::find_if(requestTargetQueue_.begin(), requestTargetQueue_.end(), [syncId](const ISyncTarget* target) {
             if (target == nullptr) {
                 return false;
             }
@@ -188,7 +172,7 @@ int SyncTaskContext::RemoveSyncOperation(int syncId)
 void SyncTaskContext::ClearSyncTarget()
 {
     std::lock_guard<std::mutex> lock(targetQueueLock_);
-    for (auto &requestTarget : requestTargetQueue_) {
+    for (auto& requestTarget : requestTargetQueue_) {
         if (requestTarget != nullptr) {
             delete requestTarget;
             requestTarget = nullptr;
@@ -196,7 +180,7 @@ void SyncTaskContext::ClearSyncTarget()
     }
     requestTargetQueue_.clear();
 
-    for (auto &responseTarget : responseTargetQueue_) {
+    for (auto& responseTarget : responseTargetQueue_) {
         if (responseTarget != nullptr) {
             delete responseTarget;
             responseTarget = nullptr;
@@ -238,7 +222,7 @@ void SyncTaskContext::MoveToNextTarget()
     param.timeout = communicator_->GetTimeout(deviceId_);
     std::lock_guard<std::mutex> lock(targetQueueLock_);
     while (!requestTargetQueue_.empty() || !responseTargetQueue_.empty()) {
-        ISyncTarget *tmpTarget = nullptr;
+        ISyncTarget* tmpTarget = nullptr;
         if (!requestTargetQueue_.empty()) {
             tmpTarget = requestTargetQueue_.front();
             requestTargetQueue_.pop_front();
@@ -250,7 +234,7 @@ void SyncTaskContext::MoveToNextTarget()
             LOGE("[SyncTaskContext][MoveToNextTarget] currentTarget is null skip!");
             continue;
         }
-        SyncOperation *tmpOperation = nullptr;
+        SyncOperation* tmpOperation = nullptr;
         tmpTarget->GetSyncOperation(tmpOperation);
         if ((tmpOperation != nullptr) && tmpOperation->IsKilled()) {
             // if killed skip this syncOperation_.
@@ -311,13 +295,15 @@ int SyncTaskContext::StartTimer()
     TimerId timerId = 0;
     RefObject::IncObjRef(this);
     TimerAction timeOutCallback = [this](TimerId id) { return TimeOut(id); };
-    int errCode = RuntimeContext::GetInstance()->SetTimer(timeout_, timeOutCallback,
+    int errCode = RuntimeContext::GetInstance()->SetTimer(
+        timeout_, timeOutCallback,
         [this]() {
             int ret = RuntimeContext::GetInstance()->ScheduleTask([this]() { RefObject::DecObjRef(this); });
             if (ret != E_OK) {
                 LOGE("[SyncTaskContext] timer finalizer ScheduleTask, errCode %d", ret);
             }
-        }, timerId);
+        },
+        timerId);
     if (errCode != E_OK) {
         RefObject::DecObjRef(this);
         return errCode;
@@ -409,7 +395,7 @@ int SyncTaskContext::GetTimeoutTime() const
     return timeout_;
 }
 
-void SyncTaskContext::SetTimeoutCallback(const TimerAction &timeOutCallback)
+void SyncTaskContext::SetTimeoutCallback(const TimerAction& timeOutCallback)
 {
     timeOutCallback_ = timeOutCallback;
 }
@@ -429,7 +415,7 @@ int SyncTaskContext::StartStateMachine()
     return stateMachine_->StartSync();
 }
 
-int SyncTaskContext::ReceiveMessageCallback(Message *inMsg)
+int SyncTaskContext::ReceiveMessageCallback(Message* inMsg)
 {
     if (GetRemoteSoftwareVersion() <= SOFTWARE_VERSION_BASE && inMsg->GetMessageId() != ABILITY_SYNC_MESSAGE) {
         uint16_t remoteVersion = 0;
@@ -444,7 +430,7 @@ int SyncTaskContext::ReceiveMessageCallback(Message *inMsg)
     return errCode;
 }
 
-void SyncTaskContext::RegOnSyncTask(const std::function<int(void)> &callback)
+void SyncTaskContext::RegOnSyncTask(const std::function<int(void)>& callback)
 {
     onSyncTaskAdd_ = callback;
 }
@@ -483,7 +469,7 @@ void SyncTaskContext::Abort(int status)
     Clear();
 }
 
-void SyncTaskContext::CommErrHandlerFunc(int errCode, ISyncTaskContext *context, int32_t sessionId)
+void SyncTaskContext::CommErrHandlerFunc(int errCode, ISyncTaskContext* context, int32_t sessionId)
 {
     {
         std::lock_guard<std::mutex> lock(synTaskContextSetLock_);
@@ -495,7 +481,7 @@ void SyncTaskContext::CommErrHandlerFunc(int errCode, ISyncTaskContext *context,
         RefObject::IncObjRef(context);
     }
 
-    static_cast<SyncTaskContext *>(context)->CommErrHandlerFuncInner(errCode, static_cast<uint32_t>(sessionId));
+    static_cast<SyncTaskContext*>(context)->CommErrHandlerFuncInner(errCode, static_cast<uint32_t>(sessionId));
     RefObject::DecObjRef(context);
 }
 
@@ -558,7 +544,7 @@ int SyncTaskContext::TimeOut(TimerId id)
     return E_OK;
 }
 
-void SyncTaskContext::CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam)
+void SyncTaskContext::CopyTargetData(const ISyncTarget* target, const TaskParam& taskParam)
 {
     retryTime_ = 0;
     mode_ = target->GetMode();
@@ -583,8 +569,8 @@ void SyncTaskContext::CopyTargetData(const ISyncTarget *target, const TaskParam 
             syncTaskRetryStatus_ = true;
         }
         requestSessionId_ = GenerateRequestSessionId();
-        LOGI("[SyncTaskContext][copyTarget] mode=%d,syncId=%d,isAutoSync=%d,isRetry=%d,dev=%s{private}",
-            mode_, syncId_, isAutoSync_, syncTaskRetryStatus_, deviceId_.c_str());
+        LOGI("[SyncTaskContext][copyTarget] mode=%d,syncId=%d,isAutoSync=%d,isRetry=%d,dev=%s{private}", mode_, syncId_,
+            isAutoSync_, syncTaskRetryStatus_, deviceId_.c_str());
         DBDfxAdapter::StartAsyncTrace(syncActionName_, static_cast<int>(syncId_));
     } else {
         isAutoSync_ = false;
@@ -683,9 +669,7 @@ int SyncTaskContext::GetSyncRetryTimeout(int retryTime) const
     return timeoutTime;
 }
 
-void SyncTaskContext::ClearAllSyncTask()
-{
-}
+void SyncTaskContext::ClearAllSyncTask() {}
 
 bool SyncTaskContext::IsAutoLiftWaterMark() const
 {
@@ -697,7 +681,7 @@ void SyncTaskContext::IncNegotiationCount()
     negotiationCount_++;
 }
 
-bool SyncTaskContext::IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query)
+bool SyncTaskContext::IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query)
 {
     return stateMachine_->IsNeedTriggerQueryAutoSync(inMsg, query);
 }
@@ -712,9 +696,7 @@ bool SyncTaskContext::IsCurrentSyncTaskCanBeSkipped() const
     return false;
 }
 
-void SyncTaskContext::ResetLastPushTaskStatus()
-{
-}
+void SyncTaskContext::ResetLastPushTaskStatus() {}
 
 void SyncTaskContext::SchemaChange()
 {
@@ -731,14 +713,15 @@ void SyncTaskContext::Dump(int fd)
     {
         std::lock_guard<std::mutex> lock(targetQueueLock_);
         totalSyncTaskCount = requestTargetQueue_.size() + responseTargetQueue_.size();
-        for (const auto &target : requestTargetQueue_) {
+        for (const auto& target : requestTargetQueue_) {
             if (target->IsAutoSync()) {
                 autoSyncTaskCount++;
             }
         }
         reponseTaskCount = responseTargetQueue_.size();
     }
-    DBDumpHelper::Dump(fd, "\t\ttarget = %s, total sync task count = %zu, auto sync task count = %zu,"
+    DBDumpHelper::Dump(fd,
+        "\t\ttarget = %s, total sync task count = %zu, auto sync task count = %zu,"
         " response task count = %zu\n",
         deviceId_.c_str(), totalSyncTaskCount, autoSyncTaskCount, reponseTaskCount);
 }
@@ -749,11 +732,11 @@ int SyncTaskContext::RunPermissionCheck(uint8_t flag) const
     std::string userId = syncInterface_->GetDbProperties().GetStringProp(DBProperties::USER_ID, "");
     std::string storeId = syncInterface_->GetDbProperties().GetStringProp(DBProperties::STORE_ID, "");
     int32_t instanceId = syncInterface_->GetDbProperties().GetIntProp(DBProperties::INSTANCE_ID, 0);
-    int errCode = RuntimeContext::GetInstance()->RunPermissionCheck(
-        { userId, appId, storeId, deviceId_, instanceId }, flag);
+    int errCode =
+        RuntimeContext::GetInstance()->RunPermissionCheck({ userId, appId, storeId, deviceId_, instanceId }, flag);
     if (errCode != E_OK) {
-        LOGE("[SyncTaskContext] RunPermissionCheck not pass errCode:%d, flag:%d, %s{private}",
-            errCode, flag, deviceId_.c_str());
+        LOGE("[SyncTaskContext] RunPermissionCheck not pass errCode:%d, flag:%d, %s{private}", errCode, flag,
+            deviceId_.c_str());
     }
     return errCode;
 }
@@ -792,7 +775,7 @@ void SyncTaskContext::AbortMachineIfNeed(uint32_t syncId)
     stateMachine_->InnerErrorAbort(sessionId);
 }
 
-SyncOperation *SyncTaskContext::GetAndIncSyncOperation() const
+SyncOperation* SyncTaskContext::GetAndIncSyncOperation() const
 {
     std::lock_guard<std::mutex> lock(operationLock_);
     if (syncOperation_ == nullptr) {
@@ -807,8 +790,8 @@ uint32_t SyncTaskContext::GenerateRequestSessionId()
     uint32_t sessionId = lastRequestSessionId_ != 0 ? lastRequestSessionId_ + 1 : 0;
     // make sure sessionId is between 0x01 and 0x8fffffff
     if (sessionId > SESSION_ID_MAX_VALUE || sessionId == 0) {
-        sessionId = Hash::Hash32Func(deviceId_ + std::to_string(syncId_) +
-            std::to_string(TimeHelper::GetSysCurrentTime()));
+        sessionId =
+            Hash::Hash32Func(deviceId_ + std::to_string(syncId_) + std::to_string(TimeHelper::GetSysCurrentTime()));
     }
     lastRequestSessionId_ = sessionId;
     return sessionId;
@@ -819,9 +802,7 @@ bool SyncTaskContext::IsSchemaCompatible() const
     return true;
 }
 
-void SyncTaskContext::SetDbAbility([[gnu::unused]] DbAbility &remoteDbAbility)
-{
-}
+void SyncTaskContext::SetDbAbility([[gnu::unused]] DbAbility& remoteDbAbility) {}
 
 void SyncTaskContext::TimeChange()
 {

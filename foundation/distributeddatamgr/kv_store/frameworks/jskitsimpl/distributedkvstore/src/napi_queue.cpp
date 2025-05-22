@@ -75,7 +75,7 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
     NapiAsyncExecute execute, NapiAsyncComplete complete)
 {
     ZLOGD("name=%{public}s", name.c_str());
-    AsyncContext *aCtx = new AsyncContext;
+    AsyncContext* aCtx = new AsyncContext;
     aCtx->env = env;
     aCtx->ctx = std::move(ctxt);
     aCtx->execute = std::move(execute);
@@ -123,7 +123,7 @@ napi_value NapiQueue::AsyncWork(napi_env env, std::shared_ptr<ContextBase> ctxt,
     return promise;
 }
 
-void NapiQueue::GenerateOutput(AsyncContext &ctx, napi_value output)
+void NapiQueue::GenerateOutput(AsyncContext& ctx, napi_value output)
 {
     napi_value result[RESULT_ALL] = { nullptr };
     if (ctx.ctx->status == napi_ok) {

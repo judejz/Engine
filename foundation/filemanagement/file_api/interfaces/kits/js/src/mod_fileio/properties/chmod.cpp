@@ -38,13 +38,9 @@ napi_value Chmod::Async(napi_env env, napi_callback_info info)
 {
     NFuncArg funcArg(env, info);
     funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE);
-    auto cbExec = [](napi_env env) -> UniError {
-        return UniError(ERRNO_NOERR);
-    };
+    auto cbExec = [](napi_env env) -> UniError { return UniError(ERRNO_NOERR); };
 
-    auto cbComplete = [](napi_env env, UniError err) -> NVal {
-        return { NVal::CreateUndefined(env) };
-    };
+    auto cbComplete = [](napi_env env, UniError err) -> NVal { return { NVal::CreateUndefined(env) }; };
 
     NVal thisVar(env, funcArg.GetThisVar());
     const string procedureName = "FileIOChmod";

@@ -35,21 +35,19 @@
 #include "image_receiver_napi.h"
 #include "image_receiver.h"
 
-
 namespace OHOS {
 namespace Media {
 struct ImageCreatorCommonArgs;
 struct ImageCreatorAsyncContext;
-using Contextc = ImageCreatorAsyncContext* ;
+using Contextc = ImageCreatorAsyncContext*;
 using CompleteCreatorCallback = void (*)(napi_env env, napi_status status, Contextc context);
 class ImageCreatorNapi {
 public:
     ImageCreatorNapi();
     ~ImageCreatorNapi();
     static napi_value Init(napi_env env, napi_value exports);
-    static void DoCallBack(std::shared_ptr<ImageCreatorAsyncContext> context,
-                           std::string name,
-                           CompleteCreatorCallback callBack);
+    static void DoCallBack(
+        std::shared_ptr<ImageCreatorAsyncContext> context, std::string name, CompleteCreatorCallback callBack);
     void NativeRelease();
 #ifdef IMAGE_DEBUG_FLAG
     bool isCallBackTest = false;
@@ -57,7 +55,7 @@ public:
 
 private:
     static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
+    static void Destructor(napi_env env, void* nativeObject, void* finalize);
 
     static napi_value JSCreateImageCreator(napi_env env, napi_callback_info info);
     static napi_value JsGetCapacity(napi_env env, napi_callback_info info);
@@ -68,10 +66,9 @@ private:
     static napi_value JsOn(napi_env env, napi_callback_info info);
     static napi_value JsRelease(napi_env env, napi_callback_info info);
 
-    static bool GetNativeFromEnv(napi_env env, napi_callback_info info, std::shared_ptr<ImageCreator> &native);
-    static napi_value JSCommonProcess(ImageCreatorCommonArgs &args);
-    static void JsQueueImageCallBack(napi_env env, napi_status status,
-                                     ImageCreatorAsyncContext* context);
+    static bool GetNativeFromEnv(napi_env env, napi_callback_info info, std::shared_ptr<ImageCreator>& native);
+    static napi_value JSCommonProcess(ImageCreatorCommonArgs& args);
+    static void JsQueueImageCallBack(napi_env env, napi_status status, ImageCreatorAsyncContext* context);
 #ifdef IMAGE_DEBUG_FLAG
     static napi_value JsTest(napi_env env, napi_callback_info info);
 #endif
@@ -89,7 +86,7 @@ struct ImageCreatorAsyncContext {
     napi_async_work work = nullptr;
     napi_deferred deferred = nullptr;
     napi_ref callbackRef = nullptr;
-    ImageCreatorNapi *constructor_ = nullptr;
+    ImageCreatorNapi* constructor_ = nullptr;
     std::shared_ptr<ImageCreator> creator_ = nullptr;
     uint32_t status;
     sptr<SurfaceBuffer> surfaceBuffer;
@@ -107,7 +104,7 @@ struct ImageCreatorInnerContext {
     std::unique_ptr<ImageCreatorAsyncContext> context = nullptr;
 };
 
-using CreatorCommonFunc = bool (*)(ImageCreatorCommonArgs &args, ImageCreatorInnerContext &ic);
+using CreatorCommonFunc = bool (*)(ImageCreatorCommonArgs& args, ImageCreatorInnerContext& ic);
 
 enum class CreatorCallType : uint32_t {
     STATIC = 0,
@@ -145,8 +142,8 @@ public:
 
 class CreatorSurfaceListener : public SurfaceBufferAvaliableListener {
 public:
-        void OnSurfaceBufferAvaliable() override;
-    };
+    void OnSurfaceBufferAvaliable() override;
+};
 } // namespace Media
 } // namespace OHOS
 #endif /* IMAGE_CREATOR_NAPI_H */

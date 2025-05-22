@@ -42,10 +42,8 @@ struct NameListArg {
 constexpr int DEFAULT_SIZE = -1;
 constexpr int DEFAULT_MODIFY_AFTER = -1;
 struct OptionArgs {
-    FileFilter filter = FileFilterBuilder()
-        .SetFileSizeOver(DEFAULT_SIZE)
-        .SetLastModifiedAfter(DEFAULT_MODIFY_AFTER)
-        .Build();
+    FileFilter filter =
+        FileFilterBuilder().SetFileSizeOver(DEFAULT_SIZE).SetLastModifiedAfter(DEFAULT_MODIFY_AFTER).Build();
     int listNum = 0;
     int countNum = 0;
     bool recursion = false;

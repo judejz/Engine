@@ -47,13 +47,13 @@ constexpr uint32_t UPDATE_CACHE_STEP = 5 * 1024;
 constexpr uint32_t BUFFERING_PERCENT_FULL = 100;
 constexpr double ZERO_THRESHOLD = 1e-9;
 
-static const std::map<MediaAVCodec::MediaType, uint32_t> BUFFER_SIZE_MAP = {
-    {MediaAVCodec::MediaType::MEDIA_TYPE_VID, VID_RING_BUFFER_SIZE},
-    {MediaAVCodec::MediaType::MEDIA_TYPE_AUD, AUD_RING_BUFFER_SIZE},
-    {MediaAVCodec::MediaType::MEDIA_TYPE_SUBTITLE, SUBTITLE_RING_BUFFER_SIZE}};
+static const std::map<MediaAVCodec::MediaType, uint32_t> BUFFER_SIZE_MAP = { { MediaAVCodec::MediaType::MEDIA_TYPE_VID,
+                                                                                 VID_RING_BUFFER_SIZE },
+    { MediaAVCodec::MediaType::MEDIA_TYPE_AUD, AUD_RING_BUFFER_SIZE },
+    { MediaAVCodec::MediaType::MEDIA_TYPE_SUBTITLE, SUBTITLE_RING_BUFFER_SIZE } };
 
-DashSegmentDownloader::DashSegmentDownloader(Callback *callback, int streamId, MediaAVCodec::MediaType streamType,
-                                             uint64_t expectDuration)
+DashSegmentDownloader::DashSegmentDownloader(
+    Callback* callback, int streamId, MediaAVCodec::MediaType streamType, uint64_t expectDuration)
 {
     callback_ = callback;
     streamId_ = streamId;
@@ -63,8 +63,8 @@ DashSegmentDownloader::DashSegmentDownloader(Callback *callback, int streamId, M
         userDefinedBufferDuration_ = true;
     }
     size_t ringBufferSize = GetRingBufferInitSize(streamType_);
-    MEDIA_LOG_I("DashSegmentDownloader streamId:" PUBLIC_LOG_D32 ", ringBufferSize:"
-        PUBLIC_LOG_ZU, streamId, ringBufferSize);
+    MEDIA_LOG_I(
+        "DashSegmentDownloader streamId:" PUBLIC_LOG_D32 ", ringBufferSize:" PUBLIC_LOG_ZU, streamId, ringBufferSize);
     ringBufferCapcity_ = ringBufferSize;
     waterLineAbove_ = PLAY_WATER_LINE;
     buffer_ = std::make_shared<RingBuffer>(ringBufferSize);
@@ -72,7 +72,7 @@ DashSegmentDownloader::DashSegmentDownloader(Callback *callback, int streamId, M
 
     downloader_ = std::make_shared<Downloader>("dashSegment");
 
-    dataSave_ =  [this] (uint8_t*&& data, uint32_t&& len) {
+    dataSave_ = [this](uint8_t*&& data, uint32_t&& len) {
         return SaveData(std::forward<decltype(data)>(data), std::forward<decltype(len)>(len));
     };
 
@@ -106,18 +106,19 @@ bool DashSegmentDownloader::Open(const std::shared_ptr<DashSegment>& dashSegment
     }
 
     if (mediaSegment_->startRangeValue_ >= 0 && mediaSegment_->endRangeValue_ > mediaSegment_->startRangeValue_) {
-        mediaSegment_->contentLength_ = static_cast<size_t>(mediaSegment_->endRangeValue_ -
-                                                            mediaSegment_->startRangeValue_ + 1);
+        mediaSegment_->contentLength_ =
+            static_cast<size_t>(mediaSegment_->endRangeValue_ - mediaSegment_->startRangeValue_ + 1);
     }
     segmentList_.push_back(mediaSegment_);
-    MEDIA_LOG_I("Open enter streamId:" PUBLIC_LOG_D32 " ,seqNum:" PUBLIC_LOG_D64 ", range=" PUBLIC_LOG_D64 "-"
-        PUBLIC_LOG_D64, mediaSegment_->streamId_, mediaSegment_->numberSeq_,
-        mediaSegment_->startRangeValue_, mediaSegment_->endRangeValue_);
+    MEDIA_LOG_I("Open enter streamId:" PUBLIC_LOG_D32 " ,seqNum:" PUBLIC_LOG_D64 ", range=" PUBLIC_LOG_D64
+                "-" PUBLIC_LOG_D64,
+        mediaSegment_->streamId_, mediaSegment_->numberSeq_, mediaSegment_->startRangeValue_,
+        mediaSegment_->endRangeValue_);
 
     std::shared_ptr<DashInitSegment> initSegment = GetDashInitSegment(streamId_);
     if (initSegment != nullptr && initSegment->writeState_ == INIT_SEGMENT_STATE_UNUSE) {
-        MEDIA_LOG_I("Open streamId:" PUBLIC_LOG_D32 ", writeState:"
-            PUBLIC_LOG_D32, streamId_, initSegment->writeState_);
+        MEDIA_LOG_I(
+            "Open streamId:" PUBLIC_LOG_D32 ", writeState:" PUBLIC_LOG_D32, streamId_, initSegment->writeState_);
         initSegment->writeState_ = INIT_SEGMENT_STATE_USING;
         if (!initSegment->isDownloadFinish_) {
             int64_t startPos = initSegment->rangeBegin_;
@@ -126,13 +127,13 @@ bool DashSegmentDownloader::Open(const std::shared_ptr<DashSegment>& dashSegment
         } else {
             initSegment->writeState_ = INIT_SEGMENT_STATE_USED;
             PutRequestIntoDownloader(mediaSegment_->duration_, mediaSegment_->startRangeValue_,
-                                     mediaSegment_->endRangeValue_, mediaSegment_->url_);
+                mediaSegment_->endRangeValue_, mediaSegment_->url_);
         }
     } else {
         PutRequestIntoDownloader(mediaSegment_->duration_, mediaSegment_->startRangeValue_,
-                                 mediaSegment_->endRangeValue_, mediaSegment_->url_);
+            mediaSegment_->endRangeValue_, mediaSegment_->url_);
     }
-    
+
     return true;
 }
 
@@ -161,15 +162,15 @@ void DashSegmentDownloader::Resume()
     downloader_->Resume();
 }
 
-DashReadRet DashSegmentDownloader::Read(uint8_t *buff, ReadDataInfo &readDataInfo,
-                                        const std::atomic<bool> &isInterruptNeeded)
+DashReadRet DashSegmentDownloader::Read(
+    uint8_t* buff, ReadDataInfo& readDataInfo, const std::atomic<bool>& isInterruptNeeded)
 {
     FALSE_RETURN_V_MSG(buffer_ != nullptr, DASH_READ_FAILED, "buffer is null");
     FALSE_RETURN_V_MSG(!isInterruptNeeded.load(), DASH_READ_INTERRUPT, "isInterruptNeeded");
     int32_t streamId = readDataInfo.streamId_;
     uint32_t wantReadLength = readDataInfo.wantReadLength_;
-    uint32_t &realReadLength = readDataInfo.realReadLength_;
-    int32_t &realStreamId = readDataInfo.nextStreamId_;
+    uint32_t& realReadLength = readDataInfo.realReadLength_;
+    int32_t& realStreamId = readDataInfo.nextStreamId_;
     FALSE_RETURN_V_MSG(readDataInfo.wantReadLength_ > 0, DASH_READ_FAILED, "wantReadLength_ <= 0");
 
     DashReadRet readRet = DASH_READ_OK;
@@ -184,8 +185,8 @@ DashReadRet DashSegmentDownloader::Read(uint8_t *buff, ReadDataInfo &readDataInf
     }
     realStreamId = currentStreamId;
     if (realStreamId != streamId) {
-        MEDIA_LOG_I("Read: changed stream streamId:" PUBLIC_LOG_D32 ", realStreamId:"
-            PUBLIC_LOG_D32, streamId, realStreamId);
+        MEDIA_LOG_I(
+            "Read: changed stream streamId:" PUBLIC_LOG_D32 ", realStreamId:" PUBLIC_LOG_D32, streamId, realStreamId);
         UpdateInitSegmentState(currentStreamId);
         return readRet;
     }
@@ -198,21 +199,20 @@ DashReadRet DashSegmentDownloader::Read(uint8_t *buff, ReadDataInfo &readDataInf
     realReadLength = buffer_->ReadBuffer(buff, maxReadLength, DEFAULT_WAIT_TIME);
     if (realReadLength == 0) {
         MEDIA_LOG_W("After read: streamId:" PUBLIC_LOG_D32 " ,bufferHead:" PUBLIC_LOG_ZU ", bufferTail:" PUBLIC_LOG_ZU
-            ", realReadLength:" PUBLIC_LOG_U32, currentStreamId, buffer_->GetHead(), buffer_->GetTail(),
-            realReadLength);
+                    ", realReadLength:" PUBLIC_LOG_U32,
+            currentStreamId, buffer_->GetHead(), buffer_->GetTail(), realReadLength);
         return DASH_READ_AGAIN;
     }
 
     MEDIA_LOG_D("After read: streamId:" PUBLIC_LOG_D32 " ,bufferHead:" PUBLIC_LOG_ZU ", bufferTail:" PUBLIC_LOG_ZU
-            ", realReadLength:" PUBLIC_LOG_U32, currentStreamId, buffer_->GetHead(), buffer_->GetTail(),
-            realReadLength);
+                ", realReadLength:" PUBLIC_LOG_U32,
+        currentStreamId, buffer_->GetHead(), buffer_->GetTail(), realReadLength);
     ClearReadSegmentList();
     return readRet;
 }
 
-uint32_t DashSegmentDownloader::GetMaxReadLength(uint32_t wantReadLength,
-                                                 const std::shared_ptr<DashBufferSegment> &currentSegment,
-                                                 int32_t currentStreamId) const
+uint32_t DashSegmentDownloader::GetMaxReadLength(
+    uint32_t wantReadLength, const std::shared_ptr<DashBufferSegment>& currentSegment, int32_t currentStreamId) const
 {
     uint32_t maxReadLength = wantReadLength;
     if (currentSegment != nullptr) {
@@ -223,11 +223,12 @@ uint32_t DashSegmentDownloader::GetMaxReadLength(uint32_t wantReadLength,
     }
     maxReadLength = maxReadLength > wantReadLength ? wantReadLength : maxReadLength;
     MEDIA_LOG_D("Read: streamId:" PUBLIC_LOG_D32 " limit, bufferHead:" PUBLIC_LOG_ZU ", bufferTail:" PUBLIC_LOG_ZU
-        ", maxReadLength:" PUBLIC_LOG_U32, currentStreamId, buffer_->GetHead(), buffer_->GetTail(), maxReadLength);
+                ", maxReadLength:" PUBLIC_LOG_U32,
+        currentStreamId, buffer_->GetHead(), buffer_->GetTail(), maxReadLength);
     return maxReadLength;
 }
 
-bool DashSegmentDownloader::IsSegmentFinished(uint32_t &realReadLength, DashReadRet &readRet)
+bool DashSegmentDownloader::IsSegmentFinished(uint32_t& realReadLength, DashReadRet& readRet)
 {
     if (isAllSegmentFinished_.load()) {
         readRet = DASH_READ_SEGMENT_DOWNLOAD_FINISH;
@@ -235,8 +236,8 @@ bool DashSegmentDownloader::IsSegmentFinished(uint32_t &realReadLength, DashRead
             readRet = DASH_READ_END;
             realReadLength = 0;
             if (mediaSegment_ != nullptr) {
-                MEDIA_LOG_I("Read: streamId:" PUBLIC_LOG_D32 " segment "
-                    PUBLIC_LOG_D64 " read Eos", mediaSegment_->streamId_, mediaSegment_->numberSeq_);
+                MEDIA_LOG_I("Read: streamId:" PUBLIC_LOG_D32 " segment " PUBLIC_LOG_D64 " read Eos",
+                    mediaSegment_->streamId_, mediaSegment_->numberSeq_);
             }
             return true;
         }
@@ -244,8 +245,8 @@ bool DashSegmentDownloader::IsSegmentFinished(uint32_t &realReadLength, DashRead
     return false;
 }
 
-bool DashSegmentDownloader::CheckReadInterrupt(uint32_t &realReadLength, uint32_t wantReadLength, DashReadRet &readRet,
-                                               const std::atomic<bool> &isInterruptNeeded)
+bool DashSegmentDownloader::CheckReadInterrupt(
+    uint32_t& realReadLength, uint32_t wantReadLength, DashReadRet& readRet, const std::atomic<bool>& isInterruptNeeded)
 {
     if (IsSegmentFinished(realReadLength, readRet)) {
         return true;
@@ -258,7 +259,7 @@ bool DashSegmentDownloader::CheckReadInterrupt(uint32_t &realReadLength, uint32_
     }
 
     bool arrivedBuffering = streamType_ != MediaAVCodec::MediaType::MEDIA_TYPE_SUBTITLE && isFirstFrameArrived_ &&
-        buffer_->GetSize() < static_cast<size_t>(PLAY_WATER_LINE);
+                            buffer_->GetSize() < static_cast<size_t>(PLAY_WATER_LINE);
     if (arrivedBuffering && !isAllSegmentFinished_.load()) {
         if (HandleCache()) {
             readRet = DASH_READ_AGAIN;
@@ -275,7 +276,7 @@ bool DashSegmentDownloader::CheckReadInterrupt(uint32_t &realReadLength, uint32_
     return false;
 }
 
-bool DashSegmentDownloader::HandleBuffering(const std::atomic<bool> &isInterruptNeeded)
+bool DashSegmentDownloader::HandleBuffering(const std::atomic<bool>& isInterruptNeeded)
 {
     if (!isBuffering_.load()) {
         return false;
@@ -298,8 +299,8 @@ bool DashSegmentDownloader::HandleBuffering(const std::atomic<bool> &isInterrupt
             break;
         }
     }
-    MEDIA_LOG_I("HandleBuffering end streamId: " PUBLIC_LOG_D32 "isBuffering: "
-        PUBLIC_LOG_D32, streamId_, isBuffering_.load());
+    MEDIA_LOG_I(
+        "HandleBuffering end streamId: " PUBLIC_LOG_D32 "isBuffering: " PUBLIC_LOG_D32, streamId_, isBuffering_.load());
     return isBuffering_.load();
 }
 
@@ -316,7 +317,7 @@ void DashSegmentDownloader::SaveDataHandleBuffering()
     if (!isBuffering_.load() && callback_ != nullptr) {
         MEDIA_LOG_I("SaveDataHandleBuffering OnEvent streamId: " PUBLIC_LOG_D32 " cacheData buffering end", streamId_);
         UpdateCachedPercent(BufferingInfoType::BUFFERING_END);
-        callback_->OnEvent({PluginEventType::BUFFERING_END, {BufferingInfoType::BUFFERING_END}, "end"});
+        callback_->OnEvent({ PluginEventType::BUFFERING_END, { BufferingInfoType::BUFFERING_END }, "end" });
     }
 }
 
@@ -325,10 +326,11 @@ bool DashSegmentDownloader::HandleCache()
     waterLineAbove_ = static_cast<size_t>(GetWaterLineAbove());
     if (!isBuffering_.load()) {
         if (callback_ != nullptr) {
-            MEDIA_LOG_I("HandleCache OnEvent streamId: " PUBLIC_LOG_D32 " start buffering, waterLineAbove:"
-                PUBLIC_LOG_U32, streamId_, waterLineAbove_);
+            MEDIA_LOG_I("HandleCache OnEvent streamId: " PUBLIC_LOG_D32
+                        " start buffering, waterLineAbove:" PUBLIC_LOG_U32,
+                streamId_, waterLineAbove_);
             UpdateCachedPercent(BufferingInfoType::BUFFERING_START);
-            callback_->OnEvent({PluginEventType::BUFFERING_START, {BufferingInfoType::BUFFERING_START}, "start"});
+            callback_->OnEvent({ PluginEventType::BUFFERING_START, { BufferingInfoType::BUFFERING_START }, "start" });
         }
         isBuffering_.store(true);
         return true;
@@ -338,14 +340,15 @@ bool DashSegmentDownloader::HandleCache()
 
 int32_t DashSegmentDownloader::GetWaterLineAbove()
 {
-    int32_t waterLineAbove = streamType_ == MediaAVCodec::MediaType::MEDIA_TYPE_VID ? DEFAULT_VIDEO_WATER_LINE :
-        DEFAULT_AUDIO_WATER_LINE;
+    int32_t waterLineAbove =
+        streamType_ == MediaAVCodec::MediaType::MEDIA_TYPE_VID ? DEFAULT_VIDEO_WATER_LINE : DEFAULT_AUDIO_WATER_LINE;
     if (downloadRequest_ != nullptr && realTimeBitBate_ > 0) {
-        MEDIA_LOG_I("GetWaterLineAbove streamId: " PUBLIC_LOG_D32 " realTimeBitBate: "
-            PUBLIC_LOG_D64 " downloadBiteRate: " PUBLIC_LOG_U32, streamId_, realTimeBitBate_, downloadBiteRate_);
+        MEDIA_LOG_I("GetWaterLineAbove streamId: " PUBLIC_LOG_D32 " realTimeBitBate: " PUBLIC_LOG_D64
+                    " downloadBiteRate: " PUBLIC_LOG_U32,
+            streamId_, realTimeBitBate_, downloadBiteRate_);
         if (downloadBiteRate_ == 0) {
-            MEDIA_LOG_I("GetWaterLineAbove streamId: " PUBLIC_LOG_D32 " use default waterLineAbove: "
-                PUBLIC_LOG_D32, streamId_, waterLineAbove);
+            MEDIA_LOG_I("GetWaterLineAbove streamId: " PUBLIC_LOG_D32 " use default waterLineAbove: " PUBLIC_LOG_D32,
+                streamId_, waterLineAbove);
             return waterLineAbove;
         }
 
@@ -359,8 +362,8 @@ int32_t DashSegmentDownloader::GetWaterLineAbove()
         int32_t minWaterLineAbove = 2 * PLAY_WATER_LINE;
         waterLineAbove = waterLineAbove < minWaterLineAbove ? minWaterLineAbove : waterLineAbove;
     }
-    MEDIA_LOG_I("GetWaterLineAbove streamId: " PUBLIC_LOG_D32 " waterLineAbove: "
-        PUBLIC_LOG_D32, streamId_, waterLineAbove);
+    MEDIA_LOG_I(
+        "GetWaterLineAbove streamId: " PUBLIC_LOG_D32 " waterLineAbove: " PUBLIC_LOG_D32, streamId_, waterLineAbove);
     return waterLineAbove;
 }
 
@@ -371,8 +374,8 @@ void DashSegmentDownloader::CalculateBitRate(size_t fragmentSize, double duratio
     }
 
     realTimeBitBate_ = static_cast<int64_t>(fragmentSize * BYTES_TO_BIT * SECOND_TO_MILLIONSECOND) / duration;
-    MEDIA_LOG_I("CalculateBitRate streamId: " PUBLIC_LOG_D32 " realTimeBitBate: "
-        PUBLIC_LOG_D64, streamId_, realTimeBitBate_);
+    MEDIA_LOG_I(
+        "CalculateBitRate streamId: " PUBLIC_LOG_D32 " realTimeBitBate: " PUBLIC_LOG_D64, streamId_, realTimeBitBate_);
 }
 
 void DashSegmentDownloader::HandleCachedDuration()
@@ -381,16 +384,16 @@ void DashSegmentDownloader::HandleCachedDuration()
         return;
     }
 
-    uint64_t cachedDuration = static_cast<uint64_t>((static_cast<int64_t>(buffer_->GetSize()) *
-        BYTES_TO_BIT * SECOND_TO_MILLIONSECOND) / realTimeBitBate_);
+    uint64_t cachedDuration = static_cast<uint64_t>(
+        (static_cast<int64_t>(buffer_->GetSize()) * BYTES_TO_BIT * SECOND_TO_MILLIONSECOND) / realTimeBitBate_);
     if ((cachedDuration > lastDurationRecord_ &&
-         cachedDuration - lastDurationRecord_ > DURATION_CHANGE_AMOUT_MILLIONSECOND) ||
+            cachedDuration - lastDurationRecord_ > DURATION_CHANGE_AMOUT_MILLIONSECOND) ||
         (lastDurationRecord_ > cachedDuration &&
-         lastDurationRecord_ - cachedDuration > DURATION_CHANGE_AMOUT_MILLIONSECOND)) {
+            lastDurationRecord_ - cachedDuration > DURATION_CHANGE_AMOUT_MILLIONSECOND)) {
         if (callback_ != nullptr) {
-            MEDIA_LOG_D("HandleCachedDuration OnEvent streamId: " PUBLIC_LOG_D32 " cachedDuration: "
-                PUBLIC_LOG_U64, streamId_, cachedDuration);
-            callback_->OnEvent({PluginEventType::CACHED_DURATION, {cachedDuration}, "buffering_duration"});
+            MEDIA_LOG_D("HandleCachedDuration OnEvent streamId: " PUBLIC_LOG_D32 " cachedDuration: " PUBLIC_LOG_U64,
+                streamId_, cachedDuration);
+            callback_->OnEvent({ PluginEventType::CACHED_DURATION, { cachedDuration }, "buffering_duration" });
         }
         lastDurationRecord_ = cachedDuration;
     }
@@ -403,12 +406,12 @@ void DashSegmentDownloader::UpdateCachedPercent(BufferingInfoType infoType)
         return;
     }
     if (infoType == BufferingInfoType::BUFFERING_START) {
-        callback_->OnEvent({PluginEventType::EVENT_BUFFER_PROGRESS, {0}, "buffer percent"});
+        callback_->OnEvent({ PluginEventType::EVENT_BUFFER_PROGRESS, { 0 }, "buffer percent" });
         lastCachedSize_ = 0;
         return;
     }
     if (infoType == BufferingInfoType::BUFFERING_END) {
-        callback_->OnEvent({PluginEventType::EVENT_BUFFER_PROGRESS, {BUFFERING_PERCENT_FULL}, "buffer percent"});
+        callback_->OnEvent({ PluginEventType::EVENT_BUFFER_PROGRESS, { BUFFERING_PERCENT_FULL }, "buffer percent" });
         lastCachedSize_ = 0;
         return;
     }
@@ -422,9 +425,9 @@ void DashSegmentDownloader::UpdateCachedPercent(BufferingInfoType infoType)
     }
     uint32_t deltaSize = bufferSize - lastCachedSize_;
     if (deltaSize >= UPDATE_CACHE_STEP) {
-        uint32_t percent = (bufferSize >= waterLineAbove_) ? BUFFERING_PERCENT_FULL : bufferSize *
-            BUFFERING_PERCENT_FULL / waterLineAbove_;
-        callback_->OnEvent({PluginEventType::EVENT_BUFFER_PROGRESS, {percent}, "buffer percent"});
+        uint32_t percent = (bufferSize >= waterLineAbove_) ? BUFFERING_PERCENT_FULL
+                                                           : bufferSize * BUFFERING_PERCENT_FULL / waterLineAbove_;
+        callback_->OnEvent({ PluginEventType::EVENT_BUFFER_PROGRESS, { percent }, "buffer percent" });
         lastCachedSize_ = bufferSize;
     }
 }
@@ -434,8 +437,8 @@ std::shared_ptr<DashBufferSegment> DashSegmentDownloader::GetCurrentSegment()
     std::shared_ptr<DashBufferSegment> currentSegment;
     {
         std::lock_guard<std::mutex> lock(segmentMutex_);
-        auto it = std::find_if(segmentList_.begin(), segmentList_.end(),
-            [this](const std::shared_ptr<DashBufferSegment> &item) -> bool {
+        auto it = std::find_if(
+            segmentList_.begin(), segmentList_.end(), [this](const std::shared_ptr<DashBufferSegment>& item) -> bool {
                 return buffer_->GetHead() >= item->bufferPosHead_ && buffer_->GetHead() <= item->bufferPosTail_;
             });
         if (it != segmentList_.end()) {
@@ -449,26 +452,26 @@ void DashSegmentDownloader::UpdateInitSegmentState(int32_t currentStreamId)
 {
     for (auto it = initSegments_.begin(); it != initSegments_.end(); ++it) {
         if ((*it)->streamId_ == currentStreamId) {
-            MEDIA_LOG_I("UpdateInitSegmentState: init streamId:" PUBLIC_LOG_D32 ", contentLen:"
-                PUBLIC_LOG_ZU ", readIndex:" PUBLIC_LOG_D32 ", flag:" PUBLIC_LOG_D32 ", readState:"
-                PUBLIC_LOG_D32, currentStreamId, (*it)->content_.length(), (*it)->readIndex_,
-                (*it)->isDownloadFinish_, (*it)->readState_);
+            MEDIA_LOG_I("UpdateInitSegmentState: init streamId:" PUBLIC_LOG_D32 ", contentLen:" PUBLIC_LOG_ZU
+                        ", readIndex:" PUBLIC_LOG_D32 ", flag:" PUBLIC_LOG_D32 ", readState:" PUBLIC_LOG_D32,
+                currentStreamId, (*it)->content_.length(), (*it)->readIndex_, (*it)->isDownloadFinish_,
+                (*it)->readState_);
         }
         (*it)->readIndex_ = 0;
         (*it)->readState_ = INIT_SEGMENT_STATE_UNUSE;
     }
 }
 
-bool DashSegmentDownloader::ReadInitSegment(uint8_t *buff, uint32_t wantReadLength, uint32_t &realReadLength,
-                                            int32_t currentStreamId)
+bool DashSegmentDownloader::ReadInitSegment(
+    uint8_t* buff, uint32_t wantReadLength, uint32_t& realReadLength, int32_t currentStreamId)
 {
     std::shared_ptr<DashInitSegment> initSegment = GetDashInitSegment(currentStreamId);
     if (initSegment != nullptr && initSegment->readState_ != INIT_SEGMENT_STATE_USED) {
         unsigned int contentLen = initSegment->content_.length();
-        MEDIA_LOG_I("Read: init streamId:" PUBLIC_LOG_D32 ", contentLen:" PUBLIC_LOG_U32 ", readIndex:"
-            PUBLIC_LOG_D32 ", flag:" PUBLIC_LOG_D32 ", readState:"
-            PUBLIC_LOG_D32, currentStreamId, contentLen, initSegment->readIndex_,
-        initSegment->isDownloadFinish_, initSegment->readState_);
+        MEDIA_LOG_I("Read: init streamId:" PUBLIC_LOG_D32 ", contentLen:" PUBLIC_LOG_U32 ", readIndex:" PUBLIC_LOG_D32
+                    ", flag:" PUBLIC_LOG_D32 ", readState:" PUBLIC_LOG_D32,
+            currentStreamId, contentLen, initSegment->readIndex_, initSegment->isDownloadFinish_,
+            initSegment->readState_);
         if (initSegment->readIndex_ == contentLen && initSegment->isDownloadFinish_) {
             // init segment read finish
             initSegment->readState_ = INIT_SEGMENT_STATE_USED;
@@ -489,9 +492,9 @@ bool DashSegmentDownloader::ReadInitSegment(uint8_t *buff, uint32_t wantReadLeng
             }
         }
 
-        MEDIA_LOG_I("after Read: init streamId:" PUBLIC_LOG_D32 ", contentLen:" PUBLIC_LOG_U32 ", readIndex_:"
-            PUBLIC_LOG_D32 ", flag:" PUBLIC_LOG_D32, currentStreamId, contentLen, initSegment->readIndex_,
-            initSegment->isDownloadFinish_);
+        MEDIA_LOG_I("after Read: init streamId:" PUBLIC_LOG_D32 ", contentLen:" PUBLIC_LOG_U32
+                    ", readIndex_:" PUBLIC_LOG_D32 ", flag:" PUBLIC_LOG_D32,
+            currentStreamId, contentLen, initSegment->readIndex_, initSegment->isDownloadFinish_);
         return true;
     }
     return false;
@@ -502,8 +505,8 @@ void DashSegmentDownloader::ClearReadSegmentList()
     std::lock_guard<std::mutex> lock(segmentMutex_);
     for (auto it = segmentList_.begin(); it != segmentList_.end(); ++it) {
         if (buffer_->GetHead() != 0 && (*it)->isEos_ && buffer_->GetHead() >= (*it)->bufferPosTail_) {
-            MEDIA_LOG_D("Read:streamId:" PUBLIC_LOG_D32 ", erase numberSeq:"
-                PUBLIC_LOG_D64, (*it)->streamId_, (*it)->numberSeq_);
+            MEDIA_LOG_D("Read:streamId:" PUBLIC_LOG_D32 ", erase numberSeq:" PUBLIC_LOG_D64, (*it)->streamId_,
+                (*it)->numberSeq_);
             it = segmentList_.erase(it);
         } else {
             break;
@@ -532,14 +535,15 @@ size_t DashSegmentDownloader::GetRingBufferInitSize(MediaAVCodec::MediaType stre
     if (streamType == MediaAVCodec::MediaType::MEDIA_TYPE_VID && userDefinedBufferDuration_) {
         size_t ringBufferSize = expectDuration_ * currentBitrate_;
         if (ringBufferSize < DEFAULT_RING_BUFFER_SIZE) {
-            MEDIA_LOG_I("Setting buffer size: " PUBLIC_LOG_ZU ", already lower than the min buffer size: "
-                PUBLIC_LOG_U32 ", setting buffer size: "
-                PUBLIC_LOG_U32, ringBufferSize, DEFAULT_RING_BUFFER_SIZE, DEFAULT_RING_BUFFER_SIZE);
+            MEDIA_LOG_I("Setting buffer size: " PUBLIC_LOG_ZU
+                        ", already lower than the min buffer size: " PUBLIC_LOG_U32
+                        ", setting buffer size: " PUBLIC_LOG_U32,
+                ringBufferSize, DEFAULT_RING_BUFFER_SIZE, DEFAULT_RING_BUFFER_SIZE);
             ringBufferSize = DEFAULT_RING_BUFFER_SIZE;
         } else if (ringBufferSize > ringBufferFixSize) {
-            MEDIA_LOG_I("Setting buffer size: " PUBLIC_LOG_ZU ", already exceed the max buffer size: "
-                PUBLIC_LOG_ZU ", setting buffer size: "
-                PUBLIC_LOG_ZU, ringBufferSize, ringBufferFixSize, ringBufferFixSize);
+            MEDIA_LOG_I("Setting buffer size: " PUBLIC_LOG_ZU ", already exceed the max buffer size: " PUBLIC_LOG_ZU
+                        ", setting buffer size: " PUBLIC_LOG_ZU,
+                ringBufferSize, ringBufferFixSize, ringBufferFixSize);
             ringBufferSize = ringBufferFixSize;
         }
         return ringBufferSize;
@@ -571,10 +575,11 @@ void DashSegmentDownloader::SetInitSegment(std::shared_ptr<DashInitSegment> init
     if (needUpdateState) {
         dashInitSegment->readState_ = INIT_SEGMENT_STATE_UNUSE;
     }
-    MEDIA_LOG_I("SetInitSegment:streamId:" PUBLIC_LOG_D32 ", isDownloadFinish_="
-        PUBLIC_LOG_D32 ", readIndex=" PUBLIC_LOG_U32 ", readState_=" PUBLIC_LOG_D32 ", update="
-        PUBLIC_LOG_D32 ", writeState_=" PUBLIC_LOG_D32, streamId, dashInitSegment->isDownloadFinish_,
-        dashInitSegment->readIndex_, dashInitSegment->readState_, needUpdateState, dashInitSegment->writeState_);
+    MEDIA_LOG_I("SetInitSegment:streamId:" PUBLIC_LOG_D32 ", isDownloadFinish_=" PUBLIC_LOG_D32
+                ", readIndex=" PUBLIC_LOG_U32 ", readState_=" PUBLIC_LOG_D32 ", update=" PUBLIC_LOG_D32
+                ", writeState_=" PUBLIC_LOG_D32,
+        streamId, dashInitSegment->isDownloadFinish_, dashInitSegment->readIndex_, dashInitSegment->readState_,
+        needUpdateState, dashInitSegment->writeState_);
 }
 
 void DashSegmentDownloader::UpdateStreamId(int streamId)
@@ -642,7 +647,7 @@ bool DashSegmentDownloader::CleanAllSegmentBuffer(bool isCleanAll, int64_t& rema
         Close(true, true);
         std::lock_guard<std::mutex> lock(segmentMutex_);
         isAllSegmentFinished_.store(false);
-        for (const auto &it: segmentList_) {
+        for (const auto& it : segmentList_) {
             if (it == nullptr || buffer_->GetHead() > it->bufferPosTail_) {
                 continue;
             }
@@ -672,7 +677,7 @@ bool DashSegmentDownloader::CleanSegmentBuffer(bool isCleanAll, int64_t& remainL
         std::lock_guard<std::mutex> lock(segmentMutex_);
         remainLastNumberSeq = -1;
         uint32_t remainDuration = 0;
-        for (const auto &it: segmentList_) {
+        for (const auto& it : segmentList_) {
             if (it == nullptr || buffer_->GetHead() > it->bufferPosTail_) {
                 continue;
             }
@@ -690,8 +695,8 @@ bool DashSegmentDownloader::CleanSegmentBuffer(bool isCleanAll, int64_t& remainL
             }
         }
 
-        MEDIA_LOG_I("CleanSegmentBuffer:streamId:" PUBLIC_LOG_D32 ", remain numberSeq:"
-            PUBLIC_LOG_D64, streamId_, remainLastNumberSeq);
+        MEDIA_LOG_I("CleanSegmentBuffer:streamId:" PUBLIC_LOG_D32 ", remain numberSeq:" PUBLIC_LOG_D64, streamId_,
+            remainLastNumberSeq);
     }
 
     if (clearTail > 0) {
@@ -704,8 +709,9 @@ bool DashSegmentDownloader::CleanSegmentBuffer(bool isCleanAll, int64_t& remainL
         });
 
         downloader_ = std::make_shared<Downloader>("dashSegment");
-        MEDIA_LOG_I("CleanSegmentBuffer bufferHead:" PUBLIC_LOG_ZU " ,bufferTail:" PUBLIC_LOG_ZU " ,clearTail:"
-            PUBLIC_LOG_ZU, buffer_->GetHead(), buffer_->GetTail(), clearTail);
+        MEDIA_LOG_I("CleanSegmentBuffer bufferHead:" PUBLIC_LOG_ZU " ,bufferTail:" PUBLIC_LOG_ZU
+                    " ,clearTail:" PUBLIC_LOG_ZU,
+            buffer_->GetHead(), buffer_->GetTail(), clearTail);
         buffer_->SetTail(clearTail);
         buffer_->SetActive(true);
         return true;
@@ -718,20 +724,17 @@ void DashSegmentDownloader::CleanByTimeInternal(int64_t& remainLastNumberSeq, si
     // residue segment duration
     uint32_t remainDuration = 0;
     uint32_t segmentKeepDuration = 1000; // ms
-    uint32_t segmentKeepDelta = 100; // ms
-    for (const auto &it: segmentList_) {
-        if (it == nullptr ||
-            buffer_->GetHead() > it->bufferPosTail_ ||
-            it->bufferPosHead_ >= it->bufferPosTail_) {
+    uint32_t segmentKeepDelta = 100;     // ms
+    for (const auto& it : segmentList_) {
+        if (it == nullptr || buffer_->GetHead() > it->bufferPosTail_ || it->bufferPosHead_ >= it->bufferPosTail_) {
             continue;
         }
 
         remainLastNumberSeq = it->numberSeq_;
         isEnd = it->isEos_;
-        if (it->contentLength_ == 0 ||
-            it->duration_ == 0) {
-            MEDIA_LOG_I("CleanByTimeInternal: contentLength is:" PUBLIC_LOG_ZU ", duration is:"
-                PUBLIC_LOG_U32, it->contentLength_, it->duration_);
+        if (it->contentLength_ == 0 || it->duration_ == 0) {
+            MEDIA_LOG_I("CleanByTimeInternal: contentLength is:" PUBLIC_LOG_ZU ", duration is:" PUBLIC_LOG_U32,
+                it->contentLength_, it->duration_);
             // can not caculate segment content length, just keep one segment
             clearTail = it->bufferPosTail_;
             break;
@@ -778,9 +781,9 @@ bool DashSegmentDownloader::CleanBufferByTime(int64_t& remainLastNumberSeq, bool
         isEnd = false;
     }
 
-    MEDIA_LOG_I("CleanBufferByTime:streamId:" PUBLIC_LOG_D32 ", remain numberSeq:"
-        PUBLIC_LOG_D64 ", isEnd:" PUBLIC_LOG_D32 ", size:" PUBLIC_LOG_ZU, streamId_,
-        remainLastNumberSeq, isEnd, segmentList_.size());
+    MEDIA_LOG_I("CleanBufferByTime:streamId:" PUBLIC_LOG_D32 ", remain numberSeq:" PUBLIC_LOG_D64
+                ", isEnd:" PUBLIC_LOG_D32 ", size:" PUBLIC_LOG_ZU,
+        streamId_, remainLastNumberSeq, isEnd, segmentList_.size());
 
     if (clearTail > 0) {
         isCleaningBuffer_.store(true);
@@ -789,9 +792,9 @@ bool DashSegmentDownloader::CleanBufferByTime(int64_t& remainLastNumberSeq, bool
         });
 
         downloader_ = std::make_shared<Downloader>("dashSegment");
-        MEDIA_LOG_I("CleanBufferByTime bufferHead:" PUBLIC_LOG_ZU " ,bufferTail:" PUBLIC_LOG_ZU " ,clearTail:"
-            PUBLIC_LOG_ZU " ,seq:" PUBLIC_LOG_D64 ",size:" PUBLIC_LOG_ZU, buffer_->GetHead(), buffer_->GetTail(),
-            clearTail, remainLastNumberSeq, segmentList_.size());
+        MEDIA_LOG_I("CleanBufferByTime bufferHead:" PUBLIC_LOG_ZU " ,bufferTail:" PUBLIC_LOG_ZU
+                    " ,clearTail:" PUBLIC_LOG_ZU " ,seq:" PUBLIC_LOG_D64 ",size:" PUBLIC_LOG_ZU,
+            buffer_->GetHead(), buffer_->GetTail(), clearTail, remainLastNumberSeq, segmentList_.size());
         buffer_->SetTail(clearTail);
         buffer_->SetActive(true);
         return true;
@@ -799,12 +802,12 @@ bool DashSegmentDownloader::CleanBufferByTime(int64_t& remainLastNumberSeq, bool
     return false;
 }
 
-bool DashSegmentDownloader::SeekToTime(const std::shared_ptr<DashSegment> &segment)
+bool DashSegmentDownloader::SeekToTime(const std::shared_ptr<DashSegment>& segment)
 {
     std::lock_guard<std::mutex> lock(segmentMutex_);
     std::shared_ptr<DashBufferSegment> desSegment;
-    auto it = std::find_if(segmentList_.begin(), segmentList_.end(),
-        [&segment](const std::shared_ptr<DashBufferSegment> &item) -> bool {
+    auto it = std::find_if(
+        segmentList_.begin(), segmentList_.end(), [&segment](const std::shared_ptr<DashBufferSegment>& item) -> bool {
             return (item->numberSeq_ - item->startNumberSeq_) == (segment->numberSeq_ - segment->startNumberSeq_);
         });
     if (it != segmentList_.end()) {
@@ -826,8 +829,8 @@ bool DashSegmentDownloader::SaveData(uint8_t* data, uint32_t len)
     }
     std::shared_ptr<DashInitSegment> initSegment = GetDashInitSegment(streamId_);
     if (initSegment != nullptr && initSegment->writeState_ == INIT_SEGMENT_STATE_USING) {
-        MEDIA_LOG_I("SaveData:streamId:" PUBLIC_LOG_D32 ", writeState:"
-            PUBLIC_LOG_D32, streamId_, initSegment->writeState_);
+        MEDIA_LOG_I(
+            "SaveData:streamId:" PUBLIC_LOG_D32 ", writeState:" PUBLIC_LOG_D32, streamId_, initSegment->writeState_);
         initSegment->content_.append(reinterpret_cast<const char*>(data), len);
         return true;
     }
@@ -842,7 +845,7 @@ bool DashSegmentDownloader::SaveData(uint8_t* data, uint32_t len)
     }
 
     std::lock_guard<std::mutex> lock(segmentMutex_);
-    for (const auto &mediaSegment: segmentList_) {
+    for (const auto& mediaSegment : segmentList_) {
         if (mediaSegment == nullptr || mediaSegment->isEos_) {
             continue;
         }
@@ -857,15 +860,16 @@ bool DashSegmentDownloader::SaveData(uint8_t* data, uint32_t len)
     return writeRet;
 }
 
-void DashSegmentDownloader::UpdateBufferSegment(const std::shared_ptr<DashBufferSegment> &mediaSegment, uint32_t len)
+void DashSegmentDownloader::UpdateBufferSegment(const std::shared_ptr<DashBufferSegment>& mediaSegment, uint32_t len)
 {
     if (mediaSegment->contentLength_ == 0 && downloadRequest_ != nullptr) {
         mediaSegment->contentLength_ = downloadRequest_->GetFileContentLength();
     }
 
     // last packet len is 0 of chunk
-    if (len == 0 || (mediaSegment->contentLength_ > 0 &&
-                     mediaSegment->bufferPosTail_ >= (mediaSegment->bufferPosHead_ + mediaSegment->contentLength_))) {
+    if (len == 0 ||
+        (mediaSegment->contentLength_ > 0 &&
+            mediaSegment->bufferPosTail_ >= (mediaSegment->bufferPosHead_ + mediaSegment->contentLength_))) {
         mediaSegment->isEos_ = true;
         if (mediaSegment->isLast_) {
             MEDIA_LOG_I("AllSegmentFinish streamId: " PUBLIC_LOG_D32 " download complete", streamId_);
@@ -874,8 +878,8 @@ void DashSegmentDownloader::UpdateBufferSegment(const std::shared_ptr<DashBuffer
         if (mediaSegment->contentLength_ == 0) {
             mediaSegment->contentLength_ = mediaSegment->bufferPosTail_ - mediaSegment->bufferPosHead_;
         }
-        MEDIA_LOG_I("SaveData eos:streamId:" PUBLIC_LOG_D32 ", segmentNum:" PUBLIC_LOG_D64 ", contentLength:"
-            PUBLIC_LOG_ZU ", bufferPosHead:" PUBLIC_LOG_ZU  " ,bufferPosEnd:" PUBLIC_LOG_ZU,
+        MEDIA_LOG_I("SaveData eos:streamId:" PUBLIC_LOG_D32 ", segmentNum:" PUBLIC_LOG_D64
+                    ", contentLength:" PUBLIC_LOG_ZU ", bufferPosHead:" PUBLIC_LOG_ZU " ,bufferPosEnd:" PUBLIC_LOG_ZU,
             streamId_, mediaSegment->numberSeq_, mediaSegment->contentLength_, mediaSegment->bufferPosHead_,
             mediaSegment->bufferPosTail_);
     }
@@ -903,7 +907,8 @@ void DashSegmentDownloader::OnWriteRingBuffer(uint32_t len)
                 remainingBuffer = buffer_->GetSize();
             }
             MEDIA_LOG_D("Current download speed : " PUBLIC_LOG_D32 " Kbit/s,Current buffer size : " PUBLIC_LOG_U64
-                " KByte", static_cast<int32_t>(downloadRate / 1024), static_cast<uint64_t>(remainingBuffer / 1024));
+                        " KByte",
+                static_cast<int32_t>(downloadRate / 1024), static_cast<uint64_t>(remainingBuffer / 1024));
             // Remaining playable time: s
             uint64_t bufferDuration = 0;
             if (realTimeBitBate_ > 0) {
@@ -970,14 +975,14 @@ uint32_t DashSegmentDownloader::GetRingBufferCapacity() const
     return ringBufferCapcity_;
 }
 
-void DashSegmentDownloader::PutRequestIntoDownloader(unsigned int duration, int64_t startPos, int64_t endPos,
-                                                     const std::string &url)
+void DashSegmentDownloader::PutRequestIntoDownloader(
+    unsigned int duration, int64_t startPos, int64_t endPos, const std::string& url)
 {
-    auto realStatusCallback = [this](DownloadStatus &&status, std::shared_ptr<Downloader> &downloader,
-        std::shared_ptr<DownloadRequest> &request) {
-            statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
+    auto realStatusCallback = [this](DownloadStatus&& status, std::shared_ptr<Downloader>& downloader,
+                                  std::shared_ptr<DownloadRequest>& request) {
+        statusCallback_(status, downloader_, std::forward<decltype(request)>(request));
     };
-    auto downloadDoneCallback = [this](const std::string &url, const std::string &location) {
+    auto downloadDoneCallback = [this](const std::string& url, const std::string& location) {
         UpdateDownloadFinished(url, location);
     };
 
@@ -988,8 +993,8 @@ void DashSegmentDownloader::PutRequestIntoDownloader(unsigned int duration, int6
     MediaSouce mediaSouce;
     mediaSouce.url = url;
     mediaSouce.timeoutMs = HTTP_TIME_OUT_MS;
-    downloadRequest_ = std::make_shared<DownloadRequest>(duration, dataSave_,
-                                                         realStatusCallback, mediaSouce, requestWholeFile);
+    downloadRequest_ =
+        std::make_shared<DownloadRequest>(duration, dataSave_, realStatusCallback, mediaSouce, requestWholeFile);
     downloadRequest_->SetDownloadDoneCb(downloadDoneCallback);
     if (!requestWholeFile && (endPos > startPos)) {
         downloadRequest_->SetRangePos(startPos, endPos);
@@ -1017,13 +1022,13 @@ void DashSegmentDownloader::UpdateDownloadFinished(const std::string& url, const
     }
 
     if (initSegment != nullptr && initSegment->writeState_ == INIT_SEGMENT_STATE_USING) {
-        MEDIA_LOG_I("UpdateDownloadFinished:streamId:" PUBLIC_LOG_D32 ", writeState:"
-            PUBLIC_LOG_D32, streamId_, initSegment->writeState_);
+        MEDIA_LOG_I("UpdateDownloadFinished:streamId:" PUBLIC_LOG_D32 ", writeState:" PUBLIC_LOG_D32, streamId_,
+            initSegment->writeState_);
         initSegment->writeState_ = INIT_SEGMENT_STATE_USED;
         initSegment->isDownloadFinish_ = true;
         if (mediaSegment_ != nullptr) {
             PutRequestIntoDownloader(mediaSegment_->duration_, mediaSegment_->startRangeValue_,
-                                     mediaSegment_->endRangeValue_, mediaSegment_->url_);
+                mediaSegment_->endRangeValue_, mediaSegment_->url_);
             return;
         }
     }
@@ -1044,8 +1049,8 @@ void DashSegmentDownloader::UpdateDownloadFinished(const std::string& url, const
             isAllSegmentFinished_.store(true);
         }
         MEDIA_LOG_I("UpdateDownloadFinished: segmentNum:" PUBLIC_LOG_D64 ", contentLength:" PUBLIC_LOG_ZU
-            ", isCleaningBuffer:" PUBLIC_LOG_D32 " isLast: " PUBLIC_LOG_D32, mediaSegment_->numberSeq_,
-            mediaSegment_->contentLength_, isCleaningBuffer_.load(), mediaSegment_->isLast_);
+                    ", isCleaningBuffer:" PUBLIC_LOG_D32 " isLast: " PUBLIC_LOG_D32,
+            mediaSegment_->numberSeq_, mediaSegment_->contentLength_, isCleaningBuffer_.load(), mediaSegment_->isLast_);
     }
 
     SaveDataHandleBuffering();
@@ -1058,7 +1063,7 @@ uint32_t DashSegmentDownloader::GetSegmentRemainDuration(const std::shared_ptr<D
 {
     if (buffer_->GetHead() > currentSegment->bufferPosHead_) {
         return (((currentSegment->bufferPosTail_ - buffer_->GetHead()) * currentSegment->duration_) /
-            (currentSegment->bufferPosTail_ - currentSegment->bufferPosHead_));
+                (currentSegment->bufferPosTail_ - currentSegment->bufferPosHead_));
     } else {
         return currentSegment->duration_;
     }
@@ -1068,7 +1073,7 @@ std::shared_ptr<DashInitSegment> DashSegmentDownloader::GetDashInitSegment(int32
 {
     std::shared_ptr<DashInitSegment> segment = nullptr;
     auto it = std::find_if(initSegments_.begin(), initSegments_.end(),
-        [&streamId](const std::shared_ptr<DashInitSegment> &initSegment) -> bool {
+        [&streamId](const std::shared_ptr<DashInitSegment>& initSegment) -> bool {
             return initSegment != nullptr && initSegment->streamId_ == streamId;
         });
     if (it != initSegments_.end()) {
@@ -1084,7 +1089,7 @@ void DashSegmentDownloader::SetInterruptState(bool isInterruptNeeded)
     }
 }
 
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

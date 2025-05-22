@@ -32,19 +32,19 @@ public:
 
     ~PolicyHandler();
 
-    void Dump(std::string &dumpString);
+    void Dump(std::string& dumpString);
 
     // would be called only once
     bool ConfigPolicyProvider(const sptr<IPolicyProviderIpc> policyProvider);
 
-    bool GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo);
+    bool GetProcessDeviceInfo(const AudioProcessConfig& config, DeviceInfo& deviceInfo);
 
     bool InitVolumeMap();
 
     // keep same with AudioPolicyServer
     AudioVolumeType GetVolumeTypeFromStreamType(AudioStreamType streamType);
 
-    bool GetSharedVolume(AudioVolumeType streamType, DeviceType deviceType, Volume &vol);
+    bool GetSharedVolume(AudioVolumeType streamType, DeviceType deviceType, Volume& vol);
 
     void SetActiveOutputDevice(DeviceType deviceType);
 
@@ -52,7 +52,7 @@ public:
 
     DeviceType GetActiveOutPutDevice();
 
-    int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config);
+    int32_t SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig& config);
 
     int32_t NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId);
 
@@ -70,7 +70,7 @@ private:
 
 private:
     std::shared_ptr<AudioSharedMemory> policyVolumeMap_ = nullptr;
-    volatile Volume *volumeVector_ = nullptr;
+    volatile Volume* volumeVector_ = nullptr;
     DeviceType deviceType_ = DEVICE_TYPE_SPEAKER;
     bool isHighResolutionExist_ = false;
 };

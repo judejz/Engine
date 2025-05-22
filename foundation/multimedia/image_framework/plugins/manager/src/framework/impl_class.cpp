@@ -41,10 +41,9 @@ using std::string;
 using std::weak_ptr;
 string ImplClass::emptyString_;
 
-ImplClass::ImplClass() : selfKey_(*this)
-{}
+ImplClass::ImplClass() : selfKey_(*this) {}
 
-uint32_t ImplClass::Register(const weak_ptr<Plugin> &plugin, const json &classInfo)
+uint32_t ImplClass::Register(const weak_ptr<Plugin>& plugin, const json& classInfo)
 {
     if (state_ != ClassState::CLASS_STATE_UNREGISTER) {
         // repeat registration
@@ -88,7 +87,7 @@ uint32_t ImplClass::Register(const weak_ptr<Plugin> &plugin, const json &classIn
     return SUCCESS;
 }
 
-PluginClassBase *ImplClass::CreateObject(uint32_t &errorCode)
+PluginClassBase* ImplClass::CreateObject(uint32_t& errorCode)
 {
     errorCode = ERR_INTERNAL;
     if (state_ != ClassState::CLASS_STATE_REGISTERED) {
@@ -107,7 +106,8 @@ PluginClassBase *ImplClass::CreateObject(uint32_t &errorCode)
     std::unique_lock<std::recursive_mutex> guard(dynDataLock_);
     if (maxInstance_ != INSTANCE_NO_LIMIT_NUM && instanceNum_ >= maxInstance_) {
         IMAGE_LOGE("failed to create for limit, currentNum: %{public}u, maxNum: %{public}u, \
-            className: %{public}s.", instanceNum_, maxInstance_, className_.c_str());
+            className: %{public}s.",
+            instanceNum_, maxInstance_, className_.c_str());
         guard.unlock();
         errorCode = ERR_INSTANCE_LIMIT;
         return nullptr;
@@ -119,7 +119,7 @@ PluginClassBase *ImplClass::CreateObject(uint32_t &errorCode)
         }
     }
 
-    PluginClassBase *object = DoCreateObject(sharedPlugin);
+    PluginClassBase* object = DoCreateObject(sharedPlugin);
     if (object == nullptr) {
         IMAGE_LOGE("create object result null, className: %{public}s.", className_.c_str());
         if (instanceNum_ == 0) {
@@ -145,12 +145,12 @@ weak_ptr<Plugin> ImplClass::GetPluginRef() const
     return pluginRef_;
 }
 
-const string &ImplClass::GetClassName() const
+const string& ImplClass::GetClassName() const
 {
     return className_;
 }
 
-const string &ImplClass::GetPackageName() const
+const string& ImplClass::GetPackageName() const
 {
     if (state_ != ClassState::CLASS_STATE_REGISTERED) {
         IMAGE_LOGE("get package name, className: %{public}s, state error: %{public}d.", className_.c_str(), state_);
@@ -203,8 +203,8 @@ void ImplClass::OnObjectDestroy()
     // this situation does not happen in design.
     if (sharedPlugin == nullptr) {
         guard.unlock();
-        IMAGE_LOGE("destroy object failed because failed to dereference Plugin, className: %{public}s.",
-            className_.c_str());
+        IMAGE_LOGE(
+            "destroy object failed because failed to dereference Plugin, className: %{public}s.", className_.c_str());
         return;
     }
 
@@ -216,17 +216,17 @@ void ImplClass::OnObjectDestroy()
     IMAGE_LOGD("destroy object success, InstanceNum: %{public}u.", instanceNum_);
 }
 
-const set<uint32_t> &ImplClass::GetServices() const
+const set<uint32_t>& ImplClass::GetServices() const
 {
     return services_;
 }
 
-bool ImplClass::IsCompatible(const map<string, AttrData> &caps) const
+bool ImplClass::IsCompatible(const map<string, AttrData>& caps) const
 {
     return capability_.IsCompatible(caps);
 }
 
-const AttrData *ImplClass::GetCapability(const string &key) const
+const AttrData* ImplClass::GetCapability(const string& key) const
 {
     if (state_ != ClassState::CLASS_STATE_REGISTERED) {
         return nullptr;
@@ -235,13 +235,13 @@ const AttrData *ImplClass::GetCapability(const string &key) const
     return capability_.GetCapability(key);
 }
 
-const std::map<std::string, AttrData> &ImplClass::GetCapability() const
+const std::map<std::string, AttrData>& ImplClass::GetCapability() const
 {
     return capability_.GetCapability();
 }
 
 // ------------------------------- private method -------------------------------
-bool ImplClass::AnalysisServices(const json &classInfo)
+bool ImplClass::AnalysisServices(const json& classInfo)
 {
     size_t serviceNum;
     if (JsonHelper::GetArraySize(classInfo, "services", serviceNum) != SUCCESS) {
@@ -256,9 +256,9 @@ bool ImplClass::AnalysisServices(const json &classInfo)
 #endif
     uint16_t serviceType;
     bool serviceAdded = false;
-    const json &servicesInfo = classInfo["services"];
+    const json& servicesInfo = classInfo["services"];
     for (size_t i = 0; i < serviceNum; i++) {
-        const json &serviceInfo = servicesInfo[i];
+        const json& serviceInfo = servicesInfo[i];
         if (JsonHelper::GetUint16Value(serviceInfo, "interfaceID", interfaceID) != SUCCESS) {
             IMAGE_LOGE("read interfaceID failed at %{public}zu.", i);
 #ifndef PLUGIN_FLAG_RTTI_ENABLE
@@ -300,7 +300,7 @@ bool ImplClass::AnalysisServices(const json &classInfo)
     return serviceAdded;
 }
 
-bool ImplClass::AnalysisMaxInstance(const json &classInfo)
+bool ImplClass::AnalysisMaxInstance(const json& classInfo)
 {
     uint32_t result = JsonHelper::GetUint16Value(classInfo, "maxInstance", maxInstance_);
     if (result == SUCCESS) {
@@ -322,12 +322,12 @@ bool ImplClass::AnalysisMaxInstance(const json &classInfo)
     return true;
 }
 
-PluginClassBase *CfiFactory(PluginCreateFunc factory, const string &className) __attribute__((no_sanitize("cfi")))
+PluginClassBase* CfiFactory(PluginCreateFunc factory, const string& className) __attribute__((no_sanitize("cfi")))
 {
     return factory(className);
 }
 
-PluginClassBase *ImplClass::DoCreateObject(shared_ptr<Plugin> &plugin) __attribute__((no_sanitize("cfi")))
+PluginClassBase* ImplClass::DoCreateObject(shared_ptr<Plugin>& plugin) __attribute__((no_sanitize("cfi")))
 {
     // since the plugin library may be unloaded and reloaded, the pointer cannot guarantee a constant value,
     // so it is reread every time here.
@@ -337,7 +337,7 @@ PluginClassBase *ImplClass::DoCreateObject(shared_ptr<Plugin> &plugin) __attribu
         return nullptr;
     }
 
-    PluginClassBase *pluginBaseObj = CfiFactory(factory, className_);
+    PluginClassBase* pluginBaseObj = CfiFactory(factory, className_);
     if (pluginBaseObj == nullptr) {
         IMAGE_LOGE("create object result null, className: %{public}s.", className_.c_str());
         return nullptr;
@@ -348,7 +348,7 @@ PluginClassBase *ImplClass::DoCreateObject(shared_ptr<Plugin> &plugin) __attribu
     // we require that the plugin class inherit only one service interface class and the PluginClassBase class,
     // while the location of the service interface class is in front of the PluginClassBase.
     // below, we check the inherited position constraint.
-    void *obj = dynamic_cast<void *>(pluginBaseObj);  // adjust pointer position when multiple inheritance.
+    void* obj = dynamic_cast<void*>(pluginBaseObj); // adjust pointer position when multiple inheritance.
     if (obj == pluginBaseObj) {
         // PluginClassBase is the first base class, not allowed.
         IMAGE_LOGE("service interface class is not the first base class. className: %{public}s.", className_.c_str());

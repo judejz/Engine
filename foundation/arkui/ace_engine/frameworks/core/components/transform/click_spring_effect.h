@@ -27,12 +27,7 @@
 
 namespace OHOS::Ace {
 
-enum class ClickSpringEffectType {
-    NONE,
-    SMALL,
-    MEDIUM,
-    LARGE
-};
+enum class ClickSpringEffectType { NONE, SMALL, MEDIUM, LARGE };
 
 class ClickSpringEffect : public AceType {
     DECLARE_ACE_TYPE(ClickSpringEffect, AceType)

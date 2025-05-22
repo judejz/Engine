@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "distributedkvdatamanager_fuzzer"
 
 #endif // DISTRIBUTEDKVDATAMANAGER_FUZZER_H
-

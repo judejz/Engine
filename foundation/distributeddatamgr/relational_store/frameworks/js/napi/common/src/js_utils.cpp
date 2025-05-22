@@ -43,12 +43,12 @@ static constexpr JSUtils::JsFeatureSpace FEATURE_NAME_SPACES[] = {
     { "ohos.data.relationalStore", "ZGF0YS5yZWxhdGlvbmFsU3RvcmU=", true },
 };
 
-const std::optional<JSUtils::JsFeatureSpace> JSUtils::GetJsFeatureSpace(const std::string &name)
+const std::optional<JSUtils::JsFeatureSpace> JSUtils::GetJsFeatureSpace(const std::string& name)
 {
-    auto jsFeature = JsFeatureSpace{ name.data(), nullptr, false };
+    auto jsFeature = JsFeatureSpace { name.data(), nullptr, false };
     auto iter = std::lower_bound(FEATURE_NAME_SPACES,
         FEATURE_NAME_SPACES + sizeof(FEATURE_NAME_SPACES) / sizeof(FEATURE_NAME_SPACES[0]), jsFeature,
-        [](const JsFeatureSpace &JsFeatureSpace1, const JsFeatureSpace &JsFeatureSpace2) {
+        [](const JsFeatureSpace& JsFeatureSpace1, const JsFeatureSpace& JsFeatureSpace2) {
             return strcmp(JsFeatureSpace1.spaceName, JsFeatureSpace2.spaceName) < 0;
         });
     if (iter < FEATURE_NAME_SPACES + sizeof(FEATURE_NAME_SPACES) / sizeof(FEATURE_NAME_SPACES[0]) &&
@@ -59,7 +59,7 @@ const std::optional<JSUtils::JsFeatureSpace> JSUtils::GetJsFeatureSpace(const st
 }
 
 std::pair<napi_status, napi_value> JSUtils::GetInnerValue(
-    napi_env env, napi_value in, const std::string &prop, bool optional)
+    napi_env env, napi_value in, const std::string& prop, bool optional)
 {
     bool hasProp = false;
     napi_status status = napi_has_named_property(env, in, prop.c_str(), &hasProp);
@@ -88,7 +88,7 @@ std::string JSUtils::Convert2String(napi_env env, napi_value jsStr)
     return value;
 }
 
-int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, uint32_t &output)
+int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, uint32_t& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -105,7 +105,7 @@ int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, uint32_t &ou
     return status;
 }
 
-int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, int32_t &output)
+int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, int32_t& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -122,13 +122,13 @@ int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, int32_t &out
     return status;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, napi_value &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, napi_value& output)
 {
     output = jsValue;
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, bool &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, bool& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -147,7 +147,7 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, bool &output)
     return status;
 }
 
-int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, int64_t &output)
+int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, int64_t& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -164,7 +164,7 @@ int32_t JSUtils::Convert2ValueExt(napi_env env, napi_value jsValue, int64_t &out
     return status;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, double &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, double& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -183,12 +183,12 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, double &output)
     return status;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, int64_t &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, int64_t& output)
 {
     return napi_invalid_arg;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::vector<float> &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::vector<float>& output)
 {
     bool isTypedArray = false;
     napi_is_typedarray(env, jsValue, &isTypedArray);
@@ -200,19 +200,19 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::vector<flo
     napi_value input_buffer = nullptr;
     size_t byte_offset = 0;
     size_t length = 0;
-    void *tmp = nullptr;
+    void* tmp = nullptr;
     auto status = napi_get_typedarray_info(env, jsValue, &type, &length, &tmp, &input_buffer, &byte_offset);
     if (status != napi_ok || type != napi_float32_array) {
         return napi_invalid_arg;
     }
 
     output = (tmp != nullptr
-                  ? std::vector<float>(static_cast<float *>(tmp), static_cast<float *>(tmp) + length / sizeof(float))
+                  ? std::vector<float>(static_cast<float*>(tmp), static_cast<float*>(tmp) + length / sizeof(float))
                   : std::vector<float>());
     return status;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::string &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::string& output)
 {
     napi_valuetype type = napi_undefined;
     napi_status status = napi_typeof(env, jsValue, &type);
@@ -228,7 +228,7 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::string &ou
     if (buffSize >= JSUtils::MAX_VALUE_LENGTH - 1) {
         buffSize = JSUtils::MAX_VALUE_LENGTH - 1;
     }
-    char *buffer = (char *)malloc((buffSize + 1) * sizeof(char));
+    char* buffer = (char*)malloc((buffSize + 1) * sizeof(char));
     if (buffer == nullptr) {
         LOG_ERROR("buffer data is nullptr.");
         return napi_invalid_arg;
@@ -244,7 +244,7 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::string &ou
     return status;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::vector<uint8_t> &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::vector<uint8_t>& output)
 {
     bool isTypedArray = false;
     napi_is_typedarray(env, jsValue, &isTypedArray);
@@ -256,18 +256,18 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::vector<uin
     napi_value input_buffer = nullptr;
     size_t byte_offset = 0;
     size_t length = 0;
-    void *tmp = nullptr;
+    void* tmp = nullptr;
     auto status = napi_get_typedarray_info(env, jsValue, &type, &length, &tmp, &input_buffer, &byte_offset);
     if (status != napi_ok || type != napi_uint8_array) {
         return napi_invalid_arg;
     }
 
-    output = (tmp != nullptr ? std::vector<uint8_t>(static_cast<uint8_t *>(tmp), static_cast<uint8_t *>(tmp) + length)
+    output = (tmp != nullptr ? std::vector<uint8_t>(static_cast<uint8_t*>(tmp), static_cast<uint8_t*>(tmp) + length)
                              : std::vector<uint8_t>());
     return status;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::monostate &value)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::monostate& value)
 {
     napi_value tempValue = nullptr;
     napi_get_null(env, &tempValue);
@@ -281,7 +281,7 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::monostate 
     return napi_invalid_arg;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::map<std::string, int32_t> &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::map<std::string, int32_t>& output)
 {
     LOG_DEBUG("napi_value -> std::map<std::string, int32_t> ");
     output.clear();
@@ -310,7 +310,7 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::map<std::s
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::map<std::string, bool> &output)
+int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::map<std::string, bool>& output)
 {
     LOG_DEBUG("napi_value -> std::map<std::string, bool> ");
     output.clear();
@@ -339,7 +339,7 @@ int32_t JSUtils::Convert2Value(napi_env env, napi_value jsValue, std::map<std::s
     return napi_ok;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::string &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::string& value)
 {
     napi_value jsValue = nullptr;
     if (napi_create_string_utf8(env, value.c_str(), value.size(), &jsValue) != napi_ok) {
@@ -348,17 +348,17 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const std::string &value)
     return jsValue;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<uint8_t> &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<uint8_t>& value)
 {
     napi_value jsValue = nullptr;
-    void *native = nullptr;
+    void* native = nullptr;
     napi_value buffer = nullptr;
     napi_status status = napi_create_arraybuffer(env, value.size(), &native, &buffer);
     if (status != napi_ok) {
         return nullptr;
     }
     for (size_t i = 0; i < value.size(); i++) {
-        *(static_cast<uint8_t *>(native) + i) = value[i];
+        *(static_cast<uint8_t*>(native) + i) = value[i];
     }
     status = napi_create_typedarray(env, napi_uint8_array, value.size(), buffer, 0, &jsValue);
     if (status != napi_ok) {
@@ -417,12 +417,12 @@ napi_value JSUtils::Convert2JSValue(napi_env env, bool value)
     return jsValue;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<float> &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<float>& value)
 {
     napi_value jsValue = nullptr;
-    float *native = nullptr;
+    float* native = nullptr;
     napi_value buffer = nullptr;
-    napi_status status = napi_create_arraybuffer(env, value.size() * sizeof(float), (void **)&native, &buffer);
+    napi_status status = napi_create_arraybuffer(env, value.size() * sizeof(float), (void**)&native, &buffer);
     if (status != napi_ok) {
         return nullptr;
     }
@@ -439,7 +439,7 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const std::vector<float> &valu
     return jsValue;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::map<std::string, int> &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::map<std::string, int>& value)
 {
     napi_value jsValue = nullptr;
     napi_status status = napi_create_array_with_length(env, value.size(), &jsValue);
@@ -448,7 +448,7 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const std::map<std::string, in
     }
 
     int index = 0;
-    for (const auto &[device, result] : value) {
+    for (const auto& [device, result] : value) {
         napi_value jsElement = nullptr;
         status = napi_create_array_with_length(env, SYNC_RESULT_ELEMENT_NUM, &jsElement);
         if (status != napi_ok) {
@@ -462,7 +462,7 @@ napi_value JSUtils::Convert2JSValue(napi_env env, const std::map<std::string, in
     return jsValue;
 }
 
-int32_t JSUtils::Convert2JSValue(napi_env env, std::string value, napi_value &output)
+int32_t JSUtils::Convert2JSValue(napi_env env, std::string value, napi_value& output)
 {
     std::string tempStr = std::string(value);
     if (napi_create_string_utf8(env, tempStr.c_str(), tempStr.size(), &output) != napi_ok) {
@@ -472,7 +472,7 @@ int32_t JSUtils::Convert2JSValue(napi_env env, std::string value, napi_value &ou
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2JSValue(napi_env env, bool value, napi_value &output)
+int32_t JSUtils::Convert2JSValue(napi_env env, bool value, napi_value& output)
 {
     if (napi_get_boolean(env, value, &output) != napi_ok) {
         LOG_ERROR("Convert2JSValue create JS bool failed.");
@@ -481,7 +481,7 @@ int32_t JSUtils::Convert2JSValue(napi_env env, bool value, napi_value &output)
     return napi_ok;
 }
 
-int32_t JSUtils::Convert2JSValue(napi_env env, double value, napi_value &output)
+int32_t JSUtils::Convert2JSValue(napi_env env, double value, napi_value& output)
 {
     if (napi_create_double(env, value, &output) != napi_ok) {
         LOG_ERROR("Convert2JSValue create JS double failed.");
@@ -490,7 +490,7 @@ int32_t JSUtils::Convert2JSValue(napi_env env, double value, napi_value &output)
     return napi_ok;
 }
 
-napi_value JSUtils::Convert2JSValue(napi_env env, const std::monostate &value)
+napi_value JSUtils::Convert2JSValue(napi_env env, const std::monostate& value)
 {
     napi_value result = nullptr;
     napi_get_null(env, &result);
@@ -504,8 +504,8 @@ bool JSUtils::IsNull(napi_env env, napi_value value)
     return status == napi_ok && (type == napi_undefined || type == napi_null);
 }
 
-napi_value JSUtils::DefineClass(napi_env env, const std::string &spaceName, const std::string &className,
-    const Descriptor &descriptor, napi_callback ctor)
+napi_value JSUtils::DefineClass(napi_env env, const std::string& spaceName, const std::string& className,
+    const Descriptor& descriptor, napi_callback ctor)
 {
     auto featureSpace = GetJsFeatureSpace(spaceName);
     if (!featureSpace.has_value() || !featureSpace->isComponent) {
@@ -551,7 +551,7 @@ napi_value JSUtils::DefineClass(napi_env env, const std::string &spaceName, cons
     return constructor;
 }
 
-napi_value JSUtils::GetClass(napi_env env, const std::string &spaceName, const std::string &className)
+napi_value JSUtils::GetClass(napi_env env, const std::string& spaceName, const std::string& className)
 {
     auto featureSpace = GetJsFeatureSpace(spaceName);
     if (!featureSpace.has_value()) {
@@ -646,7 +646,7 @@ napi_value JSUtils::ToJsTypedArray(napi_env env, napi_value sendableValue)
     LOG_DEBUG("sendableTypedArray -> jsTypedArray");
     napi_typedarray_type type;
     size_t length = 0;
-    void *tmp = nullptr;
+    void* tmp = nullptr;
     napi_status status = napi_get_typedarray_info(env, sendableValue, &type, &length, &tmp, nullptr, nullptr);
     ASSERT(status == napi_ok, "napi_get_typedarray_info failed", nullptr);
 
@@ -655,9 +655,9 @@ napi_value JSUtils::ToJsTypedArray(napi_env env, napi_value sendableValue)
         return nullptr;
     }
     napi_value jsTypedArray = nullptr;
-    void *native = nullptr;
+    void* native = nullptr;
     napi_value buffer = nullptr;
-    status = napi_create_arraybuffer(env, length, (void **)&native, &buffer);
+    status = napi_create_arraybuffer(env, length, (void**)&native, &buffer);
     ASSERT(status == napi_ok, "napi_create_arraybuffer failed", nullptr);
     if (length > 0) {
         errno_t result = memcpy_s(native, length, tmp, length);

@@ -33,7 +33,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    virtual std::string FindDecoder(const Format &format) = 0;
+    virtual std::string FindDecoder(const Format& format) = 0;
 
     /**
      * @brief Find the supported encoder name by format(must contains video or audio MIME).
@@ -42,7 +42,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    virtual std::string FindEncoder(const Format &format) = 0;
+    virtual std::string FindEncoder(const Format& format) = 0;
 
     /**
      * @brief Create a capability by codec name
@@ -51,11 +51,11 @@ public:
      * @since 10
      * @version 1.0
      */
-    virtual CapabilityData *GetCapability(const std::string &mime, const bool isEncoder,
-                                         const AVCodecCategory &category) = 0;
-    virtual void *GetBuffer(const std::string &name, uint32_t sizeOfCap) = 0;
-    virtual void *NewBuffer(size_t bufSize) = 0;
-    virtual void DeleteBuffer(void *bufAddr) = 0;
+    virtual CapabilityData* GetCapability(
+        const std::string& mime, const bool isEncoder, const AVCodecCategory& category) = 0;
+    virtual void* GetBuffer(const std::string& name, uint32_t sizeOfCap) = 0;
+    virtual void* NewBuffer(size_t bufSize) = 0;
+    virtual void DeleteBuffer(void* bufAddr) = 0;
 };
 
 class __attribute__((visibility("default"))) AVCodecListFactory {

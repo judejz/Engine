@@ -62,8 +62,9 @@ public:
     void SetColorSpace(GraphicColorGamut colorSpace) override;
     RSSurfaceExtPtr CreateSurfaceExt(const RSSurfaceExtConfig& config) override;
     RSSurfaceExtPtr GetSurfaceExt(const RSSurfaceExtConfig& config) override;
+
 private:
-    void YInvert(void *addr, int32_t width, int32_t height);
+    void YInvert(void* addr, int32_t width, int32_t height);
     bool SetupGrContext();
 
     RenderContext* renderContext_ = nullptr;

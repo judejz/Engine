@@ -29,12 +29,12 @@ namespace MMI {
 TouchEventNormalize::TouchEventNormalize() {}
 TouchEventNormalize::~TouchEventNormalize() {}
 
-std::shared_ptr<PointerEvent> TouchEventNormalize::OnLibInput(struct libinput_event *event, DeviceType deviceType)
+std::shared_ptr<PointerEvent> TouchEventNormalize::OnLibInput(struct libinput_event* event, DeviceType deviceType)
 {
     CHKPP(event);
     auto device = libinput_event_get_device(event);
     CHKPP(device);
-    std::shared_ptr<TransformProcessor> processor{ nullptr };
+    std::shared_ptr<TransformProcessor> processor { nullptr };
     auto deviceId = InputDevMgr->FindInputDeviceId(device);
     if (auto it = processors_.find(deviceId); it != processors_.end()) {
         processor = it->second;
@@ -49,10 +49,10 @@ std::shared_ptr<PointerEvent> TouchEventNormalize::OnLibInput(struct libinput_ev
     return processor->OnEvent(event);
 }
 
-std::shared_ptr<TransformProcessor> TouchEventNormalize::MakeTransformProcessor(int32_t deviceId,
-    DeviceType deviceType) const
+std::shared_ptr<TransformProcessor> TouchEventNormalize::MakeTransformProcessor(
+    int32_t deviceId, DeviceType deviceType) const
 {
-    std::shared_ptr<TransformProcessor> processor{ nullptr };
+    std::shared_ptr<TransformProcessor> processor { nullptr };
     switch (deviceType) {
 #ifdef OHOS_BUILD_ENABLE_TOUCH
         case DeviceType::TOUCH: {
@@ -93,7 +93,7 @@ int32_t TouchEventNormalize::SetTouchpadPinchSwitch(bool switchFlag) const
     return TouchPadTransformProcessor::SetTouchpadPinchSwitch(switchFlag);
 }
 
-int32_t TouchEventNormalize::GetTouchpadPinchSwitch(bool &switchFlag) const
+int32_t TouchEventNormalize::GetTouchpadPinchSwitch(bool& switchFlag) const
 {
     return TouchPadTransformProcessor::GetTouchpadPinchSwitch(switchFlag);
 }
@@ -103,7 +103,7 @@ int32_t TouchEventNormalize::SetTouchpadSwipeSwitch(bool switchFlag) const
     return TouchPadTransformProcessor::SetTouchpadSwipeSwitch(switchFlag);
 }
 
-int32_t TouchEventNormalize::GetTouchpadSwipeSwitch(bool &switchFlag) const
+int32_t TouchEventNormalize::GetTouchpadSwipeSwitch(bool& switchFlag) const
 {
     return TouchPadTransformProcessor::GetTouchpadSwipeSwitch(switchFlag);
 }
@@ -113,7 +113,7 @@ int32_t TouchEventNormalize::SetTouchpadRotateSwitch(bool rotateSwitch) const
     return TouchPadTransformProcessor::SetTouchpadRotateSwitch(rotateSwitch);
 }
 
-int32_t TouchEventNormalize::GetTouchpadRotateSwitch(bool &rotateSwitch) const
+int32_t TouchEventNormalize::GetTouchpadRotateSwitch(bool& rotateSwitch) const
 {
     return TouchPadTransformProcessor::GetTouchpadRotateSwitch(rotateSwitch);
 }

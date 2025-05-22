@@ -56,12 +56,12 @@ static inline uint32_t Float2UInt32(float val)
 
 // LCOV_EXCL_START
 #if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
-bool AllocShareBufferInner(DecodeContext &context, uint64_t byteCount)
+bool AllocShareBufferInner(DecodeContext& context, uint64_t byteCount)
 {
     uint32_t id = context.pixelmapUniqueId_;
     std::stringstream sstream;
-    sstream << "SVG RawData, uniqueId: " << std::this_thread::get_id() << '_' << std::to_string(getpid()) <<
-        '_' << std::to_string(id);
+    sstream << "SVG RawData, uniqueId: " << std::this_thread::get_id() << '_' << std::to_string(getpid()) << '_'
+            << std::to_string(id);
     std::string name = sstream.str();
     int fd = AshmemCreate(name.c_str(), byteCount);
     if (fd < 0) {
@@ -84,7 +84,7 @@ bool AllocShareBufferInner(DecodeContext &context, uint64_t byteCount)
     }
 
     context.pixelsBuffer.buffer = ptr;
-    void *fdBuffer = new int32_t();
+    void* fdBuffer = new int32_t();
     if (fdBuffer == nullptr) {
         IMAGE_LOGE("[AllocShareBuffer] new fdBuffer fail");
         ::munmap(ptr, byteCount);
@@ -93,7 +93,7 @@ bool AllocShareBufferInner(DecodeContext &context, uint64_t byteCount)
         return false;
     }
 
-    *static_cast<int32_t *>(fdBuffer) = fd;
+    *static_cast<int32_t*>(fdBuffer) = fd;
     context.pixelsBuffer.context = fdBuffer;
     context.pixelsBuffer.bufferSize = byteCount;
     context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;
@@ -104,10 +104,9 @@ bool AllocShareBufferInner(DecodeContext &context, uint64_t byteCount)
 }
 #endif
 
-bool AllocShareBuffer(DecodeContext &context, uint64_t byteCount)
+bool AllocShareBuffer(DecodeContext& context, uint64_t byteCount)
 {
-    IMAGE_LOGD("[AllocShareBuffer] IN byteCount=%{public}llu",
-        static_cast<unsigned long long>(byteCount));
+    IMAGE_LOGD("[AllocShareBuffer] IN byteCount=%{public}llu", static_cast<unsigned long long>(byteCount));
 
     if (byteCount > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("[AllocShareBuffer] pixelmap buffer size %{public}llu out of max size",
@@ -122,10 +121,9 @@ bool AllocShareBuffer(DecodeContext &context, uint64_t byteCount)
 #endif
 }
 
-bool AllocDmaBuffer(DecodeContext &context, uint64_t byteCount, SkSize &svgSize)
+bool AllocDmaBuffer(DecodeContext& context, uint64_t byteCount, SkSize& svgSize)
 {
-    IMAGE_LOGD("[AllocDmaBuffer] IN byteCount=%{public}llu",
-        static_cast<unsigned long long>(byteCount));
+    IMAGE_LOGD("[AllocDmaBuffer] IN byteCount=%{public}llu", static_cast<unsigned long long>(byteCount));
 
     if (byteCount > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("[AllocDmaBuffer] pixelmap buffer size %{public}llu out of max size",
@@ -137,7 +135,7 @@ bool AllocDmaBuffer(DecodeContext &context, uint64_t byteCount, SkSize &svgSize)
     BufferRequestConfig requestConfig = {
         .width = svgSize.width(),
         .height = svgSize.height(),
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -170,10 +168,9 @@ bool AllocDmaBuffer(DecodeContext &context, uint64_t byteCount, SkSize &svgSize)
 #endif
 }
 
-bool AllocHeapBuffer(DecodeContext &context, uint64_t byteCount)
+bool AllocHeapBuffer(DecodeContext& context, uint64_t byteCount)
 {
-    IMAGE_LOGD("[AllocHeapBuffer] IN byteCount=%{public}llu",
-        static_cast<unsigned long long>(byteCount));
+    IMAGE_LOGD("[AllocHeapBuffer] IN byteCount=%{public}llu", static_cast<unsigned long long>(byteCount));
 
     if (byteCount > PIXEL_MAP_MAX_RAM_SIZE) {
         IMAGE_LOGE("[AllocHeapBuffer] pixelmap buffer size %{public}llu out of max size",
@@ -183,8 +180,8 @@ bool AllocHeapBuffer(DecodeContext &context, uint64_t byteCount)
 
     auto outputBuffer = malloc(byteCount);
     if (outputBuffer == nullptr) {
-        IMAGE_LOGE("[AllocHeapBuffer] alloc buffer size:[%{public}llu] failed.",
-            static_cast<unsigned long long>(byteCount));
+        IMAGE_LOGE(
+            "[AllocHeapBuffer] alloc buffer size:[%{public}llu] failed.", static_cast<unsigned long long>(byteCount));
         return false;
     }
 
@@ -205,7 +202,7 @@ bool AllocHeapBuffer(DecodeContext &context, uint64_t byteCount)
     return true;
 }
 
-SkImageInfo MakeImageInfo(const PixelDecodeOptions &opts)
+SkImageInfo MakeImageInfo(const PixelDecodeOptions& opts)
 {
     int width = opts.desiredSize.width;
     int height = opts.desiredSize.height;
@@ -233,7 +230,7 @@ SvgDecoder::~SvgDecoder()
 }
 
 // LCOV_EXCL_START
-void SvgDecoder::SetSource(InputDataStream &sourceStream)
+void SvgDecoder::SetSource(InputDataStream& sourceStream)
 {
     IMAGE_LOGD("[SetSource] IN");
 
@@ -267,17 +264,17 @@ void SvgDecoder::Reset()
     IMAGE_LOGD("[Reset] OUT");
 }
 
-uint32_t SvgDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t SvgDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     if (index >= SVG_IMAGE_NUM) {
-        IMAGE_LOGE("[SetDecodeOptions] decode image index[%{public}u], out of range[%{public}u].",
-            index, SVG_IMAGE_NUM);
+        IMAGE_LOGE(
+            "[SetDecodeOptions] decode image index[%{public}u], out of range[%{public}u].", index, SVG_IMAGE_NUM);
         return Media::ERR_IMAGE_INVALID_PARAMETER;
     }
 
     IMAGE_LOGD("[SetDecodeOptions] IN index=%{public}u, pixelFormat=%{public}d, alphaType=%{public}d, "
-        "colorSpace=%{public}d, size=(%{public}u, %{public}u), state=%{public}d", index,
-        static_cast<int32_t>(opts.desiredPixelFormat), static_cast<int32_t>(opts.desireAlphaType),
+               "colorSpace=%{public}d, size=(%{public}u, %{public}u), state=%{public}d",
+        index, static_cast<int32_t>(opts.desiredPixelFormat), static_cast<int32_t>(opts.desireAlphaType),
         static_cast<int32_t>(opts.desiredColorSpace), opts.desiredSize.width, opts.desiredSize.height, state_);
 
     if (state_ < SvgDecodingState::SOURCE_INITED) {
@@ -315,12 +312,11 @@ uint32_t SvgDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
 }
 // LCOV_EXCL_STOP
 
-uint32_t SvgDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t SvgDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("SvgDecoder::Decode, index:%u", index);
     if (index >= SVG_IMAGE_NUM) {
-        IMAGE_LOGE("[Decode] decode image index[%{public}u], out of range[%{public}u].",
-            index, SVG_IMAGE_NUM);
+        IMAGE_LOGE("[Decode] decode image index[%{public}u], out of range[%{public}u].", index, SVG_IMAGE_NUM);
         return Media::ERR_IMAGE_INVALID_PARAMETER;
     }
 
@@ -344,14 +340,14 @@ uint32_t SvgDecoder::Decode(uint32_t index, DecodeContext &context)
     return ret;
 }
 
-uint32_t SvgDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+uint32_t SvgDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
 {
     // currently not support increment decode
     return ERR_IMAGE_DATA_UNSUPPORT;
 }
 
 // need decode all frame to get total number.
-uint32_t SvgDecoder::GetTopLevelImageNum(uint32_t &num)
+uint32_t SvgDecoder::GetTopLevelImageNum(uint32_t& num)
 {
     num = SVG_IMAGE_NUM;
     return Media::SUCCESS;
@@ -359,11 +355,10 @@ uint32_t SvgDecoder::GetTopLevelImageNum(uint32_t &num)
 
 // LCOV_EXCL_START
 // return background size but not specific frame size, cause of frame drawing on background.
-uint32_t SvgDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t SvgDecoder::GetImageSize(uint32_t index, Size& size)
 {
     if (index >= SVG_IMAGE_NUM) {
-        IMAGE_LOGE("[GetImageSize] decode image index[%{public}u], out of range[%{public}u].",
-            index, SVG_IMAGE_NUM);
+        IMAGE_LOGE("[GetImageSize] decode image index[%{public}u], out of range[%{public}u].", index, SVG_IMAGE_NUM);
         return Media::ERR_IMAGE_INVALID_PARAMETER;
     }
 
@@ -401,7 +396,7 @@ uint32_t SvgDecoder::GetImageSize(uint32_t index, Size &size)
     return Media::SUCCESS;
 }
 
-bool SvgDecoder::AllocBuffer(DecodeContext &context)
+bool SvgDecoder::AllocBuffer(DecodeContext& context)
 {
     IMAGE_LOGD("[AllocBuffer] IN");
 
@@ -465,8 +460,8 @@ static void SetSVGColor(SkSVGNode* node, std::string color, std::string colorAtt
     if (node == nullptr) {
         return;
     }
-    IMAGE_LOGD("[SetSVGColor] node tag %{public}d %{public}s %{public}s.",
-        node->tag(), color.c_str(), colorAttr.c_str());
+    IMAGE_LOGD(
+        "[SetSVGColor] node tag %{public}d %{public}s %{public}s.", node->tag(), color.c_str(), colorAttr.c_str());
     node->setAttribute(colorAttr.c_str(), color.c_str());
     for (auto childNode : node->getChild()) {
         SetSVGColor(childNode.get(), color, colorAttr);
@@ -530,7 +525,7 @@ uint32_t SvgDecoder::DoDecodeHeader()
 }
 
 // LCOV_EXCL_START
-uint32_t SvgDecoder::DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t SvgDecoder::DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     IMAGE_LOGD("[DoSetDecodeOptions] IN index=%{public}u", index);
 
@@ -569,14 +564,14 @@ uint32_t SvgDecoder::DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions
     info.alphaType = AlphaType::IMAGE_ALPHA_TYPE_PREMUL;
 
     IMAGE_LOGD("[DoSetDecodeOptions] OUT pixelFormat=%{public}d, alphaType=%{public}d, "
-        "colorSpace=%{public}d, size=(%{public}u, %{public}u)",
+               "colorSpace=%{public}d, size=(%{public}u, %{public}u)",
         static_cast<int32_t>(info.pixelFormat), static_cast<int32_t>(info.alphaType),
         static_cast<int32_t>(info.colorSpace), info.size.width, info.size.height);
     return Media::SUCCESS;
 }
 // LCOV_EXCL_STOP
 
-uint32_t SvgDecoder::DoGetImageSize(uint32_t index, Size &size)
+uint32_t SvgDecoder::DoGetImageSize(uint32_t index, Size& size)
 {
     IMAGE_LOGD("[DoGetImageSize] IN index=%{public}u", index);
 
@@ -598,7 +593,7 @@ uint32_t SvgDecoder::DoGetImageSize(uint32_t index, Size &size)
     return Media::SUCCESS;
 }
 
-uint32_t SvgDecoder::DoDecode(uint32_t index, DecodeContext &context)
+uint32_t SvgDecoder::DoDecode(uint32_t index, DecodeContext& context)
 {
     IMAGE_LOGD("[DoDecode] IN index=%{public}u", index);
 
