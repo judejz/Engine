@@ -69,6 +69,15 @@ struct CJBindPopupParams {
     void (*onStateChange)(bool);
 };
 
+struct NativeShadowOptions {
+    double radius;
+    int32_t shadowType;
+    uint32_t color;
+    double offsetX;
+    double offsetY;
+    bool fill;
+};
+
 struct CJSheetOptions {
     NativeOptionUInt32 backgroundColor;
     NativeOptionCallBack onAppear;

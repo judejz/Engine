@@ -29,10 +29,12 @@
 #include "base/log/log.h"
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/common/container.h"
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/placement.h"
+#include "core/components_ng/pattern/text/text_menu_extension.h"
 #ifndef __OHOS_NG__
 #include "core/components/box/box_component.h"
 #include "core/components/display/display_component.h"
@@ -43,6 +45,18 @@
 #include "core/gestures/tap_gesture.h"
 #include "core/pipeline/base/component.h"
 #include "ffi_remote_data.h"
+
+using VectorTextMenuItemHandle = void*;
+
+extern "C" {
+struct FfiTextMenuItem {
+    ExternalString content;
+    ExternalString icon;
+    ExternalString id;
+};
+}
+typedef VectorTextMenuItemHandle (*CjOnCreateMenu)(VectorTextMenuItemHandle);
+typedef bool (*CjOnMenuItemClick)(FfiTextMenuItem, int32_t, int32_t);
 
 namespace OHOS::Ace::Framework {
 
@@ -92,6 +106,13 @@ public:
     static RefPtr<ThemeConstants> GetThemeConstants();
     static void CjEnabled(bool enabled);
 
+    static bool ParseEditMenuOptions(CjOnCreateMenu& cjOnCreateMenu, CjOnMenuItemClick& cjOnMenuItemClick,
+        NG::OnCreateMenuCallback& onCreateMenuCallback, NG::OnMenuItemClickCallback& onMenuItemClick);
+
+private:
+    static void ParseOnCreateMenu(CjOnCreateMenu& cjOnCreateMenu, NG::OnCreateMenuCallback& onCreateMenuCallback);
+    static void ParseOnMenuItemClick(
+        CjOnMenuItemClick& cjOnMenuItemClick, NG::OnMenuItemClickCallback& onMenuItemClick);
 };
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_ABSTRACT_H
