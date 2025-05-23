@@ -32,6 +32,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/common/container.h"
+#include "core/common/resource/resource_manager.h"
+#include "core/common/resource/resource_object.h"
+#include "core/common/resource/resource_wrapper.h"
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/placement.h"
 #include "core/components_ng/pattern/text/text_menu_extension.h"
@@ -49,6 +52,14 @@
 using VectorTextMenuItemHandle = void*;
 
 extern "C" {
+struct NativeResourceObject {
+    const char* bundleName;
+    const char* moduleName;
+    int32_t id;
+    int32_t type;
+    const char* paramsJsonStr;
+};
+
 struct FfiTextMenuItem {
     ExternalString content;
     ExternalString icon;
@@ -58,7 +69,26 @@ struct FfiTextMenuItem {
 typedef VectorTextMenuItemHandle (*CjOnCreateMenu)(VectorTextMenuItemHandle);
 typedef bool (*CjOnMenuItemClick)(FfiTextMenuItem, int32_t, int32_t);
 
+namespace OHOS::Ace {
+enum class ResourceType : uint32_t {
+    COLOR = 10001,
+    FLOAT,
+    STRING,
+    PLURAL,
+    BOOLEAN,
+    INTARRAY,
+    INTEGER,
+    PATTERN,
+    STRARRAY,
+    MEDIA = 20000,
+    RAWFILE = 30000,
+    SYMBOL = 40000
+};
+}
+
 namespace OHOS::Ace::Framework {
+RefPtr<ResourceObject> GetResourceObjectByBundleAndModule(const NativeResourceObject& obj);
+RefPtr<ResourceWrapper> CreateResourceWrapper(const NativeResourceObject& obj, RefPtr<ResourceObject>& resourceObject);
 
 enum class Align {
     TOP_LEFT,
@@ -103,13 +133,30 @@ public:
         return themeManager->GetTheme<T>();
     }
 
-    static RefPtr<ThemeConstants> GetThemeConstants();
+    static RefPtr<ThemeConstants> GetThemeConstants(
+        const std::string& bundleName = "", const std::string& moduleName = "");
     static void CjEnabled(bool enabled);
+
+    static void CompleteResourceObject(NativeResourceObject& obj, std::string& bundleName, std::string& moduleName);
+    static void CompleteResourceObjectWithBundleName(
+        NativeResourceObject& obj, std::string& bundleName, std::string& moduleName, int32_t& resId);
+    static bool ConvertResourceType(const std::string& typeName, ResourceType& resType);
+    static bool ParseDollarResource(const std::string& resPath, std::string& targetModule, ResourceType& resType,
+        std::string& resName, bool isParseType);
+
+    static bool ParseCjString(NativeResourceObject& obj, std::string& result);
+    static bool ParseCjMedia(NativeResourceObject& obj, std::string& result);
+    static bool ParseCjColor(NativeResourceObject& obj, Color& result);
+    static bool ParseCjDimension(
+        NativeResourceObject& obj, CalcDimension& result, DimensionUnit defaultUnit, bool isSupportPercent = true);
 
     static bool ParseEditMenuOptions(CjOnCreateMenu& cjOnCreateMenu, CjOnMenuItemClick& cjOnMenuItemClick,
         NG::OnCreateMenuCallback& onCreateMenuCallback, NG::OnMenuItemClickCallback& onMenuItemClick);
 
 private:
+    static void CompleteResourceObjectInner(
+        NativeResourceObject& obj, std::string& bundleName, std::string& moduleName, int32_t& resIdValue);
+    static bool ParseCjMediaInternal(NativeResourceObject& obj, std::string& result);
     static void ParseOnCreateMenu(CjOnCreateMenu& cjOnCreateMenu, NG::OnCreateMenuCallback& onCreateMenuCallback);
     static void ParseOnMenuItemClick(
         CjOnMenuItemClick& cjOnMenuItemClick, NG::OnMenuItemClickCallback& onMenuItemClick);
