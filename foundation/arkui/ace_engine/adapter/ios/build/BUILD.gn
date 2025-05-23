@@ -144,7 +144,6 @@ foreach(module, common_plugin_libs) {
     ]
     deps = [ "//plugins/$module:${plugin_name_ext}_static_ios" ]
     deps += [ ":keels_ios" ]
-    print("%%%%% plugin_name_ext: ", plugin_name_ext, "module: ", module)
 
     frameworks = [
       "AVFoundation.framework",
