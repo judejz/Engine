@@ -125,10 +125,11 @@ foreach(item, ace_platforms) {
   }
 
   if (item.name == "ios") {
-    ohos_combine_darwin_framework("libnet_utils") {
-      deps = [ ":net_utils_ios" ]
-      subsystem_name = "plugins"
-      part_name = "net_utils"
-    }
+    # [TODO] remove plugins
+    # ohos_combine_darwin_framework("libnet_utils") {
+    #   deps = [ ":net_utils_ios" ]
+    #   subsystem_name = "plugins"
+    #   part_name = "net_utils"
+    # }
   }
 }
