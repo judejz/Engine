@@ -12,7 +12,6 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-import("//commonlibrary/ets_utils/ets_utils_config.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
@@ -22,15 +21,15 @@ ohos_source_set("file_picker_static") {
 
   include_dirs = [
     "//third_party/node/src",
-    "$plugins_root/interfaces",
-    "$plugins_root/hilog/include",
+    "//plugins/interfaces",
+    "//plugins/hilog/include",
   ]
 
   deps = [
     # ":gen_obj_src_picker_abc",
     # ":gen_obj_src_picker_js",
-    "$plugins_root/libs/napi:napi_${target_os}",
-    "$plugins_root/libs/securec:sec_${target_os}",
+    "//plugins/libs/napi:napi_${target_os}",
+    "//plugins/libs/securec:sec_${target_os}",
     "//plugins/interfaces/native:ace_plugin_util_${target_os}",
   ]
 
