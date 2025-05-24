@@ -36,7 +36,7 @@ ohos_source_set("file_picker_static") {
 
   if (target_os == "ios") {
     defines = [ "IOS_PLATFORM" ]
-    # deps += [ "ios:filepicker_ios" ] [TODO] useless
+    deps += [ "ios:filepicker_ios" ]
   } else if (target_os == "android") {
     defines = [ "ANDROID_PLATFORM" ]
     deps += [ "android/java:filepicker_anroid_jni" ]

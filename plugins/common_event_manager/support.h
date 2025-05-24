@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace Plugin {
-napi_value SupportInit(napi_env env, napi_value exports) { return nullptr; } // [TODO] useless
+napi_value SupportInit(napi_env env, napi_value exports);
 } // namespace Plugin
 } // namespace OHOS
 #endif // PLUGINS_COMMON_EVENT_MANAGER_SUPPORT_H

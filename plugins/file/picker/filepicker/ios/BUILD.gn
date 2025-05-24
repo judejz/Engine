@@ -16,7 +16,7 @@ import("//foundation/arkui/ace_engine/ace_config.gni")
 
 ohos_source_set("filepicker_ios") {
   sources = [
-    # "document_picker_impl.mm", # [TODO] useless
+    "document_picker_impl.mm",
     "ios_document_picker.m",
     "ios_document_select_options.m",
   ]

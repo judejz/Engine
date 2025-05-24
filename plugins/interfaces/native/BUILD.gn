@@ -52,7 +52,7 @@ template("ace_plugin_util_static") {
 
     sources = [
       "inner_api/plugin_utils_inner.cpp",
-      # "inner_api/plugin_utils_napi.cpp", [TODO] useless
+      "inner_api/plugin_utils_napi.cpp",
       "plugin_utils.cpp",
     ]
 

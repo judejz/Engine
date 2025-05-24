@@ -19,9 +19,7 @@
 #include <map>
 #include <vector>
 // #include "net_conn_callback_observer.h"
-#include "i_net_conn_callback.h"
 #include "net_all_capabilities.h"
-#include "net_specifier.h"
 #import "net_status_listen.h"
 
 namespace OHOS::Plugin {
