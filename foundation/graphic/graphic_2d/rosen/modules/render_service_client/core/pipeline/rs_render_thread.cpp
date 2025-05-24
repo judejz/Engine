@@ -83,6 +83,10 @@ static void SystemCallSetThreadName(const std::string& name)
 }
 
 namespace OHOS {
+
+namespace Ace {
+void RosenSvgPainterInitFontType();
+}
 namespace Rosen {
 namespace {
     static constexpr uint64_t REFRESH_PERIOD = 16666667;
@@ -286,6 +290,7 @@ void RSRenderThread::CreateAndInitRenderContextIfNeed()
 
 void RSRenderThread::RenderLoop()
 {
+    auto warup = std::make_unique<std::thread>(OHOS::Ace::RosenSvgPainterInitFontType);
     SystemCallSetThreadName("RSRenderThread");
 
 #ifdef OHOS_RSS_CLIENT
