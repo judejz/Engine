@@ -161,13 +161,14 @@ bool AceResKeyParser::ParseScreenShape(const std::string& key, std::vector<KeyPa
     keyParam.keyType = KeyType::SCREENSHAPE;
     keyParam.value = static_cast<int32_t>(shape);
     keyParams.emplace_back(keyParam);
+    return true;
 }
 
 bool AceResKeyParser::ParseLongScreen(const std::string& key, std::vector<KeyParam>& keyParams)
 {
     LongScreenType type;
     if(key=="long") type = LongScreenType::LONG;
-    else(key=="notlong") type = LongScreenType::NOT_LONG;
+    else if(key=="notlong") type = LongScreenType::NOT_LONG;
     else return false;
 
     KeyParam keyParam;
@@ -229,7 +230,7 @@ bool AceResKeyParser::ParseDeviceType(const std::string& key, std::vector<KeyPar
 
     KeyParam keyParam;
     keyParam.keyType = KeyType::DEVICETYPE;
-    keyParam.value = static_cast<int32_t>(iter->second);
+    keyParam.value = static_cast<int32_t>(type);
     keyParams.emplace_back(keyParam);
     return true;
 }
@@ -247,7 +248,7 @@ bool AceResKeyParser::ParseResolution(const std::string& key, std::vector<KeyPar
 
     KeyParam keyParam;
     keyParam.keyType = KeyType::RESOLUTION;
-    keyParam.value = static_cast<int32_t>(iter->second);
+    keyParam.value = static_cast<int32_t>(type);
     keyParams.emplace_back(keyParam);
     return true;
 }
@@ -289,7 +290,7 @@ std::string AceResKeyParser::GetOrientationByType(DeviceOrientation type) const
     switch(type) {
         case DeviceOrientation::LANDSCAPE: return "horizontal";
         case DeviceOrientation::PORTRAIT: return "vertical";
-        default return "";
+        default: return "";
     }
 }
 
@@ -297,7 +298,7 @@ std::string AceResKeyParser::GetColorModeByType(ColorMode type) const
 {
     switch(type) {
         case ColorMode::DARK: return "dark";
-        default return "";
+        default: return "";
     }
 }
 
@@ -306,7 +307,7 @@ std::string AceResKeyParser::GetDeclarativeColorModeByType(ColorMode type) const
     switch(type) {
         case ColorMode::DARK: return "dark";  
         case ColorMode::LIGHT: return "light"; 
-        default return "";
+        default: return "";
     }
 }
 
@@ -317,7 +318,7 @@ std::string AceResKeyParser::GetDeviceByType(DeviceType type) const
         case DeviceType::TABLET: return "tablet";
         case DeviceType::TV: return "tv";
         case DeviceType::WATCH: return "wearable";
-        default return "";
+        default: return "";
     }
 }
 
@@ -347,7 +348,7 @@ std::string AceResKeyParser::GetScreenLongByType(LongScreenType type) const
     switch(type) {
         case LongScreenType::LONG: return "long";
         case LongScreenType::NOT_LONG: return "notlong";
-        return "";
+        default: return "";
     }
 }
 
