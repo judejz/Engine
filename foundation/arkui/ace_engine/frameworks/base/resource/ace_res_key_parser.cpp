@@ -39,45 +39,6 @@ constexpr int32_t MCC_MNC_KEYWORD_LEN = 3;
 constexpr int32_t MCC_MNC_VALUE_LEN = 3;
 constexpr int32_t MAX_MCC_MNC_LEN = 8;
 
-const std::unordered_map<std::string, ResolutionType> RES_RESOLUTION = {
-    { "ldpi", ResolutionType::RESOLUTION_LDPI },
-    { "mdpi", ResolutionType::RESOLUTION_MDPI },
-    { "hdpi", ResolutionType::RESOLUTION_HDPI },
-    { "xhdpi", ResolutionType::RESOLUTION_XHDPI },
-    { "xxhdpi", ResolutionType::RESOLUTION_XXHDPI },
-    { "xxxhdpi", ResolutionType::RESOLUTION_XXXHDPI },
-};
-
-const std::unordered_map<std::string, DeviceOrientation> RES_ORIENTATION = {
-    { "horizontal", DeviceOrientation::LANDSCAPE }, { "vertical", DeviceOrientation::PORTRAIT }
-};
-
-const std::unordered_map<std::string, ColorMode> RES_COLOR_MODE = {
-    { "dark", ColorMode::DARK },
-};
-
-const std::unordered_map<std::string, ColorMode> DECLARATIVE_RES_COLOR_MODE = {
-    { "dark", ColorMode::DARK },
-    { "light", ColorMode::LIGHT },
-};
-
-const std::unordered_map<std::string, DeviceType> RES_DEVICE_TYPE = {
-    { "phone", DeviceType::PHONE },
-    { "tablet", DeviceType::TABLET },
-    { "tv", DeviceType::TV },
-    { "wearable", DeviceType::WATCH },
-};
-
-const std::unordered_map<std::string, ScreenShape> RES_SCREEN_SHAPE = {
-    { "round", ScreenShape::ROUND },
-    { "notround", ScreenShape::NOT_ROUND },
-};
-
-const std::unordered_map<std::string, LongScreenType> RES_LONG_SCREEN = {
-    { "long", LongScreenType::LONG },
-    { "notlong", LongScreenType::NOT_LONG },
-};
-
 } // namespace
 
 AceResKeyParser::AceResKeyParser() = default;
@@ -191,93 +152,104 @@ bool AceResKeyParser::ParseMnc(const std::string& key, std::vector<KeyParam>& ke
 
 bool AceResKeyParser::ParseScreenShape(const std::string& key, std::vector<KeyParam>& keyParams)
 {
-    auto iter = RES_SCREEN_SHAPE.find(key);
-    if (iter != RES_SCREEN_SHAPE.end()) {
-        KeyParam keyParam;
-        keyParam.keyType = KeyType::SCREENSHAPE;
-        keyParam.value = static_cast<int32_t>(iter->second);
-        keyParams.emplace_back(keyParam);
-        return true;
-    }
-    return false;
+    ScreenShape shape;
+    if(key=="round") shape = ScreenShape::ROUND;
+    else if(key=="notround") shape = ScreenShape::NOT_ROUND;
+    else return false;
+
+    KeyParam keyParam;
+    keyParam.keyType = KeyType::SCREENSHAPE;
+    keyParam.value = static_cast<int32_t>(shape);
+    keyParams.emplace_back(keyParam);
 }
 
 bool AceResKeyParser::ParseLongScreen(const std::string& key, std::vector<KeyParam>& keyParams)
 {
-    auto iter = RES_LONG_SCREEN.find(key);
-    if (iter != RES_LONG_SCREEN.end()) {
-        KeyParam keyParam;
-        keyParam.keyType = KeyType::LONGSCREEN;
-        keyParam.value = static_cast<int32_t>(iter->second);
-        keyParams.emplace_back(keyParam);
-        return true;
-    }
-    return false;
+    LongScreenType type;
+    if(key=="long") type = LongScreenType::LONG;
+    else(key=="notlong") type = LongScreenType::NOT_LONG;
+    else return false;
+
+    KeyParam keyParam;
+    keyParam.keyType = KeyType::LONGSCREEN;
+    keyParam.value = static_cast<int32_t>(type);
+    keyParams.emplace_back(keyParam);
+    return true;
 }
 
 bool AceResKeyParser::ParseOrientation(const std::string& key, std::vector<KeyParam>& keyParams)
 {
-    auto iter = RES_ORIENTATION.find(key);
-    if (iter != RES_ORIENTATION.end()) {
-        KeyParam keyParam;
-        keyParam.keyType = KeyType::ORIENTATION;
-        keyParam.value = static_cast<int32_t>(iter->second);
-        keyParams.emplace_back(keyParam);
-        return true;
-    }
-    return false;
+    DeviceOrientation type;
+    if(key=="horizontal") type = DeviceOrientation::LANDSCAPE;
+    else if(key=="vertical") type = DeviceOrientation::PORTRAIT;
+    else return false;
+
+    KeyParam keyParam;
+    keyParam.keyType = KeyType::ORIENTATION;
+    keyParam.value = static_cast<int32_t>(type);
+    keyParams.emplace_back(keyParam);
+    return true;
 }
 
 bool AceResKeyParser::ParseColorMode(const std::string& key, std::vector<KeyParam>& keyParams)
 {
-    auto iter = RES_COLOR_MODE.find(key);
-    if (iter != RES_COLOR_MODE.end()) {
-        KeyParam keyParam;
-        keyParam.keyType = KeyType::COLOR_MODE;
-        keyParam.value = static_cast<int32_t>(iter->second);
-        keyParams.emplace_back(keyParam);
-        return true;
-    }
-    return false;
+    ColorMode color;
+    if(key=="dark") color = ColorMode::DARK;
+    else return false;
+
+    KeyParam keyParam;
+    keyParam.keyType = KeyType::COLOR_MODE;
+    keyParam.value = static_cast<int32_t>(color);
+    keyParams.emplace_back(keyParam);
+    return true;
 }
 
 bool AceResKeyParser::ParseDeclarativeColorMode(const std::string& key, std::vector<KeyParam>& keyParams)
 {
-    auto iter = DECLARATIVE_RES_COLOR_MODE.find(key);
-    if (iter != DECLARATIVE_RES_COLOR_MODE.end()) {
-        KeyParam keyParam;
-        keyParam.keyType = KeyType::DECLARATIVE_COLOR_MODE;
-        keyParam.value = static_cast<int32_t>(iter->second);
-        keyParams.emplace_back(keyParam);
-        return true;
-    }
-    return false;
+    ColorMode color;
+    if(key=="dark") color = ColorMode::DARK;
+    else if(key=="light") color = ColorMode::LIGHT;
+    else return false;
+
+    KeyParam keyParam;
+    keyParam.keyType = KeyType::DECLARATIVE_COLOR_MODE;
+    keyParam.value = static_cast<int32_t>(color);
+    keyParams.emplace_back(keyParam);
+    return true;
 }
 
 bool AceResKeyParser::ParseDeviceType(const std::string& key, std::vector<KeyParam>& keyParams)
 {
-    auto iter = RES_DEVICE_TYPE.find(key);
-    if (iter != RES_DEVICE_TYPE.end()) {
-        KeyParam keyParam;
-        keyParam.keyType = KeyType::DEVICETYPE;
-        keyParam.value = static_cast<int32_t>(iter->second);
-        keyParams.emplace_back(keyParam);
-        return true;
-    }
-    return false;
+    DeviceType type;
+    if(key=="phone") type = DeviceType::PHONE;
+    else if(key=="tablet") type = DeviceType::TABLET; 
+    else if(key=="tv") type=DeviceType::TV;
+    else if(key=="wearable") type = DeviceType::WATCH;
+    else return false;
+
+    KeyParam keyParam;
+    keyParam.keyType = KeyType::DEVICETYPE;
+    keyParam.value = static_cast<int32_t>(iter->second);
+    keyParams.emplace_back(keyParam);
+    return true;
 }
 
 bool AceResKeyParser::ParseResolution(const std::string& key, std::vector<KeyParam>& keyParams)
 {
-    auto iter = RES_RESOLUTION.find(key);
-    if (iter != RES_RESOLUTION.end()) {
-        KeyParam keyParam;
-        keyParam.keyType = KeyType::RESOLUTION;
-        keyParam.value = static_cast<int32_t>(iter->second);
-        keyParams.emplace_back(keyParam);
-        return true;
-    }
-    return false;
+    ResolutionType type;
+    if(key=="ldpi") type = ResolutionType::RESOLUTION_LDPI; 
+    else if(key=="mdpi") type = ResolutionType::RESOLUTION_MDPI;
+    else if(key=="hdpi") type = ResolutionType::RESOLUTION_HDPI;
+    else if(key=="xhdpi") type = ResolutionType::RESOLUTION_XHDPI;
+    else if(key=="xxhdpi") type = ResolutionType::RESOLUTION_XXHDPI;
+    else if(key=="xxxhdpi") type = ResolutionType::RESOLUTION_XXXHDPI;
+    else return false; 
+
+    KeyParam keyParam;
+    keyParam.keyType = KeyType::RESOLUTION;
+    keyParam.value = static_cast<int32_t>(iter->second);
+    keyParams.emplace_back(keyParam);
+    return true;
 }
 
 bool AceResKeyParser::ParseDefaults(const std::string& key, std::vector<KeyParam>& keyParams)
@@ -314,71 +286,69 @@ std::string AceResKeyParser::GetMncByValue(uint32_t value) const
 
 std::string AceResKeyParser::GetOrientationByType(DeviceOrientation type) const
 {
-    auto item =
-        find_if(RES_ORIENTATION.begin(), RES_ORIENTATION.end(), [type](auto iter) { return iter.second == type; });
-    if (item != RES_ORIENTATION.end()) {
-        return item->first;
+    switch(type) {
+        case DeviceOrientation::LANDSCAPE: return "horizontal";
+        case DeviceOrientation::PORTRAIT: return "vertical";
+        default return "";
     }
-    return "";
 }
 
 std::string AceResKeyParser::GetColorModeByType(ColorMode type) const
 {
-    auto item =
-        find_if(RES_COLOR_MODE.begin(), RES_COLOR_MODE.end(), [type](auto iter) { return iter.second == type; });
-    if (item != RES_COLOR_MODE.end()) {
-        return item->first;
+    switch(type) {
+        case ColorMode::DARK: return "dark";
+        default return "";
     }
-    return "";
 }
 
 std::string AceResKeyParser::GetDeclarativeColorModeByType(ColorMode type) const
 {
-    auto item = find_if(DECLARATIVE_RES_COLOR_MODE.begin(), DECLARATIVE_RES_COLOR_MODE.end(),
-        [type](auto iter) { return iter.second == type; });
-    if (item != DECLARATIVE_RES_COLOR_MODE.end()) {
-        return item->first;
+    switch(type) {
+        case ColorMode::DARK: return "dark";  
+        case ColorMode::LIGHT: return "light"; 
+        default return "";
     }
-    return "";
 }
 
 std::string AceResKeyParser::GetDeviceByType(DeviceType type) const
 {
-    auto deviceTypeItem =
-        find_if(RES_DEVICE_TYPE.begin(), RES_DEVICE_TYPE.end(), [type](auto iter) { return iter.second == type; });
-    if (deviceTypeItem != RES_DEVICE_TYPE.end()) {
-        return deviceTypeItem->first;
+    switch(type) {
+        case DeviceType::PHONE: return "phone";
+        case DeviceType::TABLET: return "tablet";
+        case DeviceType::TV: return "tv";
+        case DeviceType::WATCH: return "wearable";
+        default return "";
     }
-    return "";
 }
 
 std::string AceResKeyParser::GetResolutionByType(ResolutionType type) const
 {
-    auto resolutionItem =
-        find_if(RES_RESOLUTION.begin(), RES_RESOLUTION.end(), [type](auto iter) { return iter.second == type; });
-    if (resolutionItem != RES_RESOLUTION.end()) {
-        return resolutionItem->first;
+    switch(type) {
+        case ResolutionType::RESOLUTION_LDPI: return "ldpi";
+        case ResolutionType::RESOLUTION_MDPI: return "mdpi";
+        case ResolutionType::RESOLUTION_HDPI: return "hdpi";
+        case ResolutionType::RESOLUTION_XHDPI: return "xhdpi";
+        case ResolutionType::RESOLUTION_XXHDPI: return "xxhdpi";
+        case ResolutionType::RESOLUTION_XXXHDPI: return "xxxhdpi";
+        default: return "";
     }
-    return "";
 }
 std::string AceResKeyParser::GetScreenShapeByType(ScreenShape type) const
 {
-    auto shapeItem =
-        find_if(RES_SCREEN_SHAPE.begin(), RES_SCREEN_SHAPE.end(), [type](auto iter) { return iter.second == type; });
-    if (shapeItem != RES_SCREEN_SHAPE.end()) {
-        return shapeItem->first;
+    switch(type) {
+        case ScreenShape::ROUND: return "round";
+        case ScreenShape::NOT_ROUND: return "notround";
+        default: return "";
     }
-    return "";
 }
 
 std::string AceResKeyParser::GetScreenLongByType(LongScreenType type) const
 {
-    auto longItem =
-        find_if(RES_LONG_SCREEN.begin(), RES_LONG_SCREEN.end(), [type](auto iter) { return iter.second == type; });
-    if (longItem != RES_LONG_SCREEN.end()) {
-        return longItem->first;
+    switch(type) {
+        case LongScreenType::LONG: return "long";
+        case LongScreenType::NOT_LONG: return "notlong";
+        return "";
     }
-    return "";
 }
 
 } // namespace OHOS::Ace
