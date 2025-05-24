@@ -279,7 +279,7 @@ const static string IMAGE_DISPOSAL_TYPE = "DisposalType";
 const static string IMAGE_GIFLOOPCOUNT_TYPE = "GIFLoopCount";
 const static int32_t ZERO = 0;
 
-
+ImageSource::FormatAgentMap ImageSource::formatAgentMap_;
 void InitImageSourceformatAgentMap() {
     ImageSource::formatAgentMap_ = ImageSource::InitClass();
 }
