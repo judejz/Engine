@@ -198,9 +198,9 @@ def build_cpp(file_path, platform):
         '#include \"core/components/common/properties/scroll_bar.h\"\n'\
         '\n'\
         'namespace OHOS::Ace {\n\n'
-    fun_str = 'const ResValueWrapper ThemeConstants::get{}style(const uint32_t key) {{'.format(platform)
+    fun_str = 'const ResValueWrapper ThemeConstants::get{}style(const uint32_t key) {{\n'.format(platform)
     fun_str = fun_str + '    switch(key) {\n'
-    end_str = '        default: return ResValueWrapper { .type = ThemeConstantsType::ERROR };\n    }\n\n}\n}'
+    end_str = '        default: return ResValueWrapper { .type = ThemeConstantsType::ERROR };\n    }\n}\n}'
     content = begin_str + fun_str
     for key, values in theme_list.items():
         if platform in values:
