@@ -24,6 +24,7 @@
 #include "base/utils/system_properties.h"
 #include "core/common/ace_application_info.h"
 #include "core/components/theme/theme_constants_defines.h"
+#include "core/components/theme/theme_style.h"
 #include "core/components/theme/theme_utils.h"
 
 namespace OHOS::Ace {
@@ -72,7 +73,7 @@ void ThemeConstants::InitDeviceType()
     g_deviceType = SystemProperties::GetDeviceType();
 }
 
-const ResValueWrapper* ThemeConstants::GetPlatformConstants(uint32_t key)
+const ResValueWrapper ThemeConstants::GetPlatformConstants(uint32_t key)
 {
 #ifdef WEARABLE_PRODUCT
     if (g_deviceType == DeviceType::WATCH && key < ThemeConstants::WatchMapCount &&
@@ -80,15 +81,11 @@ const ResValueWrapper* ThemeConstants::GetPlatformConstants(uint32_t key)
         return ThemeConstants::styleMapWatch[key];
     }
 #else
-    if (g_deviceType == DeviceType::TV && key < ThemeConstants::TvMapCount &&
-        ThemeConstants::styleMapTv[key] != nullptr) {
-        return ThemeConstants::styleMapTv[key];
+    if (g_deviceType == DeviceType::TV) {
+        return ThemeConstants::gettvstyle(key);
     }
 #endif
-    if (key < ThemeConstants::DefaultMapCount) {
-        return ThemeConstants::styleMapDefault[key];
-    }
-    return nullptr;
+    return ThemeConstants::getdefaultstyle(key);
 }
 
 Color ThemeConstants::GetColor(uint32_t key) const
@@ -413,21 +410,21 @@ ResValueWrapper ThemeConstants::GetValue(uint32_t key) const
     }
     // Find resource at prebuilt maps.
     const auto platformConstants = ThemeConstants::GetPlatformConstants(key);
-    if (platformConstants == nullptr) {
+    if (platformConstants.type ==  ThemeConstantsType::ERROR) {
         return ERROR_VALUE;
     }
-    if (platformConstants->type != ThemeConstantsType::REFERENCE) {
-        return *platformConstants;
+    if (platformConstants.type != ThemeConstantsType::REFERENCE) {
+        return platformConstants;
     }
     // This value point to another style, recursively find target.
-    auto uintPtr = std::get_if<uint32_t>(&(platformConstants->value));
+    auto uintPtr = std::get_if<uint32_t>(&(platformConstants.value));
     if (!uintPtr) {
         return ERROR_VALUE;
     }
     // Copy reference value, blend alpha if need(reference color and current blendAlpha < 1.0).
     auto refValue = GetValue(*uintPtr);
-    refValue.isPublic = platformConstants->isPublic;
-    auto blendAlpha = GetBlendAlpha(platformConstants->blendAlpha);
+    refValue.isPublic = platformConstants.isPublic;
+    auto blendAlpha = GetBlendAlpha(platformConstants.blendAlpha);
     if ((refValue.type == ThemeConstantsType::COLOR) && (blendAlpha < BLEND_ALPHA_MAX)) {
         auto colorPtr = std::get_if<Color>(&refValue.value);
         if (!colorPtr) {
