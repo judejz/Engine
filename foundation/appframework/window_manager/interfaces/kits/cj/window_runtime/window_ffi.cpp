@@ -23,6 +23,16 @@ using namespace OHOS::FFI;
 using namespace OHOS::Media;
 
 namespace OHOS {
+
+namespace Ace {
+    void RosenSvgPainterInitFontType();
+}
+
+namespace Media {
+    void InitImageSourceformatAgentMap();
+}
+
+
 namespace Rosen {
 extern "C" {
 const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
@@ -791,9 +801,19 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     return ret;
 // }
 
+
+void InitGlbalVars() {
+    std::thread t([](){
+        OHOS::Ace::RosenSvgPainterInitFontType();
+        OHOS::Media::InitImageSourceformatAgentMap();
+    });
+    t.detach();
+}
+
 // WindowStage
 RetDataI64 FfiOHOSBindWindowStage(int64_t windowStageImplPtr)
 {
+    InitGlbalVars();
     WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSBindWindowStage] bind to created WindowStage");
     RetDataI64 ret;
     auto actualWs = reinterpret_cast<CJWindowStageImpl*>(windowStageImplPtr);
