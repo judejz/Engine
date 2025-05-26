@@ -165,18 +165,15 @@ public:
 
 private:
     static T* instance_; // Record the DelayedRefSingleton instance created.
-    static std::mutex mutex_;
 };
 
 template<typename T>
 T* DelayedRefSingleton<T>::instance_ = nullptr;
 
 template<typename T>
-std::mutex DelayedRefSingleton<T>::mutex_;
-
-template<typename T>
 T& DelayedRefSingleton<T>::GetInstance()
 {
+    static std::mutex mutex_;
     if (instance_ == nullptr) {
         std::lock_guard<std::mutex> lock(mutex_);
         if (instance_ == nullptr) {
