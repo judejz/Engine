@@ -1169,13 +1169,13 @@ template("ohos_shared_library") {
           module_type_napi = true
         }
       }
-      if (module_type_napi) {
-        foreach(m, filter_include(napi_white_list, [ target_name ])) {
-          if (m == target_name) {
-            module_type_napi = false
-          }
-        }
-      }
+      # if (module_type_napi) {
+      #   foreach(m, filter_include(napi_white_list, [ target_name ])) {
+      #     if (m == target_name) {
+      #       module_type_napi = false
+      #     }
+      #   }
+      # }
     }
     if (module_type_napi) {
       if (!defined(invoker.version_script)) {
