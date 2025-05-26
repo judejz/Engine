@@ -1,3 +1,0 @@
--enable-toplevel-obfuscation
--keep-dts
-OBFUSCATE_TESTDATA_DIR/keepDts/test.d.ts
