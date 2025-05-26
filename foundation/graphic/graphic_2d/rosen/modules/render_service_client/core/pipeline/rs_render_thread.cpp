@@ -270,6 +270,7 @@ void RSRenderThread::CreateAndInitRenderContextIfNeed()
 #if (defined(RS_ENABLE_GL) || defined (RS_ENABLE_VK)) && !defined(ROSEN_PREVIEW)
     if (renderContext_ == nullptr) {
         renderContext_ = new RenderContext();
+        renderContext_->InitializeEglContext();
         ROSEN_LOGD("Create RenderContext");
 #ifdef ROSEN_OHOS
 #ifdef RS_ENABLE_GL
