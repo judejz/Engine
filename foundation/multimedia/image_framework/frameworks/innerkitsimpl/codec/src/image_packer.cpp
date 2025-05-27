@@ -48,8 +48,6 @@ static constexpr uint8_t QUALITY_MAX = 100;
 const static std::string EXTENDED_ENCODER = "image/jpeg,image/png,image/webp";
 static constexpr size_t SIZE_ZERO = 0;
 
-PluginServer &ImagePacker::pluginServer_ = ImageUtils::GetPluginServer();
-
 #ifdef HEIF_HW_ENCODE_ENABLE
 static bool IsEncodeSecureMode(const std::string &name)
 {
@@ -93,8 +91,7 @@ uint32_t ImagePacker::GetSupportedFormats(std::set<std::string> &formats)
 {
     formats.clear();
     std::vector<ClassInfo> classInfos;
-    uint32_t ret =
-        pluginServer_.PluginServerGetClassInfo<AbsImageEncoder>(AbsImageEncoder::SERVICE_DEFAULT, classInfos);
+    uint32_t ret = ImageUtils::GetPluginServer().PluginServerGetClassInfo<AbsImageEncoder>(AbsImageEncoder::SERVICE_DEFAULT, classInfos);
     if (ret != SUCCESS) {
         IMAGE_LOGE("get class info from plugin server failed, ret:%{public}u.", ret);
         return ret;
@@ -321,13 +318,14 @@ bool ImagePacker::GetEncoderPlugin(const PackOption &option)
 {
     encoders_.clear();
     IMAGE_LOGD("GetEncoderPlugin current encoder plugin size %{public}zu.", encoders_.size());
-    auto encoder = GetEncoder(pluginServer_, EXTENDED_ENCODER);
+    auto &pluginServer = ImageUtils::GetPluginServer();
+    auto encoder = GetEncoder(pluginServer, EXTENDED_ENCODER);
     if (encoder != nullptr) {
         encoders_.emplace_back(std::unique_ptr<ImagePlugin::AbsImageEncoder>(encoder));
     } else {
         IMAGE_LOGE("GetEncoderPlugin get ext_encoder plugin failed.");
     }
-    encoder = GetEncoder(pluginServer_, option.format);
+    encoder = GetEncoder(pluginServer, option.format);
     if (encoder != nullptr) {
         encoders_.emplace_back(std::unique_ptr<ImagePlugin::AbsImageEncoder>(encoder));
     } else {

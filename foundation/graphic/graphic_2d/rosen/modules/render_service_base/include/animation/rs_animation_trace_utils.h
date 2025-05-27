@@ -26,6 +26,7 @@ class RSB_EXPORT RSAnimationTraceUtils {
 public:
     static RSAnimationTraceUtils &GetInstance()
     {
+        static RSAnimationTraceUtils instance_;
         return instance_;
     };
     void addAnimationNameTrace(const std::string str) const;
@@ -55,7 +56,6 @@ private:
     std::string ParseRenderPropertyVauleInner(const std::shared_ptr<RSRenderPropertyBase>& value,
         const RSRenderPropertyType type = RSRenderPropertyType::INVALID) const;
 
-    static RSAnimationTraceUtils instance_;
     bool isDebugOpen_ = false;
 };
 } // namespace Rosen

@@ -32,17 +32,19 @@
 
 namespace OHOS::Ace::StringUtils {
 
-ACE_FORCE_EXPORT  extern const char DEFAULT_STRING[];
-ACE_EXPORT extern const std::wstring DEFAULT_WSTRING;
-ACE_FORCE_EXPORT  extern const std::u16string DEFAULT_USTRING;
-ACE_EXPORT extern const std::u32string DEFAULT_U32STRING;
+
+constexpr auto DEFAULT_STRING = "error";
+constexpr auto DEFAULT_WSTRING = L"error";
+constexpr auto DEFAULT_USTRING = u"error";
+constexpr auto DEFAULT_U32STRING = U"error";
+
 constexpr int32_t TEXT_CASE_LOWERCASE = 1;
 constexpr int32_t TEXT_CASE_UPPERCASE = 2;
 constexpr double PERCENT_VALUE = 100.0;
 constexpr double DEGREES_VALUE = 360.0; // one turn means 360 deg
 constexpr double GRADIANS_VALUE = 400.0; // one turn means 400 grad
 constexpr double RADIANS_VALUE = 2 * M_PI; // one turn means 2*pi rad
-const char ELLIPSIS[] = "...";
+constexpr auto ELLIPSIS = "...";
 
 inline std::u16string Str8ToStr16(const std::string& str)
 {
