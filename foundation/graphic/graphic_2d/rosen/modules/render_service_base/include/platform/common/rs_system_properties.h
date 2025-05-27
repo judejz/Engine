@@ -184,9 +184,9 @@ public:
     static bool GetMotionBlurEnabled();
     static bool GetMagnifierEnabled();
     static bool GetDynamicBrightnessEnabled();
-    static bool GetKawaseEnabled();
+    static constexpr bool GetKawaseEnabled() {return false;};
     static void SetForceHpsBlurDisabled(bool flag);
-    static bool GetHpsBlurEnabled();
+    static constexpr bool GetHpsBlurEnabled() {return false;};
     static float GetKawaseRandomColorFactor();
     static bool GetRandomColorEnabled();
     static bool GetImageReleaseUsingPostTask();
