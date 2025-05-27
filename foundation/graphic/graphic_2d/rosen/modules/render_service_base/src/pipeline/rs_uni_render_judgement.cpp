@@ -22,10 +22,10 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-const std::string CONFIG_PATH = "/etc/";
-const std::string UNIRENDER_CONFIG_FILE_NAME = "unirender.config";
-const std::string UNI_RENDER_DISABLED_TAG = "DISABLED";
-const std::string UNI_RENDER_ENABLED_FOR_ALL_TAG = "ENABLED_FOR_ALL";
+constexpr auto CONFIG_PATH = "/etc/";
+constexpr auto UNIRENDER_CONFIG_FILE_NAME = "unirender.config";
+constexpr auto UNI_RENDER_DISABLED_TAG = "DISABLED";
+constexpr auto UNI_RENDER_ENABLED_FOR_ALL_TAG = "ENABLED_FOR_ALL";
 }
 
 // used by render server
@@ -60,7 +60,7 @@ std::ifstream& RSUniRenderJudgement::SafeGetLine(std::ifstream &configFile, std:
 void RSUniRenderJudgement::InitUniRenderWithConfigFile()
 {
     // open config file
-    std::string configFilePath = CONFIG_PATH + UNIRENDER_CONFIG_FILE_NAME;
+    std::string configFilePath = std::string(CONFIG_PATH) + UNIRENDER_CONFIG_FILE_NAME;
     std::ifstream configFile = std::ifstream(configFilePath.c_str());
     std::string line;
     // first line, init uniRenderEnabledType_
