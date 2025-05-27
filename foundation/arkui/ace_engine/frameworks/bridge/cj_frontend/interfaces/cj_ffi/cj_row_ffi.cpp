@@ -24,7 +24,7 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-const std::vector<FlexAlign> FLEX_ALIGNS = {
+constexpr FlexAlign FLEX_ALIGNS[] = {
     FlexAlign::AUTO,
     FlexAlign::FLEX_START,
     FlexAlign::CENTER,
@@ -52,7 +52,7 @@ void FfiOHOSAceFrameworkRowCreateWithSpace(double space, int32_t unit)
 
 void FfiOHOSAceFrameworkRowSetAlignItems(int32_t alignItems)
 {
-    if (!Utils::CheckParamsValid(alignItems, FLEX_ALIGNS.size())) {
+    if (!Utils::CheckParamsValid(alignItems, sizeof(FLEX_ALIGNS)/sizeof(FLEX_ALIGNS[0]))) {
         LOGE("invalid value for align item");
         return;
     }
@@ -61,7 +61,7 @@ void FfiOHOSAceFrameworkRowSetAlignItems(int32_t alignItems)
 
 void FfiOHOSAceFrameworkRowSetJustifyContent(int32_t justifyContent)
 {
-    if (!Utils::CheckParamsValid(justifyContent, FLEX_ALIGNS.size())) {
+    if (!Utils::CheckParamsValid(justifyContent, sizeof(FLEX_ALIGNS)/sizeof(FLEX_ALIGNS[0]))) {
         LOGE("invalid value for justifyContent");
         return;
     }

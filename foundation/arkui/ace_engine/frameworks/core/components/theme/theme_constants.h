@@ -366,15 +366,13 @@ public:
     }
 
 private:
-    static const ResValueWrapper* GetPlatformConstants(uint32_t key);
-    static const ResValueWrapper* styleMapDefault[];
-    static uint32_t DefaultMapCount;
+    static const ResValueWrapper GetPlatformConstants(uint32_t key);
+    static const ResValueWrapper getdefaultstyle(const uint32_t key);
 #ifdef WEARABLE_PRODUCT
     static const ResValueWrapper* styleMapWatch[];
     static uint32_t WatchMapCount;
 #else
-    static const ResValueWrapper* styleMapTv[];
-    static uint32_t TvMapCount;
+    static const ResValueWrapper gettvstyle(const uint32_t key);
 #endif
 
     ResValueWrapper GetValue(uint32_t key) const;

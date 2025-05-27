@@ -23,7 +23,6 @@
 
 namespace OHOS {
 namespace Rosen {
-RSAnimationTraceUtils RSAnimationTraceUtils::instance_;
 
 RSAnimationTraceUtils::RSAnimationTraceUtils()
 {

@@ -22,60 +22,6 @@
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace::NG {
-namespace {
-static const LinearMapNode<void (*)(const std::string&, SvgFeCommonAttribute&)> FE_ATTRS[] = {
-    { DOM_SVG_FE_COLOR_INTERPOLATION_FILTERS,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            static const LinearMapNode<SvgColorInterpolationType> COLOR_INTERPOLATION_TYPE_TABLE[] = {
-                { "auto", SvgColorInterpolationType::AUTO },
-                { "linearRGB", SvgColorInterpolationType::LINEAR_RGB },
-                { "sRGB", SvgColorInterpolationType::SRGB },
-            };
-            int64_t inIndex = BinarySearchFindIndex(
-                COLOR_INTERPOLATION_TYPE_TABLE, ArraySize(COLOR_INTERPOLATION_TYPE_TABLE), val.c_str());
-            if (inIndex != -1) {
-                attr.colorInterpolationType = COLOR_INTERPOLATION_TYPE_TABLE[inIndex].value;
-            }
-        } },
-    { DOM_SVG_HEIGHT,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.height = SvgAttributesParser::ParseDimension(val);
-        } },
-    { DOM_SVG_FE_IN,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            static const LinearMapNode<SvgFeInType> IN_TABLE[] = {
-                { "BackgroundAlpha", SvgFeInType::BACKGROUND_ALPHA },
-                { "BackgroundImage", SvgFeInType::BACKGROUND_IMAGE },
-                { "FillPaint", SvgFeInType::FILL_PAINT },
-                { "SourceAlpha", SvgFeInType::SOURCE_ALPHA },
-                { "SourceGraphic", SvgFeInType::SOURCE_GRAPHIC },
-                { "StrokePaint", SvgFeInType::STROKE_PAINT },
-            };
-            int64_t inIndex = BinarySearchFindIndex(IN_TABLE, ArraySize(IN_TABLE), val.c_str());
-            if (inIndex != -1) {
-                attr.in.in = IN_TABLE[inIndex].value;
-            } else {
-                attr.in.id = val;
-            }
-        } },
-    { DOM_SVG_FE_RESULT,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.result = val;
-        } },
-    { DOM_SVG_WIDTH,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.width = SvgAttributesParser::ParseDimension(val);
-        } },
-    { DOM_SVG_X,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.x = SvgAttributesParser::ParseDimension(val);
-        } },
-    { DOM_SVG_Y,
-        [](const std::string& val, SvgFeCommonAttribute& attr) {
-            attr.y = SvgAttributesParser::ParseDimension(val);
-        } },
-};
-}
 
 void InitFilterColor(const SvgFeCommonAttribute& fe, SvgColorInterpolationType& currentColor)
 {
@@ -173,6 +119,59 @@ std::shared_ptr<RSImageFilter> SvgFe::MakeImageFilter(const SvgFeIn& in, std::sh
 
 bool SvgFe::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
+    static const LinearMapNode<void (*)(const std::string&, SvgFeCommonAttribute&)> FE_ATTRS[] = {
+        { DOM_SVG_FE_COLOR_INTERPOLATION_FILTERS,
+            [](const std::string& val, SvgFeCommonAttribute& attr) {
+                static const LinearMapNode<SvgColorInterpolationType> COLOR_INTERPOLATION_TYPE_TABLE[] = {
+                    { "auto", SvgColorInterpolationType::AUTO },
+                    { "linearRGB", SvgColorInterpolationType::LINEAR_RGB },
+                    { "sRGB", SvgColorInterpolationType::SRGB },
+                };
+                int64_t inIndex = BinarySearchFindIndex(
+                    COLOR_INTERPOLATION_TYPE_TABLE, ArraySize(COLOR_INTERPOLATION_TYPE_TABLE), val.c_str());
+                if (inIndex != -1) {
+                    attr.colorInterpolationType = COLOR_INTERPOLATION_TYPE_TABLE[inIndex].value;
+                }
+            } },
+        { DOM_SVG_HEIGHT,
+            [](const std::string& val, SvgFeCommonAttribute& attr) {
+                attr.height = SvgAttributesParser::ParseDimension(val);
+            } },
+        { DOM_SVG_FE_IN,
+            [](const std::string& val, SvgFeCommonAttribute& attr) {
+                static const LinearMapNode<SvgFeInType> IN_TABLE[] = {
+                    { "BackgroundAlpha", SvgFeInType::BACKGROUND_ALPHA },
+                    { "BackgroundImage", SvgFeInType::BACKGROUND_IMAGE },
+                    { "FillPaint", SvgFeInType::FILL_PAINT },
+                    { "SourceAlpha", SvgFeInType::SOURCE_ALPHA },
+                    { "SourceGraphic", SvgFeInType::SOURCE_GRAPHIC },
+                    { "StrokePaint", SvgFeInType::STROKE_PAINT },
+                };
+                int64_t inIndex = BinarySearchFindIndex(IN_TABLE, ArraySize(IN_TABLE), val.c_str());
+                if (inIndex != -1) {
+                    attr.in.in = IN_TABLE[inIndex].value;
+                } else {
+                    attr.in.id = val;
+                }
+            } },
+        { DOM_SVG_FE_RESULT,
+            [](const std::string& val, SvgFeCommonAttribute& attr) {
+                attr.result = val;
+            } },
+        { DOM_SVG_WIDTH,
+            [](const std::string& val, SvgFeCommonAttribute& attr) {
+                attr.width = SvgAttributesParser::ParseDimension(val);
+            } },
+        { DOM_SVG_X,
+            [](const std::string& val, SvgFeCommonAttribute& attr) {
+                attr.x = SvgAttributesParser::ParseDimension(val);
+            } },
+        { DOM_SVG_Y,
+            [](const std::string& val, SvgFeCommonAttribute& attr) {
+                attr.y = SvgAttributesParser::ParseDimension(val);
+            } },
+    };
+    
     std::string key = name;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);
     auto attrIter = BinarySearchFindIndex(FE_ATTRS, ArraySize(FE_ATTRS), key.c_str());

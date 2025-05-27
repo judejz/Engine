@@ -112,7 +112,6 @@ private:
     bool GetEncoderPlugin(const PackOption &option);
     void FreeOldPackerStream();
     bool IsPackOptionValid(const PackOption &option);
-    static MultimediaPlugin::PluginServer &pluginServer_;
     std::unique_ptr<PackerStream> packerStream_;
     std::vector<std::unique_ptr<ImagePlugin::AbsImageEncoder>> encoders_;
     std::unique_ptr<ImagePlugin::AbsImageEncoder> encoder_;

@@ -57,10 +57,6 @@ private:
 
 class RSC_EXPORT RSTransitionEffect final : public std::enable_shared_from_this<RSTransitionEffect> {
 public:
-    static const std::shared_ptr<const RSTransitionEffect> EMPTY;
-    static const std::shared_ptr<const RSTransitionEffect> OPACITY;
-    static const std::shared_ptr<const RSTransitionEffect> SCALE;
-
     static std::shared_ptr<RSTransitionEffect> Create();
 
     static std::shared_ptr<RSTransitionEffect> Asymmetric(const std::shared_ptr<RSTransitionEffect>& transitionIn,

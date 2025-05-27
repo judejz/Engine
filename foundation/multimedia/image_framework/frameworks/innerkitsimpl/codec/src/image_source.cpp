@@ -279,8 +279,10 @@ const static string IMAGE_DISPOSAL_TYPE = "DisposalType";
 const static string IMAGE_GIFLOOPCOUNT_TYPE = "GIFLoopCount";
 const static int32_t ZERO = 0;
 
-PluginServer &ImageSource::pluginServer_ = ImageUtils::GetPluginServer();
-ImageSource::FormatAgentMap ImageSource::formatAgentMap_ = InitClass();
+ImageSource::FormatAgentMap ImageSource::formatAgentMap_;
+void InitImageSourceformatAgentMap() {
+    ImageSource::formatAgentMap_ = ImageSource::InitClass();
+}
 
 #ifdef HEIF_HW_DECODE_ENABLE
 static bool IsSecureMode(const std::string &name)
@@ -327,8 +329,7 @@ uint32_t ImageSource::GetSupportedFormats(set<string> &formats)
     IMAGE_LOGD("[ImageSource]get supported image type.");
     formats.clear();
     vector<ClassInfo> classInfos;
-    uint32_t ret =
-        pluginServer_.PluginServerGetClassInfo<AbsImageDecoder>(AbsImageDecoder::SERVICE_DEFAULT, classInfos);
+    uint32_t ret = ImageUtils::GetPluginServer().PluginServerGetClassInfo<AbsImageDecoder>(AbsImageDecoder::SERVICE_DEFAULT, classInfos);
     if (ret != SUCCESS) {
         IMAGE_LOGE("[ImageSource]get class info from plugin server failed, ret:%{public}u.", ret);
         return ret;
@@ -1901,7 +1902,8 @@ ImageSource::ImageSource(unique_ptr<SourceStream> &&stream, const SourceOptions 
 ImageSource::FormatAgentMap ImageSource::InitClass()
 {
     vector<ClassInfo> classInfos;
-    pluginServer_.PluginServerGetClassInfo<AbsImageFormatAgent>(AbsImageFormatAgent::SERVICE_DEFAULT, classInfos);
+    auto &pluginServer = ImageUtils::GetPluginServer();
+    pluginServer.PluginServerGetClassInfo<AbsImageFormatAgent>(AbsImageFormatAgent::SERVICE_DEFAULT, classInfos);
     set<string> formats;
     for (auto &info : classInfos) {
         auto &capabilities = info.capabilities;
@@ -1924,7 +1926,7 @@ ImageSource::FormatAgentMap ImageSource::InitClass()
     for (auto format : formats) {
         map<string, AttrData> capabilities = { { IMAGE_ENCODE_FORMAT, AttrData(format) } };
         formatAgent =
-            pluginServer_.CreateObject<AbsImageFormatAgent>(AbsImageFormatAgent::SERVICE_DEFAULT, capabilities);
+            pluginServer.CreateObject<AbsImageFormatAgent>(AbsImageFormatAgent::SERVICE_DEFAULT, capabilities);
         if (formatAgent == nullptr) {
             continue;
         }
@@ -2024,7 +2026,7 @@ uint32_t ImageSource::GetFormatExtended(string &format) __attribute__((no_saniti
 
     auto imageType = sourceStreamPtr_->Tell();
     uint32_t errorCode = ERR_IMAGE_DECODE_ABNORMAL;
-    auto codec = DoCreateDecoder(InnerFormat::IMAGE_EXTENDED_CODEC, pluginServer_, *sourceStreamPtr_, errorCode);
+    auto codec = DoCreateDecoder(InnerFormat::IMAGE_EXTENDED_CODEC, ImageUtils::GetPluginServer(), *sourceStreamPtr_, errorCode);
     if (errorCode != SUCCESS || codec == nullptr) {
         IMAGE_LOGE("No extended decoder available.");
         return errorCode;
@@ -2313,7 +2315,7 @@ AbsImageDecoder *ImageSource::CreateDecoder(uint32_t &errorCode)
     if (opts_.sampleSize != 1) {
         encodedFormat = InnerFormat::EXTENDED_FORMAT;
     }
-    return DoCreateDecoder(encodedFormat, pluginServer_, *sourceStreamPtr_, errorCode);
+    return DoCreateDecoder(encodedFormat, ImageUtils::GetPluginServer(), *sourceStreamPtr_, errorCode);
 }
 
 // LCOV_EXCL_START
@@ -3743,7 +3745,7 @@ bool ImageSource::DecodeJpegGainMap(ImageHdrType hdrType, float scale, DecodeCon
     }
     uint32_t errorCode;
     jpegGainmapDecoder_ = std::unique_ptr<AbsImageDecoder>(
-        DoCreateDecoder(InnerFormat::IMAGE_EXTENDED_CODEC, pluginServer_, *gainMapStream, errorCode));
+        DoCreateDecoder(InnerFormat::IMAGE_EXTENDED_CODEC, ImageUtils::GetPluginServer(), *gainMapStream, errorCode));
     if (jpegGainmapDecoder_ == nullptr) {
         IMAGE_LOGE("[ImageSource] create gainmap decoder fail, gainmap offset is %{public}d", gainMapOffset);
         return false;

@@ -339,7 +339,6 @@ private:
 
     const std::string NINE_PATCH = "ninepatch";
     const std::string SKIA_DECODER = "SKIA_DECODER";
-    static MultimediaPlugin::PluginServer &pluginServer_;
     static FormatAgentMap formatAgentMap_;
     std::unique_ptr<SourceStream> sourceStreamPtr_;
     SourceDecodingState decodeState_ = SourceDecodingState::UNRESOLVED;
@@ -372,6 +371,7 @@ private:
     bool isExifReadFailed_ = false;
     uint32_t exifReadStatus_ = 0;
     uint32_t heifParseErr_ = 0;
+    friend void InitImageSourceformatAgentMap();
 };
 } // namespace Media
 } // namespace OHOS

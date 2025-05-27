@@ -138,7 +138,7 @@ def build_header(file_path):
             row = ''.join((row, str(values['offset'])))
         row = ''.join((row, ';\n'))
         new_content = ''.join((new_content, row))
-    end_str = '{}\n}} // namespace OHOS::Ace\n\n'\
+    end_str = '{}constexpr uint32_t THEME_SELECT_CLICKED_COLOR = THEME_PICKER_PRESS_COLOR;\n}} // namespace OHOS::Ace\n\n'\
         '#endif // {}'
     write_file(file_path, end_str.format(new_content, define))
 
@@ -197,25 +197,20 @@ def build_cpp(file_path, platform):
         '\n'\
         '#include \"core/components/common/properties/scroll_bar.h\"\n'\
         '\n'\
-        'namespace OHOS::Ace {\n'
-    content = begin_str
-    table = {}
+        'namespace OHOS::Ace {\n\n'
+    fun_str = 'const ResValueWrapper ThemeConstants::get{}style(const uint32_t key) {{\n'.format(platform)
+    fun_str = fun_str + '    switch(key) {\n'
+    end_str = '        default: return ResValueWrapper { .type = ThemeConstantsType::ERROR };\n    }\n}\n}'
+    content = begin_str + fun_str
     for key, values in theme_list.items():
         if platform in values:
-            name = 'g_{}{}'.format(get_global_name(
-                key.lower()), platform.capitalize())
-            value = 'const ResValueWrapper {} {{'.format(name)
-            table[str(values['value'])] = name
+            row_str = '        case {} : return ResValueWrapper{{'.format(key)
             for key1, values1 in values[platform].items():
-                value = '{} {} = {},'.format(value, key1, values1)
-            value = value[0: len(value) - 1]
-            value = ''.join((value, ' };\n'))
-            content = ''.join((content, value))
-    content = '{}\n'\
-              '{}\n'\
-              'uint32_t ThemeConstants::{}MapCount = sizeof(styleMap{}) / sizeof(styleMap{}[0]);\n'\
-              '\n}} // namespace OHOS::Ace'.format(content, make_table(table, platform),
-                platform.capitalize(), platform.capitalize(), platform.capitalize())
+                row_str = '{} {} = {},'.format(row_str, key1, values1)
+            row_str = row_str[0: len(row_str) - 1]
+            row_str = ''.join((row_str, ' };\n'))
+            content = ''.join((content, row_str))
+    content = '{}{}'.format(content, end_str)
     file_name = '{}theme_constants_{}.cpp'.format(file_path, platform)
     write_file(file_name, content)
 

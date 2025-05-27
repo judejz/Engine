@@ -15,6 +15,7 @@
 #include "render/rs_material_filter.h"
 
 #include <unordered_map>
+#include <utility>
 
 #include "src/core/SkOpts.h"
 
@@ -36,47 +37,52 @@ namespace OHOS {
 namespace Rosen {
 namespace {
 // style to MaterialParam map
-static const std::unordered_map<MATERIAL_BLUR_STYLE, MaterialParam> MATERIAL_PARAM {
-    // card blur params
-    { STYLE_CARD_THIN_LIGHT,         { 23.0f,  1.05, 1.05, RSColor(0xFFFFFF33) } },
-    { STYLE_CARD_LIGHT,              { 50.0f,  1.8,  1.0,  RSColor(0xFAFAFA99) } },
-    { STYLE_CARD_THICK_LIGHT,        { 57.0f,  1.2,  1.1,  RSColor(0xFFFFFF8C) } },
-    { STYLE_CARD_THIN_DARK,          { 75.0f,  1.35, 1.0,  RSColor(0x1A1A1A6B) } },
-    { STYLE_CARD_DARK,               { 50.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
-    { STYLE_CARD_THICK_DARK,         { 75.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
-    // background blur params
-    { STYLE_BACKGROUND_SMALL_LIGHT,  { 23.0f,  1.05, 1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_MEDIUM_LIGHT, { 29.0f,  1.1,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_LARGE_LIGHT,  { 57.0f,  1.2,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_XLARGE_LIGHT, { 120.0f, 1.3,  1.0,  RSColor(0x6666664C) } },
-    { STYLE_BACKGROUND_SMALL_DARK,   { 15.0f,  1.1,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_MEDIUM_DARK,  { 55.0f,  1.15, 1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_LARGE_DARK,   { 75.0f,  1.5,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_XLARGE_DARK,  { 130.0f, 1.3,  1.0,  RSColor(0x0D0D0D80) } },
-};
 
-static const std::unordered_map<MATERIAL_BLUR_STYLE, MaterialParam> KAWASE_MATERIAL_PARAM {
-    // card blur params
-    { STYLE_CARD_THIN_LIGHT,         { 23.0f,  1.05, 1.05, RSColor(0xFFFFFF33) } },
-    { STYLE_CARD_LIGHT,              { 50.0f,  1.8,  1.0,  RSColor(0xFAFAFA99) } },
-    { STYLE_CARD_THICK_LIGHT,        { 57.0f,  1.2,  1.1,  RSColor(0xFFFFFF8C) } },
-    { STYLE_CARD_THIN_DARK,          { 75.0f,  1.35, 1.0,  RSColor(0x1A1A1A6B) } },
-    { STYLE_CARD_DARK,               { 50.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
-    { STYLE_CARD_THICK_DARK,         { 75.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } },
-    // background blur params
-    { STYLE_BACKGROUND_SMALL_LIGHT,  { 12.0f,  1.05, 1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_MEDIUM_LIGHT, { 29.0f,  1.1,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_LARGE_LIGHT,  { 45.0f,  1.2,  1.0,  RSColor(0x80808033) } },
-    { STYLE_BACKGROUND_XLARGE_LIGHT, { 120.0f, 1.3,  1.0,  RSColor(0x6666664C) } },
-    { STYLE_BACKGROUND_SMALL_DARK,   { 15.0f,  1.1,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_MEDIUM_DARK,  { 55.0f,  1.15, 1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_LARGE_DARK,   { 75.0f,  1.5,  1.0,  RSColor(0x0D0D0D80) } },
-    { STYLE_BACKGROUND_XLARGE_DARK,  { 130.0f, 1.3,  1.0,  RSColor(0x0D0D0D80) } },
-};
+static std::pair<bool, MaterialParam> GetMaterialParam(MATERIAL_BLUR_STYLE key) {
+    switch(key){
+        case  STYLE_CARD_THIN_LIGHT         :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 23.0f,  1.05, 1.05, RSColor(0xFFFFFF33) } );
+        case  STYLE_CARD_LIGHT              :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 50.0f,  1.8,  1.0,  RSColor(0xFAFAFA99) } );
+        case  STYLE_CARD_THICK_LIGHT        :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 57.0f,  1.2,  1.1,  RSColor(0xFFFFFF8C) } );
+        case  STYLE_CARD_THIN_DARK          :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 75.0f,  1.35, 1.0,  RSColor(0x1A1A1A6B) } );
+        case  STYLE_CARD_DARK               :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 50.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } );
+        case  STYLE_CARD_THICK_DARK         :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 75.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) } );
+        case  STYLE_BACKGROUND_SMALL_LIGHT  :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 23.0f,  1.05, 1.0,  RSColor(0x80808033) } );
+        case  STYLE_BACKGROUND_MEDIUM_LIGHT :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 29.0f,  1.1,  1.0,  RSColor(0x80808033) } );
+        case  STYLE_BACKGROUND_LARGE_LIGHT  :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 57.0f,  1.2,  1.0,  RSColor(0x80808033) } );
+        case  STYLE_BACKGROUND_XLARGE_LIGHT :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 120.0f, 1.3,  1.0,  RSColor(0x6666664C) } );
+        case  STYLE_BACKGROUND_SMALL_DARK   :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 15.0f,  1.1,  1.0,  RSColor(0x0D0D0D80) } );
+        case  STYLE_BACKGROUND_MEDIUM_DARK  :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 55.0f,  1.15, 1.0,  RSColor(0x0D0D0D80) } );
+        case  STYLE_BACKGROUND_LARGE_DARK   :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 75.0f,  1.5,  1.0,  RSColor(0x0D0D0D80) } );
+        case  STYLE_BACKGROUND_XLARGE_DARK  :return std::make_pair<bool, MaterialParam>(true, MaterialParam { 130.0f, 1.3,  1.0,  RSColor(0x0D0D0D80) } );
+        default: return std::make_pair<bool, MaterialParam>(false, MaterialParam{});
+    }
+}
+
+
+static std::pair<bool, MaterialParam> GetKaWaseMaterialParam(MATERIAL_BLUR_STYLE key) {
+    switch(key){
+        case STYLE_CARD_THIN_LIGHT         :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 23.0f,  1.05, 1.05, RSColor(0xFFFFFF33) });
+        case STYLE_CARD_LIGHT              :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 50.0f,  1.8,  1.0,  RSColor(0xFAFAFA99) });
+        case STYLE_CARD_THICK_LIGHT        :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 57.0f,  1.2,  1.1,  RSColor(0xFFFFFF8C) });
+        case STYLE_CARD_THIN_DARK          :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 75.0f,  1.35, 1.0,  RSColor(0x1A1A1A6B) });
+        case STYLE_CARD_DARK               :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 50.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) });
+        case STYLE_CARD_THICK_DARK         :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 75.0f,  2.15, 1.0,  RSColor(0x1F1F1FD1) });
+        case STYLE_BACKGROUND_SMALL_LIGHT  :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 12.0f,  1.05, 1.0,  RSColor(0x80808033) });
+        case STYLE_BACKGROUND_MEDIUM_LIGHT :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 29.0f,  1.1,  1.0,  RSColor(0x80808033) });
+        case STYLE_BACKGROUND_LARGE_LIGHT  :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 45.0f,  1.2,  1.0,  RSColor(0x80808033) });
+        case STYLE_BACKGROUND_XLARGE_LIGHT :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 120.0f, 1.3,  1.0,  RSColor(0x6666664C) });
+        case STYLE_BACKGROUND_SMALL_DARK   :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 15.0f,  1.1,  1.0,  RSColor(0x0D0D0D80) });
+        case STYLE_BACKGROUND_MEDIUM_DARK  :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 55.0f,  1.15, 1.0,  RSColor(0x0D0D0D80) });
+        case STYLE_BACKGROUND_LARGE_DARK   :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 75.0f,  1.5,  1.0,  RSColor(0x0D0D0D80) });
+        case STYLE_BACKGROUND_XLARGE_DARK  :return std::make_pair<bool,MaterialParam>(true, MaterialParam { 130.0f, 1.3,  1.0,  RSColor(0x0D0D0D80) });
+        default: return std::make_pair<bool, MaterialParam>(false, MaterialParam{});
+    }
+}
+
 } // namespace
 
-const bool KAWASE_BLUR_ENABLED = RSSystemProperties::GetKawaseEnabled();
-const bool HPS_BLUR_ENABLED = RSSystemProperties::GetHpsBlurEnabled();
+constexpr bool KAWASE_BLUR_ENABLED = RSSystemProperties::GetKawaseEnabled();
+constexpr bool HPS_BLUR_ENABLED = RSSystemProperties::GetHpsBlurEnabled();
 
 RSMaterialFilter::RSMaterialFilter(int style, float dipScale, BLUR_COLOR_MODE mode, float ratio)
     : RSDrawingFilterOriginal(nullptr), colorMode_(mode)
@@ -189,9 +195,9 @@ std::shared_ptr<Drawing::ImageFilter> RSMaterialFilter::CreateMaterialFilter(flo
 std::shared_ptr<Drawing::ImageFilter> RSMaterialFilter::CreateMaterialStyle(
     MATERIAL_BLUR_STYLE style, float dipScale, float ratio)
 {
-    const auto& materialParams = KAWASE_BLUR_ENABLED ? KAWASE_MATERIAL_PARAM : MATERIAL_PARAM;
-    if (auto iter = materialParams.find(style); iter != materialParams.end()) {
-        const auto& materialParam = iter->second;
+    auto params = KAWASE_BLUR_ENABLED ? GetKaWaseMaterialParam(style) : GetMaterialParam(style);
+    if (params.first) {
+        const auto& materialParam = params.second;
         maskColor_ = RSColor(materialParam.maskColor.AsRgbaInt());
         maskColor_.MultiplyAlpha(ratio);
         radius_ = RSMaterialFilter::RadiusVp2Sigma(materialParam.radius, dipScale) * ratio;
