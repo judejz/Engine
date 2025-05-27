@@ -24,13 +24,6 @@ namespace OHOS {
 namespace Rosen {
 constexpr float DEGREE_TO_RADIAN = M_PI / 180;
 
-const std::shared_ptr<const RSTransitionEffect> RSTransitionEffect::EMPTY = RSTransitionEffect::Create();
-
-const std::shared_ptr<const RSTransitionEffect> RSTransitionEffect::OPACITY = RSTransitionEffect::Create()->Opacity(0);
-
-const std::shared_ptr<const RSTransitionEffect> RSTransitionEffect::SCALE =
-    RSTransitionEffect::Create()->Scale({ 0.f, 0.f, 0.f });
-
 std::shared_ptr<RSTransitionEffect> RSTransitionEffect::Create()
 {
     return std::shared_ptr<RSTransitionEffect>(new RSTransitionEffect());
