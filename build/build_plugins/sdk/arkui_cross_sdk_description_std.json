@@ -192,15 +192,6 @@
             ]
         },
         {
-            "install_dir": "keels/plugins/component",
-            "module_label": "//interface/sdk:component_apiconfig",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
             "install_dir": "keels/plugins/api/lib/animator/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:animator",
             "target_os": [
@@ -374,15 +365,6 @@
         {
             "install_dir": "keels/plugins/api/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:keels_drawabledescriptor",
-            "target_os": [
-                "linux",
-                "windows",
-                "darwin"
-            ]
-        },
-        {
-            "install_dir": "keels/plugins/api/lib/platformview/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/adapter/android/build:platformview",
             "target_os": [
                 "linux",
                 "windows",
@@ -572,13 +554,6 @@
             "target_os": [
                 "darwin"
             ]
-        },
-        {
-            "install_dir": "keels/plugins/api/framework/arch_type/libplatformview.framework",
-            "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libplatformview",
-            "target_os": [
-                "darwin"
-             ]
         }
     ]
 }
