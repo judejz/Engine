@@ -115,13 +115,13 @@ constexpr ErrCode ErrCodeOffset(unsigned int subsystem, unsigned int module = 0)
 // offset of common error, only be used in this file.
 /**
  * @brief Base ErrCode of common(valid for all modules)
- * in commonlibrary subsystem.
+ * in utils subsystem.
  */
 constexpr ErrCode BASE_ERR_OFFSET = ErrCodeOffset(SUBSYS_COMMON);
 
 /**
  * @brief Value of common 'Code' segment of ErrCode
- * in commonlibrary subsystem.
+ * in utils subsystem.
  *
  * @see Related error codes defined in errno.h
  */

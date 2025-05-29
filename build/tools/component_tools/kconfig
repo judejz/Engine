@@ -299,14 +299,14 @@ config feature$$hiviewdfx$$hicollie_native
         default ""
         depends on hiviewdfx$$hicollie_native
 endmenu
-menu "commonlibrary"
-config commonlibrary$$c_utils
+menu "utils"
+config utils$$c_utils
     bool "c_utils"
     default n
-config feature$$commonlibrary$$c_utils
+config feature$$utils$$c_utils
         string "feature"
         default ""
-        depends on commonlibrary$$c_utils
+        depends on utils$$c_utils
 endmenu
 menu "utils"
 config utils$$utils_base
@@ -981,7 +981,7 @@ config feature$$ark$$ark_js_runtime
         default ""
         depends on ark$$ark_js_runtime
 endmenu
-menu "commonlibrary"
+menu "utils"
 endmenu
 menu "iothardware"
 endmenu

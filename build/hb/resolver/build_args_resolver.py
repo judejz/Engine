@@ -875,7 +875,7 @@ class BuildArgsResolver(ArgsResolverInterface):
             config = Config()
             if config.os_level == "standard":
                 sys.path.append(os.path.join(
-                    config.root_path, "commonlibrary/tools/deps_guard"))
+                    config.root_path, "utils/tools/deps_guard"))
                 from deps_guard import deps_guard
                 deps_guard(config.out_path, config.target_cpu)
 

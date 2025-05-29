@@ -39,9 +39,9 @@
     "path": "utils",
     "name": "utils"
   },
-  "commonlibrary": {
-    "path": "commonlibrary",
-    "name": "commonlibrary"
+  "utils": {
+    "path": "utils",
+    "name": "utils"
   },
   "bundlemanager": {
     "path": "foundation/bundlemanager",

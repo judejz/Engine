@@ -74,7 +74,7 @@
 
 #if not defined(ACE_UNITTEST)
 #if defined(ENABLE_STANDARD_INPUT)
-#include "commonlibrary/c_utils/base/include/refbase.h"
+#include "utils/c_utils/base/include/refbase.h"
 
 namespace OHOS::MiscServices {
 class InspectorFilter;

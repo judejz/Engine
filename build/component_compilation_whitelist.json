@@ -19,7 +19,7 @@
         "//base/powermgr/battery_statistics/utils:batterystats_utils",
         "//base/security/selinux_adapter:libselinux_parameter_static",
         "//base/startup/init/services/param/base:parameterbase",
-        "//commonlibrary/c_utils/base:utils_rust",
+        "//utils/c_utils/base:utils_rust",
         "//developtools/ace_ets2bundle:ets_loader_ark_hap",
         "//developtools/ace_js2bundle:ace_loader_ark_hap",
         "//developtools/global_resource_tool:restool",
@@ -202,9 +202,9 @@
         "//base/hiviewdfx/hiview/plugins/faultlogger/service/idl:faultlogger_service_ohos_common_with_cfi",
         "//base/notification/eventhandler/frameworks/eventhandler:libeventhandler",
         "//base/telephony/ril_adapter/interfaces/innerkits:hril_innerkits",
-        "//commonlibrary/c_utils/base:utils",
-        "//commonlibrary/c_utils/base:utilsbase",
-        "//commonlibrary/c_utils/base:utilsbase_rtti",
+        "//utils/c_utils/base:utils",
+        "//utils/c_utils/base:utilsbase",
+        "//utils/c_utils/base:utilsbase_rtti",
         "//drivers/interface/camera/metadata:metadata",
         "//drivers/interface/camera/sequenceable/buffer_handle:libbuffer_handle_sequenceable_1.0",
         "//drivers/interface/camera/sequenceable/buffer_producer:libbuffer_producer_sequenceable_1.0",
@@ -293,8 +293,8 @@
         "//base/msdp/device_status/services/interaction/drag:interaction_drag": [
             "//base/msdp/device_status/intention/prototype:intention_prototype"
         ],
-        "//commonlibrary/c_utils/base:utils_rust": [
-            "//commonlibrary/c_utils/base:utils_rs"
+        "//utils/c_utils/base:utils_rust": [
+            "//utils/c_utils/base:utils_rs"
         ],
         "//drivers/interface/camera/v1_0:libcamera_proxy_1.0": [
             "//drivers/interface/camera/sequenceable/buffer_producer:libbuffer_producer_sequenceable_1.0"
@@ -607,7 +607,7 @@
         ],
         "//applications/standard/contacts_data/contacts:contact": [
             "//utils/system/safwk/native/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/ability/ability_runtime/interfaces/inner_api/ability_manager/include/",
             "//foundation/ability/ability_runtime/services/abilitymgr/include/",
@@ -615,7 +615,7 @@
         ],
         "//applications/standard/contacts_data:contactsdataability": [
             "//third_party/node/src/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//base/account/os_account/interfaces/innerkits/ohosaccount/native/include/",
             "//base/account/os_account/interfaces/kits/napi/distributedaccount/include/",
@@ -850,7 +850,7 @@
             "//third_party/icu/icu4c/source/i18n/",
             "//third_party/icu/icu4c/source/common/unicode/",
             "//foundation/ability/ability_base/interfaces/kits/native/configuration/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/libxml2/include/",
             "//third_party/libphonenumber/cpp/src/",
             "//third_party/libphonenumber/",
@@ -967,10 +967,10 @@
             "//third_party/lzma/C/"
         ],
         "//base/hiviewdfx/faultloggerd/services:faultloggerd": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//base/hiviewdfx/faultloggerd/services:faultloggerd_fuzzer_src": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//base/hiviewdfx/hiappevent/frameworks/js/napi:hiappevent_v9": [
             "//third_party/jsoncpp/include/"
@@ -982,7 +982,7 @@
             "//third_party/node/src/"
         ],
         "//base/hiviewdfx/hicollie/frameworks/native:libhicollie_source": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//base/hiviewdfx/hilog/interfaces/js/kits/napi:libhilognapi_src": [
             "//third_party/node/src/",
@@ -1053,7 +1053,7 @@
         ],
         "//base/hiviewdfx/hiview/base/event_store:event_store_source": [
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//base/hiviewdfx/hiview/plugins/faultlogger/interfaces/js/napi:faultlogger_napi": [
             "//third_party/node/src/"
@@ -1294,25 +1294,25 @@
             "//third_party/openssl/include/"
         ],
         "//base/security/crypto_framework/common:crypto_plugin_common": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//base/security/crypto_framework/frameworks/js/napi/crypto:cryptoframework_napi": [
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//base/security/crypto_framework/frameworks:crypto_framework_lib": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//base/security/crypto_framework/plugin:crypto_openssl_plugin_lib": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/openssl/include/"
         ],
         "//base/security/device_auth/deps_adapter:deviceauth_hal_linux": [
             "//third_party/cJSON/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/openssl/include/",
             "//third_party/mbedtls/include/",
             "//third_party/mbedtls/include/mbedtls/"
@@ -1382,8 +1382,8 @@
             "//third_party/bounds_checking_function/include/"
         ],
         "//base/security/huks/test/unittest/huks_standard_test/module_test/inner_kits_passthrough:libhukssdk_static": [
-            "//commonlibrary/utils_lite/memory/include/",
-            "//commonlibrary/utils_lite/include/",
+            "//utils/utils_lite/memory/include/",
+            "//utils/utils_lite/include/",
             "//foundation/bundlemanager/bundle_framework/interfaces/inner_api/appexecfwk_base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
@@ -1446,13 +1446,13 @@
             "//third_party/cJSON/"
         ],
         "//base/startup/appspawn/test/moduletest:AppSpawnTest": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/zlib/contrib/minizip/",
             "//third_party/zlib/",
             "//third_party/cJSON/"
         ],
         "//base/startup/appspawn:appspawn": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
             "//base/global/resource_management/interfaces/inner_api/include/",
             "//base/security/access_token/interfaces/innerkits/token_setproc/include/",
@@ -1466,7 +1466,7 @@
             "//third_party/selinux/libselinux/include/"
         ],
         "//base/startup/appspawn:appspawn_helper": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
             "//base/global/resource_management/interfaces/inner_api/include/",
             "//base/security/access_token/interfaces/innerkits/token_setproc/include/",
@@ -1480,7 +1480,7 @@
             "//third_party/selinux/libselinux/include/"
         ],
         "//base/startup/appspawn:appspawn_server": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
             "//base/global/resource_management/interfaces/inner_api/include/",
             "//base/security/access_token/interfaces/innerkits/token_setproc/include/",
@@ -1624,14 +1624,14 @@
             "//third_party/bounds_checking_function/include/",
             "//third_party/selinux/libselinux/include/",
             "//third_party/cJSON/",
-            "//commonlibrary/utils_lite/include/",
+            "//utils/utils_lite/include/",
             "//base/security/selinux_adapter/interfaces/policycoreutils/include/"
         ],
         "//base/startup/init/services/param/linux:param_init": [
             "//third_party/bounds_checking_function/include/",
             "//third_party/selinux/libselinux/include/",
             "//third_party/cJSON/",
-            "//commonlibrary/utils_lite/include/",
+            "//utils/utils_lite/include/",
             "//base/security/selinux_adapter/interfaces/policycoreutils/include/"
         ],
         "//base/startup/init/services/param/watcher:param_watcher": [
@@ -1887,7 +1887,7 @@
         "//base/update/updateservice/services/engine:updateservice": [
             "//base/update/updater/interfaces/kits/include/",
             "//base/update/updater/services/include/",
-            "//commonlibrary/utils_lite/include/",
+            "//utils/utils_lite/include/",
             "//third_party/curl/include/",
             "//utils/native/base/include/",
             "//utils/system/safwk/native/include/",
@@ -1915,83 +1915,83 @@
         "//build/rust/tests/test_cxx_rust:test_cxx_rust_staticlib": [
             "//third_party/rust/crates/cxx/include/"
         ],
-        "//commonlibrary/c_utils/base:utils_static_cxx_rust": [
+        "//utils/c_utils/base:utils_static_cxx_rust": [
             "//third_party/rust/crates/cxx/include/"
         ],
-        "//commonlibrary/ets_utils/js_api_module/buffer:buffer_static": [
+        "//utils/ets_utils/js_api_module/buffer:buffer_static": [
             "//third_party/icu/icu4c/source/common/",
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_api_module/convertxml:convertxml_static": [
+        "//utils/ets_utils/js_api_module/convertxml:convertxml_static": [
             "//third_party/icu/icu4c/source/common/",
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_api_module/uri:uri_static": [
+        "//utils/ets_utils/js_api_module/uri:uri_static": [
             "//third_party/node/src/",
             "//third_party/icu/icu4c/source/common/"
         ],
-        "//commonlibrary/ets_utils/js_api_module/url:url_static": [
+        "//utils/ets_utils/js_api_module/url:url_static": [
             "//third_party/node/src/",
             "//third_party/icu/icu4c/source/common/"
         ],
-        "//commonlibrary/ets_utils/js_api_module/xml:xml_static": [
+        "//utils/ets_utils/js_api_module/xml:xml_static": [
             "//third_party/icu/icu4c/source/common/",
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/dfx:dfx": [
+        "//utils/ets_utils/js_sys_module/dfx:dfx": [
             "//third_party/icu/icu4c/source/common/",
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:arraylist_static": [
+        "//utils/ets_utils/js_util_module/container:arraylist_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:deque_static": [
+        "//utils/ets_utils/js_util_module/container:deque_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:hashmap_static": [
+        "//utils/ets_utils/js_util_module/container:hashmap_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:hashset_static": [
+        "//utils/ets_utils/js_util_module/container:hashset_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:lightweightmap_static": [
+        "//utils/ets_utils/js_util_module/container:lightweightmap_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:lightweightset_static": [
+        "//utils/ets_utils/js_util_module/container:lightweightset_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:linkedlist_static": [
+        "//utils/ets_utils/js_util_module/container:linkedlist_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:list_static": [
+        "//utils/ets_utils/js_util_module/container:list_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:plainarray_static": [
+        "//utils/ets_utils/js_util_module/container:plainarray_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:queue_static": [
+        "//utils/ets_utils/js_util_module/container:queue_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:stack_static": [
+        "//utils/ets_utils/js_util_module/container:stack_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:struct_static": [
+        "//utils/ets_utils/js_util_module/container:struct_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:treemap_static": [
+        "//utils/ets_utils/js_util_module/container:treemap_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:treeset_static": [
+        "//utils/ets_utils/js_util_module/container:treeset_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:vector_static": [
+        "//utils/ets_utils/js_util_module/container:vector_static": [
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/json:json_static": [
+        "//utils/ets_utils/js_util_module/json:json_static": [
             "//third_party/icu/icu4c/source/common/",
             "//third_party/node/src/"
         ],
-        "//commonlibrary/ets_utils/js_util_module/util:util_static": [
+        "//utils/ets_utils/js_util_module/util:util_static": [
             "//third_party/icu/icu4c/source/common/",
             "//third_party/icu/icu4c/source/",
             "//third_party/node/src/",
@@ -2007,7 +2007,7 @@
             "//third_party/lz4/lib/",
             "//base/startup/init/interfaces/innerkits/include/",
             "//base/startup/init/interfaces/innerkits/include/syspara/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//developtools/hdc/test:hdc_daemon_platform": [
             "//third_party/bounds_checking_function/include/",
@@ -2069,7 +2069,7 @@
         ],
         "//developtools/profiler/device/base:hiprofiler_base": [
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//developtools/profiler/device/plugins/api:plugins_sources": [
             "//third_party/bounds_checking_function/include/",
@@ -2088,11 +2088,11 @@
             "//third_party/bounds_checking_function/include/"
         ],
         "//developtools/profiler/device/plugins/ftrace_plugin/tools/device_kernel_version/default/event_parsers:ftrace_event_parsers": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//developtools/profiler/device/plugins/ftrace_plugin:ftrace_plugin_source": [
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//developtools/profiler/device/plugins/gpu_plugin:gpudataplugin_source": [
             "//third_party/bounds_checking_function/include/"
@@ -2162,15 +2162,15 @@
             "//third_party/protobuf/"
         ],
         "//developtools/profiler/device/services/profiler_service:profiler_service": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//developtools/profiler/device/services/shared_memory:shared_memory_lite": [
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//developtools/profiler/device/services/shared_memory:shared_memory_source": [
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//developtools/profiler/hiebpf:hiebpf.bpf": [
             "//third_party/libbpf/src/"
@@ -2183,14 +2183,14 @@
         ],
         "//device/board/hihope/rk3568/camera/vdi_impl/v4l2/device_manager:camera_device_manager": [
             "//base/hiviewdfx/interfaces/innerkits/libhilog/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//device/board/hihope/rk3568/camera/vdi_impl/v4l2/pipeline_core:camera_ipp_algo_example": [
             "//drivers/peripheral/camera/vdi_base/common/pipeline_core/ipp/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//device/board/hihope/rk3568/camera/vdi_impl/v4l2/pipeline_core:camera_pipeline_core": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//device/soc/rockchip/rk3568/hardware/rga/include/",
             "//device/soc/rockchip/rk3568/hardware/mpp/include/",
             "//third_party/libexif/",
@@ -2265,7 +2265,7 @@
             "//drivers/peripheral/camera/vdi_base/common/pipeline_core/pipeline_impl/src/strategy/config/"
         ],
         "//domains/advertising/advertising/common:advertising_common": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/jsoncpp/include/json/"
         ],
         "//domains/advertising/advertising/frameworks/js/napi/extension:adsservice_extension_module": [
@@ -2276,7 +2276,7 @@
             "//third_party/libuv/include/"
         ],
         "//domains/advertising/oaid/utils:oaid_utils": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//drivers/external_device_manager/services/native/driver_extension:driver_extension_module": [
             "//foundation/ability/ability_runtime/interfaces/kits/native/ability/native/",
@@ -6204,7 +6204,7 @@
         "//foundation/arkui/ace_engine/adapter/ohos/entrance:ace_ohos_standard_entrance_ohos": [
             "//foundation/ability/ability_runtime/interfaces/inner_api/runtime/include/",
             "//foundation/ability/ability_runtime/frameworks/js/napi/featureAbility/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/arkui/napi/interfaces/kits/",
             "//foundation/arkui/napi/native_engine/",
             "//foundation/window/window_manager/interfaces/innerkits/",
@@ -6216,7 +6216,7 @@
         "//foundation/arkui/ace_engine/adapter/ohos/entrance:ace_ohos_standard_entrance_ohos_ng": [
             "//foundation/ability/ability_runtime/interfaces/inner_api/runtime/include/",
             "//foundation/ability/ability_runtime/frameworks/js/napi/featureAbility/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/arkui/napi/interfaces/kits/",
             "//foundation/arkui/napi/native_engine/",
             "//foundation/window/window_manager/interfaces/innerkits/",
@@ -6228,7 +6228,7 @@
         "//foundation/arkui/ace_engine/adapter/ohos/osal:ace_osal_ohos_ohos": [
             "//foundation/ability/ability_runtime/frameworks/js/napi/inner/napi_common/",
             "//base/hiviewdfx/hicollie/interfaces/native/innerkits/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/",
             "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/",
             "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export/",
@@ -6237,14 +6237,14 @@
         "//foundation/arkui/ace_engine/adapter/ohos/osal:ace_osal_ohos_ohos_ng": [
             "//foundation/ability/ability_runtime/frameworks/js/napi/inner/napi_common/",
             "//base/hiviewdfx/hicollie/interfaces/native/innerkits/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/",
             "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/",
             "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export/",
             "//foundation/resourceschedule/frame_aware_sched/interfaces/innerkits/frameintf/"
         ],
         "//foundation/arkui/ace_engine/adapter/ohos/services/uiservice:uiservice_static_ohos": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//prebuilts/jdk/jdk8/linux-x86/include/",
             "//prebuilts/jdk/jdk8/linux-x86/include/linux/"
@@ -6260,19 +6260,19 @@
         ],
         "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:declarative_js_engine_ark_ohos": [
             "//foundation/window/window_manager/interfaces/innerkits/",
-            "//commonlibrary/ets_utils/js_concurrent_module/common/"
+            "//utils/ets_utils/js_concurrent_module/common/"
         ],
         "//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend:declarative_js_engine_ark_ohos_ng": [
             "//foundation/window/window_manager/interfaces/innerkits/",
-            "//commonlibrary/ets_utils/js_concurrent_module/common/"
+            "//utils/ets_utils/js_concurrent_module/common/"
         ],
         "//foundation/arkui/ace_engine/frameworks/bridge/js_frontend/engine/jsi:js_engine_bridge_ark_ohos": [
             "//third_party/flutter/engine/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/arkui/ace_engine/frameworks/bridge/js_frontend/engine/jsi:js_engine_bridge_ark_ohos_ng": [
             "//third_party/flutter/engine/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components/arc:ace_core_components_arc_ohos": [
             "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/",
@@ -6335,7 +6335,7 @@
             "//drivers/peripheral/codec/interfaces/include/",
             "//drivers/peripheral/display/interfaces/include/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components/camera:ace_core_components_camera_ohos_ng": [
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
@@ -6348,7 +6348,7 @@
             "//drivers/peripheral/codec/interfaces/include/",
             "//drivers/peripheral/display/interfaces/include/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components/chart:ace_core_components_chart_ohos": [
             "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/",
@@ -6750,7 +6750,7 @@
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components/text_overlay:ace_core_components_text_overlay_for_web_ohos": [
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/wm/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/graphic/graphic_2d/utils/buffer_handle/export/",
@@ -6760,7 +6760,7 @@
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components/text_overlay:ace_core_components_text_overlay_for_web_ohos_ng": [
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/wm/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/graphic/graphic_2d/utils/buffer_handle/export/",
@@ -6862,7 +6862,7 @@
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components/web:ace_core_components_web_ohos": [
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/wm/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/graphic/graphic_2d/utils/buffer_handle/export/",
@@ -6872,7 +6872,7 @@
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components/web:ace_core_components_web_ohos_ng": [
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/wm/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/graphic/graphic_2d/utils/buffer_handle/export/",
@@ -7352,7 +7352,7 @@
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/web:ace_core_components_web_pattern_ng_ohos": [
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/wm/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/graphic/graphic_2d/utils/buffer_handle/export/",
@@ -7371,7 +7371,7 @@
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/web:ace_core_components_web_pattern_ng_ohos_ng": [
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/app/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/window/window_manager/interfaces/innerkits/wm/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/graphic/graphic_2d/utils/buffer_handle/export/",
@@ -7667,7 +7667,7 @@
             "//foundation/ability/ability_runtime/interfaces/inner_api/ability_manager/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/ability/native/",
             "//foundation/ability/ability_runtime/services/uiservicemgr/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/"
         ],
         "//foundation/arkui/ace_engine/interfaces/napi/kits/animator:animator_static_ohos": [
@@ -7677,17 +7677,17 @@
             "//foundation/arkui/"
         ],
         "//foundation/arkui/ace_engine/interfaces/napi/kits/configuration:configuration_static_ohos": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/arkui/ace_engine/interfaces/napi/kits/configuration:configuration_static_ohos_ng": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/arkui/ace_engine/interfaces/napi/kits/device:device_static_ohos": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/arkui/"
         ],
         "//foundation/arkui/ace_engine/interfaces/napi/kits/device:device_static_ohos_ng": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/arkui/"
         ],
         "//foundation/arkui/ace_engine/interfaces/napi/kits/drag_controller:dragcontroller_static_ohos": [
@@ -7944,25 +7944,25 @@
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/communication/dhcp/services/dhcp_client:dhcp_updater_client": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/communication/dsoftbus/adapter:softbus_adapter": [
             "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/",
             "//third_party/json/include/"
         ],
         "//foundation/communication/dsoftbus/components/nstackx/fillp:FillpSo.open": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/communication/dsoftbus/components/nstackx/nstackx_congestion:nstackx_congestion.open": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/communication/dsoftbus/components/nstackx/nstackx_core/dfile:nstackx_dfile.open": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/communication/dsoftbus/components/nstackx/nstackx_ctrl:nstackx_ctrl": [
@@ -7971,7 +7971,7 @@
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/communication/dsoftbus/components/nstackx/nstackx_util:nstackx_util.open": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/"
         ],
@@ -8065,7 +8065,7 @@
             "//third_party/musl/porting/linux/user/src/hook/"
         ],
         "//foundation/communication/netmanager_base/services/netmanagernative:netsys_native_manager": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/communication/dhcp/interfaces/inner_api/include/",
             "//foundation/communication/dhcp/interfaces/inner_api/interfaces/",
             "//foundation/systemabilitymgr/samgr/interfaces/innerkits/samgr_proxy/include/",
@@ -8275,7 +8275,7 @@
         "//foundation/communication/wifi/wifi/frameworks/js/napi:wifi": [
             "//third_party/node/src/",
             "//native_engine/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//base/security/access_token/interfaces/innerkits/accesstoken/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/"
@@ -8283,7 +8283,7 @@
         "//foundation/communication/wifi/wifi/frameworks/js/napi:wifi_native_js": [
             "//third_party/node/src/",
             "//native_engine/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//base/security/access_token/interfaces/innerkits/accesstoken/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/"
@@ -8291,14 +8291,14 @@
         "//foundation/communication/wifi/wifi/frameworks/js/napi:wifiext": [
             "//third_party/node/src/",
             "//native_engine/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/"
         ],
         "//foundation/communication/wifi/wifi/frameworks/js/napi:wifimanager": [
             "//third_party/node/src/",
             "//native_engine/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//base/security/access_token/interfaces/innerkits/accesstoken/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/"
@@ -8306,12 +8306,12 @@
         "//foundation/communication/wifi/wifi/frameworks/js/napi:wifimanagerext": [
             "//third_party/node/src/",
             "//native_engine/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/"
         ],
         "//foundation/communication/wifi/wifi/frameworks/native:wifi_device_proxy_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
@@ -8321,7 +8321,7 @@
             "//foundation/bundlemanager/bundle_framework/interfaces/inner_api/appexecfwk_core/include/bundlemgr/"
         ],
         "//foundation/communication/wifi/wifi/frameworks/native:wifi_hotspot_proxy_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
@@ -8331,7 +8331,7 @@
             "//foundation/bundlemanager/bundle_framework/interfaces/inner_api/appexecfwk_core/include/bundlemgr/"
         ],
         "//foundation/communication/wifi/wifi/frameworks/native:wifi_p2p_proxy_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
@@ -8341,7 +8341,7 @@
             "//foundation/bundlemanager/bundle_framework/interfaces/inner_api/appexecfwk_core/include/bundlemgr/"
         ],
         "//foundation/communication/wifi/wifi/frameworks/native:wifi_scan_proxy_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
@@ -8351,7 +8351,7 @@
             "//foundation/bundlemanager/bundle_framework/interfaces/inner_api/appexecfwk_core/include/bundlemgr/"
         ],
         "//foundation/communication/wifi/wifi/frameworks/native:wifi_sdk": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
@@ -8361,45 +8361,45 @@
             "//foundation/bundlemanager/bundle_framework/interfaces/inner_api/appexecfwk_core/include/bundlemgr/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/ipc_framework/cRPC:crpc_client": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/ipc_framework/cRPC:crpc_server": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_ap:wifi_ap_service": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_native:wifi_native": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//drivers/peripheral/wlan/interfaces/include/",
             "//third_party/wpa_supplicant/wpa_supplicant-2.9_standard/src/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_native:wifi_utils": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//drivers/peripheral/wlan/interfaces/include/",
             "//third_party/wpa_supplicant/wpa_supplicant-2.9_standard/src/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_p2p:wifi_p2p_service": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_scan:wifi_scan_service": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage/wifi_sta:wifi_sta_service": [
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/systemability/safwk/interfaces/innerkits/safwk/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage:wifi_device_service_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
             "//foundation/arkui/ace_engine/frameworks/",
@@ -8413,7 +8413,7 @@
             "//foundation/ability/ability_base/interfaces/kits/native/configuration/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage:wifi_hotspot_service_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
             "//foundation/arkui/ace_engine/frameworks/",
@@ -8427,7 +8427,7 @@
             "//foundation/ability/ability_base/interfaces/kits/native/configuration/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage:wifi_manager_service": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
             "//foundation/arkui/ace_engine/frameworks/",
@@ -8441,7 +8441,7 @@
             "//foundation/ability/ability_base/interfaces/kits/native/configuration/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage:wifi_p2p_service_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
             "//foundation/arkui/ace_engine/frameworks/",
@@ -8455,7 +8455,7 @@
             "//foundation/ability/ability_base/interfaces/kits/native/configuration/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_manage:wifi_scan_service_impl": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/arkui/ace_engine/frameworks/base/utils/",
             "//foundation/arkui/ace_engine/frameworks/",
@@ -8469,28 +8469,28 @@
             "//foundation/ability/ability_base/interfaces/kits/native/configuration/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_framework/wifi_toolkit:wifi_toolkit": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//base/security/certificate_manager/frameworks/cert_manager_standard/main/common/include/",
             "//base/security/certificate_manager/interfaces/innerkits/cert_manager_standard/main/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_hal:wifi_hal_service": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//third_party/wpa_supplicant/wpa_supplicant-2.9_standard/src/",
             "//third_party/bounds_checking_function/include/",
             "//drivers/peripheral/wlan/interfaces/include/"
         ],
         "//foundation/communication/wifi/wifi/services/wifi_standard/wifi_hal:wifi_hal_service_updater": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
             "//third_party/wpa_supplicant/wpa_supplicant-2.9_standard/src/",
             "//third_party/bounds_checking_function/include/",
             "//drivers/peripheral/wlan/interfaces/include/"
         ],
         "//foundation/communication/wifi/wifi/test/wifi_standard/wifi_hal/unittest:WifiHalVendorTest": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ],
         "//foundation/communication/wifi/wifi/utils:wifi_utils": [
@@ -8683,7 +8683,7 @@
             "//foundation/distributeddatamgr/data_share/interfaces/inner_api/provider/include/"
         ],
         "//foundation/distributeddatamgr/pasteboard/framework/innerkits:pasteboard_client": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/filemanagement/app_file_service/interfaces/innerkits/remote_file_share/native/"
         ],
         "//foundation/distributeddatamgr/pasteboard/interfaces/kits:pasteboard_napi": [
@@ -8691,7 +8691,7 @@
         ],
         "//foundation/distributeddatamgr/pasteboard/services:pasteboard_service": [
             "//foundation/filemanagement/dfs_service/services/distributedfiledaemon/include/ipc/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/distributeddatamgr/relational_store/frameworks/js/napi/cloud_data:clouddata": [
             "//foundation/distributeddatamgr/data_share/interfaces/inner_api/provider/include/",
@@ -8809,7 +8809,7 @@
             "//third_party/json/include/"
         ],
         "//foundation/distributedhardware/device_manager/radar:devicemanagerradar": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/cJSON/"
         ],
         "//foundation/distributedhardware/device_manager/services/implementation:devicemanagerserviceimpl": [
@@ -9168,18 +9168,18 @@
         "//foundation/filemanagement/app_file_service/interfaces/innerkits/native:remote_file_share_native": [
             "//utils/system/safwk/native/include/",
             "//third_party/json/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/filemanagement/app_file_service/interfaces/innerkits/native:sandbox_helper_native": [
             "//utils/system/safwk/native/include/",
             "//third_party/json/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/filemanagement/app_file_service/interfaces/kits/js:backup": [
             "//foundation/arkui/napi/interfaces/kits/"
         ],
         "//foundation/filemanagement/app_file_service/utils:backup_utils": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/startup/init/interfaces/innerkits/include/syspara/",
             "//third_party/rust/crates/cxx/include/"
         ],
@@ -9282,7 +9282,7 @@
             "//foundation/ability/ability_runtime/frameworks/js/napi/inner/napi_common/",
             "//base/security/access_token/interfaces/innerkits/accesstoken/include/",
             "//foundation/ability/ability_runtime/interfaces/kits/native/appkit/ability_runtime/context/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/filemanagement/file_api/utils/filemgmt_libn/include/"
         ],
         "//foundation/filemanagement/user_file_service/interfaces/inner_api/file_access:file_access_extension_ability_module": [
@@ -9348,7 +9348,7 @@
         ],
         "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/webgl:webgl_src": [
             "//third_party/node/src/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/EGL/api/",
             "//third_party/openGLES/api/"
         ],
@@ -9468,7 +9468,7 @@
             "//third_party/libxml2/include/"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/render_service:librender_service": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//foundation/barrierfree/accessibility/interfaces/innerkits/acfwk/include/",
             "//foundation/resourceschedule/memmgr/interface/innerkits/include/",
@@ -9477,10 +9477,10 @@
             "//foundation/resourceschedule/memmgr_override/services/memmgrservice/include/memory_level_manager/"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/render_service:render_service": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/src/platform/ohos:rosen_ohos_sources": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/",
             "//foundation/multimedia/image_framework/interfaces/innerkits/include/",
             "//drivers/peripheral/display/interfaces/include/",
@@ -9576,7 +9576,7 @@
         ],
         "//foundation/graphic/graphic_2d/utils/buffer_handle:buffer_handle": [
             "//drivers/peripheral/base/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/",
             "//base/notification/eventhandler/interfaces/inner_api/"
         ],
@@ -9584,12 +9584,12 @@
             "//third_party/skia/"
         ],
         "//foundation/graphic/graphic_2d/utils/socketpair:socketpair": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/message_parcel.h/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/"
         ],
         "//foundation/graphic/graphic_2d/utils/sync_fence:sync_fence": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/",
             "//base/notification/eventhandler/interfaces/inner_api/"
         ],
@@ -9600,13 +9600,13 @@
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/graphic/graphic_3d/lume/LumeEngine:lume_engine_src": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/minimp3/player/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/graphic/graphic_surface/buffer_handle:buffer_handle": [
             "//drivers/peripheral/base/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/",
             "//base/notification/eventhandler/interfaces/inner_api/",
             "//foundation/graphic/graphic_2d/utils/log/"
@@ -9615,7 +9615,7 @@
             "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include/"
         ],
         "//foundation/graphic/graphic_surface/sync_fence:sync_fence": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/",
             "//base/notification/eventhandler/interfaces/inner_api/",
             "//foundation/graphic/graphic_2d/utils/log/"
@@ -9651,7 +9651,7 @@
             "//third_party/pulseaudio/include/",
             "//foundation/multimedia/foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/multimedia/utils/system/safwk/native/include/",
-            "//foundation/multimedia/commonlibrary/c_utils/base/include/",
+            "//foundation/multimedia/utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/multimedia/audio_framework/frameworks/native/audiorenderer:audio_interrupt_test": [
@@ -9784,7 +9784,7 @@
         ],
         "//foundation/multimedia/audio_framework/services/audio_policy:audio_dump": [
             "//third_party/pulseaudio/ohosbuild/include/",
-            "//foundation/commonlibrary/c_utils/base/include/",
+            "//foundation/utils/c_utils/base/include/",
             "//foundation/drivers/peripheral/audio/interfaces/include/",
             "//foundation/foundation/communication/bluetooth/interfaces/inner_api/include/",
             "//foundation/foundation/distributeddatamgr/kv_store/interfaces/innerkits/distributeddata/include/",
@@ -9803,7 +9803,7 @@
         ],
         "//foundation/multimedia/audio_framework/services/audio_policy:audio_policy_service": [
             "//third_party/pulseaudio/ohosbuild/include/",
-            "//foundation/commonlibrary/c_utils/base/include/",
+            "//foundation/utils/c_utils/base/include/",
             "//foundation/drivers/peripheral/audio/interfaces/include/",
             "//foundation/drivers/peripheral/audio/hal/hdi_binder/server/include/",
             "//foundation/drivers/peripheral/audio/hdi_service/primary_impl/include/",
@@ -9824,7 +9824,7 @@
             "//third_party/pulseaudio/ohosbuild/include/",
             "//foundation/foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/utils/system/safwk/native/include/",
-            "//foundation/commonlibrary/c_utils/base/include/",
+            "//foundation/utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/",
             "//third_party/libxml2/include/"
         ],
@@ -9835,7 +9835,7 @@
             "//third_party/pulseaudio/sonic/",
             "//foundation/foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/utils/system/safwk/native/include/",
-            "//foundation/commonlibrary/c_utils/base/include/",
+            "//foundation/utils/c_utils/base/include/",
             "//third_party/pulseaudio/src/",
             "//third_party/pulseaudio/confgure/src/",
             "//third_party/pulseaudio/include/",
@@ -9853,7 +9853,7 @@
             "//third_party/pulseaudio/src/",
             "//foundation/foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/utils/system/safwk/native/include/",
-            "//foundation/commonlibrary/c_utils/base/include/",
+            "//foundation/utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/multimedia/audio_framework/services/audio_service:audio_process_service": [
@@ -9876,7 +9876,7 @@
             "//third_party/pulseaudio/confgure/src/",
             "//third_party/pulseaudio/include/",
             "//third_party/pulseaudio/src/",
-            "//foundation/commonlibrary/c_utils/base/include/",
+            "//foundation/utils/c_utils/base/include/",
             "//foundation/foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/utils/system/safwk/native/include/",
             "//third_party/bounds_checking_function/include/"
@@ -9887,7 +9887,7 @@
             "//third_party/pulseaudio/confgure/src/",
             "//third_party/pulseaudio/include/",
             "//third_party/pulseaudio/src/",
-            "//foundation/commonlibrary/c_utils/base/include/",
+            "//foundation/utils/c_utils/base/include/",
             "//foundation/foundation/communication/ipc/interfaces/innerkits/ipc_core/include/",
             "//foundation/utils/system/safwk/native/include/",
             "//third_party/bounds_checking_function/include/"
@@ -9982,7 +9982,7 @@
         ],
         "//foundation/multimedia/av_codec/services/engine/codec/audio:av_codec_audio_ffmpeg_codec": [
             "//foundation/multimedia/media_foundation/interface/inner_api/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/",
             "//third_party/ffmpeg/"
         ],
@@ -9993,7 +9993,7 @@
             "//drivers/peripheral/codec/interfaces/include/",
             "//drivers/hdf_core/interfaces/inner_api/",
             "//drivers/hdf_core/interfaces/inner_api/osal/uhdf/",
-            "//commonlibrary/memory_utils/libdmabufheap/include/"
+            "//utils/memory_utils/libdmabufheap/include/"
         ],
         "//foundation/multimedia/av_codec/services/engine/codec/video:av_codec_video_ffmpeg_codec": [
             "//foundation/multimedia/media_foundation/interface/inner_api/",
@@ -10031,7 +10031,7 @@
         "//foundation/multimedia/av_codec/services/media_engine/modules:av_codec_media_engine_modules": [
             "//foundation/multimedia/media_foundation/interface/inner_api/",
             "//foundation/multimedia/media_foundation/src/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/ffmpeg/"
         ],
         "//foundation/multimedia/av_codec/services/media_engine/plugins/ffmpeg_adapter/audio_decoder/g711mu:media_plugin_G711muAudioDecoder": [
@@ -10096,7 +10096,7 @@
         "//foundation/multimedia/av_codec/test/nativedemo/avmuxer:av_codec_demo_muxer": [
             "//foundation/multimedia/media_foundation/interface/kits/c/",
             "//foundation/multimedia/media_foundation/interface/inner_api/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/ffmpeg/"
         ],
         "//foundation/multimedia/av_codec/test/nativedemo:av_codec_demo": [
@@ -10260,7 +10260,7 @@
             "//third_party/skia/third_party/externals/freetype/include/freetype/",
             "//third_party/skia/include/private/",
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/expat/lib/"
         ],
         "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/pixelconverter:pixelconvertadapter_static": [
@@ -10277,7 +10277,7 @@
             "//third_party/skia/third_party/externals/freetype/include/freetype/",
             "//third_party/skia/include/private/",
             "//third_party/bounds_checking_function/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/expat/lib/"
         ],
         "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/test/unittest/jpeg_hw_decode/demo:jpeg_hw_decoder_demo": [
@@ -10290,7 +10290,7 @@
         ],
         "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils:image_utils": [
             "//foundation/multimedia/utils/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/multimedia/media_utils_lite/interfaces/kits/",
             "//foundation/communication/ipc/utils/include/",
             "//third_party/skia/",
@@ -10298,7 +10298,7 @@
         ],
         "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils:image_utils_static": [
             "//foundation/multimedia/utils/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/skia/"
         ],
         "//foundation/multimedia/image_framework/frameworks/kits/js/common/ndk:image_ndk": [
@@ -10350,7 +10350,7 @@
             "//third_party/skia/third_party/externals/libjpeg-turbo/",
             "//third_party/skia/third_party/skcms/",
             "//third_party/libexif/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/ffmpeg/"
         ],
         "//foundation/multimedia/image_framework/interfaces/innerkits:image_static": [
@@ -10373,7 +10373,7 @@
             "//third_party/skia/third_party/externals/libjpeg-turbo/",
             "//third_party/skia/third_party/skcms/",
             "//third_party/libexif/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/interfaces/kits/js/common:image": [
             "//utils/system/safwk/native/include/",
@@ -10399,14 +10399,14 @@
             "//third_party/skia/third_party/skcms/",
             "//third_party/libexif/",
             "//third_party/zlib/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/mock/native:utils_mock_static": [
             "//foundation/multimedia/utils/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/formatagentplugin:imageformatagent": [
             "//foundation/multimedia/utils/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/libbmpplugin:bmpplugin": [
             "//foundation/multimedia/utils/include/",
@@ -10416,7 +10416,7 @@
             "//third_party/skia/",
             "//foundation/graphic/graphic_2d/utils/color_manager/export/",
             "//third_party/skia/third_party/skcms/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/libextplugin:exifhelper": [
             "//third_party/libexif/"
@@ -10432,7 +10432,7 @@
             "//drivers/peripheral/display/interfaces/include/",
             "//third_party/libjpeg-turbo/",
             "//third_party/astc-encoder/Source/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/libgifplugin:gifplugin": [
             "//foundation/multimedia/utils/include/",
@@ -10442,7 +10442,7 @@
             "//third_party/skia/",
             "//third_party/skia/include/core/",
             "//third_party/skia/third_party/skcms/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/libjpegplugin:jpegplugin": [
             "//foundation/multimedia/utils/include/",
@@ -10455,7 +10455,7 @@
             "//third_party/skia/third_party/externals/libjpeg-turbo/",
             "//third_party/skia/third_party/skcms/",
             "//third_party/libexif/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/libpngplugin:pngplugin": [
             "//foundation/multimedia/utils/include/",
@@ -10467,7 +10467,7 @@
             "//third_party/skia/",
             "//third_party/skia/include/core/",
             "//third_party/skia/third_party/skcms/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/libpng/"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/librawplugin:rawplugin": [
@@ -10495,19 +10495,19 @@
             "//third_party/skia/third_party/externals/freetype/include/freetype/",
             "//foundation/graphic/graphic_2d/utils/color_manager/export/",
             "//foundation/graphic/graphic_2d/interfaces/inner_api/surface/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/manager:pluginmanager": [
             "//foundation/multimedia/utils/include/",
             "//third_party/json/single_include/nlohmann/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/image_framework/plugins/manager:pluginmanager_static": [
             "//foundation/multimedia/utils/include/",
             "//third_party/json/single_include/nlohmann/",
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/media_foundation/engine/foundation:histreamer_foundation": [
             "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/",
@@ -10552,13 +10552,13 @@
             "//drivers/peripheral/display/interfaces/include/",
             "//foundation/graphic/graphic_2d/interfaces/inner_api/common/",
             "//foundation/graphic/graphic_2d/utils/sync_fence/export/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//base/startup/init/interfaces/innerkits/include/syspara/",
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/multimedia/media_foundation/engine/plugin/plugins/source/audio_capture:histreamer_plugin_StdAudioCapture": [
             "//foundation/multimedia/audio_framework/interfaces/inner_api/native/audiocommon/include/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/media_foundation/engine/plugin/plugins/source/http_source:httpsource": [
             "//third_party/curl/include/"
@@ -10573,7 +10573,7 @@
             "//foundation/graphic/graphic_2d/interfaces/inner_api/"
         ],
         "//foundation/multimedia/media_foundation/engine/plugin:histreamer_plugin_core": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/graphic/graphic_surface/surface/include/",
             "//foundation/graphic/graphic_2d/interfaces/inner_api/",
             "//foundation/multimedia/player_framework/interfaces/inner_api/native/",
@@ -10581,7 +10581,7 @@
         ],
         "//foundation/multimedia/media_foundation/engine/plugin:histreamer_plugin_intf": [
             "//foundation/multimedia/player_framework/interfaces/inner_api/native/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//drivers/peripheral/display/interfaces/include/",
             "//foundation/graphic/graphic_surface/surface/include/",
             "//foundation/graphic/graphic_2d/interfaces/inner_api/",
@@ -10654,7 +10654,7 @@
         ],
         "//foundation/multimedia/player_framework/interfaces/inner_api/native:media_client": [
             "//utils/system/safwk/native/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/graphic/graphic_surface/surface/include/"
         ],
         "//foundation/multimedia/player_framework/interfaces/kits/c:avplayer": [
@@ -10670,18 +10670,18 @@
             "//foundation/multimedia/image_framework/interfaces/innerkits/include/"
         ],
         "//foundation/multimedia/player_framework/services/dfx:media_service_dfx": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/player_framework/services/dfx:media_service_log_dfx": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/player_framework/services/engine/common/avcodeclist:media_engine_common_avcodeclist": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/libxml2/include/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/avcodec:media_engine_gst_avcodec": [
             "//drivers/peripheral/display/interfaces/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10696,7 +10696,7 @@
             "//foundation/graphic/standard/interfaces/innerkits/common/",
             "//drivers/peripheral/base/",
             "//drivers/peripheral/display/interfaces/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/gst-libs/",
@@ -10707,7 +10707,7 @@
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/common:media_engine_gst_common": [
             "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/glib/glib/",
             "//third_party/glib/",
             "//third_party/gstreamer/gstreamer/",
@@ -10717,7 +10717,7 @@
             "//third_party/gstreamer/gstplugins_bad/gst-libs/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/common:media_gst_dfx": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/glib/glib/",
             "//third_party/glib/",
             "//third_party/gstreamer/gstreamer/",
@@ -10727,11 +10727,11 @@
             "//third_party/gstreamer/gstplugins_bad/gst-libs/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/dfx:media_engine_dfx": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/glib/glibmemdfx/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/factory:media_engine_gst_factory": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/glib/glib/",
             "//third_party/glib/",
             "//third_party/gstreamer/gstreamer/",
@@ -10740,7 +10740,7 @@
             "//third_party/gstreamer/gstplugins_bad/gst-libs/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/loader:media_engine_gst_loader": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/glib/glib/",
             "//third_party/glib/",
             "//third_party/gstreamer/gstreamer/",
@@ -10758,10 +10758,10 @@
             "//third_party/glib/glib/",
             "//third_party/glib/",
             "//third_party/glib/gmodule/",
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/bin/codecbin:gst_codec_bin": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10773,7 +10773,7 @@
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/codec/common:gst_codec_plugins_common": [
             "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/",
             "//base/hiviewdfx/interfaces/innerkits/libhilog/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10802,7 +10802,7 @@
             "//drivers/peripheral/display/interfaces/include/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/common:gst_media_common": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10812,7 +10812,7 @@
             "//third_party/glib/gmodule/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/sink/audiosink:gst_audio_server_sink": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10823,7 +10823,7 @@
             "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/sink/memsink:gst_mem_sink": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10834,7 +10834,7 @@
             "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/sink/memsink:gst_mem_sink_base": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10863,7 +10863,7 @@
             "//third_party/glib/gmodule/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/source/audiocapture:gst_audio_capture_src": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10874,7 +10874,7 @@
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/source/memsource:gst_mem_src": [
             "//drivers/peripheral/display/interfaces/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10886,7 +10886,7 @@
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/plugins/source/memsource:gst_mem_src_base": [
             "//drivers/peripheral/display/interfaces/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/gstreamer/gstplugins_base/",
@@ -10907,7 +10907,7 @@
             "//third_party/glib/gmodule/"
         ],
         "//foundation/multimedia/player_framework/services/engine/gstreamer/recorder:media_engine_gst_recorder": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/gstreamer/gstreamer/",
             "//third_party/gstreamer/gstreamer/libs/",
             "//third_party/glib/glib/",
@@ -10915,14 +10915,14 @@
             "//third_party/glib/gmodule/"
         ],
         "//foundation/multimedia/player_framework/services/engine/histreamer/avmetadatahelper:media_engine_histreamer_avmetadatahelper": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/multimedia/media_foundation/interface/inner_api/",
             "//foundation/multimedia/av_codec/interfaces/inner_api/native/",
             "//foundation/multimedia/av_codec/interfaces/",
             "//foundation/multimedia/av_codec/services/media_engine/modules/"
         ],
         "//foundation/multimedia/player_framework/services/engine/histreamer/factory:media_engine_histreamer_factory": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/multimedia/media_foundation/interface/inner_api/",
             "//foundation/multimedia/av_codec/interfaces/inner_api/native/",
             "//foundation/multimedia/av_codec/interfaces/",
@@ -10932,7 +10932,7 @@
             "//foundation/graphic/graphic_2d/interfaces/inner_api/"
         ],
         "//foundation/multimedia/player_framework/services/engine/histreamer/player:media_engine_histreamer_player": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/multimedia/media_foundation/interface/inner_api/",
             "//foundation/multimedia/av_codec/interfaces/inner_api/native/",
             "//foundation/multimedia/av_codec/interfaces/",
@@ -10942,7 +10942,7 @@
             "//foundation/graphic/graphic_2d/interfaces/inner_api/"
         ],
         "//foundation/multimedia/player_framework/services/engine/histreamer/recorder:media_engine_histreamer_recorder": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/multimedia/media_foundation/interface/inner_api/",
             "//foundation/multimedia/av_codec/interfaces/inner_api/native/",
             "//foundation/multimedia/av_codec/interfaces/",
@@ -10950,11 +10950,11 @@
             "//foundation/multimedia/av_codec/services/media_engine/modules/source/audio_capture/"
         ],
         "//foundation/multimedia/player_framework/services/services:media_service": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/glib/glibmemdfx/"
         ],
         "//foundation/multimedia/player_framework/services/utils:media_service_utils": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/libxml2/include/"
         ],
         "//foundation/multimodalinput/input/patch/diff_libinput_mmi:libinput-analyze-mmi": [
@@ -11051,13 +11051,13 @@
             "//third_party/bounds_checking_function/include/"
         ],
         "//foundation/resourceschedule/qos_manager/frameworks/concurrent_task_client:concurrent_task_client": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/"
         ],
         "//foundation/resourceschedule/qos_manager/services:concurrentsvc": [
             "//foundation/resourceschedule/frame_aware_sched/common/include/",
             "//utils/system/safwk/native/include/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//third_party/jsoncpp/include/"
         ],
         "//foundation/resourceschedule/resource_schedule_service/ressched/plugins/frame_aware_plugin:frame_aware_plugin": [
@@ -11209,7 +11209,7 @@
             "//foundation/bundlemanager/bundle_framework/common/log/include/",
             "//foundation/multimodalinput/input/interfaces/",
             "//base/hiviewdfx/hisysevent/interfaces/",
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//utils/system/safwk/native/include/"
         ],
         "//test/testfwk/arkxtest/uitest:uitest_addon": [
@@ -11352,7 +11352,7 @@
             "//third_party/e2fsprogs/e2fsprogs/lib/uuid/"
         ],
         "//third_party/glib:g_mem_dfx": [
-            "//commonlibrary/c_utils/base/include/",
+            "//utils/c_utils/base/include/",
             "//foundation/multimedia/media_standard/interfaces/inner_api/native/",
             "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/"
         ],
@@ -11956,7 +11956,7 @@
             "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter/"
         ],
         "//third_party/sqlite:sqlite": [
-            "//commonlibrary/c_utils/base/include/"
+            "//utils/c_utils/base/include/"
         ],
         "//third_party/toybox:toybox": [
             "//third_party/selinux/libselinux/include/"
@@ -12063,7 +12063,7 @@
         "//base/security/selinux_adapter:libselinux_parameter_static",
         "//base/startup/init/services/param/base:parameterbase",
         "//base/telephony/ril_adapter/interfaces/innerkits:hril_innerkits",
-        "//commonlibrary/c_utils/base:utils_config",
+        "//utils/c_utils/base:utils_config",
         "//developtools/ace_ets2bundle:ets_loader_ark_hap",
         "//developtools/ace_js2bundle:ace_loader_ark_hap",
         "//developtools/global_resource_tool:restool",
@@ -13431,13 +13431,13 @@
             "//third_party/weex-loader:weex_loader_ark_hap"
         ],
         "//base/security/code_signature/services/key_enable:key_enable": [
-            "//commonlibrary/c_utils/base:utils_rust"
+            "//utils/c_utils/base:utils_rust"
         ],
         "//base/security/code_signature/services/key_enable:key_enable_lib": [
-            "//commonlibrary/c_utils/base:utils_rust"
+            "//utils/c_utils/base:utils_rust"
         ],
         "//base/security/code_signature/test/unittest:rust_key_enable_lib": [
-            "//commonlibrary/c_utils/base:utils_rust"
+            "//utils/c_utils/base:utils_rust"
         ],
         "//base/security/huks/frameworks/crypto_lite/cipher:cipher_shared": [
             "//third_party/mbedtls:mbedtls"
@@ -13952,148 +13952,148 @@
         "//base/web/webview/interfaces/kits/napi/protos:proto_gen": [
             "//third_party/protobuf:protoc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/buffer/test:test_buffer_unittest": [
+        "//utils/ets_utils/js_api_module/buffer/test:test_buffer_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/buffer/test:test_buffer_unittest_resource_copy": [
+        "//utils/ets_utils/js_api_module/buffer/test:test_buffer_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/buffer:gen_buffer_abc": [
+        "//utils/ets_utils/js_api_module/buffer:gen_buffer_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/convertxml/test:test_convertxml_unittest": [
+        "//utils/ets_utils/js_api_module/convertxml/test:test_convertxml_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/convertxml/test:test_convertxml_unittest_resource_copy": [
+        "//utils/ets_utils/js_api_module/convertxml/test:test_convertxml_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/convertxml:gen_convertxml_abc": [
+        "//utils/ets_utils/js_api_module/convertxml:gen_convertxml_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/uri/test:test_uri_unittest": [
+        "//utils/ets_utils/js_api_module/uri/test:test_uri_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/uri/test:test_uri_unittest_resource_copy": [
+        "//utils/ets_utils/js_api_module/uri/test:test_uri_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/uri:gen_uri_abc": [
+        "//utils/ets_utils/js_api_module/uri:gen_uri_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/url/test:test_url_unittest": [
+        "//utils/ets_utils/js_api_module/url/test:test_url_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/url/test:test_url_unittest_resource_copy": [
+        "//utils/ets_utils/js_api_module/url/test:test_url_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/url:gen_url_abc": [
+        "//utils/ets_utils/js_api_module/url:gen_url_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/xml/test:test_xml_unittest": [
+        "//utils/ets_utils/js_api_module/xml/test:test_xml_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/xml/test:test_xml_unittest_resource_copy": [
+        "//utils/ets_utils/js_api_module/xml/test:test_xml_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/xml:gen_xml_abc": [
+        "//utils/ets_utils/js_api_module/xml:gen_xml_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/taskpool/test:test_taskpool_unittest": [
+        "//utils/ets_utils/js_concurrent_module/taskpool/test:test_taskpool_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/taskpool/test:test_taskpool_unittest_resource_copy": [
+        "//utils/ets_utils/js_concurrent_module/taskpool/test:test_taskpool_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/test:test_concurrent_unittest": [
+        "//utils/ets_utils/js_concurrent_module/test:test_concurrent_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/test:test_concurrent_unittest_resource_copy": [
+        "//utils/ets_utils/js_concurrent_module/test:test_concurrent_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/worker/test:test_worker_unittest": [
+        "//utils/ets_utils/js_concurrent_module/worker/test:test_worker_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/worker/test:test_worker_unittest_resource_copy": [
+        "//utils/ets_utils/js_concurrent_module/worker/test:test_worker_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/console/test:test_console_unittest": [
+        "//utils/ets_utils/js_sys_module/console/test:test_console_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/console/test:test_console_unittest_resource_copy": [
+        "//utils/ets_utils/js_sys_module/console/test:test_console_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/timer/test:test_timer_unittest": [
+        "//utils/ets_utils/js_sys_module/timer/test:test_timer_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/timer/test:test_timer_unittest_resource_copy": [
+        "//utils/ets_utils/js_sys_module/timer/test:test_timer_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/timer:timer_static": [
+        "//utils/ets_utils/js_sys_module/timer:timer_static": [
             "//foundation/arkui/napi:ace_container_scope_static"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/test:test_process_unittest": [
+        "//utils/ets_utils/js_sys_module/test:test_process_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/test:test_process_unittest_resource_copy": [
+        "//utils/ets_utils/js_sys_module/test:test_process_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_arraylist_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_arraylist_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_deque_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_deque_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_hashmap_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_hashmap_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_hashset_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_hashset_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_lightweightmap_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_lightweightmap_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_lightweightset_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_lightweightset_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_linkedlist_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_linkedlist_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_list_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_list_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_plainarray_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_plainarray_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_queue_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_queue_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_stack_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_stack_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_struct_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_struct_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_treemap_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_treemap_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_treeset_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_treeset_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_vector_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_vector_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/json:gen_json_abc": [
+        "//utils/ets_utils/js_util_module/json:gen_json_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/util/test:test_util_unittest": [
+        "//utils/ets_utils/js_util_module/util/test:test_util_unittest": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_util_module/util/test:test_util_unittest_resource_copy": [
+        "//utils/ets_utils/js_util_module/util/test:test_util_unittest_resource_copy": [
             "//third_party/icu/icu4c:static_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_util_module/util:gen_util_abc": [
+        "//utils/ets_utils/js_util_module/util:gen_util_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/stream:gen_stream_abc": [
+        "//utils/ets_utils/js_util_module/stream:gen_stream_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
         "//developtools/ace_ets2bundle:install_arkguard_tsc": [
@@ -27869,7 +27869,7 @@
             "//developtools/global_resource_tool:restool_id_defined"
         ],
         "//base/notification/distributed_notification_service/test/fuzztest/fuzz_common_base:fuzz_common_base": [
-            "//commonlibrary/c_utils/base:utils"
+            "//utils/c_utils/base:utils"
         ],
         "//base/notification/distributed_notification_service/tools/dump:anm": [
             "//foundation/ability/ability_runtime/interfaces/inner_api/wantagent:wantagent_innerkits_public_config"
@@ -27939,7 +27939,7 @@
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
         "//base/print/print_fwk/services/print_service:print_service": [
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/cups:third_party_cups",
             "//third_party/cups-filters:third_party_cupsfilters"
         ],
@@ -28706,146 +28706,146 @@
         "//base/web/webview/ohos_nweb:libnweb": [
             "//third_party/libxml2:libxml2"
         ],
-        "//commonlibrary/c_utils/base:utils": [
+        "//utils/c_utils/base:utils": [
             "//third_party/bounds_checking_function:libsec_shared"
         ],
-        "//commonlibrary/c_utils/base:utils_static_cxx_rust": [
+        "//utils/c_utils/base:utils_static_cxx_rust": [
             "//third_party/bounds_checking_function:libsec_shared"
         ],
-        "//commonlibrary/c_utils/base:utilsbase": [
+        "//utils/c_utils/base:utilsbase": [
             "//third_party/bounds_checking_function:libsec_static"
         ],
-        "//commonlibrary/c_utils/base:utilsbase_rtti": [
+        "//utils/c_utils/base:utilsbase_rtti": [
             "//third_party/bounds_checking_function:libsec_static"
         ],
-        "//commonlibrary/ets_utils/js_api_module/buffer:buffer_static": [
+        "//utils/ets_utils/js_api_module/buffer:buffer_static": [
             "//third_party/bounds_checking_function:libsec_shared",
             "//third_party/icu/icu4c:shared_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/buffer:gen_buffer_abc": [
+        "//utils/ets_utils/js_api_module/buffer:gen_buffer_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/convertxml:convertxml_static": [
+        "//utils/ets_utils/js_api_module/convertxml:convertxml_static": [
             "//third_party/icu/icu4c:shared_icuuc",
             "//third_party/libxml2:static_libxml2"
         ],
-        "//commonlibrary/ets_utils/js_api_module/convertxml:gen_convertxml_abc": [
+        "//utils/ets_utils/js_api_module/convertxml:gen_convertxml_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/uri:gen_uri_abc": [
+        "//utils/ets_utils/js_api_module/uri:gen_uri_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/uri:uri_static": [
+        "//utils/ets_utils/js_api_module/uri:uri_static": [
             "//third_party/icu/icu4c:icu_config",
             "//third_party/icu/icu4c:shared_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/url:gen_url_abc": [
+        "//utils/ets_utils/js_api_module/url:gen_url_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/url:url_static": [
+        "//utils/ets_utils/js_api_module/url:url_static": [
             "//third_party/icu/icu4c:icu_config",
             "//third_party/bounds_checking_function:libsec_shared",
             "//third_party/icu/icu4c:shared_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_api_module/xml:gen_xml_abc": [
+        "//utils/ets_utils/js_api_module/xml:gen_xml_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_api_module/xml:xml_static": [
+        "//utils/ets_utils/js_api_module/xml:xml_static": [
             "//third_party/bounds_checking_function:libsec_shared",
             "//third_party/icu/icu4c:shared_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/taskpool:taskpool": [
+        "//utils/ets_utils/js_concurrent_module/taskpool:taskpool": [
             "//third_party/bounds_checking_function:libsec_shared"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/taskpool:taskpool_static": [
+        "//utils/ets_utils/js_concurrent_module/taskpool:taskpool_static": [
             "//third_party/bounds_checking_function:libsec_shared"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/worker:worker_static": [
+        "//utils/ets_utils/js_concurrent_module/worker:worker_static": [
             "//foundation/arkui/napi:ace_napi"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/console:console_static": [
+        "//utils/ets_utils/js_sys_module/console:console_static": [
             "//foundation/arkui/napi:ace_napi"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/dfx:dfx": [
+        "//utils/ets_utils/js_sys_module/dfx:dfx": [
             "//third_party/icu/icu4c:shared_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/process:process_static": [
+        "//utils/ets_utils/js_sys_module/process:process_static": [
             "//third_party/bounds_checking_function:libsec_shared",
             "//third_party/icu/icu4c:shared_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/timer:timer_static": [
+        "//utils/ets_utils/js_sys_module/timer:timer_static": [
             "//foundation/arkui/napi:ace_napi_config",
             "//foundation/arkui/napi:ace_napi",
             "//foundation/arkui/napi:ace_container_scope_static"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_arraylist_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_arraylist_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_deque_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_deque_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_hashmap_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_hashmap_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_hashset_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_hashset_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_lightweightmap_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_lightweightmap_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_lightweightset_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_lightweightset_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_linkedlist_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_linkedlist_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_list_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_list_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_plainarray_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_plainarray_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_queue_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_queue_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_stack_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_stack_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_struct_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_struct_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_treemap_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_treemap_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_treeset_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_treeset_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container:gen_vector_abc": [
+        "//utils/ets_utils/js_util_module/container:gen_vector_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/json:gen_json_abc": [
+        "//utils/ets_utils/js_util_module/json:gen_json_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/json:json_static": [
+        "//utils/ets_utils/js_util_module/json:json_static": [
             "//third_party/icu/icu4c:icu_config",
             "//foundation/arkui/napi:ace_napi_config",
             "//third_party/bounds_checking_function:libsec_shared",
             "//third_party/icu/icu4c:shared_icuuc"
         ],
-        "//commonlibrary/ets_utils/js_util_module/util:gen_util_abc": [
+        "//utils/ets_utils/js_util_module/util:gen_util_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/ets_utils/js_util_module/util:util_static": [
+        "//utils/ets_utils/js_util_module/util:util_static": [
             "//third_party/icu/icu4c:icu_config",
             "//foundation/arkui/napi:ace_napi_config",
             "//third_party/icu/icu4c:shared_icuuc",
             "//third_party/openssl:libcrypto_shared",
             "//third_party/bounds_checking_function:libsec_shared"
         ],
-        "//commonlibrary/ets_utils/js_util_module/stream:gen_stream_abc": [
+        "//utils/ets_utils/js_util_module/stream:gen_stream_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
         ],
-        "//commonlibrary/rust/ylong_http/ylong_http_client:ylong_http_client_inner": [
+        "//utils/rust/ylong_http/ylong_http_client:ylong_http_client_inner": [
             "//third_party/openssl:libcrypto_shared",
             "//third_party/openssl:libssl_shared"
         ],
@@ -28913,7 +28913,7 @@
         ],
         "//developtools/hiperf:hiperf_platform_common": [
             "//third_party/bounds_checking_function:libsec_public_config",
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/googletest:gtest_config",
             "//third_party/zlib:libz",
             "//third_party/bounds_checking_function:libsec_shared",
@@ -28921,7 +28921,7 @@
         ],
         "//developtools/hiperf:hiperf_platform_linux": [
             "//third_party/bounds_checking_function:libsec_public_config",
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/googletest:gtest_config",
             "//third_party/zlib:libz",
             "//third_party/bounds_checking_function:libsec_shared"
@@ -28931,18 +28931,18 @@
         ],
         "//developtools/hiperf:support_elf": [
             "//third_party/bounds_checking_function:libsec_public_config",
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/googletest:gtest_config"
         ],
         "//developtools/hiperf:support_libunwind": [
             "//third_party/bounds_checking_function:libsec_public_config",
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/googletest:gtest_config",
             "//third_party/libunwind:unwind_source_arm"
         ],
         "//developtools/hiperf:support_protobuf": [
             "//third_party/bounds_checking_function:libsec_public_config",
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/googletest:gtest_config",
             "//third_party/bounds_checking_function:libsec_static"
         ],
@@ -30011,7 +30011,7 @@
             "//third_party/zlib:shared_libz"
         ],
         "//foundation/ability/ability_runtime/interfaces/inner_api/wantagent:wantagent_innerkits": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/ability/ability_runtime/js_environment/frameworks/js_environment:js_environment": [
             "//arkcompiler/ets_runtime:ark_jsruntime_public_config"
@@ -31343,10 +31343,10 @@
             "//third_party/skia:skia_ohos"
         ],
         "//foundation/arkui/ace_engine/interfaces/inner_api/form_render:ace_form_render": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/arkui/ace_engine/interfaces/inner_api/ui_service_manager:ui_service_mgr": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/arkui/ace_engine/interfaces/native:ace_ndk": [
             "//third_party/bounds_checking_function:libsec_shared"
@@ -32376,7 +32376,7 @@
             "//developtools/global_resource_tool:restool_id_defined"
         ],
         "//foundation/bundlemanager/ecological_rule_manager/services:ecologicalrulemgr_service": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/communication/bluetooth_service/services/bluetooth/hardware:bluetooth_hdi_adapter": [
             "//third_party/bounds_checking_function:libsec_shared"
@@ -32508,7 +32508,7 @@
             "//third_party/sqlite:sqlite"
         ],
         "//foundation/communication/netmanager_base/utils:net_manager_common": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/communication/netmanager_ext/frameworks/js/napi/extensionability:gen_vpn_extension_ability_abc": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
@@ -32540,7 +32540,7 @@
             "//developtools/global_resource_tool:restool_id_defined"
         ],
         "//foundation/communication/netmanager_ext/utils:net_manager_ext_common": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/communication/netstack/frameworks/js/napi/fetch:fetch": [
             "//third_party/curl:curl_shared"
@@ -32721,7 +32721,7 @@
         ],
         "//foundation/distributeddatamgr/pasteboard/services:pasteboard_service": [
             "//third_party/cJSON:cJSON_config",
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/cJSON:cjson"
         ],
         "//foundation/distributeddatamgr/preferences/interfaces/inner_api:native_preferences": [
@@ -33064,7 +33064,7 @@
             "//developtools/global_resource_tool:restool_id_defined"
         ],
         "//foundation/graphic/graphic_2d/frameworks/bootanimation:bootanimation": [
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/cJSON:cjson_static",
             "//third_party/zlib:libz",
             "//third_party/skia:skia_ohos"
@@ -33092,7 +33092,7 @@
             "//third_party/EGL:libEGL"
         ],
         "//foundation/graphic/graphic_2d/frameworks/surface:surface": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_2d/frameworks/vulkan_layers:vulkan_swapchain_layer": [
             "//third_party/vulkan-headers:vulkan_headers"
@@ -33104,7 +33104,7 @@
             "//foundation/arkui/napi:ace_napi_config"
         ],
         "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/effect_kit:effectkit": [
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//foundation/multimedia/image_framework/interfaces/innerkits:image_external_config"
         ],
         "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/webgl:webgl_src": [
@@ -33157,22 +33157,22 @@
             "//third_party/skia:skia_ohos_ng"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/composer/native_vsync:libnative_vsync": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/composer/vsync:libvsync": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/composer:libcomposer": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/effect/color_picker:color_picker": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/effect/effectChain:libeffectchain": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/effect/skia_effectChain:skeffectchain": [
-            "//commonlibrary/c_utils/base:utils_config",
+            "//utils/c_utils/base:utils_config",
             "//third_party/skia:skia_ohos"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/frame_analyzer:libframe_analyzer": [
@@ -33200,7 +33200,7 @@
             "//third_party/bounds_checking_function:libsec_shared"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/platform:utils": [
-            "//commonlibrary/c_utils/base:utils"
+            "//utils/c_utils/base:utils"
         ],
         "//foundation/graphic/graphic_2d/rosen/modules/render_frame_trace:render_frame_trace": [
             "//third_party/jsoncpp:jsoncpp"
@@ -33340,7 +33340,7 @@
             "//third_party/zlib:libz"
         ],
         "//foundation/graphic/graphic_2d/utils/buffer_handle:buffer_handle": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_2d/utils/color_manager:color_manager": [
             "//third_party/bounds_checking_function:libsec_shared",
@@ -33361,10 +33361,10 @@
             "//third_party/zlib:shared_libz"
         ],
         "//foundation/graphic/graphic_surface/buffer_handle:buffer_handle": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/graphic/graphic_surface/surface:surface": [
-            "//commonlibrary/c_utils/base:utils_config"
+            "//utils/c_utils/base:utils_config"
         ],
         "//foundation/multimedia/audio_framework/frameworks/js/napi/audiomanager/test/unittest/audio_manager_test:AudioManagerJsUnitTest__resources__compile_resources": [
             "//developtools/global_resource_tool:restool",
@@ -34691,7 +34691,7 @@
         ],
         "//base/useriam/user_auth_framework/frameworks/js/napi/user_auth_extension/module_loader/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
-            "//commonlibrary/memory_utils/purgeable_mem_config.gni",
+            "//utils/memory_utils/purgeable_mem_config.gni",
             "//foundation/ability/ability_runtime/ability_runtime.gni",
             "//foundation/distributeddatamgr/relational_store/relational_store.gni"
         ],
@@ -34717,54 +34717,54 @@
         "//build/templates/abc/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni"
         ],
-        "//commonlibrary/ets_utils/js_api_module/buffer/": [
+        "//utils/ets_utils/js_api_module/buffer/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_api_module/convertxml/": [
+        "//utils/ets_utils/js_api_module/convertxml/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_api_module/uri/": [
+        "//utils/ets_utils/js_api_module/uri/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_api_module/url/": [
+        "//utils/ets_utils/js_api_module/url/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_api_module/xml/": [
+        "//utils/ets_utils/js_api_module/xml/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_concurrent_module/worker/": [
+        "//utils/ets_utils/js_concurrent_module/worker/": [
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_sys_module/process/": [
+        "//utils/ets_utils/js_sys_module/process/": [
             "//foundation/arkui/ace_engine/ace_config.gni"
         ],
-        "//commonlibrary/ets_utils/js_util_module/container/": [
+        "//utils/ets_utils/js_util_module/container/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_util_module/json/": [
+        "//utils/ets_utils/js_util_module/json/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_util_module/util/": [
+        "//utils/ets_utils/js_util_module/util/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni",
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
-        "//commonlibrary/ets_utils/js_util_module/stream/": [
+        "//utils/ets_utils/js_util_module/stream/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni"
         ],
         "//developtools/ace_ets2bundle/": [
@@ -35488,7 +35488,7 @@
         ],
         "//foundation/ability/ability_runtime/frameworks/native/appkit/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
-            "//commonlibrary/memory_utils/purgeable_mem_config.gni"
+            "//utils/memory_utils/purgeable_mem_config.gni"
         ],
         "//foundation/ability/ability_runtime/frameworks/simulator/ability_simulator/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
@@ -35862,10 +35862,10 @@
             "//foundation/arkui/ace_engine/build/ace_gen_obj.gni"
         ],
         "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/test/": [
-            "//commonlibrary/memory_utils/purgeable_mem_config.gni"
+            "//utils/memory_utils/purgeable_mem_config.gni"
         ],
         "//foundation/multimedia/image_framework/interfaces/innerkits/": [
-            "//commonlibrary/memory_utils/purgeable_mem_config.gni"
+            "//utils/memory_utils/purgeable_mem_config.gni"
         ],
         "//foundation/multimedia/image_framework/interfaces/kits/js/common/": [
             "//foundation/graphic/graphic_2d/graphic_config.gni"
@@ -35877,19 +35877,19 @@
             "//foundation/arkui/ace_engine/ace_config.gni"
         ],
         "//foundation/multimedia/media_library/frameworks/innerkitsimpl/media_library_manager/": [
-            "//commonlibrary/memory_utils/purgeable_mem_config.gni"
+            "//utils/memory_utils/purgeable_mem_config.gni"
         ],
         "//foundation/multimedia/media_library/frameworks/innerkitsimpl/test/unittest/medialibrary_utils_test/": [
             "//foundation/ability/ability_runtime/ability_runtime.gni"
         ],
         "//foundation/multimedia/media_library/frameworks/services/media_backup_extension/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
-            "//commonlibrary/memory_utils/purgeable_mem_config.gni",
+            "//utils/memory_utils/purgeable_mem_config.gni",
             "//foundation/ability/ability_runtime/ability_runtime.gni",
             "//foundation/arkui/ace_engine/ace_config.gni"
         ],
         "//foundation/multimedia/media_library/interfaces/kits/js/": [
-            "//commonlibrary/memory_utils/purgeable_mem_config.gni",
+            "//utils/memory_utils/purgeable_mem_config.gni",
             "//foundation/ability/ability_runtime/ability_runtime.gni",
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni",
             "//foundation/arkui/ace_engine/ace_config.gni"

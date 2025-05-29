@@ -156,7 +156,7 @@ image_native_android_include_dirs = [
   "$skia_root/skia",
   "$skia_root/skia/include/core",
   "$skia_root/skia/third_party/skcms",
-  "//commonlibrary/c_utils/base/include",
+  "//utils/c_utils/base/include",
 
   # image_native
   "//utils/system/safwk/native/include",
@@ -239,7 +239,7 @@ image_native_android_deps = [
   # manager
   # svg
   # common-deps
-  "//commonlibrary/c_utils/base:utilsbase",
+  "//utils/c_utils/base:utilsbase",
 
   # image_native
   "//foundation/arkui/napi:ace_napi",

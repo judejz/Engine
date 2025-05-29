@@ -27,7 +27,7 @@ ohos_shared_library("pluginexample1") {
   ]
 
   include_dirs = [
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
     "//foundation/multimedia/image_framework/interfaces/innerkits/include",
     "//foundation/multimedia/utils/include",
     "//foundation/multimedia/image_framework/plugins/manager/include",

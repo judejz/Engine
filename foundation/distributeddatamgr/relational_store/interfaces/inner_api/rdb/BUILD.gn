@@ -250,7 +250,7 @@ if (is_ohos && !build_ohos_sdk) {
       "mock/include",
       "${relational_store_common_path}/include",
       "${relational_store_native_path}/rdb/mock/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "include",
       "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include",
       "${relational_store_native_path}/rdb/include",
@@ -357,7 +357,7 @@ if (is_ohos && !build_ohos_sdk) {
       "mock/include",
       "${relational_store_common_path}/include",
       "${relational_store_native_path}/rdb/mock/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "include",
       "//foundation/communication/ipc/interfaces/innerkits/ipc_core/include",
       "${relational_store_native_path}/rdb/include",
@@ -491,7 +491,7 @@ if (is_ohos && !build_ohos_sdk) {
       "${relational_store_native_path}/dfx/include",
       "../cloud_data/include",
       "../common_type/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
     ]
   }
 
@@ -564,7 +564,7 @@ if (is_ohos && !build_ohos_sdk) {
       "${relational_store_native_path}/dfx/include",
       "../cloud_data/include",
       "../common_type/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
     ]
   }
 

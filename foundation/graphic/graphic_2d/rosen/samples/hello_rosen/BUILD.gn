@@ -36,7 +36,7 @@ ohos_executable("hello_rosen") {
 
   public_configs = [
     ":public_config",
-    "//commonlibrary/c_utils/base:utils_config",
+    "//utils/c_utils/base:utils_config",
   ]
 
   external_deps = [
@@ -45,7 +45,7 @@ ohos_executable("hello_rosen") {
   ]
 
   public_deps = [
-    "//commonlibrary/c_utils/base:utils",
+    "//utils/c_utils/base:utils",
     "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
   ]
 

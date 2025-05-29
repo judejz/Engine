@@ -53,7 +53,7 @@ config("pixelconvertadapter_public_config") {
     ]
   } else if (use_clang_ios) {
     include_dirs += [
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "//foundation/communication/ipc/utils/include",
       "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "$skia_root/skia/include/core",
@@ -70,7 +70,7 @@ config("pixelconvertadapter_public_config") {
     ]
   } else if (use_clang_android) {
     include_dirs += [
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "//foundation/communication/ipc/utils/include",
       "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "$skia_root/skia/include/encode",
