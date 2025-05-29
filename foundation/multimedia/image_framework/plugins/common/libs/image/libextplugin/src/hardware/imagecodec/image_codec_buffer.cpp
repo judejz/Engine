@@ -16,7 +16,7 @@
 #include "hardware/imagecodec/image_codec_buffer.h"
 #include "hardware/imagecodec/image_codec_log.h"
 #include "sys/mman.h"
-#include "ashmem.h" // commonlibrary/c_utils/base/include/ashmem.h
+#include "ashmem.h" // utils/c_utils/base/include/ashmem.h
 
 namespace OHOS::ImagePlugin {
 using namespace std;

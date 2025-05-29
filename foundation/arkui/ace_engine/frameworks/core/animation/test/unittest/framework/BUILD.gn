@@ -234,7 +234,7 @@ ohos_unittest("AnimationTest") {
 config("config_animation_test") {
   visibility = [ ":*" ]
   include_dirs = [
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
     "$ace_root",
   ]
 }

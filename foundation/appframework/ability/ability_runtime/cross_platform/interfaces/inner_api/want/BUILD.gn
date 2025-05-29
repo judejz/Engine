@@ -53,7 +53,7 @@ template("ability_runtime_want") {
 
 config("want_params_config") {
   include_dirs = [
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
     "//foundation/arkui/napi/interfaces/inner_api",
     "//foundation/arkui/napi/interfaces/kits",
     "//third_party/bounds_checking_function/include",
@@ -100,7 +100,7 @@ template("ability_runtime_want_params") {
       "${ability_runtime_cross_platform_path}/frameworks/native/base/want/want_params.cpp",
     ]
 
-    deps = [ "//commonlibrary/c_utils/base:utilsbase" ]
+    deps = [ "//utils/c_utils/base:utilsbase" ]
   }
 }
 

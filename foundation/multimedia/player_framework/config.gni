@@ -362,7 +362,7 @@ MEDIA_PLAYER_ROOT_DIR = "//foundation/multimedia/player_framework"
 MEDIA_PLAYER_AVCODEC = "//foundation/multimedia/av_codec"
 MEDIA_PLAYER_HISTREAMER = "//foundation/multimedia/media_foundation"
 
-MEDIA_PLAYER_C_UTILS = "//commonlibrary/c_utils"
+MEDIA_PLAYER_C_UTILS = "//utils/c_utils"
 MEDIA_PLAYER_GRAPHIC = "//foundation/graphic/graphic_2d"
 MEDIA_PLAYER_GRAPHIC_SURFACE = "//foundation/graphic/graphic_surface"
 MEDIA_DRM_ROOT_DIR = "//foundation/multimedia/drm_framework"

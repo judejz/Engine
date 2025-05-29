@@ -165,7 +165,7 @@ image_native_ios_include_dirs = [
   "$skia_root/skia/include/core",
   "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/include",
   "//foundation/multimedia/image_framework/mock/native/include/log",
-  "//commonlibrary/c_utils/base/include",
+  "//utils/c_utils/base/include",
   "//foundation/multimedia/image_framework/mock/native/include/secure",
   "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
   "$skia_root/skia/third_party/skcms",

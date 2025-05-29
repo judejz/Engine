@@ -57,7 +57,7 @@ if (use_clang_ios) {
 
     defines = image_decode_ios_defines
     include_dirs += [
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "$image_subsystem/mock/native/include/log",
       "//foundation/multimedia/image_framework/mock/native/include/secure",
     ]
@@ -130,11 +130,11 @@ if (use_clang_ios) {
         "//third_party/bounds_checking_function:libsec_static",
       ]
     } else if (use_clang_android) {
-      include_dirs += [ "//commonlibrary/c_utils/base/include" ]
+      include_dirs += [ "//utils/c_utils/base/include" ]
       cflags -= [ "-DIMAGE_COLORSPACE_FLAG" ]
 
       deps = [
-        "//commonlibrary/c_utils/base:utils",
+        "//utils/c_utils/base:utils",
         "//foundation/multimedia/image_framework/mock/native:log_mock_static",
       ]
     } else {
@@ -208,13 +208,13 @@ ohos_static_library("pluginmanager_static") {
     deps = [ "$image_subsystem/mock/native:log_mock_static" ]
   } else if (use_clang_android) {
     include_dirs += [
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "$image_subsystem/mock/native/include/log",
     ]
 
     deps = [
       "$image_subsystem/mock/native:log_mock_static",
-      "//commonlibrary/c_utils/base:utils",
+      "//utils/c_utils/base:utils",
     ]
   } else {
     ldflags = [ "-Wl,-Bsymbolic" ]

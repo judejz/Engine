@@ -62,7 +62,7 @@ config("media_demuxer_unittest_cfg") {
     "$av_codec_root_dir/services/media_engine/modules/demuxer",
     "$av_codec_root_dir/test/unittest/common",
     "$media_foundation_root_dir/interface/inner_api",
-    "//commonlibrary/c_utils/base/include/",
+    "//utils/c_utils/base/include/",
   ]
 }
 

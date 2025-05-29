@@ -43,7 +43,7 @@ template("window_manager") {
     include_dirs = [
       "${app_framework_window_manager_path}/wm/include",
       "${window_manager_napi_path}/innerkits/wm",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "../utils/include",
     ]
 

@@ -22,7 +22,7 @@ config("module_private_config") {
   include_dirs = [
     "${relational_store_native_path}/dataability/include",
     "${relational_store_innerapi_path}/dataability/include",
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
   ]
 }
 

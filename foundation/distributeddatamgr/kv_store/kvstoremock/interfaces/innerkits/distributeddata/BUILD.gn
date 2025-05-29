@@ -35,7 +35,7 @@ config("distributeddatafwk_config") {
     "//foundation/distributeddatamgr/kv_store/frameworks/innerkitsimpl/kvdb/include",
     "//foundation/distributeddatamgr/kv_store/frameworks/innerkitsimpl/kvdb/src",
     "//utils/system/safwk/native/include",
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
     "//foundation/distributeddatamgr/data_share/interfaces/inner_api/common/include",
     "//foundation/distributeddatamgr/data_share/interfaces/inner_api/provider/include",
     "//foundation/distributedhardware/device_manager/interfaces/inner_kits/native_cpp/include",
