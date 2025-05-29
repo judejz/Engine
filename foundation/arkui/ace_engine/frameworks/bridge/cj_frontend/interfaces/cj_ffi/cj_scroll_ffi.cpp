@@ -14,13 +14,12 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_scroll_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
 
 #include "cj_lambda.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
-#include "core/common/container.h"
+#include "bridge/cj_frontend/cppview/shape_abstract.h"
 #include "core/components/scroll/scroll_component.h"
-#include "core/components/scroll/scroll_controller_base.h"
 #include "core/components_ng/pattern/scroll/scroll_model_ng.h"
 
 using namespace OHOS::Ace;
@@ -28,6 +27,10 @@ using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
 namespace {
+constexpr int32_t SNAP_START_INDEX = 0;
+constexpr double DEFAULT_DIMENSION_VALUE = 0.0;
+constexpr double DEFAULT_DURATION = 1000.0;
+
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL, Axis::FREE, Axis::NONE };
 const std::vector<DisplayMode> DISPLAY_MODE = { DisplayMode::OFF, DisplayMode::AUTO, DisplayMode::ON };
 const std::vector<ScrollEdgeType> SCROLL_EDGE_TYPES = { ScrollEdgeType::SCROLL_TOP, ScrollEdgeType::SCROLL_NONE,
@@ -35,6 +38,21 @@ const std::vector<ScrollEdgeType> SCROLL_EDGE_TYPES = { ScrollEdgeType::SCROLL_T
     ScrollEdgeType::SCROLL_BOTTOM };
 const std::vector<ScrollAlign> SCROLL_ALIGN_LIST = { ScrollAlign::START, ScrollAlign::CENTER, ScrollAlign::END,
     ScrollAlign::AUTO, ScrollAlign::NONE };
+
+bool CheckSnapPagination(const std::vector<Dimension>& snapPagination)
+{
+    CHECK_NULL_RETURN(!snapPagination.empty(), false);
+    float preValue = (*snapPagination.begin()).Value();
+    CHECK_NULL_RETURN(!Negative(preValue), false);
+    auto unit = (*snapPagination.begin()).Unit();
+    for (auto iter = snapPagination.begin() + 1; iter < snapPagination.end(); ++iter) {
+        if (Negative((*iter).Value()) || (*iter).Unit() != unit || LessOrEqual((*iter).Value(), preValue)) {
+            return false;
+        }
+        preValue = (*iter).Value();
+    }
+    return true;
+}
 } // namespace
 
 namespace OHOS::Ace::Framework {
@@ -55,6 +73,18 @@ void NativeNGScroller::ScrollTo(
     auto position = direction == Axis::VERTICAL ? yOffset : xOffset;
     bool smooth = false;
     controller_->AnimateTo(position, duration, curve, smooth);
+}
+
+void NativeNGScroller::ScrollToWithAnimationOptions(const Dimension& xOffset, const Dimension& yOffset, double duration,
+    const RefPtr<Curve>& curve, bool smooth, bool canOverscroll)
+{
+    if(!controller_) {
+        LOGE("controller_ is nullptr");
+        return;
+    }
+    auto direction = controller_->GetScrollDirection();
+    auto position = direction == Axis::VERTICAL ? yOffset : xOffset;
+    controller_->AnimateTo(position, static_cast<float>(duration), curve, smooth, canOverscroll);
 }
 
 void NativeNGScroller::ScrollBy(const Dimension& xOffset, const Dimension& yOffset)
@@ -94,6 +124,33 @@ void NativeNGScroller::ScrollEdge(ScrollEdgeType edge)
     controller_->ScrollToEdge(edge, true);
 }
 
+void NativeNGScroller::ScrollEdgeWithVelocity(ScrollEdgeType edge, float velocity)
+{
+    if (!controller_) {
+        LOGE("controller_ is nullptr");
+        return;
+    }
+    if (velocity > 0) {
+        velocity = Dimension(velocity, DimensionUnit::VP).ConvertToPx();
+        controller_->ScrollToEdge(edge, velocity);
+        return;
+    }
+    controller_->ScrollToEdge(edge, true);
+}
+
+void NativeNGScroller::ScrollFling(double velocity)
+{
+    if (NearZero(velocity)) {
+        return;
+    }
+    if (!controller_) {
+        LOGE("controller_ is nullptr");
+        return;
+    }
+    velocity = Dimension(velocity, DimensionUnit::VP).ConvertToPx();
+    controller_->Fling(velocity);
+}
+
 void NativeNGScroller::ScrollPage(bool next)
 {
     if (!controller_) {
@@ -101,6 +158,15 @@ void NativeNGScroller::ScrollPage(bool next)
         return;
     }
     controller_->ScrollPage(!next, true);
+}
+
+void NativeNGScroller::ScrollPageWithAnimation(bool next, bool animation)
+{
+    if (!controller_) {
+        LOGE("controller_ is nullptr");
+        return;
+    }
+    controller_->ScrollPage(!next, animation);
 }
 
 void NativeNGScroller::ScrollToIndex(int32_t index, bool smooth, int32_t align)
@@ -112,6 +178,16 @@ void NativeNGScroller::ScrollToIndex(int32_t index, bool smooth, int32_t align)
     controller_->ScrollToIndex(index, smooth, SCROLL_ALIGN_LIST[align]);
 }
 
+void NativeNGScroller::ScrollToIndexWithUnit(int32_t index, bool smooth, int32_t align, double offset, int32_t unit)
+{
+    if (!controller_) {
+        LOGE("controller_ is nullptr");
+        return;
+    }
+    auto extraOffset = Dimension(offset, static_cast<DimensionUnit>(unit)).ConvertToPx();
+    controller_->ScrollToIndex(index, smooth, SCROLL_ALIGN_LIST[align], extraOffset);
+}
+
 Offset NativeNGScroller::CurrentOffset()
 {
     if (!controller_) {
@@ -120,6 +196,44 @@ Offset NativeNGScroller::CurrentOffset()
     }
     return controller_->GetCurrentOffset();
 }
+
+bool NativeNGScroller::IsAtEnd()
+{
+    if (!controller_) {
+        LOGE("controller_ is nullptr");
+        return false;
+    }
+    return controller_->IsAtEnd();
+}
+
+Rect NativeNGScroller::GetItemRect(int32_t index)
+{
+    if (!controller_) {
+        LOGE("controller_ is nullptr");
+        return Rect();
+    }
+    return controller_->GetItemRect(index);
+}
+
+// int32_t NativeNGScroller::GetItemIndex(const Dimension& xOffset, const Dimension& yOffset)
+// {
+//     if (!controller_) {
+//         LOGE("controller_ is nullptr");
+//         return -1;
+//     }
+
+//     auto deltaX = xOffset.Value();
+//     auto deltaY = yOffset.Value();
+//     auto container = Container::Current();
+//     if (container) {
+//         auto context = container->GetPipelineContext();
+//         if (context) {
+//             deltaX = context->NormalizeToPx(xOffset);
+//             deltaY = context->NormalizeToPx(yOffset);
+//         }
+//     }
+//     return controller_->GetItemIndex(deltaX, deltaY);
+// }
 
 } // namespace OHOS::Ace::Framework
 
@@ -185,11 +299,10 @@ void FfiOHOSAceFrameworkScrollScrollBarColor(uint32_t color)
     ScrollModel::GetInstance()->SetScrollBarColor(Color(color));
 }
 
-
 void FfiOHOSAceFrameworkScrollSetOnScrollFrameBegin(double (*callback)(double offset, int32_t state))
 {
-    auto lambda = [callback = CJLambda::Create(callback)](const Dimension& offset, const ScrollState& state)
-     -> ScrollFrameResult {
+    auto lambda = [callback = CJLambda::Create(callback)](
+                      const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         auto res = callback(offset.Value(), static_cast<int32_t>(state));
         ScrollFrameResult scrollRes { .offset = Dimension { res, DimensionUnit::VP } };
         return scrollRes;
@@ -205,9 +318,66 @@ void FfiOHOSAceFrameworkScrollScrollBarWidth(double width, int32_t unit)
 
 void FfiOHOSAceFrameworkScrollNestedScroll(int32_t scrollForward, int32_t scrollBackward)
 {
-    NestedScrollOptions localNestedScrollOptions = {.forward = NestedScrollMode(scrollForward),
-        .backward = NestedScrollMode(scrollBackward)};
+    NestedScrollOptions localNestedScrollOptions = { .forward = NestedScrollMode(scrollForward),
+        .backward = NestedScrollMode(scrollBackward) };
     ScrollModel::GetInstance()->SetNestedScroll(localNestedScrollOptions);
+}
+
+void FfiOHOSAceFrameworkScrollEnablePaging(bool enablePaging)
+{
+    ScrollModel::GetInstance()->SetEnablePaging(enablePaging);
+}
+
+void FfiOHOSAceFrameworkScrollInteraction(bool interaction)
+{
+    ScrollModel::GetInstance()->SetScrollEnabled(interaction);
+}
+
+void FfiOHOSAceFrameworkScrollFriction(double friction)
+{
+    ScrollModel::GetInstance()->SetFriction(friction);
+}
+
+void FfiOHOSAceFrameworkScrollEdgeEffect(int32_t edgeEffect, bool alwaysEnabled)
+{
+    ScrollModel::GetInstance()->SetEdgeEffect(static_cast<EdgeEffect>(edgeEffect), alwaysEnabled);
+}
+
+void FfiOHOSAceFrameworkScrollScrollsnap(ScrollSnapOptionsParams params)
+{
+    const auto& snapValue = *reinterpret_cast<std::vector<float>*>(params.vHandle);
+    const auto& snapUnit = *reinterpret_cast<std::vector<int32_t>*>(params.pHandle);
+    std::pair<bool, bool> enableSnapToSide = { params.enableSnapToStart, params.enableSnapToSEnd };
+
+    std::vector<Dimension> snapPagination;
+    CalcDimension intervalSize;
+    if (params.isArry) {
+        for (auto i = 0; i < params.size; i++) {
+            auto pValue = snapValue[i];
+            auto pUnit = static_cast<DimensionUnit>(snapUnit[i]);
+            CalcDimension dms = Dimension(pValue, pUnit);
+            snapPagination.push_back(dms);
+        }
+        intervalSize = CalcDimension(DEFAULT_DIMENSION_VALUE);
+    } else {
+        auto pValue = snapValue[SNAP_START_INDEX];
+        auto pUnit = static_cast<DimensionUnit>(snapUnit[SNAP_START_INDEX]);
+        intervalSize = Dimension(pValue, pUnit);
+    }
+
+    if (!CheckSnapPagination(snapPagination)) {
+        std::vector<Dimension>().swap(snapPagination);
+    }
+
+    ScrollModel::GetInstance()->SetScrollSnap(
+        static_cast<ScrollSnapAlign>(params.snapAlign), intervalSize, snapPagination, enableSnapToSide);
+}
+
+void FfiOHOSAceFrameworkScrollInitialOffset(float xOffsetValue, int32_t xUnit, float yOffsetValue, int32_t yUnit)
+{
+    CalcDimension xOffset = CalcDimension(xOffsetValue, static_cast<OHOS::Ace::DimensionUnit>(xUnit));
+    CalcDimension yOffset = CalcDimension(yOffsetValue, static_cast<OHOS::Ace::DimensionUnit>(yUnit));
+    ScrollModel::GetInstance()->SetInitialOffset(NG::OffsetT(xOffset, yOffset));
 }
 
 void FfiOHOSAceFrameworkScrollOnScroll(void (*callback)(CJOffset scrollInfo))
@@ -219,6 +389,30 @@ void FfiOHOSAceFrameworkScrollOnScroll(void (*callback)(CJOffset scrollInfo))
             ffiScrollInfo.yOffset = yOffset.Value();
             ffiOnScroll(ffiScrollInfo);
         });
+}
+
+void FfiOHOSAceFrameworkScrollOnWillScroll(
+    CJOffset (*callback)(double xOffset, double yOffset, int32_t state, int32_t source))
+{
+    auto lambda = [callback = CJLambda::Create(callback)](const Dimension& xOffset, const Dimension& yOffset,
+                      const ScrollState& state, const ScrollSource& source) -> NG::TwoDimensionScrollResult {
+        NG::TwoDimensionScrollResult scrollRes { .xOffset = xOffset, .yOffset = yOffset };
+        CJOffset res =
+            callback(xOffset.Value(), yOffset.Value(), static_cast<int32_t>(state), static_cast<int32_t>(source));
+        scrollRes.xOffset = Dimension { res.xOffset, DimensionUnit::VP };
+        scrollRes.yOffset = Dimension { res.yOffset, DimensionUnit::VP };
+        return scrollRes;
+    };
+    ScrollModel::GetInstance()->SetOnWillScroll(lambda);
+}
+
+void FfiOHOSAceFrameworkScrollOnDidScroll(void (*callback)(double xOffset, double yOffset, int32_t state))
+{
+    auto lambda = [callback = CJLambda::Create(callback)](
+                      const Dimension& xOffset, const Dimension& yOffset, const ScrollState& state) {
+        callback(xOffset.Value(), yOffset.Value(), static_cast<int32_t>(state));
+    };
+    ScrollModel::GetInstance()->SetOnDidScroll(lambda);
 }
 
 void FfiOHOSAceFrameworkScrollOnScrollEdge(void (*callback)(int32_t edge))
@@ -233,9 +427,32 @@ void FfiOHOSAceFrameworkScrollOnScrollEnd(void (*callback)())
     ScrollModel::GetInstance()->SetOnScrollEnd(CJLambda::Create(callback));
 }
 
+void FfiOHOSAceFrameworkScrollOnReachStart(void (*callback)())
+{
+    ScrollModel::GetInstance()->SetOnReachStart(CJLambda::Create(callback));
+}
+
+void FfiOHOSAceFrameworkScrollOnReachEnd(void (*callback)())
+{
+    ScrollModel::GetInstance()->SetOnReachEnd(CJLambda::Create(callback));
+}
+
+void FfiOHOSAceFrameworkScrollOnScrollStart(void (*callback)())
+{
+    ScrollModel::GetInstance()->SetOnScrollStart(CJLambda::Create(callback));
+}
+
+void FfiOHOSAceFrameworkScrollOnScrollStop(void (*callback)())
+{
+    ScrollModel::GetInstance()->SetOnScrollStop(CJLambda::Create(callback));
+}
+
 int64_t FfiOHOSAceFrameworkScrollerCtor()
 {
     auto nativeScroller = FFIData::Create<NativeNGScroller>();
+    if (nativeScroller == nullptr) {
+        return FFI_ERROR_CODE;
+    }
     return nativeScroller->GetID();
 }
 
@@ -264,8 +481,42 @@ void FfiOHOSAceFrameworkScrollerScrollToByCurve(
     }
 }
 
-void FfiOHOSAceFrameworkScrollerScrollBy(
-    int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit)
+void FfiOHOSAceFrameworkScrollerScrollToAnimation(
+    int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit, bool smooth)
+{
+    double duration = 0.0;
+    bool canOverScroll = false;
+    RefPtr<Curve> curve = Curves::EASE;
+    Dimension xValue(xOffset, static_cast<DimensionUnit>(xUnit));
+    Dimension yValue(yOffset, static_cast<DimensionUnit>(yUnit));
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        self_->ScrollToWithAnimationOptions(xValue, yValue, duration, curve, smooth, canOverScroll);
+    } else {
+        LOGE("invalid scrollerID");
+    }
+}
+
+void FfiOHOSAceFrameworkScrollerScrollToAnimationOptions(int64_t selfID, double xOffset, int32_t xUnit, double yOffset,
+    int32_t yUnit, double duration, const char* curve, bool canOverScroll)
+{
+    Dimension xValue(xOffset, static_cast<DimensionUnit>(xUnit));
+    Dimension yValue(yOffset, static_cast<DimensionUnit>(yUnit));
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        bool hasDuration = true;
+        if (Negative(duration)) {
+            duration = DEFAULT_DURATION;
+            hasDuration = false;
+        }
+        self_->ScrollToWithAnimationOptions(
+            xValue, yValue, duration, CreateCurve(curve, false), !hasDuration, canOverScroll);
+    } else {
+        LOGE("invalid scrollerID");
+    }
+}
+
+void FfiOHOSAceFrameworkScrollerScrollBy(int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit)
 {
     Dimension xValue(xOffset, static_cast<DimensionUnit>(xUnit));
     Dimension yValue(yOffset, static_cast<DimensionUnit>(yUnit));
@@ -276,6 +527,7 @@ void FfiOHOSAceFrameworkScrollerScrollBy(
         LOGE("Scroll controller is null: invalid scrollerID");
     }
 }
+
 void FfiOHOSAceFrameworkScrollerScrollToIndex(int64_t selfID, int32_t index, bool smooth, int32_t align)
 {
     auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
@@ -310,6 +562,51 @@ void FfiOHOSAceFrameworkScrollerScrollPage(int64_t selfID, bool next)
     }
 }
 
+void FfiOHOSAceFrameworkScrollerScrollToIndexWithUnit(
+    int64_t selfID, int32_t index, bool smooth, int32_t align, double offset, int32_t unit)
+{
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        self_->ScrollToIndexWithUnit(index, smooth, align, offset, unit);
+    } else {
+        LOGE("invalid scrollerID");
+    }
+}
+
+void FfiOHOSAceFrameworkScrollerScrollEdgeWithVelocity(int64_t selfID, int32_t edge, float velocity)
+{
+    if (!Utils::CheckParamsValid(edge, SCROLL_EDGE_TYPES.size())) {
+        LOGE("invalid value for DisplayMode");
+        return;
+    }
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        self_->ScrollEdgeWithVelocity(SCROLL_EDGE_TYPES[edge], velocity);
+    } else {
+        LOGE("invalid scrollerID");
+    }
+}
+
+void FfiOHOSAceFrameworkScrollerScrollFling(int64_t selfID, double velocity)
+{
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        self_->ScrollFling(velocity);
+    } else {
+        LOGE("invalid scrollerID");
+    }
+}
+
+void FfiOHOSAceFrameworkScrollerScrollPageWithAnimation(int64_t selfID, bool next, bool animation)
+{
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        self_->ScrollPageWithAnimation(next, animation);
+    } else {
+        LOGE("invalid scrollerID");
+    }
+}
+
 CJOffset FfiOHOSAceFrameworkScrollerCurrentOffset(int64_t selfID)
 {
     CJOffset cjOffset = { 0.0, 0.0 };
@@ -323,4 +620,47 @@ CJOffset FfiOHOSAceFrameworkScrollerCurrentOffset(int64_t selfID)
     }
     return cjOffset;
 }
+
+bool FfiOHOSAceFrameworkScrollerIsAtEnd(int64_t selfID)
+{
+    bool isAtEnd = false;
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        isAtEnd = self_->IsAtEnd();
+    } else {
+        LOGE("invalid scrollerID");
+    }
+    return isAtEnd;
+}
+
+CJRectResult FfiOHOSAceFrameworkScrollerGetItemRect(int64_t selfID, int32_t index)
+{
+    CJRectResult cjRectResult = { 0.0, 0.0, 0.0, 0.0 };
+    auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+    if (self_ != nullptr) {
+        auto rectResult = self_->GetItemRect(index);
+        cjRectResult.x = rectResult.Left();
+        cjRectResult.y = rectResult.Top();
+        cjRectResult.width = rectResult.Width();
+        cjRectResult.height = rectResult.Height();
+    } else {
+        LOGE("invalid scrollerID");
+    }
+    return cjRectResult;
+}
+
+// int32_t FfiOHOSAceFrameworkScrollerGetItemIndex(
+//     int64_t selfID, double xOffset, int32_t xUnit, double yOffset, int32_t yUnit)
+// {
+//     int32_t res = -1;
+//     Dimension xValue(xOffset, static_cast<DimensionUnit>(xUnit));
+//     Dimension yValue(yOffset, static_cast<DimensionUnit>(yUnit));
+//     auto self_ = FFIData::GetData<NativeNGScroller>(selfID);
+//     if (self_ != nullptr) {
+//         res = self_->GetItemIndex(xValue, yValue);
+//     } else {
+//         LOGE("invalid scrollerID");
+//     }
+//     return res;
+// }
 }
