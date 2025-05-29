@@ -15,7 +15,7 @@ XTS是为了保证ArkUI-x提供框架能力在不同平台一致性的测试套�
 │        ├─ lifecycle                    #元能力模块lifecycleXTS用例
 │        ├─ commonTestAbilityApp         #元能力模块辅助lifecycle项目
 │        └─ uiAbilityLifecycle           #元能力模块uiAbilityLifecycleXTS用例
-├─ commonlibrary                         #语言基础库XTS用例
+├─ utils                         #语言基础库XTS用例
 ├─ distributeddatamgr                    #数据管理XTS用例
 ├─ global                                #全球化XTS用例
 ├─ graphic                               #窗口XTS用例

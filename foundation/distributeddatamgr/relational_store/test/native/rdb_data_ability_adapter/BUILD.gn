@@ -24,7 +24,7 @@ config("module_private_config") {
     "${datashare_innerapi_path}/common/include",
     "${relational_store_innerapi_path}/dataability/include",
     "${relational_store_innerapi_path}/rdb_data_ability_adapter/include",
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
   ]
 }
 

@@ -23,7 +23,6 @@
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
-#include "base/web/webview/ohos_nweb/include/nweb.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
 #include "core/common/container_scope.h"

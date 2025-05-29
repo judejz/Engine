@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <string>
 
-#include "commonlibrary/c_utils/base/include/nocopyable.h"
+#include "utils/c_utils/base/include/nocopyable.h"
 
 #ifndef FFI_EXPORT
 #ifndef WINDOWS_PLATFORM

@@ -21,7 +21,7 @@ if (use_clang_ios) {
       "//foundation/multimedia/utils/include",
       "//foundation/multimedia/image_framework/plugins/manager/include",
       "//foundation/multimedia/image_framework/interfaces/innerkits/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "//foundation/multimedia/media_utils_lite/interfaces/kits",
       "//foundation/communication/ipc/utils/include",
       "${image_subsystem}/frameworks/innerkitsimpl/common/include",
@@ -120,7 +120,7 @@ if (use_clang_ios) {
       sources -= [ "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/src/image_trace.cpp" ]
       include_dirs += [ "$image_subsystem/mock/native/include/log" ]
       deps = [
-        "//commonlibrary/c_utils/base:utils",
+        "//utils/c_utils/base:utils",
         "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
         "//foundation/multimedia/image_framework/mock/native:log_mock_static",
         "//foundation/multimedia/image_framework/plugins/manager:pluginmanager",
@@ -182,7 +182,7 @@ ohos_static_library("image_utils_static") {
     "//foundation/multimedia/image_framework/interfaces/innerkits/include",
   ]
 
-  include_dirs += [ "//commonlibrary/c_utils/base/include" ]
+  include_dirs += [ "//utils/c_utils/base/include" ]
 
   sources = [
     "src/color_utils.cpp",

@@ -44,7 +44,7 @@ template("display_manager") {
     include_dirs = [
       "${app_framework_window_manager_path}/dm/include",
       "${display_manager_napi_path}/innerkits/dm",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "//foundation/appframework/window_manager/utils/include",
     ]
 
@@ -61,7 +61,7 @@ template("display_manager") {
     if (current_os == "android") {
       include_dirs +=
           [ "//foundation/arkui/ace_engine/adapter/android/entrance/java/jni" ]
-      deps += [ "//commonlibrary/c_utils/base:utilsbase" ]
+      deps += [ "//utils/c_utils/base:utilsbase" ]
     } else if (current_os == "ios") {
       defines += [ "IOS_PLATFORM" ]
       include_dirs += [ "//foundation/arkui/ace_engine/adapter/ios/entrance" ]

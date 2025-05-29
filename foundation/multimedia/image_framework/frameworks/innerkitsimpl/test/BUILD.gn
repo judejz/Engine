@@ -12,7 +12,7 @@
 # limitations under the License.
 
 import("//build/test.gni")
-import("//commonlibrary/memory_utils/purgeable_mem_config.gni")
+import("//utils/memory_utils/purgeable_mem_config.gni")
 import("//foundation/multimedia/image_framework/ide/image_decode_config.gni")
 
 module_output_path = "multimedia_image/image_framework"

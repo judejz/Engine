@@ -42,7 +42,7 @@ ohos_shared_library("napi_rdb") {
       "${relational_store_common_path}/include",
       "${relational_store_js_common_path}/mock/include",
       "${relational_store_napi_path}/rdb/mock/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "include",
       "${relational_store_js_common_path}/include",
     ]
@@ -113,7 +113,7 @@ ohos_shared_library("rdb") {
       "${relational_store_common_path}/include",
       "${relational_store_js_common_path}/mock/include",
       "${relational_store_napi_path}/rdb/mock/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
       "include",
       "${relational_store_js_common_path}/include",
     ]

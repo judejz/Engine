@@ -18,7 +18,7 @@ config("hcodec_unittest_cfg") {
   cflags_cc = [ "-fexceptions" ]
 
   include_dirs = [
-    "$av_codec_root_dir/../../../commonlibrary/c_utils/base/include/",
+    "$av_codec_root_dir/../../../utils/c_utils/base/include/",
     "$av_codec_root_dir/../../../drivers/peripheral/codec/interfaces/include/",
     "$av_codec_root_dir/../../../foundation/window/window_manager/interfaces/innerkits/",
     "//third_party/openmax/api/1.1.2",

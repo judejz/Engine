@@ -86,7 +86,7 @@ if (is_ohos) {
   ohos_shared_library("preferences") {
     include_dirs = [
       "../common/mock/include",
-      "//commonlibrary/c_utils/base/include",
+      "//utils/c_utils/base/include",
     ]
     include_dirs += base_include
 

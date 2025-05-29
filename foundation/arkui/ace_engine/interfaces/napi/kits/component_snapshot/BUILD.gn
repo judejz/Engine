@@ -30,7 +30,7 @@ template("napi_componentsnapshot_static") {
     }
 
     if (platform != "") {
-      include_dirs = [ "//commonlibrary/c_utils/base/include" ]
+      include_dirs = [ "//utils/c_utils/base/include" ]
     } else {
       external_deps += [ "napi:ace_napi" ]
     }
