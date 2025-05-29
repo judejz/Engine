@@ -26,7 +26,6 @@ template("napi_grid_static") {
     deps = []
     external_deps = []
     if (platform != "") {
-      deps += [ "//plugins/libs/napi:napi_$platform" ]
     } else {
       external_deps += [ "napi:ace_napi" ]
     }

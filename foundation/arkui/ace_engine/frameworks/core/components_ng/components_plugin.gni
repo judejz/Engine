@@ -98,7 +98,6 @@ template("build_component_plugin") {
       }
 
       # TODO: new skia configs
-      deps += [ "//plugins/libs/napi:napi_$platform" ]
       deps += [
         # ":gen_obj_src_${js_source}_abc_$platform",
         # ":gen_obj_src_${js_source}_js_$platform",

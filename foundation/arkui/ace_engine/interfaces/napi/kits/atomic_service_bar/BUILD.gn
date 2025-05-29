@@ -26,7 +26,6 @@ template("napi_atomic_service_bar_static") {
     deps = []
     external_deps = []
     if (platform != "") {
-      deps += [ "$crossplatform_plugin_root/libs/napi:napi_$platform" ]
     } else {
       external_deps += [ "napi:ace_napi" ]
     }

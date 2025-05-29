@@ -18,8 +18,6 @@ import("//foundation/arkui/ace_engine/ace_config.gni")
 # import(
 #     "//foundation/arkui/ace_engine/frameworks/core/components_ng/components_plugin.gni")
 import("//foundation/arkui/ace_engine/interfaces/napi/kits/napi_lib.gni")
-import("//plugins/component/components.gni")
-import("//plugins/plugin_lib.gni")
 import("config.gni")
 
 # combine framework and xcframework
@@ -58,7 +56,6 @@ ohos_shared_library("keels_ios") {
     "$ace_root/interfaces/native:ace_static_ndk",
     # "//foundation/appframework:appframework_napis",
     "//foundation/appframework/icu_data:static_icudata",
-    "//plugins/interfaces/native:ace_plugin_util_inner_ios",
   ]
   if (defined(ark_engine)) {
     # deps += [
@@ -127,119 +124,11 @@ foreach(module, common_napi_libs) {
   common_napi_modules += [ ":${lib_name}" ]
 }
 
-# plugin target
-common_plugin_modules = []
-foreach(module, common_plugin_libs) {
-  plugin_name = module
-  target_name_ext = string_replace(module, "_", "")
-  target_name_ext = string_replace(target_name_ext, "/", "_")
-  plugin_name_ext = string_replace(plugin_name, "/", "_")
-  lib_name = "lib" + target_name_ext
-  ohos_shared_library(target_name_ext) {
-    ldflags = [
-      "-Wl",
-      "-install_name",
-      "@rpath/${lib_name}.framework/$lib_name",
-    ]
-    deps = [ "//plugins/$module:${plugin_name_ext}_static_ios" ]
-    deps += [ ":keels_ios" ]
-
-    frameworks = [
-      "AVFoundation.framework",
-      "Foundation.framework",
-      "UIKit.framework",
-      "WebKit.framework",
-    ]
-
-    # relative_install_dir = "module"
-    subsystem_name = "arkui"
-    part_name = "plugins"
-  }
-  ohos_combine_darwin_framework(lib_name) {
-    deps = [ ":$target_name_ext" ]
-
-    subsystem_name = "arkui"
-    part_name = "plugins"
-  }
-  common_plugin_modules += [ ":${lib_name}" ]
-}
-
-# components target
-# component_plugin_modules = []
-# foreach(module, component_plugins) {
-#   sub_name = string_replace(module, "_", "")
-#   module_name = "arkui_$sub_name"
-#   lib_name = "lib" + module_name
-#   ohos_shared_library(module_name) {
-#     ldflags = [
-#       "-Wl",
-#       "-install_name",
-#       "@rpath/${lib_name}.framework/$lib_name",
-#     ]
-#     deps = [ "$ace_root/frameworks/core/components_ng/pattern/${module}:components_plugins_${module}_source_ios" ]
-#     deps += [ ":keels_ios" ]
-#     frameworks = [
-#       "AVFoundation.framework",
-#       "Foundation.framework",
-#       "UIKit.framework",
-#       "WebKit.framework",
-#     ]
-
-#     # relative_install_dir = "module"
-#     subsystem_name = "arkui"
-#     part_name = "arkui_components"
-#   }
-#   ohos_combine_darwin_framework(lib_name) {
-#     deps = [ ":$module_name" ]
-
-#     subsystem_name = "arkui"
-#     part_name = "arkui_components"
-#   }
-#   component_plugin_modules += [ ":${lib_name}" ]
-# }
-
-components_modules = []
-
-foreach(module, keels_components) {
-  sub_name = string_replace(module, "_", "")
-  module_name = "$sub_name"
-  lib_name = "lib" + module_name
-  ohos_shared_library(module_name) {
-    ldflags = [
-      "-Wl",
-      "-install_name",
-      "@rpath/${lib_name}.framework/$lib_name",
-    ]
-    deps = [
-      "//plugins/component/${module}:keels_components_${module}_source_ios",
-    ]
-    deps += [ ":keels_ios" ]
-    frameworks = [
-      "AVFoundation.framework",
-      "Foundation.framework",
-      "UIKit.framework",
-      "WebKit.framework",
-    ]
-
-    # relative_install_dir = "module"
-    subsystem_name = "arkui"
-    part_name = "arkui_components"
-  }
-  ohos_combine_darwin_framework(lib_name) {
-    deps = [ ":$module_name" ]
-
-    subsystem_name = "arkui"
-    part_name = "arkui_components"
-  }
-  components_modules += [ ":${lib_name}" ]
-}
-
 # Install packages
 group("ace_packages") {
   deps = [ ":libkeels_ios" ]
   deps += common_napi_modules
-  deps += common_plugin_modules
-  deps += components_modules
+  # deps += components_modules
   if (defined(use_components_lib) && use_components_lib) {
     deps += component_plugin_modules
   }
