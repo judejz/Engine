@@ -16,7 +16,6 @@
 #include "core/components_ng/pattern/scrollable/scrollable_model_ng.h"
 
 #include "base/utils/utils.h"
-#include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/scrollable/scrollable_event_hub.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 
@@ -174,6 +173,18 @@ void ScrollableModelNG::SetOnScrollFrameBegin(FrameNode* frameNode, OnScrollFram
     eventHub->SetOnScrollFrameBegin(std::move(ScrollFrameBegin));
 }
 
+void ScrollableModelNG::SetFadingEdge(bool fadingEdge, const Dimension& fadingEdgeLength)
+{
+    ACE_UPDATE_PAINT_PROPERTY(ScrollablePaintProperty, FadingEdge, fadingEdge);
+    ACE_UPDATE_PAINT_PROPERTY(ScrollablePaintProperty, FadingEdgeLength, fadingEdgeLength);
+}
+
+void ScrollableModelNG::SetFadingEdge(FrameNode* frameNode, bool fadingEdge, const Dimension& fadingEdgeLength)
+{
+    ACE_UPDATE_NODE_PAINT_PROPERTY(ScrollablePaintProperty, FadingEdge, fadingEdge, frameNode);
+    ACE_UPDATE_NODE_PAINT_PROPERTY(ScrollablePaintProperty, FadingEdgeLength, fadingEdgeLength, frameNode);
+}
+
 void ScrollableModelNG::SetEdgeEffect(FrameNode* frameNode, EdgeEffect edgeEffect, bool alwaysEnabled)
 {
     CHECK_NULL_VOID(frameNode);
@@ -241,4 +252,13 @@ void ScrollableModelNG::SetMaxFlingSpeed(FrameNode* frameNode, double max)
     pattern->SetMaxFlingVelocity(max);
 }
 
+void ScrollableModelNG::SetContentClip(ContentClipMode mode, const RefPtr<ShapeRect>& shape)
+{
+    ACE_UPDATE_PAINT_PROPERTY(ScrollablePaintProperty, ContentClip, std::make_pair(mode, shape));
+}
+
+void ScrollableModelNG::SetContentClip(FrameNode* frameNode, ContentClipMode mode, const RefPtr<ShapeRect>& rect)
+{
+    ACE_UPDATE_NODE_PAINT_PROPERTY(ScrollablePaintProperty, ContentClip, std::make_pair(mode, rect), frameNode);
+}
 } // namespace OHOS::Ace::NG
