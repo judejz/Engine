@@ -31,7 +31,6 @@ template("napi_dragcontroller_static") {
     }
 
     if (platform != "") {
-      deps += [ "$crossplatform_plugin_root/libs/napi:napi_$platform" ]
     } else {
       external_deps += [
         "ets_runtime:libark_jsruntime",

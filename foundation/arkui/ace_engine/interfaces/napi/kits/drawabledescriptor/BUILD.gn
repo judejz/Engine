@@ -14,7 +14,6 @@
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 
-import("//plugins/drawable_descriptor/drawable_descriptor.gni")
 template("napi_drawabledescriptor_static") {
   forward_variables_from(invoker, "*")
 
@@ -23,11 +22,21 @@ template("napi_drawabledescriptor_static") {
     cflags_cc += invoker.cflags_cc
 
     public_configs = [ "$ace_root:ace_config" ]
-    include_dirs = drawable_napi_include
+    include_dirs = [
+      "//foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor",
+      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+      "//base/global/resource_management/interfaces/inner_api/include",
+      "//foundation/multimedia/image_framework/interfaces/kits/js/common/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+      "//foundation/graphic/graphic_2d/utils/color_manager/export",
+      "//foundation/graphic/graphic_2d/rosen/modules/platform/utils",
+    ]
 
     sources = [ ]
     if (platform != "") {
-      deps = [ "//plugins/libs/napi:napi_$platform" ]
     }
     subsystem_name = "arkui"
     part_name = ace_engine_part
