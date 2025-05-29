@@ -186,7 +186,7 @@
        "module_label": "//foundation/ability/ability_base:want(//build/toolchain/ohos:ohos_clang_arm)",
        "part_name": "ability_base",
        "external_deps_label": [
-         "//commonlibrary/c_utils/base:utils(//build/toolchain/ohos:ohos_clang_arm)",
+         "//utils/c_utils/base:utils(//build/toolchain/ohos:ohos_clang_arm)",
          "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog(//build/toolchain/ohos:ohos_clang_arm)",
          "//foundation/communication/ipc/interfaces/innerkits/ipc_single:ipc_single(//build/toolchain/ohos:ohos_clang_arm)"
        ]

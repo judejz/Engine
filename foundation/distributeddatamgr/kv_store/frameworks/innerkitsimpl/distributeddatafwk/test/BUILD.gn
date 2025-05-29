@@ -30,7 +30,7 @@ config("module_private_config") {
     "../../../../interfaces/innerkits/distributeddatamgr/include/",
 
     # for ipc_core interfaces.
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
     "//foundation/distributeddatamgr/kv_store/interfaces/innerkits/distributeddata/include",
     "//foundation/distributedhardware/device_manager/interfaces/inner_kits/native_cpp/include",
     "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include",

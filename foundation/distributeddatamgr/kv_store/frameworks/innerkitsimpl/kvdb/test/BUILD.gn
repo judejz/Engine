@@ -22,7 +22,7 @@ config("module_private_config") {
   include_dirs = [
     "${kv_store_base_path}/frameworks/innerkitsimpl/distributeddatasvc/include",
     "../../../../interfaces/innerkits/distributeddatamgr/include/",
-    "//commonlibrary/c_utils/base/include",
+    "//utils/c_utils/base/include",
     "//foundation/distributeddatamgr/kv_store/frameworks/common",
     "//foundation/distributeddatamgr/kv_store/frameworks/innerkitsimpl/kvdb/include",
     "//foundation/distributeddatamgr/kv_store/frameworks/innerkitsimpl/kvdb/src",

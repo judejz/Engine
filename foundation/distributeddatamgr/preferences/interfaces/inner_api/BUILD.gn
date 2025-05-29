@@ -39,7 +39,7 @@ config("native_preferences_public_config") {
 }
 
 config("adaptor_config") {
-  include_dirs = [ "//commonlibrary/c_utils/base/include" ]
+  include_dirs = [ "//utils/c_utils/base/include" ]
 }
 
 base_sources = [
@@ -163,7 +163,7 @@ if (is_ohos) {
     cflags_cc = [ "-fvisibility=hidden" ]
     deps = [
       "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_android",
-      "//commonlibrary/c_utils/base:utilsbase",
+      "//utils/c_utils/base:utilsbase",
       "//third_party/bounds_checking_function:libsec_static",
       "//third_party/libxml2:libxml2",
     ]
@@ -183,7 +183,7 @@ if (is_ohos) {
     cflags_cc = [ "-fvisibility=hidden" ]
     deps = [
       "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
-      "//commonlibrary/c_utils/base:utilsbase",
+      "//utils/c_utils/base:utilsbase",
       "//third_party/bounds_checking_function:libsec_static",
       "//third_party/libxml2:libxml2",
     ]
