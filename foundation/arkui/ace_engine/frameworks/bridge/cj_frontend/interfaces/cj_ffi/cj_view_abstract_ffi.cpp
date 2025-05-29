@@ -1645,6 +1645,45 @@ void FFIOHOSAceFrameworkBindContentCover(bool isShow, void (*builder)(), CJConte
         std::move(onShowCallback), std::move(onDismissCallback), std::move(onWillShowCallback),
         std::move(onWillDismissCallback), contentCoverParam);
 }
+
+ExternalString FFIGetResourceString(NativeResourceObject obj)
+{
+    std::string result;
+    if (!ViewAbstract::ParseCjString(obj, result)) {
+        LOGE("Parse string failed.");
+    }
+    return ::Utils::MallocCString(result);
+}
+
+ExternalString FFIGetResourceMedia(NativeResourceObject obj)
+{
+    std::string result;
+    if (!ViewAbstract::ParseCjMedia(obj, result)) {
+        LOGE("Parse media failed.");
+    }
+    return ::Utils::MallocCString(result);
+}
+
+uint32_t FFIGetResourceColor(NativeResourceObject obj)
+{
+    Color color;
+    if (!ViewAbstract::ParseCjColor(obj, color)) {
+        LOGE("Parse color failed.");
+    }
+    return color.GetValue();
+}
+
+RetDimension FFIGetResourceDimension(NativeResourceObject obj)
+{
+    CalcDimension result;
+    RetDimension ret = { .value = 0.0, .unit = 0 };
+    if (!ViewAbstract::ParseCjDimension(obj, result, DimensionUnit::VP)) {
+        LOGE("Parse dimension failed.");
+    }
+    ret.value = result.Value();
+    ret.unit = static_cast<int32_t>(result.Unit());
+    return ret;
+}
 }
 
 namespace OHOS::Ace {

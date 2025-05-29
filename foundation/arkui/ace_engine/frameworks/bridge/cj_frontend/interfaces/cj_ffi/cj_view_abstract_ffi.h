@@ -16,12 +16,15 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_VIEW_ABSTRACT_FFI_H
 #define OHOS_ACE_FRAMEWORK_CJ_VIEW_ABSTRACT_FFI_H
 
+#include "cj_transitioneffect.h"
+
+#include "bridge/cj_frontend/cppview/view_abstract.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_collection_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
-#include "core/components/common/properties/color.h"
 #include "core/common/container.h"
-#include "cj_transitioneffect.h"
+#include "core/components/common/properties/color.h"
 
 using VectorMenuValuePtr = void*;
 using VectorStringPtr = void*;
@@ -67,6 +70,15 @@ struct CJBindPopupParams {
     char* secondaryValue;
     void (*secondaryAction)();
     void (*onStateChange)(bool);
+};
+
+struct NativeShadowOptions {
+    double radius;
+    int32_t shadowType;
+    uint32_t color;
+    double offsetX;
+    double offsetY;
+    bool fill;
 };
 
 struct CJSheetOptions {
@@ -412,22 +424,14 @@ struct CJContentCoverOptions {
     NativeOptionCallBack onWillDisappear;
 };
 CJ_EXPORT void FFIOHOSAceFrameworkBindContentCover(bool isShow, void (*builder)(), CJContentCoverOptions options);
+
+CJ_EXPORT ExternalString FFIGetResourceString(NativeResourceObject obj);
+CJ_EXPORT ExternalString FFIGetResourceMedia(NativeResourceObject obj);
+CJ_EXPORT uint32_t FFIGetResourceColor(NativeResourceObject obj);
+CJ_EXPORT RetDimension FFIGetResourceDimension(NativeResourceObject obj);
 }
 
 namespace OHOS::Ace {
-enum class ResourceType : uint32_t {
-    COLOR = 10001,
-    FLOAT,
-    STRING,
-    PLURAL,
-    BOOLEAN,
-    INTARRAY,
-    INTEGER,
-    PATTERN,
-    STRARRAY,
-    MEDIA = 20000,
-    RAWFILE = 30000
-};
 bool ParseCjMedia(int64_t id, ResourceType type, const std::string& params, std::string& result);
 bool ParseCjString(int64_t id, ResourceType type, const std::string& params, std::string& result);
 bool ParseCjString(
