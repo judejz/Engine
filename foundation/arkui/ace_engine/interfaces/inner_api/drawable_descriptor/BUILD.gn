@@ -21,8 +21,8 @@ config("drawable_config") {
   ]
   if (current_os != "ohos") {
     include_dirs += [
-      "//base/global/resource_management/frameworks/resmgr/include",
-      "//base/global/resource_management/interfaces/inner_api/include",
+      "//utils/global/resource_management/frameworks/resmgr/include",
+      "//utils/global/resource_management/interfaces/inner_api/include",
     ]
   }
 }
@@ -47,7 +47,7 @@ ohos_source_set("native_drawabledescriptor_static") {
   ]
 
   include_dirs += [
-    "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
     "//third_party/skia",
     "//foundation/arkui/napi/interfaces/inner_api",
     "//foundation/arkui/napi/interfaces/kits",
@@ -69,7 +69,7 @@ ohos_source_set("native_drawabledescriptor_static") {
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/app_manager",
     "//foundation/multimedia/image_framework/interfaces/innerkits/include",
     "//foundation/graphic/graphic_2d/rosen/modules/platform/utils",
-    "//base/global/resource_management/interfaces/inner_api/include",
+    "//utils/global/resource_management/interfaces/inner_api/include",
     "//foundation/arkui/ace_engine/frameworks/core/components_ng/image_provider/adapter/rosen",
     "//foundation/arkui/ace_engine/frameworks/core/interfaces/native/svg",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit",

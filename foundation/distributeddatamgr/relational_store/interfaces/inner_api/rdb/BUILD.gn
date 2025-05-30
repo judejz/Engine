@@ -313,7 +313,7 @@ if (is_ohos && !build_ohos_sdk) {
 
     deps += [
       "${relational_store_innerapi_path}/appdatafwk:relational_common_base",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
       "//third_party/sqlite:sqlite_sdk",
     ]
 
@@ -338,7 +338,7 @@ if (is_ohos && !build_ohos_sdk) {
 
     deps += [
       "${relational_store_innerapi_path}/appdatafwk:relational_common_base",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
       "//third_party/sqlite:sqlite_sdk",
     ]
     cflags_cc = [ "-std=c++17" ]
@@ -416,7 +416,7 @@ if (is_ohos && !build_ohos_sdk) {
     ]
     deps += [
       "${relational_store_innerapi_path}/appdatafwk:relational_common_base",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac",
       "//third_party/sqlite:sqlite_sdk",
     ]
     cflags_cc = [ "-std=c++17" ]
@@ -439,7 +439,7 @@ if (is_ohos && !build_ohos_sdk) {
     ]
     deps += [
       "${relational_store_innerapi_path}/appdatafwk:relational_common_base",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac",
       "//third_party/sqlite:sqlite_sdk",
     ]
     cflags_cc = [ "-std=c++17" ]
@@ -515,7 +515,7 @@ if (is_ohos && !build_ohos_sdk) {
     ]
     deps += [
       "${relational_store_innerapi_path}/appdatafwk:relational_common_base",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_android",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_android",
       "//third_party/sqlite:sqlite_static",
     ]
     cflags_cc = [ "-std=c++17" ]
@@ -587,7 +587,7 @@ if (is_ohos && !build_ohos_sdk) {
     ]
     deps += [
       "${relational_store_innerapi_path}/appdatafwk:relational_common_base",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_ios",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_ios",
       "//third_party/sqlite:sqlite_static",
     ]
 

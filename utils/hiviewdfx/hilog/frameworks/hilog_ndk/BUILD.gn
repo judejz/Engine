@@ -13,35 +13,26 @@
 
 import("//build/ohos.gni")
 
-config("hilog_config") {
-  visibility = [ ":*" ]
-
-  include_dirs = [ "include" ]
-}
-
-ohos_executable("hilog") {
-  sources = [
-    "log_display.cpp",
-    "main.cpp",
+ohos_shared_library("hilog_ndk") {
+  sanitize = {
+    cfi = true
+    cfi_cross_dso = true
+    debug = false
+  }
+  include_dirs = [
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//utils/hiviewdfx/hilog/frameworks/include/",
   ]
 
-  configs = [
-    ":hilog_config",
-    "//base/hiviewdfx/hilog/frameworks/libhilog:libhilog_config",
-  ]
+  sources = [ "hilog_ndk.c" ]
 
   deps = [ "../../interfaces/native/innerkits:libhilog" ]
 
-  external_deps = [
-    "bounds_checking_function:libsec_shared",
-    "c_utils:utils",
-    "zlib:shared_libz",
-  ]
   install_images = [
-    "system",
+    system_base_dir,
     "updater",
   ]
-  install_enable = true
+  innerapi_tags = [ "ndk" ]
   part_name = "hilog"
   subsystem_name = "hiviewdfx"
 }

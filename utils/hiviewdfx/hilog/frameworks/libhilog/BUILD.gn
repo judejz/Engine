@@ -11,10 +11,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//base/hiviewdfx/hilog/hilog.gni")
+import("//utils/hiviewdfx/hilog/hilog.gni")
 import("//build/ohos.gni")
 
-framework_root = "//base/hiviewdfx/hilog/frameworks"
+framework_root = "//utils/hiviewdfx/hilog/frameworks"
 libhilog_root = "$framework_root/libhilog"
 ioctl_root = "$libhilog_root/ioctl"
 param_root = "$libhilog_root/param"
@@ -34,7 +34,7 @@ config("libhilog_config") {
     "$socket_root/include",
     "$utils_root/include",
     "$vsnprintf_root/include",
-    "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
   ]
 }
 

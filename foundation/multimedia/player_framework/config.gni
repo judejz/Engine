@@ -29,8 +29,8 @@ template("ohos_prebuilt_seccomp") {
   _syscall_to_nr_arm_name = "${target_name}_syscall_to_nr_arm"
   _syscall_to_nr_arm64_name = "${target_name}_syscall_to_nr_arm64"
   _syscall_to_nr_riscv64_name = "${target_name}_syscall_to_nr_riscv64"
-  _blocklist_file_name = "//base/startup/init/services/modules/seccomp/seccomp_policy/${invoker.process_type}.blocklist.seccomp.policy"
-  _key_process_file_name = "//base/startup/init/services/modules/seccomp/seccomp_policy/privileged_process.seccomp.policy"
+  _blocklist_file_name = "//utils/startup/init/services/modules/seccomp/seccomp_policy/${invoker.process_type}.blocklist.seccomp.policy"
+  _key_process_file_name = "//utils/startup/init/services/modules/seccomp/seccomp_policy/privileged_process.seccomp.policy"
 
   action(_syscall_to_nr_arm_name) {
     script = "${clang_base_path}/bin/clang"
@@ -50,7 +50,7 @@ template("ohos_prebuilt_seccomp") {
       "-o",
       rebase_path(output_dir),
       rebase_path(
-          "//base/startup/init/services/modules/seccomp/gen_syscall_name_nrs.c"),
+          "//utils/startup/init/services/modules/seccomp/gen_syscall_name_nrs.c"),
     ]
 
     outputs = [ output_dir ]
@@ -74,7 +74,7 @@ template("ohos_prebuilt_seccomp") {
       "-o",
       rebase_path(output_dir),
       rebase_path(
-          "//base/startup/init/services/modules/seccomp/gen_syscall_name_nrs.c"),
+          "//utils/startup/init/services/modules/seccomp/gen_syscall_name_nrs.c"),
     ]
 
     outputs = [ output_dir ]
@@ -97,12 +97,12 @@ template("ohos_prebuilt_seccomp") {
       "-o",
       rebase_path(output_dir),
       rebase_path(
-          "//base/startup/init/services/modules/seccomp/gen_syscall_name_nrs.c"),
+          "//utils/startup/init/services/modules/seccomp/gen_syscall_name_nrs.c"),
     ]
     outputs = [ output_dir ]
   }
   action(_seccomp_filter_target) {
-    script = "//base/startup/init/services/modules/seccomp/scripts/generate_code_from_policy.py"
+    script = "//utils/startup/init/services/modules/seccomp/scripts/generate_code_from_policy.py"
 
     sources = invoker.sources
     sources += get_target_outputs(":${_syscall_to_nr_arm_name}")
@@ -116,7 +116,7 @@ template("ohos_prebuilt_seccomp") {
     }
     if (invoker.process_type == "system" && invoker.filtername != "appspawn" &&
         invoker.filtername != "nwebspawn" && uid_is_root == false) {
-      sources += [ "//base/startup/init/services/modules/seccomp/seccomp_policy/system_uid_filter.seccomp.policy" ]
+      sources += [ "//utils/startup/init/services/modules/seccomp/seccomp_policy/system_uid_filter.seccomp.policy" ]
     }
 
     deps = [

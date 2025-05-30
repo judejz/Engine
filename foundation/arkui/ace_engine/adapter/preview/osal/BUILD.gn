@@ -130,11 +130,11 @@ ohos_source_set("preview_osal_source") {
       ]
       defines += [ "OHOS_STANDARD_SYSTEM" ]
       if (platform == "windows") {
-        deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_win" ]
+        deps += [ "//utils/global/resource_management/frameworks/resmgr:global_resmgr_win" ]
       } else if (platform == "mac") {
-        deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_mac" ]
+        deps += [ "//utils/global/resource_management/frameworks/resmgr:global_resmgr_mac" ]
       } else if (platform == "linux") {
-        deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_linux" ]
+        deps += [ "//utils/global/resource_management/frameworks/resmgr:global_resmgr_linux" ]
       }
       external_deps += [ "napi:ace_napi" ]
     } else {

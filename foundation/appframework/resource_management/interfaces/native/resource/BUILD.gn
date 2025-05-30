@@ -11,16 +11,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//base/global/resource_management/resmgr.gni")
+import("//utils/global/resource_management/resmgr.gni")
 import("//build/ohos.gni")
 
 #new  resmgr_napi_core_public_config
 config("rawfile_config") {
   include_dirs = [
-    "//base/global/resource_management/interfaces/native/resource/include",
-    "//base/global/resource_management/interfaces/inner_api/include",
+    "//utils/global/resource_management/interfaces/native/resource/include",
+    "//utils/global/resource_management/interfaces/inner_api/include",
     "//third_party/bounds_checking_function/include",
-    "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_pub_config",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_pub_config",
   ]
   if (resource_management_support_icu) {
     include_dirs += [ "//third_party/icu/icu4c/source/i18n" ]
@@ -34,7 +34,7 @@ ohos_source_set("rawfile") {
     "//foundation/appframework/resource_management/interfaces/js/innerkits/core:resmgr_napi_core_public_config",
   ]
   cflags = [ "-Wno-error=inconsistent-missing-override" ]
-  sources = [ "//base/global/resource_management/frameworks/resmgr/src/raw_file_manager.cpp" ]
+  sources = [ "//utils/global/resource_management/frameworks/resmgr/src/raw_file_manager.cpp" ]
 
   public_deps = [ "//foundation/arkui/napi:ace_napi" ]
   defines = [ "__ARKUI_CROSS__" ]

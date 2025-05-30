@@ -17,8 +17,8 @@ import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
 
 config("appkit_native_config") {
   include_dirs = [
-    "//base/global/resource_management/interfaces/inner_api/include",
-    "//base/global/resource_management/frameworks/resmgr/include",
+    "//utils/global/resource_management/interfaces/inner_api/include",
+    "//utils/global/resource_management/frameworks/resmgr/include",
     "//third_party/flutter/engine",
     "//third_party/json/include",
     "//foundation/arkui/napi/interfaces/inner_api/cjffi/cj_ffi",

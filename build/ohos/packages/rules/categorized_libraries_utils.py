@@ -87,7 +87,7 @@ if __name__ == '__main__':
           os.path.dirname(os.path.abspath(__file__)), "categorized-libraries.json"))
     module_info = {
         "dest": ["system/lib/chipset-pub-sdk/libaccesstoken_sdk.z.so"],
-        "label": "//base/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk"
+        "label": "//utils/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk"
     }
     update_module_info(module_info, categories)
     print(module_info)

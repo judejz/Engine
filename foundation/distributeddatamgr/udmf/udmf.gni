@@ -23,7 +23,7 @@ aafwk_napi_path = "${aafwk_path}/frameworks/js/napi"
 
 aafwk_service_path = "${aafwk_path}/services"
 
-access_kit_path = "//base/security/access_token"
+access_kit_path = "//utils/security/access_token"
 
 arkui_path = "//foundation/arkui"
 

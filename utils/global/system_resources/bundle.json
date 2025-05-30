@@ -52,7 +52,7 @@
         },
         "build": {
             "sub_component": [
-              "//base/global/system_resources/systemres:systemres_hap"
+              "//utils/global/system_resources/systemres:systemres_hap"
             ],
             "inner_kits": [],
             "test": []

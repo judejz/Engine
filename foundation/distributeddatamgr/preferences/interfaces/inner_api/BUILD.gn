@@ -139,7 +139,7 @@ if (is_ohos) {
       ldflags = [ "-lws2_32" ]
     }
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
     ]
     external_deps = [
       "bounds_checking_function:libsec_shared",
@@ -162,7 +162,7 @@ if (is_ohos) {
     configs += [ ":mock_config" ]
     cflags_cc = [ "-fvisibility=hidden" ]
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_android",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_android",
       "//utils/c_utils/base:utilsbase",
       "//third_party/bounds_checking_function:libsec_static",
       "//third_party/libxml2:libxml2",
@@ -182,7 +182,7 @@ if (is_ohos) {
     configs += [ ":mock_config" ]
     cflags_cc = [ "-fvisibility=hidden" ]
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
       "//utils/c_utils/base:utilsbase",
       "//third_party/bounds_checking_function:libsec_static",
       "//third_party/libxml2:libxml2",
@@ -215,7 +215,7 @@ ohos_static_library("native_preferences_static") {
       ldflags = [ "-lws2_32" ]
     }
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
     ]
     external_deps = [
       "bounds_checking_function:libsec_shared",

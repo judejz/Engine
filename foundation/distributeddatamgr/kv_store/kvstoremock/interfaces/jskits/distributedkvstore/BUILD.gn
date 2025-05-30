@@ -67,12 +67,12 @@ if (use_platform_win || use_platforn_mac) {
     if (use_platform_win) {
       defines = [ "IS_WINDOWS" ]
       deps += [
-        "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
+        "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
       ]
     } else if (use_platforn_mac) {
       defines = [ "_MACOS" ]
       deps +=
-          [ "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac" ]
+          [ "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac" ]
     }
     subsystem_name = "distributeddatamgr"
     relative_install_dir = "module/data"

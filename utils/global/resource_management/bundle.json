@@ -44,7 +44,7 @@
             "standard"
         ],
         "hisysevent_config": [
-          "//base/global/resource_management/hisysevent.yaml"
+          "//utils/global/resource_management/hisysevent.yaml"
         ],
         "rom": "600KB",
         "ram": "2500KB",
@@ -68,20 +68,20 @@
       },
         "build": {
             "sub_component": [
-              "//base/global/resource_management/interfaces/js/kits:resourcemanager",
-              "//base/global/resource_management/interfaces/js/kits:sendableresourcemanager",
-              "//base/global/resource_management/interfaces/cj:cj_resource_manager_ffi",
-              "//base/global/resource_management/frameworks/resmgr:global_resmgr",
-              "//base/global/resource_management/frameworks/resmgr:librawfile",
-              "//base/global/resource_management/frameworks/resmgr:win_resmgr",
-              "//base/global/resource_management/frameworks/resmgr:linux_resmgr",
-              "//base/global/resource_management/frameworks/resmgr:mac_resmgr",
-              "//base/global/resource_management/frameworks/resmgr:ohresmgr"
+              "//utils/global/resource_management/interfaces/js/kits:resourcemanager",
+              "//utils/global/resource_management/interfaces/js/kits:sendableresourcemanager",
+              "//utils/global/resource_management/interfaces/cj:cj_resource_manager_ffi",
+              "//utils/global/resource_management/frameworks/resmgr:global_resmgr",
+              "//utils/global/resource_management/frameworks/resmgr:librawfile",
+              "//utils/global/resource_management/frameworks/resmgr:win_resmgr",
+              "//utils/global/resource_management/frameworks/resmgr:linux_resmgr",
+              "//utils/global/resource_management/frameworks/resmgr:mac_resmgr",
+              "//utils/global/resource_management/frameworks/resmgr:ohresmgr"
             ],
             "inner_kits": [
               {
                 "header": {
-                  "header_base": "//base/global/resource_management/interfaces/inner_api/include/",
+                  "header_base": "//utils/global/resource_management/interfaces/inner_api/include/",
                   "header_files": [
                     "res_common.h",
                     "res_config.h",
@@ -89,20 +89,20 @@
                     "rstate.h"
                   ]
                 },
-                "name": "//base/global/resource_management/frameworks/resmgr:global_resmgr"
+                "name": "//utils/global/resource_management/frameworks/resmgr:global_resmgr"
               },
               {
                 "header": {
-                  "header_base": "//base/global/resource_management/interfaces/js/innerkits/core/include/",
+                  "header_base": "//utils/global/resource_management/interfaces/js/innerkits/core/include/",
                   "header_files": [
                     "resource_manager_addon.h"
                   ]
                 },
-                "name": "//base/global/resource_management/interfaces/js/innerkits/core:resmgr_napi_core"
+                "name": "//utils/global/resource_management/interfaces/js/innerkits/core:resmgr_napi_core"
               },
               {
                 "header": {
-                  "header_base": "//base/global/resource_management/interfaces/inner_api/include/",
+                  "header_base": "//utils/global/resource_management/interfaces/inner_api/include/",
                   "header_files": [
                     "res_common.h",
                     "res_config.h",
@@ -110,11 +110,11 @@
                     "rstate.h"
                   ]
                 },
-                "name": "//base/global/resource_management/frameworks/resmgr:win_resmgr"
+                "name": "//utils/global/resource_management/frameworks/resmgr:win_resmgr"
               },
               {
                 "header": {
-                  "header_base": "//base/global/resource_management/interfaces/inner_api/include/",
+                  "header_base": "//utils/global/resource_management/interfaces/inner_api/include/",
                   "header_files": [
                     "res_common.h",
                     "res_config.h",
@@ -122,11 +122,11 @@
                     "rstate.h"
                   ]
                 },
-                "name": "//base/global/resource_management/frameworks/resmgr:mac_resmgr"
+                "name": "//utils/global/resource_management/frameworks/resmgr:mac_resmgr"
               },
               {
                 "header": {
-                  "header_base": "//base/global/resource_management/interfaces/inner_api/include/",
+                  "header_base": "//utils/global/resource_management/interfaces/inner_api/include/",
                   "header_files": [
                     "res_common.h",
                     "res_config.h",
@@ -134,21 +134,21 @@
                     "rstate.h"
                   ]
                 },
-                "name": "//base/global/resource_management/frameworks/resmgr:linux_resmgr"
+                "name": "//utils/global/resource_management/frameworks/resmgr:linux_resmgr"
               },
               {
                 "header": {
-                  "header_base": "//base/global/resource_management/interfaces/native/resource/include/",
+                  "header_base": "//utils/global/resource_management/interfaces/native/resource/include/",
                   "header_files": [
                     "raw_file.h"
                   ]
                 },
-                "name": "//base/global/resource_management/frameworks/resmgr:librawfile"
+                "name": "//utils/global/resource_management/frameworks/resmgr:librawfile"
               }
             ],
             "test": [
-              "//base/global/resource_management/frameworks/resmgr/test:unittest",
-              "//base/global/resource_management/test/fuzztest:fuzztest"
+              "//utils/global/resource_management/frameworks/resmgr/test:unittest",
+              "//utils/global/resource_management/test/fuzztest:fuzztest"
             ]
         }
     }

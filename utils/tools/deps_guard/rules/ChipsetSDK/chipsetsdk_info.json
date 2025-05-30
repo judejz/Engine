@@ -38,9 +38,9 @@
     {
         "name": "hilog:libhilog",
         "so_file_name": "libhilog.so",
-        "path": "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
+        "path": "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
         "headers": [
-            "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
+            "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ]
     },
     {
@@ -52,51 +52,51 @@
     {
         "name": "hisysevent:libhisysevent",
         "so_file_name": "libhisysevent.z.so",
-        "path": "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent:libhisysevent",
+        "path": "//utils/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent:libhisysevent",
         "headers": [
-            "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/",
-            "//base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/encode/include/"
+            "//utils/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/",
+            "//utils/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/encode/include/"
         ]
     },
     {
         "name": "hicollie:libhicollie",
         "so_file_name": "libhicollie.z.so",
-        "path": "//base/hiviewdfx/hicollie/interfaces/native/innerkits:libhicollie",
+        "path": "//utils/hiviewdfx/hicollie/interfaces/native/innerkits:libhicollie",
         "headers": [
-            "//base/hiviewdfx/hicollie/interfaces/native/innerkits/include/"
+            "//utils/hiviewdfx/hicollie/interfaces/native/innerkits/include/"
         ]
     },
     {
         "name": "selinux_adapter:libservice_checker",
         "so_file_name": "libservice_checker.z.so",
-        "path": "//base/security/selinux_adapter:libservice_checker",
+        "path": "//utils/security/selinux_adapter:libservice_checker",
         "headers": [
-            "//base/security/selinux_adapter/interfaces/policycoreutils/include/",
+            "//utils/security/selinux_adapter/interfaces/policycoreutils/include/",
             "//third_party/selinux/libselinux/include/"
         ]
     },
     {
         "name": "init:libbegetutil",
         "so_file_name": "libbegetutil.z.so",
-        "path": "//base/startup/init/interfaces/innerkits:libbegetutil",
+        "path": "//utils/startup/init/interfaces/innerkits:libbegetutil",
         "headers": [
-            "//base/startup/init/interfaces/innerkits/include/",
-            "//base/startup/init/interfaces/innerkits/include/syspara/",
-            "//base/startup/init/interfaces/innerkits/include/token/",
-            "//base/startup/init/services/include/",
-            "//base/startup/init/services/include/param/"
+            "//utils/startup/init/interfaces/innerkits/include/",
+            "//utils/startup/init/interfaces/innerkits/include/syspara/",
+            "//utils/startup/init/interfaces/innerkits/include/token/",
+            "//utils/startup/init/services/include/",
+            "//utils/startup/init/services/include/param/"
         ]
     },
     {
         "name": "init:libbeget_proxy",
         "so_file_name": "libbeget_proxy.z.so",
-        "path": "//base/startup/init/interfaces/innerkits:libbeget_proxy",
+        "path": "//utils/startup/init/interfaces/innerkits:libbeget_proxy",
         "headers": [
-            "//base/startup/init/interfaces/innerkits/include/",
-            "//base/startup/init/interfaces/innerkits/include/syspara/",
-            "//base/startup/init/interfaces/innerkits/include/token/",
-            "//base/startup/init/services/include/",
-            "//base/startup/init/services/include/param/"
+            "//utils/startup/init/interfaces/innerkits/include/",
+            "//utils/startup/init/interfaces/innerkits/include/syspara/",
+            "//utils/startup/init/interfaces/innerkits/include/token/",
+            "//utils/startup/init/services/include/",
+            "//utils/startup/init/services/include/param/"
         ]
     },
     {
@@ -168,8 +168,8 @@
     {
         "name": "config_policy:configpolicy_util",
         "so_file_name": "libconfigpolicy_util.z.so",
-        "path": "//base/customization/config_policy/frameworks/config_policy:configpolicy_util",
-        "headers": [ "//base/customization/config_policy/interfaces/inner_api/include/" ]
+        "path": "//utils/customization/config_policy/frameworks/config_policy:configpolicy_util",
+        "headers": [ "//utils/customization/config_policy/interfaces/inner_api/include/" ]
     },
     {
         "name": "build_framework:libstd.dylib",
@@ -180,8 +180,8 @@
     {
         "name": "faultloggerd:libbacktrace_local",
         "so_file_name": "libbacktrace_local.so",
-        "path": "//base/hiviewdfx/faultloggerd/interfaces/innerkits/backtrace:libbacktrace_local",
-        "headers": [ "//base/hiviewdfx/faultloggerd/interfaces/innerkits/backtrace/include/" ]
+        "path": "//utils/hiviewdfx/faultloggerd/interfaces/innerkits/backtrace:libbacktrace_local",
+        "headers": [ "//utils/hiviewdfx/faultloggerd/interfaces/innerkits/backtrace/include/" ]
     },
     {
         "name": "libdrm:libdrm",
@@ -307,8 +307,8 @@
             "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/",
             "//foundation/systemabilitymgr/samgr/services/lsamgr/include/",
-            "//base/notification/eventhandler/interfaces/inner_api/",
-            "//base/notification/eventhandler/frameworks/eventhandler/include/"
+            "//utils/notification/eventhandler/interfaces/inner_api/",
+            "//utils/notification/eventhandler/frameworks/eventhandler/include/"
         ]
     },
     {
@@ -366,17 +366,17 @@
         "headers": [
             "//foundation/graphic/graphic_2d/utils/sync_fence/export/",
             "//utils/c_utils/base/include/",
-            "//base/hiviewdfx/hilog/interfaces/native/innerkits/",
-            "//base/notification/eventhandler/interfaces/inner_api/",
+            "//utils/hiviewdfx/hilog/interfaces/native/innerkits/",
+            "//utils/notification/eventhandler/interfaces/inner_api/",
             "//foundation/graphic/graphic_2d/utils/log/"
         ]
     },
     {
         "name": "access_token:libaccesstoken_sdk",
         "so_file_name": "libaccesstoken_sdk.z.so",
-        "path": "//base/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk",
+        "path": "//utils/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk",
         "headers": [
-            "//base/security/access_token/interfaces/innerkits/accesstoken/include/"
+            "//utils/security/access_token/interfaces/innerkits/accesstoken/include/"
         ]
     },
     {
@@ -389,19 +389,19 @@
             "//utils/c_utils/base/include/",
             "//third_party/bounds_checking_function/include/",
             "//foundation/systemabilitymgr/samgr/services/lsamgr/include/",
-            "//base/notification/eventhandler/interfaces/inner_api/",
-            "//base/notification/eventhandler/frameworks/eventhandler/include/"
+            "//utils/notification/eventhandler/interfaces/inner_api/",
+            "//utils/notification/eventhandler/frameworks/eventhandler/include/"
             
         ]
     },
     {
         "name": "hitrace:hitrace_meter",
         "so_file_name": "libhitrace_meter.so",
-        "path": "//base/hiviewdfx/hitrace/interfaces/native/innerkits:hitrace_meter",
+        "path": "//utils/hiviewdfx/hitrace/interfaces/native/innerkits:hitrace_meter",
         "headers": [
-            "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter/",
-            "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/",
-            "//base/hiviewdfx/hitrace/frameworks/include/"
+            "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter/",
+            "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/",
+            "//utils/hiviewdfx/hitrace/frameworks/include/"
         ]
     },
     {
@@ -508,8 +508,8 @@
             "//third_party/bounds_checking_function/include/",
             "//foundation/systemabilitymgr/samgr/services/lsamgr/include/",
             "//foundation/systemabilitymgr/safwk/interfaces/innerkits/dynamic_cache/include/",
-            "//base/notification/eventhandler/interfaces/inner_api/",
-            "//base/notification/eventhandler/frameworks/eventhandler/include/"
+            "//utils/notification/eventhandler/interfaces/inner_api/",
+            "//utils/notification/eventhandler/frameworks/eventhandler/include/"
         ]
     },
     {
@@ -550,9 +550,9 @@
     {
         "name": "certificate_manager:cert_manager_sdk",
         "so_file_name": "libcert_manager_sdk.z.so",
-        "path": "//base/security/certificate_manager/interfaces/innerkits/cert_manager_standard/main:cert_manager_sdk",
+        "path": "//utils/security/certificate_manager/interfaces/innerkits/cert_manager_standard/main:cert_manager_sdk",
         "headers": [
-            "//base/security/certificate_manager/interfaces/innerkits/cert_manager_standard/main/include/"
+            "//utils/security/certificate_manager/interfaces/innerkits/cert_manager_standard/main/include/"
         ]
     },
     {
