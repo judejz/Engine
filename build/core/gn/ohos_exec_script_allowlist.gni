@@ -27,7 +27,6 @@ ohos_exec_script_config = {
     "//base/startup/init/interfaces/innerkits/token/BUILD.gn",
     "//base/startup/init/services/modules/udid/BUILD.gn",
     "//base/startup/init/test/unittest/lite/BUILD.gn",
-    "//base/web/webview/ohos_nweb/BUILD.gn",
     "//build/config/BUILDCONFIG.gn",
     "//build/config/components/hdi/hdi.gni",
     "//build/config/linux/pkg_config.gni",
