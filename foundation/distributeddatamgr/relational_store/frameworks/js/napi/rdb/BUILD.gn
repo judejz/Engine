@@ -59,7 +59,7 @@ ohos_shared_library("napi_rdb") {
     }
     sources += [ "${relational_store_js_common_path}/mock/src/js_ability.cpp" ]
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
       "//foundation/arkui/napi:ace_napi",
       "//foundation/distributeddatamgr/relational_store/interfaces/inner_api/rdb:native_rdb",
     ]
@@ -131,7 +131,7 @@ ohos_shared_library("rdb") {
 
     deps = [
       ":napi_rdb",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
       "//foundation/arkui/napi:ace_napi",
       "//foundation/distributeddatamgr/relational_store/interfaces/inner_api/rdb:native_rdb",
     ]

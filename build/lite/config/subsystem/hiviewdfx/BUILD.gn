@@ -16,9 +16,9 @@ import("//build/lite/config/subsystem/lite_subsystem.gni")
 
 group("hilog_ndk") {
   if (ohos_kernel_type == "liteos_m") {
-    deps = [ "//base/hiviewdfx/hilog_lite/frameworks/mini:hilog_lite_ndk" ]
+    deps = [ "//utils/hiviewdfx/hilog_lite/frameworks/mini:hilog_lite_ndk" ]
   } else {
-    deps = [ "//base/hiviewdfx/hilog_lite/frameworks/featured:hilog_ndk" ]
+    deps = [ "//utils/hiviewdfx/hilog_lite/frameworks/featured:hilog_ndk" ]
   }
 }
 

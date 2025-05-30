@@ -128,7 +128,7 @@ ohos_shared_library("distributeddata_inner_mock") {
     defines = [ "IS_WINDOWS" ]
     sources += [ "../../../interfaces/mock/win_glibc.cpp" ]
     deps += [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
     ]
   } else if (use_platforn_mac) {
     defines = [ "IS_MAC" ]
@@ -141,7 +141,7 @@ ohos_shared_library("distributeddata_inner_mock") {
       "//foundation/distributeddatamgr/kv_store/frameworks/libs/distributeddb/interfaces/include",
     ]
     deps +=
-        [ "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac" ]
+        [ "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac" ]
   }
   subsystem_name = "distributeddatamgr"
   part_name = "kv_store"

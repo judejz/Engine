@@ -106,7 +106,7 @@ if (is_ohos) {
     sources += [ "${preferences_napi_path}/common/mock/src/js_ability.cpp" ]
 
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
       "//foundation/arkui/napi:ace_napi",
       "//foundation/distributeddatamgr/preferences/interfaces/inner_api:native_preferences",
     ]
@@ -141,7 +141,7 @@ if (is_ohos) {
     ]
 
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_android",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_android",
       "//foundation/distributeddatamgr/preferences/interfaces/inner_api:native_preferences",
     ]
     subsystem_name = "distributeddatamgr"
@@ -173,7 +173,7 @@ if (is_ohos) {
     ]
 
     deps = [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
       "//foundation/distributeddatamgr/preferences/interfaces/inner_api:native_preferences",
     ]
     subsystem_name = "distributeddatamgr"

@@ -131,11 +131,11 @@ ohos_shared_library("distributeddb_mock") {
   if (use_platform_win) {
     libs = [ "//prebuilts/mingw-w64/ohos/linux-x86_64/clang-mingw/x86_64-w64-mingw32/lib/libws2_32.a" ]
     deps += [
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows",
     ]
   } else if (use_platforn_mac) {
     deps +=
-        [ "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac" ]
+        [ "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac" ]
   }
   configs += [ "//third_party/jsoncpp:jsoncpp_config" ]
 

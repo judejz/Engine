@@ -37,7 +37,7 @@ ohos_executable("hilogd") {
   ]
   configs = [
     ":hilogd_config",
-    "//base/hiviewdfx/hilog/frameworks/libhilog:libhilog_config",
+    "//utils/hiviewdfx/hilog/frameworks/libhilog:libhilog_config",
   ]
   defines = [ "__RECV_MSG_WITH_UCRED_" ]
 

@@ -98,9 +98,9 @@ group("ndk_build") {
   deps = [
     ":build_script",
     ":source",
-    "//base/startup/bootstrap_lite/services:bootstrap_lite_ndk",
-    "//base/startup/syspara_lite/frameworks/parameter:parameter_notes",
-    "//base/update/sys_installer_lite/frameworks:update_api",
+    "//utils/startup/bootstrap_lite/services:bootstrap_lite_ndk",
+    "//utils/startup/syspara_lite/frameworks/parameter:parameter_notes",
+    "//utils/update/sys_installer_lite/frameworks:update_api",
     "//build/lite/config/subsystem/hiviewdfx:hilog_ndk",
     "//utils/utils_lite:native_api",
   ]
@@ -108,9 +108,9 @@ group("ndk_build") {
     deps += [
       "${aafwk_lite_path}/frameworks/ability_lite:ability_notes",
       "${appexecfwk_lite_path}/frameworks/bundle_lite:bundle_notes",
-      "//base/security/permission_lite/interfaces/kits:permission_notes",
-      "//base/sensors/sensor_lite/interfaces/kits/native:sensors_api",
-      "//base/startup/init_lite/interfaces/kits/token:token_notes",
+      "//utils/security/permission_lite/interfaces/kits:permission_notes",
+      "//utils/sensors/sensor_lite/interfaces/kits/native:sensors_api",
+      "//utils/startup/init_lite/interfaces/kits/token:token_notes",
       "//build/lite/config/component/cJSON:cjson_ndk",
       "//drivers/hdf_core/adapter/khdf/liteos/ndk:hdf_api",
       "//foundation/arkui/ui_lite:ui_lite_ndk",
@@ -126,8 +126,8 @@ group("ndk_build") {
   } else {
     deps += [
       "$ohos_vendor_adapter_dir/hals/communication/wifi_lite/wifiservice:wifiservice_ndk",
-      "//base/hiviewdfx/hilog_lite/frameworks/mini:hilog_lite_ndk",
-      "//base/iothardware/peripheral:iothardware_ndk",
+      "//utils/hiviewdfx/hilog_lite/frameworks/mini:hilog_lite_ndk",
+      "//utils/iothardware/peripheral:iothardware_ndk",
     ]
   }
 }

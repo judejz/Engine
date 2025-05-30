@@ -16,7 +16,7 @@ import("//foundation/appframework/ability/ability_runtime/ability_runtime.gni")
 
 config("configuration_config") {
   include_dirs = [
-    "//base/global/resource_management/interfaces/inner_api/include",
+    "//utils/global/resource_management/interfaces/inner_api/include",
     "//third_party/json/include",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/configuration",
   ]

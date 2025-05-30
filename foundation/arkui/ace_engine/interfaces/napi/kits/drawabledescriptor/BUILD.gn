@@ -24,9 +24,9 @@ template("napi_drawabledescriptor_static") {
     public_configs = [ "$ace_root:ace_config" ]
     include_dirs = [
       "//foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "//foundation/multimedia/image_framework/interfaces/innerkits/include",
-      "//base/global/resource_management/interfaces/inner_api/include",
+      "//utils/global/resource_management/interfaces/inner_api/include",
       "//foundation/multimedia/image_framework/interfaces/kits/js/common/include",
       "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
       "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",

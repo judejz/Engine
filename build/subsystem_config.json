@@ -36,12 +36,8 @@
     "name": "hiviewdfx"
   },
   "utils": {
-    "path": "utils",
-    "name": "utils"
-  },
-  "utils": {
-    "path": "utils",
-    "name": "utils"
+    "path": "utils/c_utils",
+    "name": "c_utils"
   },
   "bundlemanager": {
     "path": "foundation/bundlemanager",

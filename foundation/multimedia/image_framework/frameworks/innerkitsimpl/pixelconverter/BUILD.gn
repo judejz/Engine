@@ -25,7 +25,7 @@ config("pixelconvertadapter_public_config") {
   if (use_mingw_win) {
     include_dirs += [
       "//foundation/multimedia/image_framework/mock/native/include",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "//foundation/communication/ipc/utils/include",
       "$skia_root/skia/include/core",
       "$skia_root/skia/include/encode",
@@ -40,7 +40,7 @@ config("pixelconvertadapter_public_config") {
   } else if (use_clang_mac) {
     include_dirs += [
       "//foundation/multimedia/image_framework/mock/native/include",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "$skia_root/skia/include/core",
       "$skia_root/skia/include/encode",
       "$skia_root/skia",
@@ -55,7 +55,7 @@ config("pixelconvertadapter_public_config") {
     include_dirs += [
       "//utils/c_utils/base/include",
       "//foundation/communication/ipc/utils/include",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "$skia_root/skia/include/core",
       "$skia_root/skia/include/encode",
       "$skia_root/skia",
@@ -72,7 +72,7 @@ config("pixelconvertadapter_public_config") {
     include_dirs += [
       "//utils/c_utils/base/include",
       "//foundation/communication/ipc/utils/include",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "$skia_root/skia/include/encode",
       "$skia_root/skia",
       "$skia_root/skia/src/ports/skia_ohos",

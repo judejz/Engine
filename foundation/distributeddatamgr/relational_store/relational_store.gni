@@ -56,4 +56,4 @@ plugins_path = "//plugins"
 
 foundation_systemabilitymgr_path = "//foundation/systemabilitymgr/"
 
-base_security_dataclassification_path = "//base/security/dataclassification"
+base_security_dataclassification_path = "//utils/security/dataclassification"

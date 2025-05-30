@@ -53,7 +53,7 @@ config("image_external_config") {
       "//foundation/multimedia/image_framework/mock/native/include",
       "//third_party/bounds_checking_function/include",
       "//utils/c_utils/base/include",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
     ]
   } else if (use_clang_ios) {
     include_dirs += [

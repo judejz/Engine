@@ -167,7 +167,7 @@ image_native_ios_include_dirs = [
   "//foundation/multimedia/image_framework/mock/native/include/log",
   "//utils/c_utils/base/include",
   "//foundation/multimedia/image_framework/mock/native/include/secure",
-  "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+  "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
   "$skia_root/skia/third_party/skcms",
 
   # webp

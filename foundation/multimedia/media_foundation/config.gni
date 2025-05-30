@@ -15,7 +15,7 @@ import("//build/ohos.gni")
 declare_args() {
   histreamer_root_dir = "//foundation/multimedia/media_foundation"
   multimedia_root_dir = "//foundation/multimedia"
-  hiviewdfx_root_dir = "//base/hiviewdfx"
+  hiviewdfx_root_dir = "//utils/hiviewdfx"
 
   # build histreamer plugin feature ability
   # only for small and std (mini device does not support dynamic libraries)

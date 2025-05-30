@@ -19,14 +19,14 @@ config("histreamer_foundation_config") {
   if (hst_is_lite_sys) {
     include_dirs += [
       "//foundation/multimedia/media_utils_lite/interfaces/kits",
-      "//base/hiviewdfx/hilog_lite/interfaces/native/innerkits",
+      "//utils/hiviewdfx/hilog_lite/interfaces/native/innerkits",
     ]
   }
 }
 
 if (hst_is_lite_sys) {
   source_set("histreamer_foundation") {
-    include_dirs = [ "//base/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter" ]
+    include_dirs = [ "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter" ]
     sources = [
       "osal/filesystem/file_system.cpp",
       "osal/thread/condition_variable.cpp",
@@ -46,10 +46,10 @@ if (hst_is_lite_sys) {
     ]
     deps = [ "//foundation/multimedia/media_utils_lite:media_common" ]
     if (hst_is_mini_sys) {
-      deps += [ "//base/hiviewdfx/hilog_lite/frameworks/featured:hilog_static" ]
+      deps += [ "//utils/hiviewdfx/hilog_lite/frameworks/featured:hilog_static" ]
       public_deps = [ "//third_party/bounds_checking_function:libsec_static" ]
     } else {
-      deps += [ "//base/hiviewdfx/hilog_lite/frameworks/featured:hilog_shared" ]
+      deps += [ "//utils/hiviewdfx/hilog_lite/frameworks/featured:hilog_shared" ]
       public_external_deps = [ "bounds_checking_function:libsec_shared" ]
     }
 

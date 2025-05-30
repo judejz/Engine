@@ -201,7 +201,7 @@ image_native_android_include_dirs = [
   "//foundation/multimedia/image_framework/plugins/manager/src/pluginbase",
   "//foundation/multimedia/image_framework/plugins/manager/src/thirdpartyadp/gstreamer",
   "//third_party/json/single_include/nlohmann",
-  "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+  "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
 
   # jpeg
   "//foundation/multimedia/image_framework/plugins/common/libs/image/libjpegplugin/include",

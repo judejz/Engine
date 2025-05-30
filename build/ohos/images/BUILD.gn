@@ -400,7 +400,7 @@ foreach(_platform, target_platform_list) {
     args += rebase_path(build_image_tool_path, root_build_dir)
     if (is_standard_system) {
       deps = [
-        "//base/security/selinux_adapter:build_contexts",
+        "//utils/security/selinux_adapter:build_contexts",
         "//kernel/linux/common_modules:ko_build",
         "//third_party/e2fsprogs:e2fsprogs_host_toolchain",
         "//third_party/f2fs-tools:f2fs-tools_host_toolchain",
