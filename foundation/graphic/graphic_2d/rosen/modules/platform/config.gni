@@ -20,7 +20,7 @@ cross_platform = platform == "ios" || platform == "android"
 
 if (platform == "ohos") {
   eventhandler_deps = [
-    "//base/notification/eventhandler/frameworks/eventhandler:libeventhandler",
+    "//utils/notification/eventhandler/frameworks/eventhandler:libeventhandler",
   ]
   ipc_deps = [
     "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
@@ -31,7 +31,7 @@ if (platform == "ohos") {
   utils_deps = [ "//utils/c_utils/base:utils" ]
 } else {
   hilog_deps = [
-    "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_$platform",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_$platform",
   ]
 }
 

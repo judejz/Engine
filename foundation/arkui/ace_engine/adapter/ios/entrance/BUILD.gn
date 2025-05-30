@@ -42,7 +42,7 @@ template("ace_ios_standard_source_set") {
       "//foundation/appframework/window_manager/dm/include",
       "//foundation/appframework/window_manager/utils/include",
       "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
     ]
 
     sources = [
@@ -122,7 +122,7 @@ template("ace_ios_standard_source_set") {
       "//third_party/flutter/engine/flutter/shell/platform/darwin/common/framework/Headers",
       "//third_party/flutter/engine/flutter/shell/platform/darwin/ios/framework/Headers",
       "//third_party/flutter/engine/flutter/shell/common",
-      "//base/global/resource_management/interfaces/inner_api/include",
+      "//utils/global/resource_management/interfaces/inner_api/include",
       "//foundation/distributeddatamgr/udmf/interfaces/jskits/data",
     ]
 
@@ -146,7 +146,7 @@ template("ace_ios_standard_source_set") {
     #add drag
     if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
       defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
-      # deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
+      # deps += [ "//utils/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
     }
   }
 }

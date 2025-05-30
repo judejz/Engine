@@ -36,17 +36,17 @@
     ],
     "build": {
       "sub_component": [
-        "//base/hiviewdfx/hilog/services/hilogtool:hilog",
-        "//base/hiviewdfx/hilog/services/hilogd:hilogd",
-        "//base/hiviewdfx/hilog/interfaces/js:hilog_napi",
-        "//base/hiviewdfx/hilog/frameworks/hilog_ndk:hilog_ndk",
-        "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_base",
-        "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
-        "//base/hiviewdfx/hilog/interfaces/rust:hilog_rust"
+        "//utils/hiviewdfx/hilog/services/hilogtool:hilog",
+        "//utils/hiviewdfx/hilog/services/hilogd:hilogd",
+        "//utils/hiviewdfx/hilog/interfaces/js:hilog_napi",
+        "//utils/hiviewdfx/hilog/frameworks/hilog_ndk:hilog_ndk",
+        "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_base",
+        "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
+        "//utils/hiviewdfx/hilog/interfaces/rust:hilog_rust"
       ],
       "inner_kits": [
         {
-          "name": "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
+          "name": "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
           "header": {
             "header_files": [
               "hilog/log.h",
@@ -54,27 +54,27 @@
               "hilog/log_cpp.h",
               "hilog_trace.h"
             ],
-            "header_base": "//base/hiviewdfx/hilog/interfaces/native/innerkits/include"
+            "header_base": "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include"
           }
         },
         {
-          "name": "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_base",
+          "name": "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_base",
           "header": {
             "header_files": [
               "hilog_base/log_base.h"
             ],
-            "header_base": "//base/hiviewdfx/hilog/interfaces/native/innerkits/include"
+            "header_base": "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include"
           }
         },
         {
-          "name": "//base/hiviewdfx/hilog/interfaces/rust:hilog_rust",
+          "name": "//utils/hiviewdfx/hilog/interfaces/rust:hilog_rust",
           "header": {
             "header_files": [],
             "header_base": []
           }
         },
         {
-          "name": "//base/hiviewdfx/hilog/frameworks/hilog_ndk:hilog_ndk",
+          "name": "//utils/hiviewdfx/hilog/frameworks/hilog_ndk:hilog_ndk",
           "header": {
             "header_files": [],
             "header_base": []
@@ -82,9 +82,9 @@
         }
       ],
       "test": [
-        "//base/hiviewdfx/hilog/test:hilog_unittest",
-        "//base/hiviewdfx/hilog/test:hilog_moduletest",
-        "//base/hiviewdfx/hilog/test:fuzztest"
+        "//utils/hiviewdfx/hilog/test:hilog_unittest",
+        "//utils/hiviewdfx/hilog/test:hilog_moduletest",
+        "//utils/hiviewdfx/hilog/test:fuzztest"
       ]
     }
   }

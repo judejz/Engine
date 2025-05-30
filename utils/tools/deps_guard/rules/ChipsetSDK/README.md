@@ -80,7 +80,7 @@ b）联系libsystemMMM.z.so的提供者，把此模块整改为Chipset SDK模块
   每个Chipset SDK模块都需要在innerapi_tags中加上chipsetsdk或chipsetsdk_indirect标记；否则会报以下类型的错误：
 
   ```shell
-  [ERROR]: Chipset SDK module libxxx.so has no innerapi_tags with "chipsetsdk", add it in //base/startup/init/interfaces/innerkits/init_module_engine:libinit_stub_empty
+  [ERROR]: Chipset SDK module libxxx.so has no innerapi_tags with "chipsetsdk", add it in //utils/startup/init/interfaces/innerkits/init_module_engine:libinit_stub_empty
   ```
 
   处理方法：按照提示在对应的BUILD.gn中添加innerapi_tags标记。
@@ -90,7 +90,7 @@ b）联系libsystemMMM.z.so的提供者，把此模块整改为Chipset SDK模块
   非Chipset SDK模块不要添加chipsetsdk或chipsetsdk_indirect标记；否则会报以下类型的错误：
 
   ```shell
-  [ERROR]: non chipsetsdk_indirect module libdfx_dumpcatcher.z.so with innerapi_tags="chipsetsdk_indirect", //base/hiviewdfx/faultloggerd/interfaces/innerkits/dump_catcher:libdfx_dumpcatcher
+  [ERROR]: non chipsetsdk_indirect module libdfx_dumpcatcher.z.so with innerapi_tags="chipsetsdk_indirect", //utils/hiviewdfx/faultloggerd/interfaces/innerkits/dump_catcher:libdfx_dumpcatcher
   ```
 
   处理方法：按照提示在对应的BUILD.gn中去掉innerapi_tags中的标记。
@@ -142,9 +142,9 @@ chipsetsdk_indirect类型的Chipset SDK模块需加入到[chipsetsdk_indirect.js
   {
         "name": "hilog:libhilog",
         "so_file_name": "libhilog.so",
-        "path": "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
+        "path": "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog",
         "headers": [
-            "//base/hiviewdfx/hilog/interfaces/native/innerkits/include/"
+            "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include/"
         ]
     },
   {

@@ -16,7 +16,7 @@ ability_runtime_cross_platform_path =
 
 keels_c_utils_path = "//utils/c_utils"
 
-keels_hilog_path = "//base/hiviewdfx/hilog"
+keels_hilog_path = "//utils/hiviewdfx/hilog"
 
 keels_plugin_path = "//plugins"
 

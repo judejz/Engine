@@ -51,7 +51,7 @@ if (use_clang_ios) {
       "//foundation/multimedia/image_framework/interfaces/innerkits/include",
       "//foundation/multimedia/utils/include",
       "//third_party/json/single_include/nlohmann",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
       "$image_subsystem/mock/native/include/log",
     ]
 

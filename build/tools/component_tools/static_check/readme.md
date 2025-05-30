@@ -130,7 +130,7 @@ python3 build/tools/component_tools/static_check/csct.py -p base/global
       }         
         "build": {
             "sub_component": [
-                "//base/sensors/sensor_lite/services:sensor_service",
+                "//utils/sensors/sensor_lite/services:sensor_service",
             ],
             "inner_kits": [],
             "test": []
@@ -169,7 +169,7 @@ python3 build/tools/component_tools/static_check/csct.py -p base/global
       }         
         "build": {
             "sub_component": [
-                "//base/sensors/sensor_lite/services:sensor_service",
+                "//utils/sensors/sensor_lite/services:sensor_service",
             ],
             "inner_kits": [],
             "test": []
@@ -208,7 +208,7 @@ python3 build/tools/component_tools/static_check/csct.py -p base/global
   base/foos/foo_a/BUILD.gn
 
   ```c
-  deps = [ "//base/foo/foo_b:b" ] // Bad, 绝对路径依赖其他部件
+  deps = [ "//utils/foo/foo_b:b" ] // Bad, 绝对路径依赖其他部件
   deps = [ "../../foo_b:b" ] // Bad, 相对路径依赖其他部件
   ```
 
@@ -247,9 +247,9 @@ config("distributed_store_config") {
 ```c
   deps = [
     "${appexecfwk_lite_path}/frameworks/bundle_lite:bundle",
-    "//base/hiviewdfx/hilog_lite/frameworks/featured:hilog_shared",
-    "//base/security/permission_lite/services/pms_client:pms_client",
-    "//base/startup/init/interfaces/innerkits:libbegetutil",
+    "//utils/hiviewdfx/hilog_lite/frameworks/featured:hilog_shared",
+    "//utils/security/permission_lite/services/pms_client:pms_client",
+    "//utils/startup/init/interfaces/innerkits:libbegetutil",
     "//build/lite/config/component/cJSON:cjson_shared",
     "//foundation/communication/ipc/interfaces/innerkits/c/ipc:ipc_single",
     "//foundation/systemabilitymgr/samgr_lite/samgr:samgr",

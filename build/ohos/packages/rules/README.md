@@ -66,7 +66,7 @@ OH5.0开始，对各种类型的动态库进行了集中治理，统一通过[ca
 
 ```json
 {
-  "//base/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk": {
+  "//utils/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk": {
     "so_file_name": "libaccesstoken_sdk.z.so",
     "categories": [ "chipsetsdk", "platformsdk" ]
   },
@@ -74,7 +74,7 @@ OH5.0开始，对各种类型的动态库进行了集中治理，统一通过[ca
     "so_file_name": "libffrt.so",
     "categories": [ "chipsetsdk" ]
   },
-  "//base/security/access_token/frameworks/common:accesstoken_common_cxx": {
+  "//utils/security/access_token/frameworks/common:accesstoken_common_cxx": {
     "so_file_name": "libaccesstoken_common_cxx.z.so",
     "categories": [ "platformsdk-indirect" ]
   }

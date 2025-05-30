@@ -107,14 +107,14 @@ template("ohos_module_package") {
   if (defined(invoker.img_private_key)) {
     img_private_key = invoker.img_private_key
   } else {
-    img_private_key = "//base/startup/hvb/tools/vb_pub_key/test_priv.pem"
+    img_private_key = "//utils/startup/hvb/tools/vb_pub_key/test_priv.pem"
   }
 
   if (defined(invoker.img_public_key)) {
     img_public_key = invoker.img_public_key
     img_output_dir = "sign_img_output"
   } else {
-    img_public_key = "//base/startup/hvb/tools/vb_pub_key/test_pub.pem"
+    img_public_key = "//utils/startup/hvb/tools/vb_pub_key/test_pub.pem"
     img_output_dir = "img_output"
   }
 
@@ -177,7 +177,7 @@ template("ohos_module_package") {
   }
 
   action("build_image") {
-    script = "//base/update/packaging_tools/build_module_img.py"
+    script = "//utils/update/packaging_tools/build_module_img.py"
 
     deps = [
       ":module_config_inner",
@@ -209,7 +209,7 @@ template("ohos_module_package") {
       "//${root_build_dir}/clang_x64/thirdparty/f2fs-tools",
       "//third_party/e2fsprogs/prebuilt/host/bin",
       "//build/ohos/images/mkimage",
-      "//base/startup/hvb/tools",
+      "//utils/startup/hvb/tools",
     ]
 
     sources = [ dac_config ]
@@ -259,10 +259,10 @@ template("ohos_module_package") {
   }
 
   action(target_name) {
-    script = "//base/update/packaging_tools/build_module_package.py"
+    script = "//utils/update/packaging_tools/build_module_package.py"
     deps = [
       ":module_config_outer",
-      "//base/update/sys_installer/tools/zipalign:zipalign",
+      "//utils/update/sys_installer/tools/zipalign:zipalign",
     ]
     if (defined(invoker.img_public_key)) {
       deps += [ ":pub_key_outer" ]
@@ -310,7 +310,7 @@ template("ohos_hmp") {
   package_name = target_name
 
   action("build_hmp") {
-    script = "//base/update/packaging_tools/build_hmp.py"
+    script = "//utils/update/packaging_tools/build_hmp.py"
     deps = _deps
 
     out_dir = "$output_dir/hmp"

@@ -1,9 +1,9 @@
 {
-  "//base/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk": {
+  "//utils/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk": {
     "so_file_name": "libaccesstoken_sdk.z.so",
     "categories": [ "chipsetsdk", "platformsdk" ]
   },
-  "//base/hiviewdfx/hitrace/interfaces/native/innerkits:hitrace_dump": {
+  "//utils/hiviewdfx/hitrace/interfaces/native/innerkits:hitrace_dump": {
     "so_file_name": "libhitrace_dump.z.so",
     "categories": [ "platformsdk" ]
   },
@@ -63,7 +63,7 @@
     "so_file_name": "libsocketpair.z.so",
     "categories": [ "platformsdk_indirect" ]
   },
-  "//base/powermgr/battery_statistics/interfaces/inner_api:batterystats_client": {
+  "//utils/powermgr/battery_statistics/interfaces/inner_api:batterystats_client": {
     "so_file_name": "libbatterystats_client.z.so",
     "categories": [ "platformsdk" ]
   },
@@ -83,7 +83,7 @@
     "so_file_name": "libdistributed_file_daemon_kit_inner.z.so",
     "categories": [ "platformsdk" ]
   },
-  "//base/notification/distributed_notification_service/frameworks/ans:ans_innerkits": {
+  "//utils/notification/distributed_notification_service/frameworks/ans:ans_innerkits": {
     "so_file_name": "libans_innerkits.z.so",
     "categories": [ "platformsdk" ]
   },

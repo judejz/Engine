@@ -18,21 +18,21 @@ import("//foundation/arkui/ace_engine/adapter/preview/build/config.gni")
 if (use_mac) {
   dylib_suffix = ".dylib"
   label_res =
-      "//base/global/resource_management/frameworks/resmgr:global_resmgr_mac"
+      "//utils/global/resource_management/frameworks/resmgr:global_resmgr_mac"
   label_hilog =
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac"
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_mac"
 } else if (use_mingw_win) {
   dylib_suffix = ".dll"
   label_res =
-      "//base/global/resource_management/frameworks/resmgr:global_resmgr_win"
+      "//utils/global/resource_management/frameworks/resmgr:global_resmgr_win"
   label_hilog =
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows"
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_windows"
 } else if (use_linux) {
   dylib_suffix = ".so"
   label_res =
-      "//base/global/resource_management/frameworks/resmgr:global_resmgr_linux"
+      "//utils/global/resource_management/frameworks/resmgr:global_resmgr_linux"
   label_hilog =
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_linux"
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_linux"
 }
 
 common_bin = [
@@ -253,7 +253,7 @@ napi_modules = [
     prefix = ""
     shard_libs = [
       {
-        label = "//base/hiviewdfx/hilog/interfaces/js/kits/napi:libhilognapi"
+        label = "//utils/hiviewdfx/hilog/interfaces/js/kits/napi:libhilognapi"
         subsystem_name = "hiviewdfx"
         part_name = "hilog"
         lib_names = [ "hilog_napi" ]

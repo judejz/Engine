@@ -93,14 +93,14 @@ template("ace_common_jni_source_set") {
     ]
 
     include_dirs = [
-      "//base/global/resource_management/interfaces/inner_api/include",
+      "//utils/global/resource_management/interfaces/inner_api/include",
       "//foundation/appframework/window_manager/interfaces/innerkits/wm",
       "//foundation/appframework/window_manager/interfaces/innerkits/dm",
       "//foundation/appframework/window_manager/dm/include",
       "//foundation/appframework/window_manager/utils/include",
       "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/base",
-      "//base/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
     ]
 
     if (defined(config.use_curl_download) && config.use_curl_download) {
@@ -148,7 +148,7 @@ template("ace_common_jni_source_set") {
     deps += [ "//foundation/multimodalinput/input/frameworks/proxy:libmmi-client-crossplatform" ]
 
     if (defined(config.enable_drag_framework) && config.enable_drag_framework) {
-      deps += [ "//base/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
+      deps += [ "//utils/msdp/device_status/services/interaction/drag:interaction_client_crossplatform" ]
       defines += [ "OHOS_BUILD_ENABLE_KEELS" ]
     }
   }

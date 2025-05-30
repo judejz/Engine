@@ -21,7 +21,7 @@
     },
     {
         "install_dir": "toolchains",
-        "module_label": "//base/startup/appspawn/service/hnp:hnpcli",
+        "module_label": "//utils/startup/appspawn/service/hnp:hnpcli",
         "target_os": [
             "linux",
             "windows",
@@ -46,7 +46,7 @@
     },
     { 
         "install_dir": "toolchains",
-        "module_label": "//base/update/updater/services/diffpatch:diff",
+        "module_label": "//utils/update/updater/services/diffpatch:diff",
         "target_os": [
             "linux",
             "windows",
@@ -837,7 +837,7 @@
     },
     {
         "install_dir": "previewer/common/bin",
-        "module_label": "//base/global/system_resources:copy_preview_fonts",
+        "module_label": "//utils/global/system_resources:copy_preview_fonts",
         "target_os": [
             "windows",
             "darwin",

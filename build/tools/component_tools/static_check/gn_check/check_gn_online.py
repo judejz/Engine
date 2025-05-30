@@ -202,7 +202,7 @@ if __name__ == "__main__":
                      [14, 'sdfd'],
                      [15, 'ohos_shared_library("librawfile") {'],
                      [16, '  include_dirs = ['],
-                     [17, '    "//base/global/resource_management/frameworks/resmgr/include",'],
+                     [17, '    "//utils/global/resource_management/frameworks/resmgr/include",'],
                      [18, '  subsystem_name = "global"'], [19, '}'],
                      [25, '  subsystem_name = "global"'], [29, '}']]}
 
