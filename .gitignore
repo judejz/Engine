@@ -3,3 +3,4 @@ prebuilts/
 out/
 __pycache__/
 */package.json
+third_party/
