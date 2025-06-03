@@ -43,8 +43,6 @@ public:
     float GetPaintHeight() const;
     void DrawOnNode(RSModifierType type, DrawFunc func) override;
 
-    void SetFreeze(bool isFreeze) override;
-
     void SetHDRPresent(bool hdrPresent);
     
     void SetBoundsChangedCallback(BoundsChangedCallback callback) override;

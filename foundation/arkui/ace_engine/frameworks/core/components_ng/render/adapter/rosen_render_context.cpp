@@ -513,9 +513,6 @@ std::shared_ptr<Rosen::RSNode> RosenRenderContext::CreateHardwareSurface(
     Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = param->surfaceName.value_or(""),
         .isTextureExportNode = isTextureExportNode };
     auto surfaceNode = Rosen::RSSurfaceNode::Create(surfaceNodeConfig, false);
-    if (surfaceNode) {
-        surfaceNode->SetHardwareEnabled(true);
-    }
     return surfaceNode;
 }
 
@@ -2557,7 +2554,7 @@ void RosenRenderContext::OnUseShadowBatchingUpdate(bool useShadowBatching)
 void RosenRenderContext::OnFreezeUpdate(bool isFreezed)
 {
     CHECK_NULL_VOID(rsNode_);
-    rsNode_->SetFreeze(isFreezed);
+    // rsNode_->SetFreeze(isFreezed);
 }
 
 void RosenRenderContext::PaintAccessibilityFocus()

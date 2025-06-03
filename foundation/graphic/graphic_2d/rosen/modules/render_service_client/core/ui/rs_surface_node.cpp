@@ -384,27 +384,7 @@ bool RSSurfaceNode::SetBufferAvailableCallback(BufferAvailableCallback callback)
         std::lock_guard<std::mutex> lock(mutex_);
         callback_ = callback;
     }
-    auto renderServiceClient =
-        std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-    if (renderServiceClient == nullptr) {
-        return false;
-    }
-    return renderServiceClient->RegisterBufferAvailableListener(GetId(), [weakThis = weak_from_this()]() {
-        auto rsSurfaceNode = RSBaseNode::ReinterpretCast<RSSurfaceNode>(weakThis.lock());
-        if (rsSurfaceNode == nullptr) {
-            ROSEN_LOGE("RSSurfaceNode::SetBufferAvailableCallback this == null");
-            return;
-        }
-        BufferAvailableCallback actualCallback;
-        {
-            std::lock_guard<std::mutex> lock(rsSurfaceNode->mutex_);
-            actualCallback = rsSurfaceNode->callback_;
-        }
-        rsSurfaceNode->bufferAvailable_ = true;
-        if (actualCallback) {
-            actualCallback();
-        }
-    });
+    return {};
 }
 
 bool RSSurfaceNode::IsBufferAvailable() const
@@ -488,17 +468,10 @@ RSNode::SharedPtr RSSurfaceNode::UnmarshallingAsProxyNode(Parcel& parcel)
     return RSProxyNode::Create(id, name);
 }
 
-bool RSSurfaceNode::CreateNode(const RSSurfaceRenderNodeConfig& config)
-{
-    return std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient())->
-        CreateNode(config);
-}
-
 bool RSSurfaceNode::CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config, SurfaceId surfaceId)
 {
     if (surfaceId == 0) {
-        surface_ = std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient())->
-        CreateNodeAndSurface(config);
+        surface_ = RSRenderServiceClient::CreateRenderServiceClient()->CreateNodeAndSurface(config);
     } else {
 #ifndef ROSEN_CROSS_PLATFORM
         sptr<Surface> surface = SurfaceUtils::GetInstance()->GetSurface(surfaceId);
@@ -572,19 +545,6 @@ void RSSurfaceNode::SetWindowId(uint32_t windowId)
     windowId_ = windowId;
 }
 
-void RSSurfaceNode::SetFreeze(bool isFreeze)
-{
-    if (!IsUniRenderEnabled()) {
-        ROSEN_LOGE("SetFreeze is not supported in separate render");
-        return;
-    }
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSetFreeze>(GetId(), isFreeze);
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy != nullptr) {
-        transactionProxy->AddCommand(command, true);
-    }
-}
-
 std::pair<std::string, std::string> RSSurfaceNode::SplitSurfaceNodeName(std::string surfaceNodeName)
 {
     if (auto position = surfaceNodeName.find("#");  position != std::string::npos) {
@@ -615,13 +575,6 @@ RSSurfaceNode::~RSSurfaceNode()
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy == nullptr) {
         return;
-    }
-
-    // both divided and unirender need to unregister listener when surfaceNode destroy
-    auto renderServiceClient =
-        std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-    if (renderServiceClient != nullptr) {
-        renderServiceClient->UnregisterBufferAvailableListener(GetId());
     }
 
     // For abilityComponent and remote window, we should destroy the corresponding render node in RenderThread
@@ -665,15 +618,6 @@ void RSSurfaceNode::DetachToDisplay(uint64_t screenId)
             "screen id: %{public}" PRIu64, GetName().c_str(), GetId(), screenId);
         RS_TRACE_NAME_FMT("RSSurfaceNode:detach from display, node:[name: %s, id: %" PRIu64 "], "
             "screen id: %" PRIu64, GetName().c_str(), GetId(), screenId);
-    }
-}
-
-void RSSurfaceNode::SetHardwareEnabled(bool isEnabled, SelfDrawingNodeType selfDrawingType)
-{
-    auto renderServiceClient =
-        std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-    if (renderServiceClient != nullptr) {
-        renderServiceClient->SetHardwareEnabled(GetId(), isEnabled, selfDrawingType);
     }
 }
 

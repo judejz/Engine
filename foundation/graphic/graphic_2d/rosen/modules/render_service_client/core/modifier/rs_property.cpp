@@ -161,11 +161,6 @@ bool operator!=(const std::shared_ptr<const RSPropertyBase>& a, const std::share
         if (transactionProxy && node) {                                                                               \
             std::unique_ptr<RSCommand> command = std::make_unique<Command>(node->GetId(), value, id_, type);          \
             transactionProxy->AddCommand(command, node->IsRenderServiceNode(), node->GetFollowType(), node->GetId()); \
-            if (node->NeedForcedSendToRemote()) {                                                                     \
-                std::unique_ptr<RSCommand> commandForRemote =                                                         \
-                    std::make_unique<Command>(node->GetId(), value, id_, type);                                       \
-                transactionProxy->AddCommand(commandForRemote, true, node->GetFollowType(), node->GetId());           \
-            }                                                                                                         \
         }                                                                                                             \
     } while (0)
 

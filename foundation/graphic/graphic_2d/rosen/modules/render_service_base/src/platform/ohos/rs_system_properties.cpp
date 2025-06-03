@@ -160,8 +160,7 @@ bool RSSystemProperties::GetUniRenderEnabled()
         return isUniRenderEnabled_;
     }
 
-    isUniRenderEnabled_ = std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient())
-        ->GetUniRenderEnabled();
+    isUniRenderEnabled_ = RSRenderServiceClient::CreateRenderServiceClient()->GetUniRenderEnabled();
     inited = true;
     ROSEN_LOGD("RSSystemProperties::GetUniRenderEnabled:%{public}d", isUniRenderEnabled_);
     return isUniRenderEnabled_;

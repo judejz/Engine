@@ -775,7 +775,6 @@ protected:
     // recursive update subSurfaceCnt
     void UpdateSubSurfaceCnt(SharedPtr curParent, SharedPtr preParent);
 
-    static void SendCommandFromRT(std::unique_ptr<RSCommand>& command, NodeId nodeId);
     void AddGeometryModifier(const std::shared_ptr<RSRenderModifier>& modifier);
 
     virtual void InitRenderParams();
@@ -1037,7 +1036,6 @@ private:
     uint8_t drawableVecStatus_ = 0;
     void UpdateDrawableVec();
     void UpdateDrawableVecInternal(std::unordered_set<RSPropertyDrawableSlot> dirtySlots);
-    void UpdateDrawableVecV2();
     void UpdateDisplayList();
     void UpdateShadowRect();
     std::map<NodeId, std::vector<WeakPtr>> subSurfaceNodes_;

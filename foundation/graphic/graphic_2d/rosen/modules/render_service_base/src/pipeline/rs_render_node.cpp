@@ -1053,14 +1053,6 @@ void RSRenderNode::Process(const std::shared_ptr<RSNodeVisitor>& visitor)
     visitor->ProcessChildren(*this);
 }
 
-void RSRenderNode::SendCommandFromRT(std::unique_ptr<RSCommand>& command, NodeId nodeId)
-{
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy != nullptr) {
-        transactionProxy->AddCommandFromRT(command, nodeId);
-    }
-}
-
 void RSRenderNode::InternalRemoveSelfFromDisappearingChildren()
 {
     // internal use only, force remove self from parent's disappearingChildren_
@@ -1593,9 +1585,7 @@ void RSRenderNode::UpdateDirtyRegion(
 
         // Add node's foregroundEffect region to dirtyRect
         std::shared_ptr<RSFilter> foregroundFilter = nullptr;
-        if (RSProperties::IS_UNI_RENDER) {
-            foregroundFilter = properties.GetForegroundFilterCache();
-        } else {
+        if (!RSProperties::IS_UNI_RENDER) {
             foregroundFilter = properties.GetForegroundFilter();
         }
         if (foregroundFilter && foregroundFilter->GetFilterType() == RSFilter::FOREGROUND_EFFECT) {
@@ -2373,11 +2363,7 @@ void RSRenderNode::ApplyModifiers()
     }
 
     // Temporary code, copy matrix into render params
-    if (LIKELY(RSUniRenderJudgement::IsUniRender() && !isTextureExportNode_)) {
-        UpdateDrawableVecV2();
-    } else {
-        UpdateDrawableVec();
-    }
+    UpdateDrawableVec();
 
     UpdateFilterCacheWithBackgroundDirty();
 
@@ -2416,37 +2402,6 @@ void RSRenderNode::UpdateDrawableVec()
     }
 }
 
-void RSRenderNode::UpdateDrawableVecV2()
-{
-    // Step 1: Collect dirty slots
-    auto dirtySlots = RSDrawable::CalculateDirtySlots(dirtyTypes_, drawableVec_);
-    if (dirtySlots.empty()) {
-        return;
-    }
-    // Step 2: Update or regenerate drawable if needed
-    bool drawableChanged = RSDrawable::UpdateDirtySlots(*this, drawableVec_, dirtySlots);
-    // If any drawable has changed, or the CLIP_TO_BOUNDS slot has changed, then we need to recalculate
-    // save/clip/restore.
-    if (drawableChanged || dirtySlots.count(RSDrawableSlot::CLIP_TO_BOUNDS)) {
-        // Step 3: Recalculate save/clip/restore on demands
-        RSDrawable::UpdateSaveRestore(*this, drawableVec_, drawableVecStatus_);
-        // if shadow changed, update shadow rect
-        UpdateShadowRect();
-        UpdateDirtySlotsAndPendingNodes(RSDrawableSlot::SHADOW);
-        std::unordered_set<RSDrawableSlot> dirtySlotShadow;
-        dirtySlotShadow.emplace(RSDrawableSlot::SHADOW);
-        RSDrawable::UpdateDirtySlots(*this, drawableVec_, dirtySlotShadow);
-        // Step 4: Generate drawCmdList from drawables
-        UpdateDisplayList();
-    }
-    // Merge dirty slots
-    if (dirtySlots_.empty()) {
-        dirtySlots_ = std::move(dirtySlots);
-    } else {
-        dirtySlots_.insert(dirtySlots.begin(), dirtySlots.end());
-    }
-}
-
 void RSRenderNode::UpdateDrawableVecInternal(std::unordered_set<RSPropertyDrawableSlot> dirtySlots)
 {
      // initialize necessary save/clip/restore
@@ -2461,109 +2416,6 @@ void RSRenderNode::UpdateDrawableVecInternal(std::unordered_set<RSPropertyDrawab
         RSPropertyDrawable::UpdateSaveRestore(
             *renderContent_, renderContent_->propertyDrawablesVec_, drawableVecStatusV1_);
     }
-}
-
-void RSRenderNode::UpdateShadowRect()
-{
-    if (drawableVec_[static_cast<int8_t>(RSDrawableSlot::SHADOW)] != nullptr &&
-        GetRenderProperties().GetShadowColorStrategy() != SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_NONE) {
-        RectI shadowRect;
-        auto rRect = GetRenderProperties().GetRRect();
-        RSPropertiesPainter::GetShadowDirtyRect(shadowRect, GetRenderProperties(), &rRect, false, false);
-        stagingRenderParams_->SetShadowRect(Drawing::Rect(
-            static_cast<float>(shadowRect.GetLeft()),
-            static_cast<float>(shadowRect.GetTop()),
-            static_cast<float>(shadowRect.GetRight()),
-            static_cast<float>(shadowRect.GetBottom())));
-        RS_OPTIONAL_TRACE_NAME_FMT("UpdateShadowRect id:%llu shadowRect:%s",
-            GetId(), shadowRect.ToString().c_str());
-    } else {
-        stagingRenderParams_->SetShadowRect(Drawing::Rect());
-    }
-}
-
-void RSRenderNode::UpdateDisplayList()
-{
-#ifndef ROSEN_KEELS
-    // Planning: use the mask from DrawableVecStatus in rs_drawable.cpp
-    constexpr uint8_t FRAME_NOT_EMPTY = 1 << 4;
-    constexpr uint8_t NODE_NOT_EMPTY = 1 << 5;
-
-    stagingDrawCmdList_.clear();
-    drawCmdListNeedSync_ = true;
-
-    if (UNLIKELY((drawableVecStatus_ & NODE_NOT_EMPTY) == 0)) {
-        // NODE_NOT_EMPTY is not set, so nothing to draw, just skip
-        stagingRenderParams_->SetContentEmpty(IsInstanceOf<RSCanvasRenderNode>());
-        return;
-    }
-
-    int8_t index = 0;
-    // Process all drawables in [index, end], end is included.
-    // Note: After this loop, index will be end+1
-    auto AppendDrawFunc = [&](RSDrawableSlot end) -> int8_t {
-        auto endIndex = static_cast<int8_t>(end);
-        for (; index <= endIndex; ++index) {
-            if (const auto& drawable = drawableVec_[index]) {
-                stagingDrawCmdList_.emplace_back(drawable->CreateDrawFunc());
-            }
-        }
-        // If the end drawable exist, return its index, otherwise return -1
-        return drawableVec_[endIndex] != nullptr ? stagingDrawCmdList_.size() - 1 : -1;
-    };
-    // Update index of ENV_FOREGROUND_COLOR
-    stagingDrawCmdIndex_.envForeGroundColorIndex_ = AppendDrawFunc(RSDrawableSlot::ENV_FOREGROUND_COLOR);
-
-    // Update index of SHADOW
-    stagingDrawCmdIndex_.shadowIndex_ = AppendDrawFunc(RSDrawableSlot::SHADOW);
-
-    AppendDrawFunc(RSDrawableSlot::OUTLINE);
-    stagingDrawCmdIndex_.renderGroupBeginIndex_ = stagingDrawCmdList_.size();
-    stagingDrawCmdIndex_.foregroundFilterBeginIndex_ = static_cast<int8_t>(stagingDrawCmdList_.size());
-
-    // Update index of BACKGROUND_COLOR
-    stagingDrawCmdIndex_.backgroundColorIndex_ = AppendDrawFunc(RSDrawableSlot::BACKGROUND_COLOR);
-
-    // Update index of BACKGROUND_IMAGE
-    stagingDrawCmdIndex_.backgroundImageIndex_ = AppendDrawFunc(RSDrawableSlot::BACKGROUND_IMAGE);
-
-    // Update index of BACKGROUND_FILTER
-    stagingDrawCmdIndex_.backgroundFilterIndex_ = AppendDrawFunc(RSDrawableSlot::BACKGROUND_FILTER);
-
-    // Update index of USE_EFFECT
-    stagingDrawCmdIndex_.useEffectIndex_ = AppendDrawFunc(RSDrawableSlot::USE_EFFECT);
-
-    AppendDrawFunc(RSDrawableSlot::BG_RESTORE_BOUNDS);
-
-    if (drawableVecStatus_ & FRAME_NOT_EMPTY) {
-        // Update index of CONTENT_STYLE
-        stagingDrawCmdIndex_.contentIndex_ = AppendDrawFunc(RSDrawableSlot::CONTENT_STYLE);
-
-        // Update index of BACKGROUND_END
-        stagingDrawCmdIndex_.backgroundEndIndex_ = stagingDrawCmdIndex_.contentIndex_ == -1
-            ? static_cast<int8_t>(stagingDrawCmdList_.size()) : stagingDrawCmdIndex_.contentIndex_;
-
-        // Update index of CHILDREN
-        stagingDrawCmdIndex_.childrenIndex_ = AppendDrawFunc(RSDrawableSlot::CHILDREN);
-        stagingDrawCmdIndex_.foregroundBeginIndex_ = static_cast<int8_t>(stagingDrawCmdList_.size());
-
-        AppendDrawFunc(RSDrawableSlot::RESTORE_FRAME);
-    } else {
-        // Nothing inside frame, skip useless slots and update indexes
-        stagingDrawCmdIndex_.contentIndex_ = -1;
-        stagingDrawCmdIndex_.childrenIndex_ = -1;
-        stagingDrawCmdIndex_.backgroundEndIndex_ = static_cast<int8_t>(stagingDrawCmdList_.size());
-        stagingDrawCmdIndex_.foregroundBeginIndex_ = static_cast<int8_t>(stagingDrawCmdList_.size());
-        index = static_cast<int8_t>(RSDrawableSlot::FG_SAVE_BOUNDS);
-    }
-    stagingDrawCmdIndex_.renderGroupEndIndex_ = static_cast<int8_t>(stagingDrawCmdList_.size());
-
-    AppendDrawFunc(RSDrawableSlot::RESTORE_BLENDER);
-    stagingDrawCmdIndex_.foregroundFilterEndIndex_ = static_cast<int8_t>(stagingDrawCmdList_.size());
-    AppendDrawFunc(RSDrawableSlot::RESTORE_ALL);
-    stagingDrawCmdIndex_.endIndex_ = static_cast<int8_t>(stagingDrawCmdList_.size());
-    stagingRenderParams_->SetContentEmpty(false);
-#endif
 }
 
 void RSRenderNode::UpdateEffectRegion(std::optional<Drawing::RectI>& region, bool isForced)

@@ -401,10 +401,6 @@ void RSNode::CancelAnimationByProperty(const PropertyId& id, const bool needForc
 
         std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCancel>(id_, id);
         transactionProxy->AddCommand(command, IsRenderServiceNode(), GetFollowType(), id_);
-        if (NeedForcedSendToRemote()) {
-            std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSAnimationCancel>(id_, id);
-            transactionProxy->AddCommand(commandForRemote, true, GetFollowType(), id_);
-        }
     }
 }
 
@@ -1022,11 +1018,6 @@ void RSNode::SetParticleParams(std::vector<ParticleParams>& particleParams, cons
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, IsRenderServiceNode(), GetFollowType(), GetId());
-        if (NeedForcedSendToRemote()) {
-            std::unique_ptr<RSCommand> cmdForRemote =
-                std::make_unique<RSAnimationCreateParticle>(GetId(), animation);
-            transactionProxy->AddCommand(cmdForRemote, true, GetFollowType(), GetId());
-        }
     }
 }
 
@@ -1753,11 +1744,6 @@ void RSNode::SetFlyOutParams(const RSFlyOutPara& params, float degree)
         RSAnimatableProperty<float>>(RSModifierType::FLY_OUT_DEGREE, degree);
 }
 
-void RSNode::SetFreeze(bool isFreeze)
-{
-    ROSEN_LOGE("SetFreeze only support RSSurfaceNode and RSCanvasNode in uniRender");
-}
-
 void RSNode::SetNodeName(const std::string& nodeName)
 {
     if (nodeName_ != nodeName) {
@@ -1992,11 +1978,6 @@ void RSNode::AddModifier(const std::shared_ptr<RSModifier> modifier)
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, IsRenderServiceNode(), GetFollowType(), GetId());
-        if (NeedForcedSendToRemote()) {
-            std::unique_ptr<RSCommand> cmdForRemote =
-                std::make_unique<RSAddModifier>(GetId(), modifier->CreateRenderModifier());
-            transactionProxy->AddCommand(cmdForRemote, true, GetFollowType(), GetId());
-        }
         ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSNode::add modifier, node id: %{public}" PRIu64 ", type: %{public}s",
             GetId(), modifier->GetModifierTypeString().c_str());
     }
@@ -2052,11 +2033,6 @@ void RSNode::RemoveModifier(const std::shared_ptr<RSModifier> modifier)
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy != nullptr) {
         transactionProxy->AddCommand(command, IsRenderServiceNode(), GetFollowType(), GetId());
-        if (NeedForcedSendToRemote()) {
-            std::unique_ptr<RSCommand> cmdForRemote =
-                std::make_unique<RSRemoveModifier>(GetId(), modifier->GetPropertyId());
-            transactionProxy->AddCommand(cmdForRemote, true, GetFollowType(), GetId());
-        }
         ROSEN_LOGI_IF(DEBUG_MODIFIER, "RSNode::remove modifier, node id: %{public}" PRIu64 ", type: %{public}s",
             GetId(), modifier->GetModifierTypeString().c_str());
     }
@@ -2163,22 +2139,10 @@ void RSNode::SetDrawRegion(std::shared_ptr<RectF> rect)
 
 void RSNode::RegisterTransitionPair(NodeId inNodeId, NodeId outNodeId)
 {
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSRegisterGeometryTransitionNodePair>(inNodeId, outNodeId);
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy != nullptr) {
-        transactionProxy->AddCommand(command, true);
-    }
 }
 
 void RSNode::UnregisterTransitionPair(NodeId inNodeId, NodeId outNodeId)
 {
-    std::unique_ptr<RSCommand> command =
-        std::make_unique<RSUnregisterGeometryTransitionNodePair>(inNodeId, outNodeId);
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy != nullptr) {
-        transactionProxy->AddCommand(command, true);
-    }
 }
 
 void RSNode::MarkNodeGroup(bool isNodeGroup, bool isForced, bool includeProperty)

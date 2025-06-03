@@ -1,4 +1,5 @@
 .vscode/
+.cache/
 prebuilts/
 out/
 __pycache__/

@@ -27,7 +27,6 @@
 #include "pipeline/rs_render_thread.h"
 #include "platform/common/rs_log.h"
 #include "rs_frame_report.h"
-#include "transaction/rs_application_agent_impl.h"
 #include "transaction/rs_interfaces.h"
 #include "transaction/rs_transaction.h"
 #include "transaction/rs_transaction_proxy.h"
@@ -91,9 +90,6 @@ void RSUIDirector::Init(bool shouldCreateRenderThread)
     } else {
         // force fallback animaiions send to RS if no render thread
         RSNodeMap::Instance().GetAnimationFallbackNode()->isRenderServiceNode_ = true;
-    }
-    if (auto rsApplicationAgent = RSApplicationAgentImpl::Instance()) {
-        rsApplicationAgent->RegisterRSApplicationAgent();
     }
 
     GoForeground();
@@ -258,14 +254,6 @@ void RSUIDirector::AttachSurface()
     }
 }
 
-void RSUIDirector::SetAppFreeze(bool isAppFreeze)
-{
-    auto surfaceNode = surfaceNode_.lock();
-    if (surfaceNode != nullptr) {
-        surfaceNode->SetFreeze(isAppFreeze);
-    }
-}
-
 void RSUIDirector::SetRequestVsyncCallback(const std::function<void()>& callback)
 {
     std::unique_lock<std::mutex> lock(g_vsyncCallbackMutex);
@@ -331,10 +319,6 @@ void RSUIDirector::SetUITaskRunner(const TaskRunner& uiTaskRunner, int32_t insta
     std::unique_lock<std::mutex> lock(g_uiTaskRunnersVisitorMutex);
     instanceId_ = instanceId;
     g_uiTaskRunners[this] = uiTaskRunner;
-    if (!isHgmConfigChangeCallbackReg_) {
-        RSFrameRatePolicy::GetInstance()->RegisterHgmConfigChangeCallback();
-        isHgmConfigChangeCallbackReg_ = true;
-    }
 }
 
 void RSUIDirector::SendMessages()

@@ -109,39 +109,6 @@ void ConvertToRsData(OHOS::Rosen::DataBaseRs &dataRs, DataBase& data)
     dataRs.isDisplayAnimator = data.isDisplayAnimator;
 }
 
-void ReportPerfEventToRS(DataBase& data)
-{
-    OHOS::Rosen::DataBaseRs dataRs;
-    ConvertToRsData(dataRs, data);
-    switch (dataRs.eventType) {
-        case EVENT_RESPONSE:
-            {
-                ACE_SCOPED_TRACE("EVENT_REPORT_RESPONSE_RS sceneId = %s, uniqueId = %lld",
-                    dataRs.sceneId.c_str(), static_cast<long long> (dataRs.uniqueId));
-                Rosen::RSInterfaces::GetInstance().ReportEventResponse(dataRs);
-                break;
-            }
-        case EVENT_COMPLETE:
-            {
-                if (data.needReportRs) {
-                    ACE_SCOPED_TRACE("EVENT_REPORT_COMPLETE_RS sceneId = %s, uniqueId = %lld",
-                        dataRs.sceneId.c_str(), static_cast<long long> (dataRs.uniqueId));
-                    Rosen::RSInterfaces::GetInstance().ReportEventComplete(dataRs);
-                }
-                break;
-            }
-        case EVENT_JANK_FRAME:
-            {
-                ACE_SCOPED_TRACE("EVENT_REPORT_JANK_RS sceneId = %s, uniqueId = %lld",
-                    dataRs.sceneId.c_str(), static_cast<long long> (dataRs.uniqueId));
-                Rosen::RSInterfaces::GetInstance().ReportEventJankFrame(dataRs);
-                break;
-            }
-        default :
-            break;
-    }
-}
-
 void ReportPerfEventToUI(DataBase data)
 {
     switch (data.eventType) {
@@ -515,7 +482,6 @@ void PerfMonitor::ReportPerfEvent(PerfEventType type, DataBase& data)
             break;
     }
     ReportPerfEventToUI(data);
-    ReportPerfEventToRS(data);
 }
 
 bool PerfMonitor::IsExceptResponseTime(int64_t time, const std::string& sceneId)

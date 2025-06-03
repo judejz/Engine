@@ -106,11 +106,6 @@ void RSSpringAnimation::StartRenderAnimation(const std::shared_ptr<RSRenderSprin
 
     std::unique_ptr<RSCommand> command = std::make_unique<RSAnimationCreateSpring>(target->GetId(), animation);
     transactionProxy->AddCommand(command, target->IsRenderServiceNode(), target->GetFollowType(), target->GetId());
-    if (target->NeedForcedSendToRemote()) {
-        std::unique_ptr<RSCommand> commandForRemote =
-            std::make_unique<RSAnimationCreateSpring>(target->GetId(), animation);
-        transactionProxy->AddCommand(commandForRemote, true, target->GetFollowType(), target->GetId());
-    }
 }
 
 void RSSpringAnimation::StartUIAnimation(const std::shared_ptr<RSRenderSpringAnimation>& animation)

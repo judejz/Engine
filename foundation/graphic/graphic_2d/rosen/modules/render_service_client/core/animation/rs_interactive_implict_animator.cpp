@@ -67,10 +67,6 @@ RSInteractiveImplictAnimator::~RSInteractiveImplictAnimator()
     }
     std::unique_ptr<RSCommand> command = std::make_unique<RSInteractiveAnimatorDestory>(id_);
     transactionProxy->AddCommand(command, IsUniRenderEnabled());
-    if (!IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSInteractiveAnimatorDestory>(id_);
-        transactionProxy->AddCommand(commandForRemote, true);
-    }
 }
 
 bool RSInteractiveImplictAnimator::IsUniRenderEnabled() const
@@ -199,11 +195,6 @@ int32_t RSInteractiveImplictAnimator::StartAnimation()
     }
     std::unique_ptr<RSCommand> command = std::make_unique<RSInteractiveAnimatorCreate>(id_, renderAnimations, true);
     transactionProxy->AddCommand(command, IsUniRenderEnabled());
-    if (!IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> commandForRemote =
-            std::make_unique<RSInteractiveAnimatorCreate>(id_, renderAnimations, true);
-        transactionProxy->AddCommand(commandForRemote, true);
-    }
     return static_cast<int32_t>(StartAnimationErrorCode::SUCCESS);
 }
 
@@ -229,10 +220,6 @@ void RSInteractiveImplictAnimator::PauseAnimation()
     }
     std::unique_ptr<RSCommand> command = std::make_unique<RSInteractiveAnimatorPause>(id_);
     transactionProxy->AddCommand(command, IsUniRenderEnabled());
-    if (!IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSInteractiveAnimatorPause>(id_);
-        transactionProxy->AddCommand(commandForRemote, true);
-    }
 }
 
 void RSInteractiveImplictAnimator::ContinueAnimation()
@@ -259,10 +246,6 @@ void RSInteractiveImplictAnimator::ContinueAnimation()
     }
     std::unique_ptr<RSCommand> command = std::make_unique<RSInteractiveAnimatorContinue>(id_);
     transactionProxy->AddCommand(command, IsUniRenderEnabled());
-    if (!IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSInteractiveAnimatorContinue>(id_);
-        transactionProxy->AddCommand(commandForRemote, true);
-    }
 }
 
 void RSInteractiveImplictAnimator::FinishAnimation(RSInteractiveAnimationPosition position)
@@ -288,11 +271,6 @@ void RSInteractiveImplictAnimator::FinishAnimation(RSInteractiveAnimationPositio
         }
         std::unique_ptr<RSCommand> command = std::make_unique<RSInteractiveAnimatorFinish>(id_, position);
         transactionProxy->AddCommand(command, IsUniRenderEnabled());
-        if (!IsUniRenderEnabled()) {
-            std::unique_ptr<RSCommand> commandForRemote =
-                std::make_unique<RSInteractiveAnimatorFinish>(id_, position);
-            transactionProxy->AddCommand(commandForRemote, true);
-        }
     } else if (position == RSInteractiveAnimationPosition::CURRENT) {
         FinishOnCurrent();
     }
@@ -367,10 +345,6 @@ void RSInteractiveImplictAnimator::ReverseAnimation()
     }
     std::unique_ptr<RSCommand> command = std::make_unique<RSInteractiveAnimatorReverse>(id_);
     transactionProxy->AddCommand(command, IsUniRenderEnabled());
-    if (!IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSInteractiveAnimatorReverse>(id_);
-        transactionProxy->AddCommand(commandForRemote, true);
-    }
 }
 
 void RSInteractiveImplictAnimator::SetFraction(float fraction)
@@ -395,11 +369,6 @@ void RSInteractiveImplictAnimator::SetFraction(float fraction)
     }
     std::unique_ptr<RSCommand> command = std::make_unique<RSInteractiveAnimatorSetFraction>(id_, fraction);
     transactionProxy->AddCommand(command, IsUniRenderEnabled());
-    if (!IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> commandForRemote =
-            std::make_unique<RSInteractiveAnimatorSetFraction>(id_, fraction);
-        transactionProxy->AddCommand(commandForRemote, true);
-    }
 }
 
 float RSInteractiveImplictAnimator::GetFraction()
