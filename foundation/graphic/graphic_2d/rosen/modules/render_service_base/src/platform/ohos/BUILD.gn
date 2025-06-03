@@ -31,20 +31,20 @@ config("export_config") {
 }
 
 ohos_source_set("rosen_ohos_sources") {
-  branch_protector_ret = "pac_ret"
-  sanitize = {
-    cfi = false
-    cfi_cross_dso = false
-    debug = false
-  }
-  public_configs = [ ":export_config" ]
+branch_protector_ret = "pac_ret"
+sanitize = {
+cfi = false
+cfi_cross_dso = false
+debug = false
+}
+public_configs = [ ":export_config" ]
 
-  defines = [ "ROSEN_OHOS" ]
-  defines += gpu_defines
+defines = [ "ROSEN_OHOS" ]
+defines += gpu_defines
 
-  sources = [
-    #backend
-    "rs_ashmem_helper.cpp",
+sources = [
+#backend
+"rs_ashmem_helper.cpp",
 
     #overdraw
     "overdraw/rs_cpu_overdraw_canvas_listener.cpp",

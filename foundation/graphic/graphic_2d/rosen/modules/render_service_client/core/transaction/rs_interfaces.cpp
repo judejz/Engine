@@ -43,31 +43,6 @@ RSInterfaces::~RSInterfaces() noexcept
 {
 }
 
-int32_t RSInterfaces::SetFocusAppInfo(FocusAppInfo& info)
-{
-    int32_t pid = info.pid;
-    int32_t uid = info.uid;
-    const std::string bundleName = info.bundleName;
-    const std::string abilityName = info.abilityName;
-    uint64_t focusNodeId = info.focusNodeId;
-    return renderServiceClient_->SetFocusAppInfo(pid, uid, bundleName, abilityName, focusNodeId);
-}
-
-ScreenId RSInterfaces::GetDefaultScreenId()
-{
-    return renderServiceClient_->GetDefaultScreenId();
-}
-
-ScreenId RSInterfaces::GetActiveScreenId()
-{
-    return renderServiceClient_->GetActiveScreenId();
-}
-
-std::vector<ScreenId> RSInterfaces::GetAllScreenIds()
-{
-    return renderServiceClient_->GetAllScreenIds();
-}
-
 #ifndef ROSEN_CROSS_PLATFORM
 ScreenId RSInterfaces::CreateVirtualScreen(
     const std::string &name,
@@ -104,93 +79,12 @@ int32_t RSInterfaces::SetVirtualScreenSurface(ScreenId id, sptr<Surface> surface
 }
 #endif
 
-void RSInterfaces::RemoveVirtualScreen(ScreenId id)
-{
-    renderServiceClient_->RemoveVirtualScreen(id);
-}
-
-int32_t RSInterfaces::SetScreenChangeCallback(const ScreenChangeCallback &callback)
-{
-    return renderServiceClient_->SetScreenChangeCallback(callback);
-}
-
-bool RSInterfaces::TakeSurfaceCapture(std::shared_ptr<RSSurfaceNode> node,
-    std::shared_ptr<SurfaceCaptureCallback> callback, RSSurfaceCaptureConfig captureConfig)
-{
-    if (!node) {
-        ROSEN_LOGW("node is nullptr");
-        return false;
-    }
-    return renderServiceClient_->TakeSurfaceCapture(node->GetId(), callback, captureConfig);
-}
-
-bool RSInterfaces::TakeSurfaceCapture(std::shared_ptr<RSDisplayNode> node,
-    std::shared_ptr<SurfaceCaptureCallback> callback, RSSurfaceCaptureConfig captureConfig)
-{
-    if (!node) {
-        ROSEN_LOGW("node is nullptr");
-        return false;
-    }
-    return renderServiceClient_->TakeSurfaceCapture(node->GetId(), callback, captureConfig);
-}
-
-bool RSInterfaces::TakeSurfaceCapture(NodeId id,
-    std::shared_ptr<SurfaceCaptureCallback> callback, RSSurfaceCaptureConfig captureConfig)
-{
-    return renderServiceClient_->TakeSurfaceCapture(id, callback, captureConfig);
-}
-
 #ifndef ROSEN_KEELS
 void RSInterfaces::SetScreenActiveMode(ScreenId id, uint32_t modeId)
 {
     renderServiceClient_->SetScreenActiveMode(id, modeId);
 }
 #endif // !ROSEN_KEELS
-void RSInterfaces::SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate)
-{
-    renderServiceClient_->SetScreenRefreshRate(id, sceneId, rate);
-}
-
-void RSInterfaces::SetRefreshRateMode(int32_t refreshRateMode)
-{
-    renderServiceClient_->SetRefreshRateMode(refreshRateMode);
-}
-
-void RSInterfaces::SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range,
-    int32_t animatorExpectedFrameRate)
-{
-    renderServiceClient_->SyncFrameRateRange(id, range, animatorExpectedFrameRate);
-}
-
-uint32_t RSInterfaces::GetScreenCurrentRefreshRate(ScreenId id)
-{
-    return renderServiceClient_->GetScreenCurrentRefreshRate(id);
-}
-
-int32_t RSInterfaces::GetCurrentRefreshRateMode()
-{
-    return renderServiceClient_->GetCurrentRefreshRateMode();
-}
-
-std::vector<int32_t> RSInterfaces::GetScreenSupportedRefreshRates(ScreenId id)
-{
-    return renderServiceClient_->GetScreenSupportedRefreshRates(id);
-}
-
-bool RSInterfaces::GetShowRefreshRateEnabled()
-{
-    return renderServiceClient_->GetShowRefreshRateEnabled();
-}
-
-void RSInterfaces::SetShowRefreshRateEnabled(bool enable)
-{
-    return renderServiceClient_->SetShowRefreshRateEnabled(enable);
-}
-
-std::string RSInterfaces::GetRefreshInfo(pid_t pid)
-{
-    return renderServiceClient_->GetRefreshInfo(pid);
-}
 
 bool RSInterfaces::TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node,
     std::shared_ptr<SurfaceCaptureCallback> callback, float scaleX, float scaleY, bool isSync)
@@ -215,7 +109,7 @@ bool RSInterfaces::TakeSurfaceCaptureForUI(std::shared_ptr<RSNode> node,
         if (isSync) {
             node->SetTakeSurfaceForUIFlag();
         }
-        return renderServiceClient_->TakeSurfaceCapture(node->GetId(), callback, captureConfig);
+        return false;
     } else {
         return TakeSurfaceCaptureForUIWithoutUni(node->GetId(), callback, scaleX, scaleY);
     }
@@ -234,14 +128,7 @@ bool RSInterfaces::RegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface
     });
 
     if (RSSystemProperties::GetUniRenderEnabled()) {
-        bool result = renderServiceClient_->RegisterTypeface(typeface);
-        if (result) {
-            RS_LOGD("RSInterfaces::RegisterTypeface: register typeface[%{public}u]",
-                    typeface->GetUniqueID());
-            uint64_t globalUniqueId = RSTypefaceCache::GenGlobalUniqueId(typeface->GetUniqueID());
-            RSTypefaceCache::Instance().CacheDrawingTypeface(globalUniqueId, typeface);
-        }
-        return result;
+        return {};
     }
 
     RS_LOGD("RSInterfaces::RegisterTypeface: register typeface[%{public}u]",
@@ -254,12 +141,7 @@ bool RSInterfaces::RegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface
 bool RSInterfaces::UnRegisterTypeface(std::shared_ptr<Drawing::Typeface>& typeface)
 {
     if (RSSystemProperties::GetUniRenderEnabled()) {
-        bool result = renderServiceClient_->UnRegisterTypeface(typeface);
-        if (result) {
-            uint64_t globalUniqueId = RSTypefaceCache::GenGlobalUniqueId(typeface->GetUniqueID());
-            RSTypefaceCache::Instance().RemoveDrawingTypefaceByGlobalUniqueId(globalUniqueId);
-        }
-        return result;
+        return {};
     }
 
     RS_LOGD("RSInterfaces::UnRegisterTypeface: unregister typeface[%{public}u]",
@@ -269,26 +151,12 @@ bool RSInterfaces::UnRegisterTypeface(std::shared_ptr<Drawing::Typeface>& typefa
     return true;
 }
 
-bool RSInterfaces::SetGlobalDarkColorMode(bool isDark)
-{
-    return renderServiceClient_->SetGlobalDarkColorMode(isDark);
-}
-
 #ifndef ROSEN_KEELS
 int32_t RSInterfaces::SetVirtualScreenResolution(ScreenId id, uint32_t width, uint32_t height)
 {
     return renderServiceClient_->SetVirtualScreenResolution(id, width, height);
 }
 #endif // !ROSEN_KEELS
-bool RSInterfaces::SetVirtualMirrorScreenCanvasRotation(ScreenId id, bool canvasRotation)
-{
-    return renderServiceClient_->SetVirtualMirrorScreenCanvasRotation(id, canvasRotation);
-}
-
-bool RSInterfaces::SetVirtualMirrorScreenScaleMode(ScreenId id, ScreenScaleMode scaleMode)
-{
-    return renderServiceClient_->SetVirtualMirrorScreenScaleMode(id, scaleMode);
-}
 
 #ifndef ROSEN_KEELS
 RSVirtualScreenResolution RSInterfaces::GetVirtualScreenResolution(ScreenId id)
@@ -360,51 +228,6 @@ RSScreenData RSInterfaces::GetScreenData(ScreenId id)
     return renderServiceClient_->GetScreenData(id);
 }
 #endif // !ROSEN_KEELS
-int32_t RSInterfaces::GetScreenBacklight(ScreenId id)
-{
-    return renderServiceClient_->GetScreenBacklight(id);
-}
-
-void RSInterfaces::SetScreenBacklight(ScreenId id, uint32_t level)
-{
-    RS_LOGD("RSInterfaces::SetScreenBacklight: ScreenId: %{public}" PRIu64 ", level: %{public}u", id, level);
-    renderServiceClient_->SetScreenBacklight(id, level);
-}
-
-int32_t RSInterfaces::GetScreenSupportedColorGamuts(ScreenId id, std::vector<ScreenColorGamut>& mode)
-{
-    return renderServiceClient_->GetScreenSupportedColorGamuts(id, mode);
-}
-
-int32_t RSInterfaces::GetScreenSupportedMetaDataKeys(ScreenId id, std::vector<ScreenHDRMetadataKey>& keys)
-{
-    return renderServiceClient_->GetScreenSupportedMetaDataKeys(id, keys);
-}
-
-int32_t RSInterfaces::GetScreenColorGamut(ScreenId id, ScreenColorGamut& mode)
-{
-    return renderServiceClient_->GetScreenColorGamut(id, mode);
-}
-
-int32_t RSInterfaces::SetScreenColorGamut(ScreenId id, int32_t modeIdx)
-{
-    return renderServiceClient_->SetScreenColorGamut(id, modeIdx);
-}
-
-int32_t RSInterfaces::SetScreenGamutMap(ScreenId id, ScreenGamutMap mode)
-{
-    return renderServiceClient_->SetScreenGamutMap(id, mode);
-}
-
-int32_t RSInterfaces::SetScreenCorrection(ScreenId id, ScreenRotation screenRotation)
-{
-    return renderServiceClient_->SetScreenCorrection(id, screenRotation);
-}
-
-int32_t RSInterfaces::GetScreenGamutMap(ScreenId id, ScreenGamutMap& mode)
-{
-    return renderServiceClient_->GetScreenGamutMap(id, mode);
-}
 
 std::shared_ptr<VSyncReceiver> RSInterfaces::CreateVSyncReceiver(
     const std::string& name,
@@ -422,122 +245,6 @@ std::shared_ptr<VSyncReceiver> RSInterfaces::CreateVSyncReceiver(
     return renderServiceClient_->CreateVSyncReceiver(name, looper, id, windowNodeId);
 }
 
-std::shared_ptr<Media::PixelMap> RSInterfaces::CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect &srcRect)
-{
-    return renderServiceClient_->CreatePixelMapFromSurfaceId(surfaceId, srcRect);
-}
-
-int32_t RSInterfaces::GetScreenHDRCapability(ScreenId id, RSScreenHDRCapability& screenHdrCapability)
-{
-    return renderServiceClient_->GetScreenHDRCapability(id, screenHdrCapability);
-}
-
-int32_t RSInterfaces::GetPixelFormat(ScreenId id, GraphicPixelFormat& pixelFormat)
-{
-    return renderServiceClient_->GetPixelFormat(id, pixelFormat);
-}
-
-int32_t RSInterfaces::SetPixelFormat(ScreenId id, GraphicPixelFormat pixelFormat)
-{
-    return renderServiceClient_->SetPixelFormat(id, pixelFormat);
-}
-
-int32_t RSInterfaces::GetScreenSupportedHDRFormats(ScreenId id, std::vector<ScreenHDRFormat>& hdrFormats)
-{
-    return renderServiceClient_->GetScreenSupportedHDRFormats(id, hdrFormats);
-}
-
-int32_t RSInterfaces::GetScreenHDRFormat(ScreenId id, ScreenHDRFormat& hdrFormat)
-{
-    return renderServiceClient_->GetScreenHDRFormat(id, hdrFormat);
-}
-
-int32_t RSInterfaces::SetScreenHDRFormat(ScreenId id, int32_t modeIdx)
-{
-    return renderServiceClient_->SetScreenHDRFormat(id, modeIdx);
-}
-
-int32_t RSInterfaces::GetScreenSupportedColorSpaces(ScreenId id, std::vector<GraphicCM_ColorSpaceType>& colorSpaces)
-{
-    return renderServiceClient_->GetScreenSupportedColorSpaces(id, colorSpaces);
-}
-
-int32_t RSInterfaces::GetScreenColorSpace(ScreenId id, GraphicCM_ColorSpaceType& colorSpace)
-{
-    return renderServiceClient_->GetScreenColorSpace(id, colorSpace);
-}
-
-int32_t RSInterfaces::SetScreenColorSpace(ScreenId id, GraphicCM_ColorSpaceType colorSpace)
-{
-    return renderServiceClient_->SetScreenColorSpace(id, colorSpace);
-}
-
-int32_t RSInterfaces::GetScreenType(ScreenId id, RSScreenType& screenType)
-{
-    return renderServiceClient_->GetScreenType(id, screenType);
-}
-
-int32_t RSInterfaces::SetScreenSkipFrameInterval(ScreenId id, uint32_t skipFrameInterval)
-{
-    return renderServiceClient_->SetScreenSkipFrameInterval(id, skipFrameInterval);
-}
-
-bool RSInterfaces::SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes)
-{
-    return renderServiceClient_->SetSystemAnimatedScenes(systemAnimatedScenes);
-}
-
-int32_t RSInterfaces::RegisterOcclusionChangeCallback(const OcclusionChangeCallback& callback)
-{
-    return renderServiceClient_->RegisterOcclusionChangeCallback(callback);
-}
-
-int32_t RSInterfaces::RegisterSurfaceOcclusionChangeCallback(
-    NodeId id, const SurfaceOcclusionChangeCallback& callback, std::vector<float>& partitionPoints)
-{
-    return renderServiceClient_->RegisterSurfaceOcclusionChangeCallback(id, callback, partitionPoints);
-}
-
-int32_t RSInterfaces::UnRegisterSurfaceOcclusionChangeCallback(NodeId id)
-{
-    return renderServiceClient_->UnRegisterSurfaceOcclusionChangeCallback(id);
-}
-
-int32_t RSInterfaces::RegisterHgmConfigChangeCallback(const HgmConfigChangeCallback& callback)
-{
-    return renderServiceClient_->RegisterHgmConfigChangeCallback(callback);
-}
-
-int32_t RSInterfaces::RegisterHgmRefreshRateModeChangeCallback(const HgmRefreshRateModeChangeCallback& callback)
-{
-    return renderServiceClient_->RegisterHgmRefreshRateModeChangeCallback(callback);
-}
-
-int32_t RSInterfaces::RegisterHgmRefreshRateUpdateCallback(const HgmRefreshRateUpdateCallback& callback)
-{
-    return renderServiceClient_->RegisterHgmRefreshRateUpdateCallback(callback);
-}
-
-int32_t RSInterfaces::UnRegisterHgmRefreshRateUpdateCallback()
-{
-    return renderServiceClient_->RegisterHgmRefreshRateUpdateCallback(nullptr);
-}
-
-void RSInterfaces::SetAppWindowNum(uint32_t num)
-{
-    renderServiceClient_->SetAppWindowNum(num);
-}
-
-void RSInterfaces::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow)
-{
-    renderServiceClient_->ShowWatermark(watermarkImg, isShow);
-}
-
-int32_t RSInterfaces::ResizeVirtualScreen(ScreenId id, uint32_t width, uint32_t height)
-{
-    return renderServiceClient_->ResizeVirtualScreen(id, width, height);
-}
-
 #ifndef ROSEN_KEELS
 MemoryGraphic RSInterfaces::GetMemoryGraphic(int pid)
 {
@@ -549,109 +256,6 @@ std::vector<MemoryGraphic> RSInterfaces::GetMemoryGraphics()
     return renderServiceClient_->GetMemoryGraphics();
 }
 #endif // !ROSEN_KEELS
-bool RSInterfaces::GetTotalAppMemSize(float& cpuMemSize, float& gpuMemSize)
-{
-    return renderServiceClient_->GetTotalAppMemSize(cpuMemSize, gpuMemSize);
-}
-
-void RSInterfaces::ReportJankStats()
-{
-    renderServiceClient_->ReportJankStats();
-}
-
-void RSInterfaces::ReportEventResponse(DataBaseRs info)
-{
-    renderServiceClient_->ReportEventResponse(info);
-}
-
-void RSInterfaces::ReportEventComplete(DataBaseRs info)
-{
-    renderServiceClient_->ReportEventComplete(info);
-}
-
-void RSInterfaces::ReportEventJankFrame(DataBaseRs info)
-{
-    renderServiceClient_->ReportEventJankFrame(info);
-}
-
-void RSInterfaces::ReportGameStateData(GameStateData info)
-{
-    renderServiceClient_->ReportGameStateData(info);
-}
-
-void RSInterfaces::EnableCacheForRotation()
-{
-    renderServiceClient_->SetCacheEnabledForRotation(true);
-}
-
-void RSInterfaces::SetDefaultDeviceRotationOffset(uint32_t offset)
-{
-    renderServiceClient_->SetDefaultDeviceRotationOffset(offset);
-}
-
-void RSInterfaces::NotifyLightFactorStatus(bool isSafe)
-{
-    renderServiceClient_->NotifyLightFactorStatus(isSafe);
-}
-
-void RSInterfaces::NotifyPackageEvent(uint32_t listSize, const std::vector<std::string>& packageList)
-{
-    renderServiceClient_->NotifyPackageEvent(listSize, packageList);
-}
-
-void RSInterfaces::NotifyRefreshRateEvent(const EventInfo& eventInfo)
-{
-    renderServiceClient_->NotifyRefreshRateEvent(eventInfo);
-}
-
-void RSInterfaces::NotifyTouchEvent(int32_t touchStatus, int32_t touchCnt)
-{
-    renderServiceClient_->NotifyTouchEvent(touchStatus, touchCnt);
-}
-
-void RSInterfaces::NotifyDynamicModeEvent(bool enableDynamicMode)
-{
-    renderServiceClient_->NotifyDynamicModeEvent(enableDynamicMode);
-}
-
-void RSInterfaces::DisableCacheForRotation()
-{
-    renderServiceClient_->SetCacheEnabledForRotation(false);
-}
-
-void RSInterfaces::SetOnRemoteDiedCallback(const OnRemoteDiedCallback& callback)
-{
-    renderServiceClient_->SetOnRemoteDiedCallback(callback);
-}
-
-std::vector<ActiveDirtyRegionInfo> RSInterfaces::GetActiveDirtyRegionInfo() const
-{
-    const auto& activeDirtyRegionInfo = renderServiceClient_->GetActiveDirtyRegionInfo();
-    return activeDirtyRegionInfo;
-}
-
-GlobalDirtyRegionInfo RSInterfaces::GetGlobalDirtyRegionInfo() const
-{
-    const auto& globalDirtyRegionInfo = renderServiceClient_->GetGlobalDirtyRegionInfo();
-    return globalDirtyRegionInfo;
-}
-
-LayerComposeInfo RSInterfaces::GetLayerComposeInfo() const
-{
-    const auto& layerComposeInfo = renderServiceClient_->GetLayerComposeInfo();
-    return layerComposeInfo;
-}
-
-HwcDisabledReasonInfos RSInterfaces::GetHwcDisabledReasonInfo() const
-{
-    const auto& hwcDisabledReasonInfo = renderServiceClient_->GetHwcDisabledReasonInfo();
-    return hwcDisabledReasonInfo;
-}
-
-void RSInterfaces::SetVmaCacheStatus(bool flag)
-{
-    renderServiceClient_->SetVmaCacheStatus(flag);
-}
 
 #ifdef TP_FEATURE_ENABLE
 void RSInterfaces::SetTpFeatureConfig(int32_t feature, const char* config)
@@ -659,35 +263,5 @@ void RSInterfaces::SetTpFeatureConfig(int32_t feature, const char* config)
     renderServiceClient_->SetTpFeatureConfig(feature, config);
 }
 #endif
-
-void RSInterfaces::SetVirtualScreenUsingStatus(bool isVirtualScreenUsingStatus)
-{
-    renderServiceClient_->SetVirtualScreenUsingStatus(isVirtualScreenUsingStatus);
-}
-
-void RSInterfaces::SetCurtainScreenUsingStatus(bool isCurtainScreenOn)
-{
-    renderServiceClient_->SetCurtainScreenUsingStatus(isCurtainScreenOn);
-}
-
-int32_t RSInterfaces::RegisterUIExtensionCallback(uint64_t userId, const UIExtensionCallback& callback)
-{
-    return renderServiceClient_->RegisterUIExtensionCallback(userId, callback);
-}
-
-bool RSInterfaces::RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-    std::shared_ptr<SurfaceBufferCallback> callback)
-{
-    if (callback == nullptr) {
-        ROSEN_LOGE("RSInterfaces::RegisterSurfaceBufferCallback callback == nullptr.");
-        return false;
-    }
-    return renderServiceClient_->RegisterSurfaceBufferCallback(pid, uid, callback);
-}
-
-bool RSInterfaces::UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid)
-{
-    return renderServiceClient_->UnregisterSurfaceBufferCallback(pid, uid);
-}
 } // namespace Rosen
 } // namespace OHOS

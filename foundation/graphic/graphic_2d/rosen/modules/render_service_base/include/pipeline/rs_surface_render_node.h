@@ -38,7 +38,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "property/rs_properties_painter.h"
 #include "screen_manager/screen_types.h"
-#include "transaction/rs_occlusion_data.h"
+// #include "transaction/rs_occlusion_data.h"
 
 #ifndef ROSEN_CROSS_PLATFORM
 #include "surface_buffer.h"
@@ -47,6 +47,16 @@
 
 namespace OHOS {
 namespace Rosen {
+enum WINDOW_LAYER_INFO_TYPE : uint32_t {
+    ALL_VISIBLE = 0,
+    SEMI_VISIBLE,
+    INVISIBLE,
+    WINDOW_LAYER_DYNAMIC_STATUS,
+    WINDOW_LAYER_STATIC_STATUS,
+    WINDOW_LAYER_UNKNOWN_TYPE,
+};
+using VisibleData = std::vector<std::pair<uint64_t, WINDOW_LAYER_INFO_TYPE>>;
+
 class RSCommand;
 class RSDirtyRegionManager;
 class RSSurfaceHandler;

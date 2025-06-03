@@ -33,8 +33,6 @@ class RSFrameRatePolicy {
 public:
     static RSFrameRatePolicy* GetInstance();
 
-    void RegisterHgmConfigChangeCallback();
-
     int32_t GetPreferredFps(const std::string& scene, float speed);
     int32_t GetRefreshRateModeName() const;
     int32_t GetExpectedFrameRate(const RSPropertyUnit unit, float velocity);
@@ -43,7 +41,6 @@ private:
     RSFrameRatePolicy() = default;
     ~RSFrameRatePolicy();
 
-    void HgmConfigChangeCallback(std::shared_ptr<RSHgmConfigData> configData);
     void HgmRefreshRateModeChangeCallback(int32_t refreshRateMode);
 
     float ppi_ = 1.0f;

@@ -37,44 +37,6 @@ RSFrameRatePolicy::~RSFrameRatePolicy()
 {
 }
 
-void RSFrameRatePolicy::RegisterHgmConfigChangeCallback()
-{
-    auto callback =
-        [this](std::shared_ptr<RSHgmConfigData> data) { this->RSFrameRatePolicy::HgmConfigChangeCallback(data); };
-    if (RSInterfaces::GetInstance().RegisterHgmConfigChangeCallback(callback) != NO_ERROR) {
-        ROSEN_LOGE("RegisterHgmConfigChangeCallback failed");
-    }
-}
-
-void RSFrameRatePolicy::HgmConfigChangeCallback(std::shared_ptr<RSHgmConfigData> configData)
-{
-    if (configData == nullptr) {
-        ROSEN_LOGE("RSFrameRatePolicy configData is null");
-        return;
-    }
-
-    auto data = configData->GetConfigData();
-    if (data.empty()) {
-        return;
-    }
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        ppi_ = configData->GetPpi();
-        xDpi_ = configData->GetXDpi();
-        yDpi_ = configData->GetYDpi();
-        for (auto item : data) {
-            if (item.animType.empty() || item.animName.empty()) {
-                return;
-            }
-            animAttributes_[item.animType][item.animName] = {item.minSpeed, item.maxSpeed, item.preferredFps};
-            ROSEN_LOGD("RSFrameRatePolicy: config item type = %{public}s, name = %{public}s, "\
-                "minSpeed = %{public}d, maxSpeed = %{public}d, preferredFps = %{public}d",
-                item.animType.c_str(), item.animName.c_str(), static_cast<int>(item.minSpeed),
-                static_cast<int>(item.maxSpeed), static_cast<int>(item.preferredFps));
-        }
-    }
-}
-
 void RSFrameRatePolicy::HgmRefreshRateModeChangeCallback(int32_t refreshRateMode)
 {
     RSUIDirector::PostFrameRateTask([this, refreshRateMode]() {

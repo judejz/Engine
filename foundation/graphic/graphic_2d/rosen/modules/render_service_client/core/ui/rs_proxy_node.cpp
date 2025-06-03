@@ -41,12 +41,6 @@ RSProxyNode::SharedPtr RSProxyNode::Create(NodeId targetNodeId, std::string name
     std::unique_ptr<RSCommand> command = std::make_unique<RSProxyNodeCreate>(proxyNodeId, targetNodeId);
     transactionProxy->AddCommand(command, node->IsUniRenderEnabled());
 
-    // create proxy node in RS even if uni render not enabled.
-    if (!node->IsUniRenderEnabled()) {
-        std::unique_ptr<RSCommand> command = std::make_unique<RSProxyNodeCreate>(proxyNodeId, targetNodeId);
-        transactionProxy->AddCommand(command, true);
-    }
-
     ROSEN_LOGD("RSProxyNode::Create, target node id:%{public}" PRIu64 ", name %s proxy node id %{public}" PRIu64,
         node->GetId(), node->GetName().c_str(), proxyNodeId);
 
@@ -66,12 +60,6 @@ RSProxyNode::~RSProxyNode()
     // destroy remote RSProxyRenderNode, NOT the target node.
     std::unique_ptr<RSCommand> command = std::make_unique<RSBaseNodeDestroy>(proxyNodeId_);
     transactionProxy->AddCommand(command, IsUniRenderEnabled());
-
-    // destroy corresponding RSProxyRenderNode in RS even if uni render not enabled.
-    if (!IsUniRenderEnabled()) {
-        command = std::make_unique<RSBaseNodeDestroy>(proxyNodeId_);
-        transactionProxy->AddCommand(command, true);
-    }
 
     ROSEN_LOGD("RSProxyNode::~RSProxyNode, id:%{public}" PRIu64, GetId());
 }

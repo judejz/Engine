@@ -63,8 +63,6 @@ public:
     bool HasUIRunningAnimation();
     void FlushAnimationStartTime(uint64_t timeStamp);
 
-    void SetAppFreeze(bool isAppFreeze);
-
     void SetRequestVsyncCallback(const std::function<void()>& callback);
 
     static void PostFrameRateTask(const std::function<void()>& task);
@@ -102,9 +100,7 @@ private:
     int surfaceHeight_ = 0;
     std::string cacheDir_;
     static std::function<void()> requestVsyncCallback_;
-    bool isHgmConfigChangeCallbackReg_ = false;
 
-    friend class RSApplicationAgentImpl;
     friend class RSRenderThread;
     friend class RSImplicitAnimator;
 };

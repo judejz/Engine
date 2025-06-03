@@ -70,9 +70,6 @@ void RSProxyRenderNode::SetContextMatrix(const std::optional<Drawing::Matrix>& m
         target->SetContextMatrix(matrix, false);
         return;
     }
-    // send a Command
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetContextMatrix>(targetId_, matrix);
-    SendCommandFromRT(command, GetId());
 }
 
 void RSProxyRenderNode::SetContextAlpha(float alpha)
@@ -85,9 +82,6 @@ void RSProxyRenderNode::SetContextAlpha(float alpha)
         target->SetContextAlpha(alpha, false);
         return;
     }
-    // send a Command
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetContextAlpha>(targetId_, alpha);
-    SendCommandFromRT(command, GetId());
 }
 
 void RSProxyRenderNode::SetContextClipRegion(const std::optional<Drawing::Rect>& clipRegion)
@@ -100,9 +94,6 @@ void RSProxyRenderNode::SetContextClipRegion(const std::optional<Drawing::Rect>&
         target->SetContextClipRegion(clipRegion, false);
         return;
     }
-    // send a Command
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetContextClipRegion>(targetId_, clipRegion);
-    SendCommandFromRT(command, GetId());
 }
 
 void RSProxyRenderNode::ResetContextVariableCache()

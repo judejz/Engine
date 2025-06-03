@@ -40,10 +40,8 @@ public:
 
     void AddCommand(std::unique_ptr<RSCommand>& command, bool isRenderServiceCommand = false,
                     FollowType followType = FollowType::NONE, NodeId nodeId = 0);
-    void AddCommandFromRT(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType = FollowType::FOLLOW_TO_PARENT);
 
     void FlushImplicitTransaction(uint64_t timestamp = 0, const std::string& abilityName = "");
-    void FlushImplicitTransactionFromRT(uint64_t timestamp);
 
     void ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask>& task, bool isRenderServiceTask = false);
 
@@ -79,21 +77,13 @@ private:
     RSTransactionProxy& operator=(const RSTransactionProxy&&) = delete;
 
     void AddCommonCommand(std::unique_ptr<RSCommand>& command);
-    void AddRemoteCommand(std::unique_ptr<RSCommand>& command, NodeId nodeId, FollowType followType);
 
     // Command Transaction Triggered by UI Thread.
     std::mutex mutex_;
     std::unique_ptr<RSTransactionData> implicitCommonTransactionData_{std::make_unique<RSTransactionData>()};
-    std::unique_ptr<RSTransactionData> implicitRemoteTransactionData_{std::make_unique<RSTransactionData>()};
 
     std::stack<std::unique_ptr<RSTransactionData>> implicitCommonTransactionDataStack_;
-    std::stack<std::unique_ptr<RSTransactionData>> implicitRemoteTransactionDataStack_;
 
-    // Command Transaction Triggered by Render Thread which is definitely send to Render Service.
-    std::mutex mutexForRT_;
-    std::unique_ptr<RSTransactionData> implicitTransactionDataFromRT_{std::make_unique<RSTransactionData>()};
-
-    std::shared_ptr<RSIRenderClient> renderServiceClient_ = RSIRenderClient::CreateRenderServiceClient();
     std::unique_ptr<RSIRenderClient> renderThreadClient_ = nullptr;
     uint64_t timestamp_ = 0;
     static std::once_flag flag_;

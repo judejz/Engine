@@ -242,7 +242,6 @@
       zipCloseFileInZip;
       "OHOS::IncludeTrailingPathDelimiter(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&)";
       "OHOS::IncludeTrailingPathDelimiter(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)";
-      OHOS::Rosen::RSRenderServiceClient::*;
       OHOS::Rosen::DisplayInfo::*;
       HiLogIsLoggable;
       OHOS::HiviewDFX::HiLog::*;
