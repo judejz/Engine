@@ -94,11 +94,6 @@ protected:
         auto transactionProxy = RSTransactionProxy::GetInstance();
         if (transactionProxy != nullptr) {
             transactionProxy->AddCommand(command, node->IsRenderServiceNode());
-            if (node->NeedForcedSendToRemote()) {
-                std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSUpdatePropertyDrawCmdList>(
-                    node->GetId(), drawCmdList, property_->id_, UPDATE_TYPE_OVERWRITE);
-                transactionProxy->AddCommand(commandForRemote, true, node->GetFollowType(), node->GetId());
-            }
         }
     }
 private:
@@ -153,11 +148,6 @@ protected:
         auto transactionProxy = RSTransactionProxy::GetInstance();
         if (transactionProxy != nullptr) {
             transactionProxy->AddCommand(command, node->IsRenderServiceNode());
-            if (node->NeedForcedSendToRemote()) {
-                std::unique_ptr<RSCommand> commandForRemote = std::make_unique<RSUpdatePropertyDrawingMatrix>(
-                    node->GetId(), matrix, property_->id_, UPDATE_TYPE_OVERWRITE);
-                transactionProxy->AddCommand(commandForRemote, true, node->GetFollowType(), node->GetId());
-            }
         }
     }
 };

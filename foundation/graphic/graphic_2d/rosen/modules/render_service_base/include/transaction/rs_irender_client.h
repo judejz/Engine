@@ -38,7 +38,6 @@ public:
     virtual void CommitTransaction(std::unique_ptr<RSTransactionData>& transactionData) = 0;
     virtual void ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask>& task) {}
 
-    static RSB_EXPORT std::shared_ptr<RSIRenderClient> CreateRenderServiceClient();
     static RSB_EXPORT std::unique_ptr<RSIRenderClient> CreateRenderThreadClient();
 };
 

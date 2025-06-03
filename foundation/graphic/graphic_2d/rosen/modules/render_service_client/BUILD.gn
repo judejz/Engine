@@ -107,7 +107,6 @@ template("render_service_client_source_set") {
       "core/pipeline/rs_render_thread_visitor.cpp",
 
       #transaction
-      "core/transaction/rs_application_agent_impl.cpp",
       "core/transaction/rs_interfaces.cpp",
       "core/transaction/rs_render_thread_client.cpp",
       "core/transaction/rs_sync_transaction_controller.cpp",

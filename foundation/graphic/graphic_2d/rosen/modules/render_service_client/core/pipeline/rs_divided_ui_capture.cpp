@@ -261,12 +261,6 @@ void RSDividedUICapture::RSDividedUICaptureVisitor::ProcessSurfaceRenderNode(RSS
         return;
     }
     std::shared_ptr<RSOffscreenRenderCallback> callback = std::make_shared<RSOffscreenRenderCallback>();
-    auto renderServiceClient = std::make_unique<RSRenderServiceClient>();
-    RSSurfaceCaptureConfig captureConfig;
-    captureConfig.scaleX = scaleX_;
-    captureConfig.scaleY = scaleY_;
-    captureConfig.captureType = SurfaceCaptureType::UICAPTURE;
-    renderServiceClient->TakeSurfaceCapture(node.GetId(), callback, captureConfig);
     std::shared_ptr<Media::PixelMap> pixelMap = callback->GetResult(MAX_WAIT_TIME);
     if (pixelMap == nullptr) {
         ROSEN_LOGE("RSDividedUICaptureVisitor::TakeLocalCapture failed to get pixelmap, return nullptr!");

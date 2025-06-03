@@ -71,17 +71,7 @@ bool RSCanvasDrawingNode::GetBitmap(Drawing::Bitmap& bitmap,
     std::shared_ptr<Drawing::DrawCmdList> drawCmdList, const Drawing::Rect* rect)
 {
     if (IsUniRenderEnabled()) {
-        auto renderServiceClient =
-            std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-        if (renderServiceClient == nullptr) {
-            ROSEN_LOGE("RSCanvasDrawingNode::GetBitmap renderServiceClient is nullptr!");
-            return false;
-        }
-        bool ret = renderServiceClient->GetBitmap(GetId(), bitmap);
-        if (!ret) {
-            ROSEN_LOGE("RSCanvasDrawingNode::GetBitmap GetBitmap failed");
-            return ret;
-        }
+        return false;
     } else {
         auto node =
             RSRenderThread::Instance().GetContext().GetNodeMap().GetRenderNode<RSCanvasDrawingRenderNode>(GetId());
@@ -117,17 +107,7 @@ bool RSCanvasDrawingNode::GetPixelmap(std::shared_ptr<Media::PixelMap> pixelmap,
         return false;
     }
     if (IsUniRenderEnabled()) {
-        auto renderServiceClient =
-            std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-        if (renderServiceClient == nullptr) {
-            ROSEN_LOGE("RSCanvasDrawingNode::GetPixelmap: renderServiceClient is nullptr!");
-            return false;
-        }
-        bool ret = renderServiceClient->GetPixelmap(GetId(), pixelmap, rect, drawCmdList);
-        if (!ret || !pixelmap) {
-            ROSEN_LOGD("RSCanvasDrawingNode::GetPixelmap: GetPixelmap failed");
-            return false;
-        }
+        return false;
     } else {
         auto node =
             RSRenderThread::Instance().GetContext().GetNodeMap().GetRenderNode<RSCanvasDrawingRenderNode>(GetId());

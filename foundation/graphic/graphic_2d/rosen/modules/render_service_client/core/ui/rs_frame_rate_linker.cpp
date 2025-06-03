@@ -90,7 +90,6 @@ void RSFrameRateLinker::UpdateFrameRateRangeImme(const FrameRateRange& range, in
     if (currentRange_ != range || currAnimatorExpectedFrameRate_ != animatorExpectedFrameRate) {
         currentRange_ = range;
         currAnimatorExpectedFrameRate_ = animatorExpectedFrameRate;
-        RSInterfaces::GetInstance().SyncFrameRateRange(GetId(), range, animatorExpectedFrameRate);
     }
 }
 

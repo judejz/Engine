@@ -32,7 +32,7 @@ RSVsyncClientOhos::RSVsyncClientOhos()
     static int sequence = 0;
     std::string name = "RSVsyncClientOhos";
     name += "_" + std::to_string(GetRealPid()) + "_" + std::to_string(sequence);
-    auto rsClient = std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
+    auto rsClient = RSIRenderClient::CreateRenderServiceClient();
     while (receiver_ == nullptr) {
         receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
     }

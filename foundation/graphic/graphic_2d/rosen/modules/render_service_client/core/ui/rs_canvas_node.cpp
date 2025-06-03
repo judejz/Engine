@@ -148,19 +148,6 @@ float RSCanvasNode::GetPaintHeight() const
     return frame.w_ <= 0.f ? GetStagingProperties().GetBounds().w_ : frame.w_;
 }
 
-void RSCanvasNode::SetFreeze(bool isFreeze)
-{
-    if (!IsUniRenderEnabled()) {
-        ROSEN_LOGE("SetFreeze is not supported in separate render");
-        return;
-    }
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSetFreeze>(GetId(), isFreeze);
-    auto transactionProxy = RSTransactionProxy::GetInstance();
-    if (transactionProxy != nullptr) {
-        transactionProxy->AddCommand(command, true);
-    }
-}
-
 void RSCanvasNode::SetHDRPresent(bool hdrPresent)
 {
     hdrPresent_ = hdrPresent;

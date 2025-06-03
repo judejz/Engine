@@ -82,10 +82,6 @@ void RSRootNode::AttachRSSurfaceNode(std::shared_ptr<RSSurfaceNode> surfaceNode)
         std::unique_ptr<RSCommand> command = std::make_unique<RSRootNodeAttachRSSurfaceNode>(GetId(),
             surfaceNode->GetId());
         transactionProxy->AddCommand(command, false);
-    } else {
-        std::unique_ptr<RSCommand> command = std::make_unique<RSRootNodeAttachToUniSurfaceNode>(GetId(),
-            surfaceNode->GetId());
-        transactionProxy->AddCommand(command, true);
     }
 }
 

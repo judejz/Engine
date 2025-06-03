@@ -23,7 +23,6 @@
 #include "animation/rs_animation_fraction.h"
 #include "command/rs_surface_node_command.h"
 #include "common/rs_background_thread.h"
-#include "delegate/rs_functional_delegate.h"
 #include "pipeline/rs_draw_cmd_list.h"
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_render_node_map.h"
@@ -318,7 +317,7 @@ void RSRenderThread::RenderLoop()
     std::string name = "RSRenderThread_" + std::to_string(GetRealPid());
     runner_ = AppExecFwk::EventRunner::Create(false);
     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
-    auto rsClient = std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
+    auto rsClient = RSRenderServiceClient::CreateRenderServiceClient();
     receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
     if (receiver_ == nullptr) {
         ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");

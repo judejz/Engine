@@ -384,12 +384,6 @@ void RSSurfaceRenderNode::OnTreeStateChanged()
                 surfaceNode->UpdateAbilityNodeIds(GetId(), IsOnTheTree());
             }
         }
-    } else if (IsHardwareEnabledType() && RSUniRenderJudgement::IsUniRender()) {
-        if (auto instanceRootNode = GetInstanceRootNode()) {
-            if (auto surfaceNode = instanceRootNode->ReinterpretCastTo<RSSurfaceRenderNode>()) {
-                surfaceNode->UpdateChildHardwareEnabledNode(GetId(), IsOnTheTree());
-            }
-        }
     }
     OnSubSurfaceChanged();
 
@@ -638,8 +632,6 @@ void RSSurfaceRenderNode::ProcessAnimatePropertyAfterChildren(RSPaintFilterCanva
 
 void RSSurfaceRenderNode::SetContextBounds(const Vector4f bounds)
 {
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetBounds>(GetId(), bounds);
-    SendCommandFromRT(command, GetId());
 }
 
 const std::shared_ptr<RSDirtyRegionManager>& RSSurfaceRenderNode::GetDirtyManager() const
@@ -704,9 +696,6 @@ void RSSurfaceRenderNode::SetContextMatrix(const std::optional<Drawing::Matrix>&
     if (!sendMsg) {
         return;
     }
-    // send a Command
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetContextMatrix>(GetId(), matrix);
-    SendCommandFromRT(command, GetId());
 }
 
 void RSSurfaceRenderNode::SetContextAlpha(float alpha, bool sendMsg)
@@ -721,9 +710,6 @@ void RSSurfaceRenderNode::SetContextAlpha(float alpha, bool sendMsg)
     if (!sendMsg) {
         return;
     }
-    // send a Command
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetContextAlpha>(GetId(), alpha);
-    SendCommandFromRT(command, GetId());
 }
 
 void RSSurfaceRenderNode::SetContextClipRegion(const std::optional<Drawing::Rect>& clipRegion, bool sendMsg)
@@ -739,8 +725,8 @@ void RSSurfaceRenderNode::SetContextClipRegion(const std::optional<Drawing::Rect
         return;
     }
     // send a Command
-    std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetContextClipRegion>(GetId(), clipRegion);
-    SendCommandFromRT(command, GetId());
+    // std::unique_ptr<RSCommand> command = std::make_unique<RSSurfaceNodeSetContextClipRegion>(GetId(), clipRegion);
+    // SendCommandFromRT(command, GetId());
 }
 void RSSurfaceRenderNode::SetBootAnimation(bool isBootAnimation)
 {
@@ -1161,26 +1147,6 @@ void RSSurfaceRenderNode::SetNotifyRTBufferAvailable(bool isNotifyRTBufferAvaila
 void RSSurfaceRenderNode::ConnectToNodeInRenderService()
 {
     ROSEN_LOGI("RSSurfaceRenderNode::ConnectToNodeInRenderService nodeId = %{public}" PRIu64, GetId());
-    auto renderServiceClient =
-        std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient());
-    if (renderServiceClient != nullptr) {
-        renderServiceClient->RegisterBufferAvailableListener(
-            GetId(), [weakThis = weak_from_this()]() {
-                auto node = RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(weakThis.lock());
-                if (node == nullptr) {
-                    return;
-                }
-                node->NotifyRTBufferAvailable(node->GetIsTextureExportNode());
-            }, true);
-        renderServiceClient->RegisterBufferClearListener(
-            GetId(), [weakThis = weak_from_this()]() {
-                auto node = RSBaseRenderNode::ReinterpretCast<RSSurfaceRenderNode>(weakThis.lock());
-                if (node == nullptr) {
-                    return;
-                }
-                node->SetNotifyRTBufferAvailable(false);
-            });
-    }
 }
 
 void RSSurfaceRenderNode::NotifyRTBufferAvailable(bool isTextureExportNode)

@@ -229,7 +229,6 @@ void JankFrameReport::StartRecord(const std::string& pageUrl)
 
 void JankFrameReport::FlushRecord()
 {
-    Rosen::RSInterfaces::GetInstance().ReportJankStats();
     if (needReport_) {
         LOGI("%{public}s", std::string("jank report,pageUrl:")
                                .append(pageUrl_)

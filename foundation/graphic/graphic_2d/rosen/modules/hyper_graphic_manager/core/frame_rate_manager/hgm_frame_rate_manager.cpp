@@ -125,10 +125,10 @@ void HgmFrameRateManager::RegisterCoreCallbacksAndInitController(sptr<VSyncContr
             appController->SetPhaseOffset(0);
             CreateVSyncGenerator()->SetVSyncMode(VSYNC_MODE_LTPO);
         } else {
-            if (RSUniRenderJudgement::IsUniRender()) {
-                rsController->SetPhaseOffset(UNI_RENDER_VSYNC_OFFSET);
-                appController->SetPhaseOffset(UNI_RENDER_VSYNC_OFFSET);
-            }
+            // if (RSUniRenderJudgement::IsUniRender()) {
+            //     rsController->SetPhaseOffset(UNI_RENDER_VSYNC_OFFSET);
+            //     appController->SetPhaseOffset(UNI_RENDER_VSYNC_OFFSET);
+            // }
             CreateVSyncGenerator()->SetVSyncMode(VSYNC_MODE_LTPS);
         }
     });
