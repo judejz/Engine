@@ -16,6 +16,8 @@ set -e
 script_path=$(cd $(dirname $0);pwd)
 code_dir=$(dirname ${script_path})
 
+python3 ${script_path}/download_third_party.py
+
 if [[ "${@}" =~ "--tool-repo" && -f "${code_dir}/prebuilts.sh" ]]; then
     # prebuilts.sh should be a symbolic link to a prebuilts_download.sh created by oneself.
     bash ${code_dir}/prebuilts.sh $@
