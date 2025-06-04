@@ -30,7 +30,7 @@ if (product_name == "ohos-sdk") {
   }
 } else if (product_name == "keels") {
   group("arkui_targets") {
-    deps = [ "//build/build_plugins/sdk:arkui_cross_sdk" ]
+    deps = []
   }
 } else {
   group("make_all") {
@@ -65,7 +65,6 @@ if (product_name == "ohos-sdk") {
     if (!is_llvm_build) {
       deps = [
         "$root_build_dir/build_configs:parts_test",
-        "//test/testfwk/developer_test:make_temp_test",
       ]
     }
   }
