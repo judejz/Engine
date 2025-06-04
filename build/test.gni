@@ -210,7 +210,6 @@ template("ohos_performancetest") {
       deps += invoker.deps
     }
     deps += [
-      "//test/testfwk/developer_test/aw/cxx/hwext:performance_test_static",
       "//third_party/googletest:gtest_main",
     ]
   }
@@ -238,9 +237,6 @@ template("ohos_distributedtest") {
     if (defined(invoker.deps)) {
       deps += invoker.deps
     }
-    deps += [
-      "//test/testfwk/developer_test/aw/cxx/distributed:distributedtest_lib",
-    ]
   }
 }
 
