@@ -25,51 +25,51 @@
 - (instancetype)initArkUIXPluginRegistry:(PluginContext *)pluginContext;
 
 /**
- * add a ArkUI-X plugin to ArkUI-X PluginRegistry.
+ * add a Keels plugin to Keels PluginRegistry.
  *
  * @param name name the full class name of the plugin.
  */
 - (void)registryPlugin:(NSString *)name;
 
 /**
- * add ArkUI-X plugins to ArkUI-X PluginRegistry.
+ * add Keels plugins to Keels PluginRegistry.
  *
- * @param pluginList A set of ArkUI-X plugins that need to be added.
+ * @param pluginList A set of Keels plugins that need to be added.
  */
 - (void)registryPlugins:(NSArray *)pluginList;
 
 /**
- * remove a ArkUI-X plugin from ArkUI-X PluginRegistry.
+ * remove a Keels plugin from Keels PluginRegistry.
  *
  * @param name name the full class name of the plugin.
  */
 - (void)unRegistryPlugin:(NSString *)name;
 
 /**
- * remove ArkUI-X plugins to ArkUI-X PluginRegistry.
+ * remove Keels plugins to Keels PluginRegistry.
  *
- * @param pluginList A set of ArkUI-X plugins that need to be removed.
+ * @param pluginList A set of Keels plugins that need to be removed.
  */
 - (void)unRegistryPlugins:(NSArray *)pluginList;
 
 /**
- * remove all plugins ArkUI-X from PluginRegistry.
+ * remove all plugins Keels from PluginRegistry.
  */
 - (void)unRegistryAllPlugins;
 
 /**
- * Check whether a ArkUI-X plugin has been added to ArkUI-X PluginRegistry.
+ * Check whether a Keels plugin has been added to Keels PluginRegistry.
  *
  * @param name the full class name of the plugin.
- * @return return true if the plugin has been added to ArkUI-X PluginRegistry.
+ * @return return true if the plugin has been added to Keels PluginRegistry.
  */
 - (Boolean)hasPlugin:(NSString *)name;
 
 /**
- * get a ArkUI-X plugin instance that has been added to ArkUI-X PluginRegistry.
+ * get a Keels plugin instance that has been added to Keels PluginRegistry.
  *
  * @param name the full class name of the plugin.
- * @return return plugin if the plugin has been added to ArkUI-X PluginRegistry.
+ * @return return plugin if the plugin has been added to Keels PluginRegistry.
  */
 - (id<IArkUIXPlugin>)getPlugin:(NSString *)name;
 

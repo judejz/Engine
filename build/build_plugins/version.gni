@@ -11,7 +11,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# ArkUI-X version
+# Keels version
 declare_args() {
   keels_sdk_version = "5.0.1.113"
   keels_api_version = "14"
@@ -22,12 +22,12 @@ declare_args() {
   keels_platform_version = "4.0.0"
 }
 
-# ArkUI-X SDK version
+# Keels SDK version
 declare_args() {
   keels_current_sdk_version = keels_sdk_version
 }
 
-# ArkUI-X NDK version
+# Keels NDK version
 declare_args() {
   keels_current_ndk_version = keels_current_sdk_version
 }

@@ -1,8 +1,8 @@
-# ArkUI-X应用框架适配层
+# Keels应用框架适配层
 
 ## 简介
 
-ArkUI-X 应用框架（AppFramework）适配层是在不同平台上模拟OpenHarmony应用框架的运行环境，将应用的生命周期以及开发模型适配到对应的系统平台上，确保应用的开发模式保持兼容。
+Keels 应用框架（AppFramework）适配层是在不同平台上模拟OpenHarmony应用框架的运行环境，将应用的生命周期以及开发模型适配到对应的系统平台上，确保应用的开发模式保持兼容。
 
 应用框架适配层主要包含以下模块：
 - AbilityRuntime：Ability基础运行环境，提供Stage模型的基础能力

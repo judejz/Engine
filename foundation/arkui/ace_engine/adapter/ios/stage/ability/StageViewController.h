@@ -64,7 +64,7 @@
 - (BOOL)processBackPress;
 
 /**
- * add ArkUI-X plugin to list for registry.
+ * add Keels plugin to list for registry.
  * @param pluginName the full class name of the plugin.
  * @since 11
  */

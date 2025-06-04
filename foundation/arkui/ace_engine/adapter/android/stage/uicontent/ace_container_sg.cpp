@@ -143,7 +143,7 @@ void AceContainerSG::Destroy()
             uiTask();
             LOGI("AceContainerSG::Destroy pipelineContext_ end");
         } else {
-            taskExecutor_->PostTask(uiTask, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGDestroyPipeline");
+            taskExecutor_->PostTask(uiTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyPipeline");
         }
 
         if (isSubContainer_) {
@@ -168,7 +168,7 @@ void AceContainerSG::Destroy()
             jsTask();
             LOGI("AceContainerSG::Destroy frontend end");
 	} else {
-            taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGDestroyFrontend");
+            taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyFrontend");
         }
     }
     // Clear the data of this container
@@ -263,7 +263,7 @@ void AceContainerSG::InitializeCallback()
                 context->OnTouchEvent(event);
                 context->NotifyDispatchTouchEventDismiss(event);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGTouchEventCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGTouchEventCallback");
     };
     aceView_->RegisterTouchEventCallback(touchEventCallback);
 
@@ -277,7 +277,7 @@ void AceContainerSG::InitializeCallback()
         AceEngine::Get().BuriedBomb(instanceId, bombId);
         AceEngine::Get().DefusingBomb(instanceId);
         context->GetTaskExecutor()->PostSyncTask([context, event, &result]() { result = context->OnKeyEvent(event); },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGKeyEventCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGKeyEventCallback");
         return result;
     };
     aceView_->RegisterKeyEventCallback(keyEventCallback);
@@ -297,7 +297,7 @@ void AceContainerSG::InitializeCallback()
                 CHECK_NULL_VOID(context);
                 context->OnMouseEvent(event);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGMouseEventCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGMouseEventCallback");
     };
     aceView_->RegisterMouseEventCallback(mouseEventCallback);
 
@@ -308,7 +308,7 @@ void AceContainerSG::InitializeCallback()
         ContainerScope scope(instanceId);
         context->GetTaskExecutor()->PostSyncTask(
             [context, event, &result]() { result = context->OnRotationEvent(event); }, TaskExecutor::TaskType::UI,
-            "ArkUI-XAceContainerSGRotationEventCallback");
+            "KeelsAceContainerSGRotationEventCallback");
         return result;
     };
     aceView_->RegisterRotationEventCallback(rotationEventCallback);
@@ -333,7 +333,7 @@ void AceContainerSG::InitializeCallback()
             task();
         } else {
             context->GetTaskExecutor()->PostTask(
-                task, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGViewChangeCallback");
+                task, TaskExecutor::TaskType::UI, "KeelsAceContainerSGViewChangeCallback");
         }
     };
     aceView_->RegisterViewChangeCallback(viewChangeCallback);
@@ -349,7 +349,7 @@ void AceContainerSG::InitializeCallback()
                 CHECK_NULL_VOID(context);
                 context->OnSurfacePositionChanged(posX, posY);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGViewPositionChangeCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGViewPositionChangeCallback");
     };
     aceView_->RegisterViewPositionChangeCallback(viewPositionChangeCallback);
 
@@ -364,7 +364,7 @@ void AceContainerSG::InitializeCallback()
                 CHECK_NULL_VOID(context);
                 context->OnSurfaceDensityChanged(density);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGDensityChangeCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGDensityChangeCallback");
     };
     aceView_->RegisterDensityChangeCallback(densityChangeCallback);
 
@@ -379,7 +379,7 @@ void AceContainerSG::InitializeCallback()
                 CHECK_NULL_VOID(context);
                 context->OnSystemBarHeightChanged(statusBar, navigationBar);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGSytemBarHeighChangeCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGSytemBarHeighChangeCallback");
     };
     aceView_->RegisterSystemBarHeightChangeCallback(systemBarHeightChangeCallback);
 
@@ -394,7 +394,7 @@ void AceContainerSG::InitializeCallback()
                 CHECK_NULL_VOID(context);
                 context->OnSurfaceDestroyed();
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGSurfaceDestroyCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGSurfaceDestroyCallback");
     };
     aceView_->RegisterSurfaceDestroyCallback(surfaceDestroyCallback);
 
@@ -409,7 +409,7 @@ void AceContainerSG::InitializeCallback()
                 CHECK_NULL_VOID(context);
                 context->OnIdle(deadline);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGIdleCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGIdleCallback");
     };
     aceView_->RegisterIdleCallback(idleCallback);
 
@@ -423,7 +423,7 @@ void AceContainerSG::InitializeCallback()
                 CHECK_NULL_VOID(context);
                 context->NotifyOnPreDraw();
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGPreDrawCallback");
+            TaskExecutor::TaskType::UI, "KeelsAceContainerSGPreDrawCallback");
     };
     aceView_->RegisterPreDrawCallback(preDrawCallback);
 
@@ -440,7 +440,7 @@ void AceContainerSG::InitializeCallback()
             callback();
             return;
         }
-        taskExecutor->PostTask(callback, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerDragEvent", PriorityType::VIP);
+        taskExecutor->PostTask(callback, TaskExecutor::TaskType::UI, "KeelsAceContainerDragEvent", PriorityType::VIP);
     };
     aceView_->RegisterDragEventCallback(dragEventCallback);
 }
@@ -467,7 +467,7 @@ void AceContainerSG::InitializeFinishEventHandler(int32_t instanceId)
                 CHECK_NULL_VOID(container);
                 container->OnFinish();
             },
-            TaskExecutor::TaskType::PLATFORM, "ArkUI-XAceContainerSGFinishEventHandler");
+            TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGFinishEventHandler");
     };
     pipelineContext_->SetFinishEventHandler(finishEventHandler);
 }
@@ -488,7 +488,7 @@ void AceContainerSG::InitializeStatusBarEventHandler(int32_t instanceId)
                     container->platformEventCallback_->OnStatusBarBgColorChanged(color);
                 }
             },
-            TaskExecutor::TaskType::PLATFORM, "ArkUI-XAceContainerSGStatusBarEventHandler");
+            TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGStatusBarEventHandler");
     };
     pipelineContext_->SetStatusBarEventHandler(setStatusBarEventHandler);
 }
@@ -528,7 +528,7 @@ void AceContainerSG::DispatchPluginError(int32_t callbackId, int32_t errorCode, 
             CHECK_NULL_VOID(front);
             front->TransferJsPluginGetError(callbackId, errorCode, std::move(errorMessage));
         },
-        TaskExecutor::TaskType::BACKGROUND, "ArkUI-XAceContainerSGDispatchPluginError");
+        TaskExecutor::TaskType::BACKGROUND, "KeelsAceContainerSGDispatchPluginError");
 }
 
 bool AceContainerSG::Dump(const std::vector<std::string>& params, std::vector<std::string>& info)
@@ -757,7 +757,7 @@ void AceContainerSG::InitThemeManager()
         initThemeManagerTask();
     } else {
         taskExecutor_->PostTask(
-            initThemeManagerTask, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGInitThemeManager");
+            initThemeManagerTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGInitThemeManager");
     }
 }
 
@@ -780,7 +780,7 @@ void AceContainerSG::SetupRootElement()
         setupRootElementTask();
     } else {
         taskExecutor_->PostTask(
-            setupRootElementTask, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGSetupRootElement");
+            setupRootElementTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGSetupRootElement");
     }
 }
 
@@ -798,7 +798,7 @@ void AceContainerSG::TriggerGarbageCollection()
 {
     ContainerScope scope(instanceId_);
     taskExecutor_->PostTask(
-        [] { PurgeMallocCache(); }, TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGTriggerGarbageCollectionUI");
+        [] { PurgeMallocCache(); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGTriggerGarbageCollectionUI");
     taskExecutor_->PostTask(
         [frontend = WeakPtr<Frontend>(frontend_)]() {
             auto frontendRef = frontend.Upgrade();
@@ -807,7 +807,7 @@ void AceContainerSG::TriggerGarbageCollection()
             }
             PurgeMallocCache();
         },
-        TaskExecutor::TaskType::JS, "ArkUI-XAceContainerSGTriggerGarbageCollectionJS");
+        TaskExecutor::TaskType::JS, "KeelsAceContainerSGTriggerGarbageCollectionJS");
 }
 
 void AceContainerSG::NotifyFontNodes()
@@ -895,7 +895,7 @@ void AceContainerSG::OnShow(int32_t instanceId)
             pipelineBase->OnShow();
             pipelineBase->SetForegroundCalled(true);
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGOnShow");
+        TaskExecutor::TaskType::UI, "KeelsAceContainerSGOnShow");
 }
 
 void AceContainerSG::OnHide(int32_t instanceId)
@@ -922,7 +922,7 @@ void AceContainerSG::OnHide(int32_t instanceId)
             CHECK_NULL_VOID(pipelineContext);
             pipelineContext->OnHide();
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGOnHide");
+        TaskExecutor::TaskType::UI, "KeelsAceContainerSGOnHide");
 }
 
 void AceContainerSG::OnActive(int32_t instanceId)
@@ -944,7 +944,7 @@ void AceContainerSG::OnActive(int32_t instanceId)
             CHECK_NULL_VOID(pipelineContext);
             pipelineContext->WindowFocus(true);
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGOnActive");
+        TaskExecutor::TaskType::UI, "KeelsAceContainerSGOnActive");
 }
 
 void AceContainerSG::OnInactive(int32_t instanceId)
@@ -967,7 +967,7 @@ void AceContainerSG::OnInactive(int32_t instanceId)
             CHECK_NULL_VOID(pipelineContext);
             pipelineContext->WindowFocus(false);
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XAceContainerSGOnInactive");
+        TaskExecutor::TaskType::UI, "KeelsAceContainerSGOnInactive");
 }
 
 void AceContainerSG::OnConfigurationUpdated(int32_t instanceId, const std::string& configuration)
@@ -1014,10 +1014,10 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     auto taskExecutor = container->GetTaskExecutor();
     if (taskExecutor) {
         taskExecutor->PostSyncTask([] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI,
-            "ArkUI-XAceContainerSGDestroyContainerWaitUI");
+            "KeelsAceContainerSGDestroyContainerWaitUI");
     }
     taskExecutor->PostSyncTask([] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS,
-            "ArkUI-XAceContainerSGDestroyContainerWaitJS");
+            "KeelsAceContainerSGDestroyContainerWaitJS");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
         LOGI("Remove on Platform thread...");
@@ -1031,7 +1031,7 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
         removeContainerTask();
     } else {
         taskExecutor->PostTask(
-            removeContainerTask, TaskExecutor::TaskType::PLATFORM, "ArkUI-XAceContainerSGDestroyContainer");
+            removeContainerTask, TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGDestroyContainer");
     }
 }
 
@@ -1087,7 +1087,7 @@ bool AceContainerSG::MaybeRelease()
     } else {
         LOGI("Post Destroy AceContainer Task to PLATFORM thread.");
         return !taskExecutor_->PostTask(
-            [this] { delete this; }, TaskExecutor::TaskType::PLATFORM, "ArkUI-XAceContainerSGMaybeRelease");
+            [this] { delete this; }, TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGMaybeRelease");
     }
 }
 

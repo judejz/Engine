@@ -25,7 +25,7 @@ void VibratorImpl::Vibrate(int32_t duration)
 {
     if (taskExecutor_) {
         taskExecutor_->PostTask([duration] { VibratorJni::Vibrate(duration); }, TaskExecutor::TaskType::PLATFORM,
-            "ArkUI-XVibratorImplVibrateInt");
+            "KeelsVibratorImplVibrateInt");
     }
 }
 
@@ -33,7 +33,7 @@ void VibratorImpl::Vibrate(const std::string& effectId)
 {
     if (taskExecutor_) {
         taskExecutor_->PostTask([effectId] { VibratorJni::Vibrate(effectId); }, TaskExecutor::TaskType::PLATFORM,
-            "ArkUI-XVibratorImplVibrateString");
+            "KeelsVibratorImplVibrateString");
     }
 }
 
