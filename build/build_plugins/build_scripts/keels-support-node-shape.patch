@@ -1,7 +1,7 @@
 From 5a93f29c25c3f274ecbb820211b3bc22296d27ee Mon Sep 17 00:00:00 2001
 From: txzhang94 <zhangtianxiang4@huawei.com>
 Date: Sat, 26 Oct 2024 03:06:33 +0000
-Subject: [PATCH] Fix jsi_view_register_impl_ng.cpp to support ArkUI-X
+Subject: [PATCH] Fix jsi_view_register_impl_ng.cpp to support Keels
 
 Signed-off-by: txzhang94 <zhangtianxiang4@huawei.com>
 Change-Id: I81026b9f971594c0d4b545f6006449809b418d83

@@ -15,15 +15,15 @@
 package ohos.ace.adapter;
 
 /**
- * ArkUI-X plugin.
+ * Keels plugin.
  * 
- * Interface to be implemented by all ArkUI-X plugins.
+ * Interface to be implemented by all Keels plugins.
  * 
  * @since 11
  */
 public interface IArkUIXPlugin {
     /**
-     * ArkUI-X plugin registry callback, called at registry.
+     * Keels plugin registry callback, called at registry.
      * 
      * @param pluginContext provides the resources that the plugin might need.
      * @since 11
@@ -31,7 +31,7 @@ public interface IArkUIXPlugin {
     void onRegistry(PluginContext pluginContext);
 
     /**
-     * ArkUI-X plugin unregistry callback, called at unregistry.
+     * Keels plugin unregistry callback, called at unregistry.
      * 
      * @since 11
      */

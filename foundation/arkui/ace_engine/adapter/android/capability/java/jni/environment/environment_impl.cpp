@@ -26,7 +26,7 @@ std::string EnvironmentImpl::GetAccessibilityEnabled()
     std::string result;
     if (taskExecutor_) {
         taskExecutor_->PostSyncTask([&result] { result = EnvironmentJni::GetAccessibilityEnabled(); },
-            TaskExecutor::TaskType::JS, "ArkUI-XEnvironmentImplGetAccessibilityEnabled");
+            TaskExecutor::TaskType::JS, "KeelsEnvironmentImplGetAccessibilityEnabled");
     }
     return result;
 }

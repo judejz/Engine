@@ -32,7 +32,7 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
     }
 
     /**
-     * add a ArkUI-X plugin to ArkUI-X PluginRegistry.
+     * add a Keels plugin to Keels PluginRegistry.
      *
      * @param name The full class name includes the package name of the plugin.
      */
@@ -64,9 +64,9 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
     }
 
     /**
-     * add ArkUI-X plugins to ArkUI-X PluginRegistry.
+     * add Keels plugins to Keels PluginRegistry.
      *
-     * @param pluginList A set of ArkUI-X plugins that need to be added.
+     * @param pluginList A set of Keels plugins that need to be added.
      */
     public void registryPlugins(Set<String> pluginList) {
         for (String pluginName : pluginList) {
@@ -75,7 +75,7 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
     }
 
     /**
-     * remove a ArkUI-X plugin frome ArkUI-X PluginRegistry.
+     * remove a Keels plugin frome Keels PluginRegistry.
      *
      * @param name The full class name includes the package name of the plugin.
      */
@@ -89,9 +89,9 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
     }
 
     /**
-     * remove ArkUI-X plugins to ArkUI-X PluginRegistry.
+     * remove Keels plugins to Keels PluginRegistry.
      *
-     * @param pluginList A set of ArkUI-X plugins that need to be removed.
+     * @param pluginList A set of Keels plugins that need to be removed.
      */
     public void unRegistryPlugins(Set<String> pluginList) {
         for (String pluginName : pluginList) {
@@ -100,7 +100,7 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
     }
 
     /**
-     * remove all plugins from ArkUI-X PluginRegistry.
+     * remove all plugins from Keels PluginRegistry.
      */
     public void unRegistryAllPlugins() {
         unRegistryPlugins(new HashSet<>(pluginMap.keySet()));
@@ -108,20 +108,20 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
     }
 
     /**
-     * Check whether a ArkUI-X plugin has been added to ArkUI-X PluginRegistry.
+     * Check whether a Keels plugin has been added to Keels PluginRegistry.
      *
      * @param name The full class name includes the package name of the plugin.
-     * @return return true if the plugin has been added to ArkUI-X PluginRegistry.
+     * @return return true if the plugin has been added to Keels PluginRegistry.
      */
     public boolean hasPlugin(String name) {
         return pluginMap.containsKey(name);
     }
 
     /**
-     * get a ArkUI-X plugin instance that has been added to ArkUI-X PluginRegistry.
+     * get a Keels plugin instance that has been added to Keels PluginRegistry.
      *
      * @param name The full class name includes the package name of the plugin.
-     * @return return plugin if the plugin has been added to ArkUI-X PluginRegistry.
+     * @return return plugin if the plugin has been added to Keels PluginRegistry.
      */
     public IArkUIXPlugin getPlugin(String name) {
         if (hasPlugin(name)) {

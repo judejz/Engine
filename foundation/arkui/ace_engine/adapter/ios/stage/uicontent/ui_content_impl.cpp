@@ -107,7 +107,7 @@ public:
                     CHECK_NULL_VOID(context);
                     context->OnVirtualKeyboardAreaChange(keyboardRect);
                 },
-                TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplOnSizeChange");
+                TaskExecutor::TaskType::UI, "KeelsUIContentImplOnSizeChange");
         }
     }
 
@@ -134,7 +134,7 @@ public:
                 SubwindowManager::GetInstance()->ClearMenuNG(instanceId, targetId, true, true);
                 SubwindowManager::GetInstance()->ClearPopupInSubwindow(instanceId);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplOnTouchOutside");
+            TaskExecutor::TaskType::UI, "KeelsUIContentImplOnTouchOutside");
     }
 
 private:
@@ -179,7 +179,7 @@ public:
                 // for ui extension component
                 pipeline->UpdateOriginAvoidArea(avoidArea, static_cast<uint32_t>(type));
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplOnAvoidAreaChanged");
+            TaskExecutor::TaskType::UI, "KeelsUIContentImplOnAvoidAreaChanged");
     }
 
 private:
@@ -596,7 +596,7 @@ uint32_t UIContentImpl::GetBackgroundColor()
             CHECK_NULL_VOID(pipelineContext);
             bgColor = pipelineContext->GetAppBgColor().GetValue();
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplGetBackgroundColor");
+        TaskExecutor::TaskType::UI, "KeelsUIContentImplGetBackgroundColor");
 
     LOGI("UIContentImpl::GetBackgroundColor, value is %{public}u", bgColor);
     return bgColor;
@@ -617,7 +617,7 @@ void UIContentImpl::SetBackgroundColor(uint32_t color)
             CHECK_NULL_VOID(pipelineContext);
             pipelineContext->SetAppBgColor(Color(bgColor));
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplSetBackgroundColor");
+        TaskExecutor::TaskType::UI, "KeelsUIContentImplSetBackgroundColor");
 }
 
 bool UIContentImpl::ProcessBackPressed()
@@ -715,7 +715,7 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRunti
                 CHECK_NULL_VOID(container);
                 container->UpdateConfiguration(colorMode, direction, densityDpi);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplUpdateConfiguration");
+            TaskExecutor::TaskType::UI, "KeelsUIContentImplUpdateConfiguration");
     }
 }
 
@@ -759,7 +759,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
                 static_cast<WindowSizeChangeReason>(reason));
             Platform::AceViewSG::SurfacePositionChanged(aceView, config.Left(), config.Top());
         },
-        TaskExecutor::TaskType::PLATFORM, "ArkUI-XUIContentImplUpdateViewportConfig");
+        TaskExecutor::TaskType::PLATFORM, "KeelsUIContentImplUpdateViewportConfig");
 }
 
 // Control filtering
