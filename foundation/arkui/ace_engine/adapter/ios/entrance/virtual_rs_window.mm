@@ -960,8 +960,7 @@ void Window::DelayNotifyUIContentIfNeeded()
     }
 }
 
-WMError Window::SetUIContent(const std::string& contentInfo,
-    NativeEngine* engine, napi_value storage, bool isdistributed,
+WMError Window::SetUIContent(const std::string& contentInfo, bool isdistributed,
     AbilityRuntime::Platform::Ability* ability, bool loadContentByName)
 {
     LOGI("Window::SetUIContent : Start");
@@ -971,16 +970,16 @@ WMError Window::SetUIContent(const std::string& contentInfo,
         uiContent_->Destroy();
     }
     std::unique_ptr<UIContent> uiContent;
-    uiContent = UIContent::Create(context_.get(), engine);
+    uiContent = UIContent::Create(context_.get());
     if (uiContent == nullptr) {
         LOGE("Window::SetUIContent : Create UIContent Failed!");
         return WMError::WM_ERROR_NULLPTR;
     }
     if (loadContentByName) {
         LOGI("Window::SetUIContent: InitializeByName");
-        uiContent->InitializeByName(this, contentInfo, storage);
+        uiContent->InitializeByName(this, contentInfo);
     }else {
-        uiContent->Initialize(this, contentInfo, storage);
+        uiContent->Initialize(this, contentInfo);
     }
 
     // make uiContent available after Initialize/Restore

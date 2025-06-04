@@ -116,7 +116,7 @@ ohos_shared_library("distributeddata_inner_mock") {
     "//foundation/distributeddatamgr/kv_store/frameworks/innerkitsimpl/kvdb/src/store_result_set.cpp",
   ]
   deps = [
-    "//foundation/arkui/napi:ace_napi",
+    "//foundation/arkui/interfaces:ace_interfaces",
     "//foundation/distributeddatamgr/kv_store/kvstoremock/distributeddb:distributeddb_mock",
     "//third_party/bounds_checking_function:libsec_static",
     "//third_party/jsoncpp:jsoncpp_static",

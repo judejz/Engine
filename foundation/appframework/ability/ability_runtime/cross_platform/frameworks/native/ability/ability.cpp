@@ -17,7 +17,6 @@
 
 #include "cj_ability.h"
 #include "hilog.h"
-#include "js_ability.h"
 #include "runtime.h"
 #include "window_view_adapter.h"
 #include "stage_application_info_adapter.h"

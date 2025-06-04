@@ -107,7 +107,7 @@ if (is_ohos) {
 
     deps = [
       "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${buildos}",
-      "//foundation/arkui/napi:ace_napi",
+      "//foundation/arkui/interfaces:ace_interfaces",
       "//foundation/distributeddatamgr/preferences/interfaces/inner_api:native_preferences",
     ]
     subsystem_name = "distributeddatamgr"

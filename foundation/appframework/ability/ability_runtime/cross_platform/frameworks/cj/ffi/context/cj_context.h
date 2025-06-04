@@ -18,7 +18,7 @@
 
 #include <memory>
 
-#include "foundation/arkui/napi/interfaces/inner_api/cjffi/native/ffi_remote_data.h"
+#include "foundation/arkui/interfaces/inner_api/cjffi/native/ffi_remote_data.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

@@ -900,17 +900,6 @@ void UIContentImpl::Initialize(
 #endif
 }
 
-napi_value UIContentImpl::GetUINapiContext()
-{
-    auto container = Platform::AceContainer::GetContainer(instanceId_);
-    ContainerScope scope(instanceId_);
-    napi_value result = nullptr;
-    auto frontend = container->GetFrontend();
-    CHECK_NULL_RETURN(frontend, result);
-
-    return result;
-}
-
 UIContentErrorCode UIContentImpl::Restore(
     OHOS::Rosen::Window* window, const std::string& contentInfo, napi_value storage)
 {

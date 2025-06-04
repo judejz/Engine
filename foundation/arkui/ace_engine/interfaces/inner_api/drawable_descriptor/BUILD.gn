@@ -49,8 +49,7 @@ ohos_source_set("native_drawabledescriptor_static") {
   include_dirs += [
     "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
     "//third_party/skia",
-    "//foundation/arkui/napi/interfaces/inner_api",
-    "//foundation/arkui/napi/interfaces/kits",
+    "//foundation/arkuiinterfaces/inner_api",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/configuration",
     "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/include",
     "//foundation/multimedia/image_framework/interfaces/kits/js/common/include",

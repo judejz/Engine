@@ -36,7 +36,6 @@ template("ace_osal_android_source_set") {
       "ace_trace.cpp",
       "advance/data_detector_adapter.cpp",
       "advance/data_detector_mgr.cpp",
-      "advance/image_analyzer_adapter_impl.cpp",
       "advance/image_analyzer_manager.cpp",
       "advance/image_analyzer_mgr.cpp",
       "app_bar_helper_impl.cpp",
@@ -106,7 +105,7 @@ template("ace_osal_android_source_set") {
 
     if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
       deps += [ "$ace_graphic/rosen/modules/render_service_client:librender_service_client_static" ]
-      deps += [ "$ace_napi:ace_napi" ]
+      deps += [ "$ace_interfaces:ace_interfaces" ]
     }
 
     deps += [ "//foundation/multimodalinput/input/frameworks/proxy:libmmi-client-crossplatform" ]

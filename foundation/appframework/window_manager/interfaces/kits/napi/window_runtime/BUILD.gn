@@ -52,7 +52,7 @@ template("window_manager_napi") {
       "${window_manager_napi_path}/kits/cj/display_runtime",
       "//utils/c_utils/base/include",
       "../../../../utils/include",
-      "foundation/arkui/napi/interfaces/inner_api/cjffi/native",
+      "foundation/arkui/interfaces/inner_api/cjffi/native",
     ]
 
     include_dirs += [

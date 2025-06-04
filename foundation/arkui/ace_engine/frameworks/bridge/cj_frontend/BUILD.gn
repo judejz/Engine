@@ -25,13 +25,13 @@ template("cj_frontend_source_set") {
     configs = [ "$ace_root:ace_config" ]
     include_dirs = [
       "$ace_root/frameworks",
-      "//foundation/arkui/napi/interfaces/inner_api/cjffi/native",
+      "//foundation/arkui/interfaces/inner_api/cjffi/native",
     ]
 
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
     deps += [
-      "//foundation/arkui/napi:ace_napi",
-      "//foundation/arkui/napi:cj_bind_ffi_source",
+      "//foundation/arkui/interfaces:ace_interfaces",
+      "//foundation/arkui/interfaces:cj_bind_ffi_source",
     ]
     # external_deps = [
     #   # "ets_runtime:libark_jsruntime",

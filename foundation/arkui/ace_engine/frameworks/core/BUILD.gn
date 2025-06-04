@@ -287,7 +287,7 @@ template("ace_core_ng_source_set") {
     if (defined(config.build_container_scope_lib) &&
         config.build_container_scope_lib) {
       sources -= [ "common/container_scope.cpp" ]
-      deps += [ "$ace_napi:ace_container_scope_static" ]
+      deps += [ "$ace_interfaces:ace_container_scope_static" ]
     }
     deps += [
       "$ace_root/frameworks/core/components_ng/animation:ace_core_components_animation_ng_$platform",

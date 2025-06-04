@@ -13,15 +13,12 @@
 
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
-import("napi.gni")
+import("interfaces.gni")
 
-config("ace_napi_config") {
+config("ace_interfaces_config") {
   include_dirs = [
     ".",
-    "interfaces/inner_api",
-    "interfaces/kits",
-    "native_engine",
-    "native_engine/impl/ark",
+    "inner_api",
   ]
   defines = []
   cflags_cc = []
@@ -59,9 +56,9 @@ config("module_manager_config") {
   include_dirs = [ "module_manager" ]
 }
 
-ohos_source_set("ace_napi_static") {
+ohos_source_set("ace_interfaces_static") {
   defines = []
-  public_configs = [ ":ace_napi_config" ]
+  public_configs = [ ":ace_interfaces_config" ]
   deps = []
   external_deps = []
   configs = []
@@ -96,12 +93,12 @@ ohos_source_set("ace_napi_static") {
   }
 
   subsystem_name = "arkui"
-  part_name = "napi"
+  part_name = "interfaces"
 }
-ohos_static_library("ace_napi") {
-  public_configs = [ ":ace_napi_config" ]
+ohos_static_library("ace_interfaces") {
+  public_configs = [ ":ace_interfaces_config" ]
   subsystem_name = "arkui"
-  part_name = "napi"
+  part_name = "interfaces"
 }
 config("container_scope_config") {
   visibility = [ ":*" ]
@@ -117,49 +114,49 @@ ohos_shared_library("ace_container_scope") {
 
   subsystem_name = "arkui"
   innerapi_tags = [ "platformsdk_indirect" ]
-  part_name = "napi"
+  part_name = "interfaces"
 }
 
 #cj_ffi
 config("ffi_bind_native_config") {
-  include_dirs = [ "interfaces/inner_api/cjffi/native" ]
+  include_dirs = [ "inner_api/cjffi/native" ]
   cflags_cc = [ "-std=c++17" ]
 }
 
 ohos_static_library("cj_bind_native") {
   public_configs = [ ":ffi_bind_native_config" ]
   sources = [
-    "interfaces/inner_api/cjffi/native/cj_fn_invoker.cpp",
-    "interfaces/inner_api/cjffi/native/ffi_remote_data.cpp",
+    "inner_api/cjffi/native/cj_fn_invoker.cpp",
+    "inner_api/cjffi/native/ffi_remote_data.cpp",
   ]
   subsystem_name = "arkui"
-  part_name = "napi"
+  part_name = "interfaces"
 }
 
 ohos_source_set("cj_bind_ffi_source") {
   branch_protector_ret = "pac_ret"
   sources = [
-    "interfaces/inner_api/cjffi/cj_ffi/cj_common_ffi.cpp",
-    "interfaces/inner_api/cjffi/cj_ffi/cj_data_ffi.cpp",
+    "inner_api/cjffi/cj_ffi/cj_common_ffi.cpp",
+    "inner_api/cjffi/cj_ffi/cj_data_ffi.cpp",
   ]
 
   public_deps = [ ":cj_bind_native" ]
 
   include_dirs = [
-    "interfaces/inner_api/cjffi/cj_ffi",
-    "interfaces/inner_api/cjffi/native",
-    "interfaces/inner_api/cjffi",
+    "inner_api/cjffi/cj_ffi",
+    "inner_api/cjffi/native",
+    "inner_api/cjffi",
   ]
 
   subsystem_name = "arkui"
-  part_name = "napi"
+  part_name = "interfaces"
 }
 
 config("ffi_bind_ffi_public_config") {
   include_dirs = [
-    "interfaces/inner_api/cjffi/cj_ffi",
-    "interfaces/inner_api/cjffi/native",
-    "interfaces/inner_api/cjffi",
+    "inner_api/cjffi/cj_ffi",
+    "inner_api/cjffi/native",
+    "inner_api/cjffi",
   ]
   cflags_cc = [ "-std=c++17" ]
 }
@@ -189,7 +186,7 @@ ohos_shared_library("cj_bind_ffi") {
   }
   innerapi_tags = [ "platformsdk" ]
   subsystem_name = "arkui"
-  part_name = "napi"
+  part_name = "interfaces"
 }
 
 ohos_source_set("ace_container_scope_static") {
@@ -199,10 +196,5 @@ ohos_source_set("ace_container_scope_static") {
 
   sources = [ "$ace_root/frameworks/core/common/container_scope.cpp" ]
   subsystem_name = "arkui"
-  part_name = "napi"
+  part_name = "interfaces"
 }
-
-# group("napi_packages") {
-#   deps = [
-#   ]
-# }

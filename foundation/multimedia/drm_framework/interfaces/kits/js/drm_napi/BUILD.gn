@@ -57,7 +57,6 @@ ohos_shared_library("drm_napi") {
   deps = [ "./../../../../frameworks/native:drm_framework" ]
   external_deps = [
     "ability_runtime:abilitykit_native",
-    "ability_runtime:napi_base_context",
     "c_utils:utils",
     "hiappevent:hiappevent_innerapi",
     "hilog:libhilog",
