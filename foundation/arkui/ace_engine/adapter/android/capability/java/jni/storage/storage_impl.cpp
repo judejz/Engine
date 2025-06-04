@@ -25,7 +25,7 @@ void StorageImpl::SetString(const std::string& key, const std::string& value)
 {
     if (taskExecutor_) {
         taskExecutor_->PostSyncTask(
-            [key, value] { StorageJni::Set(key, value); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageSetString");
+            [key, value] { StorageJni::Set(key, value); }, TaskExecutor::TaskType::JS, "KeelsStotageSetString");
     }
 }
 
@@ -34,7 +34,7 @@ std::string StorageImpl::GetString(const std::string& key)
     std::string result;
     if (taskExecutor_) {
         taskExecutor_->PostSyncTask(
-            [key, &result] { result = StorageJni::Get(key); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageGetString");
+            [key, &result] { result = StorageJni::Get(key); }, TaskExecutor::TaskType::JS, "KeelsStotageGetString");
     }
     return result;
 }
@@ -56,7 +56,7 @@ bool StorageImpl::GetBoolean(const std::string& key, bool& value)
 void StorageImpl::Clear()
 {
     if (taskExecutor_) {
-        taskExecutor_->PostSyncTask([] { StorageJni::Clear(); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageClear");
+        taskExecutor_->PostSyncTask([] { StorageJni::Clear(); }, TaskExecutor::TaskType::JS, "KeelsStotageClear");
     }
 }
 
@@ -64,7 +64,7 @@ void StorageImpl::Delete(const std::string& key)
 {
     if (taskExecutor_) {
         taskExecutor_->PostSyncTask(
-            [key] { StorageJni::Delete(key); }, TaskExecutor::TaskType::JS, "ArkUI-XStotageDelete");
+            [key] { StorageJni::Delete(key); }, TaskExecutor::TaskType::JS, "KeelsStotageDelete");
     }
 }
 

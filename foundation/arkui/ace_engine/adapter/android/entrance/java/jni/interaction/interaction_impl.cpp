@@ -303,7 +303,7 @@ void InteractionImpl::RegisterDragWindow()
             window->Destroy();
             interaction->surfaceNodeListener_->dragWindow_ = nullptr;
         };
-        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUI-XInteractionImplStopDrag");
+        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "KeelsInteractionImplStopDrag");
     };
 #ifdef ENABLE_DRAG_FRAMEWORK
     InteractionManager::GetInstance()->RegisterDragWindow(Destroycallback);

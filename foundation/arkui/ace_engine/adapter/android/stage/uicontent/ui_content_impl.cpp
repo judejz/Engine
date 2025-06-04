@@ -111,7 +111,7 @@ public:
                     CHECK_NULL_VOID(context);
                     context->OnVirtualKeyboardAreaChange(keyboardRect);
                 },
-                TaskExecutor::TaskType::UI, "ArkUI-XUicontentOnSizeChange");
+                TaskExecutor::TaskType::UI, "KeelsUicontentOnSizeChange");
         }
     }
 
@@ -136,7 +136,7 @@ public:
             [instanceId = instanceId_, targetId = targetId_] {
                 SubwindowManager::GetInstance()->ClearMenuNG(instanceId, targetId, true, true);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XUicontentOnTouchOutside");
+            TaskExecutor::TaskType::UI, "KeelsUicontentOnTouchOutside");
     }
 
 private:
@@ -161,7 +161,7 @@ public:
             [instanceId = instanceId_, targetId = targetId_] {
                 SubwindowManager::GetInstance()->HidePopupNG(targetId, -1);
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XUicontentAfterBackground");
+            TaskExecutor::TaskType::UI, "KeelsUicontentAfterBackground");
     }
 
 private:
@@ -556,7 +556,7 @@ uint32_t UIContentImpl::GetBackgroundColor()
             CHECK_NULL_VOID(pipelineContext);
             bgColor = pipelineContext->GetAppBgColor().GetValue();
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplGetBackgroundColor");
+        TaskExecutor::TaskType::UI, "KeelsUIContentImplGetBackgroundColor");
 
     LOGI("UIContentImpl::GetBackgroundColor, value is %{public}u", bgColor);
     return bgColor;
@@ -577,7 +577,7 @@ void UIContentImpl::SetBackgroundColor(uint32_t color)
             CHECK_NULL_VOID(pipelineContext);
             pipelineContext->SetAppBgColor(Color(bgColor));
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XUIContentImplSetBackgroundColor");
+        TaskExecutor::TaskType::UI, "KeelsUIContentImplSetBackgroundColor");
 }
 
 bool UIContentImpl::ProcessBackPressed()
@@ -663,7 +663,7 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRunti
             auto language = config->GetItem(OHOS::AbilityRuntime::Platform::ConfigurationInner::APPLICATION_LANGUAGE);
             container->UpdateConfiguration(colorMode, direction, densityDpi, language);
         },
-        TaskExecutor::TaskType::UI, "ArkUI-XUicontentUpdateConfiguration");
+        TaskExecutor::TaskType::UI, "KeelsUicontentUpdateConfiguration");
     LOGI("UIContentImpl: UpdateConfiguration called End");
 }
 

@@ -42,7 +42,7 @@ void ClipboardImpl::SetData(const std::string& data, CopyOptions copyOption, boo
 {
     CHECK_NULL_VOID(taskExecutor_);
     taskExecutor_->PostTask(
-        [data] { ClipboardJni::SetData(data); }, TaskExecutor::TaskType::PLATFORM, "ArkUI-XClipboardImplSetData");
+        [data] { ClipboardJni::SetData(data); }, TaskExecutor::TaskType::PLATFORM, "KeelsClipboardImplSetData");
 }
 
 void ClipboardImpl::GetData(const std::function<void(const std::string&)>& callback, bool syncMode)
@@ -50,7 +50,7 @@ void ClipboardImpl::GetData(const std::function<void(const std::string&)>& callb
     if (taskExecutor_) {
         taskExecutor_->PostTask([callback, taskExecutor = WeakClaim(RawPtr(
                                                taskExecutor_))] { ClipboardJni::GetData(callback, taskExecutor); },
-            TaskExecutor::TaskType::PLATFORM, "ArkUI-XClipboardImplGetData");
+            TaskExecutor::TaskType::PLATFORM, "KeelsClipboardImplGetData");
     }
 }
 
@@ -60,7 +60,7 @@ void ClipboardImpl::HasData(const std::function<void(bool hasData)>& callback)
         auto task = [callback, taskExecutor = WeakClaim(RawPtr(taskExecutor_))] {
             ClipboardJni::HasData(callback, taskExecutor);
         };
-        taskExecutor_->PostTask(task, TaskExecutor::TaskType::PLATFORM, "ArkUI-XClipboardImplHasData");
+        taskExecutor_->PostTask(task, TaskExecutor::TaskType::PLATFORM, "KeelsClipboardImplHasData");
     }
 }
 
@@ -78,7 +78,7 @@ void ClipboardImpl::SetPixelMapData(const RefPtr<PixelMap>& pixmap, CopyOptions 
     }
     taskExecutor_->PostTask([callbackSetClipboardPixmapData = callbackSetClipboardPixmapData_,
                                 pixmap] { callbackSetClipboardPixmapData(pixmap); },
-        TaskExecutor::TaskType::UI, "ArkUI-XClipboardImplSetPixelMapData");
+        TaskExecutor::TaskType::UI, "KeelsClipboardImplSetPixelMapData");
 }
 
 void ClipboardImpl::GetPixelMapData(const std::function<void(const RefPtr<PixelMap>&)>& callback, bool syncMode)
@@ -89,7 +89,7 @@ void ClipboardImpl::GetPixelMapData(const std::function<void(const RefPtr<PixelM
     }
     taskExecutor_->PostTask([callbackGetClipboardPixmapData = callbackGetClipboardPixmapData_,
                                 callback] { callback(callbackGetClipboardPixmapData()); },
-        TaskExecutor::TaskType::UI, "ArkUI-XClipboardImplGetPixelMapData");
+        TaskExecutor::TaskType::UI, "KeelsClipboardImplGetPixelMapData");
 }
 
 void ClipboardImpl::Clear() {}

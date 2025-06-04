@@ -5,9 +5,9 @@
 Pod::Spec.new do |s|
   s.name             = 'libkeels_ios'
   s.version          = '1.0.0'
-  s.summary          = 'The ArkUI-X project extends the ArkUI framework to multiple OS platforms.'
+  s.summary          = 'The Keels project extends the ArkUI framework to multiple OS platforms.'
   s.description      = <<-DESC
-  The ArkUI-X project extends the ArkUI framework to multiple OS platforms.
+  The Keels project extends the ArkUI framework to multiple OS platforms.
   This enables developers to use one main set of code to develop applications for multiple OS platforms.
                        DESC
   s.homepage         = 'https://keels.cn'
