@@ -54,9 +54,9 @@ java_library("ace_platform_android_java") {
     "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/LoggerAosp.java",
     "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/WindowView.java",
     "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/DisplayInfo.java",
-    "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/ArkUIXPluginRegistry.java",
+    "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/KeelsPluginRegistry.java",
     "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/IPluginRegistry.java",
-    "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/IArkUIXPlugin.java",
+    "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/IKeelsPlugin.java",
     "$ace_root/adapter/android/entrance/java/src/ohos/ace/adapter/PluginContext.java",
   ]
 

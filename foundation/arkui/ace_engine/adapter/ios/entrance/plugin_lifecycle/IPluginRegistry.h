@@ -18,7 +18,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import "IArkUIXPlugin.h"
+#import "IKeelsPlugin.h"
 
 /**
  * Plugin Registry.
@@ -75,7 +75,7 @@
  * @param name the full class name of the plugin.
  * @return return pluing if the plugin has been added to PluginRegistry.
  */
-- (id<IArkUIXPlugin>)getPlugin:(NSString *)name;
+- (id<IKeelsPlugin>)getPlugin:(NSString *)name;
 
 @end
 

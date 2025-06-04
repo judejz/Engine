@@ -21,7 +21,7 @@ package ohos.ace.adapter;
  * 
  * @since 11
  */
-public interface IArkUIXPlugin {
+public interface IKeelsPlugin {
     /**
      * Keels plugin registry callback, called at registry.
      * 
