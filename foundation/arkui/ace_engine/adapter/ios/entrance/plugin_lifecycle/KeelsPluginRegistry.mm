@@ -16,16 +16,16 @@
 #import "KeelsPluginRegistry.h"
 #import "PluginContext.h"
 
-@interface ArkUIXPluginRegistry () {
+@interface KeelsPluginRegistry () {
     PluginContext *_pluginContext;
 }
 
-@property (nonatomic, strong) NSMutableDictionary<NSString*, id<IArkUIXPlugin>> *pluginDictionary;
+@property (nonatomic, strong) NSMutableDictionary<NSString*, id<IKeelsPlugin>> *pluginDictionary;
 @end
 
-@implementation ArkUIXPluginRegistry
+@implementation KeelsPluginRegistry
 
-- (instancetype)initArkUIXPluginRegistry:(PluginContext *)pluginContext {
+- (instancetype)initKeelsPluginRegistry:(PluginContext *)pluginContext {
     self = [super init];
     if (self) {
         _pluginContext = pluginContext;
@@ -34,22 +34,22 @@
 }
 
 - (void)registryPlugin:(NSString *)name {
-    NSLog(@"ArkUIXPluginRegistry->%@ registry plugin: %@", self, name);
+    NSLog(@"KeelsPluginRegistry->%@ registry plugin: %@", self, name);
     Class PluginClass = NSClassFromString(name);
     if (PluginClass == Nil) {
-        NSLog(@"ArkUIXPluginRegistry->%@ pluginClass do not found", self);
+        NSLog(@"KeelsPluginRegistry->%@ pluginClass do not found", self);
         return;
     } 
-    id<IArkUIXPlugin> plugin = (id<IArkUIXPlugin>)[[PluginClass alloc] init];
+    id<IKeelsPlugin> plugin = (id<IKeelsPlugin>)[[PluginClass alloc] init];
     if (plugin == nil) {
-        NSLog(@"ArkUIXPluginRegistry->%@ plugin do not exist", self);
-    } else if (![plugin conformsToProtocol:@protocol(IArkUIXPlugin)]) {
-        NSLog(@"ArkUIXPluginRegistry->%@ plugin not follow IArkUIXPlugin Protocal", self);
+        NSLog(@"KeelsPluginRegistry->%@ plugin do not exist", self);
+    } else if (![plugin conformsToProtocol:@protocol(IKeelsPlugin)]) {
+        NSLog(@"KeelsPluginRegistry->%@ plugin not follow IKeelsPlugin Protocal", self);
     } else {
         if ([self hasPlugin:name]) {
-            NSLog(@"ArkUIXPluginRegistry->%@ plugin: %@ already registered", self, name);
+            NSLog(@"KeelsPluginRegistry->%@ plugin: %@ already registered", self, name);
         } else {
-            NSLog(@"ArkUIXPluginRegistry->%@ plugin: %@ is successfully registered", self, name);
+            NSLog(@"KeelsPluginRegistry->%@ plugin: %@ is successfully registered", self, name);
             @synchronized (self) {
                 [self.pluginDictionary setObject:plugin forKey:name];
             }
@@ -65,9 +65,9 @@
 }
 
 - (void)unRegistryPlugin:(NSString *)name {
-    id<IArkUIXPlugin> plugin = self.pluginDictionary[name];
+    id<IKeelsPlugin> plugin = self.pluginDictionary[name];
     if (plugin != nil) {
-        NSLog(@"ArkUIXPluginRegistry->%@ unRegistry Plugin %@", self, name);
+        NSLog(@"KeelsPluginRegistry->%@ unRegistry Plugin %@", self, name);
         [plugin onUnRegistry:_pluginContext];
         @synchronized (self) {
             [self.pluginDictionary removeObjectForKey:name];
@@ -94,11 +94,11 @@
     return [self.pluginDictionary.allKeys containsObject:name];
 }
 
-- (id<IArkUIXPlugin>)getPlugin:(NSString *)name {
+- (id<IKeelsPlugin>)getPlugin:(NSString *)name {
     if ([self hasPlugin:name]) {
         return self.pluginDictionary[name];
     }
-    NSLog(@"ArkUIXPluginRegistry->%@ get plugin: %@ failed!", self, name);
+    NSLog(@"KeelsPluginRegistry->%@ get plugin: %@ failed!", self, name);
     return nil;
 }
 
@@ -112,6 +112,6 @@
 }
 
 - (void)dealloc {
-    NSLog(@"ArkUIXPluginRegistry->%@ dealloc", self);
+    NSLog(@"KeelsPluginRegistry->%@ dealloc", self);
 }
 @end

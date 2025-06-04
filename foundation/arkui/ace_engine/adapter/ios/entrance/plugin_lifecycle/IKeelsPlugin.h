@@ -25,7 +25,7 @@
  *
  * @since 11
  */
-@protocol IArkUIXPlugin <NSObject>
+@protocol IKeelsPlugin <NSObject>
 @required
 
 /**

@@ -68,7 +68,7 @@ struct _ArkUINode;
 struct _ArkUICanvas;
 struct _ArkUIPaint;
 struct _ArkUIFont;
-struct _ArkUIXComponentController;
+struct _KeelsComponentController;
 struct _ArkUINodeAdapter;
 struct ArkUI_SystemFontStyleEvent;
 struct ArkUI_WaterFlowSectionOption;
@@ -84,7 +84,7 @@ typedef _ArkUIVMObject* ArkUIVMObject;
 typedef _ArkUICanvas* ArkUICanvasHandle;
 typedef _ArkUIPaint* ArkUIPaintHandle;
 typedef _ArkUIFont* ArkUIFontHandle;
-typedef _ArkUIXComponentController* ArkUIXComponentControllerHandle;
+typedef _KeelsComponentController* KeelsComponentControllerHandle;
 typedef _ArkUINodeAdapter* ArkUINodeAdapterHandle;
 typedef ArkUI_WaterFlowSectionOption* ArkUIWaterFlowSectionOption;
 typedef ArkUI_ListItemSwipeActionOption* ArkUIListItemSwipeActionOptionHandle;
@@ -4425,7 +4425,7 @@ struct ArkUISideBarModifier {
     void (*setMinContentWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
 };
 
-struct ArkUIXComponentModifier {
+struct KeelsComponentModifier {
     // loadXComponent() returns VM-specific handle produced by
     // ArkNativeEngine::LoadModuleByName(). vmKind parameters allows to
     // differentiate which VM shall be used to load. Embedder code must use kind
@@ -4434,8 +4434,8 @@ struct ArkUIXComponentModifier {
     ArkUIVMObject (*loadXComponent)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUIVMKind vmKind,
         ArkUI_CharPtr libraryName, ArkUI_Int32 errorCallbackId);
     void (*setXComponentOptions)(ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_CharPtr type, ArkUI_CharPtr libraryName);
-    ArkUI_CharPtr (*getXComponentSurfaceId)(ArkUIXComponentControllerHandle controller);
-    ArkUIXComponentControllerHandle (*getXComponentController)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getXComponentSurfaceId)(KeelsComponentControllerHandle controller);
+    KeelsComponentControllerHandle (*getXComponentController)(ArkUINodeHandle node);
     void (*setXComponentEnableAnalyzer)(ArkUINodeHandle node, ArkUI_Bool enable);
     void (*resetXComponentEnableAnalyzer)(ArkUINodeHandle node);
     void (*setXComponentBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
@@ -4781,7 +4781,7 @@ struct ArkUINodeModifiers {
     const ArkUIRenderNodeModifier* (*getRenderNodeModifier)();
     const ArkUIFrameNodeModifier* (*getFrameNodeModifier)();
     const ArkUIPluginModifier* (*getPluginModifier)();
-    const ArkUIXComponentModifier* (*getXComponentModifier)();
+    const KeelsComponentModifier* (*getXComponentModifier)();
     const ArkUIStateModifier* (*getUIStateModifier)();
     const ArkUIFormComponentModifier* (*getFormComponentModifier)();
     const ArkUIFlexModifier* (*getFlexModifier)();

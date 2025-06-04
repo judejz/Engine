@@ -41,7 +41,7 @@ int32_t CURRENT_STAGE_INSTANCE_Id = 0;
     BridgePluginManager *_bridgePluginManager;
     BOOL _needOnForeground;
     NSMutableArray *_pluginList;
-    ArkUIXPluginRegistry *_arkUIXPluginRegistry;
+    KeelsPluginRegistry *_arkUIXPluginRegistry;
     PluginContext *_pluginContext;
 }
 
@@ -108,7 +108,7 @@ CGFloat _brightness = 0.0;
     [self initColorMode];
     [self initWindowView];
     [self initPlatformPlugin];
-    [self initArkUIXPlugin];
+    [self initKeelsPlugin];
     [_windowView createSurfaceNode];
 
     std::string paramsString = [self getCPPString:self.params.length ? self.params : @""];
@@ -159,7 +159,7 @@ CGFloat _brightness = 0.0;
         _windowView = nil;
         [BridgePluginManager innerUnbridgePluginManager:_instanceId];
         _bridgePluginManager = nil;
-        [self deallocArkUIXPlugin];
+        [self deallocKeelsPlugin];
         AppMain::GetInstance()->DispatchOnDestroy(_cInstanceName);
         [self removeFromParentViewController];
         [[NSNotificationCenter defaultCenter] removeObserver:self];
@@ -183,7 +183,7 @@ CGFloat _brightness = 0.0;
     _platformPlugin = nil;
     [BridgePluginManager innerUnbridgePluginManager:_instanceId];
     _bridgePluginManager = nil;
-    [self deallocArkUIXPlugin];
+    [self deallocKeelsPlugin];
     AppMain::GetInstance()->DispatchOnDestroy(_cInstanceName);
 }
 
@@ -197,7 +197,7 @@ CGFloat _brightness = 0.0;
         _windowView = nil;
         [BridgePluginManager innerUnbridgePluginManager:_instanceId];
         _bridgePluginManager = nil;
-        [self deallocArkUIXPlugin];
+        [self deallocKeelsPlugin];
         AppMain::GetInstance()->DispatchOnDestroy(_cInstanceName);
         [self removeFromParentViewController];
         [[NSNotificationCenter defaultCenter] removeObserver:self];
@@ -225,13 +225,13 @@ CGFloat _brightness = 0.0;
     }
 }
 
-- (void)initArkUIXPlugin {
+- (void)initKeelsPlugin {
     _pluginContext = [[PluginContext alloc] initPluginContext:[self getBridgeManager] moduleName:self.moduleName];
-    _arkUIXPluginRegistry = [[ArkUIXPluginRegistry alloc] initArkUIXPluginRegistry:_pluginContext];
+    _arkUIXPluginRegistry = [[KeelsPluginRegistry alloc] initKeelsPluginRegistry:_pluginContext];
     [_arkUIXPluginRegistry registryPlugins:_pluginList];
 }
 
-- (void)deallocArkUIXPlugin {
+- (void)deallocKeelsPlugin {
     [_pluginList removeAllObjects];
     [_arkUIXPluginRegistry unRegistryAllPlugins];
     _arkUIXPluginRegistry = nil;

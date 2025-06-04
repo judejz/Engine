@@ -22,12 +22,12 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 import java.util.Set;
 
-public class ArkUIXPluginRegistry implements IPluginRegistry {
-    private static final String LOG_TAG = "ArkUIXPluginRegistry";
+public class KeelsPluginRegistry implements IPluginRegistry {
+    private static final String LOG_TAG = "KeelsPluginRegistry";
     private PluginContext pluginContext;
-    private Map<String, IArkUIXPlugin> pluginMap = new ConcurrentHashMap<>();
+    private Map<String, IKeelsPlugin> pluginMap = new ConcurrentHashMap<>();
 
-    public ArkUIXPluginRegistry(PluginContext pluginContext) {
+    public KeelsPluginRegistry(PluginContext pluginContext) {
         this.pluginContext = pluginContext;
     }
 
@@ -50,8 +50,8 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
             if (hasPlugin(name)) {
                 Log.e(LOG_TAG, "plugin:" + name + "already registered");
             } else {
-                IArkUIXPlugin plugin = null;
-                plugin = (IArkUIXPlugin) pluginClass.newInstance();
+                IKeelsPlugin plugin = null;
+                plugin = (IKeelsPlugin) pluginClass.newInstance();
                 pluginMap.put(name, plugin);
                 plugin.onRegistry(this.pluginContext);
                 Log.d(LOG_TAG, "plugin: " + name + "is successfully registered");
@@ -80,7 +80,7 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
      * @param name The full class name includes the package name of the plugin.
      */
     public void unRegistryPlugin(String name) {
-        IArkUIXPlugin plugin = pluginMap.get(name);
+        IKeelsPlugin plugin = pluginMap.get(name);
         if (plugin != null) {
             Log.d(LOG_TAG, "unregistry plugin: " + name);
             plugin.onUnRegistry(this.pluginContext);
@@ -123,7 +123,7 @@ public class ArkUIXPluginRegistry implements IPluginRegistry {
      * @param name The full class name includes the package name of the plugin.
      * @return return plugin if the plugin has been added to Keels PluginRegistry.
      */
-    public IArkUIXPlugin getPlugin(String name) {
+    public IKeelsPlugin getPlugin(String name) {
         if (hasPlugin(name)) {
             return pluginMap.get(name);
         }

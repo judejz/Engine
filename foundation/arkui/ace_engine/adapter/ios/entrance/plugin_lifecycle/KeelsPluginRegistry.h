@@ -20,9 +20,9 @@
 
 #import "IPluginRegistry.h"
 
-@interface ArkUIXPluginRegistry : NSObject <IPluginRegistry>
+@interface KeelsPluginRegistry : NSObject <IPluginRegistry>
 
-- (instancetype)initArkUIXPluginRegistry:(PluginContext *)pluginContext;
+- (instancetype)initKeelsPluginRegistry:(PluginContext *)pluginContext;
 
 /**
  * add a Keels plugin to Keels PluginRegistry.
@@ -71,7 +71,7 @@
  * @param name the full class name of the plugin.
  * @return return plugin if the plugin has been added to Keels PluginRegistry.
  */
-- (id<IArkUIXPlugin>)getPlugin:(NSString *)name;
+- (id<IKeelsPlugin>)getPlugin:(NSString *)name;
 
 @end
 

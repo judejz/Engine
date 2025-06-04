@@ -34,7 +34,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import ohos.ace.adapter.AcePlatformPlugin;
-import ohos.ace.adapter.ArkUIXPluginRegistry;
+import ohos.ace.adapter.KeelsPluginRegistry;
 import ohos.ace.adapter.PluginContext;
 import ohos.ace.adapter.WindowView;
 import ohos.ace.adapter.capability.bridge.BridgeManager;
@@ -84,7 +84,7 @@ public class StageFragment extends Fragment {
 
     private Set<String> pluginList = new HashSet();
 
-    private ArkUIXPluginRegistry arkUIXPluginRegistry = null;
+    private KeelsPluginRegistry arkUIXPluginRegistry = null;
 
     private PluginContext pluginContext = null;
 
@@ -115,7 +115,7 @@ public class StageFragment extends Fragment {
 
         initPlatformPlugin(this.getActivity(), instanceId, windowView);
         initBridgeManager();
-        initArkUIXPluginRegistry();
+        initKeelsPluginRegistry();
         Trace.endSection();
     }
 
@@ -341,9 +341,9 @@ public class StageFragment extends Fragment {
     /**
      * Initialize keels plugins and keels plugins registry.
      */
-    private void initArkUIXPluginRegistry() {
-        Trace.beginSection("StageFragment::intitArkUIXPlugins");
-        arkUIXPluginRegistry = new ArkUIXPluginRegistry(getPluginContext());
+    private void initKeelsPluginRegistry() {
+        Trace.beginSection("StageFragment::intitKeelsPlugins");
+        arkUIXPluginRegistry = new KeelsPluginRegistry(getPluginContext());
         arkUIXPluginRegistry.registryPlugins(pluginList);
         Trace.endSection();
     }

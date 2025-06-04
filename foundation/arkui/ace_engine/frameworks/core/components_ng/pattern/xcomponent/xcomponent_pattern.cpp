@@ -531,7 +531,7 @@ void XComponentPattern::InitController()
                     CHECK_NULL_VOID(pattern);
                     pattern->ConfigSurface(surfaceWidth, surfaceHeight);
                 },
-                "ArkUIXComponentSurfaceConfigChange");
+                "KeelsComponentSurfaceConfigChange");
         });
     if (!isTypedNode_) {
         xcomponentController_->SetSurfaceId(surfaceId_);
@@ -977,7 +977,7 @@ void XComponentPattern::ReportSlideToRss()
         CHECK_NULL_VOID(self);
         self->slideCount_ ++;
         ResSchedReport::GetInstance().ResSchedDataReport("slide_on");
-    }, DELAY_TIME, "ArkUIXComponentSlideOn");
+    }, DELAY_TIME, "KeelsComponentSlideOn");
     uiTaskExecutor.PostDelayedTask([weakThis = WeakClaim(this)] {
         auto self = weakThis.Upgrade();
         CHECK_NULL_VOID(self);
@@ -985,7 +985,7 @@ void XComponentPattern::ReportSlideToRss()
         if (self->slideCount_ == 0) {
             ResSchedReport::GetInstance().ResSchedDataReport("slide_off");
         }
-    }, GetFlingDuration(GetUpVelocity(lastTouchInfo_, touchEventPoint_)) + DELAY_TIME, "ArkUIXComponentSlideOff");
+    }, GetFlingDuration(GetUpVelocity(lastTouchInfo_, touchEventPoint_)) + DELAY_TIME, "KeelsComponentSlideOff");
 }
 
 float XComponentPattern::GetUpVelocity(OH_NativeXComponent_TouchEvent lastMoveInfo,
@@ -1815,7 +1815,7 @@ void XComponentPattern::StartImageAnalyzer(void* config, OnAnalyzedCallback& onA
             CHECK_NULL_VOID(pattern);
             pattern->CreateAnalyzerOverlay();
         },
-        "ArkUIXComponentCreateAnalyzerOverlay");
+        "KeelsComponentCreateAnalyzerOverlay");
 }
 
 void XComponentPattern::StopImageAnalyzer()

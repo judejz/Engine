@@ -342,7 +342,7 @@ void RenderXComponent::NativeXComponentInit(
                 LOGE("Native XComponent nullptr");
             }
         },
-        TaskExecutor::TaskType::JS, "ArkUIXComponentInit");
+        TaskExecutor::TaskType::JS, "KeelsComponentInit");
 }
 
 void RenderXComponent::NativeXComponentChange()
@@ -369,7 +369,7 @@ void RenderXComponent::NativeXComponentChange()
                 LOGE("Native XComponent nullptr");
             }
         },
-        TaskExecutor::TaskType::JS, "ArkUIXComponentChange");
+        TaskExecutor::TaskType::JS, "KeelsComponentChange");
 }
 
 void RenderXComponent::NativeXComponentDestroy()
@@ -398,7 +398,7 @@ void RenderXComponent::NativeXComponentDestroy()
                 LOGE("Native XComponent nullptr");
             }
         },
-        TaskExecutor::TaskType::JS, "ArkUIXComponentDestroy");
+        TaskExecutor::TaskType::JS, "KeelsComponentDestroy");
 }
 
 void RenderXComponent::NativeXComponentDispatchTouchEvent(
@@ -424,7 +424,7 @@ void RenderXComponent::NativeXComponentDispatchTouchEvent(
                 LOGE("Native XComponent nullptr");
             }
         },
-        TaskExecutor::TaskType::JS, "ArkUIXComponentDispatchTouchEvent");
+        TaskExecutor::TaskType::JS, "KeelsComponentDispatchTouchEvent");
 }
 
 void RenderXComponent::HandleMouseHoverEvent(MouseState mouseState)
@@ -447,7 +447,7 @@ void RenderXComponent::HandleMouseHoverEvent(MouseState mouseState)
                 LOGE("Native XComponent nullptr");
             }
         },
-        TaskExecutor::TaskType::JS, "ArkUIXComponentMouseHoverEvent");
+        TaskExecutor::TaskType::JS, "KeelsComponentMouseHoverEvent");
 }
 
 bool RenderXComponent::HandleMouseEvent(const MouseEvent& event)
@@ -516,7 +516,7 @@ bool RenderXComponent::NativeXComponentDispatchMouseEvent(const OH_NativeXCompon
                 LOGE("Native XComponent nullptr");
             }
         },
-        TaskExecutor::TaskType::JS, "ArkUIXComponentDispatchMouseEvent");
+        TaskExecutor::TaskType::JS, "KeelsComponentDispatchMouseEvent");
     return true;
 }
 
@@ -536,6 +536,6 @@ void RenderXComponent::NativeXComponentOffset(double x, double y)
                 nXCompImpl->SetXComponentOffsetY(y * scale);
             }
         },
-        TaskExecutor::TaskType::JS, "ArkUIXComponentOffset");
+        TaskExecutor::TaskType::JS, "KeelsComponentOffset");
 }
 } // namespace OHOS::Ace

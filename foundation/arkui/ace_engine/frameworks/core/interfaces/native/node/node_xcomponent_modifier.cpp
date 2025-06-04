@@ -169,9 +169,9 @@ void InitXComponent(ArkUINodeHandle node)
 } // namespace
 
 namespace NodeModifier {
-const ArkUIXComponentModifier* GetXComponentModifier()
+const KeelsComponentModifier* GetXComponentModifier()
 {
-    static const ArkUIXComponentModifier modifier = {
+    static const KeelsComponentModifier modifier = {
         nullptr, // loadXComponent
         nullptr, // setXComponentOptions
         nullptr, // getXComponentSurfaceId

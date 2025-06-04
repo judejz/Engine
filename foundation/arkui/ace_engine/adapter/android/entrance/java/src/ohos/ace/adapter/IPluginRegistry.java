@@ -69,5 +69,5 @@ public interface IPluginRegistry {
       * @param name The full class name includes the package name of the plugin.
       * @return return plugin if the plugin has been added to PluginRegistry.
       */
-     IArkUIXPlugin getPlugin(String name);
+     IKeelsPlugin getPlugin(String name);
 }

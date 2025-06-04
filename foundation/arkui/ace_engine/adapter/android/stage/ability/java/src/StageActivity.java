@@ -31,8 +31,8 @@ import android.util.Log;
 
 import ohos.ace.adapter.AceEnv;
 import ohos.ace.adapter.AcePlatformPlugin;
-import ohos.ace.adapter.ArkUIXPluginRegistry;
-import ohos.ace.adapter.IArkUIXPlugin;
+import ohos.ace.adapter.KeelsPluginRegistry;
+import ohos.ace.adapter.IKeelsPlugin;
 import ohos.ace.adapter.PluginContext;
 import ohos.ace.adapter.capability.video.AceVideoPluginAosp;
 import ohos.ace.adapter.capability.web.AceWebPluginAosp;
@@ -92,7 +92,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
 
     private Set<String> pluginList = new HashSet<>();
 
-    private ArkUIXPluginRegistry arkUIXPluginRegistry = null;
+    private KeelsPluginRegistry arkUIXPluginRegistry = null;
 
     private PluginContext pluginContext = null;
 
@@ -129,7 +129,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
         windowView.setId(instanceId);
         initPlatformPlugin(this, instanceId, windowView);
         initBridgeManager();
-        initArkUIXPluginRegistry();
+        initKeelsPluginRegistry();
         Trace.beginSection("setContentView");
         setContentView(windowView);
         Trace.endSection();
@@ -504,9 +504,9 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
     /**
      * Initialize keels plugins and keels plugins registry.
      */
-    private void initArkUIXPluginRegistry() {
-        Trace.beginSection("StageActivity::intitArkUIXPlugins");
-        arkUIXPluginRegistry = new ArkUIXPluginRegistry(getPluginContext());
+    private void initKeelsPluginRegistry() {
+        Trace.beginSection("StageActivity::intitKeelsPlugins");
+        arkUIXPluginRegistry = new KeelsPluginRegistry(getPluginContext());
         arkUIXPluginRegistry.registryPlugins(pluginList);
         Trace.endSection();
     }
