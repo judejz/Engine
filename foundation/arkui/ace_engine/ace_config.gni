@@ -77,8 +77,7 @@ use_hilog = is_mingw || is_mac || is_linux || is_ohos || is_ohos_standard_system
 # Config path
 ace_root = "//foundation/arkui/ace_engine"
 hilog_root = "//utils/hiviewdfx/hilog"
-ace_napi_frameworks = "//foundation/arkui/ace_engine/frameworks"
-ace_napi = "//foundation/arkui/napi"
+ace_interfaces = "//foundation/arkui/interfaces"
 arkui_root = "//foundation/arkui"
 ace_graphic = "//foundation/graphic/graphic_2d"
 

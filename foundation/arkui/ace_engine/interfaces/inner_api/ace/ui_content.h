@@ -85,15 +85,12 @@ class IRemoteObject;
 
 } // namespace OHOS
 
-class NativeEngine;
-typedef struct napi_value__* napi_value;
-
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT UIContent {
 public:
     static std::unique_ptr<UIContent> Create(
-        OHOS::AbilityRuntime::Context* context, NativeEngine* runtime, bool isFormRender);
-    static std::unique_ptr<UIContent> Create(OHOS::AbilityRuntime::Context* context, NativeEngine* runtime);
+        OHOS::AbilityRuntime::Context* context, bool isFormRender);
+    static std::unique_ptr<UIContent> Create(OHOS::AbilityRuntime::Context* context);
     static std::unique_ptr<UIContent> Create(OHOS::AppExecFwk::Ability* ability);
     static void ShowDumpHelp(std::vector<std::string>& info);
     static UIContent* GetUIContent(int32_t instanceId);
@@ -102,17 +99,16 @@ public:
     virtual ~UIContent() = default;
 
     // UI content life-cycles
-    virtual UIContentErrorCode Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) = 0;
+    virtual UIContentErrorCode Initialize(OHOS::Rosen::Window* window, const std::string& url) = 0;
     virtual UIContentErrorCode Initialize(
-        OHOS::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage) = 0;
-    virtual UIContentErrorCode InitializeByName(OHOS::Rosen::Window *window, const std::string &name,
-                                                napi_value storage) = 0;
+        OHOS::Rosen::Window* window, const std::shared_ptr<std::vector<uint8_t>>& content) = 0;
+    virtual UIContentErrorCode InitializeByName(OHOS::Rosen::Window *window, const std::string &name) = 0;
     virtual void InitializeDynamic(const std::string& hapPath, const std::string& abcPath,
         const std::string& entryPoint, const std::vector<std::string>& registerComponents) {};
 
     // UIExtensionAbility initialize for focusWindow ID
     virtual void Initialize(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, uint32_t focusWindowID) = 0;
+        OHOS::Rosen::Window* window, const std::string& url, uint32_t focusWindowID) = 0;
     virtual void Foreground() = 0;
     virtual void Background() = 0;
     virtual void Focus() = 0;
@@ -121,8 +117,7 @@ public:
     virtual void OnNewWant(const OHOS::AAFwk::Want& want) = 0;
 
     // distribute
-    virtual UIContentErrorCode Restore(OHOS::Rosen::Window *window, const std::string &contentInfo,
-                                       napi_value storage) = 0;
+    virtual UIContentErrorCode Restore(OHOS::Rosen::Window *window, const std::string &contentInfo) = 0;
     virtual std::string GetContentInfo() const = 0;
     virtual void DestroyUIDirector() = 0;
 
@@ -174,7 +169,7 @@ public:
     virtual void SetAppWindowIcon(const std::shared_ptr<Media::PixelMap>& pixelMap) = 0;
 
     // ArkTS Form
-    virtual void PreInitializeForm(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) = 0;
+    virtual void PreInitializeForm(OHOS::Rosen::Window* window, const std::string& url) = 0;
     virtual void RunFormPage() = 0;
     virtual std::shared_ptr<Rosen::RSSurfaceNode> GetFormRootNode() = 0;
 
@@ -220,12 +215,6 @@ public:
         const std::vector<std::string>& assetBasePaths) {};
 
     virtual void UpdateResource() {}
-
-    virtual napi_value GetUINapiContext()
-    {
-        napi_value result = nullptr;
-        return result;
-    }
 
     /**
      * @description: Create a full-window modal UIExtensionComponent.

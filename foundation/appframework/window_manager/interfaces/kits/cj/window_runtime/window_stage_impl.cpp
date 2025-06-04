@@ -125,7 +125,7 @@ int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
         WLOGE("[CJWindowStageImpl::OnLoadContent] Window is null");
         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
     }
-    WMError ret = window->SetUIContent(contextUrl, nullptr, nullptr, false, nullptr, isLoadedByName);
+    WMError ret = window->SetUIContent(contextUrl, false, nullptr, isLoadedByName);
     // if (isLoadedByName) {
     //     ret = window->SetUIContentByName(contextUrl, nullptr, nullptr);
     // } else {

@@ -54,8 +54,8 @@ template("ability_runtime_want") {
 config("want_params_config") {
   include_dirs = [
     "//utils/c_utils/base/include",
-    "//foundation/arkui/napi/interfaces/inner_api",
-    "//foundation/arkui/napi/interfaces/kits",
+    "//foundation/arkui/interfaces/inner_api",
+    "//foundation/arkui/interfaces/kits",
     "//third_party/bounds_checking_function/include",
     "//third_party/node/src",
     "${ability_runtime_cross_platform_path}/frameworks/native/base/base/include",
