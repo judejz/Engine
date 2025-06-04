@@ -18,7 +18,7 @@ config("display_manager_config") {
   include_dirs = [
     "${app_framework_window_manager_path}/dm/include",
     "${app_framework_window_manager_path}/utils/include",
-    "${window_manager_napi_path}/innerkits/dm",
+    "${window_manager_interfaces_path}/innerkits/dm",
   ]
 }
 
