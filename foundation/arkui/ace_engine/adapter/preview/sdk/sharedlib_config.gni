@@ -52,9 +52,9 @@ common_bin = [
     part_name = "bounds_checking_function"
   },
   {
-    label = "//foundation/arkui/napi:ace_napi"
+    label = "//foundation/arkui/interfaces:ace_interfaces"
     subsystem_name = "arkui"
-    part_name = "napi"
+    part_name = "interfaces"
   },
   {
     label = "//third_party/cJSON:cjson"

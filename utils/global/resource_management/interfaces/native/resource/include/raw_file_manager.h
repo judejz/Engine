@@ -38,7 +38,6 @@
 #ifndef GLOBAL_NATIVE_RESOURCE_MANAGER_H
 #define GLOBAL_NATIVE_RESOURCE_MANAGER_H
 
-#include "napi/native_api.h"
 #include "raw_dir.h"
 #include "raw_file.h"
 
@@ -59,18 +58,6 @@ struct NativeResourceManager;
  */
 typedef struct NativeResourceManager NativeResourceManager;
 
-/**
- * @brief Obtains the native resource manager based on the JavaScipt resource manager.
- *
- * You need to obtain the resource manager to process raw files as required.
- *
- * @param env Indicates the pointer to the JavaScipt Native Interface (napi) environment.
- * @param jsResMgr Indicates the JavaScipt resource manager.
- * @return Returns the pointer to {@link NativeResourceManager}.
- * @since 8
- * @version 1.0
- */
-NativeResourceManager *OH_ResourceManager_InitNativeResourceManager(napi_env env, napi_value jsResMgr);
 
 /**
  * @brief Releases the native resource manager.

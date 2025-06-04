@@ -20,7 +20,6 @@
 #include <memory>
 
 #include "unified_data.h"
-#include "unified_data_napi.h"
 
 #include "base/memory/ace_type.h"
 #include "core/common/udmf/udmf_client.h"
@@ -31,7 +30,6 @@ class UdmfClientImpl : public UdmfClient {
     DECLARE_ACE_TYPE(UdmfClientImpl, UdmfClient);
 
 public:
-    RefPtr<UnifiedData> TransformUnifiedData(napi_value napiValue) override;
     RefPtr<UnifiedData> TransformUnifiedDataForNative(void* rawData) override;
     void* TransformUnifiedDataPtr(RefPtr<UnifiedData>& unifiedData) override;
     RefPtr<UnifiedData> CreateUnifiedData() override;

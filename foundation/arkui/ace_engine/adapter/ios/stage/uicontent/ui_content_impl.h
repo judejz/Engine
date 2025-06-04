@@ -24,8 +24,6 @@
 #include "foundation/appframework/arkui/uicontent/component_info.h"
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
-#include "native_engine/native_engine.h"
-#include "native_engine/native_value.h"
 #include "refbase.h"
 #include "core/event/touch_event.h"
 
@@ -36,17 +34,15 @@ class Window;
 namespace OHOS::Ace::Platform {
 class ACE_FORCE_EXPORT UIContentImpl : public UIContent {
 public:
-    UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context, NativeEngine* runtime);
+    UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context);
     ~UIContentImpl()
     {
         DestroyCallback();
         Ace::Platform::UIContent::RemoveUIContent(instanceId_);
     }
-    std::unique_ptr<NativeEngine> nativeEngine_;
     // UI content lifecycles
-    void Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) override;
-    void InitializeByName(OHOS::Rosen::Window* window, const std::string& name, napi_value storage) override;
-    napi_value GetUINapiContext() override;
+    void Initialize(OHOS::Rosen::Window* window, const std::string& url) override;
+    void InitializeByName(OHOS::Rosen::Window* window, const std::string& name) override;
     void Foreground() override;
     void Background() override;
     void Focus() override;
@@ -92,8 +88,8 @@ public:
 
 private:
     void InitializeInner(
-        OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter);
-    void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage);
+        OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter);
+    void CommonInitialize(OHOS::Rosen::Window* window, const std::string& url);
     void InitializeSafeArea(const RefPtr<Platform::AceContainerSG>& container);
     NG::SafeAreaInsets GetViewSafeAreaByType(OHOS::Rosen::AvoidAreaType type);
 
@@ -105,7 +101,6 @@ private:
 
     std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> context_;
 
-    void* runtime_ = nullptr;
     sptr<OHOS::Rosen::Window> window_ = nullptr;
     std::string startUrl_;
     std::string lastConfig_;

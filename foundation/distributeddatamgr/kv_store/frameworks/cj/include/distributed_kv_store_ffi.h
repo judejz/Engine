@@ -17,7 +17,6 @@
 #define DISTRIBUTED_KV_STORE_FFI_H
 
 #include <cstdint>
-#include "napi_base_context.h"
 #include "ffi_remote_data.h"
 #include "cj_common_ffi.h"
 #include "data_query.h"

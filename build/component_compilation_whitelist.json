@@ -257,7 +257,7 @@
     "includes_over_range": [
         "//arkcompiler/runtime_core/libpandabase:libarkbase_static",
         "//foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor:drawable_descriptor",
-        "//foundation/arkui/napi:ace_napi",
+        "//foundation/arkui/interfaces:ace_interfaces,
         "//third_party/bzip2:libbz2",
         "//third_party/cJSON:cjson",
         "//third_party/cJSON:cjson_static",
@@ -624,7 +624,6 @@
             "//foundation/ability/ability_runtime/interfaces/kits/native/ability/native/"
         ],
         "//applications/standard/settings/napi/settings:settings": [
-            "//foundation/arkui/napi/interfaces/kits/",
             "//third_party/node/src/",
             "//foundation/distributeddatamgr/data_share/interfaces/inner_api/common/include/"
         ],
@@ -878,8 +877,6 @@
         ],
         "//utils/global/i18n/interfaces/js/kits:i18n": [
             "//utils/hiviewdfx/interfaces/native/inner_api/include/",
-            "//foundation/arkui/napi/native_engine/",
-            "//foundation/arkui/napi/interfaces/kits/",
             "//third_party/node/src/",
             "//third_party/icu/icu4c/source/",
             "//third_party/icu/icu4c/source/common/",
@@ -890,8 +887,6 @@
         ],
         "//utils/global/i18n/interfaces/js/kits:intl": [
             "//utils/hiviewdfx/interfaces/native/inner_api/include/",
-            "//foundation/arkui/napi/native_engine/",
-            "//foundation/arkui/napi/interfaces/kits/",
             "//third_party/node/src/",
             "//third_party/icu/icu4c/source/",
             "//third_party/icu/icu4c/source/common/",
@@ -7780,11 +7775,11 @@
         "//foundation/arkui/napi:ace_container_scope_static": [
             "//foundation/arkui/ace_engine/frameworks/"
         ],
-        "//foundation/arkui/napi:ace_napi": [
+        "//foundation/arkui/interfaces:ace_interfaces": [
             "//third_party/libuv/include/",
             "//third_party/node/src/"
         ],
-        "//foundation/arkui/napi:ace_napi_static": [
+        "//foundation/arkui/interfaces:ace_interfaces_static": [
             "//third_party/libuv/include/",
             "//third_party/node/src/"
         ],
@@ -12097,7 +12092,7 @@
         "//foundation/arkui/ace_engine:ace_config",
         "//foundation/arkui/ace_engine:ace_test_config",
         "//foundation/arkui/napi:ace_container_scope_static",
-        "//foundation/arkui/napi:ace_napi_config",
+        "//foundation/arkui/interfaces:ace_interfaces_config",
         "//foundation/bundlemanager/bundle_framework/services/bundlemgr/test:bundlemgr_test_config",
         "//foundation/bundlemanager/bundle_framework/services/bundlemgr:libbms",
         "//foundation/bundlemanager/bundle_framework/test/sceneProject/tools/ohos_test:copy_ohos_test",
@@ -28761,10 +28756,10 @@
             "//third_party/bounds_checking_function:libsec_shared"
         ],
         "//utils/ets_utils/js_concurrent_module/worker:worker_static": [
-            "//foundation/arkui/napi:ace_napi"
+            "//foundation/arkui/interfaces:ace_interfaces"
         ],
         "//utils/ets_utils/js_sys_module/console:console_static": [
-            "//foundation/arkui/napi:ace_napi"
+            "//foundation/arkui/interfaces:ace_interfaces"
         ],
         "//utils/ets_utils/js_sys_module/dfx:dfx": [
             "//third_party/icu/icu4c:shared_icuuc"
@@ -28774,8 +28769,8 @@
             "//third_party/icu/icu4c:shared_icuuc"
         ],
         "//utils/ets_utils/js_sys_module/timer:timer_static": [
-            "//foundation/arkui/napi:ace_napi_config",
-            "//foundation/arkui/napi:ace_napi",
+            "//foundation/arkui/interfaces:ace_interfaces_config",
+            "//foundation/arkui/interfaces:ace_interfaces",
             "//foundation/arkui/napi:ace_container_scope_static"
         ],
         "//utils/ets_utils/js_util_module/container:gen_arraylist_abc": [
@@ -28828,7 +28823,7 @@
         ],
         "//utils/ets_utils/js_util_module/json:json_static": [
             "//third_party/icu/icu4c:icu_config",
-            "//foundation/arkui/napi:ace_napi_config",
+            "//foundation/arkui/interfaces:ace_interfaces_config",
             "//third_party/bounds_checking_function:libsec_shared",
             "//third_party/icu/icu4c:shared_icuuc"
         ],
@@ -28837,7 +28832,7 @@
         ],
         "//utils/ets_utils/js_util_module/util:util_static": [
             "//third_party/icu/icu4c:icu_config",
-            "//foundation/arkui/napi:ace_napi_config",
+            "//foundation/arkui/interfaces:ace_interfaces_config",
             "//third_party/icu/icu4c:shared_icuuc",
             "//third_party/openssl:libcrypto_shared",
             "//third_party/bounds_checking_function:libsec_shared"
@@ -31087,10 +31082,10 @@
             "//third_party/openGLES:libGLES"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/patternlock:components_plugins_patternlock_source_ohos": [
-            "//foundation/arkui/napi:ace_napi"
+            "//foundation/arkui/interfaces:ace_interfaces"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/patternlock:components_plugins_patternlock_source_ohos_ng": [
-            "//foundation/arkui/napi:ace_napi"
+            "//foundation/arkui/interfaces:ace_interfaces"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/patternlock:gen_arkui_patternlock_abc_ohos": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
@@ -31115,10 +31110,10 @@
             "//third_party/openGLES:libGLES"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/qrcode:components_plugins_qrcode_source_ohos": [
-            "//foundation/arkui/napi:ace_napi"
+            "//foundation/arkui/interfaces:ace_interfaces"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/qrcode:components_plugins_qrcode_source_ohos_ng": [
-            "//foundation/arkui/napi:ace_napi"
+            "//foundation/arkui/interfaces:ace_interfaces"
         ],
         "//foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/qrcode:gen_arkui_qrcode_abc_ohos": [
             "//arkcompiler/ets_frontend/es2panda:es2panda"
@@ -31368,11 +31363,11 @@
         "//foundation/arkui/napi:ace_container_scope_static": [
             "//foundation/arkui/ace_engine:ace_config"
         ],
-        "//foundation/arkui/napi:ace_napi": [
+        "//foundation/arkui/interfaces:ace_interfaces": [
             "//third_party/libuv:uv",
             "//third_party/bounds_checking_function:libsec_shared"
         ],
-        "//foundation/arkui/napi:ace_napi_static": [
+        "//foundation/arkui/interfaces:ace_interfaces_static": [
             "//third_party/icu/icu4c:icu_config",
             "//third_party/icu/icu4c:shared_icui18n",
             "//third_party/icu/icu4c:shared_icuuc",
@@ -33098,10 +33093,10 @@
             "//third_party/vulkan-headers:vulkan_headers"
         ],
         "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/color_manager:color_space_object_convertor_source": [
-            "//foundation/arkui/napi:ace_napi_config"
+            "//foundation/arkui/interfaces:ace_interfaces_config"
         ],
         "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/color_manager:colorspacemanager_napi_source": [
-            "//foundation/arkui/napi:ace_napi_config"
+            "//foundation/arkui/interfaces:ace_interfaces_config"
         ],
         "//foundation/graphic/graphic_2d/interfaces/kits/napi/graphic/effect_kit:effectkit": [
             "//utils/c_utils/base:utils_config",
@@ -33587,7 +33582,7 @@
             "//third_party/ffmpeg:libohosffmpeg"
         ],
         "//foundation/multimedia/image_framework/interfaces/innerkits:image_static": [
-            "//foundation/arkui/napi:ace_napi"
+            "//foundation/arkui/interfaces:ace_interfaces"
         ],
         "//foundation/multimedia/image_framework/plugins/common/libs/image/libbmpplugin:bmpplugin": [
             "//third_party/skia:skia_ohos"
@@ -34618,12 +34613,11 @@
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni"
         ],
         "//utils/hiviewdfx/hiview/plugins/faultlogger/interfaces/js/test/unittest/cpp/": [
-            "//foundation/arkui/napi/napi.gni"
+            "//foundation/arkui/interfaces/interfaces.gni"
         ],
         "//utils/hiviewdfx/hiview/test/": [
             "//foundation/arkui/ace_engine/ace_config.gni",
-            "//foundation/arkui/napi/napi.gni",
-            "//foundation/arkui/napi/test/unittest/ut.gni"
+            "//foundation/arkui/interfaces/interfaces.gni",
         ],
         "//utils/inputmethod/imf/frameworks/js/napi/inputmethod_extension_ability/": [
             "//arkcompiler/ets_frontend/es2panda/es2abc_config.gni"
