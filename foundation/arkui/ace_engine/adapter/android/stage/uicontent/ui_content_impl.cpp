@@ -169,8 +169,7 @@ private:
     int32_t targetId_ = -1;
 };
 
-UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context, NativeEngine* runtime)
-    : runtime_(reinterpret_cast<void*>(runtime))
+UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context)
 {
     CHECK_NULL_VOID(context);
     if (CJUtils::IsCJFrontendContext(context)) {
@@ -190,16 +189,16 @@ void UIContentImpl::DestroyCallback() const
     LOGI("DestroyCallback called.");
 }
 
-void UIContentImpl::InitializeByName(OHOS::Rosen::Window* window, const std::string& name, napi_value storage)
+void UIContentImpl::InitializeByName(OHOS::Rosen::Window* window, const std::string& name)
 {
-    InitializeInner(window, name, storage, true);
+    InitializeInner(window, name, true);
 }
 
 void UIContentImpl::InitializeInner(
-    OHOS::Rosen::Window* window, const std::string& url, napi_value storage, bool isNamedRouter)
+    OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter)
 {
     if (window) {
-        CommonInitialize(window, url, storage);
+        CommonInitialize(window, url);
     }
     LOGI("InitializeInner startUrl = %{public}s", startUrl_.c_str());
 
@@ -208,22 +207,12 @@ void UIContentImpl::InitializeInner(
     LOGI("InitializeInner RunPage UIContentImpl done.");
 }
 
-void UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
+void UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url)
 {
-    InitializeInner(window, url, storage, false);
+    InitializeInner(window, url, false);
 }
 
-napi_value UIContentImpl::GetUINapiContext()
-{
-    auto container = Platform::AceContainerSG::GetContainer(instanceId_);
-    ContainerScope scope(instanceId_);
-    auto frontend = container->GetFrontend();
-    CHECK_NULL_RETURN(frontend, nullptr);
-
-    return nullptr;
-}
-
-void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
+void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::string& url)
 {
     ACE_FUNCTION_TRACE();
     window_ = window;
@@ -770,10 +759,10 @@ void UIContentImpl::NotifySurfaceDestroyed()
     aceView->NotifySurfaceDestroyed();
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Platform::Context* context, NativeEngine* runtime)
+std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Platform::Context* context)
 {
     std::unique_ptr<UIContent> content;
-    content.reset(new UIContentImpl(context, runtime));
+    content.reset(new UIContentImpl(context));
     return content;
 }
 

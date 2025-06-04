@@ -56,13 +56,10 @@ struct AbilityInfo;
 }
 } // namespace OHOS
 
-class NativeEngine;
-typedef struct napi_value__* napi_value;
-
 namespace OHOS::Ace::Platform {
 class UIContent {
 public:
-    static std::unique_ptr<UIContent> Create(OHOS::AbilityRuntime::Platform::Context* context, NativeEngine* runtime);
+    static std::unique_ptr<UIContent> Create(OHOS::AbilityRuntime::Platform::Context* context);
     static void ShowDumpHelp(std::vector<std::string>& info);
 
     static void AddUIContent(int32_t instanceId, UIContent* content);
@@ -71,8 +68,8 @@ public:
     virtual ~UIContent() = default;
 
     // UI content life-cycles
-    virtual void Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage) = 0;
-    virtual void InitializeByName(OHOS::Rosen::Window* window, const std::string& name, napi_value storage) = 0;
+    virtual void Initialize(OHOS::Rosen::Window* window, const std::string& url) = 0;
+    virtual void InitializeByName(OHOS::Rosen::Window* window, const std::string& name) = 0;
     virtual void Foreground() = 0;
     virtual void Background() = 0;
     virtual void Focus() = 0;
@@ -112,12 +109,6 @@ public:
 
     // Receive memory level notification
     virtual void NotifyMemoryLevel(int32_t level) = 0;
-
-    virtual napi_value GetUINapiContext()
-    {
-        napi_value result = nullptr;
-        return result;
-    }
 
     virtual bool ProcessPointerEventWithCallback(
         const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, const std::function<void()>& callback)

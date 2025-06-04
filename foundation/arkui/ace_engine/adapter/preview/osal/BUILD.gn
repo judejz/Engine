@@ -57,7 +57,6 @@ ohos_source_set("preview_osal_source") {
       "ace_trace.cpp",
       "advance/data_detector_adapter.cpp",
       "advance/data_detector_mgr.cpp",
-      "advance/image_analyzer_adapter_impl.cpp",
       "advance/image_analyzer_manager.cpp",
       "advance/image_analyzer_mgr.cpp",
       "app_bar_helper_impl.cpp",
@@ -136,7 +135,7 @@ ohos_source_set("preview_osal_source") {
       } else if (platform == "linux") {
         deps += [ "//utils/global/resource_management/frameworks/resmgr:global_resmgr_linux" ]
       }
-      external_deps += [ "napi:ace_napi" ]
+      external_deps += [ "interfaces:ace_interfaces" ]
     } else {
       sources += [
         "frame_trace_adapter_impl.cpp",

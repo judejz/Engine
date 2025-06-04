@@ -23,7 +23,6 @@
 #include <string>
 
 #include "error_code.h"
-#include "native_engine/native_engine.h"
 
 #include "base/utils/utils.h"
 #include "bridge/common/utils/utils.h"
@@ -40,11 +39,6 @@ UdmfClient* UdmfClient::GetInstance()
 {
     static UdmfClientImpl instance;
     return &instance;
-}
-
-RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedData(napi_value napiValue)
-{
-    return nullptr;
 }
 
 RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedDataForNative(void* rawData)

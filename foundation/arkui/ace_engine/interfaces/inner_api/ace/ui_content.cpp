@@ -36,7 +36,7 @@ constexpr char GET_UI_CONTENT_CREATE_FUNC[] = "OHOS_ACE_GetUIContent";
 
 OHOS::AbilityRuntime::Context* context_ = nullptr;
 
-UIContent* CreateUIContent(void* context, void* runtime, bool isFormRender)
+UIContent* CreateUIContent(void* context, bool isFormRender)
 {
     LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
     if (handle == nullptr) {
@@ -49,11 +49,11 @@ UIContent* CreateUIContent(void* context, void* runtime, bool isFormRender)
         return nullptr;
     }
 
-    auto content = entry(context, runtime, isFormRender);
+    auto content = entry(context, isFormRender);
     return content;
 }
 
-UIContent* CreateUIContent(void* context, void* runtime)
+UIContent* CreateUIContent(void* context)
 {
     LIBHANDLE handle = LOADLIB(AceForwardCompatibility::GetAceLibName());
     if (handle == nullptr) {
@@ -66,7 +66,7 @@ UIContent* CreateUIContent(void* context, void* runtime)
         return nullptr;
     }
 
-    auto content = entry(context, runtime);
+    auto content = entry(context);
 #ifdef UICAST_COMPONENT_SUPPORTED
     UICastEventSubscribeProxy::GetInstance()->SubscribeStartEvent(content);
 #endif
@@ -95,18 +95,18 @@ UIContent* CreateUIContent(void* ability)
     return content;
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* context, NativeEngine* runtime)
+std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Context* context)
 {
     std::unique_ptr<UIContent> content;
-    content.reset(CreateUIContent(reinterpret_cast<void*>(context), reinterpret_cast<void*>(runtime)));
+    content.reset(CreateUIContent(reinterpret_cast<void*>(context)));
     return content;
 }
 
 std::unique_ptr<UIContent> UIContent::Create(
-    OHOS::AbilityRuntime::Context* context, NativeEngine* runtime, bool isFormRender)
+    OHOS::AbilityRuntime::Context* context, bool isFormRender)
 {
     std::unique_ptr<UIContent> content;
-    content.reset(CreateUIContent(reinterpret_cast<void*>(context), reinterpret_cast<void*>(runtime), isFormRender));
+    content.reset(CreateUIContent(reinterpret_cast<void*>(context), isFormRender));
     return content;
 }
 
