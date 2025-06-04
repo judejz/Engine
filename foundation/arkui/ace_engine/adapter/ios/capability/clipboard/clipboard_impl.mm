@@ -48,9 +48,9 @@ void ClipboardImpl::SetData(const std::string& data, CopyOptions copyOption, boo
                 executor->PostTask([data]{
                     UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
                     pasteboard.string = [NSString stringWithCString:data.c_str() encoding:NSUTF8StringEncoding];
-                },TaskExecutor::TaskType::BACKGROUND, "ArkUI-XClipboardImplSetDataBackground");
+                },TaskExecutor::TaskType::BACKGROUND, "KeelsClipboardImplSetDataBackground");
             }
-        },TaskExecutor::TaskType::PLATFORM, "ArkUI-XClipboardImplSetDataPlatform");
+        },TaskExecutor::TaskType::PLATFORM, "KeelsClipboardImplSetDataPlatform");
     }
 }
 
@@ -87,7 +87,7 @@ void ClipboardImpl::SetPixelMapData(const RefPtr<PixelMap>& pixmap, CopyOptions 
     }
     taskExecutor_->PostTask([callbackSetClipboardPixmapData = callbackSetClipboardPixmapData_,
                                 pixmap] { callbackSetClipboardPixmapData(pixmap); },
-        TaskExecutor::TaskType::UI, "ArkUI-XClipboardImplSetPixelMapData");
+        TaskExecutor::TaskType::UI, "KeelsClipboardImplSetPixelMapData");
 }
 
 void ClipboardImpl::GetPixelMapData(const std::function<void(const RefPtr<PixelMap>&)>& callback, bool syncMode)
@@ -98,7 +98,7 @@ void ClipboardImpl::GetPixelMapData(const std::function<void(const RefPtr<PixelM
     }
     taskExecutor_->PostTask([callbackGetClipboardPixmapData = callbackGetClipboardPixmapData_,
                                 callback] { callback(callbackGetClipboardPixmapData()); },
-        TaskExecutor::TaskType::UI, "ArkUI-XClipboardImplGetPixelMapData");
+        TaskExecutor::TaskType::UI, "KeelsClipboardImplGetPixelMapData");
 }
 
 void ClipboardImpl::RegisterCallbackSetClipboardPixmapData(CallbackSetClipboardPixmapData callback)
@@ -120,9 +120,9 @@ void ClipboardImpl::Clear()
                 executor->PostTask([]{
                     UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
                     pasteboard.string = @"";
-                },TaskExecutor::TaskType::BACKGROUND, "ArkUI-XClipboardImplClearBackground");
+                },TaskExecutor::TaskType::BACKGROUND, "KeelsClipboardImplClearBackground");
             }
-        },TaskExecutor::TaskType::PLATFORM, "ArkUI-XClipboardImplClearPlatform");
+        },TaskExecutor::TaskType::PLATFORM, "KeelsClipboardImplClearPlatform");
     }
 }
 

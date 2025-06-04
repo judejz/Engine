@@ -486,7 +486,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
     }
 
     /**
-     * add ArkUI-X plugin to list for registry.
+     * add Keels plugin to list for registry.
      * 
      * @param pluginName The full class name includes the package name of the plugin.
      * @since 11

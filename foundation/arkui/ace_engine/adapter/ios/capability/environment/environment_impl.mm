@@ -32,7 +32,7 @@ std::string EnvironmentImpl::GetAccessibilityEnabled()
           if(enabled){
             result = "true";
           }
-        }, TaskExecutor::TaskType::JS, "ArkUI-XEnvironmentImplGetAccessibilityEnabled");
+        }, TaskExecutor::TaskType::JS, "KeelsEnvironmentImplGetAccessibilityEnabled");
     }
     return result;
 }

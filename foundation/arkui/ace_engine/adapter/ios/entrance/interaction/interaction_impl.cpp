@@ -133,7 +133,7 @@ int32_t InteractionImpl::StopDrag(DragDropRet result)
             interaction->surfaceNodeListener_->dragWindow_ = nullptr;
             windowCreated_ = false;
         };
-        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUI-XInteractionImplStopDrag");
+        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "KeelsInteractionImplStopDrag");
     };
     OHOS::Ace::DragNotifyMsg msg { 0, 0, InteractionManager::GetInstance()->GetDragTargetPid(),
             TranslateDragResult(dragDropResult.result), TranslateDragBehavior(dragDropResult.dragBehavior) };
