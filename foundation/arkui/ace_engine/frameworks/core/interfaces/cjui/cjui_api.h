@@ -2879,8 +2879,8 @@ struct CJUIXComponentModifier {
     ArkUIVMObject (*loadXComponent)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUIVMKind vmKind,
         ArkUI_CharPtr libraryName, ArkUI_Int32 errorCallbackId);
     void (*setXComponentOptions)(ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_CharPtr type, ArkUI_CharPtr libraryName);
-    ArkUI_CharPtr (*getXComponentSurfaceId)(ArkUIXComponentControllerHandle controller);
-    ArkUIXComponentControllerHandle (*getXComponentController)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getXComponentSurfaceId)(KeelsComponentControllerHandle controller);
+    KeelsComponentControllerHandle (*getXComponentController)(ArkUINodeHandle node);
 
     void (*setXComponentBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
     void (*resetXComponentBackgroundColor)(ArkUINodeHandle node);

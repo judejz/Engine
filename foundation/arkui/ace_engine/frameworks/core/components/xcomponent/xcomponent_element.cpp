@@ -169,7 +169,7 @@ void XComponentElement::OnSurfaceDestroyEvent()
                     }
                 }
             },
-            TaskExecutor::TaskType::JS, "ArkUIXComponentSurfaceDestroy");
+            TaskExecutor::TaskType::JS, "KeelsComponentSurfaceDestroy");
 
         if (onXComponentDestroy_) {
             onXComponentDestroy_(param);
@@ -209,7 +209,7 @@ void XComponentElement::CreatePlatformResource()
             if (XComponentElement) {
                 LOGE("XComponentElement errorCallback");
             }
-        }, "ArkUIXComponentError");
+        }, "KeelsComponentError");
     };
 
     texture_ = AceType::MakeRefPtr<NativeTexture>(context_, errorCallback);
@@ -299,7 +299,7 @@ void XComponentElement::OnSurfaceCreated(const OHOS::sptr<OHOS::Surface>& surfac
                 xcomponentElement->xcomponent_->GetNodeId());
             xcomponentElement->OnXComponentInit("");
         }
-    }, "ArkUIXComponentSurfaceInit");
+    }, "KeelsComponentSurfaceInit");
 }
 
 void XComponentElement::OnSurfaceChanged(const OHOS::sptr<OHOS::Surface>& surface, int32_t width, int32_t height)
@@ -360,7 +360,7 @@ void XComponentElement::SetMethodCall()
             if (xComponentElement) {
                 xComponentElement->ConfigSurface(surfaceWidth, surfaceHeight);
             }
-        }, "ArkUIXComponentSetSurfaceConfig");
+        }, "KeelsComponentSetSurfaceConfig");
     });
 
 #ifdef OHOS_STANDARD_SYSTEM
@@ -456,7 +456,7 @@ void XComponentElement::OnXComponentSizeInit(int64_t textureId, int32_t textureW
                 xcomponentElement->OnXComponentInit("");
             }
         }
-    }, "ArkUIXComponentSurfaceSizeInit");
+    }, "KeelsComponentSurfaceSizeInit");
 #else
     if (texture_) {
         texture_->SetSize(textureId, textureWidth, textureHeight,

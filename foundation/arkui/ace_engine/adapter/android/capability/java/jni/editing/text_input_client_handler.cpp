@@ -39,7 +39,7 @@ void TextInputClientHandler::UpdateEditingValue(
                     client->UpdateEditingValue(value, needFireChangeEvent);
                 }
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XTextInputClientHandlerUpdateEditingValue");
+            TaskExecutor::TaskType::UI, "KeelsTextInputClientHandlerUpdateEditingValue");
     }
 }
 
@@ -60,7 +60,7 @@ void TextInputClientHandler::PerformAction(const int32_t clientId, const TextInp
                     client->PerformAction(action, true);
                 }
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XTextInputClientHandlerPerformAction");
+            TaskExecutor::TaskType::UI, "KeelsTextInputClientHandlerPerformAction");
     }
 }
 
@@ -81,7 +81,7 @@ void TextInputClientHandler::UpdateInputFilterErrorText(const int32_t clientId, 
                     client->UpdateInputFilterErrorText(errorText);
                 }
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XTextInputClientHandlerUpdateInputFilterErrorText");
+            TaskExecutor::TaskType::UI, "KeelsTextInputClientHandlerUpdateInputFilterErrorText");
     }
 }
 
@@ -102,7 +102,7 @@ void TextInputClientHandler::NotifyKeyboardClosedByUser(const int32_t clientId)
                     client->NotifyKeyboardClosedByUser();
                 }
             },
-            TaskExecutor::TaskType::UI, "ArkUI-XTextInputClientHandlerNotifyKeyboardClosedByUser");
+            TaskExecutor::TaskType::UI, "KeelsTextInputClientHandlerNotifyKeyboardClosedByUser");
     }
 }
 } // namespace OHOS::Ace::Platform
