@@ -14,23 +14,22 @@
 import("//build/ohos.gni")
 import("//foundation/appframework/window_manager/window_manager.gni")
 
-config("window_manager_napi_config") {
+config("window_manager_interfaces_config") {
   include_dirs = [
-    "${window_manager_napi_path}/wm/include",
-    "${window_manager_napi_path}/innerkits/wm",
-    "${window_manager_napi_path}/kits/kits/napi/window_runtime/window_stage_napi",
+    "${window_manager_interfaces_path}/wm/include",
+    "${window_manager_interfaces_path}/innerkits/wm",
     "../../../../utils/include",
   ]
 }
 
-template("window_manager_napi") {
+template("window_manager_interfaces") {
   forward_variables_from(invoker, "*")
 
   ohos_source_set(target_name) {
     subsystem_name = window_manager_subsystem_name
     part_name = window_manager_part_name
     configs = [
-      ":window_manager_napi_config",
+      ":window_manager_interfaces_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability:abilitykit_native_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:appkit_native_config",
@@ -43,13 +42,10 @@ template("window_manager_napi") {
     }
 
     include_dirs = [
-      "${window_manager_napi_path}/wm/include",
-      "${window_manager_napi_path}/innerkits/wm",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_manager_napi",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_napi",
-      "${window_manager_napi_path}/kits/napi/window_runtime/window_stage_napi",
-      "${window_manager_napi_path}/kits/cj/window_runtime",
-      "${window_manager_napi_path}/kits/cj/display_runtime",
+      "${window_manager_interfaces_path}/wm/include",
+      "${window_manager_interfaces_path}/innerkits/wm",
+      "${window_manager_interfaces_path}/kits/cj/window_runtime",
+      "${window_manager_interfaces_path}/kits/cj/display_runtime",
       "//utils/c_utils/base/include",
       "../../../../utils/include",
       "foundation/arkui/interfaces/inner_api/cjffi/native",
@@ -68,13 +64,13 @@ template("window_manager_napi") {
     }
 
     sources = [
-      "${window_manager_napi_path}/kits/cj/window_runtime/window_ffi.cpp",
-      "${window_manager_napi_path}/kits/cj/window_runtime/window_stage_impl.cpp",
+      "${window_manager_interfaces_path}/kits/cj/window_runtime/window_ffi.cpp",
+      "${window_manager_interfaces_path}/kits/cj/window_runtime/window_stage_impl.cpp",
     ]
 
     deps = [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
   }
 }
 
-window_manager_napi("wm_napi") {
+window_manager_interfaces("wm_interfaces") {
 }

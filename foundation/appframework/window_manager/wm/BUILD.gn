@@ -17,7 +17,7 @@ import("//foundation/appframework/window_manager/window_manager.gni")
 config("window_manager_config") {
   include_dirs = [
     "${app_framework_window_manager_path}/wm/include",
-    "${window_manager_napi_path}/innerkits/wm",
+    "${window_manager_interfaces_path}/innerkits/wm",
   ]
 }
 
@@ -41,8 +41,9 @@ template("window_manager") {
     }
 
     include_dirs = [
+      "${app_framework_window_manager_path}/utils/include",
       "${app_framework_window_manager_path}/wm/include",
-      "${window_manager_napi_path}/innerkits/wm",
+      "${window_manager_interfaces_path}/innerkits/wm",
       "//utils/c_utils/base/include",
       "../utils/include",
     ]
@@ -56,7 +57,7 @@ template("window_manager") {
       "${app_framework_window_manager_path}/wm/src/window_stage.cpp",
     ]
 
-    deps = [ "${window_manager_napi_path}/kits/napi/window_runtime:wm_napi" ]
+    deps = [ "${window_manager_interfaces_path}/kits:wm_interfaces" ]
 
     if (current_os == "android") {
       include_dirs +=
