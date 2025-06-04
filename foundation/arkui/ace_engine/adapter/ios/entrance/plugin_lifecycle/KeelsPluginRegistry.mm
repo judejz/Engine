@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#import "ArkUIXPluginRegistry.h"
+#import "KeelsPluginRegistry.h"
 #import "PluginContext.h"
 
 @interface ArkUIXPluginRegistry () {

@@ -14,7 +14,7 @@
  */
 
 #import "AcePlatformPlugin.h"
-#import "ArkUIXPluginRegistry.h"
+#import "KeelsPluginRegistry.h"
 #import "BridgePluginManager.h"
 #import "BridgePluginManager+internal.h"
 #import "InstanceIdGenerator.h"

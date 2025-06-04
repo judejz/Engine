@@ -18,7 +18,7 @@
 
 #import <Foundation/Foundation.h>
 
-#import "IArkUIXPlugin.h"
+#import "IKeelsPlugin.h"
 
 /**
  * Plugin Registry.

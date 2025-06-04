@@ -28,7 +28,7 @@ ohos_source_set("plugin_lifecycle") {
   ]
 
   sources = [
-    "ArkUIXPluginRegistry.mm",
+    "KeelsPluginRegistry.mm",
     "PluginContext.mm",
   ]
 }

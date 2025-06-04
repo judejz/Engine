@@ -35,7 +35,7 @@ ohos_combine_darwin_framework("libkeels_ios") {
     "$ace_root/adapter/ios/capability/platformview/PlatformViewFactory.h",
     "$ace_root/adapter/ios/stage/ability/StageViewController.h",
     "$ace_root/adapter/ios/stage/ability/StageApplication.h",
-    "$ace_root/adapter/ios/entrance/plugin_lifecycle/IArkUIXPlugin.h",
+    "$ace_root/adapter/ios/entrance/plugin_lifecycle/IKeelsPlugin.h",
     "$ace_root/adapter/ios/entrance/plugin_lifecycle/PluginContext.h",
   ]
 
