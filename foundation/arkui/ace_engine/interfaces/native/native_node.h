@@ -3186,10 +3186,10 @@ typedef enum {
      * This attribute can be set, reset, and obtained as required through APIs.
      *
      * Format of the {@link ArkUI_AttributeItem} parameter for setting the attribute:\n
-     * .value[0].i32: type {@link ArkUI_XComponentType}. The default value is <b>KEELSCOMPONENT_TYPE_SURFACE</b>. \n
+     * .value[0].i32: type {@link KeelsComponentType}. The default value is <b>KEELSCOMPONENT_TYPE_SURFACE</b>. \n
      * \n
      * Format of the return value {@link ArkUI_AttributeItem}:\n
-     * .value[0].i32: type {@link ArkUI_XComponentType}. \n
+     * .value[0].i32: type {@link KeelsComponentType}. \n
      *
      */
     NODE_XCOMPONENT_TYPE,

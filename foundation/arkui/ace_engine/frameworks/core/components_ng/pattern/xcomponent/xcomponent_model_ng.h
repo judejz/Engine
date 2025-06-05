@@ -25,7 +25,7 @@
 namespace OHOS::Ace::NG {
 class FrameNode;
 
-class ArkUI_XComponent_Params final : public ArkUI_Params {
+class KeelsComponent_Params final : public ArkUI_Params {
 public:
     std::string id;
     XComponentType type = XComponentType::SURFACE;
@@ -62,7 +62,7 @@ public:
     static XComponentType GetType(FrameNode* frameNode);
     static RefPtr<FrameNode> CreateFrameNode(
         int32_t nodeId, const std::string& id, XComponentType type, const std::optional<std::string>& libraryname);
-    static RefPtr<FrameNode> CreateTypeNode(int32_t nodeId, ArkUI_XComponent_Params* params);
+    static RefPtr<FrameNode> CreateTypeNode(int32_t nodeId, KeelsComponent_Params* params);
     static void InitXComponent(FrameNode* frameNode);
     static void SetXComponentId(FrameNode* frameNode, const std::string& id);
     static void SetXComponentType(FrameNode* frameNode, XComponentType type);
