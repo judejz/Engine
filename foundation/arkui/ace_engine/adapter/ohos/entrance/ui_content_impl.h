@@ -213,7 +213,6 @@ public:
     void SetResourcePaths(const std::vector<std::string>& resourcesPaths, const std::string& assetRootPath,
         const std::vector<std::string>& assetBasePaths) override;
 
-    napi_value GetUINapiContext() override;
     void SetIsFocusActive(bool isFocusActive) override;
 
     void UpdateResource() override;

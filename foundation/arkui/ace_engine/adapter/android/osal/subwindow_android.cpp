@@ -49,8 +49,7 @@ void SubwindowAndroid::InitContainer()
     CHECK_NULL_VOID(window_);
 
     std::string url = "";
-    window_->SetUIContent(
-        url, reinterpret_cast<NativeEngine*>(parentContainer->GetSharedRuntime()), nullptr, false, nullptr, false);
+    window_->SetUIContent(url, false, nullptr, false);
     childContainerId_ = window_->GetWindowId();
 
     SubwindowManager::GetInstance()->AddParentContainerId(childContainerId_, parentContainerId_);

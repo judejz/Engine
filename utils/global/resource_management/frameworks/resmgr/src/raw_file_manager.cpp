@@ -27,7 +27,6 @@
 #include "raw_dir.h"
 #include "raw_file.h"
 #include "resource_manager.h"
-#include "resource_manager_addon.h"
 #include "resource_manager_impl.h"
 #include "hilog_wrapper.h"
 
@@ -89,11 +88,6 @@ struct RawFile {
         return pf != nullptr;
     }
 };
-
-NativeResourceManager *OH_ResourceManager_InitNativeResourceManager(napi_env env, napi_value jsResMgr)
-{
-    return nullptr;
-}
 
 void OH_ResourceManager_ReleaseNativeResourceManager(NativeResourceManager *resMgr)
 {

@@ -242,7 +242,7 @@ image_native_android_deps = [
   "//utils/c_utils/base:utilsbase",
 
   # image_native
-  "//foundation/arkui/napi:ace_napi",
+  "//foundation/arkui/interfaces:ace_interfaces",
 
   # webp
   "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/pixelconverter:pixelconvertadapter_static",

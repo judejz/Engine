@@ -132,7 +132,7 @@ ohos_source_set("keels_udmf_data_inner") {
   include_dirs = [ "${keels_hilog_path}/interfaces/native/innerkits/include" ]
 
   deps = [
-    "${arkui_path}/napi/:ace_napi",
+    "${arkui_path}/interfaces:ace_interfaces",
     "${keels_c_utils_path}/base:utilsbase",
     "${keels_hilog_path}/interfaces/native/innerkits:libhilog_${target_os}",
   ]

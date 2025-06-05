@@ -23,7 +23,6 @@
 #include "foundation/appframework/arkui/uicontent/ui_content.h"
 #include "hilog.h"
 #include "mmi_event_convertor.h"
-#include "napi/native_api.h"
 #include "render_service_client/core/pipeline/rs_render_thread.h"
 #include "subwindow_manager_jni.h"
 #include "transaction/rs_interfaces.h"
@@ -1058,8 +1057,8 @@ void Window::DelayNotifyUIContentIfNeeded()
     }
 }
 
-WMError Window::SetUIContent(const std::string& contentInfo, NativeEngine* engine, napi_value storage,
-    bool isdistributed, AbilityRuntime::Platform::Ability* ability, bool loadContentByName)
+WMError Window::SetUIContent(const std::string& contentInfo, bool isdistributed,
+    AbilityRuntime::Platform::Ability* ability, bool loadContentByName)
 {
     using namespace OHOS::Ace::Platform;
     (void)ability;
@@ -1067,14 +1066,14 @@ WMError Window::SetUIContent(const std::string& contentInfo, NativeEngine* engin
         uiContent_->Destroy();
     }
     std::unique_ptr<UIContent> uiContent;
-    uiContent = UIContent::Create(context_.get(), engine);
+    uiContent = UIContent::Create(context_.get());
     if (uiContent == nullptr) {
         return WMError::WM_ERROR_NULLPTR;
     }
     if (loadContentByName) {
-        uiContent->InitializeByName(this, contentInfo, storage);
+        uiContent->InitializeByName(this, contentInfo);
     } else {
-        uiContent->Initialize(this, contentInfo, storage);
+        uiContent->Initialize(this, contentInfo);
     }
     // make uiContent available after Initialize/Restore
     uiContent_ = std::move(uiContent);

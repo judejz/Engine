@@ -26,7 +26,6 @@
 
 #include "base/log/log.h"
 #include "base/utils/string_utils.h"
-#include "native_module_manager.h"
 
 namespace OHOS {
 namespace AbilityRuntime {
