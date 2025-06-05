@@ -1,0 +1,428 @@
+# Copyright (c) 2021-2024 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("//foundation/arkui/ace_engine/ace_config.gni")
+import("//foundation/arkui/ace_engine/build/ace_ext.gni")
+
+# build core sources
+
+# build ng core sources
+template("ace_core_ng_source_set") {
+  forward_variables_from(invoker, "*")
+
+  ohos_source_set(target_name) {
+    if (current_os == "ohos") {
+      sanitize = {
+        integer_overflow = true
+        boundary_sanitize = true
+        debug = ace_sanitize_debug
+      }
+    }
+    subsystem_name = ace_engine_subsystem
+    part_name = ace_engine_part
+    defines += invoker.defines
+    platform = invoker.platform
+
+    # add common source file needed by all product platform here
+    sources = [
+      # accessibility
+      "accessibility/accessibility_manager_ng.cpp",
+      "accessibility/accessibility_node.cpp",
+      "accessibility/accessibility_session_adapter.cpp",
+      "accessibility/accessibility_utils.cpp",
+
+      # animation
+      "animation/animatable_data.cpp",
+      "animation/animatable_properties.cpp",
+      "animation/animation_util.cpp",
+      "animation/animator.cpp",
+      "animation/animator_group.cpp",
+      "animation/anticipate_curve.cpp",
+      "animation/bilateral_spring_adapter.cpp",
+      "animation/bilateral_spring_node.cpp",
+      "animation/chain_animation.cpp",
+      "animation/cubic_curve.cpp",
+      "animation/curves.cpp",
+      "animation/friction_motion.cpp",
+      "animation/property_animation.cpp",
+      "animation/scheduler.cpp",
+      "animation/scroll_motion.cpp",
+      "animation/simple_spring_adapter.cpp",
+      "animation/simple_spring_chain.cpp",
+      "animation/simple_spring_node.cpp",
+      "animation/spring_animation.cpp",
+      "animation/spring_curve.cpp",
+      "animation/spring_model.cpp",
+      "animation/spring_motion.cpp",
+      "animation/svg_animate.cpp",
+
+      # common
+      "common/ace_application_info.cpp",
+      "common/ace_engine.cpp",
+      "common/ace_engine_ext.cpp",
+      "common/agingadapation/aging_adapation_dialog_util.cpp",
+      "common/anr_thread.cpp",
+      "common/asset_manager_impl.cpp",
+      "common/card_scope.cpp",
+      "common/clipboard/clipboard_proxy.cpp",
+      "common/container.cpp",
+      "common/container_scope.cpp",
+      "common/environment/environment_proxy.cpp",
+      "common/event_dump.cpp",
+      "common/event_manager.cpp",
+      "common/focus_animation_manager.cpp",
+      "common/font_loader.cpp",
+      "common/font_manager.cpp",
+      "common/frontend.cpp",
+      "common/platform_bridge.cpp",
+      "common/render_boundary_manager.cpp",
+      "common/resource/resource_manager.cpp",
+      "common/resource/resource_wrapper.cpp",
+      "common/sharedata/share_data.cpp",
+      "common/storage/storage_proxy.cpp",
+      "common/task_executor_impl.cpp",
+      "common/task_runner_adapter_factory.cpp",
+      "common/task_runner_adapter_impl.cpp",
+      "common/task_runners.cpp",
+      "common/text_field_manager.cpp",
+      "common/thread_checker.cpp",
+      "common/thread_container.cpp",
+      "common/thread_model_impl.cpp",
+      "common/vibrator/vibrator_proxy.cpp",
+      "common/watch_dog.cpp",
+      "common/window.cpp",
+
+      # event
+      "event/back_end_event_manager.cpp",
+      "event/event_convertor.cpp",
+      "event/key_event.cpp",
+      "event/key_event_recognizer.cpp",
+      "event/mouse_event.cpp",
+      "event/mouse_raw_recognizer.cpp",
+
+      # gestures
+      "gestures/click_recognizer.cpp",
+      "gestures/drag_event.cpp",
+      "gestures/drag_recognizer.cpp",
+      "gestures/exclusive_recognizer.cpp",
+      "gestures/gesture_recognizer.cpp",
+      "gestures/gesture_referee.cpp",
+      "gestures/long_press_recognizer.cpp",
+      "gestures/multi_fingers_recognizer.cpp",
+      "gestures/pan_recognizer.cpp",
+      "gestures/parallel_recognizer.cpp",
+      "gestures/pinch_recognizer.cpp",
+      "gestures/press_recognizer.cpp",
+      "gestures/raw_recognizer.cpp",
+      "gestures/rotation_recognizer.cpp",
+      "gestures/sequenced_recognizer.cpp",
+      "gestures/single_child_gesture.cpp",
+      "gestures/slide_recognizer.cpp",
+      "gestures/swipe_recognizer.cpp",
+      "gestures/timeout_recognizer.cpp",
+      "gestures/velocity_tracker.cpp",
+
+      # declarative gestures
+      "gestures/gesture_group.cpp",
+      "gestures/long_press_gesture.cpp",
+      "gestures/pan_gesture.cpp",
+      "gestures/pinch_gesture.cpp",
+      "gestures/rotation_gesture.cpp",
+      "gestures/slide_gesture.cpp",
+      "gestures/tap_gesture.cpp",
+      "gestures/timeout_gesture.cpp",
+
+      # image
+      "image/animated_image_player.cpp",
+      "image/image_cache.cpp",
+      "image/image_compressor.cpp",
+      "image/image_file_cache.cpp",
+      "image/image_loader.cpp",
+      "image/image_object.cpp",
+      "image/image_object_animated.cpp",
+      "image/image_object_svg.cpp",
+      "image/image_provider.cpp",
+      "image/image_source_info.cpp",
+
+      # textfield
+      "common/ime/text_editing_value.cpp",
+      "common/ime/text_input_action.cpp",
+      "common/ime/text_input_client.cpp",
+      "common/ime/text_input_configuration.cpp",
+      "common/ime/text_input_connection.cpp",
+      "common/ime/text_input_formatter.cpp",
+      "common/ime/text_input_proxy.cpp",
+      "common/ime/text_input_type.cpp",
+
+      # properties
+      "components/common/painter/rosen_decoration_painter.cpp",
+      "components/common/properties/alignment.cpp",
+      "components/common/properties/border.cpp",
+      "components/common/properties/border_edge.cpp",
+      "components/common/properties/border_image.cpp",
+      "components/common/properties/clip_path.cpp",
+      "components/common/properties/color.cpp",
+      "components/common/properties/decoration.cpp",
+      "components/common/properties/motion_path_evaluator.cpp",
+      "components/common/properties/shadow.cpp",
+      "components/common/properties/shadow_config.cpp",
+      "components/common/properties/text_style.cpp",
+      "components/common/properties/text_style_parser.cpp",
+
+      # layout
+      "components/common/layout/grid_column_info.cpp",
+      "components/common/layout/grid_container_info.cpp",
+      "components/common/layout/grid_system_manager.cpp",
+      "components/common/layout/screen_system_manager.cpp",
+
+      # v1 deps
+      "$root_out_dir/arkui/framework/core/components/theme/theme_constants_default.cpp",
+      "$root_out_dir/arkui/framework/core/components/theme/theme_constants_tv.cpp",
+      "components/common/painter/rosen_svg_painter.cpp",
+      "components/custom_paint/render_custom_paint_creator.cpp",
+      "components/custom_paint/render_offscreen_canvas_creator.cpp",
+      "components/custom_paint/rosen_render_custom_paint.cpp",
+      "components/dialog/dialog_theme.cpp",
+      "components/font/constants_converter.cpp",
+      "components/font/font_loader_creator.cpp",
+      "components/font/font_manager_creator.cpp",
+      "components/font/rosen_font_collection.cpp",
+      "components/font/rosen_font_loader.cpp",
+      "components/font/rosen_font_manager.cpp",
+      "components/panel/sliding_events.cpp",
+      "components/picker/picker_animation.cpp",
+      "components/picker/picker_data.cpp",
+      "components/picker/picker_theme.cpp",
+      "components/scroll/scrollable.cpp",
+      "components/theme/app_theme.cpp",
+      "components/theme/blur_style_theme.cpp",
+      "components/theme/icon_theme.cpp",
+      "components/theme/theme_attributes.cpp",
+      "components/theme/theme_constants.cpp",
+      "components/theme/theme_manager_impl.cpp",
+      "components/theme/theme_utils.cpp",
+      "components/video/resource/player.cpp",
+
+      # v2 inspector
+      "components_v2/grid/grid_event.cpp",
+      "components_v2/grid_layout/grid_container_utils.cpp",
+      "components_v2/inspector/inspector_constants.cpp",
+      "components_v2/inspector/utils.cpp",
+
+      # recorder
+      "common/recorder/event_config.cpp",
+      "common/recorder/event_controller.cpp",
+      "common/recorder/event_recorder.cpp",
+      "common/recorder/exposure_processor.cpp",
+      "common/recorder/node_data_cache.cpp",
+
+      # text
+      "text/text_emoji_processor.cpp",
+    ]
+    include_dirs = []
+    deps = []
+    include_dirs += [
+      "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/error",
+      "//foundation/graphic/graphic_2d/utils/color_manager/export",
+      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+    ]
+    sources += [
+      "animation/card_transition_controller.cpp",
+      "components/common/properties/animatable_path.cpp",
+      "components/common/properties/border_image_edge.cpp",
+      "components/common/properties/color_factory.cpp",
+      "components/common/properties/edge.cpp",
+      "components/common/properties/page_transition_option.cpp",
+      "components/common/properties/scroll_bar.cpp",
+      "components/custom_paint/rosen_render_offscreen_canvas.cpp",
+      "components/declaration/common/event.cpp",
+      "components/svg/svg_transform.cpp",
+      "components/video/resource/ext_surface.cpp",
+      "components/video/resource/ext_texture.cpp",
+      "components/video/resource/resource.cpp",
+    ]
+    deps += [
+      "$ace_root/frameworks/core/components/tab_bar:ace_core_components_tab_bar_$platform",
+      "pipeline:ace_core_pipeline_$platform",
+    ]
+
+    if (platform == "ohos" || platform == "ohos_ng") {
+      sources -= [ "common/anr_thread.cpp" ]
+    }
+
+    configs = [ "$ace_root:ace_config" ]
+
+    deps += [
+      "$ace_root/frameworks/core/components/theme:build_theme_code",
+      "pipeline_ng:ace_core_pipeline_ng_$platform",
+    ]
+
+    if (defined(config.build_for_preview) && config.build_for_preview) {
+      sources -= [ "common/task_runner_adapter_impl.cpp" ]
+    }
+
+    external_deps = []
+    if (use_hilog) {
+      external_deps += [ "hilog:libhilog" ]
+    }
+    if (defined(config.remote_window_support) && config.remote_window_support) {
+      if (!use_mingw_win && !use_mac && !use_linux) {
+        deps += [ "$ace_root/frameworks/core/components_ng/pattern/remote_window:ace_core_components_remote_window_pattern_ng_$platform" ]
+      }
+    }
+
+    if (defined(config.build_container_scope_lib) &&
+        config.build_container_scope_lib) {
+      sources -= [ "common/container_scope.cpp" ]
+      deps += [ "$ace_interfaces:ace_container_scope_static" ]
+    }
+    deps += [
+      "$ace_root/frameworks/core/components_ng/animation:ace_core_components_animation_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/base:ace_core_components_base_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/event:ace_core_components_event_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/gestures:ace_core_components_gestures_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/image_provider:ace_core_components_image_provider_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/layout:ace_core_components_layout_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/manager:ace_core_components_manager_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/pattern:ace_core_components_pattern_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/pattern/rich_editor:ace_core_components_rich_editor_pattern_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/pattern/text_field:ace_core_components_text_field_pattern_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/property:ace_core_components_property_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/render:ace_core_components_render_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/svg:ace_core_components_svg_ng_$platform",
+      "$ace_root/frameworks/core/components_ng/syntax:ace_core_components_syntax_ng_$platform",
+    ]
+
+    if (defined(config.use_components_lib) && config.use_components_lib) {
+      deps += [ "$ace_root/frameworks/core/components_ng/common_napi_utils:ace_core_components_common_napi_utils_$platform" ]
+    } else {
+      deps += [
+        "$ace_root/frameworks/core/components_ng/pattern/patternlock:ace_core_components_patternlock_pattern_ng_$platform",
+        "$ace_root/frameworks/core/components_ng/pattern/qrcode:ace_core_components_qrcode_pattern_ng_$platform",
+      ]
+    }
+
+    if (defined(config.enable_ability_component) &&
+        config.enable_ability_component) {
+      deps += [ "$ace_root/frameworks/core/components_ng/pattern/ability_component:ace_core_components_ability_component_pattern_ng_$platform" ]
+    }
+    if (defined(config.web_components_support) &&
+        config.web_components_support) {
+      deps += [ "$ace_root/frameworks/core/components_ng/pattern/web:ace_core_components_web_pattern_ng_$platform" ]
+    }
+
+    if (defined(config.form_components_support) &&
+        config.form_components_support) {
+      if (!use_mingw_win && !use_mac && !use_linux) {
+        deps += [ "$ace_root/frameworks/core/components_ng/pattern/form:ace_core_components_form_pattern_ng_$platform" ]
+      }
+    }
+    if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
+      sources += [
+        "animation/native_curve_helper.cpp",
+        "common/rosen/rosen_convert_helper.cpp",
+      ]
+      if (is_ohos) {
+        external_deps += [ "graphic_2d:libtexgine" ]
+        if (enable_graphic_text_gine) {
+          external_deps += [ "graphic_2d:rosen_text" ]
+        }
+        defines += [ "TEXGINE_SUPPORT_FOR_OHOS" ]
+      }
+      deps += [
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics:2d_graphics_source_$platform",
+        "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static",
+      ]
+    }
+    if (defined(config.window_scene_support) && config.window_scene_support) {
+      deps += [
+        "$ace_root/frameworks/core/components_ng/pattern/ui_extension:ace_core_components_ui_extension_pattern_ng_$platform",
+        "$ace_root/frameworks/core/components_ng/pattern/window_scene:ace_core_components_window_scene_$platform",
+      ]
+    }
+
+    if (defined(config.xcomponent_components_support) &&
+        config.xcomponent_components_support) {
+      deps += [ "$ace_root/frameworks/core/components_ng/pattern/xcomponent:ace_core_components_xcomponent_pattern_ng_$platform" ]
+    }
+
+    # add sources needed by phone, tv and wearable. previews do not need them
+    if (defined(config.connect_server_support) &&
+        config.connect_server_support) {
+      if (use_ios) {
+        include_dirs += [ "$ark_toolchain_path" ]
+      }
+      sources += [ "common/connect_server_manager.cpp" ]
+    }
+
+    if (defined(config.hdc_register_support) && config.hdc_register_support) {
+      sources += [ "common/hdc_register.cpp" ]
+    }
+
+    if (defined(config.plugin_components_support) &&
+        config.plugin_components_support) {
+      deps += [ "$ace_root/frameworks/core/components_ng/pattern/plugin:ace_core_components_plugin_pattern_ng_$platform" ]
+      sources += [ "common/plugin_manager.cpp" ]
+      external_deps += [ "c_utils:utils" ]
+    }
+
+    deps += [ "$ace_root/frameworks/core/components_ng/pattern/security_component:ace_core_components_security_component_pattern_ng_$platform" ]
+
+    if (defined(config.model_component_support) &&
+        config.model_component_support) {
+      deps += [ "$ace_root/frameworks/core/components_ng/pattern/model:ace_core_components_model_pattern_ng_$platform" ]
+    }
+
+    if (defined(config.enable_image_compression) &&
+        config.enable_image_compression) {
+      external_deps += [ "opencl-headers:libcl" ]
+      defines += [ "ENABLE_OPENCL" ]
+    }
+
+    if (defined(config.use_platform_font) && config.use_platform_font) {
+      defines += [ "USE_PLATFORM_FONT" ]
+      sources += [ "common/font/font_platform_proxy.cpp" ]
+    }
+
+    cflags_cc = []
+    cflags_cc += invoker.cflags_cc
+  }
+}
+
+foreach(item, ace_platforms) {
+  ace_core_ng_source_set("ace_core_ng_" + item.name) {
+    platform = item.name
+
+    if (defined(item.config)) {
+      config = item.config
+    } else {
+      config = {
+      }
+    }
+
+    if (defined(config.defines)) {
+      defines = config.defines
+    } else {
+      defines = []
+    }
+
+    if (defined(config.cflags_cc)) {
+      cflags_cc = config.cflags_cc
+    } else {
+      cflags_cc = []
+    }
+  }
+}

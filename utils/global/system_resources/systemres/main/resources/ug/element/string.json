@@ -1,0 +1,188 @@
+{
+    "string":[
+        {
+            "name":"ohos_id_text_location_button_description_current_position",
+            "value":"تۇرۇشلۇق ئورۇن"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save",
+            "value":"ساقلاش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_image",
+            "value":"رەسىم ساقلاش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download",
+            "value":"چۈشۈرۈش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_file",
+            "value":"ھۆججەت ساقلاش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_receive",
+            "value":"قوبۇللاش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_to_gallery",
+            "value":"ئامبارغا ساقلاش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_add_location",
+            "value":"ئورۇن قوشۇش"
+        },
+        {
+            "name":"ohos_id_text_paste_button_description_paste",
+            "value":"چاپلاش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_and_share",
+            "value":"چۈشۈرۈش ۋە ئورتاقلىشىش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_select_location",
+            "value":"ئورۇن تاللاش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_continue_to_receive",
+            "value":"قوبۇللاش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_current_location",
+            "value":"ئورۇن يوللاش"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_file",
+            "value":"ھۆججەت چۈشۈرۈش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_locating",
+            "value":"ئورۇن بەلگىلەش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_share_location",
+            "value":"ئورۇن ئورتاقلىشىش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_location",
+            "value":"ئورۇن يوللاش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_current_location",
+            "value":"نۆۋەتتىكى ئورۇن"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_punch_in",
+            "value":"يوقلىما"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_relocation",
+            "value":"قايتا ئورۇن بەلگىلەش"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_location",
+            "value":"ئورۇن"
+        },
+        {
+            "name": "ohos_add_form_to_desktop",
+            "value": "ئۈستەليۈزىگە قوشۇش"
+        },
+        {
+            "name":"ohos_id_input_method_settings",
+            "value":"باشقا تەڭشەك"
+        },
+        {
+            "name":"ohos_lab_media_location",
+            "value":"رەسىمگە قوشۇلغان ئورۇن ئۇچۇرى"
+        },
+        {
+            "name": "ohos_grid_edit_title_edit",
+            "value": "تەھرىرلەش"
+        },
+        {
+            "name": "ohos_grid_edit_title_chanel",
+            "value": "قانال"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_sort",
+            "value": "سۆرەپ رەتلەڭ"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_add",
+            "value": "چېكىپ قوشۇڭ"
+        },
+        {
+            "name":"icon_back",
+            "value":"قايتىش"
+        },
+        {
+            "name":"icon_cancel",
+            "value":"بىكار قىلىش"
+        },
+        {
+            "name":"icon_save",
+            "value":"ساقلاش"
+        },
+        {
+            "name":"ohos_id_text_camera_input",
+            "value":"رەسىمدىن كىرگۈزۈش"
+        },
+        {
+            "name" : "textfield_accessibility_property_clear",
+            "value" :"تازىلاش، كۇنۇپكا"
+        },
+        {
+            "name" : "textfield_accessibility_show_password",
+            "value" : "پارول كۆرسىتىش"
+        },
+        {
+            "name" : "textfield_accessibility_hide_password",
+            "value" : "پارول يوشۇرۇش"
+        },
+        {
+            "name" : "form_disable_time_limit",
+            "value" : "ۋاقىت توشتى"
+        },
+        {
+            "name" : "ohos_toolbar_more",
+            "value" : "باشقىلار"
+        },
+        {
+            "name":"ohos_lab_read_calendar",
+            "value":"كالېندار ئوقۇش"
+        },
+        {
+            "name":"ohos_lab_write_calendar",
+            "value":"كالېندار قۇرۇش/ئۆزگەرتىش/ئۆچۈرۈش"
+        },
+        {
+            "name":"ohos_lab_read_contacts",
+            "value":"ئالاقىداش ئوقۇش"
+        },
+        {
+            "name":"ohos_lab_write_contacts",
+            "value":"ئالاقىداش قۇرۇش/ئۆزگەرتىش/ئۆچۈرۈش"
+        },
+        {
+            "name":"ohos_lab_write_whole_calendar",
+            "value":"بارلىق كالېندار قۇرۇش/ئۆزگەرتىش/ئۆچۈرۈش"
+        },
+        {
+            "name":"ohos_lab_read_whole_calendar",
+            "value":"بارلىق كالېندارنى ئوقۇش"
+        },
+        {
+            "name":"save_button_description_quick_save_to_gallery",
+            "value":"تېز ساقلاش"
+        },
+        {
+            "name":"save_button_description_quick_resave_to_gallery",
+            "value":"قايتا ساقلاش"
+        },
+        {
+            "name":"save_button_description_export_to_gallery",
+            "value":"چىقىرىش"
+        }
+    ]
+}

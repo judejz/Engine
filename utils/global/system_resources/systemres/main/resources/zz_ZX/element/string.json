@@ -1,0 +1,176 @@
+{
+    "string":[
+        {
+            "name":"ohos_id_text_location_button_description_current_position",
+            "value":"[TS_915253]_Current location"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save",
+            "value":"[TS_915257]_Save"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_image",
+            "value":"[TS_915142]_Save image"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download",
+            "value":"[TS_915218]_Download"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_file",
+            "value":"[TS_915283]_Save file"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_receive",
+            "value":"[TS_915152]_Save"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_to_gallery",
+            "value":"[TS_919479]_Save to Gallery"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_add_location",
+            "value":"[TS_915254]_Add location"
+        },
+        {
+            "name":"ohos_id_text_paste_button_description_paste",
+            "value":"[TS_915165]_Paste"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_and_share",
+            "value":"[TS_915206]_Download & share"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_select_location",
+            "value":"[TS_915232]_Select location"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_continue_to_receive",
+            "value":"[TS_915192]_Save"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_current_location",
+            "value":"[TS_915247]_Send current location"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_file",
+            "value":"[TS_915176]_Download file"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_locating",
+            "value":"[TS_915248]_Locate"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_share_location",
+            "value":"[TS_915202]_Share location"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_location",
+            "value":"[TS_915291]_Send location"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_current_location",
+            "value":"[TS_915246]_Current location"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_punch_in",
+            "value":"[TS_915203]_Clock in/out from current location"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_relocation",
+            "value":"[TS_915186]_Get location"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_location",
+            "value":"[TS_915149]_Location"
+        },
+        {
+            "name":"ohos_id_input_method_settings",
+            "value":"[TS_915158]_More settings"
+        },
+        {
+            "name":"ohos_lab_media_location",
+            "value":"[TS_915261]_Location information tagged to images"
+        },
+        {
+            "name": "ohos_grid_edit_title_edit",
+            "value": "[TS_915302]_Edit"
+        },
+        {
+            "name": "ohos_grid_edit_title_chanel",
+            "value": "[TS_915198]_Categories"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_sort",
+            "value": "[TS_915128]_Drag to sort"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_add",
+            "value": "[TS_915187]_Tap to add"
+        },
+        {
+            "name":"icon_back",
+            "value":"[TS_932398]_Back"
+        },
+        {
+            "name":"icon_cancel",
+            "value":"[TS_932399]_Cancel"
+        },
+        {
+            "name":"icon_save",
+            "value":"[TS_932400]_Save"
+        },
+        {
+            "name":"ohos_id_text_camera_input",
+            "value":"[TS_915130]_Photo input"
+        },
+        {
+            "name":"form_disable_time_limit",
+            "value":"[TS_934944]_Time's up"
+        },
+        {
+            "name" : "ohos_toolbar_more",
+            "value" : "[TS_947844]_More"
+        },
+        {
+            "name": "ohos_add_form_to_desktop",
+            "value": "[TS_924509]_Add to home screen"
+        },
+        {
+            "name":"ohos_lab_read_calendar",
+            "value":"[TS_915222]_Access calendar"
+        },
+        {
+            "name":"ohos_lab_write_calendar",
+            "value":"[TS_915178]_Modify calendar"
+        },
+        {
+            "name":"ohos_lab_read_contacts",
+            "value":"[TS_915220]_Read contacts"
+        },
+        {
+            "name":"ohos_lab_write_contacts",
+            "value":"[TS_915183]_Create, modify, and delete contacts"
+        },
+        {
+            "name":"ohos_desc_read_whole_calendar",
+            "value":"[TS_915281]_Allows an application to read the whole calendar information."
+        },
+        {
+            "name":"ohos_desc_write_whole_calendar",
+            "value":"[TS_915235]_Allows an application to add, modify, and delete the whole calendar events."
+        },
+        {
+            "name":"save_button_description_quick_save_to_gallery",
+            "value":"[TS_966649]_Save to Gallery"
+        },
+        {
+            "name":"save_button_description_quick_resave_to_gallery",
+            "value":"[TS_966647]_Save"
+        },
+        {
+            "name":"save_button_description_export_to_gallery",
+            "value":"[TS_966648]_Export"
+        }
+    ]
+}

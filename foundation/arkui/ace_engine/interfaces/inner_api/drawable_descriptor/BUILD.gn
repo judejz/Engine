@@ -1,0 +1,90 @@
+# Copyright (c) 2023-2024 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("//foundation/arkui/ace_engine/ace_config.gni")
+
+config("drawable_config") {
+  include_dirs = [
+    "$ace_root/interfaces/inner_api",
+    "${ace_root}/interfaces/inner_api/drawable_descriptor",
+  ]
+  if (current_os != "ohos") {
+    include_dirs += [
+      "//utils/global/resource_management/frameworks/resmgr/include",
+      "//utils/global/resource_management/interfaces/inner_api/include",
+    ]
+  }
+}
+
+import("//foundation/graphic/graphic_2d/graphic_config.gni")
+import("//foundation/multimedia/image_framework/ide/image_decode_config.gni")
+ohos_source_set("native_drawabledescriptor_static") {
+  configs = [
+    "$ace_root:ace_config",
+    "$ace_root:ace_coverage_config",
+  ]
+  cflags_cc = [
+    "-std=c++17",
+    "-fno-rtti",
+  ]
+  include_dirs = [
+    "${ace_root}/interfaces/napi/kits/utils",
+    "${ace_root}/interfaces/inner_api/drawable_descriptor",
+    "${ace_root}/interfaces/napi/kits/drawabledescriptor",
+    "${graphic_2d_path}/utils/color_manager/export",
+    "${ace_root}/frameworks/core/interfaces/native/svg",
+  ]
+
+  include_dirs += [
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//third_party/skia",
+    "//foundation/arkuiinterfaces/inner_api",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/configuration",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/include",
+    "//foundation/multimedia/image_framework/interfaces/kits/js/common/include",
+    "//foundation/graphic/graphic_2d/rosen/modules",
+    "//third_party/node/src",
+    "//third_party/bounds_checking_function/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+    "//third_party/node/deps/openssl/openssl/include/openssl",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/bundle",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/bundle_parser/include",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog",
+    "//third_party/json/single_include",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/app_manager",
+    "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/utils",
+    "//utils/global/resource_management/interfaces/inner_api/include",
+    "//foundation/arkui/ace_engine/frameworks/core/components_ng/image_provider/adapter/rosen",
+    "//foundation/arkui/ace_engine/frameworks/core/interfaces/native/svg",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit",
+  ]
+
+  sources = [
+    "drawable_descriptor.cpp",
+    "image_converter.cpp",
+  ]
+  if (use_clang_android) {
+    defines = image_decode_android_defines
+  }
+  if (use_clang_ios) {
+    defines = image_decode_ios_defines
+  }
+  if (ace_enable_gpu) {
+    defines += [ "ACE_ENABLE_GPU" ]
+  }
+}
