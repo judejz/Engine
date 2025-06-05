@@ -580,7 +580,7 @@ def _ParseOptions(argv):
         # Get the path of the jdk folder by searching for the 'jar' executable. We
         # cannot search for the 'javac' executable because goma provides a custom
         # version of 'javac'.
-        jar_path = distutils.spawn.find_executable('jar', options.jdkpath)
+        jar_path = shutil.which('jar')
         jdk_dir = os.path.dirname(os.path.dirname(jar_path))
         rt_jar = os.path.join(jdk_dir, 'jre', 'lib', 'rt.jar')
         options.bootclasspath.append(rt_jar)
@@ -609,8 +609,8 @@ def main(argv):
     if options.use_errorprone_path:
         javac_path = options.use_errorprone_path
     else:
-        javac_path = distutils.spawn.find_executable('javac', options.jdkpath)
-    jar_path = distutils.spawn.find_executable('jar', options.jdkpath)
+        javac_path = shutil.which('javac')
+    jar_path = shutil.which('jar')
     javac_cmd = [javac_path]
 
     javac_cmd.extend((

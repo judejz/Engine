@@ -45,7 +45,6 @@
       "OHOS::Ace::NG::MinusPaddingToSize(OHOS::Ace::NG::PaddingPropertyT<float> const&, OHOS::Ace::NG::SizeT<float>&)";
       OHOS::Ace::NG::Modifier::*;
       OHOS::Ace::NG::ModifierAdapter::*;
-      "OHOS::Ace::NG::PanEventActuator::PanEventActuator(OHOS::Ace::WeakPtr<OHOS::Ace::NG::GestureEventHub> const&, OHOS::Ace::PanDirection, int, float)";
       "OHOS::Ace::NG::PipelineContext::GetCurrentContext()";
       OHOS::Ace::NG::ViewAbstract::*;
       OHOS::Ace::NG::ViewStackProcessor::*;
@@ -102,8 +101,6 @@
       VTT?for?OHOS::Ace::ResourceWrapper;
 
       JNI_OnLoad;
-
-      "PrintLog(LogLevel, char const*, ...)";
 
       OHOS::Ace::Platform::JniEnvironment::*;
       OHOS::Ace::Platform::PluginManagerJni::*;
@@ -193,7 +190,6 @@
       "icu_72::Locale::~Locale()";
       "icu_72::Locale::forLanguageTag(icu_72::StringPiece, UErrorCode&)";
       "icu_72::Locale::operator=(icu_72::Locale&&)";
-      "icu_72::Locale::getBaseName()";
       "icu_72::Locale::getBaseName() const";
       "icu_72::Locale::getAvailableLocales(int&)";
       "icu_72::Locale::addLikelySubtags(UErrorCode&)";
@@ -207,9 +203,6 @@
 
       "HiLogPrint";
 
-      "LogPrint(LogLevel, char const*, ...)";
-      "LogPrint(LogLevel, char const*, std::__va_list)";
-      "LogPrint(LogLevel, char const*, __va_list_tag*)";
       KEELS_Plugin_*;
       OHOS::Plugin::PluginUtilsInner::*;
 
@@ -240,7 +233,6 @@
       zipClose;
       zipWriteInFileInZip;
       zipCloseFileInZip;
-      "OHOS::IncludeTrailingPathDelimiter(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&)";
       "OHOS::IncludeTrailingPathDelimiter(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>> const&)";
       OHOS::Rosen::DisplayInfo::*;
       HiLogIsLoggable;
@@ -260,7 +252,6 @@
       "OHOS::Global::Resource::CreateResConfig()";
       "OHOS::Global::Resource::CreateResourceManager()";
       "GrAHardwareBufferImageGenerator::GrAHardwareBufferImageGenerator(SkImageInfo const&, AHardwareBuffer*, SkAlphaType, bool, unsigned int, GrSurfaceOrigin)";
-      "OHOS::Ace::ResourceAdapterImpl::GetPixelMap(unsigned int)";
       OHOS::Ace::InteractionImpl::*;
       OHOS::Ace::SystemProperties::extSurfaceEnabled_;
       OHOS::Ace::SystemProperties::layoutTraceEnable_;
