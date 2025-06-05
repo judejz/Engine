@@ -92,7 +92,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
 
     private Set<String> pluginList = new HashSet<>();
 
-    private KeelsPluginRegistry arkUIXPluginRegistry = null;
+    private KeelsPluginRegistry keelsPluginRegistry = null;
 
     private PluginContext pluginContext = null;
 
@@ -200,7 +200,7 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
         Log.i(LOG_TAG, "StageActivity onDestroy called");
         activityDelegate.dispatchOnDestroy(getInstanceName());
         windowView.destroy();
-        arkUIXPluginRegistry.unRegistryAllPlugins();
+        keelsPluginRegistry.unRegistryAllPlugins();
         keyboardHeightProvider.close();
         BridgeManager.unRegisterBridgeManager(instanceId);
         if (platformPlugin != null) {
@@ -506,8 +506,8 @@ public class StageActivity extends Activity implements KeyboardHeightObserver {
      */
     private void initKeelsPluginRegistry() {
         Trace.beginSection("StageActivity::intitKeelsPlugins");
-        arkUIXPluginRegistry = new KeelsPluginRegistry(getPluginContext());
-        arkUIXPluginRegistry.registryPlugins(pluginList);
+        keelsPluginRegistry = new KeelsPluginRegistry(getPluginContext());
+        keelsPluginRegistry.registryPlugins(pluginList);
         Trace.endSection();
     }
 

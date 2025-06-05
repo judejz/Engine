@@ -41,7 +41,7 @@ int32_t CURRENT_STAGE_INSTANCE_Id = 0;
     BridgePluginManager *_bridgePluginManager;
     BOOL _needOnForeground;
     NSMutableArray *_pluginList;
-    KeelsPluginRegistry *_arkUIXPluginRegistry;
+    KeelsPluginRegistry *_keelsPluginRegistry;
     PluginContext *_pluginContext;
 }
 
@@ -227,14 +227,14 @@ CGFloat _brightness = 0.0;
 
 - (void)initKeelsPlugin {
     _pluginContext = [[PluginContext alloc] initPluginContext:[self getBridgeManager] moduleName:self.moduleName];
-    _arkUIXPluginRegistry = [[KeelsPluginRegistry alloc] initKeelsPluginRegistry:_pluginContext];
-    [_arkUIXPluginRegistry registryPlugins:_pluginList];
+    _keelsPluginRegistry = [[KeelsPluginRegistry alloc] initKeelsPluginRegistry:_pluginContext];
+    [_keelsPluginRegistry registryPlugins:_pluginList];
 }
 
 - (void)deallocKeelsPlugin {
     [_pluginList removeAllObjects];
-    [_arkUIXPluginRegistry unRegistryAllPlugins];
-    _arkUIXPluginRegistry = nil;
+    [_keelsPluginRegistry unRegistryAllPlugins];
+    _keelsPluginRegistry = nil;
     _pluginContext = nil;
 }
 
