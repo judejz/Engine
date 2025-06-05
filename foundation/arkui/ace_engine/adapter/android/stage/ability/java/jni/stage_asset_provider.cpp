@@ -335,7 +335,7 @@ void StageAssetProvider::SetFileDir(const std::string& filesRootDir)
     filesDir_ = filesRootDir + FILES_DIR;
     preferenceDir_ = filesRootDir + PREFERENCE_DIR;
     databaseDir_ = filesRootDir + DATABASE_DIR;
-    arkuiXAssetsDir_ = filesRootDir + KEELS_ASSETS_DIR;
+    keelsAssetsDir_ = filesRootDir + KEELS_ASSETS_DIR;
     size_t lastSlashPos = appLibDir_.find_last_of('/');
     if (lastSlashPos != std::string::npos) {
         if (appLibDir_.substr(lastSlashPos) == "/arm64") {
@@ -408,7 +408,7 @@ void StageAssetProvider::SetResourcesFilePrefixPath(const std::string& resources
 
 std::string StageAssetProvider::GetAppDataModuleDir() const
 {
-    return arkuiXAssetsDir_;
+    return keelsAssetsDir_;
 }
 
 std::string StageAssetProvider::GetAppDataLibDir() const

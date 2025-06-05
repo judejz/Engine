@@ -298,7 +298,7 @@ RefPtr<FrameNode> XComponentModelNG::CreateFrameNode(int32_t nodeId, const std::
     return frameNode;
 }
 
-RefPtr<FrameNode> XComponentModelNG::CreateTypeNode(int32_t nodeId, ArkUI_XComponent_Params* params)
+RefPtr<FrameNode> XComponentModelNG::CreateTypeNode(int32_t nodeId, KeelsComponent_Params* params)
 {
     auto id = params->id;
     auto type = params->type;

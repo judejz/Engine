@@ -84,7 +84,7 @@ public class StageFragment extends Fragment {
 
     private Set<String> pluginList = new HashSet();
 
-    private KeelsPluginRegistry arkUIXPluginRegistry = null;
+    private KeelsPluginRegistry keelsPluginRegistry = null;
 
     private PluginContext pluginContext = null;
 
@@ -206,7 +206,7 @@ public class StageFragment extends Fragment {
         super.onDestroy();
         fragmentDelegate.dispatchOnDestroy(getInstanceName());
         windowView.destroy();
-        arkUIXPluginRegistry.unRegistryAllPlugins();
+        keelsPluginRegistry.unRegistryAllPlugins();
         BridgeManager.unRegisterBridgeManager(instanceId);
         if (platformPlugin != null) {
             platformPlugin.release();
@@ -343,8 +343,8 @@ public class StageFragment extends Fragment {
      */
     private void initKeelsPluginRegistry() {
         Trace.beginSection("StageFragment::intitKeelsPlugins");
-        arkUIXPluginRegistry = new KeelsPluginRegistry(getPluginContext());
-        arkUIXPluginRegistry.registryPlugins(pluginList);
+        keelsPluginRegistry = new KeelsPluginRegistry(getPluginContext());
+        keelsPluginRegistry.registryPlugins(pluginList);
         Trace.endSection();
     }
 

@@ -278,7 +278,7 @@ void* createXComponentNode(ArkUI_Int32 nodeId)
 
 void* createXComponentNodeWithParams(ArkUI_Int32 nodeId, const ArkUI_Params& params)
 {
-    ArkUI_XComponent_Params* xcParams = (ArkUI_XComponent_Params*)(&params);
+    KeelsComponent_Params* xcParams = (KeelsComponent_Params*)(&params);
     CHECK_NULL_RETURN(xcParams, nullptr);
     auto frameNode = XComponentModelNG::CreateTypeNode(nodeId, xcParams);
     frameNode->IncRefCount();

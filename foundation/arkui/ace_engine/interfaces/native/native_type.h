@@ -403,7 +403,7 @@ typedef enum {
       * of the component.
       */
     KEELSCOMPONENT_TYPE_TEXTURE = 2,
-} ArkUI_XComponentType;
+} KeelsComponentType;
 
 /**
  * @brief Enumerates the styles of the progress indicator.

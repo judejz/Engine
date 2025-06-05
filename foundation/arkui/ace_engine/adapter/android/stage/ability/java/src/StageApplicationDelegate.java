@@ -89,9 +89,9 @@ public class StageApplicationDelegate {
 
     private static final String WANT_PARAMS = "params";
 
-    private static final String ARKUIX_LIBS = "/keels/libs/";
+    private static final String KEELS_LIBS = "/keels/libs/";
 
-    private static final String ARKUIX_LIB_NAME = "/libkeels_android.so";
+    private static final String KEELS_LIB_NAME = "/libkeels_android.so";
 
     private static final String ARCH_ARM64 = "arm64-v8a";
 
@@ -139,8 +139,8 @@ public class StageApplicationDelegate {
                 architecture = ARCH_X86;
             }
             Log.i(LOG_TAG, "Current system CPU architecture : " + architecture);
-            String path = stageApplication.getApplicationContext().getFilesDir().getPath() + ARKUIX_LIBS
-                            + architecture + ARKUIX_LIB_NAME;
+            String path = stageApplication.getApplicationContext().getFilesDir().getPath() + KEELS_LIBS
+                            + architecture + KEELS_LIB_NAME;
             Log.i(LOG_TAG, "Dynamically loading path : " + path);
             System.load(path);
         } catch (UnsatisfiedLinkError error) {
