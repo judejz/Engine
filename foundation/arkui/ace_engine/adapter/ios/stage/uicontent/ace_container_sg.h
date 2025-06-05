@@ -199,8 +199,6 @@ public:
 
     void NotifyAppStorage(const std::string& key, const std::string& value) override;
 
-    void SetLocalStorage(NativeReference* storage, NativeReference* context);
-
     void OnFinish()
     {
         if (platformEventCallback_) {

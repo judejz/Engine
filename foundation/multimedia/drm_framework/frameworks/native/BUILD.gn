@@ -83,14 +83,13 @@ ohos_shared_library("drm_framework") {
 
   include_dirs = [
     "./drm",
-    "//foundation//arkui/napi/interfaces/kits",
+    "//foundation//arkui/interfaces/kits",
   ]
 
   deps = [ ":drm_api_operation" ]
 
   external_deps = [
     "ability_runtime:abilitykit_native",
-    "ability_runtime:napi_base_context",
     "c_utils:utils",
     "hilog:libhilog",
     "hisysevent:libhisysevent",

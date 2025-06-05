@@ -36,7 +36,7 @@ ohos_source_set("rawfile") {
   cflags = [ "-Wno-error=inconsistent-missing-override" ]
   sources = [ "//utils/global/resource_management/frameworks/resmgr/src/raw_file_manager.cpp" ]
 
-  public_deps = [ "//foundation/arkui/napi:ace_napi" ]
+  public_deps = [ "//foundation/arkui/interfaces:ace_interfaces" ]
   defines = [ "__ARKUI_CROSS__" ]
   subsystem_name = "global"
   part_name = "resource_management"

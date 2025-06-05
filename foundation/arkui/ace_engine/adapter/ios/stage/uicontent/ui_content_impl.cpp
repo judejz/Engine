@@ -188,14 +188,11 @@ private:
     int32_t instanceId_ = -1;
 };
 
-UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context, NativeEngine* runtime)
-    : runtime_(reinterpret_cast<void*>(runtime))
+UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context)
 {
     CHECK_NULL_VOID(context);
     const auto& obj = context->GetBindingObject();
-    auto ref = obj->Get<NativeReference>();
     void* result = nullptr;
-    napi_unwrap(reinterpret_cast<napi_env>(runtime), ref->GetNapiValue(), &result);
     auto weak = static_cast<std::weak_ptr<AbilityRuntime::Platform::Context>*>(result);
     context_ = *weak;
     LOGI("Create UIContentImpl successfully.");
@@ -211,16 +208,15 @@ void UIContentImpl::DestroyCallback() const
     LOGI("DestroyCallback called.");
 }
 
-void UIContentImpl::InitializeByName(OHOS::Rosen::Window* window, const std::string& name, napi_value storage)
+void UIContentImpl::InitializeByName(OHOS::Rosen::Window* window, const std::string& name)
 {
-    InitializeInner(window, name, storage, true);
+    InitializeInner(window, name, true);
 }
 
-void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::string& url,
-    napi_value storage, bool isNamedRouter)
+void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::string& url, bool isNamedRouter)
 {
     if (window) {
-        CommonInitialize(window, url, storage);
+        CommonInitialize(window, url);
     }
     LOGI("InitializeInner startUrl = %{public}s", startUrl_.c_str());
 
@@ -230,17 +226,12 @@ void UIContentImpl::InitializeInner(OHOS::Rosen::Window* window, const std::stri
     LOGI("InitializeInner RunPage UIContentImpl done.");
 }
 
-void UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
+void UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& url)
 {
-    InitializeInner(window, url, storage, false);
+    InitializeInner(window, url, false);
 }
 
-napi_value UIContentImpl::GetUINapiContext()
-{
-    return nullptr;
-}
-
-void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::string& url, napi_value storage)
+void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::string& url)
 {
     ACE_FUNCTION_TRACE();
     window_ = sptr<OHOS::Rosen::Window>(window);
@@ -350,14 +341,8 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
     container->SetWindowId(window_->GetWindowId());
     container->SetInstanceName(info->name);
     container->SetHostClassName(info->name);
-    if (runtime_) {
-        LOGI("settings:setUsingSharedRuntime.");
-        container->GetSettings().SetUsingSharedRuntime(true);
-        container->SetSharedRuntime(runtime_);
-    } else {
-        LOGI("settings:set not UsingSharedRuntime.");
-        container->GetSettings().SetUsingSharedRuntime(false);
-    }
+    LOGI("settings:set not UsingSharedRuntime.");
+    container->GetSettings().SetUsingSharedRuntime(false);
     container->SetPageProfile(pageProfile);
     container->Initialize();
     ContainerScope Initializescope(instanceId_);
@@ -409,19 +394,6 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         if (pipeline && appInfo) {
             LOGI("SetMinPlatformVersion code is %{public}d", appInfo->apiCompatibleVersion);
             pipeline->SetMinPlatformVersion(appInfo->apiCompatibleVersion);
-        }
-    }
-
-    if (runtime_) {
-        auto nativeEngine = reinterpret_cast<NativeEngine*>(runtime_);
-        if (!storage) {
-            container->SetLocalStorage(nullptr, context->GetBindingObject()->Get<NativeReference>());
-        } else {
-            auto env = reinterpret_cast<napi_env>(nativeEngine);
-            napi_ref ref = nullptr;
-            napi_create_reference(env, storage, 1, &ref);
-            container->SetLocalStorage(
-                reinterpret_cast<NativeReference*>(ref), context->GetBindingObject()->Get<NativeReference>());
         }
     }
 
@@ -836,10 +808,10 @@ void UIContentImpl::NotifySurfaceDestroyed()
     aceView->NotifySurfaceDestroyed();
 }
 
-std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Platform::Context* context, NativeEngine* runtime)
+std::unique_ptr<UIContent> UIContent::Create(OHOS::AbilityRuntime::Platform::Context* context)
 {
     std::unique_ptr<UIContent> content;
-    content.reset(new UIContentImpl(context, runtime));
+    content.reset(new UIContentImpl(context));
     return content;
 }
 

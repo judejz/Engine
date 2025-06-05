@@ -45,8 +45,7 @@ public:
         const std::shared_ptr<std::vector<uint8_t>>& content, napi_value storage) override {
         return UIContentErrorCode::NO_ERRORS;
     }
-    UIContentErrorCode InitializeByName(OHOS::Rosen::Window *window, const std::string &name,
-        napi_value storage) override {
+    UIContentErrorCode InitializeByName(OHOS::Rosen::Window *window, const std::string &name) override {
         return UIContentErrorCode::NO_ERRORS;
     }
     void InitializeDynamic(const std::string& hapPath, const std::string& abcPath, const std::string& entryPoint,

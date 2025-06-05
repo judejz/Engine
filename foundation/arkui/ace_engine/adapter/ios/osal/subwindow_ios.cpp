@@ -55,7 +55,7 @@ void SubwindowIos::InitContainer()
     CHECK_NULL_VOID(subSurface);
     subSurface->SetShadowElevation(0.0f);
     window_->SetUIContent(
-        url, reinterpret_cast<NativeEngine*>(parentContainer->GetSharedRuntime()), nullptr, false, nullptr, false);
+        url, false, nullptr, false);
     childContainerId_ = window_->GetWindowId();
 
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Window child containerId : %{public}d.", childContainerId_);

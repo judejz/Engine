@@ -23,7 +23,6 @@
 #include "cj_ability_stage.h"
 #include "context.h"
 #include "hilog.h"
-#include "js_ability_stage.h"
 #include "runtime.h"
 
 using namespace OHOS::AppExecFwk;

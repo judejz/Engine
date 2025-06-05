@@ -44,8 +44,7 @@ FormRenderer::FormRenderer(const std::shared_ptr<OHOS::AbilityRuntime::Context> 
     if (!context_ || !runtime_) {
         return;
     }
-    auto& nativeEngine = (static_cast<AbilityRuntime::JsRuntime&>(*runtime_.get())).GetNativeEngine();
-    uiContent_ = UIContent::Create(context_.get(), &nativeEngine, true);
+    uiContent_ = UIContent::Create(context_.get(), true);
 }
 
 FormRenderer::~FormRenderer()

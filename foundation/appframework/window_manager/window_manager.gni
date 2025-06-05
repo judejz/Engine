@@ -36,7 +36,7 @@ if (wm_is_ios) {
 
 app_framework_window_manager_path = "//foundation/appframework/window_manager"
 
-window_manager_napi_path = "${app_framework_window_manager_path}/interfaces"
+window_manager_interfaces_path = "${app_framework_window_manager_path}/interfaces"
 window_manager_subsystem_name = "window"
 window_manager_part_name = "window_manager"
 
