@@ -6,20 +6,20 @@
 先运行`doctor`命令确保环境已经配置完成。其中`PATH_TO_KEELS_SDK`是keels-sdk的路径，`VERSION`是keels-sdk的版本号。
 ```bash
 // windows
-%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/keels.bat doctor -v
+%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/bin/keels.bat doctor -v
 
 // linux/macos
-${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/keels.sh doctor -v
+${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/bin/keels.sh doctor -v
 ```
 
 随后在当前目录运行`create`命令补充缺失的文件
 
 ```bash
 // windows
-%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/keels.bat create .
+%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/bin/keels.bat create .
 
 // linux/macos
-${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/keels.sh create .
+${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/bin/keels.sh create .
 ```
 
 运行过程中会打印如下`warning`信息，请忽略
@@ -35,23 +35,21 @@ Folder xxx exists. Repair it by adding the missing folders and fils. But will no
 在使用`create`命令补充缺失文件后，可以直接使用命令行工具编译apk/hap包。
 ```bash
 // windows
-%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/keels.bat build hap --release // 编译release版本的hap，也支持--debug
-%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/keels.bat build apk --debug   // 编译debug版本的apk，也支持--release
+%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/bin/keels.bat build apk --debug   // 编译debug版本的apk，也支持--release
 
 // linux/macos
-${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/keels.sh build hap --release // 编译release版本的hap，也支持--debug
-${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/keels.sh build apk --debug   // 编译debug版本的apk，也支持--release
+${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/bin/keels.sh build apk --debug   // 编译debug版本的apk，也支持--release
 ```
 
 如果当前电脑有连接的手机，也可以直接运行`run`命令，命令行会构建对应应用安装包并安装到手机运行。
 ```bash
 // windows
-%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/keels.bat devices             // 列出当前可用的设备列表
-%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/keels.bat run -d {device_id}  // 应用程序推包到手机
+%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/bin/keels.bat devices             // 列出当前可用的设备列表
+%PATH_TO_KEELS_SDK%/cjmp-sdk-%VERSION%/cjmp-tools/bin/keels.bat run -d {device_id}  // 应用程序推包到手机
 
 // linux/macos
-${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/keels.sh devices             // 列出当前可用的设备列表
-${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/keels.sh run -d {device_id}  // 应用程序推包到手机
+${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/bin/keels.sh devices             // 列出当前可用的设备列表
+${PATH_TO_KEELS_SDK}/cjmp-sdk-${VERSION}/cjmp-tools/bin/keels.sh run -d {device_id}  // 应用程序推包到手机
 ```
 
 该示例应用会显示 `hello keels` 的黑色文本在手机。
