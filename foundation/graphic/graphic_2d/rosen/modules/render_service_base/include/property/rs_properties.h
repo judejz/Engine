@@ -48,12 +48,7 @@ namespace OHOS {
 namespace Rosen {
 class RSRenderNode;
 class RSObjAbsGeometry;
-namespace DrawableV2 {
-class RSBackgroundImageDrawable;
-class RSBackgroundFilterDrawable;
-class RSShadowDrawable;
-class RSFilterDrawable;
-}
+
 class RSB_EXPORT RSProperties final {
 public:
     RSProperties();
@@ -720,10 +715,10 @@ private:
     friend class RSEffectRenderNode;
     friend class RSPropertyDrawableUtils;
 
-    friend class DrawableV2::RSBackgroundImageDrawable;
-    friend class DrawableV2::RSBackgroundFilterDrawable;
-    friend class DrawableV2::RSShadowDrawable;
-    friend class DrawableV2::RSFilterDrawable;
+    // friend class DrawableV2::RSBackgroundImageDrawable;
+    // friend class DrawableV2::RSBackgroundFilterDrawable;
+    // friend class DrawableV2::RSShadowDrawable;
+    // friend class DrawableV2::RSFilterDrawable;
 #ifdef RS_PROFILER_ENABLED
     friend class RSProfiler;
 #endif

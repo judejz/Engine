@@ -19,7 +19,6 @@
 #include "src/core/SkCanvasPriv.h"
 
 #include "common/rs_optional_trace.h"
-#include "drawable/rs_misc_drawable.h"
 #include "drawable/rs_render_node_shadow_drawable.h"
 #include "params/rs_canvas_drawing_render_params.h"
 #include "params/rs_display_render_params.h"
