@@ -1,0 +1,106 @@
+# Copyright (c) 2023 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/ohos.gni")
+import("//foundation/appframework/ability/ability_runtime/ability_runtime.gni")
+
+config("cjruntime_config") {
+  include_dirs = [
+    "//utils/global/resource_management/interfaces/inner_api/include",
+    "//foundation/arkui/interface",
+    "//third_party/flutter/engine",
+    "//third_party/libuv/include",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/ability_manager",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/app_manager",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/configuration",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/error",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/want",
+    "${ability_runtime_cross_platform_path}/interfaces/kits/native/appkit",
+    "${ability_runtime_cross_platform_path}/frameworks/native/base/event_handler/include",
+    "${ability_runtime_cross_platform_path}/frameworks/native/cjruntime/include",
+  ]
+  include_dirs += [
+    "//arkcompiler/runtime_core",
+    "$ark_toolchain_path",
+    "$ark_toolchain_path/inspector",
+    "$ark_toolchain_path/websocket",
+  ]
+  if (target_os == "android") {
+    include_dirs += [
+      "//foundation/arkui/ace_engine/adapter/android/entrance/java/jni",
+      "//foundation/arkui/ace_engine/adapter/android/stage/ability/java/jni",
+    ]
+  }
+}
+
+template("ability_runtime_cjruntime") {
+  forward_variables_from(invoker, "*")
+
+  ohos_source_set(target_name) {
+    subsystem_name = ability_subsystem_name
+    part_name = ability_part_name
+    configs = [
+      ":cjruntime_config",
+      "//build/common/secure:secure_public_config",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle:bundle_parser_config",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
+    ]
+
+    defines = [
+      "SUPPORT_GRAPHICS",
+      "__ARKUI_CROSS__",
+    ]
+
+    if (target_cpu == "arm64") {
+      defines += [ "_ARM64_" ]
+    }
+
+    sources = [
+      "${ability_runtime_cross_platform_path}/frameworks/native/base/error/ability_business_error.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/cjruntime/src/runtime.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/cjruntime/src/cj_runtime.cpp",
+    ]
+
+    if (runtime_mode != "release") {
+      defines += [ "DEBUG_MODE" ]
+    }
+
+    deps = [
+      "${ability_runtime_cross_platform_path}/cj_environment/frameworks/cj_environment:cj_environment_source_set",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle:cross_platform_bundle_parser",
+      "//foundation/arkui/interfaces:ace_interfaces",
+    ]
+
+    defines += [ "CROSS_PLATFORM" ]
+
+    if (target_os == "android") {
+      defines += [ "ANDROID_PLATFORM" ]
+    } else if (target_os == "ios") {
+      defines += [ "IOS_PLATFORM" ]
+    }
+    all_dependent_configs = [
+      "//build/common/secure:secure_public_config"
+    ]
+    public_configs = [
+      "//build/common/secure:secure_public_config"
+    ]
+
+    deps +=
+        [ "//foundation/appframework/arkui/uicontent:ace_uicontent_interface" ]
+  }
+}
+
+ability_runtime_cjruntime("cross_platform_cjruntime") {
+}

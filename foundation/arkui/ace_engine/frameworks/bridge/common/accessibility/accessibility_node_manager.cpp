@@ -21,56 +21,6 @@
 #include "base/log/dump_log.h"
 #include "base/log/event_report.h"
 #include "bridge/common/dom/dom_type.h"
-#include "core/accessibility/js_inspector/inspect_badge.h"
-#include "core/accessibility/js_inspector/inspect_button.h"
-#include "core/accessibility/js_inspector/inspect_camera.h"
-#include "core/accessibility/js_inspector/inspect_canvas.h"
-#include "core/accessibility/js_inspector/inspect_chart.h"
-#include "core/accessibility/js_inspector/inspect_dialog.h"
-#include "core/accessibility/js_inspector/inspect_div.h"
-#include "core/accessibility/js_inspector/inspect_divider.h"
-#include "core/accessibility/js_inspector/inspect_form.h"
-#include "core/accessibility/js_inspector/inspect_grid_column.h"
-#include "core/accessibility/js_inspector/inspect_grid_container.h"
-#include "core/accessibility/js_inspector/inspect_grid_row.h"
-#include "core/accessibility/js_inspector/inspect_image.h"
-#include "core/accessibility/js_inspector/inspect_image_animator.h"
-#include "core/accessibility/js_inspector/inspect_input.h"
-#include "core/accessibility/js_inspector/inspect_label.h"
-#include "core/accessibility/js_inspector/inspect_list.h"
-#include "core/accessibility/js_inspector/inspect_list_item.h"
-#include "core/accessibility/js_inspector/inspect_list_item_group.h"
-#include "core/accessibility/js_inspector/inspect_marquee.h"
-#include "core/accessibility/js_inspector/inspect_menu.h"
-#include "core/accessibility/js_inspector/inspect_navigation_bar.h"
-#include "core/accessibility/js_inspector/inspect_option.h"
-#include "core/accessibility/js_inspector/inspect_panel.h"
-#include "core/accessibility/js_inspector/inspect_picker.h"
-#include "core/accessibility/js_inspector/inspect_picker_view.h"
-#include "core/accessibility/js_inspector/inspect_piece.h"
-#include "core/accessibility/js_inspector/inspect_popup.h"
-#include "core/accessibility/js_inspector/inspect_progress.h"
-#include "core/accessibility/js_inspector/inspect_qrcode.h"
-#include "core/accessibility/js_inspector/inspect_rating.h"
-#include "core/accessibility/js_inspector/inspect_refresh.h"
-#include "core/accessibility/js_inspector/inspect_search.h"
-#include "core/accessibility/js_inspector/inspect_select.h"
-#include "core/accessibility/js_inspector/inspect_slider.h"
-#include "core/accessibility/js_inspector/inspect_span.h"
-#include "core/accessibility/js_inspector/inspect_stack.h"
-#include "core/accessibility/js_inspector/inspect_stepper.h"
-#include "core/accessibility/js_inspector/inspect_stepper_item.h"
-#include "core/accessibility/js_inspector/inspect_swiper.h"
-#include "core/accessibility/js_inspector/inspect_switch.h"
-#include "core/accessibility/js_inspector/inspect_tab_bar.h"
-#include "core/accessibility/js_inspector/inspect_tab_content.h"
-#include "core/accessibility/js_inspector/inspect_tabs.h"
-#include "core/accessibility/js_inspector/inspect_text.h"
-#include "core/accessibility/js_inspector/inspect_textarea.h"
-#include "core/accessibility/js_inspector/inspect_toggle.h"
-#include "core/accessibility/js_inspector/inspect_toolbar.h"
-#include "core/accessibility/js_inspector/inspect_toolbar_item.h"
-#include "core/accessibility/js_inspector/inspect_video.h"
 #include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/common/container.h"
 
@@ -94,67 +44,6 @@ const char INSPECTOR_ID[] = "$ID";
 const char INSPECTOR_RECT[] = "$rect";
 const char INSPECTOR_ATTRS[] = "$attrs";
 const char INSPECTOR_STYLES[] = "$styles";
-
-template<class T>
-RefPtr<InspectNode> InspectNodeCreator(NodeId nodeId, const std::string& tag)
-{
-    return AceType::MakeRefPtr<T>(nodeId, tag);
-}
-
-#ifndef NG_BUILD
-const LinearMapNode<RefPtr<InspectNode> (*)(NodeId, const std::string&)> inspectNodeCreators[] = {
-    { DOM_NODE_TAG_BADGE, &InspectNodeCreator<InspectBadge> },
-    { DOM_NODE_TAG_BUTTON, &InspectNodeCreator<InspectButton> },
-    { DOM_NODE_TAG_CAMERA, &InspectNodeCreator<InspectCamera> },
-    { DOM_NODE_TAG_CANVAS, &InspectNodeCreator<InspectCanvas> },
-    { DOM_NODE_TAG_CHART, &InspectNodeCreator<InspectChart> },
-    { DOM_NODE_TAG_DIALOG, &InspectNodeCreator<InspectDialog> },
-    { DOM_NODE_TAG_DIV, &InspectNodeCreator<InspectDiv> },
-    { DOM_NODE_TAG_DIVIDER, &InspectNodeCreator<InspectDivider> },
-    { DOM_NODE_TAG_FORM, &InspectNodeCreator<InspectForm> },
-    { DOM_NODE_TAG_GRID_COLUMN, &InspectNodeCreator<InspectGridColumn> },
-    { DOM_NODE_TAG_GRID_CONTAINER, &InspectNodeCreator<InspectGridContainer> },
-    { DOM_NODE_TAG_GRID_ROW, &InspectNodeCreator<InspectGridRow> },
-    { DOM_NODE_TAG_IMAGE, &InspectNodeCreator<InspectImage> },
-    { DOM_NODE_TAG_IMAGE_ANIMATOR, &InspectNodeCreator<InspectImageAnimator> },
-    { DOM_NODE_TAG_INPUT, &InspectNodeCreator<InspectInput> },
-    { DOM_NODE_TAG_LABEL, &InspectNodeCreator<InspectLabel> },
-    { DOM_NODE_TAG_LIST, &InspectNodeCreator<InspectList> },
-    { DOM_NODE_TAG_LIST_ITEM, &InspectNodeCreator<InspectListItem> },
-    { DOM_NODE_TAG_LIST_ITEM_GROUP, &InspectNodeCreator<InspectListItemGroup> },
-    { DOM_NODE_TAG_MARQUEE, &InspectNodeCreator<InspectMarquee> },
-    { DOM_NODE_TAG_MENU, &InspectNodeCreator<InspectMenu> },
-    { DOM_NODE_TAG_NAVIGATION_BAR, &InspectNodeCreator<InspectNavigationBar> },
-    { DOM_NODE_TAG_OPTION, &InspectNodeCreator<InspectOption> },
-    { DOM_NODE_TAG_PANEL, &InspectNodeCreator<InspectPanel> },
-    { DOM_NODE_TAG_PICKER_DIALOG, &InspectNodeCreator<InspectPicker> },
-    { DOM_NODE_TAG_PICKER_VIEW, &InspectNodeCreator<InspectPickerView> },
-    { DOM_NODE_TAG_PIECE, &InspectNodeCreator<InspectPiece> },
-    { DOM_NODE_TAG_POPUP, &InspectNodeCreator<InspectPopup> },
-    { DOM_NODE_TAG_PROGRESS, &InspectNodeCreator<InspectProgress> },
-    { DOM_NODE_TAG_QRCODE, &InspectNodeCreator<InspectQRcode> },
-    { DOM_NODE_TAG_RATING, &InspectNodeCreator<InspectRating> },
-    { DOM_NODE_TAG_REFRESH, &InspectNodeCreator<InspectRefresh> },
-    { DOM_NODE_TAG_SEARCH, &InspectNodeCreator<InspectSearch> },
-    { DOM_NODE_TAG_SELECT, &InspectNodeCreator<InspectSelect> },
-    { DOM_NODE_TAG_SLIDER, &InspectNodeCreator<InspectSlider> },
-    { DOM_NODE_TAG_SPAN, &InspectNodeCreator<InspectSpan> },
-    { DOM_NODE_TAG_STACK, &InspectNodeCreator<InspectStack> },
-    { DOM_NODE_TAG_STEPPER, &InspectNodeCreator<InspectStepper> },
-    { DOM_NODE_TAG_STEPPER_ITEM, &InspectNodeCreator<InspectStepperItem> },
-    { DOM_NODE_TAG_SWIPER, &InspectNodeCreator<InspectSwiper> },
-    { DOM_NODE_TAG_SWITCH, &InspectNodeCreator<InspectSwitch> },
-    { DOM_NODE_TAG_TAB_BAR, &InspectNodeCreator<InspectTabBar> },
-    { DOM_NODE_TAG_TAB_CONTENT, &InspectNodeCreator<InspectTabContent> },
-    { DOM_NODE_TAG_TABS, &InspectNodeCreator<InspectTabs> },
-    { DOM_NODE_TAG_TEXT, &InspectNodeCreator<InspectText> },
-    { DOM_NODE_TAG_TEXTAREA, &InspectNodeCreator<InspectTextArea> },
-    { DOM_NODE_TAG_TOGGLE, &InspectNodeCreator<InspectToggle> },
-    { DOM_NODE_TAG_TOOL_BAR, &InspectNodeCreator<InspectToolbar> },
-    { DOM_NODE_TAG_TOOL_BAR_ITEM, &InspectNodeCreator<InspectToolbarItem> },
-    { DOM_NODE_TAG_VIDEO, &InspectNodeCreator<InspectVideo> },
-};
-#endif
 
 std::string ConvertStrToPropertyType(const std::string& typeValue)
 {

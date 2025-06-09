@@ -60,7 +60,7 @@ template("ace_common_jni_source_set") {
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability:abilitykit_native_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:appkit_native_config",
-      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/jsruntime:jsruntime_config",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/cjruntime:cjruntime_config",
     ]
 
     sources = [

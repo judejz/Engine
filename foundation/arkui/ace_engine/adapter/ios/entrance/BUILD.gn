@@ -90,7 +90,7 @@ template("ace_ios_standard_source_set") {
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability:abilitykit_native_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit:appkit_native_config",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
-      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/jsruntime:jsruntime_config",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/cjruntime:cjruntime_config",
     ]
 
     cflags_objc = [
@@ -123,7 +123,6 @@ template("ace_ios_standard_source_set") {
       "//third_party/flutter/engine/flutter/shell/platform/darwin/ios/framework/Headers",
       "//third_party/flutter/engine/flutter/shell/common",
       "//utils/global/resource_management/interfaces/inner_api/include",
-      "//foundation/distributeddatamgr/udmf/interfaces/jskits/data",
     ]
 
     if (ace_use_new_skia) {
