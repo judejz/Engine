@@ -29,8 +29,6 @@
 #include "common/rs_common_def.h"
 #include "common/rs_obj_abs_geometry.h"
 #include "common/rs_optional_trace.h"
-#include "drawable/rs_misc_drawable.h"
-#include "drawable/rs_property_drawable_foreground.h"
 #include "drawable/rs_render_node_drawable_adapter.h"
 #include "modifier/rs_modifier_type.h"
 #include "offscreen_render/rs_offscreen_render_thread.h"
@@ -313,7 +311,6 @@ void RSRenderNode::RemoveChild(SharedPtr child, bool skipTransition)
     // then clear fullChildrenList_ and RSChildrenDrawable of the parent node; otherwise, it may cause a memory leak.
     if (!isOnTheTree_) {
         std::atomic_store_explicit(&fullChildrenList_, EmptyChildrenList, std::memory_order_release);
-        drawableVec_[static_cast<int8_t>(RSDrawableSlot::CHILDREN)].reset();
         stagingDrawCmdList_.clear();
         drawCmdListNeedSync_ = true;
         uifirstNeedSync_ = true;
@@ -1184,37 +1181,16 @@ const std::unique_ptr<RSRenderParams>& RSRenderNode::GetRenderParams() const
 
 void RSRenderNode::CollectAndUpdateLocalShadowRect()
 {
-    // update shadow if shadow changes
-    if (dirtySlots_.find(RSDrawableSlot::SHADOW) != dirtySlots_.end()) {
-        auto& properties = GetRenderProperties();
-        if (properties.IsShadowValid()) {
-            SetShadowValidLastFrame(true);
-            if (IsInstanceOf<RSSurfaceRenderNode>()) {
-                RRect absClipRRect = RRect(properties.GetBoundsRect(), properties.GetCornerRadius());
-                RSPropertiesPainter::GetShadowDirtyRect(localShadowRect_, properties, &absClipRRect, false, true);
-            } else {
-                RSPropertiesPainter::GetShadowDirtyRect(localShadowRect_, properties, nullptr, false, true);
-            }
-        }
-    }
     selfDrawRect_ = selfDrawRect_.JoinRect(localShadowRect_.ConvertTo<float>());
 }
 
 void RSRenderNode::CollectAndUpdateLocalOutlineRect()
 {
-    // update outline if oueline changes
-    if (dirtySlots_.find(RSDrawableSlot::OUTLINE) != dirtySlots_.end()) {
-        RSPropertiesPainter::GetOutlineDirtyRect(localOutlineRect_, GetRenderProperties(), false);
-    }
     selfDrawRect_ = selfDrawRect_.JoinRect(localOutlineRect_.ConvertTo<float>());
 }
 
 void RSRenderNode::CollectAndUpdateLocalPixelStretchRect()
 {
-    // update outline if oueline changes
-    if (dirtySlots_.find(RSDrawableSlot::PIXEL_STRETCH) != dirtySlots_.end()) {
-        RSPropertiesPainter::GetPixelStretchDirtyRect(localPixelStretchRect_, GetRenderProperties(), false);
-    }
     selfDrawRect_ = selfDrawRect_.JoinRect(localPixelStretchRect_.ConvertTo<float>());
 }
 
@@ -1353,9 +1329,6 @@ bool RSRenderNode::UpdateDrawRectAndDirtyRegion(RSDirtyRegionManager& dirtyManag
         }
     }
     // 3. update dirtyRegion if needed
-    if (properties.GetBackgroundFilter()) {
-        UpdateFilterCacheWithBelowDirty(dirtyManager);
-    }
     ValidateLightResources();
     isDirtyRegionUpdated_ = false; // todo make sure why windowDirty use it
     // Only when satisfy following conditions, absDirtyRegion should update:
@@ -1469,9 +1442,6 @@ bool RSRenderNode::Update(RSDirtyRegionManager& dirtyManager, const std::shared_
     // 'dirty region of all the nodes drawn before this node', and foreground filter cache manager should use 'dirty
     // region of all the nodes drawn before this node, this node, and the children of this node'
     // 2. Filter must be valid when filter cache manager is valid, we make sure that in RSRenderNode::ApplyModifiers().
-    if (GetRenderProperties().GetBackgroundFilter()) {
-        UpdateFilterCacheWithBelowDirty(dirtyManager);
-    }
     UpdateDirtyRegion(dirtyManager, dirty, clipRect);
     return dirty;
 }
@@ -1733,30 +1703,12 @@ void RSRenderNode::UpdateParentChildrenRect(std::shared_ptr<RSRenderNode> parent
 
 bool RSRenderNode::IsFilterCacheValid() const
 {
-    if (!RSSystemProperties::GetBlurEnabled() || !RSProperties::FilterCacheEnabled) {
-        ROSEN_LOGD("IsBackgroundFilterCacheValid::blur is disabled or filter cache is disabled.");
-        return false;
-    }
-    auto filterDrawable = GetRenderProperties().GetFilter() != nullptr ?
-        GetFilterDrawable(true) : GetFilterDrawable(false);
-    if (filterDrawable == nullptr) {
-        return false;
-    }
-    return filterDrawable->IsFilterCacheValid();
+    return false;
 }
 
 bool RSRenderNode::IsAIBarFilterCacheValid() const
 {
-    if (!RSSystemProperties::GetBlurEnabled() || !RSProperties::FilterCacheEnabled) {
-        ROSEN_LOGD("IsBackgroundFilterCacheValid::blur is disabled or filter cache is disabled.");
-        return false;
-    }
-    auto filterDrawable = GetRenderProperties().GetFilter() != nullptr ?
-        GetFilterDrawable(true) : GetFilterDrawable(false);
-    if (filterDrawable == nullptr) {
-        return false;
-    }
-    return filterDrawable->IsAIBarCacheValid();
+    return false;
 }
 
 const RectI RSRenderNode::GetFilterCachedRegion() const
@@ -1826,141 +1778,6 @@ void RSRenderNode::UpdateFilterRegionInSkippedSubTree(RSDirtyRegionManager& dirt
     isDirtyRegionUpdated_ = true;
 }
 
-void RSRenderNode::CheckBlurFilterCacheNeedForceClearOrSave(bool rotationChanged, bool rotationStatusChanged)
-{
-    bool rotationClear = false;
-    if (!IsInstanceOf<RSEffectRenderNode>() && rotationChanged) {
-        rotationClear = true;
-    }
-    const auto& properties = GetRenderProperties();
-    if (properties.GetBackgroundFilter()) {
-        auto filterDrawable = GetFilterDrawable(false);
-        if (filterDrawable != nullptr) {
-            auto bgDirty = dirtySlots_.count(RSDrawableSlot::BACKGROUND_COLOR) ||
-                dirtySlots_.count(RSDrawableSlot::BACKGROUND_SHADER) ||
-                dirtySlots_.count(RSDrawableSlot::BACKGROUND_IMAGE);
-            if (!(filterDrawable->IsForceClearFilterCache()) && (rotationClear || bgDirty)) {
-                RS_OPTIONAL_TRACE_NAME_FMT("RSRenderNode[%llu] background color or shader or image is dirty", GetId());
-                filterDrawable->MarkFilterForceClearCache();
-            }
-        }
-    }
-    if (IsInstanceOf<RSEffectRenderNode>()) {
-        rotationStatusChanged = false;
-    }
-    if (properties.GetFilter()) {
-        auto filterDrawable = GetFilterDrawable(true);
-        if (filterDrawable != nullptr) {
-            if (!(filterDrawable->IsForceClearFilterCache()) && (rotationStatusChanged || !dirtySlots_.empty())) {
-                RS_OPTIONAL_TRACE_NAME_FMT("RSRenderNode[%llu] foreground is dirty", GetId());
-                filterDrawable->MarkFilterForceClearCache();
-            }
-        }
-    }
-}
-
-bool RSRenderNode::IsForceClearOrUseFilterCache(std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable)
-{
-    return filterDrawable->IsForceUseFilterCache() || filterDrawable->IsForceClearFilterCache();
-}
-
-void RSRenderNode::MarkFilterStatusChanged(bool isForeground, bool isFilterRegionChanged)
-{
-    auto filterDrawable = GetFilterDrawable(isForeground);
-    if (filterDrawable == nullptr) {
-        return;
-    }
-    auto& flag = isForeground ?
-        (isFilterRegionChanged ? foregroundFilterRegionChanged_ : foregroundFilterInteractWithDirty_) :
-        (isFilterRegionChanged ? backgroundFilterRegionChanged_ : backgroundFilterInteractWithDirty_);
-    flag = true;
-    isFilterRegionChanged ?
-        filterDrawable->MarkFilterRegionChanged() : filterDrawable->MarkFilterRegionInteractWithDirty();
-}
-
-std::shared_ptr<DrawableV2::RSFilterDrawable> RSRenderNode::GetFilterDrawable(bool isForeground) const
-{
-    auto slot = isForeground ? RSDrawableSlot::COMPOSITING_FILTER : RSDrawableSlot::BACKGROUND_FILTER;
-    if (auto& drawable = drawableVec_[static_cast<uint32_t>(slot)]) {
-        if (auto filterDrawable = std::static_pointer_cast<DrawableV2::RSFilterDrawable>(drawable)) {
-            return filterDrawable;
-        }
-    }
-    return nullptr;
-}
-
-void RSRenderNode::UpdateFilterCacheWithBackgroundDirty()
-{
-#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
-    if (!RSProperties::FilterCacheEnabled) {
-        return;
-    }
-    auto filterDrawable = GetFilterDrawable(false);
-    if (filterDrawable == nullptr || IsForceClearOrUseFilterCache(filterDrawable)) {
-        return;
-    }
-    auto hasBackground = drawableVec_[static_cast<int32_t>(RSDrawableSlot::BACKGROUND_COLOR)] ||
-                         drawableVec_[static_cast<int32_t>(RSDrawableSlot::BACKGROUND_SHADER)] ||
-                         drawableVec_[static_cast<int32_t>(RSDrawableSlot::BACKGROUND_IMAGE)];
-    auto alphaDirty = dirtyTypes_.test(static_cast<size_t>(RSModifierType::ALPHA));
-    if (alphaDirty && hasBackground) {
-        RS_OPTIONAL_TRACE_NAME_FMT(
-            "RSRenderNode[%llu] background color or shader or image is dirty due to changes in alpha", GetId());
-        filterDrawable->MarkFilterForceClearCache();
-    }
-#endif
-}
-
-void RSRenderNode::UpdateFilterCacheWithBelowDirty(RSDirtyRegionManager& dirtyManager, bool isForeground)
-{
-#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
-    if (!RSProperties::FilterCacheEnabled) {
-        ROSEN_LOGE("RSRenderNode::UpdateFilterCacheWithBelowDirty filter cache is disabled.");
-        return;
-    }
-    auto filterDrawable = GetFilterDrawable(isForeground);
-    if (filterDrawable == nullptr || IsForceClearOrUseFilterCache(filterDrawable)) {
-        return;
-    }
-    auto dirtyRegion = dirtyManager.GetCurrentFrameDirtyRegion();
-    RS_OPTIONAL_TRACE_NAME_FMT("UpdateFilterCacheWithBelowDirty:node[%llu] foreground:%d, lastRect:%s, dirtyRegion:%s",
-        GetId(), isForeground, lastFilterRegion_.ToString().c_str(), dirtyRegion.ToString().c_str());
-    if (!dirtyRegion.Intersect(lastFilterRegion_)) {
-        return;
-    }
-    MarkFilterStatusChanged(isForeground, false);
-#endif
-}
-
-void RSRenderNode::UpdateFilterCacheWithSelfDirty()
-{
-#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
-    if (!RSProperties::FilterCacheEnabled) {
-        ROSEN_LOGE("RSRenderNode::UpdateFilterCacheWithSelfDirty filter cache is disabled.");
-        return;
-    }
-    RS_OPTIONAL_TRACE_NAME_FMT("node[%llu] UpdateFilterCacheWithSelfDirty lastRect:%s, currRegion:%s",
-        GetId(), lastFilterRegion_.ToString().c_str(), filterRegion_.ToString().c_str());
-    const auto& properties = GetRenderProperties();
-    if (properties.GetBackgroundFilter() && !filterRegion_.IsInsideOf(lastFilterRegion_)) {
-        auto filterDrawable = GetFilterDrawable(false);
-        if (filterDrawable != nullptr) {
-            if (!IsForceClearOrUseFilterCache(filterDrawable)) {
-                MarkFilterStatusChanged(false, true);
-            }
-        }
-    }
-    if (properties.GetFilter() && filterRegion_ != lastFilterRegion_) {
-        auto filterDrawable = GetFilterDrawable(true);
-        if (filterDrawable != nullptr) {
-            if (!IsForceClearOrUseFilterCache(filterDrawable)) {
-                MarkFilterStatusChanged(true, true);
-            }
-        }
-    }
-#endif
-}
-
 bool RSRenderNode::IsBackgroundInAppOrNodeSelfDirty() const
 {
     return backgroundFilterInteractWithDirty_ || backgroundFilterRegionChanged_;
@@ -1968,7 +1785,7 @@ bool RSRenderNode::IsBackgroundInAppOrNodeSelfDirty() const
 
 void RSRenderNode::UpdateDirtySlotsAndPendingNodes(RSDrawableSlot slot)
 {
-    dirtySlots_.emplace(slot);
+    // dirtySlots_.emplace(slot);
     AddToPendingSyncList();
 }
 
@@ -1985,97 +1802,8 @@ void RSRenderNode::PostPrepareForBlurFilterNode(RSDirtyRegionManager& dirtyManag
         ROSEN_LOGE("RSRenderNode::PostPrepareForBlurFilterNode filter cache is disabled.");
         return;
     }
-    const auto& properties = GetRenderProperties();
-    if (properties.GetBackgroundFilter()) {
-        auto filterDrawable = GetFilterDrawable(false);
-        if (filterDrawable != nullptr) {
-            MarkFilterCacheFlags(filterDrawable, dirtyManager, needRequestNextVsync);
-            CheckFilterCacheAndUpdateDirtySlots(filterDrawable, RSDrawableSlot::BACKGROUND_FILTER);
-        }
-    }
-    if (properties.GetFilter()) {
-        auto filterDrawable = GetFilterDrawable(true);
-        if (filterDrawable != nullptr) {
-            MarkFilterCacheFlags(filterDrawable, dirtyManager, needRequestNextVsync);
-            CheckFilterCacheAndUpdateDirtySlots(filterDrawable, RSDrawableSlot::COMPOSITING_FILTER);
-        }
-    }
-    OnFilterCacheStateChanged();
+
     UpdateLastFilterCacheRegion();
-}
-
-void RSRenderNode::MarkFilterCacheFlags(std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable,
-    RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync)
-{
-    if (IsForceClearOrUseFilterCache(filterDrawable)) {
-        return;
-    }
-
-    RS_OPTIONAL_TRACE_NAME_FMT("MarkFilterCacheFlags:node[%llu], NeedPendingPurge:%d, forceClearWithoutNextVsync:%d",
-        GetId(), filterDrawable->NeedPendingPurge(), (!needRequestNextVsync && filterDrawable->IsSkippingFrame()));
-    // force update if last frame use cache because skip-frame and current frame background is not dirty
-    if (filterDrawable->NeedPendingPurge()) {
-        dirtyManager.MergeDirtyRect(filterRegion_);
-        isDirtyRegionUpdated_ = true;
-        return;
-    }
-    // force update if no next vsync when skip-frame enabled
-    if (!needRequestNextVsync && filterDrawable->IsSkippingFrame()) {
-        filterDrawable->ForceClearCacheWithLastFrame();
-        return;
-    }
-
-    // when background changed, skip-frame will enabled if filter region > 400 and blur radius > 25
-    if (IsLargeArea(oldDirty_.GetWidth(), oldDirty_.GetHeight())) {
-        filterDrawable->MarkFilterRegionIsLargeArea();
-    }
-}
-
-void RSRenderNode::CheckFilterCacheAndUpdateDirtySlots(
-    std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable, RSDrawableSlot slot)
-{
-    if (filterDrawable == nullptr) {
-        return;
-    }
-    filterDrawable->ClearCacheIfNeeded();
-    UpdateDirtySlotsAndPendingNodes(slot);
-}
-
-void RSRenderNode::MarkForceClearFilterCacheWhenWithInvisible()
-{
-    if (GetRenderProperties().GetBackgroundFilter()) {
-        auto filterDrawable = GetFilterDrawable(false);
-        if (filterDrawable != nullptr) {
-            filterDrawable->MarkFilterForceClearCache();
-            filterDrawable->ClearCacheIfNeeded();
-            UpdateDirtySlotsAndPendingNodes(RSDrawableSlot::BACKGROUND_FILTER);
-        }
-    }
-    if (GetRenderProperties().GetFilter()) {
-        auto filterDrawable = GetFilterDrawable(true);
-        if (filterDrawable != nullptr) {
-            filterDrawable->MarkFilterForceClearCache();
-            filterDrawable->ClearCacheIfNeeded();
-            UpdateDirtySlotsAndPendingNodes(RSDrawableSlot::COMPOSITING_FILTER);
-        }
-    }
-}
-
-void RSRenderNode::SetOccludedStatus(bool occluded)
-{
-    if (GetRenderProperties().GetBackgroundFilter()) {
-        auto filterDrawable = GetFilterDrawable(false);
-        if (filterDrawable != nullptr) {
-            filterDrawable->MarkNodeIsOccluded(occluded);
-        }
-    }
-    if (GetRenderProperties().GetFilter()) {
-        auto filterDrawable = GetFilterDrawable(true);
-        if (filterDrawable != nullptr) {
-            filterDrawable->MarkNodeIsOccluded(occluded);
-        }
-    }
-    isOccluded_ = occluded;
 }
 
 void RSRenderNode::RenderTraceDebug() const
@@ -2351,7 +2079,6 @@ void RSRenderNode::ApplyModifiers()
     GetMutableRenderProperties().OnApplyModifiers();
     OnApplyModifiers();
     MarkForegroundFilterCache();
-    UpdateShouldPaint();
 
     if (dirtyTypes_.test(static_cast<size_t>(RSModifierType::SANDBOX)) &&
         !GetRenderProperties().GetSandBox().has_value() && sharedTransitionParam_) {
@@ -2364,8 +2091,6 @@ void RSRenderNode::ApplyModifiers()
 
     // Temporary code, copy matrix into render params
     UpdateDrawableVec();
-
-    UpdateFilterCacheWithBackgroundDirty();
 
     //Clear node some resource
     ClearResource();
@@ -2455,20 +2180,6 @@ void RSRenderNode::FilterModifiersByPid(pid_t pid)
     // remove all modifiers added by given pid (by matching higher 32 bits of node id)
     for (auto& [type, modifiers] : renderContent_->drawCmdModifiers_) {
         modifiers.remove_if([pid](const auto& it) -> bool { return ExtractPid(it->GetPropertyId()) == pid; });
-    }
-}
-
-void RSRenderNode::UpdateShouldPaint()
-{
-    // node should be painted if either it is visible or it has disappearing transition animation,
-    // but only when its alpha is not zero.
-    // Besides, if one node has sharedTransitionParam, it should be painted no matter what alpha it has.
-    shouldPaint_ = ((ROSEN_GNE(GetRenderProperties().GetAlpha(), 0.0f)) &&
-                   (GetRenderProperties().GetVisible() || HasDisappearingTransition(false))) ||
-                   sharedTransitionParam_;
-    if (!shouldPaint_ && HasBlurFilter()) { // force clear blur cache
-        RS_OPTIONAL_TRACE_NAME_FMT("node[%llu] is invisible", GetId());
-        MarkForceClearFilterCacheWhenWithInvisible();
     }
 }
 
@@ -3139,10 +2850,6 @@ void RSRenderNode::OnTreeStateChanged()
             ROSEN_LOGD("Node id %{public}" PRIu64 " set dirty, paired node of shared transition", pairedNode->GetId());
             pairedNode->SetDirty(true);
         }
-    }
-    if (!isOnTheTree_ && HasBlurFilter()) { // force clear blur cache
-        RS_OPTIONAL_TRACE_NAME_FMT("node[%llu] off the tree", GetId());
-        MarkForceClearFilterCacheWhenWithInvisible();
     }
 }
 
@@ -3846,14 +3553,6 @@ void RSRenderNode::OnSync()
     }
 
     if (!uifirstSkipPartialSync_) {
-        if (!dirtySlots_.empty()) {
-            for (const auto& slot : dirtySlots_) {
-                if (auto& drawable = drawableVec_[static_cast<uint32_t>(slot)]) {
-                    drawable->OnSync();
-                }
-            }
-            dirtySlots_.clear();
-        }
 
         // copy newest for uifirst root node, now force sync done nodes
         if (uifirstNeedSync_) {
@@ -3866,20 +3565,6 @@ void RSRenderNode::OnSync()
         }
     } else {
         RS_TRACE_NAME_FMT("partial_sync %lld", GetId());
-        std::vector<RSDrawableSlot> todele;
-        if (!dirtySlots_.empty()) {
-            for (const auto& slot : dirtySlots_) {
-                if (slot != RSDrawableSlot::CONTENT_STYLE && slot != RSDrawableSlot::CHILDREN) { // SAVE_FRAME
-                    if (auto& drawable = drawableVec_[static_cast<uint32_t>(slot)]) {
-                        drawable->OnSync();
-                    }
-                    todele.push_back(slot);
-                }
-            }
-            for (const auto& slot : todele) {
-                dirtySlots_.erase(slot);
-            }
-        }
         uifirstSkipPartialSync_ = false;
         isLeashWindowPartialSkip = true;
     }
@@ -3913,16 +3598,6 @@ void RSRenderNode::ValidateLightResources()
     }
     if (properties.illuminatedPtr_ && properties.illuminatedPtr_->IsIlluminatedValid()) {
         RSPointLightManager::Instance()->AddDirtyIlluminated(weak_from_this());
-    }
-}
-
-void RSRenderNode::MarkBlurIntersectWithDRM(bool intersectWithDRM, bool isDark)
-{
-    const auto& properties = GetRenderProperties();
-    if (properties.GetBackgroundFilter()) {
-        if (auto filterDrawable = GetFilterDrawable(false)) {
-            filterDrawable->MarkBlurIntersectWithDRM(intersectWithDRM, isDark);
-        }
     }
 }
 
@@ -4034,13 +3709,6 @@ void RSRenderNode::DumpDrawableTree(int32_t depth, std::string& out) const
     out += "[" + std::to_string(id_) + "]";
     DumpSubClassNode(out);
 
-    if (renderDrawable_) {
-        out += ", DrawableVec:[" + DumpDrawableVec() + "]";
-        renderDrawable_->DumpDrawableTree(out);
-    } else {
-        out += ", drawable null";
-    }
-
     auto childList = GetChildren();
     if (childList) {
         for (auto childNode : *childList) {
@@ -4050,24 +3718,6 @@ void RSRenderNode::DumpDrawableTree(int32_t depth, std::string& out) const
         }
     }
 }
-
-std::string RSRenderNode::DumpDrawableVec() const
-{
-    std::string str;
-    for (uint8_t i = 0; i < drawableVec_.size(); ++i) {
-        if (drawableVec_[i]) {
-            str += std::to_string(i) + ", ";
-        }
-    }
-    // str has more than 2 chars
-    if (str.length() > 2) {
-        str.pop_back();
-        str.pop_back();
-    }
-
-    return str;
-}
-
 bool SharedTransitionParam::UpdateHierarchyAndReturnIsLower(const NodeId nodeId)
 {
     // We already know which node is the lower one.

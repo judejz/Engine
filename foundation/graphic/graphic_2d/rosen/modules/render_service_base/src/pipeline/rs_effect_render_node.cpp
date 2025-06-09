@@ -123,61 +123,6 @@ void RSEffectRenderNode::SetEffectRegion(const std::optional<Drawing::RectI>& ef
     GetMutableRenderProperties().SetHaveEffectRegion(true);
 }
 
-void RSEffectRenderNode::CheckBlurFilterCacheNeedForceClearOrSave(bool rotationChanged, bool rotationStatusChanged)
-{
-    if (GetRenderProperties().GetBackgroundFilter() == nullptr) {
-        return;
-    }
-    auto filterDrawable = GetFilterDrawable(false);
-    if (filterDrawable == nullptr) {
-        return;
-    }
-    filterDrawable->MarkEffectNode();
-    RSRenderNode::CheckBlurFilterCacheNeedForceClearOrSave(rotationChanged, rotationStatusChanged);
-    if (IsForceClearOrUseFilterCache(filterDrawable)) {
-        return;
-    }
-    if (CheckFilterCacheNeedForceClear()) {
-        filterDrawable->MarkFilterForceClearCache();
-    } else if (CheckFilterCacheNeedForceSave()) {
-        filterDrawable->MarkFilterForceUseCache();
-    }
-}
-
-void RSEffectRenderNode::UpdateFilterCacheWithSelfDirty()
-{
-    if (!RSProperties::FilterCacheEnabled) {
-        ROSEN_LOGE("RSEffectRenderNode::UpdateFilterCacheManagerWithCacheRegion filter cache is disabled.");
-        return;
-    }
-    auto filterDrawable = GetFilterDrawable(false);
-    if (filterDrawable == nullptr || IsForceClearOrUseFilterCache(filterDrawable)) {
-        return;
-    }
-    RS_OPTIONAL_TRACE_NAME_FMT("RSEffectRenderNode[%llu]::UpdateFilterCacheWithSelfDirty lastRect:%s, currRegion:%s",
-        GetId(), GetFilterCachedRegion().ToString().c_str(), filterRegion_.ToString().c_str());
-    if (filterRegion_ == GetFilterCachedRegion()) {
-        return;
-    }
-    // effect render node  only support background filter
-    MarkFilterStatusChanged(false, true);
-}
-
-void RSEffectRenderNode::MarkFilterCacheFlags(std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable,
-    RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync)
-{
-    preStaticStatus_ = IsStaticCached();
-    lastFrameHasVisibleEffect_ = ChildHasVisibleEffect();
-    if (IsForceClearOrUseFilterCache(filterDrawable)) {
-        return;
-    }
-    // use for skip-frame when screen rotation
-    if (isRotationChanged_) {
-        filterDrawable->MarkRotationChanged();
-    }
-    RSRenderNode::MarkFilterCacheFlags(filterDrawable, dirtyManager, needRequestNextVsync);
-}
-
 bool RSEffectRenderNode::CheckFilterCacheNeedForceSave()
 {
     RS_OPTIONAL_TRACE_NAME_FMT("RSEffectRenderNode[%llu]::CheckFilterCacheNeedForceSave"
@@ -247,16 +192,6 @@ void RSEffectRenderNode::MarkFilterHasEffectChildren()
     }
 }
 
-void RSEffectRenderNode::OnFilterCacheStateChanged()
-{
-    auto filterDrawable = GetFilterDrawable(false);
-    auto effectParams = static_cast<RSEffectRenderParams*>(stagingRenderParams_.get());
-    if (filterDrawable == nullptr || effectParams == nullptr) {
-        return;
-    }
-    effectParams->SetCacheValid(filterDrawable->IsFilterCacheValid());
-}
-
 bool RSEffectRenderNode::EffectNodeShouldPaint() const
 {
     return ChildHasVisibleEffect();
@@ -276,21 +211,5 @@ bool RSEffectRenderNode::FirstFrameHasNoEffectChildren() const
         !ChildHasVisibleEffect() && lastFrameHasVisibleEffect_;
 }
 
-void RSEffectRenderNode::MarkClearFilterCacheIfEffectChildrenChanged()
-{
-    // the first frame node has no effect child, it should not be painted and filter cache need to be cleared.
-    auto filterDrawable = GetFilterDrawable(false);
-    if (filterDrawable == nullptr || filterDrawable->IsForceClearFilterCache()) {
-        return;
-    }
-    if (!FirstFrameHasEffectChildren() && !FirstFrameHasNoEffectChildren()) {
-        return;
-    }
-    filterDrawable->MarkFilterForceClearCache();
-    // the first frame node has no effect child, force use cache should be cancled.
-    if (filterDrawable->IsForceUseFilterCache()) {
-        filterDrawable->MarkFilterForceUseCache(false);
-    }
-}
 } // namespace Rosen
 } // namespace OHOS

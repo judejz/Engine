@@ -34,7 +34,6 @@
 #include "common/rs_rect.h"
 #include "draw/surface.h"
 #include "drawable/rs_drawable.h"
-#include "drawable/rs_property_drawable.h"
 #include "image/gpu_context.h"
 #include "modifier/rs_render_modifier.h"
 #include "pipeline/rs_dirty_region_manager.h"
@@ -48,7 +47,6 @@
 namespace OHOS {
 namespace Rosen {
 namespace DrawableV2 {
-class RSChildrenDrawable;
 class RSRenderNodeDrawableAdapter;
 class RSRenderNodeShadowDrawable;
 }
@@ -515,25 +513,15 @@ public:
 
     void UpdateEffectRegion(std::optional<Drawing::RectI>& region, bool isForced = false);
     virtual void MarkFilterHasEffectChildren() {};
-    virtual void OnFilterCacheStateChanged() {};
 
     // for blur filter cache
-    virtual void CheckBlurFilterCacheNeedForceClearOrSave(bool rotationChanged = false,
-        bool rotationStatusChanged = false);
     void UpdateLastFilterCacheRegion();
     void UpdateFilterRegionInSkippedSubTree(RSDirtyRegionManager& dirtyManager,
         const RSRenderNode& subTreeRoot, RectI& filterRect, const RectI& clipRect);
-    void MarkFilterStatusChanged(bool isForeground, bool isFilterRegionChanged);
-    void UpdateFilterCacheWithBackgroundDirty();
-    virtual void UpdateFilterCacheWithBelowDirty(RSDirtyRegionManager& dirtyManager, bool isForeground = false);
-    virtual void UpdateFilterCacheWithSelfDirty();
     bool IsBackgroundInAppOrNodeSelfDirty() const;
     void PostPrepareForBlurFilterNode(RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync);
-    void CheckFilterCacheAndUpdateDirtySlots(
-        std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable, RSDrawableSlot slot);
     bool IsFilterCacheValid() const;
     bool IsAIBarFilterCacheValid() const;
-    void MarkForceClearFilterCacheWhenWithInvisible();
 
     void CheckGroupableAnimation(const PropertyId& id, bool isAnimAdd);
     bool IsForcedDrawInGroup() const;
@@ -721,11 +709,9 @@ public:
     // arkui mark uifirst
     void MarkUifirstNode(bool isUifirstNode);
 
-    void SetOccludedStatus(bool occluded);
     const RectI GetFilterCachedRegion() const;
     virtual bool EffectNodeShouldPaint() const { return true; };
     virtual bool FirstFrameHasEffectChildren() const { return false; }
-    virtual void MarkClearFilterCacheIfEffectChildrenChanged() {}
     bool HasBlurFilter() const;
     void SetChildrenHasSharedTransition(bool hasSharedTransition);
     virtual bool SkipFrame(uint32_t refreshRate, uint32_t skipFrameInterval) { return false; }
@@ -746,7 +732,6 @@ public:
     {
         return renderDrawable_;
     }
-    void MarkBlurIntersectWithDRM(bool intersectWithDRM, bool isDark);
     // DFX
     void DumpDrawableTree(int32_t depth, std::string& out) const;
 
@@ -820,10 +805,6 @@ protected:
     int isUifirstDelay_ = 0;
     bool lastFrameHasAnimation_ = false;
 
-    std::shared_ptr<DrawableV2::RSFilterDrawable> GetFilterDrawable(bool isForeground) const;
-    virtual void MarkFilterCacheFlags(std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable,
-        RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync);
-    bool IsForceClearOrUseFilterCache(std::shared_ptr<DrawableV2::RSFilterDrawable>& filterDrawable);
     std::atomic<bool> isStaticCached_ = false;
     bool lastFrameHasVisibleEffect_ = false;
     RectI filterRegion_;
@@ -859,9 +840,6 @@ private:
     void GenerateFullChildrenList();
     void ResortChildren();
     bool ShouldClearSurface();
-
-    // DFX
-    std::string DumpDrawableVec() const;
 
     std::weak_ptr<RSContext> context_ = {};
 
@@ -911,7 +889,6 @@ private:
     void UpdateDrawRect(bool& accumGeoDirty, const RectI& clipRect, const Drawing::Matrix& parentSurfaceMatrix);
     void UpdateFullScreenFilterCacheRect(RSDirtyRegionManager& dirtyManager, bool isForeground) const;
     void ValidateLightResources();
-    void UpdateShouldPaint(); // update node should paint state in apply modifier stage
     bool shouldPaint_ = true;
     bool isSubTreeDirty_ = false;
 
@@ -1056,9 +1033,6 @@ private:
     DrawCmdIndex stagingDrawCmdIndex_;
     std::vector<Drawing::RecordingCanvas::DrawFunc> stagingDrawCmdList_;
 
-    std::unordered_set<RSDrawableSlot> dirtySlots_;
-    RSDrawable::Vec drawableVec_;
-
     // for blur cache
     RectI lastFilterRegion_;
     bool backgroundFilterRegionChanged_ = false;
@@ -1080,7 +1054,6 @@ private:
     friend class RSRenderThread;
     friend class RSRenderTransition;
     friend class DrawableV2::RSRenderNodeDrawableAdapter;
-    friend class DrawableV2::RSChildrenDrawable;
     friend class DrawableV2::RSRenderNodeShadowDrawable;
 #ifdef RS_PROFILER_ENABLED
     friend class RSProfiler;

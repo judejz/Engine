@@ -22,7 +22,6 @@
 #include "common/rs_common_def.h"
 #include "recording/recording_canvas.h"
 #include "memory/rs_memory_track.h"
-#include "memory/rs_tag_tracker.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "property/rs_properties_painter.h"
 #include "render/rs_blur_filter.h"
