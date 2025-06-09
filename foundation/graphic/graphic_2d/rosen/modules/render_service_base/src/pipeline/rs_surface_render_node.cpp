@@ -1110,37 +1110,11 @@ void RSSurfaceRenderNode::SetBlendType(GraphicBlendType blendType)
 }
 #endif
 
-void RSSurfaceRenderNode::RegisterBufferAvailableListener(
-    sptr<RSIBufferAvailableCallback> callback, bool isFromRenderThread)
-{
-    if (isFromRenderThread) {
-        std::lock_guard<std::mutex> lock(mutexRT_);
-        callbackFromRT_ = callback;
-    } else {
-        {
-            std::lock_guard<std::mutex> lock(mutexUI_);
-            callbackFromUI_ = callback;
-        }
-        isNotifyUIBufferAvailable_ = false;
-    }
-}
-
-void RSSurfaceRenderNode::RegisterBufferClearListener(
-    sptr<RSIBufferClearCallback> callback)
-{
-    std::lock_guard<std::mutex> lock(mutexClear_);
-    clearBufferCallback_ = callback;
-}
-
 void RSSurfaceRenderNode::SetNotifyRTBufferAvailable(bool isNotifyRTBufferAvailable)
 {
     isNotifyRTBufferAvailable_ = isNotifyRTBufferAvailable;
     if (GetIsTextureExportNode()) {
         SetContentDirty();
-    }
-    std::lock_guard<std::mutex> lock(mutexClear_);
-    if (clearBufferCallback_) {
-        clearBufferCallback_->OnBufferClear();
     }
 }
 
@@ -1173,12 +1147,7 @@ void RSSurfaceRenderNode::NotifyRTBufferAvailable(bool isTextureExportNode)
 
     {
         std::lock_guard<std::mutex> lock(mutexRT_);
-        if (callbackFromRT_) {
-            ROSEN_LOGI("RSSurfaceRenderNode::NotifyRTBufferAvailable nodeId = %{public}" PRIu64 " RenderService",
-                GetId());
-            callbackFromRT_->OnBufferAvailable();
-        }
-        if (!isRefresh_ && !callbackFromRT_) {
+        if (!isRefresh_) {
             isNotifyRTBufferAvailable_ = false;
         }
     }
@@ -1192,19 +1161,6 @@ void RSSurfaceRenderNode::NotifyUIBufferAvailable()
         return;
     }
     isNotifyUIBufferAvailable_ = true;
-    {
-        std::lock_guard<std::mutex> lock(mutexUI_);
-        if (callbackFromUI_) {
-            RS_TRACE_NAME_FMT("NotifyUIBufferAvailable done. id:%llu", GetId());
-            ROSEN_LOGI("RSSurfaceRenderNode::NotifyUIBufferAvailable nodeId = %{public}" PRIu64, GetId());
-            callbackFromUI_->OnBufferAvailable();
-#ifdef OHOS_PLATFORM
-            if (IsAppWindow()) {
-                RSJankStats::GetInstance().SetAppFirstFrame(ExtractPid(GetId()));
-            }
-#endif
-        }
-    }
 }
 
 bool RSSurfaceRenderNode::IsNotifyRTBufferAvailable() const
@@ -1648,13 +1604,6 @@ void RSSurfaceRenderNode::UpdateFilterCacheStatusIfNodeStatic(const RectI& clipR
                 effectNode->SetRotationChanged(isRotationChanged);
             }
         }
-        if (node->GetRenderProperties().GetBackgroundFilter()) {
-            node->UpdateFilterCacheWithBelowDirty(*dirtyManager_);
-        }
-        if (node->GetRenderProperties().GetFilter()) {
-            node->UpdateFilterCacheWithBelowDirty(*dirtyManager_);
-        }
-        node->UpdateFilterCacheWithSelfDirty();
     }
     SetFilterCacheFullyCovered(false);
     if (IsTransparent() && dirtyManager_->IfCacheableFilterRectFullyCover(GetOldDirtyInSurface())) {

@@ -141,16 +141,6 @@ public:
 
     // Sync methods, then can access all members and do UI->RT sync
     virtual void OnSync() = 0;
-
-    // static generate & update helper methods
-    // Step 1, calculate dirtySlots based on dirty modifiers
-    static std::unordered_set<RSDrawableSlot> CalculateDirtySlots(
-        const ModifierDirtyTypes& dirtyTypes, const Vec& drawableVec);
-    // Step 2, for every dirtySlot, update or generate RSDrawable
-    static bool UpdateDirtySlots(
-        const RSRenderNode& node, Vec& drawableVec, std::unordered_set<RSDrawableSlot>& dirtySlots);
-    // Step 3, insert necessary Clip/Save/Restore into drawableVec
-    static void UpdateSaveRestore(RSRenderNode& node, Vec& drawableVec, uint8_t& drawableVecStatus);
 };
 } // namespace OHOS::Rosen
 #endif // RENDER_SERVICE_BASE_DRAWABLE_RS_DRAWABLE_H

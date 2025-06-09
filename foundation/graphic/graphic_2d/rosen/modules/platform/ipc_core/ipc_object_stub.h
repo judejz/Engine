@@ -17,7 +17,6 @@
 #define OHOS_IPC_IPC_OBJECT_STUB_H
 
 #include <list>
-#include "ipc_object_proxy.h"
 #include "iremote_object.h"
 
 namespace OHOS {

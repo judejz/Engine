@@ -92,35 +92,6 @@ void MemoryTrack::RemoveNodeRecord(const NodeId id)
     RemoveNodeOfPidFromMap(pid, size, id);
 }
 
-MemoryGraphic MemoryTrack::CountRSMemory(const pid_t pid)
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    MemoryGraphic memoryGraphic;
-    auto itr = memNodeOfPidMap_.find(pid);
-    if (itr == memNodeOfPidMap_.end()) {
-        return memoryGraphic;
-    }
-    auto nodeInfoOfPid = memNodeOfPidMap_[pid];
-    if (nodeInfoOfPid.empty()) {
-        memNodeOfPidMap_.erase(pid);
-    } else {
-        int totalMemSize = 0;
-        std::for_each(nodeInfoOfPid.begin(), nodeInfoOfPid.end(), [&totalMemSize](MemoryNodeOfPid& info) {
-            totalMemSize += info.GetMemSize();
-        });
-
-        for (auto it = memPicRecord_.begin(); it != memPicRecord_.end(); it++) {
-            pid_t picPid = it->second.pid;
-            if (pid == picPid) {
-                totalMemSize += static_cast<int>(it->second.size);
-            }
-        }
-        memoryGraphic.SetPid(pid);
-        memoryGraphic.SetCpuMemorySize(totalMemSize);
-    }
-    return memoryGraphic;
-}
-
 float MemoryTrack::GetAppMemorySizeInMB()
 {
     float total = 0.f;

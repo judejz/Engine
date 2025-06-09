@@ -27,8 +27,6 @@
 #include "common/rs_macros.h"
 #include "common/rs_occlusion_region.h"
 #include "common/rs_vector4.h"
-#include "ipc_callbacks/buffer_available_callback.h"
-#include "ipc_callbacks/buffer_clear_callback.h"
 #include "memory/rs_memory_track.h"
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_render_node.h"
@@ -695,12 +693,6 @@ public:
 
     void UpdateSurfaceDefaultSize(float width, float height);
 
-    // Only SurfaceNode in RS calls "RegisterBufferAvailableListener"
-    // to save callback method sent by RT or UI which depends on the value of "isFromRenderThread".
-    void RegisterBufferAvailableListener(sptr<RSIBufferAvailableCallback> callback, bool isFromRenderThread);
-
-    void RegisterBufferClearListener(sptr<RSIBufferClearCallback> callback);
-
     // Only SurfaceNode in RT calls "ConnectToNodeInRenderService" to send callback method to RS
     void ConnectToNodeInRenderService();
 
@@ -1308,9 +1300,6 @@ private:
     std::atomic<bool> isNotifyRTBufferAvailable_ = false;
     std::atomic<bool> isNotifyUIBufferAvailable_ = true;
     std::atomic_bool isBufferAvailable_ = false;
-    sptr<RSIBufferAvailableCallback> callbackFromRT_ = nullptr;
-    sptr<RSIBufferAvailableCallback> callbackFromUI_ = nullptr;
-    sptr<RSIBufferClearCallback> clearBufferCallback_ = nullptr;
     bool isRefresh_ = false;
     std::vector<NodeId> childSurfaceNodeIds_;
     friend class RSRenderThreadVisitor;
