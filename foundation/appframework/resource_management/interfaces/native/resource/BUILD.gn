@@ -17,6 +17,7 @@ import("//build/ohos.gni")
 #new  resmgr_napi_core_public_config
 config("rawfile_config") {
   include_dirs = [
+    "//utils/global/resource_management/frameworks/resmgr/include",
     "//utils/global/resource_management/interfaces/native/resource/include",
     "//utils/global/resource_management/interfaces/inner_api/include",
     "//third_party/bounds_checking_function/include",
@@ -31,7 +32,6 @@ ohos_source_set("rawfile") {
   public_configs = [
     "//third_party/cJSON:cJSON_config",
     ":rawfile_config",
-    "//foundation/appframework/resource_management/interfaces/js/innerkits/core:resmgr_napi_core_public_config",
   ]
   cflags = [ "-Wno-error=inconsistent-missing-override" ]
   sources = [ "//utils/global/resource_management/frameworks/resmgr/src/raw_file_manager.cpp" ]

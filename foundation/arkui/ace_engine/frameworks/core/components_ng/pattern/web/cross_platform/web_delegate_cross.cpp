@@ -15,7 +15,7 @@
 
 #include "web_delegate_cross.h"
 
-#include "bridge/js_frontend/frontend_delegate_impl.h"
+#include "bridge/frontend_delegate/frontend_delegate_impl.h"
 
 namespace OHOS::Ace {
 namespace {

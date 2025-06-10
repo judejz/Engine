@@ -18,9 +18,6 @@ group("udmf_packages") {
     deps = [
       "interfaces/innerkits:udmf_client",
       "interfaces/innerkits:utd_client",
-      "interfaces/jskits:udmf_data_napi",
-      "interfaces/jskits:unifieddatachannel_napi",
-      "interfaces/jskits:uniformtypedescriptor_napi",
       "interfaces/ndk:libudmf",
     ]
   }

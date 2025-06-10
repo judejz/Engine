@@ -22,7 +22,7 @@
 #include "base/log/log.h"
 #include "core/event/ace_event_helper.h"
 #include "core/event/back_end_event_manager.h"
-#include "frameworks/bridge/js_frontend/frontend_delegate_impl.h"
+#include "frameworks/bridge/frontend_delegate/frontend_delegate_impl.h"
 
 namespace OHOS::Ace {
 

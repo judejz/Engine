@@ -22,7 +22,7 @@
 #include "frameworks/bridge/common/dom/dom_node.h"
 #include "frameworks/bridge/common/dom/dom_text.h"
 #include "frameworks/bridge/common/dom/dom_type.h"
-#include "frameworks/bridge/js_frontend/frontend_delegate_impl.h"
+#include "frameworks/bridge/frontend_delegate/frontend_delegate_impl.h"
 
 namespace OHOS::Ace::Framework {
 

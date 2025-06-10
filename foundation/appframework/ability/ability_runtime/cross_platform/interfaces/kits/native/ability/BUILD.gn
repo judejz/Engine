@@ -64,9 +64,9 @@ template("ability_runtime_abilitykit_native") {
     include_dirs = [
       "//foundation/arkui",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle",
-      "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/want",
-      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/include/",
+      "${ability_runtime_cross_platform_path}/frameworks/native/cjruntime/include/",
     ]
 
     sources = [
@@ -83,7 +83,7 @@ template("ability_runtime_abilitykit_native") {
 
     deps = [
       "${ability_runtime_cross_platform_path}/cj_environment/frameworks/cj_environment:cj_environment_source_set",
-      "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:cross_platform_jsruntime",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime:cross_platform_cjruntime",
       "//foundation/appframework/window_manager/wm:wm",
       "//foundation/arkui/interfaces:ace_interfaces",
     ]
