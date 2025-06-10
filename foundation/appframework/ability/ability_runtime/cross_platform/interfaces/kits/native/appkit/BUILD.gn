@@ -28,7 +28,7 @@ config("appkit_native_config") {
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/configuration",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/error",
-    "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime",
+    "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/want",
     "${ability_runtime_cross_platform_path}/interfaces/kits/native/appkit",
@@ -58,7 +58,7 @@ template("ability_runtime_appkit_native") {
       ":appkit_native_config",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle:bundle_parser_config",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
-      "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:jsruntime_config",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime:cjruntime_config",
       "${ability_runtime_cross_platform_path}/interfaces/kits/native/ability:abilitykit_native_config",
     ]
 
@@ -123,7 +123,7 @@ template("appkit_delegator_appkit_native") {
       ":appkit_native_config",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle:bundle_parser_config",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/hilog:ability_cross_platform_hilog_config",
-      "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:jsruntime_config",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime:cjruntime_config",
       "${ability_runtime_cross_platform_path}/interfaces/kits/native/ability:abilitykit_native_config",
     ]
 
@@ -147,7 +147,7 @@ template("appkit_delegator_appkit_native") {
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle:cross_platform_bundle_parser",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/configuration:cross_platform_configuration",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/error:ability_runtime_error_util",
-      "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:cross_platform_jsruntime",
+      "${ability_runtime_cross_platform_path}/interfaces/inner_api/cjruntime:cross_platform_cjruntime",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/want:cross_platform_want",
       "${ability_runtime_cross_platform_path}/interfaces/kits/native/ability:cross_platform_abilitykit_native",
       "//foundation/appframework/resource_management:global_resmgr",

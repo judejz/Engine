@@ -253,12 +253,6 @@ napi_modules = [
     prefix = ""
     shard_libs = [
       {
-        label = "//utils/hiviewdfx/hilog/interfaces/js/kits/napi:libhilognapi"
-        subsystem_name = "hiviewdfx"
-        part_name = "hilog"
-        lib_names = [ "hilog_napi" ]
-      },
-      {
         label =
             "//foundation/window/window_manager/previewer:previewer_window_napi"
         subsystem_name = "window"
@@ -556,16 +550,6 @@ if (use_mac || use_mingw_win) {
           label = "//foundation/distributeddatamgr/relational_store/frameworks/js/napi/rdb:rdb"
           subsystem_name = "distributeddatamgr"
           part_name = "relational_store"
-        },
-        {
-          label = "//foundation/distributeddatamgr/kv_store/kvstoremock/interfaces/jskits/distributeddata:distributeddata"
-          subsystem_name = "distributeddatamgr"
-          part_name = "kv_store"
-        },
-        {
-          label = "//foundation/distributeddatamgr/kv_store/kvstoremock/interfaces/jskits/distributedkvstore:distributedkvstore"
-          subsystem_name = "distributeddatamgr"
-          part_name = "kv_store"
         },
       ]
     },
