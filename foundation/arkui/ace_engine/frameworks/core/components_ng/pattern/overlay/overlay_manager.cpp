@@ -1473,6 +1473,7 @@ void OverlayManager::ClearToast()
     }
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 void OverlayManager::ShowPopupAnimation(const RefPtr<FrameNode>& popupNode)
 {
     auto popupPattern = popupNode->GetPattern<BubblePattern>();
@@ -1527,10 +1528,12 @@ void OverlayManager::HidePopupAnimation(const RefPtr<FrameNode>& popupNode, cons
         popupPattern->StartExitingAnimation(finish);
     }
 }
+#endif
 
 void OverlayManager::ShowPopup(int32_t targetId, const PopupInfo& popupInfo,
     const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show popup enter");
     popupMap_[targetId] = popupInfo;
     if (!popupInfo.markNeedUpdate) {
@@ -1556,6 +1559,7 @@ void OverlayManager::ShowPopup(int32_t targetId, const PopupInfo& popupInfo,
     } else {
         MountPopup(targetId, popupInfo, std::move(onWillDismiss), interactiveDismiss);
     }
+#endif
 }
 
 bool OverlayManager::UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo)
@@ -1569,6 +1573,7 @@ bool OverlayManager::UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo
     return true;
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 void OverlayManager::MountPopup(int32_t targetId, const PopupInfo& popupInfo,
     const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
 {
@@ -1651,9 +1656,11 @@ void OverlayManager::SetPopupHotAreas(RefPtr<FrameNode> popupNode)
         subWindowMgr->SetHotAreas(rects, popupId, popupPattern->GetContainerId());
     }
 }
+#endif
 
 void OverlayManager::HidePopup(int32_t targetId, const PopupInfo& popupInfo)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup enter");
     popupMap_[targetId] = popupInfo;
     if (!popupInfo.markNeedUpdate) {
@@ -1736,10 +1743,12 @@ void OverlayManager::HidePopup(int32_t targetId, const PopupInfo& popupInfo)
     RemovePixelMapAnimation(false, 0, 0);
     RemoveGatherNodeWithAnimation();
     RemoveFilter();
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::HidePopupWithoutAnimation(int32_t targetId, const PopupInfo& popupInfo)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup without animation enter");
     popupMap_[targetId] = popupInfo;
     CHECK_NULL_RETURN(popupInfo.markNeedUpdate, nullptr);
@@ -1767,6 +1776,7 @@ RefPtr<FrameNode> OverlayManager::HidePopupWithoutAnimation(int32_t targetId, co
     if (iter != rootChildren.end()) {
         return popupMap_[targetId].popupNode;
     }
+#endif
     return nullptr;
 }
 
@@ -1818,6 +1828,7 @@ void OverlayManager::RemoveIndexerPopup()
 
 void OverlayManager::HideCustomPopups()
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide custom popup enter");
     if (popupMap_.empty()) {
         return;
@@ -1847,8 +1858,10 @@ void OverlayManager::HideCustomPopups()
             }
         }
     }
+#endif
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 void OverlayManager::HideAllPopups()
 {
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide all popup enter");
@@ -1873,9 +1886,11 @@ void OverlayManager::HideAllPopups()
         }
     }
 }
+#endif
 
 void OverlayManager::ErasePopup(int32_t targetId)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "erase popup enter");
     auto it = popupMap_.find(targetId);
     if (it != popupMap_.end()) {
@@ -1894,6 +1909,7 @@ void OverlayManager::ErasePopup(int32_t targetId)
         rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
         popupMap_.erase(targetId);
     }
+#endif
 }
 
 void OverlayManager::DismissPopup()
@@ -2877,6 +2893,7 @@ bool OverlayManager::RemoveDialog(const RefPtr<FrameNode>& overlay, bool isBackP
     return true;
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 bool OverlayManager::PopupInteractiveDismiss(const RefPtr<FrameNode>& overlay)
 {
     auto bubblePattern = overlay->GetPattern<BubblePattern>();
@@ -2917,6 +2934,7 @@ bool OverlayManager::RemoveBubble(const RefPtr<FrameNode>& overlay)
     }
     return false;
 }
+#endif
 
 bool OverlayManager::RemoveMenu(const RefPtr<FrameNode>& overlay)
 {
@@ -2977,9 +2995,11 @@ int32_t OverlayManager::RemoveOverlayCommon(const RefPtr<NG::UINode>& rootNode, 
         }
         return RemoveDialog(overlay, isBackPressed, isPageRouter) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
+#ifdef BUBBLE_POPUP_SUPPORTED
     if (InstanceOf<BubblePattern>(pattern)) {
         return RemoveBubble(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
+#endif
     if (InstanceOf<MenuWrapperPattern>(pattern)) {
         return RemoveMenu(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
@@ -3446,6 +3466,7 @@ bool OverlayManager::SheetPageExitProcess(const RefPtr<FrameNode>& topModalNode)
     return true;
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 bool OverlayManager::RemovePopupInSubwindow(const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay,
     const RefPtr<UINode>& rootNode)
 {
@@ -3483,6 +3504,7 @@ bool OverlayManager::RemovePopupInSubwindow(const RefPtr<Pattern>& pattern, cons
     }
     return false;
 }
+#endif
 
 bool OverlayManager::RemoveOverlayInSubwindow()
 {
