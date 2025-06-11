@@ -18,13 +18,8 @@ defines = [
   "SK_BUILD_FOR_IOS",
 ]
 
-js_engines = []
-ark_engine = {
-  engine_name = "ark"
-  engine_path = "jsi"
-  engine_defines = [ "USE_ARK_ENGINE" ]
-}
-js_engines += [ ark_engine ]
+components_config = read_file("//build/components_config.json", "json")
+
 build_for_ios = true
 build_container_scope_lib = true
 
@@ -37,11 +32,10 @@ form_components_support = false
 js_pa_support = false
 connect_server_support = false
 
-napi_support = false
 enable_rosen_backend = true
 use_external_icu = "static"
 pixel_map_support = true
-video_components_support = true
+video_components_support = false
 use_components_lib = false
 web_components_support = true
 render_extract_support = true
@@ -50,6 +44,12 @@ enable_drag_framework = true
 platform_view_support = true
 use_platform_font = true
 support_touch_target_test = true
+
+if (defined(components_config.video_components_support) &&
+  components_config.video_components_support == true) {
+    print("support video")
+    video_components_support = true
+}
 
 cflags_cc = [
   "-std=c++17",
