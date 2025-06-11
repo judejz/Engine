@@ -13,6 +13,7 @@
 
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
+import("//build/components_config.gni")
 
 # build core sources
 template("ace_core_interfaces_native_node") {
@@ -33,30 +34,19 @@ template("ace_core_interfaces_native_node") {
       "node/alphabet_indexer_modifier.cpp",
       "node/blank_modifier.cpp",
       "node/button_modifier.cpp",
-      "node/calendar_picker_modifier.cpp",
       "node/canvas_rendering_context_2d_modifier.cpp",
-      "node/checkboxgroup_modifier.cpp",
       "node/column_modifier.cpp",
       "node/column_split_modifier.cpp",
       "node/common_shape_modifier.cpp",
-      "node/counter_modifier.cpp",
-      "node/custom_dialog_model.cpp",
-      "node/data_panel_modifier.cpp",
       "node/divider_modifier.cpp",
       "node/drag_adapter_impl.cpp",
       "node/extension_companion_node.cpp",
       "node/extension_custom_node.cpp",
       "node/flex_modifier.cpp",
       "node/frame_node_modifier.cpp",
-      "node/gauge_modifier.cpp",
-      "node/grid_col_modifier.cpp",
-      "node/grid_item_modifier.cpp",
-      "node/grid_modifier.cpp",
-      "node/grid_row_modifier.cpp",
       "node/hyperlink_modifier.cpp",
       "node/image_animator_modifier.cpp",
       "node/line_modifier.cpp",
-      "node/marquee_modifier.cpp",
       "node/menu_item_modifier.cpp",
       "node/menu_modifier.cpp",
       "node/nav_destination_modifier.cpp",
@@ -67,12 +57,10 @@ template("ace_core_interfaces_native_node") {
       "node/node_animate.cpp",
       "node/node_api.cpp",
       "node/node_canvas_modifier.cpp",
-      "node/node_checkbox_modifier.cpp",
       "node/node_common_modifier.cpp",
       "node/node_container_modifier.cpp",
       "node/node_container_span_modifier.cpp",
       "node/node_content_modifier.cpp",
-      "node/node_date_picker_modifier.cpp",
       "node/node_drag_modifier.cpp",
       "node/node_folder_stack_modifier.cpp",
       "node/node_gesture_modifier.cpp",
@@ -81,33 +69,24 @@ template("ace_core_interfaces_native_node") {
       "node/node_list_item_group_modifier.cpp",
       "node/node_list_item_modifier.cpp",
       "node/node_list_modifier.cpp",
-      "node/node_loading_progress_modifier.cpp",
       "node/node_modifiers.cpp",
-      "node/node_refresh_modifier.cpp",
       "node/node_relative_container_modifier.cpp",
       "node/node_scroll_modifier.cpp",
       "node/node_slider_modifier.cpp",
       "node/node_span_modifier.cpp",
       "node/node_stack_modifier.cpp",
-      "node/node_swiper_modifier.cpp",
       "node/node_symbol_glyph_modifier.cpp",
       "node/node_symbol_span_modifier.cpp",
       "node/node_text_area_modifier.cpp",
       "node/node_text_input_modifier.cpp",
       "node/node_text_modifier.cpp",
-      "node/node_textpicker_modifier.cpp",
-      "node/node_timepicker_modifier.cpp",
       "node/node_toggle_modifier.cpp",
-      "node/panel_modifier.cpp",
-      "node/particle_modifier.cpp",
       "node/path_modifier.cpp",
       "node/pattern_lock_modifier.cpp",
       "node/polygon_modifier.cpp",
       "node/polyline_modifier.cpp",
       "node/progress_modifier.cpp",
       "node/qrcode_modifier.cpp",
-      "node/radio_modifier.cpp",
-      "node/rating_modifier.cpp",
       "node/rect_modifier.cpp",
       "node/render_node_modifier.cpp",
       "node/rich_editor_modifier.cpp",
@@ -116,19 +95,141 @@ template("ace_core_interfaces_native_node") {
       "node/scroller_modifier.cpp",
       "node/search_modifier.cpp",
       "node/select_modifier.cpp",
-      "node/shape_modifier.cpp",
-      "node/side_bar_container_modifier.cpp",
-      "node/stepper_item_modifier.cpp",
-      "node/swiper_controller_modifier.cpp",
       "node/tab_content_modifier.cpp",
-      "node/tabs_modifier.cpp",
-      "node/text_clock_modifier.cpp",
-      "node/text_timer_modifier.cpp",
       "node/util_modifier.cpp",
-      "node/video_modifier.cpp",
       "node/view_model.cpp",
       "node/water_flow_modifier.cpp",
     ]
+    
+    if (defined(calendar_components_support) && calendar_components_support) {
+      sources += [
+        "node/calendar_picker_modifier.cpp",
+      ]
+    }
+    if (defined(checkbox_components_support) && checkbox_components_support) {
+      sources += [
+        "node/node_checkbox_modifier.cpp",
+        "node/checkboxgroup_modifier.cpp",
+      ]
+    }
+    if (defined(counter_componenets_support) && counter_componenets_support) {
+      sources += [
+        "node/counter_modifier.cpp",
+      ]
+    }
+    if (defined(datapanel_components_support) && datapanel_components_support) {
+      sources += [
+        "node/data_panel_modifier.cpp",
+      ]
+    }
+    if (defined(dialog_components_support) && dialog_components_support) {
+      sources += [
+        "node/custom_dialog_model.cpp",
+      ]
+    }
+    if (defined(gauge_components_support) && gauge_components_support) {
+      sources += [
+        "node/gauge_modifier.cpp",
+      ]
+    }
+    if (defined(grid_components_support) && grid_components_support) {
+      sources += [
+        "node/grid_col_modifier.cpp",
+        "node/grid_item_modifier.cpp",
+        "node/grid_modifier.cpp",
+        "node/grid_row_modifier.cpp",
+      ]
+    }
+    if (defined(loading_process_components_support) && loading_process_components_support) {
+      sources += [
+        "node/node_loading_progress_modifier.cpp",
+      ]
+    }
+    if (defined(marquee_components_support) && marquee_components_support) {
+      sources += [
+        "node/marquee_modifier.cpp",
+      ]
+    }
+    if (defined(panel_components_support) && panel_components_support) {
+      sources += [
+        "node/panel_modifier.cpp",
+      ]
+    }
+    if (defined(partical_components_support) && partical_components_support) {
+      sources += [
+        "node/particle_modifier.cpp",
+      ]
+    }
+    if (defined(picker_components_support) && picker_components_support) {
+      sources += [
+        "node/node_date_picker_modifier.cpp",
+      ]
+    }
+    if (defined(radio_components_support) && radio_components_support) {
+      sources += [
+        "node/radio_modifier.cpp",
+      ]
+    }
+    if (defined(rating_components_support) && rating_components_support) {
+      sources += [
+        "node/rating_modifier.cpp",
+      ]
+    }
+    sources += [
+      "node/node_refresh_modifier.cpp",
+    ]
+    if (defined(shape_components_support) && shape_components_support) {
+      sources += [
+        "node/shape_modifier.cpp",
+      ]
+    }
+    if (defined(sidebar_components_support) && sidebar_components_support) {
+      sources += [
+        "node/side_bar_container_modifier.cpp",
+      ]
+    }
+    if (defined(stepper_components_support) && stepper_components_support) {
+      sources += [
+        "node/stepper_item_modifier.cpp",
+      ]
+    }
+    if (defined(swiper_components_support) && swiper_components_support) {
+      sources += [
+        "node/node_swiper_modifier.cpp",
+        "node/swiper_controller_modifier.cpp",
+      ]
+    }
+    if (defined(tabs_components_support) && tabs_components_support) {
+      sources += [
+        "node/tabs_modifier.cpp",
+      ]
+    }
+    if (defined(textclock_components_support) && textclock_components_support) {
+      sources += [
+        "node/text_clock_modifier.cpp",
+      ]
+    }
+    if (defined(texttimer_components_support) && texttimer_components_support) {
+      sources += [
+        "node/text_timer_modifier.cpp",
+      ]
+    }
+    if (defined(textpicker_components_support) && textpicker_components_support) {
+      sources += [
+        "node/node_textpicker_modifier.cpp",
+      ]
+    }
+    if (defined(timepicker_components_support) && timepicker_components_support) {
+      sources += [
+        "node/node_timepicker_modifier.cpp",
+      ]
+    }
+    if (defined(video_components_support) && video_components_support) {
+      sources += [
+        "node/video_modifier.cpp",
+      ]
+    }
+
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
     deps += [
       "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static",

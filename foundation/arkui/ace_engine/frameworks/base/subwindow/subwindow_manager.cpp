@@ -501,6 +501,7 @@ void SubwindowManager::SetHotAreas(const std::vector<Rect>& rects, int32_t nodeI
 RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNG(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show dialog ng enter");
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
@@ -513,10 +514,14 @@ RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNG(
         AddSubwindow(containerId, subwindow);
     }
     return subwindow->ShowDialogNG(dialogProps, std::move(buildFunc));
+#else
+    return nullptr;
+#endif
 }
 RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNGWithNode(const DialogProperties& dialogProps,
     const RefPtr<NG::UINode>& customNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show dialog ng enter");
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
@@ -529,9 +534,13 @@ RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNGWithNode(const DialogPropert
         AddSubwindow(containerId, subwindow);
     }
     return subwindow->ShowDialogNGWithNode(dialogProps, customNode);
+#else
+    return nullptr;
+#endif
 }
 void SubwindowManager::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close dialog ng enter");
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
@@ -540,10 +549,12 @@ void SubwindowManager::CloseDialogNG(const RefPtr<NG::FrameNode>& dialogNode)
         return;
     }
     return subwindow->CloseDialogNG(dialogNode);
+#endif
 }
 
 void SubwindowManager::OpenCustomDialogNG(const DialogProperties& dialogProps, std::function<void(int32_t)>&& callback)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show customDialog ng enter");
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
@@ -556,10 +567,12 @@ void SubwindowManager::OpenCustomDialogNG(const DialogProperties& dialogProps, s
         AddSubwindow(containerId, subwindow);
     }
     return subwindow->OpenCustomDialogNG(dialogProps, std::move(callback));
+#endif
 }
 
 void SubwindowManager::CloseCustomDialogNG(int32_t dialogId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close customDialog ng enter");
     auto iter = subwindowMap_.begin();
     while (iter != subwindowMap_.end()) {
@@ -570,10 +583,12 @@ void SubwindowManager::CloseCustomDialogNG(int32_t dialogId)
         }
         iter++;
     }
+#endif
 }
 
 void SubwindowManager::CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)>&& callback)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "close customDialog ng enter");
     auto iter = subwindowMap_.begin();
     while (iter != subwindowMap_.end()) {
@@ -582,11 +597,13 @@ void SubwindowManager::CloseCustomDialogNG(const WeakPtr<NG::UINode>& node, std:
         overlay->CloseCustomDialog(node, std::move(callback));
         iter++;
     }
+#endif
 }
 
 void SubwindowManager::UpdateCustomDialogNG(
     const WeakPtr<NG::UINode>& node, const PromptDialogAttr &dialogAttr, std::function<void(int32_t)>&& callback)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "update customDialog ng enter");
     DialogProperties dialogProperties = {
         .autoCancel = dialogAttr.autoCancel,
@@ -605,10 +622,12 @@ void SubwindowManager::UpdateCustomDialogNG(
         overlay->UpdateCustomDialog(node, dialogProperties, std::move(callback));
         iter++;
     }
+#endif
 }
 
 void SubwindowManager::HideDialogSubWindow(int32_t instanceId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "hide dialog subwindow enter");
     auto subwindow = GetSubwindow(instanceId >= MIN_SUBCONTAINER_ID ? GetParentContainerId(instanceId) : instanceId);
     CHECK_NULL_VOID(subwindow);
@@ -619,10 +638,12 @@ void SubwindowManager::HideDialogSubWindow(int32_t instanceId)
     } else {
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "fail to hide dialog subwindow, instanceId is %{public}d.", instanceId);
     }
+#endif
 }
 
 void SubwindowManager::AddDialogSubwindow(int32_t instanceId, const RefPtr<Subwindow>& subwindow)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (!subwindow) {
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Add dialog subwindow failed, the subwindow is null.");
         return;
@@ -633,10 +654,12 @@ void SubwindowManager::AddDialogSubwindow(int32_t instanceId, const RefPtr<Subwi
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Add dialog failed of this instance %{public}d", instanceId);
         return;
     }
+#endif
 }
 
 const RefPtr<Subwindow> SubwindowManager::GetDialogSubwindow(int32_t instanceId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::lock_guard<std::mutex> lock(dialogSubwindowMutex_);
     auto result = dialogSubwindowMap_.find(instanceId);
     if (result != dialogSubwindowMap_.end()) {
@@ -644,13 +667,18 @@ const RefPtr<Subwindow> SubwindowManager::GetDialogSubwindow(int32_t instanceId)
     } else {
         return nullptr;
     }
+#else
+    return nullptr;
+#endif
 }
 
 void SubwindowManager::SetCurrentDialogSubwindow(const RefPtr<Subwindow>& subwindow)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "set current dialog subwindow enter");
     std::lock_guard<std::mutex> lock(currentDialogSubwindowMutex_);
     currentDialogSubwindow_ = subwindow;
+#endif
 }
 
 const RefPtr<Subwindow>& SubwindowManager::GetCurrentDialogWindow()

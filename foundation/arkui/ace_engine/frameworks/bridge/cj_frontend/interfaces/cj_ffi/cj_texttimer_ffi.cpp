@@ -28,40 +28,52 @@ namespace OHOS::Ace::Framework {
 
 NativeTextTimerController::NativeTextTimerController() : FFIData()
 {
+#ifdef TEXTTIMER_SUPPORTED
     LOGI("Native TextAreaController constructed: %{public}" PRId64, GetID());
+#endif
 }
 
 void NativeTextTimerController::Start()
 {
+#ifdef TEXTTIMER_SUPPORTED
     if (controller_) {
         controller_->Start();
     }
+#endif
 }
 
 void NativeTextTimerController::Pause()
 {
+#ifdef TEXTTIMER_SUPPORTED
     if (controller_) {
         controller_->Pause();
     }
+#endif
 }
 
 void NativeTextTimerController::Reset()
 {
+#ifdef TEXTTIMER_SUPPORTED
     if (controller_) {
         controller_->Reset();
     }
+#endif
 }
 
+#ifdef TEXTTIMER_SUPPORTED
 namespace {
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 constexpr double MAX_COUNT_DOWN = 86400000.0;
 } // namespace
+#endif
 
+#endif
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
 void FfiOHOSAceFrameworkTextTimerCreate(bool isCountDown, int64_t count, int64_t controllerId)
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto textTimer = TextTimerModel::GetInstance()->Create();
 
     TextTimerModel::GetInstance()->SetIsCountDown(isCountDown);
@@ -79,10 +91,12 @@ void FfiOHOSAceFrameworkTextTimerCreate(bool isCountDown, int64_t count, int64_t
     } else {
         LOGE("textTimerControllerId is invalid ");
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetFormat(const char* value)
 {
+#ifdef TEXTTIMER_SUPPORTED
     std::string valueString = static_cast<std::string>(value);
     std::regex pattern(
         R"(^([Yy]*[_|\W\s]*[M]*[_|\W\s]*[d]*[_|\W\s]*[D]*[_|\W\s]*[Hh]*[_|\W\s]*[m]*[_|\W\s]*[s]*[_|\W\s]*[S]*)$)");
@@ -91,80 +105,101 @@ void FfiOHOSAceFrameworkTextTimerSetFormat(const char* value)
         return;
     }
     TextTimerModel::GetInstance()->SetFormat(valueString);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetFontSize(double fontSize, int32_t unit)
 {
+#ifdef TEXTTIMER_SUPPORTED
     Dimension value(fontSize, static_cast<DimensionUnit>(unit));
     TextTimerModel::GetInstance()->SetFontSize(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetFontWeight(const char* fontWeight)
 {
+#ifdef TEXTTIMER_SUPPORTED
     TextTimerModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(fontWeight));
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetFontColor(uint32_t textColor)
 {
+#ifdef TEXTTIMER_SUPPORTED
     TextTimerModel::GetInstance()->SetTextColor(Color(textColor));
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetFontStyle(int32_t fontStyle)
 {
+#ifdef TEXTTIMER_SUPPORTED
     if (!Utils::CheckParamsValid(fontStyle, FONT_STYLES.size())) {
         LOGE("invalid value for font style");
         return;
     }
     TextTimerModel::GetInstance()->SetItalicFontStyle(FONT_STYLES[fontStyle]);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetFontFamily(const char* fontFamily)
 {
+#ifdef TEXTTIMER_SUPPORTED
     std::vector<std::string> fontFamilies;
     fontFamilies = ConvertStrToFontFamilies(fontFamily);
     TextTimerModel::GetInstance()->SetFontFamily(fontFamilies);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerSetOnTimer(void (*callback)(int64_t utc, int64_t elapsedTime))
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto lambda = [lambda = CJLambda::Create(callback)](const long utc,
                       const long elapsedTime) -> void { lambda(utc, elapsedTime); };
     TextTimerModel::GetInstance()->SetOnTimer(lambda);
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkTextTimerControllerCtor()
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto controller = FFIData::Create<NativeTextTimerController>();
     return controller->GetID();
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerControllerStart(int64_t selfID)
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto self = FFIData::GetData<NativeTextTimerController>(selfID);
     if (self != nullptr) {
         self->Start();
     } else {
         LOGE("FfiTextArea: invalid textTimerController");
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerControllerPause(int64_t selfID)
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto self = FFIData::GetData<NativeTextTimerController>(selfID);
     if (self != nullptr) {
         self->Pause();
     } else {
         LOGE("FfiTextArea: invalid textTimerController");
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkTextTimerControllerReset(int64_t selfID)
 {
+#ifdef TEXTTIMER_SUPPORTED
     auto self = FFIData::GetData<NativeTextTimerController>(selfID);
     if (self != nullptr) {
         self->Reset();
     } else {
         LOGE("FfiTextArea: invalid textTimerController");
     }
+#endif
 }
 }

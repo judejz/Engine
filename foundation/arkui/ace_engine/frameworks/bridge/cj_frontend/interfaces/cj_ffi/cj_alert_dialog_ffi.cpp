@@ -20,6 +20,7 @@
 
 using namespace OHOS::Ace;
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 namespace {
 const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, DialogAlignment::CENTER,
     DialogAlignment::BOTTOM, DialogAlignment::DEFAULT, DialogAlignment::TOP_START, DialogAlignment::TOP_END,
@@ -39,6 +40,7 @@ uint32_t ColorAlphaAdapt(uint32_t origin)
     }
     return result;
 }
+#endif
 
 extern "C" {
     static void ParseAlertDialogConfirm(NativeAlertDialogParam alertDialog, DialogProperties& properties)
@@ -222,5 +224,6 @@ extern "C" {
 
         AlertDialogModel::GetInstance()->SetShowDialog(properties);
     }
+#endif
 }
 }

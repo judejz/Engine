@@ -1728,6 +1728,7 @@ void ViewAbstract::SetTransformMatrix(const Matrix4& matrix)
 void ViewAbstract::BindPopup(
     const RefPtr<PopupParam>& param, const RefPtr<FrameNode>& targetNode, const RefPtr<UINode>& customNode)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_DIALOG, "bind popup enter");
     CHECK_NULL_VOID(targetNode);
     auto targetId = targetNode->GetId();
@@ -1846,6 +1847,7 @@ void ViewAbstract::BindPopup(
     } else {
         overlayManager->HidePopup(targetId, popupInfo);
     }
+#endif
 }
 
 void ViewAbstract::DismissPopup()
@@ -1859,6 +1861,7 @@ void ViewAbstract::DismissPopup()
 
 void ViewAbstract::DismissDialog()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     auto overlayManager = context->GetOverlayManager();
@@ -1884,6 +1887,7 @@ void ViewAbstract::DismissDialog()
         UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "destroy");
 #endif
     }
+#endif
 }
 
 void ViewAbstract::BindMenuWithItems(std::vector<OptionParam>&& params, const RefPtr<FrameNode>& targetNode,

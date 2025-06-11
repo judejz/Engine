@@ -19,11 +19,6 @@ import("//foundation/arkui/ace_engine/build/ace_lib.gni")
 # generate libace_engine and libace_debug targets
 foreach(item, ace_platforms) {
   platform = item.name
-  engine_config = {
-  }
-  engine_config = item.config
-  support_engines = []
-  support_engines = engine_config.js_engines
 
   # generate libace_static lib
   libace_static("libace_static_" + item.name) {
@@ -33,53 +28,6 @@ foreach(item, ace_platforms) {
 
     if (defined(item.config)) {
       config = item.config
-    }
-  }
-
-  # generate separated libace_engine lib
-  if (current_os == "ohos") {
-    build_in_engine = defined(engine_config.use_build_in_js_engine) &&
-                      engine_config.use_build_in_js_engine
-    foreach(engine, support_engines) {
-      if (!build_in_engine) {
-        # generate libace_engine
-        ace_bridge_engine("libace_engine_${engine.engine_name}_${platform}") {
-          platform = item.name
-          engine_name = engine.engine_name
-          build_type = "engine"
-          use_js_debug = false
-        }
-
-        # generate libace_engine_debug
-        if (defined(engine.have_debug) && engine.have_debug) {
-          ace_bridge_engine(
-              "libace_engine_${engine.engine_name}_debug_${platform}") {
-            platform = item.name
-            engine_name = engine.engine_name
-            build_type = "engine"
-            use_js_debug = true
-          }
-        }
-
-        # generate libace_engine_declarative
-        ace_bridge_engine(
-            "libace_engine_declarative_${engine.engine_name}_${platform}") {
-          platform = item.name
-          engine_name = engine.engine_name
-          build_type = "engine_declarative"
-        }
-      }
-
-      # generate libace_engine_pa
-      if (defined(engine_config.js_pa_support) && engine_config.js_pa_support &&
-          platform != "ohos_ng") {
-        ace_bridge_engine("libace_engine_pa_${engine.engine_name}") {
-          platform = item.name
-          engine_name = engine.engine_name
-          build_type = "engine_pa"
-          pa_engine_path = engine_config.pa_engine_path
-        }
-      }
     }
   }
 }

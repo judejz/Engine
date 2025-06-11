@@ -22,28 +22,38 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
+#ifdef STEPPER_SUPPORTED
 namespace {
 const std::vector<std::string> ITEM_STATUS = { "normal", "disabled", "waiting", "skip" };
 }
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkStepperItemCreate()
 {
+#ifdef STEPPER_SUPPORTED
     StepperItemModel::GetInstance()->Create();
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperItemSetPrevLabel(const char* value)
 {
+#ifdef STEPPER_SUPPORTED
     StepperItemModel::GetInstance()->SetPrevLabel(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperItemSetNextLabel(const char* value)
 {
+#ifdef STEPPER_SUPPORTED
     StepperItemModel::GetInstance()->SetNextLabel(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperItemSetStatus(uint32_t value)
 {
+#ifdef STEPPER_SUPPORTED
     StepperItemModel::GetInstance()->SetStatus(ITEM_STATUS[value]);
+#endif
 }
 }

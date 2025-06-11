@@ -24,58 +24,75 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
+#ifdef CHECKBOX_SUPPORTED
 namespace {
 constexpr int32_t INVALID_UNIT = -1;
 constexpr float CHECK_BOX_MARK_SIZE_INVALID_VALUE = -1.0f;
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkCheckBoxCreate(const char* name, const char* group)
 {
+#ifdef CHECKBOX_SUPPORTED
     auto checkboxName = std::optional<std::string>(name);
     auto checkboxGroup = std::optional<std::string>(group);
     CheckBoxModel::GetInstance()->Create(checkboxName, checkboxGroup, "Checkbox");
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSelect(bool value)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxModel::GetInstance()->SetSelect(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetSelectedColor(uint32_t color)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxModel::GetInstance()->SetSelectedColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetWidth(double width, uint32_t unit)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension value(width, static_cast<DimensionUnit>(unit));
 
     NG::ViewAbstract::SetWidth(NG::CalcLength(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetHeight(double height, uint32_t unit)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension value(height, static_cast<DimensionUnit>(unit));
 
     NG::ViewAbstract::SetHeight(NG::CalcLength(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetSize(double width, uint32_t widthUnit, double height, uint32_t heightUnit)
 {
+#ifdef CHECKBOX_SUPPORTED
     FfiOHOSAceFrameworkCheckBoxSetWidth(width, widthUnit);
     FfiOHOSAceFrameworkCheckBoxSetHeight(height, heightUnit);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetPadding(double padding, uint32_t unit)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension value(padding, static_cast<DimensionUnit>(unit));
 
     NG::ViewAbstract::SetPadding(NG::CalcLength(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetPaddings(CJEdge params)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension top(params.top, static_cast<DimensionUnit>(params.topUnit));
     Dimension right(params.right, static_cast<DimensionUnit>(params.rightUnit));
     Dimension bottom(params.bottom, static_cast<DimensionUnit>(params.bottomUnit));
@@ -88,35 +105,45 @@ void FfiOHOSAceFrameworkCheckBoxSetPaddings(CJEdge params)
     padding.left = NG::CalcLength(left);
 
     NG::ViewAbstract::SetPadding(padding);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetOnChange(void (*callback)(bool isOn))
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxSetCheckboxStyle(int32_t checkBoxStyle)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxStyle curCheckBoxStyle = static_cast<CheckBoxStyle>(checkBoxStyle);
     CheckBoxModel::GetInstance()->SetCheckboxStyle(curCheckBoxStyle);
+#endif
 }
 
 void FfiCheckBoxSetResponseRegion(CJResponseRegion value)
 {
+#ifdef CHECKBOX_SUPPORTED
     std::vector<DimensionRect> result;
     ParseCJResponseRegion(value, result);
     CheckBoxModel::GetInstance()->SetResponseRegion(result);
+#endif
 }
 
 void FfiCheckBoxSetResponseRegionArray(VectorStringPtr vecContent)
 {
+#ifdef CHECKBOX_SUPPORTED
     std::vector<DimensionRect> result;
     ParseVectorStringPtr(vecContent, result);
     CheckBoxModel::GetInstance()->SetResponseRegion(result);
+#endif
 }
 
 void FfiCheckBoxCreateWithIndicator(const char* name, const char* group, void (*indicatorBuilder)())
 {
+#ifdef CHECKBOX_SUPPORTED
     auto lambda = CJLambda::Create(indicatorBuilder);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     std::optional<std::function<void()>> customBuilderFunc = [func = std::move(lambda), node = targetNode]() {
@@ -125,16 +152,20 @@ void FfiCheckBoxCreateWithIndicator(const char* name, const char* group, void (*
     };
     CheckBoxModel::GetInstance()->Create(name, group, "Checkbox");
     CheckBoxModel::GetInstance()->SetBuilder(customBuilderFunc);
+#endif
 }
 
 void FfiCheckBoxUnselectedColor(uint32_t color)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxModel::GetInstance()->SetUnSelectedColor(Color(color));
+#endif
 }
 
 void FfiCheckBoxMarkStyle(
     uint32_t strokeColor, double size, int32_t sizeUnit, double strokeWidth, int32_t strokeWidthUnit)
 {
+#ifdef CHECKBOX_SUPPORTED
     auto theme = GetTheme<CheckboxTheme>();
     Color strokeColorValue = Color(strokeColor);
     CheckBoxModel::GetInstance()->SetCheckMarkColor(strokeColorValue);
@@ -150,5 +181,6 @@ void FfiCheckBoxMarkStyle(
     } else {
         CheckBoxModel::GetInstance()->SetCheckMarkWidth(theme->GetCheckStroke());
     }
+#endif
 }
 }

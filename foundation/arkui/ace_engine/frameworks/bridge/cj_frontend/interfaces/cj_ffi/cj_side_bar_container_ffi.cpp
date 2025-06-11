@@ -25,6 +25,7 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
+#ifdef SIDEBAR_SUPPORTED
 namespace {
 constexpr Dimension DEFAULT_CONTROL_BUTTON_WIDTH = 32.0_vp;
 constexpr Dimension DEFAULT_CONTROL_BUTTON_HEIGHT = 32.0_vp;
@@ -61,10 +62,12 @@ void ParseAndSetWidth(Dimension dimension, CJWidthType widthType)
     }
 }
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkSideBarCreate(int32_t type)
 {
+#ifdef SIDEBAR_SUPPORTED
     if (!Utils::CheckParamsValid(type, SIDE_BAR_TYPE.size())) {
         LOGE("invalid value for sidebar type");
         return;
@@ -72,13 +75,17 @@ void FfiOHOSAceFrameworkSideBarCreate(int32_t type)
     SideBarContainerModel::GetInstance()->Create();
     SideBarContainerType style = static_cast<SideBarContainerType>(type);
     SideBarContainerModel::GetInstance()->SetSideBarContainerType(style);
+#endif
 }
 void FfiOHOSAceFrameworkSideBarShowSideBar(bool isShow)
 {
+#ifdef SIDEBAR_SUPPORTED
     SideBarContainerModel::GetInstance()->SetShowSideBar(isShow);
+#endif
 }
 void FfiOHOSAceFrameworkSideBarControlButton(CJSideBarButtonStyle style)
 {
+#ifdef SIDEBAR_SUPPORTED
     auto controlButtonWidth = Dimension(style.width, DimensionUnit::VP);
     if (LessNotEqual(controlButtonWidth.Value(), 0.0)) {
         controlButtonWidth = DEFAULT_CONTROL_BUTTON_WIDTH;
@@ -103,45 +110,62 @@ void FfiOHOSAceFrameworkSideBarControlButton(CJSideBarButtonStyle style)
     if (iconsInfo.switching) {
         SideBarContainerModel::GetInstance()->SetControlButtonSwitchingIconInfo(iconsInfo.switching, false, nullptr);
     }
+#endif
 }
 void FfiOHOSAceFrameworkSideBarShowControlButton(bool isShow)
 {
+#ifdef SIDEBAR_SUPPORTED
     SideBarContainerModel::GetInstance()->SetShowControlButton(isShow);
+#endif
 }
 void FfiOHOSAceFrameworkSideBarOnChange(void (*callback)(bool isShow))
 {
+#ifdef SIDEBAR_SUPPORTED
     auto onChange = [ffiCallback = CJLambda::Create(callback)](bool isShow) { ffiCallback(isShow); };
     SideBarContainerModel::GetInstance()->SetOnChange(std::move(onChange));
+#endif
 }
 
 void FfiOHOSAceFrameworkSideBarSideBarWidth(double width, int32_t unit)
 {
+#ifdef SIDEBAR_SUPPORTED
     ParseAndSetWidth(Dimension(width, static_cast<DimensionUnit>(unit)), CJWidthType::SIDEBAR_WIDTH);
+#endif
 }
 
 void FfiOHOSAceFrameworkSideBarMinSideBarWidth(double width, int32_t unit)
 {
+#ifdef SIDEBAR_SUPPORTED
     ParseAndSetWidth(Dimension(width, static_cast<DimensionUnit>(unit)), CJWidthType::MIN_SIDEBAR_WIDTH);
+#endif
 }
 void FfiOHOSAceFrameworkSideBarMaxSideBarWidth(double width, int32_t unit)
 {
+#ifdef SIDEBAR_SUPPORTED
     ParseAndSetWidth(Dimension(width, static_cast<DimensionUnit>(unit)), CJWidthType::MAX_SIDEBAR_WIDTH);
+#endif
 }
 void FfiOHOSAceFrameworkSideBarAutoHide(bool autoHide)
 {
+#ifdef SIDEBAR_SUPPORTED
     SideBarContainerModel::GetInstance()->SetAutoHide(autoHide);
+#endif
 }
 void FfiOHOSAceFrameworkSideBarSideBarPosition(int32_t position)
 {
+#ifdef SIDEBAR_SUPPORTED
     if (!Utils::CheckParamsValid(position, SIDE_BAR_POSITION.size())) {
         LOGE("invalid value for sidebar position");
         return;
     }
     SideBarPosition sideBarPosition = static_cast<SideBarPosition>(position);
     SideBarContainerModel::GetInstance()->SetSideBarPosition(sideBarPosition);
+#endif
 }
 void FfiOHOSAceFrameworkSideBarPop()
 {
+#ifdef SIDEBAR_SUPPORTED
     NG::ViewStackProcessor::GetInstance()->PopContainer();
+#endif
 }
 }

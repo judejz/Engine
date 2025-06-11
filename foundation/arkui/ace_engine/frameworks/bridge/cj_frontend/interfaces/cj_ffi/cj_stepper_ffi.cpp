@@ -26,31 +26,43 @@ using namespace OHOS::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkStepperCreate(uint32_t value)
 {
+#ifdef STEPPER_SUPPORTED
     StepperModel::GetInstance()->Create(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperOnFinish(void (*callback)())
 {
+#ifdef STEPPER_SUPPORTED
     StepperModel::GetInstance()->SetOnFinish(CJLambda::Create(callback));
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperOnSkip(void (*callback)())
 {
+#ifdef STEPPER_SUPPORTED
     StepperModel::GetInstance()->SetOnSkip(CJLambda::Create(callback));
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperOnChange(void (*callback)(int32_t prevIndex, int32_t index))
 {
+#ifdef STEPPER_SUPPORTED
     StepperModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperOnNext(void (*callback)(int32_t index, int32_t pendingIndex))
 {
+#ifdef STEPPER_SUPPORTED
     StepperModel::GetInstance()->SetOnNext(CJLambda::Create(callback));
+#endif
 }
 
 void FfiOHOSAceFrameworkStepperOnPrevious(void (*callback)(int32_t index, int32_t pendingIndex))
 {
+#ifdef STEPPER_SUPPORTED
     StepperModel::GetInstance()->SetOnPrevious(CJLambda::Create(callback));
+#endif
 }
 }

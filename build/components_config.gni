@@ -1,0 +1,276 @@
+# Copyright (c) 2022 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+defines = []
+components_config = read_file("//build/components_config.json", "json")
+
+bubble_popup_support = false
+calendar_components_support = false
+checkbox_components_support = false
+counter_componenets_support = false
+datapanel_components_support = false
+dialog_components_support = false
+form_components_support = false
+formlink_components_support = false
+gauge_components_support = false
+grid_components_support = false
+indexer_components_support = false
+linear_split_components_supports = false
+loading_process_components_support = false
+marquee_components_support = false
+panel_components_support = false
+partical_components_support = false
+progress_components_support = false
+radio_components_support = false
+rating_components_support = false
+picker_components_support = false
+rich_components_support = false
+shape_components_support = false
+sidebar_components_support = false
+slider_components_support = false
+swiper_components_support = false
+stepper_components_support = false
+symbol_components_support = false
+tabs_components_support = false
+textclock_components_support = false
+textpicker_components_support = false
+texttimer_components_support = false
+timepicker_components_support = false
+video_components_support = false
+waterflow_components_support = false
+web_components_support = false
+xcomponent_components_support = false
+
+if (defined(components_config.bubble_popup_support) &&
+  components_config.bubble_popup_support == true) {
+    bubble_popup_support = true
+}
+if (defined(components_config.calendar_components_support) &&
+  components_config.calendar_components_support == true) {
+    calendar_components_support = true
+}
+if (defined(components_config.checkbox_components_support) &&
+  components_config.checkbox_components_support == true) {
+    checkbox_components_support = true
+}
+if (defined(components_config.counter_componenets_support) &&
+  components_config.counter_componenets_support == true) {
+    counter_componenets_support = true
+}
+if (defined(components_config.datapanel_components_support) &&
+  components_config.datapanel_components_support == true) {
+    datapanel_components_support = true
+}
+if (defined(components_config.dialog_components_support) &&
+  components_config.dialog_components_support == true) {
+    dialog_components_support = true
+}
+if (defined(components_config.form_components_support) &&
+  components_config.form_components_support == true) {
+   form_components_support  = true
+}
+if (defined(components_config.formlink_components_support) &&
+  components_config.formlink_components_support == true) {
+   formlink_components_support  = true
+}
+if (defined(components_config.gauge_components_support) &&
+  components_config.gauge_components_support == true) {
+   gauge_components_support  = true
+}
+if (defined(components_config.grid_components_support) &&
+  components_config.grid_components_support == true) {
+    grid_components_support = true
+}
+if (defined(components_config.indexer_components_support) &&
+  components_config.indexer_components_support == true) {
+  indexer_components_support = true
+}
+if (defined(components_config.linear_split_components_supports) &&
+  components_config.linear_split_components_supports == true) {
+  linear_split_components_supports = true
+}
+if (defined(components_config.loading_process_components_support) &&
+  components_config.loading_process_components_support == true) {
+  loading_process_components_support = true
+}
+if (defined(components_config.marquee_components_support) &&
+  components_config.marquee_components_support == true) {
+  marquee_components_support = true
+}
+if (defined(components_config.panel_components_support) &&
+  components_config.panel_components_support == true) {
+  panel_components_support = true
+}
+if (defined(components_config.partical_components_support) &&
+  components_config.partical_components_support == true) {
+  partical_components_support = true
+}
+if (defined(components_config.progress_components_support) &&
+  components_config.progress_components_support == true) {
+  progress_components_support = true
+}
+if (defined(components_config.radio_components_support) &&
+  components_config.radio_components_support == true) {
+  radio_components_support = true
+}
+if (defined(components_config.rating_components_support) &&
+  components_config.rating_components_support == true) {
+  rating_components_support = true
+}
+if (defined(components_config.picker_components_support) &&
+  components_config.picker_components_support == true) {
+    picker_components_support = true
+    dialog_components_support = true
+}
+if (defined(components_config.rich_components_support) &&
+  components_config.rich_components_support == true) {
+    rich_components_support = true
+}
+if (defined(components_config.shape_components_support) &&
+  components_config.shape_components_support == true) {
+    shape_components_support = true
+}
+if (defined(components_config.sidebar_components_support) &&
+  components_config.sidebar_components_support == true) {
+    sidebar_components_support = true
+}
+if (defined(components_config.slider_components_support) &&
+  components_config.slider_components_support == true) {
+    slider_components_support = true
+}
+if (defined(components_config.swiper_components_support) &&
+  components_config.swiper_components_support == true) {
+    swiper_components_support = true
+}
+if (defined(components_config.stepper_components_support) &&
+  components_config.stepper_components_support == true) {
+    stepper_components_support = true
+}
+if (defined(components_config.textclock_components_support) &&
+  components_config.textclock_components_support == true) {
+    textclock_components_support = true
+}
+if (defined(components_config.textpicker_components_support) &&
+  components_config.textpicker_components_support == true) {
+    textpicker_components_support = true
+    dialog_components_support = true
+}
+if (defined(components_config.texttimer_components_support) &&
+  components_config.texttimer_components_support == true) {
+    texttimer_components_support = true
+}
+if (defined(components_config.timepicker_components_support) &&
+  components_config.timepicker_components_support == true) {
+    timepicker_components_support = true
+    dialog_components_support = true
+}
+if (defined(components_config.xcomponent_components_support) &&
+  components_config.xcomponent_components_support == true) {
+   xcomponent_components_support  = true
+}
+if (defined(components_config.video_components_support) &&
+  components_config.video_components_support == true) {
+    video_components_support = true
+    slider_components_support = true
+}
+if (defined(components_config.waterflow_components_support) &&
+  components_config.waterflow_components_support == true) {
+    waterflow_components_support = true
+}
+if (defined(components_config.web_components_support) &&
+  components_config.web_components_support == true) {
+    web_components_support = true
+    dialog_components_support = true
+}
+
+if (defined(bubble_popup_support) && bubble_popup_support == true) {
+  defines += [ "BUBBLE_POPUP_SUPPORTED" ]
+}
+if (defined(checkbox_components_support) && checkbox_components_support == true) {
+  defines += [ "CHECKBOX_SUPPORTED" ]
+}
+if (defined(counter_componenets_support) && counter_componenets_support == true) {
+  defines += [ "COUNTER_SUPPORTED" ]
+}
+if (defined(datapanel_components_support) && datapanel_components_support == true) {
+  defines += [ "DATAPANEL_SUPPORTED" ]
+}
+if (defined(dialog_components_support) && dialog_components_support == true) {
+  defines += [ "DIALOG_COMPONENTS_SUPPORTED" ]
+}
+if (defined(gauge_components_support) && gauge_components_support == true) {
+  defines += [ "GAUGE_SUPPORTED" ]
+}
+if (defined(grid_components_support) && grid_components_support == true) {
+  defines += [ "GRID_SUPPORTED" ]
+}
+if (defined(linear_split_components_supports) && linear_split_components_supports == true) {
+  defines += [ "LINEAR_SPLIT_SUPPORTED" ]
+}
+if (defined(loading_process_components_support) && loading_process_components_support == true) {
+  defines += [ "LOADING_PROCESS_SUPPORTED" ]
+}
+if (defined(marquee_components_support) && marquee_components_support == true) {
+  defines += [ "MARQUEE_SUPPORTED" ]
+}
+if (defined(panel_components_support) && panel_components_support == true) {
+  defines += [ "PANEL_SUPPORTED" ]
+}
+if (defined(picker_components_support) && picker_components_support == true) {
+  defines += [ "PICKER_SUPPORTED" ]
+}
+if (defined(progress_components_support) && progress_components_support == true) {
+  defines += [ "PROGRESS_COMPONENTS_SUPPORTED" ]
+}
+if (defined(radio_components_support) && radio_components_support == true) {
+  defines += [ "RADIO_SUPPORTED" ]
+}
+if (defined(rating_components_support) && rating_components_support == true) {
+  defines += [ "RATING_SUPPORTED" ]
+}
+if (defined(shape_components_support) && shape_components_support == true) {
+  defines += [ "SHAPE_SUPPORTED" ]
+}
+if (defined(sidebar_components_support) && sidebar_components_support == true) {
+  defines += [ "SIDEBAR_SUPPORTED" ]
+}
+if (defined(slider_components_support) && slider_components_support == true) {
+  defines += [ "SLIDER_SUPPORTED" ]
+}
+if (defined(swiper_components_support) && swiper_components_support == true) {
+  defines += [ "SWIPER_SUPPORTED" ]
+}
+if (defined(stepper_components_support) && stepper_components_support == true) {
+  defines += [ "STEPPER_SUPPORTED" ]
+}
+if (defined(tabs_components_support) && tabs_components_support == true) {
+  defines += [ "TABS_SUPPORTED" ]
+}
+if (defined(textpicker_components_support) && textpicker_components_support == true) {
+  defines += [ "TEXTPICKER_SUPPORTED" ]
+}
+if (defined(texttimer_components_support) && texttimer_components_support == true) {
+  defines += [ "TEXTTIMER_SUPPORTED" ]
+}
+if (defined(video_components_support) && video_components_support) {
+  defines += [ "VIDEO_SUPPORTED" ]
+}
+if (xcomponent_components_support) {
+  defines += [ "XCOMPONENT_SUPPORTED" ]
+  if (defined(platform_view_support) && platform_view_support) {
+    defines += [ "PLATFORM_VIEW_SUPPORTED" ]
+  }
+}
+if (defined(web_components_support) && web_components_support) {
+  defines += [ "WEB_SUPPORTED" ]
+}

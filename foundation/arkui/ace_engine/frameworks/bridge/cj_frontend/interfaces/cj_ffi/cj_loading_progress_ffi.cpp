@@ -22,11 +22,15 @@ using namespace OHOS::Ace;
 extern "C" {
 void FfiOHOSAceFrameworkLoadingProgressCreate()
 {
+#ifdef LOADING_PROGRESS_SUPPORTED
     LoadingProgressModel::GetInstance()->Create();
+#endif
 }
 
 void FfiOHOSAceFrameworkLoadingProgressSetColor(uint32_t progressColor)
 {
+#ifdef LOADING_PROGRESS_SUPPORTED
     LoadingProgressModel::GetInstance()->SetColor(Color(progressColor));
+#endif
 }
 }
