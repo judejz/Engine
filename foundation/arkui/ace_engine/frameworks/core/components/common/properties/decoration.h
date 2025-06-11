@@ -33,7 +33,7 @@
 #include "core/components/common/properties/border.h"
 #include "core/components/common/properties/border_image.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/common/properties/common_decoration.h"
+#include "core/components/common/properties/blur_style_option.h"
 #include "core/components/common/properties/edge.h"
 #include "core/components/common/properties/invert.h"
 #include "core/components/common/properties/outline_style.h"
@@ -89,74 +89,6 @@ enum class SpreadMethod {
     PAD,
     REFLECT,
     REPEAT,
-};
-
-
-enum class ThemeColorMode {
-    SYSTEM = 0,
-    LIGHT,
-    DARK,
-};
-
-struct MotionBlurAnchor {
-    float x = 0.0f;
-    float y = 0.0f;
-    bool operator==(const MotionBlurAnchor& other) const
-    {
-        return NearEqual(x, other.x) && NearEqual(y, other.y);
-    }
-    bool operator!=(const MotionBlurAnchor& other) const
-    {
-        return !operator==(other);
-    }
-};
-
-struct MotionBlurOption {
-    float radius = 0.0f;
-    MotionBlurAnchor anchor;
-    bool operator==(const MotionBlurOption& other) const
-    {
-        return NearEqual(radius, other.radius) && anchor == other.anchor;
-    }
-    bool operator!=(const MotionBlurOption& other) const
-    {
-        return !operator==(other);
-    }
-};
-
-struct BlurStyleOption {
-    BlurStyle blurStyle = BlurStyle::NO_MATERIAL;
-    ThemeColorMode colorMode = ThemeColorMode::SYSTEM;
-    AdaptiveColor adaptiveColor = AdaptiveColor::DEFAULT;
-    double scale = 1.0;
-    BlurOption blurOption;
-    bool operator==(const BlurStyleOption& other) const
-    {
-        return blurStyle == other.blurStyle && colorMode == other.colorMode && adaptiveColor == other.adaptiveColor &&
-               NearEqual(scale, other.scale);
-    }
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const NG::InspectorFilter& filter) const
-    {
-        /* no fixed attr below, just return */
-        if (filter.IsFastFilter()) {
-            return;
-        }
-        static const char* STYLE[] = { "BlurStyle.NONE", "BlurStyle.Thin", "BlurStyle.Regular", "BlurStyle.Thick",
-            "BlurStyle.BACKGROUND_THIN", "BlurStyle.BACKGROUND_REGULAR", "BlurStyle.BACKGROUND_THICK",
-            "BlurStyle.BACKGROUND_ULTRA_THICK", "BlurStyle.COMPONENT_ULTRA_THIN", "BlurStyle.COMPONENT_THIN",
-            "BlurStyle.COMPONENT_REGULAR", "BlurStyle.COMPONENT_THICK", "BlurStyle.COMPONENT_ULTRA_THICK" };
-        static const char* COLOR_MODE[] = { "ThemeColorMode.System", "ThemeColorMode.Light", "ThemeColorMode.Dark" };
-        static const char* ADAPTIVE_COLOR[] = { "AdaptiveColor.Default", "AdaptiveColor.Average" };
-        auto jsonBlurStyle = JsonUtil::Create(true);
-        jsonBlurStyle->Put("value", STYLE[static_cast<int>(blurStyle)]);
-        auto jsonBlurStyleOption = JsonUtil::Create(true);
-        jsonBlurStyleOption->Put("colorMode", COLOR_MODE[static_cast<int>(colorMode)]);
-        jsonBlurStyleOption->Put("adaptiveColor", ADAPTIVE_COLOR[static_cast<int>(adaptiveColor)]);
-        jsonBlurStyleOption->Put("scale", scale);
-        jsonBlurStyle->Put("options", jsonBlurStyleOption);
-
-        json->PutExtAttr("backgroundBlurStyle", jsonBlurStyle, filter);
-    }
 };
 
 struct MenuPreviewAnimationOptions {
