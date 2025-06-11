@@ -1,0 +1,8 @@
+{
+  "bubble_popup_support" : true,
+  "rich_components_support" : true,
+  "form_components_support" : false,
+  "xcomponent_components_support" : true,
+  "video_components_support" : true,
+  "web_components_support" : true
+}

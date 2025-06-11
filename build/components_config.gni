@@ -1,0 +1,66 @@
+# Copyright (c) 2022 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+defines = []
+components_config = read_file("//build/components_config.json", "json")
+
+bubble_popup_support = false
+rich_components_support = false
+form_components_support = false
+xcomponent_components_support = false
+video_components_support = false
+web_components_support = false
+
+if (defined(components_config.bubble_popup_support) &&
+  components_config.bubble_popup_support == true) {
+    bubble_popup_support = true
+}
+if (defined(components_config.rich_components_support) &&
+  components_config.rich_components_support == true) {
+    rich_components_support = true
+}
+if (defined(components_config.form_components_support) &&
+  components_config.form_components_support == true) {
+   form_components_support  = true
+}
+if (defined(components_config.xcomponent_components_support) &&
+  components_config.xcomponent_components_support == true) {
+   xcomponent_components_support  = true
+}
+if (defined(components_config.video_components_support) &&
+  components_config.video_components_support == true) {
+    video_components_support = true
+}
+if (defined(components_config.web_components_support) &&
+  components_config.web_components_support == true) {
+    web_components_support = true
+}
+
+if (defined(bubble_popup_support) && bubble_popup_support == true) {
+  defines += [ "BUBBLE_POPUP_SUPPORTED" ]
+}
+
+if (defined(video_components_support) && video_components_support) {
+  defines += [ "VIDEO_SUPPORTED" ]
+}
+
+if (xcomponent_components_support) {
+  defines += [ "XCOMPONENT_SUPPORTED" ]
+  if (defined(platform_view_support) && platform_view_support) {
+    defines += [ "PLATFORM_VIEW_SUPPORTED" ]
+  }
+}
+
+if (defined(web_components_support) && web_components_support) {
+  defines += [ "WEB_SUPPORTED" ]
+}
