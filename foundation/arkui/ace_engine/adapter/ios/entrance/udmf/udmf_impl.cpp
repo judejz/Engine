@@ -24,9 +24,6 @@
 
 #include "error_code.h"
 #include "js_native_api_types.h"
-#include "native_engine/native_engine.h"
-#include "summary_napi.h"
-#include "unified_data_napi.h"
 
 #include "base/utils/utils.h"
 #include "bridge/common/utils/utils.h"

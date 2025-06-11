@@ -30,10 +30,6 @@ typedef struct objc_object CALayer;
 #endif
 namespace OHOS {
 namespace Rosen {
-void RSRenderServiceClient::ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask>& task)
-{
-}
-
 std::shared_ptr<RSRenderServiceClient> RSRenderServiceClient::CreateRenderServiceClient()
 {
     static std::shared_ptr<RSRenderServiceClient> client = std::make_shared<RSRenderServiceClient>();

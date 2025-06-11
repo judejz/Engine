@@ -119,7 +119,6 @@ template("ace_osal_ios_source_set") {
 
     if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
       deps += [ "$ace_graphic/rosen/modules/render_service_client:librender_service_client_static" ]
-      deps += [ "$:" ]
     }
 
     deps += [ "//foundation/multimodalinput/input/frameworks/proxy:libmmi-client-crossplatform" ]

@@ -27,6 +27,7 @@
 #include "base/subwindow/subwindow_manager.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
+#include "cj_utils/cj_utils.h"
 #include "core/common/ace_engine.h"
 #include "core/common/ace_view.h"
 #include "core/common/connect_server_manager.h"
@@ -53,7 +54,6 @@
 #else
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
-#include "native_engine/impl/ark/ark_native_engine.h"
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -97,7 +97,7 @@ void AceContainerSG::Initialize()
 {
     // For Declarative_js frontend use UI as JS thread, so initializeFrontend after UI thread's creation
     ContainerScope scope(instanceId_);
-    if (type_ != FrontendType::DECLARATIVE_JS) {
+    if (type_ != FrontendType::DECLARATIVE_JS && type_ != FrontendType::DECLARATIVE_CJ) {
         InitializeFrontend();
     }
 }
@@ -156,6 +156,37 @@ void AceContainerSG::Destroy()
     assetManager_.Reset();
     pipelineContext_.Reset();
     LOGI("AceContainerSG: destroy end");
+}
+
+void AceContainerSG::InitializeFrontend()
+{
+    if (type_ == FrontendType::DECLARATIVE_CJ) {
+        LOGI("Initialize cj Frontend");
+        if (!isSubContainer_) {
+            auto cjFrontend = CJUtils::LoadCjFrontend(useNewPipeline_, useStageModel_);
+            if (cjFrontend == nullptr) {
+                LOGE("Initialize cj Frontend failed.");
+            }
+            frontend_ = AceType::Claim(reinterpret_cast<Frontend*>(cjFrontend));
+        } else {
+            auto container = GetContainer(parentId_);
+            CHECK_NULL_VOID(container);
+            frontend_ = container->GetFrontend();
+            return;
+        }
+    } else {
+        LOGE("Frontend Type not supported");
+        EventReport::SendAppStartException(AppStartExcepType::FRONTEND_TYPE_ERR);
+        return;
+    }
+
+    ACE_DCHECK(frontend_);
+    frontend_->Initialize(type_, taskExecutor_);
+    if (assetManager_) {
+        frontend_->SetAssetManager(assetManager_);
+    }
+
+    LOGI("InitializeFrontend finished.");
 }
 
 void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double density, int32_t width, int32_t height)
@@ -533,6 +564,18 @@ void AceContainerSG::AttachView(
     }
 #endif
     ContainerScope scope(instanceId);
+    if (type_ == FrontendType::DECLARATIVE_CJ) {
+        // for declarative js frontend display ui in js thread
+#ifdef ENABLE_ROSEN_BACKEND
+        taskExecutorImpl->InitJsThread(false);
+#endif
+        InitializeFrontend();
+        auto front = GetFrontend();
+        if (front) {
+            front->UpdateState(Frontend::State::ON_CREATE);
+            front->SetJsMessageDispatcher(AceType::Claim(this));
+        }
+    }
     auto resResgister = AcePlatformPlugin::GetResRegister(instanceId);
     if (resResgister == nullptr) {
         LOGW("AcePlatformPlugin::GetResRegister fail.");
@@ -924,7 +967,8 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     auto removeContainerTask = [instanceId, destroyCallback] {
         LOGI("Remove on Platform thread...");
         AcePlatformPlugin::ReleaseInstance(instanceId);
-        EngineHelper::RemoveEngine(instanceId);
+        // [TODO] useless
+        // EngineHelper::RemoveEngine(instanceId);
         AceEngine::Get().RemoveContainer(instanceId);
         if (destroyCallback) {
             destroyCallback();

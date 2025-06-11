@@ -25,7 +25,6 @@
 #include "third_party/skia/include/gpu/gl/GrGLAssembleInterface.h"
 #include "third_party/skia/include/gpu/GrContextOptions.h"
 #include "rs_trace.h"
-#include "memory/rs_tag_tracker.h"
 #include "platform/common/rs_log.h"
 #ifdef RS_ENABLE_GL
 #include "platform/common/rs_system_properties.h"

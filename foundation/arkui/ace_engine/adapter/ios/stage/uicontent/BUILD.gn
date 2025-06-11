@@ -27,6 +27,7 @@ template("ace_uicontent_ios_source_set") {
     sources = [
       "$ace_root/adapter/ios/stage/uicontent/ace_container_sg.cpp",
       "$ace_root/adapter/ios/stage/uicontent/ace_view_sg.cpp",
+      "$ace_root/adapter/ios/stage/uicontent/cj_utils/cj_utils.cpp",
       "$ace_root/adapter/ios/stage/uicontent/ui_content_impl.cpp",
     ]
 
