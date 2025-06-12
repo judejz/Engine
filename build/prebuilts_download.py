@@ -364,10 +364,6 @@ def main():
     tool_repo = args.tool_repo
     if args.build_keels:
         config_file = os.path.join(args.code_dir, 'build/build_plugins/prebuilts_download_config.json')
-    elif args.config_file:
-        config_file = args.config_file
-    else:
-        config_file = os.path.join(args.code_dir, 'build/prebuilts_download_config.json')
     config_info = read_json_file(config_file)
     if _is_system_component():
         args.npm_install_config = config_info.get('npm_install_path')
