@@ -1,6 +1,0 @@
-[
-  "musl",
-  "linux",
-  "googletest",
-  "benchmark"
-]

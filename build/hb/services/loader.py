@@ -168,11 +168,6 @@ class OHOSLoader(LoadInterface):
                             please check whether the corresponding file('out/preloader/${product_name}/platforms.build') \
                             is written correctly.".format(self.config.product), "2004")
 
-        # check example subsystem file
-        if not read_json_file(self.example_subsystem_file):
-            raise OHOSException("Cannot get the content from example subsystem file, please check whether \
-                                the corresponding file ('build/subsystem_config_example.json') exists.", "2005")
-
     @throw_exception
     def _check_product_part_feature(self):
         LogUtil.hb_info("Checking all product features...")

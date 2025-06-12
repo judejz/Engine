@@ -692,10 +692,6 @@ def check_subsystem_and_component(parts_info_output_path, skip_partlist_check):
                 print("Warning: subsystem_name or components_name is empty, please check it in {}.".format(
                     parts_config_path))
                 continue
-            if not skip_partlist_check:
-                compare_subsystem_and_component(subsystem_name, components_name, subsystem_compoents_whitelist_info,
-                                                part_subsystem_component_info, parts_config_path,
-                                                subsystem_components_list)
 
 
 def _output_all_components_info(parts_config_dict, parts_info_output_path):
