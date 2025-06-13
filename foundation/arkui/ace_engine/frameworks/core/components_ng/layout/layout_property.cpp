@@ -116,7 +116,9 @@ void LayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
     ACE_PROPERTY_TO_JSON_VALUE(positionProperty_, PositionProperty);
     magicItemProperty_.ToJsonValue(json, filter);
     ACE_PROPERTY_TO_JSON_VALUE(flexItemProperty_, FlexItemProperty);
+#ifdef GRID_SUPPORTED
     ACE_PROPERTY_TO_JSON_VALUE(gridProperty_, GridProperty);
+#endif
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
         return;
@@ -246,9 +248,11 @@ void LayoutProperty::UpdateLayoutProperty(const LayoutProperty* layoutProperty)
 {
     CHECK_NULL_VOID(layoutProperty);
     layoutConstraint_ = layoutProperty->layoutConstraint_;
+#ifdef GRID_SUPPORTED
     if (layoutProperty->gridProperty_) {
         gridProperty_ = std::make_unique<GridProperty>(*layoutProperty->gridProperty_);
     }
+#endif
     if (layoutProperty->calcLayoutConstraint_) {
         calcLayoutConstraint_ = std::make_unique<MeasureProperty>(*layoutProperty->calcLayoutConstraint_);
     }
@@ -436,9 +440,11 @@ void LayoutProperty::BuildGridProperty(const RefPtr<FrameNode>& host)
 
 void LayoutProperty::UpdateGridProperty(std::optional<int32_t> span, std::optional<int32_t> offset, GridSizeType type)
 {
+#ifdef GRID_SUPPORTED
     if (!gridProperty_) {
         gridProperty_ = std::make_unique<GridProperty>();
     }
+#endif
 
     bool isSpanUpdated = (span.has_value() && gridProperty_->UpdateSpan(span.value(), type));
     bool isOffsetUpdated = (offset.has_value() && gridProperty_->UpdateOffset(offset.value(), type));
@@ -1159,8 +1165,10 @@ void LayoutProperty::UpdateLayoutConstraint(const RefPtr<LayoutProperty>& layout
 {
     layoutConstraint_ = layoutProperty->layoutConstraint_;
     contentConstraint_ = layoutProperty->contentConstraint_;
+#ifdef GRID_SUPPORTED
     gridProperty_ =
         (layoutProperty->gridProperty_) ? std::make_unique<GridProperty>(*layoutProperty->gridProperty_) : nullptr;
+#endif
 }
 
 void LayoutProperty::UpdateVisibility(const VisibleType& value, bool allowTransition)

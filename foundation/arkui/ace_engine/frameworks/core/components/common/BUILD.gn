@@ -13,6 +13,7 @@
 
 import(
     "//foundation/arkui/ace_engine/frameworks/core/components/components.gni")
+import("//build/components_config.gni")
 
 # build core common sources
 build_component("common") {
@@ -42,12 +43,17 @@ build_component("common") {
     "properties/text_style_parser.cpp",
 
     # layout
-    "layout/grid_column_info.cpp",
-    "layout/grid_container_info.cpp",
-    "layout/grid_system_manager.cpp",
     "layout/screen_system_manager.cpp",
     "layout/templates_parser.cpp",
   ]
+
+  if (defined(grid_components_support) && grid_components_support) {
+    sources += [
+      "layout/grid_column_info.cpp",
+      "layout/grid_container_info.cpp",
+      "layout/grid_system_manager.cpp",
+    ]
+  }
 
   rosen_sources = [
     "painter/rosen_checkable_painter.cpp",
