@@ -1011,6 +1011,7 @@ Rect ScrollPattern::GetItemRect(int32_t index) const
 
 float ScrollPattern::GetSelectScrollWidth()
 {
+#ifdef GRID_SUPPORTED
     RefPtr<GridColumnInfo> columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::MENU);
     auto parent = columnInfo->GetParent();
     CHECK_NULL_RETURN(parent, SELECT_SCROLL_MIN_WIDTH.ConvertToPx());
@@ -1034,6 +1035,9 @@ float ScrollPattern::GetSelectScrollWidth()
     }
 
     return finalWidth;
+#else
+    return SELECT_SCROLL_MIN_WIDTH.ConvertToPx();
+#endif
 }
 
 float ScrollPattern::GetPagingOffset(float delta, float dragDistance, float velocity)  const

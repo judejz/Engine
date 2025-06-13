@@ -13,16 +13,21 @@
 
 import(
     "//foundation/arkui/ace_engine/frameworks/core/components/components.gni")
+import("//build/components_config.gni")
 
 build_component("grid_v2") {
   sources = [
-    "grid_element.cpp",
-    "grid_event.cpp",
-    "grid_position_controller.cpp",
-    "grid_scroll_controller.cpp",
     "render_grid_scroll.cpp",
     "render_grid_scroll_creator.cpp",
   ]
+  if (defined(grid_components_support) && grid_components_support) {
+    sources + [
+      "grid_element.cpp",
+      "grid_event.cpp",
+      "grid_position_controller.cpp",
+      "grid_scroll_controller.cpp",
+    ]
+  }
 
   rosen_sources = [ "rosen_render_grid_scroll.cpp" ]
 }
