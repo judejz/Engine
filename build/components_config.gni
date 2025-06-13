@@ -15,15 +15,38 @@ defines = []
 components_config = read_file("//build/components_config.json", "json")
 
 bubble_popup_support = false
+calendar_components_support = false
+checkbox_components_support = false
+grid_components_support = false
+list_components_support = false
 rich_components_support = false
 form_components_support = false
+menu_components_support = false
+swiper_components_support = false
 xcomponent_components_support = false
 video_components_support = false
+waterflow_components_support = false
 web_components_support = false
 
 if (defined(components_config.bubble_popup_support) &&
   components_config.bubble_popup_support == true) {
     bubble_popup_support = true
+}
+if (defined(components_config.calendar_components_support) &&
+  components_config.calendar_components_support == true) {
+    calendar_components_support = true
+}
+if (defined(components_config.checkbox_components_support) &&
+  components_config.checkbox_components_support == true) {
+    checkbox_components_support = true
+}
+if (defined(components_config.grid_components_support) &&
+  components_config.grid_components_support == true) {
+    grid_components_support = true
+}
+if (defined(components_config.list_components_support) &&
+  components_config.list_components_support == true) {
+    list_components_support = true
 }
 if (defined(components_config.rich_components_support) &&
   components_config.rich_components_support == true) {
@@ -33,6 +56,14 @@ if (defined(components_config.form_components_support) &&
   components_config.form_components_support == true) {
    form_components_support  = true
 }
+if (defined(components_config.menu_components_support) &&
+  components_config.menu_components_support == true) {
+    menu_components_support = true
+}
+if (defined(components_config.menu_components_support) &&
+  components_config.menu_components_support == true) {
+    menu_components_support = true
+}
 if (defined(components_config.xcomponent_components_support) &&
   components_config.xcomponent_components_support == true) {
    xcomponent_components_support  = true
@@ -40,6 +71,10 @@ if (defined(components_config.xcomponent_components_support) &&
 if (defined(components_config.video_components_support) &&
   components_config.video_components_support == true) {
     video_components_support = true
+}
+if (defined(components_config.waterflow_components_support) &&
+  components_config.waterflow_components_support == true) {
+    waterflow_components_support = true
 }
 if (defined(components_config.web_components_support) &&
   components_config.web_components_support == true) {
@@ -49,18 +84,15 @@ if (defined(components_config.web_components_support) &&
 if (defined(bubble_popup_support) && bubble_popup_support == true) {
   defines += [ "BUBBLE_POPUP_SUPPORTED" ]
 }
-
 if (defined(video_components_support) && video_components_support) {
   defines += [ "VIDEO_SUPPORTED" ]
 }
-
 if (xcomponent_components_support) {
   defines += [ "XCOMPONENT_SUPPORTED" ]
   if (defined(platform_view_support) && platform_view_support) {
     defines += [ "PLATFORM_VIEW_SUPPORTED" ]
   }
 }
-
 if (defined(web_components_support) && web_components_support) {
   defines += [ "WEB_SUPPORTED" ]
 }
