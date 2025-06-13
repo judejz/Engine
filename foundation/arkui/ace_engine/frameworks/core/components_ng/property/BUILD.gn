@@ -13,6 +13,7 @@
 
 import(
     "//foundation/arkui/ace_engine/frameworks/core/components_ng/components.gni")
+import("//build/components_config.gni")
 
 build_component_ng("property_ng") {
   sources = [
@@ -21,10 +22,14 @@ build_component_ng("property_ng") {
     "calc_length.cpp",
     "constraint_flags.cpp",
     "gradient_property.cpp",
-    "grid_property.cpp",
     "measure_utils.cpp",
     "property.cpp",
     "safe_area_insets.cpp",
     "templates_parser.cpp",
   ]
+  if (defined(grid_components_support) && grid_components_support) {
+    sources += [
+      "grid_property.cpp",
+    ]
+  }
 }

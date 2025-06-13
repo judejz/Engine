@@ -411,7 +411,9 @@ private:
     MagicItemProperty magicItemProperty_;
     std::unique_ptr<PositionProperty> positionProperty_;
     std::unique_ptr<FlexItemProperty> flexItemProperty_;
+#ifdef GRID_SUPPORTED
     std::unique_ptr<GridProperty> gridProperty_;
+#endif
     std::optional<MeasureType> measureType_;
     std::optional<TextDirection> layoutDirection_;
     std::optional<RectF> layoutRect_;
