@@ -13,6 +13,7 @@
 
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
+import("//build/components_config.gni")
 
 # build core sources
 template("ace_core_interfaces_native_node") {
@@ -49,10 +50,6 @@ template("ace_core_interfaces_native_node") {
       "node/flex_modifier.cpp",
       "node/frame_node_modifier.cpp",
       "node/gauge_modifier.cpp",
-      "node/grid_col_modifier.cpp",
-      "node/grid_item_modifier.cpp",
-      "node/grid_modifier.cpp",
-      "node/grid_row_modifier.cpp",
       "node/hyperlink_modifier.cpp",
       "node/image_animator_modifier.cpp",
       "node/line_modifier.cpp",
@@ -129,6 +126,16 @@ template("ace_core_interfaces_native_node") {
       "node/view_model.cpp",
       "node/water_flow_modifier.cpp",
     ]
+    
+    if (defined(grid_components_support) && grid_components_support) {
+      sources += [
+        "node/grid_col_modifier.cpp",
+        "node/grid_item_modifier.cpp",
+        "node/grid_modifier.cpp",
+        "node/grid_row_modifier.cpp",
+      ]
+    }
+
     deps = [ "$ace_root/frameworks/core/components/theme:build_theme_code" ]
     deps += [
       "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static",
