@@ -337,6 +337,7 @@ void BubbleLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 
 Dimension GetMaxWith()
 {
+#ifdef GRID_SUPPORTED
     auto gridColumnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::BUBBLE_TYPE);
     auto parent = gridColumnInfo->GetParent();
     if (parent) {
@@ -344,6 +345,9 @@ Dimension GetMaxWith()
     }
     auto maxWidth = Dimension(gridColumnInfo->GetMaxWidth());
     return maxWidth;
+#else
+    return 24.0_vp;
+#endif
 }
 
 SizeF BubbleLayoutAlgorithm::GetPopupMaxWidthAndHeight(bool showInSubWindow, const float& width)
