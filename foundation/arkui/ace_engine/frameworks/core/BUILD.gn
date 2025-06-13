@@ -14,6 +14,7 @@
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
 import("//foundation/arkui/ace_engine/build/ace_ext.gni")
+import("//build/components_config.gni")
 
 # build core sources
 
@@ -215,8 +216,6 @@ template("ace_core_ng_source_set") {
       "components/video/resource/player.cpp",
 
       # v2 inspector
-      "components_v2/grid/grid_event.cpp",
-      "components_v2/grid_layout/grid_container_utils.cpp",
       "components_v2/inspector/inspector_constants.cpp",
       "components_v2/inspector/utils.cpp",
 
@@ -239,6 +238,14 @@ template("ace_core_ng_source_set") {
       "//foundation/multimedia/image_framework/interfaces/innerkits/include",
       "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
     ]
+  
+    if (defined(grid_components_support) && grid_components_support) {
+      sources += [
+        "components_v2/grid/grid_event.cpp",
+        "components_v2/grid_layout/grid_container_utils.cpp",
+      ]
+    }
+
     sources += [
       "animation/card_transition_controller.cpp",
       "components/common/properties/animatable_path.cpp",
@@ -413,10 +420,9 @@ foreach(item, ace_platforms) {
       }
     }
 
+    defines = []
     if (defined(config.defines)) {
-      defines = config.defines
-    } else {
-      defines = []
+      defines += config.defines
     }
 
     if (defined(config.cflags_cc)) {
