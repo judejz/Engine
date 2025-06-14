@@ -798,6 +798,8 @@ std::optional<HapModuleInfo> InnerBundleInfo::FindHapModuleInfo(const std::strin
     hapInfo.process = it->second.process;
     hapInfo.resourcePath = it->second.moduleResPath;
     hapInfo.srcEntrance = it->second.srcEntrance;
+    HILOG_INFO("InnerBundleInfo::FindHapModuleInfo, hapInfo.srcEntrance:%{public}s, modulePackage:%{public}s",
+        hapInfo.srcEntrance.c_str(), modulePackage.c_str());
     hapInfo.uiSyntax = it->second.uiSyntax;
     hapInfo.virtualMachine = it->second.virtualMachine;
     hapInfo.deliveryWithInstall = it->second.distro.deliveryWithInstall;
