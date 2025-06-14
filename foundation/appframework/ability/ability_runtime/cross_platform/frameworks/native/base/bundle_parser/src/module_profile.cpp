@@ -732,6 +732,7 @@ bool ToAbilityInfo(const Profile::ModuleJson& moduleJson, const Profile::Ability
     HILOG_INFO("transform ModuleJson to AbilityInfo");
     abilityInfo.name = ability.name;
     abilityInfo.srcEntrance = ability.srcEntrance;
+    HILOG_INFO("abilityInfo.srcEntrance:%{public}s", abilityInfo.srcEntrance.c_str());
     abilityInfo.description = ability.description;
     abilityInfo.descriptionId = ability.descriptionId;
     abilityInfo.iconPath = ability.icon;
@@ -837,6 +838,7 @@ bool ToInnerModuleInfo(const Profile::ModuleJson& moduleJson, const TransformPar
 
     innerModuleInfo.mainAbility = moduleJson.module.mainElement;
     innerModuleInfo.srcEntrance = moduleJson.module.srcEntrance;
+    HILOG_INFO("innerModuleInfo.srcEntrance:%{public}s", innerModuleInfo.srcEntrance.c_str());
     innerModuleInfo.process = moduleJson.module.process;
 
     for (const std::string& deviceType : moduleJson.module.deviceTypes) {
@@ -965,6 +967,7 @@ ErrCode ModuleProfile::TransformTo(const std::vector<uint8_t>& buf, InnerBundleI
     HILOG_INFO("transform module.json stream to InnerBundleInfo");
     std::vector<uint8_t> buffer = buf;
     buffer.push_back('\0');
+    HILOG_INFO("buffer.size:%{public}ld", buffer.size());
     nlohmann::json jsonObject = nlohmann::json::parse(buffer.data(), nullptr, false);
     if (jsonObject.is_discarded()) {
         HILOG_ERROR("bad profile");

@@ -146,6 +146,8 @@ void AppMain::CreateAbilityDelegator(const std::string& bundleName, const std::s
 
 bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle, bool isCJApp)
 {
+    HILOG_INFO("AppMain::CreateRuntime,bundleName:%{public}s,isBundle:%{public}d,isCJApp:%{public}d",
+        bundleName.c_str(), isBundle, isCJApp);
     OHOS::AbilityRuntime::Runtime::Options options;
     options.lang = isCJApp ? AbilityRuntime::Runtime::Language::CJ : AbilityRuntime::Runtime::Language::JS;
     options.loadAce = true;
@@ -157,7 +159,8 @@ bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle, bool i
 #ifdef ANDROID_PLATFORM
     options.appDataLibPath = StageAssetManager::GetInstance()->GetAppDataLibDir();
 #endif
-    HILOG_INFO("AppMain::CreateRuntime options.lang:%{public}d", options.lang);
+    options.lang = AbilityRuntime::Runtime::Language::CJ;
+    HILOG_INFO("AppMain::CreateRuntime options.lang: %{public}d", options.lang);
     auto runtime = AbilityRuntime::Runtime::Create(options);
     if (runtime == nullptr) {
         return false;

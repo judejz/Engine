@@ -989,3 +989,8 @@ __ZTTN4OHOS3Ace2NG21AccessibilityPropertyE
 __ZTVN4OHOS3Ace2NG21AccessibilityPropertyE
 __ZTTN4OHOS3Ace2NG8EventHubE
 __ZTVN4OHOS3Ace2NG8EventHubE
+
+_FFI*
+_Ffi*
+_RegisterCJAbilityStageFuncs
+_RegisterCJAbilityFuncs
