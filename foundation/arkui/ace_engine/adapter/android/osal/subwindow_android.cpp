@@ -407,6 +407,7 @@ void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const 
 void SubwindowAndroid::ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
     const NG::MenuParam& menuParam, const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset)
 {
+#ifdef MENU_SUPPORTED
     LOGI("Show menu ng enter");
     CHECK_NULL_VOID(window_);
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -434,6 +435,7 @@ void SubwindowAndroid::ShowMenuNG(std::function<void()>&& buildFunc, std::functi
     menuWrapperPattern->RegisterMenuCallback(menuNode, menuParam);
     menuWrapperPattern->SetMenuTransitionEffect(menuNode, menuParam);
     overlay->ShowMenuInSubWindow(targetNode->GetId(), offset, menuNode);
+#endif
 }
 
 void SubwindowAndroid::HideMenuNG(bool showPreviewAnimation, bool startDrag)

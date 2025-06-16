@@ -22,6 +22,7 @@ list_components_support = false
 rich_components_support = false
 form_components_support = false
 menu_components_support = false
+navigation_components_supports = false
 swiper_components_support = false
 xcomponent_components_support = false
 video_components_support = false
@@ -60,6 +61,11 @@ if (defined(components_config.menu_components_support) &&
   components_config.menu_components_support == true) {
     menu_components_support = true
 }
+if (defined(components_config.navigation_components_supports) &&
+  components_config.navigation_components_supports == true) {
+    navigation_components_supports = true
+    menu_components_support = true
+}
 if (defined(components_config.menu_components_support) &&
   components_config.menu_components_support == true) {
     menu_components_support = true
@@ -89,6 +95,9 @@ if (defined(video_components_support) && video_components_support) {
 }
 if (defined(grid_components_support) && grid_components_support) {
   defines += [ "GRID_SUPPORTED" ]
+}
+if (defined(menu_components_support) && menu_components_support) {
+  defines += [ "MENU_SUPPORTED" ]
 }
 if (xcomponent_components_support) {
   defines += [ "XCOMPONENT_SUPPORTED" ]

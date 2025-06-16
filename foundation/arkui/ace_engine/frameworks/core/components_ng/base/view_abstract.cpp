@@ -1891,6 +1891,7 @@ void ViewAbstract::DismissDialog()
 void ViewAbstract::BindMenuWithItems(std::vector<OptionParam>&& params, const RefPtr<FrameNode>& targetNode,
     const NG::OffsetF& offset, const MenuParam& menuParam)
 {
+#ifdef MENU_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_DIALOG, "bind menu with items enter");
     CHECK_NULL_VOID(targetNode);
 
@@ -1926,6 +1927,7 @@ void ViewAbstract::BindMenuWithItems(std::vector<OptionParam>&& params, const Re
     }
 
     overlayManager->ShowMenu(targetNode->GetId(), offset, menuNode);
+#endif
 }
 
 void ViewAbstract::BindMenuWithCustomNode(std::function<void()>&& buildFunc, const RefPtr<FrameNode>& targetNode,
