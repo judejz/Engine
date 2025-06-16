@@ -79,6 +79,7 @@ constexpr int32_t HOVER_IMAGE_LONG_PRESS_DURATION = 250;
 void ViewAbstractModelNG::BindMenuGesture(
     std::vector<NG::OptionParam>&& params, std::function<void()>&& buildFunc, const MenuParam& menuParam)
 {
+#ifdef MENU_SUPPORTED
     auto targetNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
     CHECK_NULL_VOID(targetNode);
     GestureEventFunc showMenu;
@@ -106,11 +107,13 @@ void ViewAbstractModelNG::BindMenuGesture(
     }
     auto gestureHub = targetNode->GetOrCreateGestureEventHub();
     gestureHub->BindMenu(std::move(showMenu));
+#endif
 }
 
 void ViewAbstractModelNG::BindMenu(
     std::vector<NG::OptionParam>&& params, std::function<void()>&& buildFunc, const MenuParam& menuParam)
 {
+#ifdef MENU_SUPPORTED
     auto targetNode = AceType::Claim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     CHECK_NULL_VOID(targetNode);
     auto targetId = targetNode->GetId();
@@ -173,8 +176,10 @@ void ViewAbstractModelNG::BindMenu(
         };
         targetNode->PushDestroyCallback(destructor);
     }
+#endif
 }
 
+#ifdef MENU_SUPPORTED
 void CreateCustomMenuWithPreview(
     std::function<void()>& buildFunc, const MenuParam& menuParam, std::function<void()>& previewBuildFunc)
 {
@@ -252,10 +257,12 @@ void BindContextMenuSingle(
         }
     }
 }
+#endif
 
 void ViewAbstractModelNG::BindContextMenu(ResponseType type, std::function<void()>& buildFunc,
     const MenuParam& menuParam, std::function<void()>& previewBuildFunc)
 {
+#ifdef MENU_SUPPORTED
     auto targetNode = AceType::Claim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     CHECK_NULL_VOID(targetNode);
     auto targetId = targetNode->GetId();
@@ -375,10 +382,12 @@ void ViewAbstractModelNG::BindContextMenu(ResponseType type, std::function<void(
         overlayManager->DeleteMenu(id);
     };
     targetNode->PushDestroyCallback(destructor);
+#endif
 }
 
 void ViewAbstractModelNG::BindDragWithContextMenuParams(const NG::MenuParam& menuParam)
 {
+#ifdef MENU_SUPPORTED
     auto targetNode = NG::ViewStackProcessor::GetInstance()->GetMainFrameNode();
     CHECK_NULL_VOID(targetNode);
 
@@ -393,6 +402,7 @@ void ViewAbstractModelNG::BindDragWithContextMenuParams(const NG::MenuParam& men
     } else {
         TAG_LOGW(AceLogTag::ACE_DRAG, "Can not get gestureEventHub!");
     }
+#endif
 }
 void ViewAbstractModelNG::BindBackground(std::function<void()>&& buildFunc, const Alignment& align)
 {

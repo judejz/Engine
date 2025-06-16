@@ -173,6 +173,7 @@ RefPtr<FrameNode> GetLastPage()
     return pageNode;
 }
 
+#ifdef MENU_SUPPORTED
 void ShowPreviewBgDisappearAnimationProc(const RefPtr<RenderContext>& previewRenderContext,
     const RefPtr<MenuTheme>& menuTheme, bool isShowHoverImage)
 {
@@ -629,6 +630,7 @@ void FireMenuDisappear(AnimationOption& option, const RefPtr<MenuWrapperPattern>
         }
     }, option.GetOnFinishEvent());
 }
+#endif
 } // namespace
 
 OverlayManager::~OverlayManager()
@@ -637,6 +639,7 @@ OverlayManager::~OverlayManager()
     popupMap_.clear();
 }
 
+#ifdef MENU_SUPPORTED
 void OverlayManager::UpdateContextMenuDisappearPosition(const NG::OffsetF& offset, float menuScale, bool isRedragStart)
 {
     auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -733,6 +736,7 @@ void OverlayManager::ContextMenuSwitchDragPreviewAnimation(const RefPtr<NG::Fram
         }
     }
 }
+#endif
 
 void OverlayManager::PostDialogFinishEvent(const WeakPtr<FrameNode>& nodeWk)
 {
@@ -1003,6 +1007,7 @@ void OverlayManager::SetContainerButtonEnable(bool isEnabled)
     pipeline->SetCloseButtonStatus(isEnabled);
 }
 
+#ifdef MENU_SUPPORTED
 void OverlayManager::UpdateMenuVisibility(const RefPtr<FrameNode>& menu)
 {
     auto layoutProperty = menu->GetLayoutProperty();
@@ -1311,6 +1316,7 @@ bool OverlayManager::IsContextMenuBindedOnOrigNode()
     CHECK_NULL_RETURN(focusHub, false);
     return focusHub->FindContextMenuOnKeyEvent(OnKeyEventType::CONTEXT_MENU);
 }
+#endif
 
 void OverlayManager::ShowToast(const NG::ToastInfo& toastInfo)
 {
@@ -1923,6 +1929,7 @@ void OverlayManager::DismissPopup()
     HidePopup(dismissPopupId_, popupInfo);
 }
 
+#ifdef MENU_SUPPORTED
 bool OverlayManager::ShowMenuHelper(RefPtr<FrameNode>& menu, int32_t targetId, const NG::OffsetF& offset)
 {
     TAG_LOGI(AceLogTag::ACE_OVERLAY, "show menu helper enter");
@@ -2160,6 +2167,7 @@ void OverlayManager::CleanMenuInSubWindowWithAnimation()
     CHECK_NULL_VOID(menu);
     PopMenuAnimation(menu);
 }
+#endif
 
 void OverlayManager::CleanHoverImagePreviewInSubWindow(const RefPtr<FrameNode>& flexNode)
 {
@@ -2210,6 +2218,7 @@ void OverlayManager::CleanPreviewInSubWindow()
     }
 }
 
+#ifdef MENU_SUPPORTED
 void OverlayManager::CleanMenuInSubWindow(int32_t targetId)
 {
     TAG_LOGI(AceLogTag::ACE_OVERLAY, "clean menu insubwindow enter");
@@ -2245,6 +2254,7 @@ void OverlayManager::CleanMenuInSubWindow(int32_t targetId)
         break;
     }
 }
+#endif
 
 void OverlayManager::CleanPopupInSubWindow()
 {
@@ -2934,7 +2944,6 @@ bool OverlayManager::RemoveBubble(const RefPtr<FrameNode>& overlay)
     }
     return false;
 }
-#endif
 
 bool OverlayManager::RemoveMenu(const RefPtr<FrameNode>& overlay)
 {
@@ -2945,6 +2954,7 @@ bool OverlayManager::RemoveMenu(const RefPtr<FrameNode>& overlay)
     menuWrapperPattern->HideMenu();
     return true;
 }
+#endif
 
 int32_t OverlayManager::GetPopupIdByNode(const RefPtr<FrameNode>& overlay)
 {
@@ -3000,9 +3010,11 @@ int32_t OverlayManager::RemoveOverlayCommon(const RefPtr<NG::UINode>& rootNode, 
         return RemoveBubble(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
 #endif
+#ifdef MENU_SUPPORTED
     if (InstanceOf<MenuWrapperPattern>(pattern)) {
         return RemoveMenu(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
+#endif
     return OVERLAY_NOTHING;
 }
 
@@ -5460,6 +5472,7 @@ void OverlayManager::RemovePixelMapAnimation(bool startDrag, double x, double y,
         }
     });
 
+#ifdef MENU_SUPPORTED
     auto pipelineContext = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
     auto menuTheme = pipelineContext->GetTheme<NG::MenuTheme>();
@@ -5508,6 +5521,7 @@ void OverlayManager::RemovePixelMapAnimation(bool startDrag, double x, double y,
         },
         scaleOption.GetOnFinishEvent());
     isOnAnimation_ = true;
+#endif
 }
 
 void OverlayManager::UpdatePixelMapScale(float& scale)
@@ -5546,6 +5560,7 @@ void OverlayManager::UpdatePixelMapScale(float& scale)
 
 void OverlayManager::RemoveFilterAnimation()
 {
+#ifdef MENU_SUPPORTED
     if (!hasFilter_) {
         return;
     }
@@ -5576,6 +5591,7 @@ void OverlayManager::RemoveFilterAnimation()
             filterContext->UpdateBackBlurStyle(styleOption);
         },
         option.GetOnFinishEvent());
+#endif
 }
 
 void OverlayManager::RemoveFilter()
@@ -5823,6 +5839,7 @@ void OverlayManager::CloseModalUIExtension(int32_t sessionId)
     ResetRootNode(-(sessionId));
 }
 
+#ifdef MENU_SUPPORTED
 RefPtr<FrameNode> OverlayManager::BuildAIEntityMenu(
     const std::vector<std::pair<std::string, std::function<void()>>>& menuOptions)
 {
@@ -5932,6 +5949,7 @@ void OverlayManager::CloseAIEntityMenu(int32_t targetId)
         HideMenu(menuNode, targetId);
     }
 }
+#endif
 
 void OverlayManager::CreateOverlayNode()
 {
@@ -6359,6 +6377,7 @@ RefPtr<FrameNode> OverlayManager::GetPixelMapBadgeNode() const
     return textNode;
 }
 
+#ifdef MENU_SUPPORTED
 void OverlayManager::RemoveMenuBadgeNode(const RefPtr<FrameNode>& menuWrapperNode)
 {
     CHECK_NULL_VOID(menuWrapperNode);
@@ -6370,6 +6389,7 @@ void OverlayManager::RemoveMenuBadgeNode(const RefPtr<FrameNode>& menuWrapperNod
     menuWrapperNode->RebuildRenderContextTree();
     menuWrapperNode->MarkDirtyNode(PROPERTY_UPDATE_BY_CHILD_REQUEST);
 }
+#endif
 
 void OverlayManager::RemovePreviewBadgeNode()
 {
@@ -6384,6 +6404,7 @@ void OverlayManager::RemovePreviewBadgeNode()
 
 void OverlayManager::ShowFilterAnimation(const RefPtr<FrameNode>& columnNode)
 {
+#ifdef MENU_SUPPORTED
     CHECK_NULL_VOID(columnNode);
 
     auto filterRenderContext = columnNode->GetRenderContext();
@@ -6420,8 +6441,10 @@ void OverlayManager::ShowFilterAnimation(const RefPtr<FrameNode>& columnNode)
             }
         },
         option.GetOnFinishEvent());
+#endif
 }
 
+#ifdef MENU_SUPPORTED
 void OverlayManager::RemoveMenuNotInSubWindow(
     const WeakPtr<FrameNode>& menuWK, const WeakPtr<UINode>& rootWeak, const WeakPtr<OverlayManager>& overlayWeak)
 {
@@ -6440,6 +6463,7 @@ void OverlayManager::RemoveMenuNotInSubWindow(
     RemoveChildWithService(rootNode, menu);
     rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
 }
+#endif
 
 void OverlayManager::DumpOverlayInfo() const
 {
@@ -6454,8 +6478,10 @@ void OverlayManager::DumpOverlayInfo() const
     DumpLog::GetInstance().Print("----------PopupMapInfo----------");
     DumpPopupMapInfo();
 
+#ifdef MENU_SUPPORTED
     DumpLog::GetInstance().Print("----------MenuMapInfo----------");
     DumpMapInfo(menuMap_, "MenuMap");
+#endif
 
     DumpLog::GetInstance().Print("----------DialogMapInfo----------");
     DumpMapInfo(dialogMap_, "DialogMap", false);
