@@ -7372,10 +7372,12 @@ void RichEditorPattern::OnScrollEndCallback()
         scrollBar->ScheduleDisappearDelayTask();
     }
     CHECK_NULL_VOID(!selectOverlay_->GetIsHandleMoving());
+#ifdef MENU_SUPPORTED
     if (IsSelectAreaVisible()) {
         selectOverlay_->UpdateMenuOffset();
         selectOverlay_->ShowMenu();
     }
+#endif
     if (AnimateStoped()) {
         UIObserverHandler::GetInstance().NotifyScrollEventStateChange(
             AceType::WeakClaim(this), ScrollEventType::SCROLL_STOP);

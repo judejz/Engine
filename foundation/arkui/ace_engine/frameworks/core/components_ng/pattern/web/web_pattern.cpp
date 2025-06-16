@@ -4260,6 +4260,7 @@ void WebPattern::CalculateTooltipMargin(RefPtr<FrameNode>& textNode, MarginPrope
 void WebPattern::OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuParam> params,
     std::shared_ptr<OHOS::NWeb::NWebSelectPopupMenuCallback> callback)
 {
+#ifdef MENU_SUPPORTED
     CHECK_NULL_VOID(params);
     CHECK_NULL_VOID(callback);
     auto host = GetHost();
@@ -4305,6 +4306,7 @@ void WebPattern::OnSelectPopupMenu(std::shared_ptr<OHOS::NWeb::NWebSelectPopupMe
     TAG_LOGI(AceLogTag::ACE_WEB, "OnSelectPopupMenu offset:(%{public}f, %{public}f)", offset.GetX(), offset.GetY());
     selectPopupMenuShowing_ = true;
     overlayManager->ShowMenu(id, offset, menu);
+#endif
 }
 
 void WebPattern::NotifyForNextTouchEvent()
@@ -5659,6 +5661,7 @@ void WebPattern::SuggestionSelected(int32_t index)
 void WebPattern::OnShowAutofillPopup(
     const float offsetX, const float offsetY, const std::vector<std::string>& menu_items)
 {
+#ifdef MENU_SUPPORTED
     TAG_LOGI(AceLogTag::ACE_WEB, "WebPattern::OnShowAutofillPopup");
     isShowAutofillPopup_ = true;
     auto host = GetHost();
@@ -5699,6 +5702,7 @@ void WebPattern::OnShowAutofillPopup(
     offset.AddX(offsetX);
     offset.AddY(offsetY);
     overlayManager->ShowMenu(id, offset, menu);
+#endif
 }
 
 void WebPattern::OnHideAutofillPopup()

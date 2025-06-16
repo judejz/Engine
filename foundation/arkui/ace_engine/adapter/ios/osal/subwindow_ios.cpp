@@ -421,6 +421,7 @@ void SubwindowIos::ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const NG::
 void SubwindowIos::ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
     const NG::MenuParam& menuParam, const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset)
 {
+#ifdef MENU_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show menu ng enter");
     ContainerScope scope(childContainerId_);
     auto container = Container::Current();
@@ -449,6 +450,7 @@ void SubwindowIos::ShowMenuNG(std::function<void()>&& buildFunc, std::function<v
     menuWrapperPattern->RegisterMenuCallback(menuNode, menuParam);
     menuWrapperPattern->SetMenuTransitionEffect(menuNode, menuParam);
     overlay->ShowMenuInSubWindow(targetNode->GetId(), offset, menuNode);
+#endif
 }
 
 void SubwindowIos::HideMenuNG(bool showPreviewAnimation, bool startDrag)

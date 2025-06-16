@@ -54,8 +54,6 @@ template("ace_core_interfaces_native_node") {
       "node/image_animator_modifier.cpp",
       "node/line_modifier.cpp",
       "node/marquee_modifier.cpp",
-      "node/menu_item_modifier.cpp",
-      "node/menu_modifier.cpp",
       "node/nav_destination_modifier.cpp",
       "node/nav_router_modifier.cpp",
       "node/navigation_modifier.cpp",
@@ -133,6 +131,12 @@ template("ace_core_interfaces_native_node") {
         "node/grid_item_modifier.cpp",
         "node/grid_modifier.cpp",
         "node/grid_row_modifier.cpp",
+      ]
+    }
+    if (defined(menu_components_support) && grid_components_support) {
+      sources += [
+        "node/menu_item_modifier.cpp",
+        "node/menu_modifier.cpp",
       ]
     }
 

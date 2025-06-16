@@ -172,6 +172,7 @@ void SelectPattern::SetItemSelected(int32_t index, const std::string& value)
 
 void SelectPattern::ShowSelectMenu()
 {
+#ifdef MENU_SUPPORTED
     CHECK_NULL_VOID(!options_.empty());
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
@@ -218,6 +219,7 @@ void SelectPattern::ShowSelectMenu()
 
     TAG_LOGD(AceLogTag::ACE_SELECT_COMPONENT, "select click to show menu.");
     overlayManager->ShowMenu(GetHost()->GetId(), offset, menuWrapper_);
+#endif
 }
 
 void SelectPattern::UpdateOptionsWidth(float selectWidth)

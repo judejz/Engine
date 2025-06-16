@@ -520,6 +520,7 @@ void SelectModelNG::InitSelect(FrameNode* frameNode, const std::vector<SelectPar
         pattern->AddOptionNode(option);
     }
 
+#ifdef MENU_SUPPORTED
     // delete menu when select node destroy
     auto destructor = [id = select->GetId()]() {
         auto pipeline = NG::PipelineContext::GetCurrentContext();
@@ -529,6 +530,7 @@ void SelectModelNG::InitSelect(FrameNode* frameNode, const std::vector<SelectPar
         overlayManager->DeleteMenu(id);
     };
     select->PushDestroyCallback(destructor);
+#endif
 }
 
 void SelectModelNG::SetArrowPosition(FrameNode* frameNode, const ArrowPosition value)
