@@ -252,6 +252,7 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
         auto frameNode = gestureHub->GetFrameNode();
         CHECK_NULL_VOID(frameNode);
         auto renderContext = frameNode->GetRenderContext();
+#ifdef MENU_SUPPORTED
         auto subwindow = SubwindowManager::GetInstance()->GetSubwindow(containerId);
         if (subwindow) {
             auto overlayManager = subwindow->GetOverlayManager();
@@ -260,6 +261,7 @@ void DragEventActuator::OnCollectTouchTarget(const OffsetF& coordinateOffset, co
                 dragDropManager->SetMenuWrapperNode(menuWrapperNode);
             }
         }
+#endif
         if (info.GetSourceDevice() != SourceType::MOUSE) {
             if (gestureHub->GetTextDraggable()) {
                 auto pattern = frameNode->GetPattern<TextBase>();

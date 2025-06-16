@@ -817,11 +817,13 @@ bool Inspector::SendEventByKey(const std::string& key, int action, const std::st
 
 void Inspector::HideAllMenus()
 {
+#ifdef MENU_SUPPORTED
     auto context = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     auto overlayManager = context->GetOverlayManager();
     CHECK_NULL_VOID(overlayManager);
     overlayManager->HideAllMenus();
+#endif
 }
 
 void Inspector::AddOffscreenNode(RefPtr<FrameNode> node)

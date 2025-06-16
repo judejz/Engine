@@ -6,10 +6,11 @@
   "list_components_support" : true,
   "rich_components_support" : true,
   "form_components_support" : false,
-  "menu_components_support" : true,
-  "swiper_components_support" : true,
+  "menu_components_support" : false,
+  "navigation_components_support" : false,
+  "swiper_components_support" : false,
   "xcomponent_components_support" : true,
   "video_components_support" : true,
-  "waterflow_components_support" : true,
+  "waterflow_components_support" : false,
   "web_components_support" : true
 }

@@ -380,6 +380,7 @@ void SubwindowAndroid::ClearPopupNG()
 
 void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, int32_t targetId, const NG::OffsetF& offset)
 {
+#ifdef MENU_SUPPORTED
     LOGI("Show menu ng enter");
     CHECK_NULL_VOID(window_);
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -394,6 +395,7 @@ void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, int32_t 
     window_->SetTouchable(true);
     ContainerScope scope(childContainerId_);
     overlay->ShowMenuInSubWindow(targetId, offset, menuNode);
+#endif
 }
 
 void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const NG::MenuParam& menuParam,
@@ -407,6 +409,7 @@ void SubwindowAndroid::ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const 
 void SubwindowAndroid::ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
     const NG::MenuParam& menuParam, const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset)
 {
+#ifdef MENU_SUPPORTED
     LOGI("Show menu ng enter");
     CHECK_NULL_VOID(window_);
     auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -434,10 +437,12 @@ void SubwindowAndroid::ShowMenuNG(std::function<void()>&& buildFunc, std::functi
     menuWrapperPattern->RegisterMenuCallback(menuNode, menuParam);
     menuWrapperPattern->SetMenuTransitionEffect(menuNode, menuParam);
     overlay->ShowMenuInSubWindow(targetNode->GetId(), offset, menuNode);
+#endif
 }
 
 void SubwindowAndroid::HideMenuNG(bool showPreviewAnimation, bool startDrag)
 {
+#ifdef MENU_SUPPORTED
     LOGI("Hide menu ng enter");
     if (!isShowed_) {
         LOGE("Hide menu ng failed.");
@@ -455,10 +460,12 @@ void SubwindowAndroid::HideMenuNG(bool showPreviewAnimation, bool startDrag)
     HideEventColumn();
     HidePixelMap(false, 0, 0, false);
     HideFilter();
+#endif
 }
 
 void SubwindowAndroid::HideMenuNG(const RefPtr<NG::FrameNode>& menu, int32_t targetId)
 {
+#ifdef MENU_SUPPORTED
     LOGI("Hide menu ng enter");
     if (!isShowed_) {
         LOGW("Hide menu ng failed.");
@@ -476,10 +483,12 @@ void SubwindowAndroid::HideMenuNG(const RefPtr<NG::FrameNode>& menu, int32_t tar
     HideEventColumn();
     HidePixelMap(false, 0, 0, false);
     HideFilter();
+#endif
 }
 
 void SubwindowAndroid::ClearMenuNG(int32_t targetId, bool inWindow, bool showAnimation)
 {
+#ifdef MENU_SUPPORTED
     if (isMenuWindow_) {
         LOGI("Clear menu ng enter");
         auto aceContainer = Platform::AceContainerSG::GetContainer(childContainerId_);
@@ -501,10 +510,12 @@ void SubwindowAndroid::ClearMenuNG(int32_t targetId, bool inWindow, bool showAni
         HidePixelMap(false, 0, 0, false);
         HideFilter();
     }
+#endif
 }
 
 void SubwindowAndroid::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float menuScale, bool isRedragStart)
 {
+#ifdef MENU_SUPPORTED
     ContainerScope scope(childContainerId_);
     auto pipelineContext = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipelineContext);
@@ -514,6 +525,7 @@ void SubwindowAndroid::UpdateHideMenuOffsetNG(const NG::OffsetF& offset, float m
         return;
     }
     overlay->UpdateContextMenuDisappearPosition(offset);
+#endif
 }
 
 RefPtr<NG::FrameNode> SubwindowAndroid::ShowDialogNG(

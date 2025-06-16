@@ -151,6 +151,7 @@ public:
         return dismissDialogId_;
     }
 
+#ifdef MENU_SUPPORTED
     void ShowMenu(int32_t targetId, const NG::OffsetF& offset, RefPtr<FrameNode> menu = nullptr);
     void HideMenu(const RefPtr<FrameNode>& menu, int32_t targetId, bool isMenuOnTouch = false);
     void DeleteMenu(int32_t targetId);
@@ -159,11 +160,12 @@ public:
     RefPtr<FrameNode> GetMenuNode(int32_t targetId);
     void HideMenuInSubWindow(bool showPreviewAnimation = true, bool startDrag = false);
     void CleanMenuInSubWindow(int32_t targetId);
-    void CleanPreviewInSubWindow();
-    void CleanHoverImagePreviewInSubWindow(const RefPtr<FrameNode>& flexNode);
-    void CleanPopupInSubWindow();
     void CleanMenuInSubWindowWithAnimation();
     void HideAllMenus();
+#endif
+    void CleanHoverImagePreviewInSubWindow(const RefPtr<FrameNode>& flexNode);
+    void CleanPopupInSubWindow();
+    void CleanPreviewInSubWindow();
 
     void ClearToastInSubwindow();
     void ClearToast();
@@ -344,6 +346,7 @@ public:
     void RemoveFilterAnimation();
     void RemoveEventColumn();
     void UpdatePixelMapPosition(bool isSubwindowOverlay = false);
+#ifdef MENU_SUPPORTED
     void UpdateContextMenuDisappearPosition(const NG::OffsetF& offset, float menuScale = 1.0f,
 	    bool isRedragStart = false);
     void ContextMenuSwitchDragPreviewAnimation(const RefPtr<NG::FrameNode>& dragPreviewNode,
@@ -372,6 +375,7 @@ public:
     {
         return isContextMenuDragHideFinished_ == true;
     }
+#endif
 
     bool IsOriginDragMoveVector() const
     {
@@ -495,12 +499,14 @@ public:
         const ModalUIExtensionConfig& config);
     void CloseModalUIExtension(int32_t sessionId);
 
+#ifdef MENU_SUPPORTED
     RefPtr<FrameNode> BuildAIEntityMenu(const std::vector<std::pair<std::string, std::function<void()>>>& menuOptions);
     RefPtr<FrameNode> CreateAIEntityMenu(const std::vector<std::pair<std::string, std::function<void()>>>& menuOptions,
         const RefPtr<FrameNode>& targetNode);
     bool ShowAIEntityMenu(const std::vector<std::pair<std::string, std::function<void()>>>& menuOptions,
         const RectF& aiRect, const RefPtr<FrameNode>& targetNode);
     void CloseAIEntityMenu(int32_t targetId);
+#endif
 
     void MarkDirty(PropertyChangeFlag flag);
     void MarkDirtyOverlay();
@@ -573,14 +579,16 @@ public:
     {
         return gatherNodeChildrenInfo_;
     }
-    void RemoveMenuBadgeNode(const RefPtr<FrameNode>& menuWrapperNode);
     void RemovePreviewBadgeNode();
+#ifdef MENU_SUPPORTED
+    void RemoveMenuBadgeNode(const RefPtr<FrameNode>& menuWrapperNode);
     void EraseMenuInfo(int32_t targetId)
     {
         if (menuMap_.find(targetId) != menuMap_.end()) {
             menuMap_.erase(targetId);
         }
     }
+#endif
 
     bool IsRootExpansive() const;
     void DumpOverlayInfo() const;
@@ -673,7 +681,9 @@ private:
      *
      *   @return     true if process is successful
      */
+#ifdef MENU_SUPPORTED
     bool ShowMenuHelper(RefPtr<FrameNode>& menu, int32_t targetId, const NG::OffsetF& offset);
+#endif
 
     // The focus logic of overlay node (menu and dialog):
     // 1. before start show animation: lower level node set unfocusabel and lost focus;
@@ -689,6 +699,7 @@ private:
 
     void CloseDialogInner(const RefPtr<FrameNode>& dialogNode);
 
+#ifdef MENU_SUPPORTED
     void ShowMenuAnimation(const RefPtr<FrameNode>& menu);
     void SetPatternFirstShow(const RefPtr<FrameNode>& menu);
     void PopMenuAnimation(const RefPtr<FrameNode>& menu, bool showPreviewAnimation = true, bool startDrag = false);
@@ -696,6 +707,7 @@ private:
     void ShowMenuClearAnimation(const RefPtr<FrameNode>& menuWrapper, AnimationOption& option,
         bool showPreviewAnimation, bool startDrag);
     bool IsContextMenuBindedOnOrigNode();
+#endif
     void OpenDialogAnimation(const RefPtr<FrameNode>& node);
     void CloseDialogAnimation(const RefPtr<FrameNode>& node);
     void SetDialogTransitionEffect(const RefPtr<FrameNode>& node);
@@ -746,6 +758,7 @@ private:
         AnimationOption option, float showHeight);
     void PlayDefaultModalOut(const RefPtr<FrameNode>& modalNode, const RefPtr<RenderContext>& context,
         AnimationOption option, float showHeight);
+#ifdef MENU_SUPPORTED
     void OnShowMenuAnimationFinished(const WeakPtr<FrameNode> menuWK, const WeakPtr<OverlayManager> weak,
         int32_t instanceId);
     void OnPopMenuAnimationFinished(const WeakPtr<FrameNode> menuWK, const WeakPtr<UINode> rootWeak,
@@ -753,6 +766,7 @@ private:
     void UpdateMenuVisibility(const RefPtr<FrameNode>& menu);
     void RemoveMenuNotInSubWindow(
         const WeakPtr<FrameNode>& menuWK, const WeakPtr<UINode>& rootWeak, const WeakPtr<OverlayManager>& overlayWeak);
+#endif
     bool CreateSheetKey(const RefPtr<NG::FrameNode>& sheetContentNode, int32_t targetId,
         SheetKey& sheetKey);
 
@@ -800,7 +814,9 @@ private:
     // Key: target Id, Value: PopupInfo
     std::unordered_map<int32_t, NG::PopupInfo> popupMap_;
     // K: target frameNode ID, V: menuNode
+#ifdef MENU_SUPPORTED
     std::unordered_map<int32_t, RefPtr<FrameNode>> menuMap_;
+#endif
     std::unordered_map<int32_t, RefPtr<FrameNode>> dialogMap_;
     std::unordered_map<int32_t, RefPtr<FrameNode>> customPopupMap_;
     std::unordered_map<int32_t, RefPtr<FrameNode>> customKeyboardMap_;
