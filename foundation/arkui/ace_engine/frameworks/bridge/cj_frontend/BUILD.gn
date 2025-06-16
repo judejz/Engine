@@ -144,16 +144,12 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_slider_ffi.cpp",
       # "interfaces/cj_ffi/cj_span_ffi.cpp",
       # "interfaces/cj_ffi/cj_stack_ffi.cpp",
-      # "interfaces/cj_ffi/cj_stepper_ffi.cpp",
-      # "interfaces/cj_ffi/cj_stepper_item_ffi.cpp",
       # "interfaces/cj_ffi/cj_tab_ffi.cpp",
       # "interfaces/cj_ffi/cj_text_clock_ffi.cpp",
       "interfaces/cj_ffi/cj_text_ffi.cpp",
       # "interfaces/cj_ffi/cj_textarea_ffi.cpp",
       # "interfaces/cj_ffi/cj_textfield_ffi.cpp",
       # "interfaces/cj_ffi/cj_textinput_ffi.cpp",
-      # "interfaces/cj_ffi/cj_textpicker_ffi.cpp",
-      # "interfaces/cj_ffi/cj_texttimer_ffi.cpp",
       # "interfaces/cj_ffi/cj_toggle_ffi.cpp",
       # "interfaces/cj_ffi/cj_transitioneffect.cpp",
       # "interfaces/cj_ffi/cj_transitioneffect_ffi.cpp",
@@ -208,26 +204,40 @@ template("cj_frontend_source_set") {
       ]
     }
     
-    if (defined(list_components_support) && list_components_support) {
-      sources += [
-        # "interfaces/cj_ffi/cj_list_ffi.cpp",
-        # "interfaces/cj_ffi/cj_list_item_ffi.cpp",
-        # "interfaces/cj_ffi/cj_list_item_group_ffi.cpp",
-      ]
-    }
+    sources += [
+      # "interfaces/cj_ffi/cj_list_ffi.cpp",
+      # "interfaces/cj_ffi/cj_list_item_ffi.cpp",
+      # "interfaces/cj_ffi/cj_list_item_group_ffi.cpp",
+    ]
     
-    if (defined(menu_components_support) && menu_components_support) {
-      sources += [
-        # "interfaces/cj_ffi/cj_menu_ffi.cpp",
-        # "interfaces/cj_ffi/cj_menu_item_ffi.cpp",
-        # "interfaces/cj_ffi/cj_menu_item_group_ffi.cpp",
-      ]
-    }
+    sources += [
+      # "interfaces/cj_ffi/cj_menu_ffi.cpp",
+      # "interfaces/cj_ffi/cj_menu_item_ffi.cpp",
+      # "interfaces/cj_ffi/cj_menu_item_group_ffi.cpp",
+    ]
 
     if (defined(swiper_components_support) && swiper_components_support) {
       sources += [
         # "cppview/swiper_controller.cpp",
         # "interfaces/cj_ffi/cj_swiper_ffi.cpp",
+      ]
+    }
+    
+    if (defined(stepper_components_support) && stepper_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_stepper_ffi.cpp",
+        # "interfaces/cj_ffi/cj_stepper_item_ffi.cpp",
+      ]
+    }
+
+    if (defined(textpicker_components_support) && textpicker_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_textpicker_ffi.cpp",
+      ]
+    }
+    if (defined(textpicker_components_support) && textpicker_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_texttimer_ffi.cpp",
       ]
     }
 
