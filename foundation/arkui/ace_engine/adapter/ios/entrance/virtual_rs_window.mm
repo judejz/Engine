@@ -33,7 +33,6 @@
 #include "window_option.h"
 #include "InstanceIdGenerator.h"
 #include "hilog.h"
-#include "napi/native_api.h"
 #include "core/event/touch_event.h"
 #include "core/event/key_event.h"
 #include "core/pipeline/pipeline_base.h"

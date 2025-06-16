@@ -20,7 +20,6 @@
 #include <memory>
 
 #include "unified_data.h"
-#include "unified_data_napi.h"
 
 #include "base/memory/ace_type.h"
 #include "core/common/udmf/udmf_client.h"

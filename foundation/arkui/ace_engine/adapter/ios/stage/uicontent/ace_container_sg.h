@@ -33,7 +33,6 @@
 #include "core/common/platform_bridge.h"
 
 #include "adapter/ios/entrance/virtual_rs_window.h"
-#include "native_engine/native_engine.h"
 
 namespace OHOS::Ace::Platform {
 using UIEnvCallback = std::function<void(const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context)>;
@@ -137,7 +136,7 @@ public:
         return static_cast<void*>(aceView_);
     }
 
-    RefPtr<AceView> GetAceView() const
+    RefPtr<AceView> GetAceView() const override
     {
         RefPtr<AceView> ref_aceView_;
         if (aceView_ != nullptr) {
@@ -206,7 +205,7 @@ public:
         }
     }
 
-    ResourceConfiguration GetResourceConfiguration() const
+    ResourceConfiguration GetResourceConfiguration() const override
     {
         return resourceInfo_.GetResourceConfiguration();
     }

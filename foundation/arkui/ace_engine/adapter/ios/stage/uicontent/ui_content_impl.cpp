@@ -36,6 +36,7 @@
 #include "base/log/log.h"
 #include "base/perfmonitor/perf_monitor.h"
 #include "base/subwindow/subwindow_manager.h"
+#include "cj_utils/cj_utils.h"
 #include "core/common/ace_engine.h"
 #include "core/common/ace_view.h"
 #include "core/common/asset_manager_impl.h"
@@ -120,7 +121,7 @@ public:
     explicit TouchOutsideListener(int32_t instanceId) : instanceId_(instanceId) {}
     ~TouchOutsideListener() = default;
 
-    void OnTouchOutside() const
+    void OnTouchOutside() override
     {
         LOGI("window is touching outside. instance id is %{public}d", instanceId_);
         auto container = Platform::AceContainerSG::GetContainer(instanceId_);
@@ -191,11 +192,12 @@ private:
 UIContentImpl::UIContentImpl(OHOS::AbilityRuntime::Platform::Context* context)
 {
     CHECK_NULL_VOID(context);
-    const auto& obj = context->GetBindingObject();
-    void* result = nullptr;
-    auto weak = static_cast<std::weak_ptr<AbilityRuntime::Platform::Context>*>(result);
-    context_ = *weak;
-    LOGI("Create UIContentImpl successfully.");
+    if (CJUtils::IsCJFrontendContext(context)) {
+        LOGD("UIContentImpl cj");
+        context_ = context->weak_from_this();
+    } else {
+        LOGE("Unsupported Frontend Context.");
+    }
 }
 
 void UIContentImpl::DestroyCallback() const
@@ -315,8 +317,9 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         Ace::Platform::UIContent::AddUIContent(instanceId_, this);
     }
 
-    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, FrontendType::DECLARATIVE_JS, context_,
-        info,
+    bool isCJFrontend = CJUtils::IsCJFrontendContext(context.get());
+    auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
+    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, context_, info,
         std::make_unique<ContentEventCallback>(
             [context = context_] {
                 auto sharedContext = context.lock();
@@ -365,7 +368,9 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
     container->SetFilesDataPath(context->GetFilesDir());
     container->SetModuleName(moduleName);
     container->SetIsModule(info->compileMode == AppExecFwk::CompileMode::ES_MODULE);
-    container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerIos>());
+    if (!isCJFrontend) {
+        container->SetPageUrlChecker(AceType::MakeRefPtr<PageUrlCheckerIos>());
+    }
 
     std::vector<std::string> resourcePaths;
     std::string sysResPath { "" };
@@ -823,7 +828,10 @@ void UIContentImpl::InitializeSubWindow()
     std::weak_ptr<OHOS::AppExecFwk::AbilityInfo> abilityInfo;
     std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext;
 
-    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, FrontendType::DECLARATIVE_JS,
+    auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get())
+        ? FrontendType::DECLARATIVE_CJ
+        : FrontendType::DECLARATIVE_JS;
+    auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType,
         runtimeContext, abilityInfo, std::make_unique<ContentEventCallback>([] {
             // Sub-window ,just return.
             LOGI("Content event callback");
