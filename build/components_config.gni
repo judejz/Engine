@@ -19,7 +19,10 @@ calendar_components_support = false
 checkbox_components_support = false
 counter_componenets_support = false
 datapanel_components_support = false
+dialog_components_support = false
 form_components_support = false
+formlink_components_support = false
+gauge_components_support = false
 grid_components_support = false
 picker_components_support = false
 rich_components_support = false
@@ -55,6 +58,22 @@ if (defined(components_config.counter_componenets_support) &&
 if (defined(components_config.datapanel_components_support) &&
   components_config.datapanel_components_support == true) {
     datapanel_components_support = true
+}
+if (defined(components_config.dialog_components_support) &&
+  components_config.dialog_components_support == true) {
+    dialog_components_support = true
+}
+if (defined(components_config.form_components_support) &&
+  components_config.form_components_support == true) {
+   form_components_support  = true
+}
+if (defined(components_config.formlink_components_support) &&
+  components_config.formlink_components_support == true) {
+   formlink_components_support  = true
+}
+if (defined(components_config.gauge_components_support) &&
+  components_config.gauge_components_support == true) {
+   gauge_components_support  = true
 }
 if (defined(components_config.grid_components_support) &&
   components_config.grid_components_support == true) {
@@ -99,10 +118,6 @@ if (defined(components_config.texttimer_components_support) &&
 if (defined(components_config.timepicker_components_support) &&
   components_config.timepicker_components_support == true) {
     timepicker_components_support = true
-}
-if (defined(components_config.form_components_support) &&
-  components_config.form_components_support == true) {
-   form_components_support  = true
 }
 if (defined(components_config.xcomponent_components_support) &&
   components_config.xcomponent_components_support == true) {
