@@ -4,6 +4,9 @@
   "checkbox_components_support" : false,
   "counter_components_support" : false,
   "datapanel_components_support" : false,
+  "dialog_components_support" : false,
+  "formlink_components_support" : false,
+  "gauge_components_support" : false,
   "grid_components_support" : false,
   "picker_components_support" : false,
   "rich_components_support" : true,
@@ -19,5 +22,5 @@
   "xcomponent_components_support" : true,
   "video_components_support" : false,
   "waterflow_components_support" : false,
-  "web_components_support" : true
+  "web_components_support" : false
 }

@@ -45,7 +45,6 @@ template("ace_core_interfaces_native_node") {
       "node/extension_custom_node.cpp",
       "node/flex_modifier.cpp",
       "node/frame_node_modifier.cpp",
-      "node/gauge_modifier.cpp",
       "node/hyperlink_modifier.cpp",
       "node/image_animator_modifier.cpp",
       "node/line_modifier.cpp",
@@ -80,7 +79,6 @@ template("ace_core_interfaces_native_node") {
       "node/node_slider_modifier.cpp",
       "node/node_span_modifier.cpp",
       "node/node_stack_modifier.cpp",
-      "node/node_swiper_modifier.cpp",
       "node/node_symbol_glyph_modifier.cpp",
       "node/node_symbol_span_modifier.cpp",
       "node/node_text_area_modifier.cpp",
@@ -134,6 +132,11 @@ template("ace_core_interfaces_native_node") {
         "node/data_panel_modifier.cpp",
       ]
     }
+    if (defined(gauge_components_support) && gauge_components_support) {
+      sources += [
+        "node/gauge_modifier.cpp",
+      ]
+    }
     if (defined(grid_components_support) && grid_components_support) {
       sources += [
         "node/grid_col_modifier.cpp",
@@ -159,6 +162,7 @@ template("ace_core_interfaces_native_node") {
     }
     if (defined(swiper_components_support) && swiper_components_support) {
       sources += [
+        "node/node_swiper_modifier.cpp",
         "node/swiper_controller_modifier.cpp",
       ]
     }
