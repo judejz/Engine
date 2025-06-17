@@ -70,7 +70,6 @@ template("ace_core_interfaces_native_node") {
       "node/node_list_item_modifier.cpp",
       "node/node_list_modifier.cpp",
       "node/node_modifiers.cpp",
-      "node/node_refresh_modifier.cpp",
       "node/node_relative_container_modifier.cpp",
       "node/node_scroll_modifier.cpp",
       "node/node_slider_modifier.cpp",
@@ -82,16 +81,12 @@ template("ace_core_interfaces_native_node") {
       "node/node_text_input_modifier.cpp",
       "node/node_text_modifier.cpp",
       "node/node_toggle_modifier.cpp",
-      "node/panel_modifier.cpp",
-      "node/particle_modifier.cpp",
       "node/path_modifier.cpp",
       "node/pattern_lock_modifier.cpp",
       "node/polygon_modifier.cpp",
       "node/polyline_modifier.cpp",
       "node/progress_modifier.cpp",
       "node/qrcode_modifier.cpp",
-      "node/radio_modifier.cpp",
-      "node/rating_modifier.cpp",
       "node/rect_modifier.cpp",
       "node/render_node_modifier.cpp",
       "node/rich_editor_modifier.cpp",
@@ -157,9 +152,34 @@ template("ace_core_interfaces_native_node") {
         "node/marquee_modifier.cpp",
       ]
     }
+    if (defined(panel_components_support) && panel_components_support) {
+      sources += [
+        "node/panel_modifier.cpp",
+      ]
+    }
+    if (defined(partical_components_support) && partical_components_support) {
+      sources += [
+        "node/particle_modifier.cpp",
+      ]
+    }
     if (defined(picker_components_support) && picker_components_support) {
       sources += [
         "node/node_date_picker_modifier.cpp",
+      ]
+    }
+    if (defined(radio_components_support) && radio_components_support) {
+      sources += [
+        "node/radio_modifier.cpp",
+      ]
+    }
+    if (defined(rating_components_support) && rating_components_support) {
+      sources += [
+        "node/rating_modifier.cpp",
+      ]
+    }
+    if (defined(refresh_components_support) && refresh_components_support) {
+      sources += [
+        "node/node_refresh_modifier.cpp",
       ]
     }
     if (defined(sidebar_components_support) && sidebar_components_support) {

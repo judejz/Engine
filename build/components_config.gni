@@ -25,8 +25,15 @@ formlink_components_support = false
 gauge_components_support = false
 grid_components_support = false
 indexer_components_support = false
+linear_split_components_supports = false
 loading_process_components_support = false
 marquee_components_support = false
+panel_components_support = false
+partical_components_support = false
+progress_components_support = false
+radio_components_support = false
+rating_components_support = false
+refresh_components_support = false
 picker_components_support = false
 rich_components_support = false
 sidebar_components_support = false
@@ -81,6 +88,46 @@ if (defined(components_config.gauge_components_support) &&
 if (defined(components_config.grid_components_support) &&
   components_config.grid_components_support == true) {
     grid_components_support = true
+}
+if (defined(components_config.indexer_components_support) &&
+  components_config.indexer_components_support == true) {
+  indexer_components_support = true
+}
+if (defined(components_config.linear_split_components_supports) &&
+  components_config.linear_split_components_supports == true) {
+  linear_split_components_supports = true
+}
+if (defined(components_config.loading_process_components_support) &&
+  components_config.loading_process_components_support == true) {
+  loading_process_components_support = true
+}
+if (defined(components_config.marquee_components_support) &&
+  components_config.marquee_components_support == true) {
+  marquee_components_support = true
+}
+if (defined(components_config.panel_components_support) &&
+  components_config.panel_components_support == true) {
+  panel_components_support = true
+}
+if (defined(components_config.partical_components_support) &&
+  components_config.partical_components_support == true) {
+  partical_components_support = true
+}
+if (defined(components_config.progress_components_support) &&
+  components_config.progress_components_support == true) {
+  progress_components_support = true
+}
+if (defined(components_config.radio_components_support) &&
+  components_config.radio_components_support == true) {
+  radio_components_support = true
+}
+if (defined(components_config.rating_components_support) &&
+  components_config.rating_components_support == true) {
+  rating_components_support = true
+}
+if (defined(components_config.refresh_components_support) &&
+  components_config.refresh_components_support == true) {
+  refresh_components_support = true
 }
 if (defined(components_config.picker_components_support) &&
   components_config.picker_components_support == true) {

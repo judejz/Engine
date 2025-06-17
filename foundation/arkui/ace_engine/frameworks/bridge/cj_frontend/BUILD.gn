@@ -109,18 +109,13 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_navigation_ffi.cpp",
       # "interfaces/cj_ffi/cj_navigator_ffi.cpp",
       # "interfaces/cj_ffi/cj_page_transition_ffi.cpp",
-      # "interfaces/cj_ffi/cj_panel_ffi.cpp",
       # "interfaces/cj_ffi/cj_path_ffi.cpp",
       # "interfaces/cj_ffi/cj_pattern_lock.cpp",
       # "interfaces/cj_ffi/cj_pixel_unit_convert_ffi.cpp",
       # "interfaces/cj_ffi/cj_polygon_ffi.cpp",
       # "interfaces/cj_ffi/cj_polyline_ffi.cpp",
-      # "interfaces/cj_ffi/cj_progress_ffi.cpp",
       # "interfaces/cj_ffi/cj_qrcode_ffi.cpp",
-      # "interfaces/cj_ffi/cj_radio_ffi.cpp",
-      # "interfaces/cj_ffi/cj_rating_ffi.cpp",
       # "interfaces/cj_ffi/cj_rect_ffi.cpp",
-      # "interfaces/cj_ffi/cj_refresh_ffi.cpp",
       # "interfaces/cj_ffi/cj_relative_container_ffi.cpp",
       # "interfaces/cj_ffi/cj_richeditor_controller_ffi.cpp",
       # "interfaces/cj_ffi/cj_richeditor_ffi.cpp",
@@ -224,9 +219,34 @@ template("cj_frontend_source_set") {
         # "interfaces/cj_ffi/cj_marquee_ffi.cpp",
       ]
     }
+    if (defined(panel_components_support) && panel_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_panel_ffi.cpp",
+      ]
+    }
     if (defined(picker_components_support) && picker_components_support) {
       sources += [
         # "interfaces/cj_ffi/cj_datepicker_ffi.cpp",
+      ]
+    }
+    if (defined(progress_components_support) && progress_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_progress_ffi.cpp",
+      ]
+    }
+    if (defined(radio_components_support) && radio_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_radio_ffi.cpp",
+      ]
+    }
+    if (defined(rating_components_support) && rating_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_rating_ffi.cpp",
+      ]
+    }
+    if (defined(refresh_components_support) && refresh_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_refresh_ffi.cpp",
       ]
     }
 
