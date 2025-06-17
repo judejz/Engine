@@ -59,20 +59,8 @@ manifest_data = {
             "revision": "OpenHarmony-5.0.0-Release"
         },
         {
-            "path": "third_party/libuv",
-            "name": "third_party_libuv",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
             "path": "third_party/nghttp2",
             "name": "third_party_nghttp2",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/node",
-            "name": "third_party_node",
             "remote": "openharmony",
             "revision": "OpenHarmony-5.0.0-Release"
         },
@@ -85,18 +73,6 @@ manifest_data = {
         {
             "path": "third_party/qrcodegen",
             "name": "third_party_qrcodegen",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/typescript",
-            "name": "third_party_typescript",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/weex-loader",
-            "name": "third_party_weex-loader",
             "remote": "openharmony",
             "revision": "OpenHarmony-5.0.0-Release"
         },
@@ -115,12 +91,6 @@ manifest_data = {
         {
             "path": "third_party/skia",
             "name": "third_party_skia",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/protobuf",
-            "name": "third_party_protobuf",
             "remote": "openharmony",
             "revision": "OpenHarmony-5.0.0-Release"
         },
@@ -155,12 +125,6 @@ manifest_data = {
             "revision": "OpenHarmony-5.0.0-Release"
         },
         {
-            "path": "third_party/sqlite",
-            "name": "third_party_sqlite",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
             "path": "third_party/jinja2",
             "name": "third_party_jinja2",
             "remote": "openharmony",
@@ -169,36 +133,6 @@ manifest_data = {
         {
             "path": "third_party/markupsafe",
             "name": "third_party_markupsafe",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/libphonenumber",
-            "name": "third_party_libphonenumber",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/abseil-cpp",
-            "name": "third_party_abseil-cpp",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/libwebsockets",
-            "name": "third_party_libwebsockets",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/jsframework",
-            "name": "third_party_jsframework",
-            "remote": "openharmony",
-            "revision": "OpenHarmony-5.0.0-Release"
-        },
-        {
-            "path": "third_party/parse5",
-            "name": "third_party_parse5",
             "remote": "openharmony",
             "revision": "OpenHarmony-5.0.0-Release"
         }
