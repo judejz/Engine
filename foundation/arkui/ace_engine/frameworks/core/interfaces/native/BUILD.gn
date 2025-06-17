@@ -95,9 +95,7 @@ template("ace_core_interfaces_native_node") {
       "node/scroller_modifier.cpp",
       "node/search_modifier.cpp",
       "node/select_modifier.cpp",
-      "node/shape_modifier.cpp",
       "node/tab_content_modifier.cpp",
-      "node/tabs_modifier.cpp",
       "node/util_modifier.cpp",
       "node/view_model.cpp",
       "node/water_flow_modifier.cpp",
@@ -180,6 +178,11 @@ template("ace_core_interfaces_native_node") {
     sources += [
       "node/node_refresh_modifier.cpp",
     ]
+    if (defined(shape_components_support) && shape_components_support) {
+      sources += [
+        "node/shape_modifier.cpp",
+      ]
+    }
     if (defined(sidebar_components_support) && sidebar_components_support) {
       sources += [
         "node/side_bar_container_modifier.cpp",
@@ -194,6 +197,11 @@ template("ace_core_interfaces_native_node") {
       sources += [
         "node/node_swiper_modifier.cpp",
         "node/swiper_controller_modifier.cpp",
+      ]
+    }
+    if (defined(tabs_components_support) && tabs_components_support) {
+      sources += [
+        "node/tabs_modifier.cpp",
       ]
     }
     if (defined(textclock_components_support) && textclock_components_support) {

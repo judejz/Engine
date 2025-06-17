@@ -35,10 +35,13 @@ radio_components_support = false
 rating_components_support = false
 picker_components_support = false
 rich_components_support = false
+shape_components_support = false
 sidebar_components_support = false
 slider_components_support = false
 swiper_components_support = false
 stepper_components_support = false
+symbol_components_support = false
+tabs_components_support = false
 textclock_components_support = false
 textpicker_components_support = false
 texttimer_components_support = false
@@ -132,6 +135,10 @@ if (defined(components_config.picker_components_support) &&
 if (defined(components_config.rich_components_support) &&
   components_config.rich_components_support == true) {
     rich_components_support = true
+}
+if (defined(components_config.shape_components_support) &&
+  components_config.shape_components_support == true) {
+    shape_components_support = true
 }
 if (defined(components_config.sidebar_components_support) &&
   components_config.sidebar_components_support == true) {

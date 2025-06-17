@@ -202,20 +202,6 @@ build_component_ng("pattern_ng") {
     "select_overlay/select_overlay_paint_method.cpp",
     "select_overlay/select_overlay_pattern.cpp",
     "select_overlay/select_overlay_property.cpp",
-    "shape/circle_model_ng.cpp",
-    "shape/ellipse_model_ng.cpp",
-    "shape/line_layout_algorithm.cpp",
-    "shape/line_model_ng.cpp",
-    "shape/path_layout_algorithm.cpp",
-    "shape/path_model_ng.cpp",
-    "shape/polygon_model_ng.cpp",
-    "shape/rect_model_ng.cpp",
-    "shape/shape_abstract_model_ng.cpp",
-    "shape/shape_container_layout_algorithm.cpp",
-    "shape/shape_container_pattern.cpp",
-    "shape/shape_model_ng.cpp",
-    "shape/shape_overlay_modifier.cpp",
-    "shape/shape_paint_property.cpp",
     "stack/stack_layout_algorithm.cpp",
     "stack/stack_model_ng.cpp",
     "stage/content_root_pattern.cpp",
@@ -226,20 +212,7 @@ build_component_ng("pattern_ng") {
     "stage/stage_manager.cpp",
     "stage/stage_pattern.cpp",
     "symbol/symbol_effect_options.cpp",
-    "symbol/symbol_model_ng.cpp",
     "symbol/symbol_source_info.cpp",
-    "tabs/tab_bar_accessibility_property.cpp",
-    "tabs/tab_bar_layout_algorithm.cpp",
-    "tabs/tab_bar_layout_property.cpp",
-    "tabs/tab_bar_modifier.cpp",
-    "tabs/tab_bar_paint_method.cpp",
-    "tabs/tab_bar_pattern.cpp",
-    "tabs/tab_content_model_ng.cpp",
-    "tabs/tab_content_node.cpp",
-    "tabs/tabs_layout_algorithm.cpp",
-    "tabs/tabs_model_ng.cpp",
-    "tabs/tabs_node.cpp",
-    "tabs/tabs_pattern.cpp",
     "text/base_text_select_overlay.cpp",
     "text/image_span_view.cpp",
     "text/multiple_click_recognizer.cpp",
@@ -555,6 +528,24 @@ build_component_ng("pattern_ng") {
       "picker/toss_animation_controller.cpp",
     ]
   }
+  if (defined(shape_components_support) && shape_components_support) {
+    sources += [
+      "shape/circle_model_ng.cpp",
+      "shape/ellipse_model_ng.cpp",
+      "shape/line_layout_algorithm.cpp",
+      "shape/line_model_ng.cpp",
+      "shape/path_layout_algorithm.cpp",
+      "shape/path_model_ng.cpp",
+      "shape/polygon_model_ng.cpp",
+      "shape/rect_model_ng.cpp",
+      "shape/shape_abstract_model_ng.cpp",
+      "shape/shape_container_layout_algorithm.cpp",
+      "shape/shape_container_pattern.cpp",
+      "shape/shape_model_ng.cpp",
+      "shape/shape_overlay_modifier.cpp",
+      "shape/shape_paint_property.cpp",
+    ]
+  }
   if (defined(sidebar_components_support) && sidebar_components_support) {
     sources += [
       "side_bar/side_bar_container_layout_algorithm.cpp",
@@ -603,6 +594,27 @@ build_component_ng("pattern_ng") {
       "stepper/stepper_model_ng.cpp",
       "stepper/stepper_node.cpp",
       "stepper/stepper_pattern.cpp",
+    ]
+  }
+  if (defined(symbol_components_support) && symbol_components_support) {
+    sources += [
+      "symbol/symbol_model_ng.cpp",
+    ]
+  }
+  if (defined(tabs_components_support) && tabs_components_support) {
+    sources += [
+      "tabs/tab_bar_accessibility_property.cpp",
+      "tabs/tab_bar_layout_algorithm.cpp",
+      "tabs/tab_bar_layout_property.cpp",
+      "tabs/tab_bar_modifier.cpp",
+      "tabs/tab_bar_paint_method.cpp",
+      "tabs/tab_bar_pattern.cpp",
+      "tabs/tab_content_model_ng.cpp",
+      "tabs/tab_content_node.cpp",
+      "tabs/tabs_layout_algorithm.cpp",
+      "tabs/tabs_model_ng.cpp",
+      "tabs/tabs_node.cpp",
+      "tabs/tabs_pattern.cpp",
     ]
   }
   if (defined(textclock_components_support) && textclock_components_support) {
