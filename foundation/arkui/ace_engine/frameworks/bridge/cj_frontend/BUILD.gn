@@ -76,7 +76,6 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/animator/cj_animator.cpp",
       # "interfaces/cj_ffi/animator/cj_animator_ffi.cpp",
       # "interfaces/cj_ffi/base/cj_base_ffi.cpp",
-      # "interfaces/cj_ffi/cj_alert_dialog_ffi.cpp",
       # "interfaces/cj_ffi/cj_alphabet_indexer_ffi.cpp",
       # "interfaces/cj_ffi/cj_animate_param_ffi.cpp",
       # "interfaces/cj_ffi/cj_badge_ffi.cpp",
@@ -91,14 +90,12 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_component_id_ffi.cpp",
       "interfaces/cj_ffi/cj_container_base_ffi.cpp",
       # "interfaces/cj_ffi/cj_context_menu_ffi.cpp",
-      # "interfaces/cj_ffi/cj_customdialog_controller_ffi.cpp",
       # "interfaces/cj_ffi/cj_data_change_listener_ffi.cpp",
       "interfaces/cj_ffi/cj_data_ffi.cpp",
       # "interfaces/cj_ffi/cj_divider_ffi.cpp",
       # "interfaces/cj_ffi/cj_ellipse_ffi.cpp",
       # "interfaces/cj_ffi/cj_flex_ffi.cpp",
       # "interfaces/cj_ffi/cj_foreach_ffi.cpp",
-      # "interfaces/cj_ffi/cj_gauge_ffi.cpp",
       # "interfaces/cj_ffi/cj_gesture_ffi.cpp",
       # "interfaces/cj_ffi/cj_hyperlink_ffi.cpp",
       # "interfaces/cj_ffi/cj_if_else_ffi.cpp",
@@ -197,6 +194,17 @@ template("cj_frontend_source_set") {
     if (defined(datapanel_components_support) && datapanel_components_support) {
       sources += [
         # "interfaces/cj_ffi/cj_data_panel_ffi.cpp",
+      ]
+    }
+    if (defined(dialog_components_support) && dialog_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_alert_dialog_ffi.cpp",
+        # "interfaces/cj_ffi/cj_customdialog_controller_ffi.cpp",
+      ]
+    }
+    if (defined(gauge_components_support) && gauge_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_gauge_ffi.cpp",
       ]
     }
     if (defined(grid_components_support) && grid_components_support) {

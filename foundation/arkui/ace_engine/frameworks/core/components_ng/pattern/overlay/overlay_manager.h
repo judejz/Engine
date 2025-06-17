@@ -801,7 +801,9 @@ private:
     std::unordered_map<int32_t, NG::PopupInfo> popupMap_;
     // K: target frameNode ID, V: menuNode
     std::unordered_map<int32_t, RefPtr<FrameNode>> menuMap_;
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::unordered_map<int32_t, RefPtr<FrameNode>> dialogMap_;
+#endif
     std::unordered_map<int32_t, RefPtr<FrameNode>> customPopupMap_;
     std::unordered_map<int32_t, RefPtr<FrameNode>> customKeyboardMap_;
     std::stack<WeakPtr<FrameNode>> modalStack_;
