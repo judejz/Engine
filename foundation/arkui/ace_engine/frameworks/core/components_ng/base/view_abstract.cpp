@@ -1861,6 +1861,7 @@ void ViewAbstract::DismissPopup()
 
 void ViewAbstract::DismissDialog()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
     auto overlayManager = context->GetOverlayManager();
@@ -1886,6 +1887,7 @@ void ViewAbstract::DismissDialog()
         UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "destroy");
 #endif
     }
+#endif
 }
 
 void ViewAbstract::BindMenuWithItems(std::vector<OptionParam>&& params, const RefPtr<FrameNode>& targetNode,

@@ -169,10 +169,12 @@ public:
     void ClearToast();
     void ShowToast(const NG::ToastInfo& toastInfo);
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::unordered_map<int32_t, RefPtr<FrameNode>> GetDialogMap()
     {
         return dialogMap_;
     };
+#endif
     RefPtr<FrameNode> GetDialog(int32_t dialogId);
     RefPtr<FrameNode> SetDialogMask(const DialogProperties& dialogProps);
     // customNode only used by customDialog, pass in nullptr if not customDialog
@@ -801,7 +803,9 @@ private:
     std::unordered_map<int32_t, NG::PopupInfo> popupMap_;
     // K: target frameNode ID, V: menuNode
     std::unordered_map<int32_t, RefPtr<FrameNode>> menuMap_;
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::unordered_map<int32_t, RefPtr<FrameNode>> dialogMap_;
+#endif
     std::unordered_map<int32_t, RefPtr<FrameNode>> customPopupMap_;
     std::unordered_map<int32_t, RefPtr<FrameNode>> customKeyboardMap_;
     std::stack<WeakPtr<FrameNode>> modalStack_;
