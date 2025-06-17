@@ -413,7 +413,7 @@ def main():
                     process_cat.communicate(timeout=60)
                     raise Exception("npm install error with three times, prebuilts download exit")
         retry_times += 1
-    _node_modules_copy(node_modules_copy_config, args.code_dir, args.enable_symlink)
+    # _node_modules_copy(node_modules_copy_config, args.code_dir, args.enable_symlink)
     if install_config:
         _install(install_config, args.code_dir)
 
