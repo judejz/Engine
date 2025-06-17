@@ -124,7 +124,6 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_scrollbar_ffi.cpp",
       # "interfaces/cj_ffi/cj_search_ffi.cpp",
       # "interfaces/cj_ffi/cj_select_ffi.cpp",
-      # "interfaces/cj_ffi/cj_shape_ffi.cpp",
       # "interfaces/cj_ffi/cj_span_ffi.cpp",
       # "interfaces/cj_ffi/cj_stack_ffi.cpp",
       # "interfaces/cj_ffi/cj_tab_ffi.cpp",
@@ -264,6 +263,11 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_menu_item_group_ffi.cpp",
     ]
 
+    if (defined(shape_components_support) && shape_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_shape_ffi.cpp",
+      ]
+    }
     if (defined(sidebar_components_support) && sidebar_components_support) {
       sources += [
         # "interfaces/cj_ffi/cj_side_bar_container_ffi.cpp",
