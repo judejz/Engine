@@ -105,8 +105,6 @@ template("cj_frontend_source_set") {
       "interfaces/cj_ffi/cj_interactable_view_ffi.cpp", # [TODO] support pixelMap
       # "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
       # "interfaces/cj_ffi/cj_line_ffi.cpp",
-      # "interfaces/cj_ffi/cj_loading_progress_ffi.cpp",
-      # "interfaces/cj_ffi/cj_marquee_ffi.cpp",
       "interfaces/cj_ffi/cj_native_view_ffi.cpp",
       # "interfaces/cj_ffi/cj_navigation_ffi.cpp",
       # "interfaces/cj_ffi/cj_navigator_ffi.cpp",
@@ -216,6 +214,16 @@ template("cj_frontend_source_set") {
       ]
     }
 
+    if (defined(loading_process_components_support) && loading_process_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_loading_progress_ffi.cpp",
+      ]
+    }
+    if (defined(marquee_components_support) && marquee_components_support) {
+      sources += [
+        # "interfaces/cj_ffi/cj_marquee_ffi.cpp",
+      ]
+    }
     if (defined(picker_components_support) && picker_components_support) {
       sources += [
         # "interfaces/cj_ffi/cj_datepicker_ffi.cpp",

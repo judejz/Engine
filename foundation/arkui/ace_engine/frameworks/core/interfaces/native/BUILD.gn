@@ -38,7 +38,6 @@ template("ace_core_interfaces_native_node") {
       "node/column_modifier.cpp",
       "node/column_split_modifier.cpp",
       "node/common_shape_modifier.cpp",
-      "node/custom_dialog_model.cpp",
       "node/divider_modifier.cpp",
       "node/drag_adapter_impl.cpp",
       "node/extension_companion_node.cpp",
@@ -48,7 +47,6 @@ template("ace_core_interfaces_native_node") {
       "node/hyperlink_modifier.cpp",
       "node/image_animator_modifier.cpp",
       "node/line_modifier.cpp",
-      "node/marquee_modifier.cpp",
       "node/menu_item_modifier.cpp",
       "node/menu_modifier.cpp",
       "node/nav_destination_modifier.cpp",
@@ -71,7 +69,6 @@ template("ace_core_interfaces_native_node") {
       "node/node_list_item_group_modifier.cpp",
       "node/node_list_item_modifier.cpp",
       "node/node_list_modifier.cpp",
-      "node/node_loading_progress_modifier.cpp",
       "node/node_modifiers.cpp",
       "node/node_refresh_modifier.cpp",
       "node/node_relative_container_modifier.cpp",
@@ -132,6 +129,11 @@ template("ace_core_interfaces_native_node") {
         "node/data_panel_modifier.cpp",
       ]
     }
+    if (defined(dialog_components_support) && dialog_components_support) {
+      sources += [
+        "node/custom_dialog_model.cpp",
+      ]
+    }
     if (defined(gauge_components_support) && gauge_components_support) {
       sources += [
         "node/gauge_modifier.cpp",
@@ -143,6 +145,16 @@ template("ace_core_interfaces_native_node") {
         "node/grid_item_modifier.cpp",
         "node/grid_modifier.cpp",
         "node/grid_row_modifier.cpp",
+      ]
+    }
+    if (defined(loading_process_components_support) && loading_process_components_support) {
+      sources += [
+        "node/node_loading_progress_modifier.cpp",
+      ]
+    }
+    if (defined(marquee_components_support) && marquee_components_support) {
+      sources += [
+        "node/marquee_modifier.cpp",
       ]
     }
     if (defined(picker_components_support) && picker_components_support) {
