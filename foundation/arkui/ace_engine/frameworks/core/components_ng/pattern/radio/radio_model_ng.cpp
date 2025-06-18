@@ -24,6 +24,26 @@
 #include "core/components_ng/pattern/stage/page_event_hub.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace OHOS::Ace {
+
+RadioModel* RadioModel::GetInstance()
+{
+#ifdef NG_BUILD
+    static NG::RadioModelNG instance;
+    return &instance;
+#else
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::RadioModelNG instance;
+        return &instance;
+    } else {
+        static Framework::RadioModelImpl instance;
+        return &instance;
+    }
+#endif
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 
 void RadioModelNG::Create(const std::optional<std::string>& value, const std::optional<std::string>& group,
