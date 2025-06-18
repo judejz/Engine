@@ -22,32 +22,44 @@ using namespace OHOS::Ace;
 extern "C" {
 void FfiOHOSAceFrameworkGridItemCreate()
 {
+#ifdef GRID_SUPPORTED
     NG::GridItemStyle style {};
     GridItemModel::GetInstance()->Create(style);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridItemSetColumnStart(int32_t columnStart)
 {
+#ifdef GRID_SUPPORTED
     GridItemModel::GetInstance()->SetColumnStart(columnStart);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridItemSetColumnEnd(int32_t columnEnd)
 {
+#ifdef GRID_SUPPORTED
     GridItemModel::GetInstance()->SetColumnEnd(columnEnd);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridItemSetRowStart(int32_t rowStart)
 {
+#ifdef GRID_SUPPORTED
     GridItemModel::GetInstance()->SetRowStart(rowStart);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridItemSetRowEnd(int32_t rowEnd)
 {
+#ifdef GRID_SUPPORTED
     GridItemModel::GetInstance()->SetRowEnd(rowEnd);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridItemForceRebuild(bool forceRebuild)
 {
+#ifdef GRID_SUPPORTED
     GridItemModel::GetInstance()->SetForceRebuild(forceRebuild);
+#endif
 }
 }

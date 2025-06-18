@@ -48,7 +48,6 @@ foreach(item, ace_platforms) {
   }
   engine_config = item.config
   support_engines = []
-  support_engines = engine_config.js_engines
   foreach(engine, support_engines) {
     js_pa_engine("js_pa_engine_${engine.engine_name}_$platform") {
       platform = item.name

@@ -736,6 +736,7 @@ void OverlayManager::ContextMenuSwitchDragPreviewAnimation(const RefPtr<NG::Fram
 
 void OverlayManager::PostDialogFinishEvent(const WeakPtr<FrameNode>& nodeWk)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "post dialog finish event enter");
     auto context = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
@@ -753,10 +754,12 @@ void OverlayManager::PostDialogFinishEvent(const WeakPtr<FrameNode>& nodeWk)
             overlayManager->OnDialogCloseEvent(node);
         },
         TaskExecutor::TaskType::UI, "ArkUIOverlayDialogCloseEvent");
+#endif
 }
 
 void OverlayManager::FireDialogAutoSave(const RefPtr<FrameNode>& ContainerNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "fire dialog auto save enter");
     CHECK_NULL_VOID(ContainerNode);
     if (!ContainerNode->NeedRequestAutoSave()) {
@@ -769,10 +772,12 @@ void OverlayManager::FireDialogAutoSave(const RefPtr<FrameNode>& ContainerNode)
         currentId = SubwindowManager::GetInstance()->GetParentContainerId(Container::CurrentId());
     }
     container->RequestAutoSave(ContainerNode, nullptr, nullptr, currentId);
+#endif
 }
 
 void OverlayManager::OnDialogCloseEvent(const RefPtr<FrameNode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "on dialog close event enter");
     CHECK_NULL_VOID(node);
 
@@ -812,10 +817,12 @@ void OverlayManager::OnDialogCloseEvent(const RefPtr<FrameNode>& node)
     if (container->IsDialogContainer() || isShowInSubWindow) {
         SubwindowManager::GetInstance()->HideDialogSubWindow(currentId);
     }
+#endif
 }
 
 void OverlayManager::OpenDialogAnimation(const RefPtr<FrameNode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "open dialog animation");
     CHECK_NULL_VOID(node);
     auto pipeline = PipelineContext::GetCurrentContext();
@@ -873,10 +880,12 @@ void OverlayManager::OpenDialogAnimation(const RefPtr<FrameNode>& node)
                            : theme->GetAnimationDurationIn());
     ctx->ScaleAnimation(option, theme->GetScaleStart(), theme->GetScaleEnd());
     node->OnAccessibilityEvent(AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
+#endif
 }
 
 void OverlayManager::CloseDialogAnimation(const RefPtr<FrameNode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog animation");
     CHECK_NULL_VOID(node);
     auto pipeline = PipelineContext::GetCurrentContext();
@@ -922,10 +931,12 @@ void OverlayManager::CloseDialogAnimation(const RefPtr<FrameNode>& node)
     ctx->ScaleAnimation(option, theme->GetScaleEnd(), theme->GetScaleStart());
     // start animation immediately
     pipeline->RequestFrame();
+#endif
 }
 
 void OverlayManager::SetDialogTransitionEffect(const RefPtr<FrameNode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "set dialog transition");
     CHECK_NULL_VOID(node);
     auto root = rootNodeWeak_.Upgrade();
@@ -958,10 +969,12 @@ void OverlayManager::SetDialogTransitionEffect(const RefPtr<FrameNode>& node)
     root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
     BlurLowerNode(node);
     node->OnAccessibilityEvent(AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
+#endif
 }
 
 void OverlayManager::CloseDialogMatchTransition(const RefPtr<FrameNode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog match transition");
     CHECK_NULL_VOID(node);
     SafeAreaExpandOpts opts = { .type = SAFE_AREA_TYPE_KEYBOARD };
@@ -994,6 +1007,7 @@ void OverlayManager::CloseDialogMatchTransition(const RefPtr<FrameNode>& node)
         overlayManager->PostDialogFinishEvent(nodeWk);
         dialogPattern->CallDialogDidDisappearCallback();
     }
+#endif
 }
 
 void OverlayManager::SetContainerButtonEnable(bool isEnabled)
@@ -1473,6 +1487,7 @@ void OverlayManager::ClearToast()
     }
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 void OverlayManager::ShowPopupAnimation(const RefPtr<FrameNode>& popupNode)
 {
     auto popupPattern = popupNode->GetPattern<BubblePattern>();
@@ -1527,10 +1542,12 @@ void OverlayManager::HidePopupAnimation(const RefPtr<FrameNode>& popupNode, cons
         popupPattern->StartExitingAnimation(finish);
     }
 }
+#endif
 
 void OverlayManager::ShowPopup(int32_t targetId, const PopupInfo& popupInfo,
     const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show popup enter");
     popupMap_[targetId] = popupInfo;
     if (!popupInfo.markNeedUpdate) {
@@ -1556,6 +1573,7 @@ void OverlayManager::ShowPopup(int32_t targetId, const PopupInfo& popupInfo,
     } else {
         MountPopup(targetId, popupInfo, std::move(onWillDismiss), interactiveDismiss);
     }
+#endif
 }
 
 bool OverlayManager::UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo)
@@ -1569,6 +1587,7 @@ bool OverlayManager::UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo
     return true;
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 void OverlayManager::MountPopup(int32_t targetId, const PopupInfo& popupInfo,
     const std::function<void(int32_t)>&& onWillDismiss, bool interactiveDismiss)
 {
@@ -1651,9 +1670,11 @@ void OverlayManager::SetPopupHotAreas(RefPtr<FrameNode> popupNode)
         subWindowMgr->SetHotAreas(rects, popupId, popupPattern->GetContainerId());
     }
 }
+#endif
 
 void OverlayManager::HidePopup(int32_t targetId, const PopupInfo& popupInfo)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup enter");
     popupMap_[targetId] = popupInfo;
     if (!popupInfo.markNeedUpdate) {
@@ -1736,10 +1757,12 @@ void OverlayManager::HidePopup(int32_t targetId, const PopupInfo& popupInfo)
     RemovePixelMapAnimation(false, 0, 0);
     RemoveGatherNodeWithAnimation();
     RemoveFilter();
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::HidePopupWithoutAnimation(int32_t targetId, const PopupInfo& popupInfo)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide popup without animation enter");
     popupMap_[targetId] = popupInfo;
     CHECK_NULL_RETURN(popupInfo.markNeedUpdate, nullptr);
@@ -1767,6 +1790,7 @@ RefPtr<FrameNode> OverlayManager::HidePopupWithoutAnimation(int32_t targetId, co
     if (iter != rootChildren.end()) {
         return popupMap_[targetId].popupNode;
     }
+#endif
     return nullptr;
 }
 
@@ -1818,6 +1842,7 @@ void OverlayManager::RemoveIndexerPopup()
 
 void OverlayManager::HideCustomPopups()
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide custom popup enter");
     if (popupMap_.empty()) {
         return;
@@ -1847,8 +1872,10 @@ void OverlayManager::HideCustomPopups()
             }
         }
     }
+#endif
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 void OverlayManager::HideAllPopups()
 {
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "hide all popup enter");
@@ -1873,9 +1900,11 @@ void OverlayManager::HideAllPopups()
         }
     }
 }
+#endif
 
 void OverlayManager::ErasePopup(int32_t targetId)
 {
+#ifdef BUBBLE_POPUP_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "erase popup enter");
     auto it = popupMap_.find(targetId);
     if (it != popupMap_.end()) {
@@ -1894,6 +1923,7 @@ void OverlayManager::ErasePopup(int32_t targetId)
         rootNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
         popupMap_.erase(targetId);
     }
+#endif
 }
 
 void OverlayManager::DismissPopup()
@@ -2266,27 +2296,32 @@ void OverlayManager::CleanPopupInSubWindow()
 
 void OverlayManager::BeforeShowDialog(const RefPtr<FrameNode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "before show dialog");
     CHECK_NULL_VOID(node);
     if (dialogMap_.find(node->GetId()) != dialogMap_.end()) {
         return;
     }
     dialogMap_[node->GetId()] = node;
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::SetDialogMask(const DialogProperties& dialogProps)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     DialogProperties Maskarg;
     Maskarg.isMask = true;
     Maskarg.autoCancel = dialogProps.autoCancel;
     Maskarg.onWillDismiss = dialogProps.onWillDismiss;
     Maskarg.maskColor = dialogProps.maskColor;
     return ShowDialog(Maskarg, nullptr, false);
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::ShowDialog(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc, bool isRightToLeft)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog enter");
     RefPtr<UINode> customNode;
     // create custom builder content
@@ -2318,11 +2353,13 @@ RefPtr<FrameNode> OverlayManager::ShowDialog(
         Recorder::EventRecorder::Get().OnEvent(std::move(builder));
     }
     return dialog;
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::ShowDialogWithNode(
     const DialogProperties& dialogProps, const RefPtr<UINode>& customNode, bool isRightToLeft)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show dialog enter");
     CHECK_NULL_RETURN(customNode, nullptr);
     auto dialog = DialogView::CreateDialogNode(dialogProps, customNode);
@@ -2342,10 +2379,12 @@ RefPtr<FrameNode> OverlayManager::ShowDialogWithNode(
         Recorder::EventRecorder::Get().OnEvent(std::move(builder));
     }
     return dialog;
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::GetDialogNodeWithExistContent(const RefPtr<UINode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto iter = dialogMap_.begin();
     while (iter != dialogMap_.end()) {
         auto dialogNode = (*iter).second;
@@ -2357,12 +2396,14 @@ RefPtr<FrameNode> OverlayManager::GetDialogNodeWithExistContent(const RefPtr<UIN
         }
         iter++;
     }
+#endif
     return nullptr;
 }
 
 void OverlayManager::RegisterDialogLifeCycleCallback(
     const RefPtr<FrameNode>& dialog, const DialogProperties& dialogProps)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto dialogPattern = dialog->GetPattern<DialogPattern>();
     CHECK_NULL_VOID(dialogPattern);
     auto onDidAppearEvent = dialogProps.onDidAppear;
@@ -2373,10 +2414,12 @@ void OverlayManager::RegisterDialogLifeCycleCallback(
     dialogPattern->RegisterDialogWillAppearCallback(std::move(onWillAppearEvent));
     auto onWillDisappearEvent = dialogProps.onWillDisappear;
     dialogPattern->RegisterDialogWillDisappearCallback(std::move(onWillDisappearEvent));
+#endif
 }
 
 void OverlayManager::CustomDialogRecordEvent(const DialogProperties& dialogProps)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (Recorder::EventRecorder::Get().IsComponentRecordEnable()) {
         Recorder::EventParamsBuilder builder;
         builder
@@ -2386,6 +2429,7 @@ void OverlayManager::CustomDialogRecordEvent(const DialogProperties& dialogProps
             .SetExtra(Recorder::KEY_SUB_TITLE, dialogProps.subtitle);
         Recorder::EventRecorder::Get().OnEvent(std::move(builder));
     }
+#endif
 }
 
 RefPtr<UINode> OverlayManager::RebuildCustomBuilder(RefPtr<UINode>& contentNode)
@@ -2418,6 +2462,7 @@ RefPtr<UINode> OverlayManager::RebuildCustomBuilder(RefPtr<UINode>& contentNode)
 
 void OverlayManager::ReloadBuilderNodeConfig()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (dialogMap_.empty()) {
         return;
     }
@@ -2434,10 +2479,12 @@ void OverlayManager::ReloadBuilderNodeConfig()
         }
         iter++;
     }
+#endif
 }
 
 void OverlayManager::OpenCustomDialog(const DialogProperties& dialogProps, std::function<void(int32_t)> &&callback)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     RefPtr<UINode> customNode;
     bool showComponentContent = false;
     if (!callback) {
@@ -2486,10 +2533,12 @@ void OverlayManager::OpenCustomDialog(const DialogProperties& dialogProps, std::
     dialogCount_++;
     CustomDialogRecordEvent(dialogProps);
     return;
+#endif
 }
 
 void OverlayManager::CloseCustomDialog(const int32_t dialogId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto iter = dialogMap_.end();
     if (dialogId == -1) {
         int32_t tmpNodeId = -1;
@@ -2520,10 +2569,12 @@ void OverlayManager::CloseCustomDialog(const int32_t dialogId)
         CloseDialogInner(tmpDialog);
     }
     return;
+#endif
 }
 
 void OverlayManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::function<void(int32_t)> &&callback)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (!callback) {
         TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of CloseCustomDialog are incomplete because of no callback.");
         return;
@@ -2546,11 +2597,13 @@ void OverlayManager::CloseCustomDialog(const WeakPtr<NG::UINode>& node, std::fun
     }
 
     callback(ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);
+#endif
 }
 
 void OverlayManager::UpdateCustomDialog(
     const WeakPtr<NG::UINode>& node, const DialogProperties& dialogProps, std::function<void(int32_t)> &&callback)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (!callback) {
         TAG_LOGE(AceLogTag::ACE_OVERLAY, "Parameters of UpdateCustomDialog are incomplete because of no callback.");
         return;
@@ -2585,18 +2638,22 @@ void OverlayManager::UpdateCustomDialog(
     }
 
     callback(ERROR_CODE_DIALOG_CONTENT_NOT_FOUND);
+#endif
 }
 
 void OverlayManager::ShowCustomDialog(const RefPtr<FrameNode>& customNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show custom dialog enter");
     BeforeShowDialog(customNode);
     OpenDialogAnimation(customNode);
+#endif
 }
 
 void RegisterDialogCallback(
     const RefPtr<FrameNode>& node, std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     CHECK_NULL_VOID(node);
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -2613,18 +2670,21 @@ void RegisterDialogCallback(
         dialogPattern->RegisterDialogWillAppearCallback(std::move(willAppearEvent));
         dialogPattern->RegisterDialogWillDisappearCallback(std::move(willDisappearEvent));
     }
+#endif
 }
 
 void OverlayManager::ShowDateDialog(const DialogProperties& dialogProps, const DatePickerSettingData& settingData,
     std::map<std::string, NG::DialogEvent> dialogEvent, std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show date dialog enter");
     auto dialogNode = DatePickerDialogView::Show(
         dialogProps, std::move(settingData), buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
     RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
     BeforeShowDialog(dialogNode);
     OpenDialogAnimation(dialogNode);
+#endif
 }
 
 void OverlayManager::ShowTimeDialog(const DialogProperties& dialogProps, const TimePickerSettingData& settingData,
@@ -2632,12 +2692,14 @@ void OverlayManager::ShowTimeDialog(const DialogProperties& dialogProps, const T
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show time dialog enter");
     auto dialogNode = TimePickerDialogView::Show(dialogProps, settingData, buttonInfos, std::move(timePickerProperty),
         std::move(dialogEvent), std::move(dialogCancelEvent));
     RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
     BeforeShowDialog(dialogNode);
     OpenDialogAnimation(dialogNode);
+#endif
 }
 
 void OverlayManager::ShowTextDialog(const DialogProperties& dialogProps, const TextPickerSettingData& settingData,
@@ -2645,6 +2707,7 @@ void OverlayManager::ShowTextDialog(const DialogProperties& dialogProps, const T
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show text dialog enter");
     auto dialogNode = TextPickerDialogView::Show(
         dialogProps, settingData, buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
@@ -2656,22 +2719,26 @@ void OverlayManager::ShowTextDialog(const DialogProperties& dialogProps, const T
         builder.SetType("TextPickerDialog").SetEventType(Recorder::EventType::DIALOG_SHOW);
         Recorder::EventRecorder::Get().OnEvent(std::move(builder));
     }
+#endif
 }
 
 void OverlayManager::ShowCalendarDialog(const DialogProperties& dialogProps, const CalendarSettingData& settingData,
     std::map<std::string, NG::DialogEvent> dialogEvent, std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
     std::map<std::string, NG::DialogCancelEvent> dialogLifeCycleEvent, const std::vector<ButtonInfo>& buttonInfos)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "show calendar dialog enter");
     auto dialogNode = CalendarDialogView::Show(dialogProps, settingData,
         buttonInfos, std::move(dialogEvent), std::move(dialogCancelEvent));
     RegisterDialogCallback(dialogNode, std::move(dialogLifeCycleEvent));
     BeforeShowDialog(dialogNode);
     OpenDialogAnimation(dialogNode);
+#endif
 }
 
 void OverlayManager::PopModalDialog(int32_t maskId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "pop modal dialog enter");
     int32_t dialogId = -1;
     for (auto it = maskNodeIdMap_.begin(); it != maskNodeIdMap_.end(); it++) {
@@ -2696,16 +2763,19 @@ void OverlayManager::PopModalDialog(int32_t maskId)
             subOverlayManager->CloseDialog(it->second);
         }
     }
+#endif
 }
 
 void OverlayManager::RemoveDialogFromMap(const RefPtr<FrameNode>& node)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove dialog from map enter");
     CHECK_NULL_VOID(node);
     if (dialogMap_.find(node->GetId()) == dialogMap_.end()) {
         return;
     }
     dialogMap_.erase(node->GetId());
+#endif
 }
 
 void OverlayManager::RemoveMaskFromMap(const RefPtr<FrameNode>& dialogNode)
@@ -2720,6 +2790,7 @@ void OverlayManager::RemoveMaskFromMap(const RefPtr<FrameNode>& dialogNode)
 
 bool OverlayManager::DialogInMapHoldingFocus()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "dialog in map holding focus enter");
     if (dialogMap_.empty()) {
         return false;
@@ -2733,6 +2804,7 @@ bool OverlayManager::DialogInMapHoldingFocus()
         iter++;
     }
     return false;
+#endif
 }
 
 bool OverlayManager::HasModalPage()
@@ -2750,17 +2822,20 @@ bool OverlayManager::HasModalPage()
 
 RefPtr<FrameNode> OverlayManager::GetDialog(int32_t dialogId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "get dialog enter");
     for (auto it = dialogMap_.begin(); it != dialogMap_.end(); it++) {
         if (dialogId == it->second->GetId()) {
             return it->second;
         }
     }
+#endif
     return nullptr;
 }
 
 void OverlayManager::CloseDialog(const RefPtr<FrameNode>& dialogNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "close dialog enter");
     DeleteDialogHotAreas(dialogNode);
     auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
@@ -2796,10 +2871,12 @@ void OverlayManager::CloseDialog(const RefPtr<FrameNode>& dialogNode)
         }
     }
     CloseDialogInner(dialogNode);
+#endif
 }
 
 void OverlayManager::DeleteDialogHotAreas(const RefPtr<FrameNode>& dialogNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto dialogLayoutProp = AceType::DynamicCast<DialogLayoutProperty>(dialogNode->GetLayoutProperty());
     CHECK_NULL_VOID(dialogLayoutProp);
     if (dialogLayoutProp->GetShowInSubWindowValue(false)) {
@@ -2813,10 +2890,12 @@ void OverlayManager::DeleteDialogHotAreas(const RefPtr<FrameNode>& dialogNode)
         SubwindowManager::GetInstance()->DeleteHotAreas(currentId, dialogNode->GetId());
         SubwindowManager::GetInstance()->HideDialogSubWindow(currentId);
     }
+#endif
 }
 
 void OverlayManager::CloseDialogInner(const RefPtr<FrameNode>& dialogNode)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     RemoveDialogFromMap(dialogNode);
     if (dialogNode->IsRemoving()) {
         // already in close animation
@@ -2855,10 +2934,12 @@ void OverlayManager::CloseDialogInner(const RefPtr<FrameNode>& dialogNode)
         SetContainerButtonEnable(true);
     }
     CallOnHideDialogCallback();
+#endif
 }
 
 bool OverlayManager::RemoveDialog(const RefPtr<FrameNode>& overlay, bool isBackPressed, bool isPageRouter)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     TAG_LOGD(AceLogTag::ACE_OVERLAY, "remove dialog enter");
     if (overlay->IsRemoving()) {
         return false;
@@ -2875,8 +2956,10 @@ bool OverlayManager::RemoveDialog(const RefPtr<FrameNode>& overlay, bool isBackP
         SetBackPressEvent(nullptr);
     }
     return true;
+#endif
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 bool OverlayManager::PopupInteractiveDismiss(const RefPtr<FrameNode>& overlay)
 {
     auto bubblePattern = overlay->GetPattern<BubblePattern>();
@@ -2917,6 +3000,7 @@ bool OverlayManager::RemoveBubble(const RefPtr<FrameNode>& overlay)
     }
     return false;
 }
+#endif
 
 bool OverlayManager::RemoveMenu(const RefPtr<FrameNode>& overlay)
 {
@@ -2961,6 +3045,7 @@ int32_t OverlayManager::RemoveOverlayCommon(const RefPtr<NG::UINode>& rootNode, 
     CHECK_EQUAL_RETURN(overlay->GetTag(), V2::OVERLAY_ETS_TAG, OVERLAY_EXISTS);
     CHECK_EQUAL_RETURN(overlay->GetTag(), V2::ATOMIC_SERVICE_ETS_TAG, OVERLAY_EXISTS);
     // close dialog with animation
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (InstanceOf<DialogPattern>(pattern)) {
         if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && isPageRouter) {
             return OVERLAY_EXISTS;
@@ -2977,9 +3062,12 @@ int32_t OverlayManager::RemoveOverlayCommon(const RefPtr<NG::UINode>& rootNode, 
         }
         return RemoveDialog(overlay, isBackPressed, isPageRouter) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
+#endif
+#ifdef BUBBLE_POPUP_SUPPORTED
     if (InstanceOf<BubblePattern>(pattern)) {
         return RemoveBubble(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
+#endif
     if (InstanceOf<MenuWrapperPattern>(pattern)) {
         return RemoveMenu(overlay) ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
@@ -3067,11 +3155,13 @@ int32_t OverlayManager::ExceptComponent(const RefPtr<NG::UINode>& rootNode, RefP
     bool isBackPressed, bool isPageRouter)
 {
     auto pattern = overlay->GetPattern();
+#ifdef VIDEO_SUPPORTED
     if (InstanceOf<VideoFullScreenPattern>(pattern)) {
         auto videoPattern = DynamicCast<VideoFullScreenPattern>(pattern);
         CHECK_NULL_RETURN(videoPattern, OVERLAY_EXISTS);
         return videoPattern->ExitFullScreen() ? OVERLAY_REMOVE : OVERLAY_EXISTS;
     }
+#endif
     // OVERLAY_REMOVE if popup was removed, OVERLAY_NOTHING if not handle it
     if (overlay->GetTag() == V2::SHEET_WRAPPER_TAG) {
         return WebBackward(overlay);
@@ -3446,6 +3536,7 @@ bool OverlayManager::SheetPageExitProcess(const RefPtr<FrameNode>& topModalNode)
     return true;
 }
 
+#ifdef BUBBLE_POPUP_SUPPORTED
 bool OverlayManager::RemovePopupInSubwindow(const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay,
     const RefPtr<UINode>& rootNode)
 {
@@ -3483,6 +3574,7 @@ bool OverlayManager::RemovePopupInSubwindow(const RefPtr<Pattern>& pattern, cons
     }
     return false;
 }
+#endif
 
 bool OverlayManager::RemoveOverlayInSubwindow()
 {
@@ -6169,8 +6261,10 @@ bool OverlayManager::isMaskNode(int32_t maskId)
 
 int32_t OverlayManager::GetMaskNodeIdWithDialogId(int32_t dialogId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto iter = maskNodeIdMap_.find(dialogId);
     return (iter == maskNodeIdMap_.end()) ? -1 : iter->second;
+#endif
 }
 
 void OverlayManager::MountGatherNodeToRootNode(const RefPtr<FrameNode>& frameNode,
@@ -6435,8 +6529,10 @@ void OverlayManager::DumpOverlayInfo() const
     DumpLog::GetInstance().Print("----------MenuMapInfo----------");
     DumpMapInfo(menuMap_, "MenuMap");
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     DumpLog::GetInstance().Print("----------DialogMapInfo----------");
     DumpMapInfo(dialogMap_, "DialogMap", false);
+#endif
 
     DumpLog::GetInstance().Print("----------CustomPopupMapInfo----------");
     DumpMapInfo(customPopupMap_, "CustomPopupMap");
@@ -6594,6 +6690,7 @@ std::string OverlayManager::GetMapNodeLog(const RefPtr<FrameNode>& node, bool ha
 
 void OverlayManager::OnUIExtensionWindowSizeChange()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     for (auto iter = dialogMap_.begin(); iter != dialogMap_.end(); iter++) {
         auto dialogNode = (*iter).second;
         CHECK_NULL_VOID(dialogNode);
@@ -6602,6 +6699,7 @@ void OverlayManager::OnUIExtensionWindowSizeChange()
         dialogPattern->InitHostWindowRect();
         dialogNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
     }
+#endif
 }
 
 void OverlayManager::MountToParentWithService(const RefPtr<UINode>& rootNode, const RefPtr<FrameNode>& node)

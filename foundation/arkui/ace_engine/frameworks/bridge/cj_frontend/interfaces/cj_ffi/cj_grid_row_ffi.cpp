@@ -22,6 +22,7 @@
 
 using namespace OHOS::Ace;
 
+#ifdef GRID_SUPPORTED
 namespace {
 constexpr size_t MAX_NUMBER_BREAKPOINT = 6;
 
@@ -158,15 +159,19 @@ V2::GridRowDirection ParserDirection(int32_t direction)
     return static_cast<V2::GridRowDirection>(direction);
 }
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkGridRowCreate()
 {
+#ifdef GRID_SUPPORTED
     GridRowModel::GetInstance()->Create();
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowCreateWithFloat64Int32(GridRowCreateWithFloat64Int32 createOption)
 {
+#ifdef GRID_SUPPORTED
     auto parsedColumns = ParserColumns(createOption.columns);
     auto parsedGutter =
         ParserGutter(Dimension(createOption.gutterValue, static_cast<DimensionUnit>(createOption.gutterUnit)));
@@ -174,10 +179,12 @@ void FfiOHOSAceFrameworkGridRowCreateWithFloat64Int32(GridRowCreateWithFloat64In
         ParserBreakpoints(createOption.breakpointVals, createOption.breakpointUnits, createOption.breakpointReference);
     auto parsedDirection = ParserDirection(createOption.direction);
     GridRowModel::GetInstance()->Create(parsedColumns, parsedGutter, parsedBreakpoints, parsedDirection);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowCreateWithFloat64ColumnOption(GridRowCreateWithFloat64ColumnOption createOption)
 {
+#ifdef GRID_SUPPORTED
     auto parsedColumns = ParserColumns(createOption.columns);
     auto parsedGutter =
         ParserGutter(Dimension(createOption.gutterValue, static_cast<DimensionUnit>(createOption.gutterUnit)));
@@ -186,11 +193,13 @@ void FfiOHOSAceFrameworkGridRowCreateWithFloat64ColumnOption(GridRowCreateWithFl
     auto parsedDirection = ParserDirection(createOption.direction);
 
     GridRowModel::GetInstance()->Create(parsedColumns, parsedGutter, parsedBreakpoints, parsedDirection);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowCreateWithFloat64OptionColumnOption(
     GridRowCreateWithFloat64OptionColumnOption createOption)
 {
+#ifdef GRID_SUPPORTED
     auto parsedColumns = ParserColumns(createOption.columns);
     auto parsedGutter = ParserGutter(createOption.x, createOption.xUnit, createOption.y, createOption.yUnit);
     auto parsedBreakpoints =
@@ -198,10 +207,12 @@ void FfiOHOSAceFrameworkGridRowCreateWithFloat64OptionColumnOption(
     auto parsedDirection = ParserDirection(createOption.direction);
 
     GridRowModel::GetInstance()->Create(parsedColumns, parsedGutter, parsedBreakpoints, parsedDirection);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowCreateWithSizeOptionColumnOption(GridRowCreateWithSizeOptionColumnOption createOption)
 {
+#ifdef GRID_SUPPORTED
     auto parsedColumns = ParserColumns(createOption.columns);
     auto parsedGutter = ParserGutter(createOption.x, createOption.y);
     auto parsedBreakpoints =
@@ -209,10 +220,12 @@ void FfiOHOSAceFrameworkGridRowCreateWithSizeOptionColumnOption(GridRowCreateWit
     auto parsedDirection = ParserDirection(createOption.direction);
 
     GridRowModel::GetInstance()->Create(parsedColumns, parsedGutter, parsedBreakpoints, parsedDirection);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowCreateWithFloat64OptionInt32(GridRowCreateWithFloat64OptionInt32 createOption)
 {
+#ifdef GRID_SUPPORTED
     auto parsedColumns = ParserColumns(createOption.columns);
     auto parsedGutter = ParserGutter(createOption.x, createOption.xUnit, createOption.y, createOption.yUnit);
     auto parsedBreakpoints =
@@ -220,10 +233,12 @@ void FfiOHOSAceFrameworkGridRowCreateWithFloat64OptionInt32(GridRowCreateWithFlo
     auto parsedDirection = ParserDirection(createOption.direction);
 
     GridRowModel::GetInstance()->Create(parsedColumns, parsedGutter, parsedBreakpoints, parsedDirection);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowCreateWithSizeOptionInt32(GridRowCreateWithSizeOptionInt32 createOption)
 {
+#ifdef GRID_SUPPORTED
     auto parsedColumns = ParserColumns(createOption.columns);
     auto parsedGutter = ParserGutter(createOption.x, createOption.y);
     auto parsedBreakpoints =
@@ -231,23 +246,29 @@ void FfiOHOSAceFrameworkGridRowCreateWithSizeOptionInt32(GridRowCreateWithSizeOp
     auto parsedDirection = ParserDirection(createOption.direction);
 
     GridRowModel::GetInstance()->Create(parsedColumns, parsedGutter, parsedBreakpoints, parsedDirection);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowSetHeight(double height, int32_t heightUnit)
 {
+#ifdef GRID_SUPPORTED
     FfiOHOSAceFrameworkViewAbstractSetHeight(height, heightUnit);
     GridRowModel::GetInstance()->SetHeight();
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowBreakpointEvent(void (*callback)(const char*))
 {
+#ifdef GRID_SUPPORTED
     auto onHover = CJLambda::Create(callback);
     auto onBreakpointChange = [func = std::move(onHover)](const std::string& value) { func(value.c_str()); };
     GridRowModel::GetInstance()->SetOnBreakPointChange(onBreakpointChange);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridRowAlignItem(int32_t alignItem)
 {
+#ifdef GRID_SUPPORTED
     if (alignItem == static_cast<int32_t>(FlexAlign::FLEX_START) ||
         alignItem == static_cast<int32_t>(FlexAlign::FLEX_END) ||
         alignItem == static_cast<int32_t>(FlexAlign::CENTER) || alignItem == static_cast<int32_t>(FlexAlign::STRETCH)) {
@@ -255,5 +276,6 @@ void FfiOHOSAceFrameworkGridRowAlignItem(int32_t alignItem)
     } else if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)) {
         GridRowModel::GetInstance()->SetAlignItems(FlexAlign::FLEX_START);
     }
+#endif
 }
 }

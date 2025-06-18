@@ -408,12 +408,16 @@ void DialogLayoutAlgorithm::ComputeInnerLayoutParam(LayoutConstraintF& innerLayo
 double DialogLayoutAlgorithm::GetMaxWidthBasedOnGridType(
     const RefPtr<GridColumnInfo>& info, GridSizeType type, DeviceType deviceType)
 {
+#ifdef GRID_SUPPORTED
     auto parentColumns = info->GetParent()->GetColumns();
     if (gridCount_ >= 0) {
         return info->GetWidth(std::min(gridCount_, parentColumns));
     }
 
     return info->GetWidth(std::min(GetDeviceColumns(type, deviceType), parentColumns));
+#else
+    return 0.0;
+#endif
 }
 
 int32_t DialogLayoutAlgorithm::GetDeviceColumns(GridSizeType type, DeviceType deviceType)

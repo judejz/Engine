@@ -23,6 +23,7 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
+#ifdef SLIDER_SUPPORTED
 namespace {
 const std::vector<Axis> AXIS = { Axis::VERTICAL, Axis::HORIZONTAL };
 /*
@@ -34,10 +35,12 @@ const std::vector<SliderModel::SliderMode> SLIDER_MODES_NG = { SliderModel::Slid
     SliderModel::SliderMode::INSET };
 
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkSliderCreate(CJSliderCreate value)
 {
+#ifdef SLIDER_SUPPORTED
     if (!Utils::CheckParamsValid(value.style, SLIDER_MODES_NG.size())) {
         LOGE("invalid value for slider style");
         return;
@@ -51,55 +54,74 @@ void FfiOHOSAceFrameworkSliderCreate(CJSliderCreate value)
     SliderModel::GetInstance()->SetSliderMode(SLIDER_MODES_NG[value.style]);
     SliderModel::GetInstance()->SetDirection(AXIS[value.direction]);
     SliderModel::GetInstance()->SetReverse(value.reverse);
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderBlockColor(uint32_t color)
 {
+#ifdef SLIDER_SUPPORTED
     SliderModel::GetInstance()->SetBlockColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderTrackColor(uint32_t color)
 {
+#ifdef SLIDER_SUPPORTED
     SliderModel::GetInstance()->SetTrackBackgroundColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderSelectedColor(uint32_t color)
 {
+#ifdef SLIDER_SUPPORTED
     SliderModel::GetInstance()->SetSelectColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderShowSteps(bool isShow)
 {
+#ifdef SLIDER_SUPPORTED
     SliderModel::GetInstance()->SetShowSteps(isShow);
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderShowTips(bool isShow)
 {
+#ifdef SLIDER_SUPPORTED
     std::optional<std::string> none;
     SliderModel::GetInstance()->SetShowTips(isShow, none);
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderTrackThickness(double value, int32_t unit)
 {
+#ifdef SLIDER_SUPPORTED
     Dimension width(value, static_cast<DimensionUnit>(unit));
     if (LessNotEqual(value, 0.0)) {
         return;
     }
     SliderModel::GetInstance()->SetThickness(width);
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderMaxLabel(double value)
 {
+#ifdef SLIDER_SUPPORTED
     SliderModel::GetInstance()->SetMaxLabel(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderMinLabel(double value)
 {
+#ifdef SLIDER_SUPPORTED
     SliderModel::GetInstance()->SetMinLabel(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkSliderOnChange(void (*callback)(double value, int32_t mode))
 {
+#ifdef SLIDER_SUPPORTED
     SliderModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+#endif
 }
 }

@@ -522,6 +522,7 @@ void OptionPattern::SetAccessibilityAction()
 
 float OptionPattern::GetSelectOptionWidth()
 {
+#ifdef GRID_SUPPORTED
     RefPtr<GridColumnInfo> columnInfo = GridSystemManager::GetInstance().GetInfoByType(GridColumnType::MENU);
     auto parent = columnInfo->GetParent();
     CHECK_NULL_RETURN(parent, MIN_OPTION_WIDTH.ConvertToPx());
@@ -545,5 +546,8 @@ float OptionPattern::GetSelectOptionWidth()
     }
 
     return finalWidth;
+#else
+    return MIN_OPTION_WIDTH.ConvertToPx();
+#endif
 }
 } // namespace OHOS::Ace::NG

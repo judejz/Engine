@@ -27,16 +27,19 @@ using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 namespace {
 const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, DialogAlignment::CENTER,
     DialogAlignment::BOTTOM, DialogAlignment::DEFAULT, DialogAlignment::TOP_START, DialogAlignment::TOP_END,
     DialogAlignment::CENTER_START, DialogAlignment::CENTER_END, DialogAlignment::BOTTOM_START,
     DialogAlignment::BOTTOM_END };
 }
+#endif
 
 namespace OHOS::Ace::Framework {
 NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogControllerOptions options) : FFIData()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     cancelFunction_ = CJLambda::Create(options.cancel);
     auto onCancel = [cjCallback = cancelFunction_, node = frameNode]() {
@@ -96,10 +99,12 @@ NativeCustomDialogController::NativeCustomDialogController(NativeCustomDialogCon
     dialogProperties_.isShowInSubWindow = options.showInSubWindow;
 #endif
     refself_ = this;
+#endif
 }
 
 void NativeCustomDialogController::OpenDialog()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (!builderFunction_) {
         return;
     }
@@ -146,10 +151,12 @@ void NativeCustomDialogController::OpenDialog()
         dialogs_, pending_, isShown_, std::move(cancelTask), std::move(buildFunc), dialogComponent_, customDialog_,
         dialogOperation_);
     return;
+#endif
 }
 
 void NativeCustomDialogController::CloseDialog()
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     if (ownerView_ == nullptr) {
         return;
     }
@@ -168,18 +175,22 @@ void NativeCustomDialogController::CloseDialog()
 
     CustomDialogControllerModel::GetInstance()->SetCloseDialog(dialogProperties_, AccessibilityManager::WeakClaim(this),
         dialogs_, pending_, isShown_, std::move(cancelTask), dialogComponent_, customDialog_, dialogOperation_);
+#endif
 }
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
 int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControllerOptions options)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto controller = FFIData::Create<NativeCustomDialogController>(options);
     return controller->GetID();
+#endif
 }
 
 void FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId, void (*builder)())
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto nativeController = FFIData::GetData<NativeCustomDialogController>(controllerId);
     if (nativeController != nullptr) {
         auto builderFunction = CJLambda::Create(builder);
@@ -187,10 +198,12 @@ void FfiOHOSAceFrameworkCustomDialogControllerSetBuilder(int64_t controllerId, v
     } else {
         LOGE("CustomDialog: invalid CustomDialogController id");
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCustomDialogControllerBindView(int64_t controllerId, int64_t nativeViewId)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto nativeView = FFIData::GetData<NativeView>(nativeViewId);
     if (!nativeView) {
         LOGE("FfiOHOSAceFrameworkCustomDialogControllerBindView: invalid nativeView id");
@@ -203,25 +216,30 @@ void FfiOHOSAceFrameworkCustomDialogControllerBindView(int64_t controllerId, int
     } else {
         LOGE("FfiOHOSAceFrameworkCustomDialogControllerBindView: invalid CustomDialogController id");
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCustomDialogControllerOpen(int64_t id)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto nativeController = FFIData::GetData<NativeCustomDialogController>(id);
     if (nativeController != nullptr) {
         nativeController->OpenDialog();
     } else {
         LOGE("CustomDialog: invalid CustomDialogController id");
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCustomDialogControllerClose(int64_t id)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto nativeController = FFIData::GetData<NativeCustomDialogController>(id);
     if (nativeController != nullptr) {
         nativeController->CloseDialog();
     } else {
         LOGE("CustomDialog: invalid CustomDialogController id");
     }
+#endif
 }
 }

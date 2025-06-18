@@ -26,59 +26,77 @@ using namespace OHOS::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkCounterCreate()
 {
+#ifdef COUNTER_SUPPORTED
     CounterModel::GetInstance()->Create();
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetWidth(double value, int32_t unit)
 {
+#ifdef COUNTER_SUPPORTED
     Dimension dValue(value, static_cast<DimensionUnit>(unit));
     if (LessNotEqual(dValue.Value(), 0.0)) {
         dValue.SetValue(0.0);
     }
     CounterModel::GetInstance()->SetWidth(dValue);
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetHeight(double value, int32_t unit)
 {
+#ifdef COUNTER_SUPPORTED
     Dimension dValue(value, static_cast<DimensionUnit>(unit));
     if (LessNotEqual(dValue.Value(), 0.0)) {
         dValue.SetValue(0.0);
     }
     CounterModel::GetInstance()->SetHeight(dValue);
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef COUNTER_SUPPORTED
     FfiOHOSAceFrameworkCounterSetWidth(width, widthUnit);
     FfiOHOSAceFrameworkCounterSetHeight(height, heightUnit);
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetControlWidth(double value, int32_t unit)
 {
+#ifdef COUNTER_SUPPORTED
     Dimension dValue(value, static_cast<DimensionUnit>(unit));
     if (LessNotEqual(dValue.Value(), 0.0)) {
         dValue.SetValue(0.0);
     }
     CounterModel::GetInstance()->SetControlWidth(dValue);
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetStateChange(bool state)
 {
+#ifdef COUNTER_SUPPORTED
     CounterModel::GetInstance()->SetStateChange(state);
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetBackgroundColor(uint32_t color)
 {
+#ifdef COUNTER_SUPPORTED
     CounterModel::GetInstance()->SetBackgroundColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetOnInc(void (*callback)())
 {
+#ifdef COUNTER_SUPPORTED
     CounterModel::GetInstance()->SetOnInc(CJLambda::Create(callback));
+#endif
 }
 
 void FfiOHOSAceFrameworkCounterSetOnDec(void (*callback)())
 {
+#ifdef COUNTER_SUPPORTED
     CounterModel::GetInstance()->SetOnDec(CJLambda::Create(callback));
+#endif
 }
 }
