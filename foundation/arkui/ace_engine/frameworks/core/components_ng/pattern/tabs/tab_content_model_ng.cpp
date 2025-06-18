@@ -139,6 +139,7 @@ RefPtr<FrameNode> TabContentModelNG::CreateFrameNode(int32_t nodeId)
     auto pattern = frameNode->GetPattern<TabContentPattern>();
     CHECK_NULL_RETURN(pattern, nullptr);
     pattern->SetTabBar(text, "", std::nullopt, nullptr);
+    pattern->SetTabBarWithContent(nullptr);
     return frameNode;
 }
 
@@ -513,6 +514,14 @@ void TabContentModelNG::SetTabBar(const std::optional<std::string>& text, const 
     auto frameNodePattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<TabContentPattern>();
     CHECK_NULL_VOID(frameNodePattern);
     frameNodePattern->SetTabBar(text.value_or(""), icon.value_or(""), tabBarSymbol, std::move(builder));
+    frameNodePattern->SetTabBarWithContent(nullptr);
+}
+
+void TabContentModelNG::SetTabBarWithContent(const RefPtr<NG::UINode>& content)
+{
+    auto frameNodePattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<TabContentPattern>();
+    CHECK_NULL_VOID(frameNodePattern);
+    frameNodePattern->SetTabBarWithContent(content);
 }
 
 void TabContentModelNG::SetTabBarStyle(TabBarStyle tabBarStyle)
@@ -687,6 +696,7 @@ void TabContentModelNG::SetTabBarBuilder(FrameNode* node, TabBarBuilderFunc&& bu
     auto frameNodePattern = node->GetPattern<TabContentPattern>();
     CHECK_NULL_VOID(frameNodePattern);
     frameNodePattern->SetTabBar("", "", std::nullopt, std::move(builder));
+    frameNodePattern->SetTabBarWithContent(nullptr);
 }
 
 void TabContentModelNG::SetTabBarLabel(FrameNode* node, const std::string& label)
@@ -695,5 +705,6 @@ void TabContentModelNG::SetTabBarLabel(FrameNode* node, const std::string& label
     auto frameNodePattern = node->GetPattern<TabContentPattern>();
     CHECK_NULL_VOID(frameNodePattern);
     frameNodePattern->SetTabBar(label, "", std::nullopt, nullptr);
+    frameNodePattern->SetTabBarWithContent(nullptr);
 }
 } // namespace OHOS::Ace::NG
