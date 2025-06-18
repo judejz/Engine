@@ -135,6 +135,12 @@ manifest_data = {
             "name": "third_party_markupsafe",
             "remote": "openharmony",
             "revision": "OpenHarmony-5.0.0-Release"
+        },
+        {
+            "path": "third_party/libphonenumber",
+            "name": "third_party_libphonenumber",
+            "remote": "openharmony",
+            "revision": "OpenHarmony-5.0.0-Release"
         }
     ]
 }
