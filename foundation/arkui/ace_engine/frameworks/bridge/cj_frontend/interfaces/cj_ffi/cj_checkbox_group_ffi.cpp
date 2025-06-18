@@ -23,6 +23,7 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
+#ifdef CHECKBOX_SUPPORTED
 namespace {
 constexpr float CHECK_BOX_GROUP_MARK_SIZE_INVALID_VALUE = -1.0f;
 constexpr float CHECK_BOX_GROUP_MARK_WIDTH_INVALID_VALUE = 2.0f;
@@ -51,53 +52,69 @@ std::function<void(const BaseEventInfo* info)> FormatOnChangeFunction(void (*cal
     return result;
 }
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkCheckBoxGroupCreate(const char* name)
 {
+#ifdef CHECKBOX_SUPPORTED
     auto checkboxGroupName = std::optional<std::string>(name);
     CheckBoxGroupModel::GetInstance()->Create(checkboxGroupName);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSelectAll(bool value)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxGroupModel::GetInstance()->SetSelectAll(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetSelectedColor(uint32_t color)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxGroupModel::GetInstance()->SetSelectedColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetWidth(double width, uint32_t unit)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension value(width, static_cast<DimensionUnit>(unit));
 
     NG::ViewAbstract::SetWidth(NG::CalcLength(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetHeight(double height, uint32_t unit)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension value(height, static_cast<DimensionUnit>(unit));
 
     NG::ViewAbstract::SetHeight(NG::CalcLength(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetSize(double width, uint32_t widthUnit, double height, uint32_t heightUnit)
 {
+#ifdef CHECKBOX_SUPPORTED
     FfiOHOSAceFrameworkCheckBoxGroupSetWidth(width, widthUnit);
     FfiOHOSAceFrameworkCheckBoxGroupSetHeight(height, heightUnit);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetPadding(double padding, uint32_t unit)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension value(padding, static_cast<DimensionUnit>(unit));
 
     NG::ViewAbstract::SetPadding(NG::CalcLength(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetPaddings(CJEdge params)
 {
+#ifdef CHECKBOX_SUPPORTED
     Dimension top(params.top, static_cast<DimensionUnit>(params.topUnit));
     Dimension right(params.right, static_cast<DimensionUnit>(params.rightUnit));
     Dimension bottom(params.bottom, static_cast<DimensionUnit>(params.bottomUnit));
@@ -110,35 +127,45 @@ void FfiOHOSAceFrameworkCheckBoxGroupSetPaddings(CJEdge params)
     padding.left = NG::CalcLength(left);
 
     NG::ViewAbstract::SetPadding(padding);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetOnChange(void (*callback)(FFiCheckboxGroupResult info))
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxGroupModel::GetInstance()->SetOnChange(FormatOnChangeFunction(callback));
+#endif
 }
 
 void FfiCheckBoxGroupSetResponseRegion(CJResponseRegion value)
 {
+#ifdef CHECKBOX_SUPPORTED
     std::vector<DimensionRect> result;
     ParseCJResponseRegion(value, result);
     CheckBoxGroupModel::GetInstance()->SetResponseRegion(result);
+#endif
 }
 
 void FfiCheckBoxGroupSetResponseRegionArray(VectorStringPtr vecContent)
 {
+#ifdef CHECKBOX_SUPPORTED
     std::vector<DimensionRect> result;
     ParseVectorStringPtr(vecContent, result);
     CheckBoxGroupModel::GetInstance()->SetResponseRegion(result);
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetUnSelectedColor(uint32_t value)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxGroupModel::GetInstance()->SetUnSelectedColor(Color(value));
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetMark(
     uint32_t strokeColor, double size, int32_t sizeUnit, double strokeWidth, int32_t strokeWidthUnit)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxGroupModel::GetInstance()->SetCheckMarkColor(Color(strokeColor));
     Dimension sizeValue(size, static_cast<DimensionUnit>(sizeUnit));
     CalcDimension sizeVal = CalcDimension(sizeValue);
@@ -157,11 +184,14 @@ void FfiOHOSAceFrameworkCheckBoxGroupSetMark(
         CheckBoxGroupModel::GetInstance()->SetCheckMarkWidth(
             Dimension(CHECK_BOX_GROUP_MARK_WIDTH_INVALID_VALUE, DimensionUnit::VP));
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCheckBoxGroupSetCheckboxShape(int32_t value)
 {
+#ifdef CHECKBOX_SUPPORTED
     CheckBoxStyle curCheckBoxGroupStyle = static_cast<CheckBoxStyle>(value);
     CheckBoxGroupModel::GetInstance()->SetCheckboxGroupStyle(curCheckBoxGroupStyle);
+#endif
 }
 }

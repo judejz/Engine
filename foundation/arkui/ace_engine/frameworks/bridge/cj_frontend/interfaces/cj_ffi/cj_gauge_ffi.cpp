@@ -24,54 +24,73 @@
 
 using namespace OHOS::Ace;
 
+#ifdef GAUGE_SUPPORTED
 namespace {
 const std::string INDICATOR_DEFAULT = "default";
 const std::string INDICATOR_NULL = "null";
 }  // namespace
+#endif
 extern "C" {
 VectorColorStops FFICJCreateVectorColorStop(int64_t size)
 {
+#ifdef GAUGE_SUPPORTED
     LOGI("Create ColorStop Vector");
     return new std::vector<ColorStop>(size);
+#else
+    return nullptr;
+#endif
 }
 
 void FFICJVectorColorStopSetElement(VectorColorStops vec, int64_t index, ColorStop colorStop)
 {
+#ifdef GAUGE_SUPPORTED
     LOGI("ColorStop Vector Set Element");
     auto actualVec = reinterpret_cast<std::vector<ColorStop>*>(vec);
     (*actualVec)[index] = colorStop;
     LOGI("ColorStop Vector Set Element Success");
+#endif
 }
 
 void FFICJVectorColorStopDelete(VectorColorStops vec)
 {
+#ifdef GAUGE_SUPPORTED
     auto actualVec = reinterpret_cast<std::vector<ColorStop>*>(vec);
     delete actualVec;
+#endif
 }
 
 VecLinearGradientHandle FFICJCreateVectorGaugeLinearGradient(int64_t size)
 {
+#ifdef GAUGE_SUPPORTED
     LOGI("Create VectorGaugeLinearGradient Vector");
     return new std::vector<VectorColorStops>(size);
+#else
+    return nullptr;
+#endif
 }
 
 void FFICJVectorGaugeLinearGradientSetElement(
     VecLinearGradientHandle vec, int64_t index, VectorColorStops vectorColorStops)
 {
+#ifdef GAUGE_SUPPORTED
     LOGI("VectorGaugeLinearGradient Vector Set Element");
     auto actualVec = reinterpret_cast<std::vector<VectorColorStops>*>(vec);
     (*actualVec)[index] = vectorColorStops;
     LOGI("VectorGaugeLinearGradient Vector Set Element Success");
+#endif
 }
 
 void FFICJVectorGaugeLinearGradientDelete(VecLinearGradientHandle vec)
 {
+#ifdef GAUGE_SUPPORTED
     auto actualVec = reinterpret_cast<std::vector<VectorColorStops>*>(vec);
     delete actualVec;
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeCreate(double gaugeValue, double gaugeMin, double gaugeMax)
 {
+#ifdef GAUGE_SUPPORTED
     if (gaugeMin >= gaugeMax) {
         gaugeMin = NG::DEFAULT_MIN_VALUE;
         gaugeMax = NG::DEFAULT_MAX_VALUE;
@@ -81,25 +100,33 @@ void FfiOHOSAceFrameworkGaugeCreate(double gaugeValue, double gaugeMin, double g
     }
     GaugeModel::GetInstance()->Create(gaugeValue, gaugeMin, gaugeMax);
     GaugeModel::GetInstance()->SetIsShowLimitValue(true);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetValue(double value)
 {
+#ifdef GAUGE_SUPPORTED
     GaugeModel::GetInstance()->SetValue(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetStartAngle(double startAngle)
 {
+#ifdef GAUGE_SUPPORTED
     GaugeModel::GetInstance()->SetStartAngle(startAngle);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetEndAngle(double endAngle)
 {
+#ifdef GAUGE_SUPPORTED
     GaugeModel::GetInstance()->SetEndAngle(endAngle);
+#endif
 }
 
 void SortColorStopOffset(std::vector<NG::ColorStopArray>& colors)
 {
+#ifdef GAUGE_SUPPORTED
     for (auto& colorStopArray : colors) {
         std::sort(colorStopArray.begin(), colorStopArray.end(),
             [](const std::pair<Color, Dimension>& left, const std::pair<Color, Dimension>& right) {
@@ -112,10 +139,12 @@ void SortColorStopOffset(std::vector<NG::ColorStopArray>& colors)
             });
         colorStopArray.erase(iter, colorStopArray.end());
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetColors(VectorUInt32Ptr gaugeColors, VectorFloat32Ptr gaugeWeights)
 {
+#ifdef GAUGE_SUPPORTED
     if (!Container::LessThanAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
         FfiOHOSAceFrameworkGaugeSetColorsV2(gaugeColors, gaugeWeights);
         return;
@@ -131,10 +160,12 @@ void FfiOHOSAceFrameworkGaugeSetColors(VectorUInt32Ptr gaugeColors, VectorFloat3
         colors.push_back(Color(vecColor[i]));
     }
     GaugeModel::GetInstance()->SetColors(colors, vecWeight);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetColorsV2(VectorUInt32Ptr gaugeColors, VectorFloat32Ptr gaugeWeights)
 {
+#ifdef GAUGE_SUPPORTED
     NG::GaugeType type = NG::GaugeType::TYPE_CIRCULAR_MULTI_SEGMENT_GRADIENT;
     std::vector<NG::ColorStopArray> colors;
     std::vector<float> weights;
@@ -162,10 +193,12 @@ void FfiOHOSAceFrameworkGaugeSetColorsV2(VectorUInt32Ptr gaugeColors, VectorFloa
     colorStopArray.emplace_back(std::make_pair(Color(vecColor[0]), Dimension(vecWeight[0], DimensionUnit::VP)));
     colors.emplace_back(colorStopArray);
     GaugeModel::GetInstance()->SetGradientColors(colors, weights, type);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetLinearGradientColors(VecLinearGradientHandle linearGradients, VectorUInt32Ptr weight)
 {
+#ifdef GAUGE_SUPPORTED
     NG::GaugeType type = NG::GaugeType::TYPE_CIRCULAR_MULTI_SEGMENT_GRADIENT;
     std::vector<NG::ColorStopArray> colors;
     std::vector<float> weights;
@@ -210,10 +243,12 @@ void FfiOHOSAceFrameworkGaugeSetLinearGradientColors(VecLinearGradientHandle lin
     colors.emplace_back(colorStopArray);
     SortColorStopOffset(colors);
     GaugeModel::GetInstance()->SetGradientColors(colors, weights, type);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetShadowOptions(double radius, double offsetX, double offsetY)
 {
+#ifdef GAUGE_SUPPORTED
     NG::GaugeShadowOptions shadowOptions;
     if (radius < 0) {
         radius = NG::DEFAULT_GAUGE_SHADOW_RADIUS;
@@ -229,16 +264,20 @@ void FfiOHOSAceFrameworkGaugeSetShadowOptions(double radius, double offsetX, dou
     shadowOptions.offsetY = offsetY;
 
     GaugeModel::GetInstance()->SetShadowOptions(shadowOptions);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetStrokeWidth(double strokeWidth, int32_t strokeUnit)
 {
+#ifdef GAUGE_SUPPORTED
     Dimension strokeDimWidth(strokeWidth, static_cast<DimensionUnit>(strokeUnit));
     GaugeModel::GetInstance()->SetStrokeWidth(strokeDimWidth);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetIndicator(const char* icon, double size)
 {
+#ifdef GAUGE_SUPPORTED
     std::string iconPath = icon;
     if (icon == INDICATOR_NULL) {
         GaugeModel::GetInstance()->SetIsShowIndicator(false);
@@ -259,10 +298,12 @@ void FfiOHOSAceFrameworkGaugeSetIndicator(const char* icon, double size)
         space = CalcDimension(size, DimensionUnit::VP);
     }
     GaugeModel::GetInstance()->SetIndicatorSpace(space);
+#endif
 }
 
 void FfiOHOSAceFrameworkGaugeSetDescription(void (*builder)())
 {
+#ifdef GAUGE_SUPPORTED
     GaugeModel::GetInstance()->SetIsShowLimitValue(false);
     GaugeModel::GetInstance()->SetIsShowDescription(true);
     // parse builder
@@ -274,5 +315,6 @@ void FfiOHOSAceFrameworkGaugeSetDescription(void (*builder)())
         customNode = ViewStackModel::GetInstance()->Finish();
     }
     GaugeModel::GetInstance()->SetDescription(customNode);
+#endif
 }
 }

@@ -27,6 +27,7 @@ using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
+#ifdef TABS_SUPPORTED
 namespace {
 constexpr int32_t SM_COLUMN_NUM = 4;
 constexpr int32_t MD_COLUMN_NUM = 8;
@@ -44,6 +45,7 @@ const std::vector<TabAnimateMode> TAB_ANIMATE_MODES = { TabAnimateMode::CONTENT_
 const std::vector<TextOverflow> TEXT_OVER_FLOWS = { TextOverflow::CLIP, TextOverflow::ELLIPSIS, TextOverflow::NONE,
     TextOverflow::MARQUEE };
 } // namespace
+#endif
 
 namespace OHOS::Ace::Framework {
 
@@ -55,18 +57,23 @@ int32_t g_tabControllerId = 0;
 
 TabsController::TabsController() : FFIData()
 {
+#ifdef TABS_SUPPORTED
     controller_ = TabController::GetController(++g_tabControllerId);
     swiperController_ = AceType::MakeRefPtr<NG::TabsControllerNG>();
     LOGI("Native TabsController constructed: %{public}" PRId64, GetID());
+#endif
 }
 
 TabsController::~TabsController()
 {
+#ifdef TABS_SUPPORTED
     LOGI("Native TabsController Destroyed: %{public}" PRId64, GetID());
+#endif
 }
 
 void TabsController::ChangeIndex(int32_t index)
 {
+#ifdef TABS_SUPPORTED
     LOGI("Native TabsController %{public}" PRId64 "ChangeIndex: %{public}d", GetID(), index);
     if (swiperController_) {
         const auto& updateCubicCurveCallback = swiperController_->GetUpdateCubicCurveCallback();
@@ -78,27 +85,34 @@ void TabsController::ChangeIndex(int32_t index)
     if (controller_) {
         controller_->SetIndexByController(index, false);
     }
+#endif
 }
 
 void TabsController::PreloadItems(std::set<int32_t> indexSet)
 {
+#ifdef TABS_SUPPORTED
     if (swiperController_) {
         swiperController_->PreloadItems(indexSet);
     }
+#endif
 }
 
 void TabsController::SetTabBarTranslate(NG::TranslateOptions options)
 {
+#ifdef TABS_SUPPORTED
     if (swiperController_) {
         swiperController_->SetTabBarTranslate(options);
     }
+#endif
 }
 
 void TabsController::SetTabBarOpacity(double opacity)
 {
+#ifdef TABS_SUPPORTED
     if (swiperController_) {
         swiperController_->SetTabBarOpacity(opacity);
     }
+#endif
 }
 
 } // namespace OHOS::Ace::Framework
@@ -106,6 +120,7 @@ void TabsController::SetTabBarOpacity(double opacity)
 extern "C" {
 void FfiOHOSAceFrameworkTabsCreate(int32_t barPosition, int64_t controllerId, int32_t index)
 {
+#ifdef TABS_SUPPORTED
     if (!Utils::CheckParamsValid(barPosition, BAR_POSITIONS.size())) {
         LOGE("invalid value for bar position");
         return;
@@ -121,36 +136,46 @@ void FfiOHOSAceFrameworkTabsCreate(int32_t barPosition, int64_t controllerId, in
     swiperController = nativeTabsController->GetSwiperController();
     tabController->SetInitialIndex(index);
     TabsModel::GetInstance()->Create(BAR_POSITIONS[barPosition], index, tabController, swiperController);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsPop()
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->Pop();
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarWidth(double width, int32_t unit)
 {
+#ifdef TABS_SUPPORTED
     Dimension value(width, static_cast<DimensionUnit>(unit));
     TabsModel::GetInstance()->SetTabBarWidth(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarHeight(double height, int32_t unit)
 {
+#ifdef TABS_SUPPORTED
     Dimension value(height, static_cast<DimensionUnit>(unit));
     TabsModel::GetInstance()->SetTabBarHeight(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarMode(int32_t barMode)
 {
+#ifdef TABS_SUPPORTED
     if (!Utils::CheckParamsValid(barMode, TAB_BAR_MODES.size())) {
         LOGE("invalid value for tab bar mode");
         return;
     }
     TabsModel::GetInstance()->SetTabBarMode(TAB_BAR_MODES[barMode]);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarModeWithOptions(int32_t barMode, CJTabsScrollableBarModeOptions options)
 {
+#ifdef TABS_SUPPORTED
     if (!Utils::CheckParamsValid(barMode, TAB_BAR_MODES.size())) {
         LOGE("invalid value for tab bar mode");
         return;
@@ -174,48 +199,62 @@ void FfiOHOSAceFrameworkTabsSetBarModeWithOptions(int32_t barMode, CJTabsScrolla
         TabsModel::GetInstance()->SetScrollableBarModeOptions(option);
     }
     TabsModel::GetInstance()->SetTabBarMode(barModeEnum);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetIndex(int32_t index)
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->SetIndex(index);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetVertical(bool isVertical)
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->SetIsVertical(isVertical);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetScrollable(bool isScrollable)
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->SetScrollable(isScrollable);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetAnimationDuration(float duration)
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->SetAnimationDuration(duration);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetAnimateMode(int32_t animateMode)
 {
+#ifdef TABS_SUPPORTED
     if (!Utils::CheckParamsValid(animateMode, TAB_ANIMATE_MODES.size())) {
         LOGE("invalid value for tab animate mode");
         return;
     }
     TabsModel::GetInstance()->SetAnimateMode(TAB_ANIMATE_MODES[animateMode]);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarPosition(int32_t barPosition)
 {
+#ifdef TABS_SUPPORTED
     if (!Utils::CheckParamsValid(barPosition, BAR_POSITIONS.size())) {
         LOGE("invalid value for bar position");
         return;
     }
     TabsModel::GetInstance()->SetTabBarPosition(BAR_POSITIONS[barPosition]);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetDivider(CJTabsDividerStyle dividerStyle)
 {
+#ifdef TABS_SUPPORTED
     TabsItemDivider divider;
     Dimension strokeWidth(dividerStyle.strokeWidth, static_cast<DimensionUnit>(dividerStyle.strokeWidthUnit));
     if (strokeWidth.Value() < 0.0f || strokeWidth.Unit() == DimensionUnit::PERCENT) {
@@ -241,36 +280,46 @@ void FfiOHOSAceFrameworkTabsSetDivider(CJTabsDividerStyle dividerStyle)
     }
 
     TabsModel::GetInstance()->SetDivider(divider);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetFadingEdge(bool fadingEdge)
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->SetFadingEdge(fadingEdge);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarOverlap(bool barOverlap)
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->SetBarOverlap(barOverlap);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundColor(uint32_t backgroundColor)
 {
+#ifdef TABS_SUPPORTED
     TabsModel::GetInstance()->SetBarBackgroundColor(Color(backgroundColor));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundBlurStyle(int32_t blurStyle)
 {
+#ifdef TABS_SUPPORTED
     BlurStyleOption styleOption;
     if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
         blurStyle <= static_cast<int>(BlurStyle::COMPONENT_ULTRA_THICK)) {
         styleOption.blurStyle = static_cast<BlurStyle>(blurStyle);
     }
     TabsModel::GetInstance()->SetBarBackgroundBlurStyle(styleOption);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundBlurStyleWithOptions(
     int32_t blurStyle, CJTabsBarBackgroundBlurStyleOptions options)
 {
+#ifdef TABS_SUPPORTED
     BlurStyleOption styleOption;
     if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
         blurStyle <= static_cast<int>(BlurStyle::COMPONENT_ULTRA_THICK)) {
@@ -310,10 +359,12 @@ void FfiOHOSAceFrameworkTabsSetBarBackgroundBlurStyleWithOptions(
     }
     styleOption.blurOption = blurOption;
     TabsModel::GetInstance()->SetBarBackgroundBlurStyle(styleOption);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarGridAlign(CJTabsBarGridColumnOptions options)
 {
+#ifdef TABS_SUPPORTED
     BarGridColumnOptions columnOption;
     if (options.sm >= 0 && options.sm <= SM_COLUMN_NUM && options.sm % EVEN_MOD == 0) {
         columnOption.sm = options.sm;
@@ -334,20 +385,24 @@ void FfiOHOSAceFrameworkTabsSetBarGridAlign(CJTabsBarGridColumnOptions options)
         columnOption.margin = margin;
     }
     TabsModel::GetInstance()->SetBarGridAlign(columnOption);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetEdgeEffect(int32_t edgeEffect)
 {
+#ifdef TABS_SUPPORTED
     auto edgeEffectData = EdgeEffect::SPRING;
     if (edgeEffect >= static_cast<int32_t>(EdgeEffect::SPRING) &&
         edgeEffect <= static_cast<int32_t>(EdgeEffect::NONE)) {
         edgeEffectData = static_cast<EdgeEffect>(edgeEffect);
     }
     TabsModel::GetInstance()->SetEdgeEffect(edgeEffectData);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsSetBarBackgroundEffect(CJTabsBackgroundEffectOptions options)
 {
+#ifdef TABS_SUPPORTED
     EffectOption effectOption;
     CalcDimension radius(options.radius, static_cast<DimensionUnit>(DimensionUnit::VP));
     if (LessNotEqual(radius.Value(), 0.0f)) {
@@ -386,10 +441,12 @@ void FfiOHOSAceFrameworkTabsSetBarBackgroundEffect(CJTabsBackgroundEffectOptions
     }
 
     TabsModel::GetInstance()->SetBarBackgroundEffect(effectOption);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsOnChange(void (*callback)(int32_t index))
 {
+#ifdef TABS_SUPPORTED
     auto onChange = [lambda = CJLambda::Create(callback)](const BaseEventInfo* info) {
         const auto* tabsInfo = TypeInfoHelper::DynamicCast<TabContentChangeEvent>(info);
         if (!tabsInfo) {
@@ -399,10 +456,12 @@ void FfiOHOSAceFrameworkTabsOnChange(void (*callback)(int32_t index))
         lambda(tabsInfo->GetIndex());
     };
     TabsModel::GetInstance()->SetOnChange(std::move(onChange));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsOnTabBarClick(void (*callback)(int32_t index))
 {
+#ifdef TABS_SUPPORTED
     auto onTabBarClick = [lambda = CJLambda::Create(callback)](const BaseEventInfo* info) {
         const auto* tabsInfo = TypeInfoHelper::DynamicCast<TabContentChangeEvent>(info);
         if (!tabsInfo) {
@@ -412,11 +471,13 @@ void FfiOHOSAceFrameworkTabsOnTabBarClick(void (*callback)(int32_t index))
         lambda(tabsInfo->GetIndex());
     };
     TabsModel::GetInstance()->SetOnTabBarClick(std::move(onTabBarClick));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsOnAnimationStart(
     void (*callback)(int32_t index, int32_t targetIndex, CJTabsAnimationEvent event))
 {
+#ifdef TABS_SUPPORTED
     auto onAnimationStart = [lambda = CJLambda::Create(callback)](
                                 int32_t ngIndex, int32_t ngTargetIndex, const AnimationCallbackInfo& info) {
         CJTabsAnimationEvent tabsAnimationEvent = {};
@@ -432,10 +493,12 @@ void FfiOHOSAceFrameworkTabsOnAnimationStart(
         lambda(ngIndex, ngTargetIndex, tabsAnimationEvent);
     };
     TabsModel::GetInstance()->SetOnAnimationStart(std::move(onAnimationStart));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsOnAnimationEnd(void (*callback)(int32_t index, CJTabsAnimationEvent event))
 {
+#ifdef TABS_SUPPORTED
     auto onAnimationEnd = [lambda = CJLambda::Create(callback)](int32_t ngIndex, const AnimationCallbackInfo& info) {
         CJTabsAnimationEvent tabsAnimationEvent = {};
         if (info.currentOffset.has_value()) {
@@ -450,10 +513,12 @@ void FfiOHOSAceFrameworkTabsOnAnimationEnd(void (*callback)(int32_t index, CJTab
         lambda(ngIndex, tabsAnimationEvent);
     };
     TabsModel::GetInstance()->SetOnAnimationEnd(std::move(onAnimationEnd));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsOnGestureSwipe(void (*callback)(int32_t index, CJTabsAnimationEvent event))
 {
+#ifdef TABS_SUPPORTED
     auto onGestureSwipe = [lambda = CJLambda::Create(callback)](int32_t ngIndex, const AnimationCallbackInfo& info) {
         CJTabsAnimationEvent tabsAnimationEvent = {};
         if (info.currentOffset.has_value()) {
@@ -468,11 +533,13 @@ void FfiOHOSAceFrameworkTabsOnGestureSwipe(void (*callback)(int32_t index, CJTab
         lambda(ngIndex, tabsAnimationEvent);
     };
     TabsModel::GetInstance()->SetOnGestureSwipe(std::move(onGestureSwipe));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsCustomContentTransition(
     CJTabContentAnimatedTransition (*callback)(int32_t from, int32_t to))
 {
+#ifdef TABS_SUPPORTED
     auto onCustomAnimation = [lambda = CJLambda::Create(callback)](
                                  int32_t from, int32_t to) -> TabContentAnimatedTransition {
         TabContentAnimatedTransition transitionInfo;
@@ -498,37 +565,47 @@ void FfiOHOSAceFrameworkTabsCustomContentTransition(
     };
     TabsModel::GetInstance()->SetIsCustomAnimation(true);
     TabsModel::GetInstance()->SetOnCustomAnimation(std::move(onCustomAnimation));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsCustomAnimationFinishTransition(int64_t id)
 {
+#ifdef TABS_SUPPORTED
     auto cjTabContentTransitionProxy = FFIData::GetData<CJTabContentTransitionProxy>(id);
     cjTabContentTransitionProxy->finishTransition();
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsOnContentWillChange(bool (*callback)(int32_t currentIndex, int32_t comingIndex))
 {
+#ifdef TABS_SUPPORTED
     auto onContentWillChange = [lambda = CJLambda::Create(callback)](int32_t ngCurrentIndex,
                                    int32_t ngComingIndex) -> bool { return lambda(ngCurrentIndex, ngComingIndex); };
     TabsModel::GetInstance()->SetOnContentWillChange(std::move(onContentWillChange));
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkTabsControllerCtor()
 {
+#ifdef TABS_SUPPORTED
     auto ret_ = FFIData::Create<TabsController>();
     return ret_->GetID();
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsControllerChangeIndex(int64_t selfId, int32_t index)
 {
+#ifdef TABS_SUPPORTED
     auto self_ = FFIData::GetData<TabsController>(selfId);
     if (self_ != nullptr) {
         self_->ChangeIndex(index);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsControllerPreloadItems(int64_t selfId, VectorInt32Ptr indices)
 {
+#ifdef TABS_SUPPORTED
     auto self_ = FFIData::GetData<TabsController>(selfId);
     const auto& indicesArray = *reinterpret_cast<std::vector<int32_t>*>(indices);
     if (self_ != nullptr && indicesArray.size() > 0) {
@@ -538,11 +615,13 @@ void FfiOHOSAceFrameworkTabsControllerPreloadItems(int64_t selfId, VectorInt32Pt
         }
         self_->PreloadItems(indexSet);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsControllerSetTabBarTranslate(
     int64_t selfId, OHOS::Ace::Framework::CTranslateOptions translate)
 {
+#ifdef TABS_SUPPORTED
     auto self_ = FFIData::GetData<TabsController>(selfId);
     if (self_ != nullptr) {
         CalcDimension x(translate.x, static_cast<DimensionUnit>(translate.xType));
@@ -551,51 +630,65 @@ void FfiOHOSAceFrameworkTabsControllerSetTabBarTranslate(
         auto options = NG::TranslateOptions(x, y, z);
         self_->SetTabBarTranslate(options);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkTabsControllerSetTabBarOpacity(int64_t selfId, double opacity)
 {
+#ifdef TABS_SUPPORTED
     auto self_ = FFIData::GetData<TabsController>(selfId);
     if (self_ != nullptr) {
         double cOpacity = std::clamp(opacity, 0.0, 1.0);
         self_->SetTabBarOpacity(cOpacity);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentCreate()
 {
+#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->Create();
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentPop()
 {
+#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->Pop();
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBar(const char* content)
 {
+#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::NOSTYLE);
     TabContentModel::GetInstance()->SetTabBar(content, std::nullopt, std::nullopt, nullptr, true);
     TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithIcon(const char* icon, const char* text)
 {
+#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::NOSTYLE);
     TabContentModel::GetInstance()->SetTabBar(text, icon, std::nullopt, nullptr, false);
     TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithComponent(void (*callback)())
 {
+#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::NOSTYLE);
     TabContentModel::GetInstance()->SetTabBar(
         std::nullopt, std::nullopt, std::nullopt, CJLambda::Create(callback), false);
     TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
+#endif
 }
 
 void SetPadding(CJPadding cjPadding, bool isSubTabStyle)
 {
+#ifdef TABS_SUPPORTED
     CalcDimension length;
     NG::PaddingProperty padding;
     bool useLocalizedPadding = false;
@@ -643,35 +736,43 @@ void SetPadding(CJPadding cjPadding, bool isSubTabStyle)
 
     TabContentModel::GetInstance()->SetPadding(padding);
     TabContentModel::GetInstance()->SetUseLocalizedPadding(useLocalizedPadding);
+#endif
 }
 
 void SetLayoutMode(int32_t layoutMode)
 {
+#ifdef TABS_SUPPORTED
     auto mode = LayoutMode::VERTICAL;
     if (layoutMode >= static_cast<int32_t>(LayoutMode::AUTO) &&
         layoutMode <= static_cast<int32_t>(LayoutMode::HORIZONTAL)) {
         mode = static_cast<LayoutMode>(layoutMode);
     }
     TabContentModel::GetInstance()->SetLayoutMode(mode);
+#endif
 }
 
 void SetVerticalAlign(int32_t verticalAlign)
 {
+#ifdef TABS_SUPPORTED
     auto align = FlexAlign::CENTER;
     if (verticalAlign >= static_cast<int32_t>(FlexAlign::FLEX_START) &&
         verticalAlign <= static_cast<int32_t>(FlexAlign::FLEX_END)) {
         align = static_cast<FlexAlign>(verticalAlign);
     }
     TabContentModel::GetInstance()->SetVerticalAlign(align);
+#endif
 }
 
 void SetSymmetricExtensible(bool isExtensible)
 {
+#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->SetSymmetricExtensible(isExtensible);
+#endif
 }
 
 void GetFontContent(CJFont font, LabelStyle& labelStyle, bool isSubTabStyle)
 {
+#ifdef TABS_SUPPORTED
     CalcDimension size(font.size, static_cast<DimensionUnit>(font.sizeUnit));
     if (size.Value() >= 0 && size.Unit() != DimensionUnit::PERCENT) {
         labelStyle.fontSize = size;
@@ -689,10 +790,12 @@ void GetFontContent(CJFont font, LabelStyle& labelStyle, bool isSubTabStyle)
         font.style <= static_cast<int32_t>(FontStyle::ITALIC)) {
         labelStyle.fontStyle = static_cast<FontStyle>(font.style);
     }
+#endif
 }
 
 void CompleteParameters(LabelStyle& labelStyle, bool isSubTabStyle)
 {
+#ifdef TABS_SUPPORTED
     auto tabTheme = GetTheme<TabTheme>();
     if (!tabTheme) {
         return;
@@ -723,10 +826,12 @@ void CompleteParameters(LabelStyle& labelStyle, bool isSubTabStyle)
     if (!labelStyle.textOverflow.has_value()) {
         labelStyle.textOverflow = TextOverflow::ELLIPSIS;
     }
+#endif
 }
 
 void SetLabelStyle(CJTabContentLabelStyle cjLabelStyle, bool isSubTabStyle)
 {
+#ifdef TABS_SUPPORTED
     auto tabTheme = GetTheme<TabTheme>();
 
     LabelStyle labelStyle;
@@ -762,23 +867,29 @@ void SetLabelStyle(CJTabContentLabelStyle cjLabelStyle, bool isSubTabStyle)
     CompleteParameters(labelStyle, isSubTabStyle);
 
     TabContentModel::GetInstance()->SetLabelStyle(labelStyle);
+#endif
 }
 
 void SetIconStyle(CJTabBarIconStyle style)
 {
+#ifdef TABS_SUPPORTED
     IconStyle iconStyle;
     iconStyle.unselectedColor = Color(style.unselectedColor);
     iconStyle.selectedColor = Color(style.selectedColor);
     TabContentModel::GetInstance()->SetIconStyle(iconStyle);
+#endif
 }
 
 void SetId(const char* id)
 {
+#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->SetId(id);
+#endif
 }
 
 void SetIndicator(CJTabContentIndicatorStyle cjIndicator)
 {
+#ifdef TABS_SUPPORTED
     IndicatorStyle indicator;
 
     indicator.color = Color(cjIndicator.color);
@@ -818,20 +929,24 @@ void SetIndicator(CJTabContentIndicatorStyle cjIndicator)
         indicator.marginTop = indicatorMarginTop;
     }
     TabContentModel::GetInstance()->SetIndicator(indicator);
+#endif
 }
 
 void SetSelectedMode(int32_t selectedMode)
 {
+#ifdef TABS_SUPPORTED
     if (selectedMode < static_cast<int32_t>(SelectedMode::INDICATOR) ||
         selectedMode > static_cast<int32_t>(SelectedMode::BOARD)) {
         TabContentModel::GetInstance()->SetSelectedMode(SelectedMode::INDICATOR);
     } else {
         TabContentModel::GetInstance()->SetSelectedMode(static_cast<SelectedMode>(selectedMode));
     }
+#endif
 }
 
 void SetBoard(CJBoardStyle cjBoardStyle)
 {
+#ifdef TABS_SUPPORTED
     BoardStyle board;
     CalcDimension borderRadius(cjBoardStyle.borderRadius, static_cast<DimensionUnit>(cjBoardStyle.borderRadiusUnit));
     if (borderRadius.Value() < 0.0f || borderRadius.Unit() == DimensionUnit::PERCENT) {
@@ -843,10 +958,12 @@ void SetBoard(CJBoardStyle cjBoardStyle)
         board.borderRadius = borderRadius;
     }
     TabContentModel::GetInstance()->SetBoard(board);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithSubTabBarStyle(CJSubTabBarStyle subTabBarStyle)
 {
+#ifdef TABS_SUPPORTED
     std::optional<std::string> contentOpt = subTabBarStyle.content;
 
     SetIndicator(subTabBarStyle.indicator);
@@ -864,10 +981,12 @@ void FfiOHOSAceFrameworkTabContentSetTabBarWithSubTabBarStyle(CJSubTabBarStyle s
     TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::SUBTABBATSTYLE);
     TabContentModel::GetInstance()->SetTabBar(contentOpt, std::nullopt, std::nullopt, nullptr, false);
     TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithBottomTabBarStyle(CJBottomTabBarStyle bottomTabBarStyle)
 {
+#ifdef TABS_SUPPORTED
     std::optional<std::string> textOpt = std::nullopt;
     if (bottomTabBarStyle.text != nullptr) {
         textOpt = std::optional<std::string>(bottomTabBarStyle.text);
@@ -898,23 +1017,30 @@ void FfiOHOSAceFrameworkTabContentSetTabBarWithBottomTabBarStyle(CJBottomTabBarS
     TabContentModel::GetInstance()->SetTabBarStyle(TabBarStyle::BOTTOMTABBATSTYLE);
     TabContentModel::GetInstance()->SetTabBar(textOpt, iconOpt, tabBarSymbol, nullptr, false);
     TabContentModel::GetInstance()->SetTabBarWithContent(nullptr);
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentOnWillShow(void (*callback)())
 {
+#ifdef TABS_SUPPORTED
     auto onWillShow = [lambda = CJLambda::Create(callback)]() { lambda(); };
     TabContentModel::GetInstance()->SetOnWillShow(std::move(onWillShow));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentOnWillHide(void (*callback)())
 {
+#ifdef TABS_SUPPORTED
     auto onWillHide = [lambda = CJLambda::Create(callback)]() { lambda(); };
     TabContentModel::GetInstance()->SetOnWillHide(std::move(onWillHide));
+#endif
 }
 
 void FfiOHOSAceFrameworkTabContentPUCreate(void (*callback)())
 {
+#ifdef TABS_SUPPORTED
     auto childBuild = CJLambda::Create(callback);
     TabContentModel::GetInstance()->Create(std::move(childBuild));
+#endif
 }
 }

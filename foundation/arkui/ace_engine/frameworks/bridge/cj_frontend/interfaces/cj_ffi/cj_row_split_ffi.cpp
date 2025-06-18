@@ -29,26 +29,34 @@ using namespace OHOS::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkRowSplitCreate()
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     LinearSplitModel::GetInstance()->Create(NG::SplitType::ROW_SPLIT);
+#endif
 }
 
 void FfiOHOSAceFrameworkRowSplitResizeable(bool resizeable)
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::ROW_SPLIT, resizeable);
+#endif
 }
 
 void FfiOHOSAceFrameworkRowSplitClip(bool isClip)
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
+#endif
 }
 
 void FfiOHOSAceFrameworkRowSplitClipByShape(int64_t shapeId)
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
     } else {
         LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 }

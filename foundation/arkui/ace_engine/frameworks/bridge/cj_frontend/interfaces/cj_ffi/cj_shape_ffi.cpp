@@ -29,6 +29,7 @@
 
 using namespace OHOS::Ace;
 
+#ifdef SHAPE_SUPPORTED
 namespace {
 using VectorDoublePtr = void*;
 using VectorInt32Ptr = void*;
@@ -36,17 +37,22 @@ const std::vector<LineCapStyle> LINE_CAP_STYLE_LIST = { LineCapStyle::BUTT, Line
 const std::vector<LineJoinStyle> LINE_JOIN_STYLE_LIST = { LineJoinStyle::MITER, LineJoinStyle::ROUND,
     LineJoinStyle::BEVEL };
 } // namespace
+#endif
+
 extern "C" {
 void FfiOHOSAceFrameworkShapeCreate()
 {
+#ifdef SHAPE_SUPPORTED
     ShapeModel::GetInstance()->Create();
     ViewAbstractModel::GetInstance()->SetFocusable(true);
     RefPtr<PixelMap> pixMapOhos = nullptr;
     ShapeModel::GetInstance()->InitBox(pixMapOhos);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeCreateWithPixelMap(int64_t pixelMapId)
 {
+#ifdef SHAPE_SUPPORTED
 #ifndef _NON_OHOS_
     ShapeModel::GetInstance()->Create();
     ViewAbstractModel::GetInstance()->SetFocusable(true);
@@ -74,38 +80,48 @@ void FfiOHOSAceFrameworkShapeCreateWithPixelMap(int64_t pixelMapId)
     } while (false);
     ShapeModel::GetInstance()->InitBox(pixMapOhos);
 #endif
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetViewPort(FFIAtCViewPort viewPort)
 {
+#ifdef SHAPE_SUPPORTED
     Dimension dimLeft(viewPort.x, static_cast<DimensionUnit>(viewPort.unitX));
     Dimension dimTop(viewPort.y, static_cast<DimensionUnit>(viewPort.unitY));
     Dimension dimWidth(viewPort.width, static_cast<DimensionUnit>(viewPort.unitWidth));
     Dimension dimHeight(viewPort.height, static_cast<DimensionUnit>(viewPort.unitHeight));
     ShapeModel::GetInstance()->SetViewPort(dimLeft, dimTop, dimWidth, dimHeight);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetFill(uint32_t color)
 {
+#ifdef SHAPE_SUPPORTED
     ShapeModel::GetInstance()->SetFill(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetFillOpacity(double fillOpacity)
 {
+#ifdef SHAPE_SUPPORTED
     // Not display when fill opacity is negative
     if (fillOpacity < 0.0f) {
         fillOpacity = 0.0f;
     }
     ShapeModel::GetInstance()->SetFillOpacity(fillOpacity);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStroke(uint32_t color)
 {
+#ifdef SHAPE_SUPPORTED
     ShapeModel::GetInstance()->SetStroke(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStrokeDashArray(VectorFloat64Ptr vecValue, VectorInt32Ptr vecUnit)
 {
+#ifdef SHAPE_SUPPORTED
     const auto& dashValue = *reinterpret_cast<std::vector<double>*>(vecValue);
     const auto& dashUnit = *reinterpret_cast<std::vector<int32_t>*>(vecUnit);
     std::vector<Dimension> dashArray;
@@ -124,79 +140,103 @@ void FfiOHOSAceFrameworkShapeSetStrokeDashArray(VectorFloat64Ptr vecValue, Vecto
         }
     }
     ShapeModel::GetInstance()->SetStrokeDashArray(dashArray);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStrokeDashOffset(double offset, int32_t offsetUnit)
 {
+#ifdef SHAPE_SUPPORTED
     Dimension dimOffset(offset, static_cast<DimensionUnit>(offsetUnit));
     ShapeModel::GetInstance()->SetStrokeDashOffset(dimOffset);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStrokeLineCap(int32_t lineCap)
 {
+#ifdef SHAPE_SUPPORTED
     ShapeModel::GetInstance()->SetStrokeLineCap(static_cast<int32_t>(LINE_CAP_STYLE_LIST[lineCap]));
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStrokeLineJoin(int32_t lineJoin)
 {
+#ifdef SHAPE_SUPPORTED
     ShapeModel::GetInstance()->SetStrokeLineJoin(static_cast<int32_t>(LINE_JOIN_STYLE_LIST[lineJoin]));
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStrokeMiterLimit(double miterLimit)
 {
+#ifdef SHAPE_SUPPORTED
     ShapeModel::GetInstance()->SetStrokeMiterLimit(miterLimit);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStrokeOpacity(double strokeOpacity)
 {
+#ifdef SHAPE_SUPPORTED
     // Not display when fill stroke is negative
     if (strokeOpacity < 0.0f) {
         strokeOpacity = 0.0f;
     }
     ShapeModel::GetInstance()->SetStrokeOpacity(strokeOpacity);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetStrokeWidth(double strokeWidth, int32_t widthUnit)
 {
+#ifdef SHAPE_SUPPORTED
     Dimension dimStrokeWidth(strokeWidth, static_cast<DimensionUnit>(widthUnit));
     ShapeModel::GetInstance()->SetStrokeWidth(dimStrokeWidth);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetAntiAlias(bool antiAlias)
 {
+#ifdef SHAPE_SUPPORTED
     ShapeModel::GetInstance()->SetAntiAlias(antiAlias);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetMesh(VectorFloat64Ptr vecValue, uint32_t column, uint32_t row)
 {
+#ifdef SHAPE_SUPPORTED
     if (vecValue == nullptr) {
         LOGE("mesh array is empty");
         return;
     }
     auto meshValue = *reinterpret_cast<std::vector<double>*>(vecValue);
     ShapeModel::GetInstance()->SetBitmapMesh(meshValue, static_cast<int32_t>(column), static_cast<int32_t>(row));
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetWidth(double width, int32_t unit)
 {
+#ifdef SHAPE_SUPPORTED
     FfiOHOSAceFrameworkViewAbstractSetWidth(width, unit);
     ShapeModel::GetInstance()->SetWidth();
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetHeight(double height, int32_t unit)
 {
+#ifdef SHAPE_SUPPORTED
     FfiOHOSAceFrameworkViewAbstractSetHeight(height, unit);
     ShapeModel::GetInstance()->SetHeight();
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     FfiOHOSAceFrameworkShapeSetWidth(width, widthUnit);
     FfiOHOSAceFrameworkShapeSetHeight(height, heightUnit);
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetInsWidth(int64_t shapeId, double value, int32_t unit)
 {
+#ifdef SHAPE_SUPPORTED
     auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         Dimension dValue(value, static_cast<DimensionUnit>(unit));
@@ -207,10 +247,12 @@ void FfiOHOSAceFrameworkShapeSetInsWidth(int64_t shapeId, double value, int32_t 
     } else {
         LOGI("set shape width error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetInsHeight(int64_t shapeId, double value, int32_t unit)
 {
+#ifdef SHAPE_SUPPORTED
     auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         Dimension dValue(value, static_cast<DimensionUnit>(unit));
@@ -221,11 +263,13 @@ void FfiOHOSAceFrameworkShapeSetInsHeight(int64_t shapeId, double value, int32_t
     } else {
         LOGI("set shape height error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetInsSize(
     int64_t shapeId, double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef SHAPE_SUPPORTED
     auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         Dimension dWidth(width, static_cast<DimensionUnit>(widthUnit));
@@ -240,10 +284,12 @@ void FfiOHOSAceFrameworkShapeSetInsSize(
     } else {
         LOGI("set shape size error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetInsOffset(int64_t shapeId, double x, int32_t xUnit, double y, int32_t yUnit)
 {
+#ifdef SHAPE_SUPPORTED
     Dimension offsetX(x, static_cast<DimensionUnit>(xUnit));
     Dimension offsetY(y, static_cast<DimensionUnit>(yUnit));
     auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
@@ -252,15 +298,18 @@ void FfiOHOSAceFrameworkShapeSetInsOffset(int64_t shapeId, double x, int32_t xUn
     } else {
         LOGI("set shape offset error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkShapeSetInsFill(int64_t shapeId, uint32_t color)
 {
+#ifdef SHAPE_SUPPORTED
     auto context = OHOS::FFI::FFIData::GetData<OHOS::Ace::Framework::NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         context->SetFill(Color(color));
     } else {
         LOGI("set shape fill error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 }

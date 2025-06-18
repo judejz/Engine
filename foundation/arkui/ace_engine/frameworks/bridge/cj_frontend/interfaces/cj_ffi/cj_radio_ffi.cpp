@@ -28,29 +28,39 @@ using namespace OHOS::Ace;
 extern "C" {
 void FfiOHOSAceFrameworkRadioCreate(const char* group, const char* value)
 {
+#ifdef RADIO_SUPPORTED
     std::optional<int32_t> indicator;
     RadioModel::GetInstance()->Create(std::optional<std::string>(value), std::optional<std::string>(group), indicator);
+#endif
 }
 void FfiOHOSAceFrameworkRadioChecked(bool value)
 {
+#ifdef RADIO_SUPPORTED
     RadioModel::GetInstance()->SetChecked(value);
+#endif
 }
 void FfiOHOSAceFrameworkRadioOnChange(void (*callback)(bool isChecked))
 {
+#ifdef RADIO_SUPPORTED
     RadioModel::GetInstance()->SetOnChange(CJLambda::Create(callback));
+#endif
 }
 
 void FfiRadioSetResponseRegion(CJResponseRegion value)
 {
+#ifdef RADIO_SUPPORTED
     std::vector<DimensionRect> result;
     ParseCJResponseRegion(value, result);
     RadioModel::GetInstance()->SetResponseRegion(result);
+#endif
 }
 
 void FfiRadioSetResponseRegionArray(VectorStringPtr vecContent)
 {
+#ifdef RADIO_SUPPORTED
     std::vector<DimensionRect> result;
     ParseVectorStringPtr(vecContent, result);
     RadioModel::GetInstance()->SetResponseRegion(result);
+#endif
 }
 }

@@ -30,16 +30,21 @@ using namespace OHOS::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkColumnSplitCreate()
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     LinearSplitModel::GetInstance()->Create(NG::SplitType::COLUMN_SPLIT);
+#endif
 }
 
 void FfiOHOSAceFrameworkColumnSplitResizeable(bool resizeable)
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     LinearSplitModel::GetInstance()->SetResizable(NG::SplitType::COLUMN_SPLIT, resizeable);
+#endif
 }
 
 void FfiOHOSAceFrameworkColumnSplitDivider(DividerParam params)
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
     Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
 
@@ -48,20 +53,25 @@ void FfiOHOSAceFrameworkColumnSplitDivider(DividerParam params)
     divider.endMargin = endMarginDime;
 
     LinearSplitModel::GetInstance()->SetDivider(NG::SplitType::COLUMN_SPLIT, divider);
+#endif
 }
 
 void FfiOHOSAceFrameworkColumnSplitClip(bool isClip)
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     ViewAbstractModel::GetInstance()->SetClipEdge(isClip);
+#endif
 }
 
 void FfiOHOSAceFrameworkColumnSplitClipByShape(int64_t shapeId)
 {
+#ifdef LINEAR_SPLIT_SUPPORTED
     auto context = FFIData::GetData<NativeShapeAbstract>(shapeId);
     if (context != nullptr) {
         ViewAbstractModel::GetInstance()->SetClipShape(context->GetBasicShape());
     } else {
         LOGE("set clip error, Cannot get NativeShape by id: %{public}" PRId64, shapeId);
     }
+#endif
 }
 }

@@ -25,36 +25,45 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
+#ifdef DATAPANEL_SUPPORTED
 namespace {
     const std::vector<ChartType> DataPanel_TYPE = { ChartType::LINE, ChartType::RAINBOW};
     constexpr unsigned int MAX_VALUES_LENGTH = 9;
     constexpr double DEFAULT_STROKE_WIDTH = 24.0;
 }
+#endif
 
 extern "C" {
 VectorNativeLinearGradientHandle FFICJCreateVectorNativeLinearGradient(int64_t size)
 {
+#ifdef DATAPANEL_SUPPORTED
     LOGI("Create NativeLinearGradient Vector");
     return new std::vector<NativeLinearGradient>(size);
+#endif
 }
 
 void FFICJVectorNativeLinearGradientSetElement(
     VectorNativeLinearGradientHandle vec, int64_t index, NativeLinearGradient linearGradient)
 {
+#ifdef DATAPANEL_SUPPORTED
     LOGI("NativeLinearGradient Vector Set Element");
     auto actualVec = reinterpret_cast<std::vector<NativeLinearGradient>*>(vec);
     (*actualVec)[index] = linearGradient;
     LOGI("NativeLinearGradient Vector Set Element Success");
+#endif
 }
 
 void FFICJVectorNativeLinearGradientDelete(VectorNativeLinearGradientHandle vec)
 {
+#ifdef DATAPANEL_SUPPORTED
     auto actualVec = reinterpret_cast<std::vector<NativeLinearGradient>*>(vec);
     delete actualVec;
+#endif
 }
 
 void FfiOHOSAceFrameworkDataPanelCreate(VectorDoubleHandle values, double max, int32_t panelType)
 {
+#ifdef DATAPANEL_SUPPORTED
     if (!Utils::CheckParamsValid(panelType, DataPanel_TYPE.size())) {
         LOGE("invalid value for data_panel type");
         return;
@@ -83,15 +92,19 @@ void FfiOHOSAceFrameworkDataPanelCreate(VectorDoubleHandle values, double max, i
     }
 
     DataPanelModel::GetInstance()->Create(dateValues, maxValue, panelType);
+#endif
 }
 
 void FfiOHOSAceFrameworkDataPanelSetCloseEffect(bool isCloseEffect)
 {
+#ifdef DATAPANEL_SUPPORTED
     DataPanelModel::GetInstance()->SetEffect(isCloseEffect);
+#endif
 }
 
 void FfiOHOSAceFrameworkDataPanelSetValueColors(VectorStringPtr vecContent)
 {
+#ifdef DATAPANEL_SUPPORTED
     auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(vecContent);
 
     std::vector<OHOS::Ace::NG::Gradient> valueColors;
@@ -112,24 +125,30 @@ void FfiOHOSAceFrameworkDataPanelSetValueColors(VectorStringPtr vecContent)
     }
 
     DataPanelModel::GetInstance()->SetValueColors(valueColors);
+#endif
 }
 
 void FfiOHOSAceFrameworkDataPanelSetTrackBackgroundColor(uint32_t color)
 {
+#ifdef DATAPANEL_SUPPORTED
     DataPanelModel::GetInstance()->SetTrackBackground(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkDataPanelSetStrokeWidth(double strokeWidth, int32_t widthUnit)
 {
+#ifdef DATAPANEL_SUPPORTED
     if (strokeWidth < 0.0) {
         strokeWidth = DEFAULT_STROKE_WIDTH;
     }
     Dimension dimStrokeWidth(strokeWidth, static_cast<DimensionUnit>(widthUnit));
     DataPanelModel::GetInstance()->SetStrokeWidth(dimStrokeWidth);
+#endif
 }
 
 void FfiOHOSAceFrameworkDataPanelSetTrackShadow(NativeDataPanelShadow nativeDataPanelShadow)
 {
+#ifdef DATAPANEL_SUPPORTED
     auto nativeLinearGradientVec = *reinterpret_cast<std::vector<NativeLinearGradient>*>(nativeDataPanelShadow.colors);
 
     std::vector<OHOS::Ace::NG::Gradient> valueColors;
@@ -153,5 +172,6 @@ void FfiOHOSAceFrameworkDataPanelSetTrackShadow(NativeDataPanelShadow nativeData
     shadow.offsetY = nativeDataPanelShadow.offsetY;
     shadow.colors = valueColors;
     DataPanelModel::GetInstance()->SetShadowOption(shadow);
+#endif
 }
 }

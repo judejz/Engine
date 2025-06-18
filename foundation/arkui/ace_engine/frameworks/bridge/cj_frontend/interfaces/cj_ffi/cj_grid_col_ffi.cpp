@@ -20,6 +20,7 @@
 
 using namespace OHOS::Ace;
 
+#ifdef GRID_SUPPORTED
 namespace {
 constexpr size_t MAX_NUMBER_BREAKPOINT = 6;
 
@@ -65,63 +66,82 @@ RefPtr<V2::GridContainerSize> ParserGridContainerSize(GridRowColumnOption column
     return gridContainerSize;
 }
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkGridColCreate()
 {
+#ifdef GRID_SUPPORTED
     GridColModel::GetInstance()->Create();
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColCreateWithInt32(int32_t span, int32_t offset, int32_t order)
 {
+#ifdef GRID_SUPPORTED
     auto spanSize = ParserGridContainerSize(span, 1);
     auto offsetSize = ParserGridContainerSize(offset, 0);
     auto orderSize = ParserGridContainerSize(order, 0);
     GridColModel::GetInstance()->Create(spanSize, offsetSize, orderSize);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColCreateWithOption(
     GridRowColumnOption span, GridRowColumnOption offset, GridRowColumnOption order)
 {
+#ifdef GRID_SUPPORTED
     auto spanSize = ParserGridContainerSize(span, 1);
     auto offsetSize = ParserGridContainerSize(offset, 0);
     auto orderSize = ParserGridContainerSize(order, 0);
     GridColModel::GetInstance()->Create(spanSize, offsetSize, orderSize);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColSetSpan(int32_t span)
 {
+#ifdef GRID_SUPPORTED
     auto spanSize = ParserGridContainerSize(span, 1);
     GridColModel::GetInstance()->SetSpan(spanSize);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColSetSpanWithOption(GridRowColumnOption span)
 {
+#ifdef GRID_SUPPORTED
     auto spanSize = ParserGridContainerSize(span, 1);
     GridColModel::GetInstance()->SetSpan(spanSize);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColSetOffset(int32_t offset)
 {
+#ifdef GRID_SUPPORTED
     auto offsetSize = ParserGridContainerSize(offset, 0);
     GridColModel::GetInstance()->SetOffset(offsetSize);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColSetOffsetWithOption(GridRowColumnOption offset)
 {
+#ifdef GRID_SUPPORTED
     auto offsetSize = ParserGridContainerSize(offset, 0);
     GridColModel::GetInstance()->SetOffset(offsetSize);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColSetOrder(int32_t order)
 {
+#ifdef GRID_SUPPORTED
     auto orderSize = ParserGridContainerSize(order, 0);
     GridColModel::GetInstance()->SetOrder(orderSize);
+#endif
 }
 
 void FfiOHOSAceFrameworkGridColSetOrderWithOption(GridRowColumnOption order)
 {
+#ifdef GRID_SUPPORTED
     auto orderSize = ParserGridContainerSize(order, 0);
     GridColModel::GetInstance()->SetOrder(orderSize);
+#endif
 }
 }

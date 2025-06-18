@@ -31,6 +31,7 @@ std::map<std::string, NG::DialogTextEvent> TextPickerDialogEvent(
     std::function<void(CJTextPickerResult)> accept, std::function<void(CJTextPickerResult)> change)
 {
     std::map<std::string, NG::DialogTextEvent> dialogEvent;
+#ifdef TEXTPICKER_SUPPORTED
     auto acceptId = [accept](const std::string& info) {
         std::unique_ptr<JsonValue> argsPtr = JsonUtil::ParseJsonString(info);
         if (!argsPtr) {
@@ -75,16 +76,19 @@ std::map<std::string, NG::DialogTextEvent> TextPickerDialogEvent(
         change(ffiClickInfo);
     };
     dialogEvent["changeId"] = changeId;
+#endif
     return dialogEvent;
 }
 
 std::map<std::string, NG::DialogGestureEvent> TextPickerCancelEvent(std::function<void()> result)
 {
     std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent;
+#ifdef TEXTPICKER_SUPPORTED
     auto cancelId = [result](const GestureEvent&) {
         result();
     };
     dialogCancelEvent["cancelId"] = cancelId;
+#endif
     return dialogCancelEvent;
 }
 
@@ -92,6 +96,7 @@ void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, con
                           const std::map<std::string, NG::DialogTextEvent>& dialogEvent,
                           const std::map<std::string, NG::DialogGestureEvent>& cancelEvent)
 {
+#ifdef TEXTPICKER_SUPPORTED
     auto currentObj = Container::Current();
     if (!currentObj) {
         LOGE("container is non-valid");
@@ -132,12 +137,14 @@ void TextPickerDialogShow(std::vector<std::string> range, uint32_t selected, con
             overlayManager->ShowTextDialog(properties, settingData, dialogEvent, cancelEvent);
         },
         TaskExecutor::TaskType::UI, "CJTextPickerDialogShow");
+#endif
 }
 } // namespace OHOS::Ace
 
 extern "C" {
 void FfiOHOSAceFrameworkTextPickerCreate(VectorStringPtr vecContent, uint32_t selected, const char* value)
 {
+#ifdef TEXTPICKER_SUPPORTED
     auto actualVec = reinterpret_cast<std::vector<std::string>*>(vecContent);
     auto theme = GetTheme<PickerTheme>();
     CHECK_NULL_VOID(theme);
@@ -161,22 +168,28 @@ void FfiOHOSAceFrameworkTextPickerCreate(VectorStringPtr vecContent, uint32_t se
     TextPickerModel::GetInstance()->SetDefaultAttributes(theme);
 
     return;
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetDefaultPickerItemHeight(double height, int32_t unit)
 {
+#ifdef TEXTPICKER_SUPPORTED
     Dimension heightDime(height, static_cast<DimensionUnit>(unit));
     TextPickerModel::GetInstance()->SetDefaultPickerItemHeight(heightDime);
     return;
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerSetCanLoop(bool value)
 {
+#ifdef TEXTPICKER_SUPPORTED
     TextPickerModel::GetInstance()->SetCanLoop(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerOnChange(void (*callback)(CJTextPickerResult pickerResult))
 {
+#ifdef TEXTPICKER_SUPPORTED
     auto onChange = [lambda = CJLambda::Create(callback)](
                         const std::vector<std::string>& value, const std::vector<double>& index) -> void {
         CJTextPickerResult ffiClickInfo {};
@@ -187,10 +200,12 @@ void FfiOHOSAceFrameworkTextPickerOnChange(void (*callback)(CJTextPickerResult p
 
     TextPickerModel::GetInstance()->SetOnCascadeChange(std::move(onChange));
     return;
+#endif
 }
 
 void FfiOHOSAceFrameworkTextPickerDialogShow(VectorStringPtr vecContent, CJDialogShow value)
 {
+#ifdef TEXTPICKER_SUPPORTED
     auto actualVec = reinterpret_cast<std::vector<std::string>*>(vecContent);
     Dimension itemHeight(value.height, static_cast<DimensionUnit>(value.heightUnit));
 
@@ -198,5 +213,6 @@ void FfiOHOSAceFrameworkTextPickerDialogShow(VectorStringPtr vecContent, CJDialo
     auto cancelEvent = TextPickerCancelEvent(CJLambda::Create(value.cancel));
     TextPickerDialogShow(*actualVec, value.selected, itemHeight, dialogEvent, cancelEvent);
     return;
+#endif
 }
 }

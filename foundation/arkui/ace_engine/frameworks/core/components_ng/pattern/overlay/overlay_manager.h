@@ -109,12 +109,16 @@ public:
     void ShowPopup(int32_t targetId, const PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true);
     void ErasePopup(int32_t targetId);
+#ifdef BUBBLE_POPUP_SUPPORTED
     void HideAllPopups();
+#endif
     void HideCustomPopups();
+#ifdef BUBBLE_POPUP_SUPPORTED
     void SetPopupHotAreas(RefPtr<FrameNode> popupNode);
     void ShowPopupAnimation(const RefPtr<FrameNode>& popupNode);
     void ShowPopupAnimationNG(const RefPtr<FrameNode>& popupNode);
     void HidePopupAnimation(const RefPtr<FrameNode>& popupNode, const std::function<void()>& finish);
+#endif
 
     PopupInfo GetPopupInfo(int32_t targetId) const
     {
@@ -165,10 +169,12 @@ public:
     void ClearToast();
     void ShowToast(const NG::ToastInfo& toastInfo);
 
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::unordered_map<int32_t, RefPtr<FrameNode>> GetDialogMap()
     {
         return dialogMap_;
     };
+#endif
     RefPtr<FrameNode> GetDialog(int32_t dialogId);
     RefPtr<FrameNode> SetDialogMask(const DialogProperties& dialogProps);
     // customNode only used by customDialog, pass in nullptr if not customDialog
@@ -229,7 +235,9 @@ public:
      */
     bool RemoveOverlay(bool isBackPressed, bool isPageRouter = false);
     bool RemoveDialog(const RefPtr<FrameNode>& overlay, bool isBackPressed, bool isPageRouter = false);
+#ifdef BUBBLE_POPUP_SUPPORTED
     bool RemoveBubble(const RefPtr<FrameNode>& overlay);
+#endif
     bool RemoveMenu(const RefPtr<FrameNode>& overlay);
     bool RemoveModalInOverlay();
     bool RemoveAllModalInOverlay();
@@ -722,14 +730,18 @@ private:
     RefPtr<FrameNode> GetModalNodeInStack(std::stack<WeakPtr<FrameNode>>& stack);
     void PlayBubbleStyleSheetTransition(RefPtr<FrameNode> sheetNode, bool isTransitionIn);
     void CheckReturnFocus(RefPtr<FrameNode> node);
+#ifdef BUBBLE_POPUP_SUPPORTED
     void MountPopup(int32_t targetId, const PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true);
+#endif
 
     int32_t GetPopupIdByNode(const RefPtr<FrameNode>& overlay);
+#ifdef BUBBLE_POPUP_SUPPORTED
     bool PopupInteractiveDismiss(const RefPtr<FrameNode>& overlay);
     bool PopupCallBackOnWillDismiss(const RefPtr<FrameNode>& overlay);
     bool RemovePopupInSubwindow(const RefPtr<Pattern>& pattern, const RefPtr<FrameNode>& overlay,
         const RefPtr<UINode>& rootNode);
+#endif
     bool UpdatePopupMap(int32_t targetId, const PopupInfo& popupInfo);
     void OpenToastAnimation(const RefPtr<FrameNode>& toastNode, int32_t duration);
     void PlayDefaultModalIn(const RefPtr<FrameNode>& modalNode, const RefPtr<RenderContext>& context,
@@ -791,7 +803,9 @@ private:
     std::unordered_map<int32_t, NG::PopupInfo> popupMap_;
     // K: target frameNode ID, V: menuNode
     std::unordered_map<int32_t, RefPtr<FrameNode>> menuMap_;
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     std::unordered_map<int32_t, RefPtr<FrameNode>> dialogMap_;
+#endif
     std::unordered_map<int32_t, RefPtr<FrameNode>> customPopupMap_;
     std::unordered_map<int32_t, RefPtr<FrameNode>> customKeyboardMap_;
     std::stack<WeakPtr<FrameNode>> modalStack_;

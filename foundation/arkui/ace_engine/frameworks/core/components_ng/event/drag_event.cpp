@@ -2010,6 +2010,7 @@ bool DragEventActuator::IsSelectedItemNode(const RefPtr<UINode>& uiNode)
     if (!isAllowedDrag) {
         return false;
     }
+#ifdef GRID_SUPPORTED
     if (frameNode->GetTag() == V2::GRID_ITEM_ETS_TAG) {
         auto itemPattern = frameNode->GetPattern<GridItemPattern>();
         CHECK_NULL_RETURN(itemPattern, false);
@@ -2017,6 +2018,7 @@ bool DragEventActuator::IsSelectedItemNode(const RefPtr<UINode>& uiNode)
             return true;
         }
     }
+#endif
     if (frameNode->GetTag() == V2::LIST_ITEM_ETS_TAG) {
         auto itemPattern = frameNode->GetPattern<ListItemPattern>();
         CHECK_NULL_RETURN(itemPattern, false);
