@@ -48,7 +48,7 @@ static RefPtr<T> GetTheme()
     CHECK_NULL_RETURN(themeManager, nullptr);
     return themeManager->GetTheme<T>();
 }
-}
+} // namespace OHOS::Ace::Framework
 
 extern "C" {
 struct NativeRectangle {
@@ -72,6 +72,22 @@ struct CJBindPopupParams {
     void (*onStateChange)(bool);
 };
 
+struct NativeBorderRadiuses {
+    double topLeftRadiuses;
+    int32_t topLeftUnit;
+    double topRightRadiuses;
+    int32_t topRightUnit;
+    double bottomLeftRadiuses;
+    int32_t bottomLeftUnit;
+    double bottomRightRadiuses;
+    int32_t bottomRightUnit;
+};
+
+struct NativeOptionRadius {
+    bool hasValue;
+    NativeBorderRadiuses value;
+};
+
 struct NativeShadowOptions {
     double radius;
     int32_t shadowType;
@@ -79,6 +95,18 @@ struct NativeShadowOptions {
     double offsetX;
     double offsetY;
     bool fill;
+};
+
+struct NativeEdgeStyle {
+    int32_t top;
+    int32_t right;
+    int32_t bottom;
+    int32_t left;
+};
+
+struct NativeOptionEdgeStyle {
+    bool hasValue;
+    NativeEdgeStyle value;
 };
 
 struct CJSheetOptions {
@@ -233,8 +261,8 @@ CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetMargins(CJEdge params);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetPadding(double padding, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetPaddings(CJEdge params);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetForegroundBlurStyle(int32_t blurStyle);
-CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetForegroundBlurStyleOption(int32_t blurStyle,
-                                                                           CJForegroundBlurStyle options);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetForegroundBlurStyleOption(
+    int32_t blurStyle, CJForegroundBlurStyle options);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetForegroundColor(char* strategy);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetForegroundResourceColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetBackgroundColor(uint32_t color);
@@ -329,9 +357,9 @@ CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractPop();
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetOverlay(const char* title, int32_t align, double x, double y);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractBindPopup(bool isShow, CJBindPopupParams bindPopupParams);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractKeyShortcutByFuncKey(
-    int32_t value, int32_t *keysArray, int64_t size, void (*callback)(void));
+    int32_t value, int32_t* keysArray, int64_t size, void (*callback)(void));
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractKeyShortcutByChar(
-    const char* value, int32_t *keysArray, int64_t size, void (*callback)(void));
+    const char* value, int32_t* keysArray, int64_t size, void (*callback)(void));
 
 struct CJBindCustomPopup {
     bool isShow;
@@ -434,8 +462,7 @@ CJ_EXPORT RetDimension FFIGetResourceDimension(NativeResourceObject obj);
 namespace OHOS::Ace {
 bool ParseCjMedia(int64_t id, ResourceType type, const std::string& params, std::string& result);
 bool ParseCjString(int64_t id, ResourceType type, const std::string& params, std::string& result);
-bool ParseCjString(
-    int64_t id, ResourceType type, int64_t count, const std::string& plural, std::string& result);
+bool ParseCjString(int64_t id, ResourceType type, int64_t count, const std::string& plural, std::string& result);
 bool ParseCjDimension(int64_t id, Dimension& result);
 bool ParseColorById(int64_t id, Color& color);
 void ParseCJResponseRegion(CJResponseRegion value, std::vector<DimensionRect>& result);

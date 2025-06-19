@@ -66,8 +66,6 @@ const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALI
 constexpr double MAX_COUNT_DOWN = 86400000.0;
 } // namespace
 #endif
-
-#endif
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
@@ -153,8 +151,8 @@ void FfiOHOSAceFrameworkTextTimerSetFontFamily(const char* fontFamily)
 void FfiOHOSAceFrameworkTextTimerSetOnTimer(void (*callback)(int64_t utc, int64_t elapsedTime))
 {
 #ifdef TEXTTIMER_SUPPORTED
-    auto lambda = [lambda = CJLambda::Create(callback)](const long utc,
-                      const long elapsedTime) -> void { lambda(utc, elapsedTime); };
+    auto lambda = [lambda = CJLambda::Create(callback)](
+                      const long utc, const long elapsedTime) -> void { lambda(utc, elapsedTime); };
     TextTimerModel::GetInstance()->SetOnTimer(lambda);
 #endif
 }

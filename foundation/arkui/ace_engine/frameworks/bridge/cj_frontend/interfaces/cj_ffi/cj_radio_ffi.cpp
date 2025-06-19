@@ -15,12 +15,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_radio_ffi.h"
 
-#include <optional>
-#include <string>
-
 #include "cj_lambda.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
-#include "bridge/declarative_frontend/view_stack_processor.h"
+
+#include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/radio/radio_model_ng.h"
 
 using namespace OHOS::Ace;
@@ -33,12 +30,72 @@ void FfiOHOSAceFrameworkRadioCreate(const char* group, const char* value)
     RadioModel::GetInstance()->Create(std::optional<std::string>(value), std::optional<std::string>(group), indicator);
 #endif
 }
+
+void FfiOHOSAceFrameworkRadioWithIndicatorCreate(
+    const char* group, const char* value, int32_t indicatorType, void (*indicatorBuilder)())
+{
+#ifdef RADIO_SUPPORTED
+    std::optional<int32_t> indicator(indicatorType);
+    RadioModel::GetInstance()->Create(std::optional<std::string>(value), std::optional<std::string>(group), indicator);
+    RadioModel::GetInstance()->SetBuilder(CJLambda::Create(indicatorBuilder));
+#endif
+}
+
 void FfiOHOSAceFrameworkRadioChecked(bool value)
 {
 #ifdef RADIO_SUPPORTED
     RadioModel::GetInstance()->SetChecked(value);
 #endif
 }
+
+void FfiOHOSAceFrameworkRadioSetStyle(
+    uint32_t checkedBackgroundColor, uint32_t uncheckedBorderColor, uint32_t indicatorColor)
+{
+#ifdef RADIO_SUPPORTED
+    RadioModel::GetInstance()->SetCheckedBackgroundColor(Color(checkedBackgroundColor));
+    RadioModel::GetInstance()->SetUncheckedBorderColor(Color(uncheckedBorderColor));
+    RadioModel::GetInstance()->SetIndicatorColor(Color(indicatorColor));
+#endif
+}
+
+void FfiOHOSAceFrameworkRadioSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
+{
+#ifdef RADIO_SUPPORTED
+    Dimension widthValue(width, static_cast<DimensionUnit>(widthUnit));
+    Dimension heightValue(height, static_cast<DimensionUnit>(heightUnit));
+    ViewAbstractModel::GetInstance()->SetWidth(widthValue);
+    ViewAbstractModel::GetInstance()->SetHeight(heightValue);
+#endif
+}
+
+void FfiOHOSAceFrameworkRadioSetPaddings(CJEdge params)
+{
+#ifdef RADIO_SUPPORTED
+    NG::PaddingPropertyF oldPaddings({ 0.0f, 0.0f, 0.0f, 0.0f });
+    NG::PaddingProperty paddings;
+    paddings.top = NG::CalcLength(Dimension(params.top, static_cast<DimensionUnit>(params.topUnit)));
+    paddings.right = NG::CalcLength(Dimension(params.right, static_cast<DimensionUnit>(params.rightUnit)));
+    paddings.bottom = NG::CalcLength(Dimension(params.bottom, static_cast<DimensionUnit>(params.bottomUnit)));
+    paddings.left = NG::CalcLength(Dimension(params.left, static_cast<DimensionUnit>(params.leftUnit)));
+    RadioModel::GetInstance()->SetPadding(oldPaddings, paddings);
+#endif
+}
+
+void FfiOHOSAceFrameworkRadioSetPadding(double padding, uint32_t unit)
+{
+#ifdef RADIO_SUPPORTED
+    Dimension value(padding, static_cast<DimensionUnit>(unit));
+    NG::ViewAbstract::SetPadding(NG::CalcLength(value));
+#endif
+}
+
+void FfiOHOSAceFrameworkRadioSetHoverEffect(int32_t value)
+{
+#ifdef RADIO_SUPPORTED
+    RadioModel::GetInstance()->SetHoverEffect(static_cast<HoverEffectType>(value));
+#endif
+}
+
 void FfiOHOSAceFrameworkRadioOnChange(void (*callback)(bool isChecked))
 {
 #ifdef RADIO_SUPPORTED
