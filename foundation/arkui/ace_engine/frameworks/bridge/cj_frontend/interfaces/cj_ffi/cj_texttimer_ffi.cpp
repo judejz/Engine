@@ -66,8 +66,6 @@ const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALI
 constexpr double MAX_COUNT_DOWN = 86400000.0;
 } // namespace
 #endif
-
-#endif
 } // namespace OHOS::Ace::Framework
 
 extern "C" {
