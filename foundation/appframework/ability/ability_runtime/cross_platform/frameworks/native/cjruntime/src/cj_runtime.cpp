@@ -42,6 +42,12 @@ using namespace OHOS::AbilityRuntime;
 // #error unsupported platform
 // #endif
 
+#ifdef IOS_PLATFORM
+#define CJ_APP_LIBRARY "libohos_app_cangjie_entry.dylib"
+#else
+#define CJ_APP_LIBRARY "libohos_app_cangjie_entry.so"
+#endif
+
 namespace {
 const std::string DEBUGGER = "@Debugger";
 const std::string SANDBOX_LIB_PATH = "/data/storage/el1/bundle/libs/arm64";
@@ -128,6 +134,7 @@ bool CJRuntime::Initialize(const Options& options)
         HILOG_ERROR("CJRuntime::Initialize fail, load app library fail.");
         return false;
     }
+    HILOG_INFO("CJRuntime::Initialized, bundleName:%{public}s.", bundleName_.c_str());
     bundleName_ = options.bundleName;
     // instanceId_ = static_cast<uint32_t>(getproctid());
     return true;
@@ -146,6 +153,7 @@ void CJRuntime::RegisterUncaughtExceptionHandler(const CJUncaughtExceptionInfo& 
 bool CJRuntime::IsCJAbility(const std::string& info)
 {
     // in cj application, the srcEntry format should be packageName.AbilityClassName.
+    HILOG_INFO("CJRuntime::IsCJAbility, info:%{public}s", info.c_str());
     std::string pattern = "^([a-zA-Z0-9_]+\\.)+[a-zA-Z0-9_]+$";
     return std::regex_match(info, std::regex(pattern));
 }
@@ -158,7 +166,7 @@ bool CJRuntime::LoadCJAppLibrary(const AppLibPathVec& appLibPaths)
         return false;
     }
     // [TEMP] According to the convention, the names of cj generated products must contain the following keywords
-    const char* libName = "libohos_app_cangjie_entry.so";
+    const char* libName = CJ_APP_LIBRARY;
     void* handle = cjEnv->loadCJLibrary(libName);
     if (handle == nullptr) {
         char* errMsg = dlerror();

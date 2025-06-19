@@ -168,8 +168,10 @@ bool CJEnvironment::LoadRuntimeApis()
     if (isRuntimeApiLoaded) {
         return true;
     }
-#ifdef __WINDOWS__
+#if defined(__WINDOWS__)
 #define RTLIB_NAME "libcangjie-runtime.dll"
+#elif defined(__IOS__)
+#define RTLIB_NAME "libcangjie-runtime.dylib"
 #else
 #define RTLIB_NAME "libcangjie-runtime.so"
 #endif
